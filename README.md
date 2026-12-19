@@ -1,5 +1,7 @@
 # Wikipedia Open Math Problem LLM Experiment
 
+This repository collects raw research output, it is not actively maintained. The Lean formalizations are used for checking. They are correct as far as they go, but they may be incomplete, and they may not match the current version of the corresponding paper, since the papers are revised separately.
+
 [![Lean](https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/actions/workflows/lean.yml/badge.svg)](https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/actions/workflows/lean.yml)
 
 Each folder has the paper (PDF and LaTeX source) and, where linked, a Lean 4 formalization with no `sorry` (axioms: propext, Classical.choice, Quot.sound).
