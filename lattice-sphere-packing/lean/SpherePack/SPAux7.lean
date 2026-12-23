@@ -1,9 +1,8 @@
-import SpherePack.SPAux6
+module
 
-/-!
-# The model section lattices `ℤ^A ∩ V_S`: lattice structure, special values of `H_R`, and the
-determinant of the Gram matrix after a metric change
--/
+public import SpherePack.SPAux6
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -14,7 +13,6 @@ open SPReg
 
 variable {p : ℕ} [hp : Fact p.Prime] {v : ℕ}
 
-/-- the standard basis of `ℝ^A` -/
 def stdB (p v : ℕ) [Fact p.Prime] : Basis (Ag p v) ℝ (RE p v) :=
   (EuclideanSpace.basisFun (Ag p v) ℝ).toBasis
 
@@ -32,12 +30,11 @@ lemma Zpts_eq : Zpts p v = span ℤ (Set.range (stdB p v)) := by
     rintro _ ⟨x, rfl⟩ y
     by_cases h : y = x
     · exact ⟨1, by simp [stdB, h]⟩
-    · exact ⟨0, by simp [stdB, Pi.single_apply, h]⟩
+    · exact ⟨0, by simp [stdB, h]⟩
 
 instance : DiscreteTopology (Zpts p v) := by
   rw [Zpts_eq]; infer_instance
 
-/-- the model section lattice -/
 abbrev ML (S : Finset (Ag p v)) : Submodule ℤ (VS p v S) :=
   (Zpts p v).comap ((VS p v S).subtype.restrictScalars ℤ)
 
@@ -55,7 +52,7 @@ lemma ridgeVec_mem_ML (𝓛 : Finset (Line p v)) (e : Bool) (i : RIdx 𝓛 e) :
     · have h2 : dot p v x.1.1.1 y ≠ 0 := h1 ▸ x.2.2
       exact ⟨1, by simp [h1, x.2.2]⟩
     · by_cases h2 : dot p v x.1.1.1 y = 0
-      · exact ⟨-1, by simp [h1, h2, Ne.symm x.2.2]⟩
+      · exact ⟨-1, by simp [h2, Ne.symm x.2.2]⟩
       · exact ⟨0, by simp [h1, h2]⟩
 
 lemma isZLattice_ML (hv : 1 ≤ v) (𝓛 : Finset (Line p v)) (e : Bool) :

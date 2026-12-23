@@ -1,8 +1,8 @@
-import SpherePack.SPXBase
+module
 
-/-!
-# Auxiliary lemmas for the assembly `SPX` of the local bound (4.4)
--/
+public import SpherePack.SPXBase
+
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -10,7 +10,6 @@ namespace SpherePack
 namespace SPXAsm
 open SPX
 
-/-- the right-hand side of (4.4) decreases in the error constant -/
 lemma rhs9_anti (p k : ℕ) [Fact p.Prime] (u v : ℕ) (fp : FibPar) (β C C' : ℝ) (hC : C ≤ C')
     (hβ : fp.l ≠ 1 → 0 ≤ β) (hL : 0 ≤ fp.L) (𝓛 : Finset (Line p k)) (e : Bool) :
     rhs9 p k u v fp β C' 𝓛 e ≤ rhs9 p k u v fp β C 𝓛 e := by

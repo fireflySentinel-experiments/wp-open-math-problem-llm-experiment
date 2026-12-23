@@ -1,17 +1,14 @@
-import SpherePack.PrimesX6Aux5
+module
 
-/-!
-# (8.3) for the actual parameters: `L ∑_{b_* < l ≤ n} s_l ε_l = O(n)`, summed over the whole back range
-(`2 ≤ s_l ≤ h`).
--/
+public import SpherePack.PrimesX6Aux5
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
 namespace SpherePack
 namespace X
 namespace PrimesX6Aux
-
-/-! ### Abstract sums under `σ_l ≤ k₀ + c/√(2l-1)` -/
 
 section AbsSums
 variable (σ : ℕ → ℝ) (a n : ℕ) (k₀ c : ℝ)
@@ -99,7 +96,7 @@ lemma abs_sq_mul_le (hσ0 : ∀ l ∈ Ioc a n, 0 ≤ σ l)
   have h4 : 2 * k₀ ^ 2 * (l : ℝ) ≤ 2 * k₀ ^ 2 * n := mul_le_mul_of_nonneg_left hln (by positivity)
   nlinarith
 
-lemma abs_sum_log_le (hk : 0 ≤ k₀) (hc : 0 ≤ c) (hσ0 : ∀ l ∈ Ioc a n, 0 ≤ σ l)
+lemma abs_sum_log_le (hk : 0 ≤ k₀) (hc : 0 ≤ c) (_hσ0 : ∀ l ∈ Ioc a n, 0 ≤ σ l)
     (hσ : ∀ l ∈ Ioc a n, σ l ≤ k₀ + c / √(2 * (l : ℝ) - 1)) (ha : 1 ≤ a) :
     ∑ l ∈ Ioc a n, σ l * Real.log (n / ((l : ℝ) - 1)) ≤ k₀ * n + 16 * c * √(n : ℝ) := by
   set g : ℕ → ℝ := fun m => k₀ * Real.log (n / (m : ℝ)) + c * (Real.log (n / (m : ℝ)) / √(m : ℝ))
@@ -160,7 +157,6 @@ end AbsSums
 namespace PXc
 variable {Pm : PX}
 
-/-- the δ-part of (8.3) -/
 theorem sum_delta_le (h : Pm.RecHyp) (hL : 10 ^ 10 ≤ Pm.L) (hEK : Pm.E ≤ Pm.K) :
     ∑ l ∈ Ioc Pm.bstar Pm.c.n, (sS Pm l : ℝ) * Real.log (1 / Pm.delta (l - 1)) ≤
       (Pm.xiL Pm.bstar / 2 + 1) * Real.log 8 +
@@ -178,7 +174,7 @@ theorem sum_delta_le (h : Pm.RecHyp) (hL : 10 ^ 10 ≤ Pm.L) (hEK : Pm.E ≤ Pm.
   have hsplit : Ioc Pm.bstar Pm.c.n = insert (Pm.bstar + 1) (Ioc (Pm.bstar + 1) Pm.c.n) := by
     ext x; simp; omega
   rw [hsplit, sum_insert (by simp)]
-  -- first term
+
   have hfirst : (sS Pm (Pm.bstar + 1) : ℝ) * Real.log (1 / Pm.delta (Pm.bstar + 1 - 1)) ≤
       M * Real.log 8 := by
     simp only [Nat.add_sub_cancel]
@@ -186,7 +182,7 @@ theorem sum_delta_le (h : Pm.RecHyp) (hL : 10 ^ 10 ≤ Pm.L) (hEK : Pm.E ≤ Pm.
     rw [hδ, one_div_one_div]
     have hsM := hB.s_le (Pm.bstar + 1) (by omega) (by omega)
     exact mul_le_mul_of_nonneg_right hsM (Real.log_nonneg (by norm_num))
-  -- the remaining terms
+
   set η := 10 / Pm.L with hη
   have hηpos : 0 < η := by positivity
   set g : ℕ → ℝ := fun m => (sS Pm m : ℝ) * Real.log 16 +
@@ -281,7 +277,6 @@ theorem sum_delta_le (h : Pm.RecHyp) (hL : 10 ^ 10 ≤ Pm.L) (hEK : Pm.E ≤ Pm.
     linarith
   linarith
 
-/-- (8.3): `L ∑ s_l ε_l` -/
 theorem sum_eps_le (h : Pm.RecHyp) (hL : 10 ^ 10 ≤ Pm.L) (hEK : Pm.E ≤ Pm.K) :
     Pm.L * ∑ l ∈ Ioc Pm.bstar Pm.c.n, (sS Pm l : ℝ) * epsL Pm l ≤
       Pm.w * (200 * Pm.c.n + 2 * Pm.K ^ 2 * (Real.log Pm.c.n - Real.log Pm.bstar)) +

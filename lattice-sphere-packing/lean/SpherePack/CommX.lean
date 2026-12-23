@@ -1,17 +1,8 @@
-import SpherePack.CommAuxX
+module
 
-/-!
-# The deformation family and free orbits (§2; end of the proof of Lemma 8.2)
+public import SpherePack.CommAuxX
 
-Deformations: traceless symmetric matrices on the multiplicity space of the all-trivial component
-(`G` acts trivially there), normalised for `tr(HK)`: `m ≥ r₀(r₀+1)/2 - 1 ≥ r₀²/4`
-(end of the proof of Lemma 8.2).
-The off-diagonal ones `(E_{κκ'} + E_{κ'κ})/√2` already give `m = r₀(r₀-1)/2 ≥ r₀²/4` (`r₀ ≥ 2`).
-
-Free orbits: if `a ≠ 0` fixes `v` then on a component with a single non-trivial prime `j` and a line `ℓ` with
-`lin ℓ (a j) ≠ 0`, `v` is invariant under a non-zero translation of the sum-zero variable `t_j`, hence zero;
-`a • v = -v` forces `2a = 0`, so `a = 0` (all `p_j` odd).
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -55,8 +46,8 @@ theorem full_props (mult : c.Comp → ℕ) :
     apply hv i
     refine PiLp.ext fun x => ?_
     have := congrArg (fun F : c.E mult => F (c.perm mult (Multiplicative.toAdd a) x)) hi
-    simp only [cproj_apply', actV_coe, Equiv.symm_apply_apply, perm_fst'] at this
-    simpa [cproj_apply'] using this
+    simp only [cproj_apply', actV_coe, Equiv.symm_apply_apply] at this
+    exact this
   · intro v hv
     rw [mem_full_iff'] at hv ⊢
     intro i

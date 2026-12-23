@@ -1,17 +1,17 @@
-import SpherePack.AvgNT
+module
 
-/-!
-# Functions on `∏_j ℤ/p_j` that are sum-zero in the coordinates of `J` and constant in the others
--/
+public import SpherePack.AvgNT
+
+@[expose] public section
 
 open Finset
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace SpherePack
 namespace AvgNT
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (p : ι → ℕ) [hp : ∀ j, Fact (p j).Prime]
 
+omit hp in
 lemma eq_of_agree' {β : Type*} (J : Finset ι) (f : ((j : ι) → ZMod (p j)) → β)
     (hconst : ∀ t, ∀ j ∉ J, ∀ s, f (Function.update t j s) = f t) :
     ∀ t s, (∀ j ∈ J, t j = s j) → f t = f s := by
@@ -34,7 +34,6 @@ lemma eq_of_agree' {β : Type*} (J : Finset ι) (f : ((j : ι) → ZMod (p j)) �
       · rw [Function.update_of_ne hja]; exact ht j (by simp [hja, hj])
     · intro j hj; exact hD j (Finset.mem_insert_of_mem hj)
 
-/-- the points `s` with `s_j ≠ 0` exactly for `j ∈ J` -/
 def TsJ (J : Finset ι) : Finset ((j : ι) → ZMod (p j)) :=
   Fintype.piFinset (fun j => Finset.univ.filter (fun x : ZMod (p j) => (j ∈ J ↔ x ≠ 0)))
 
@@ -107,16 +106,17 @@ lemma fun_eq_zero {R : Type*} [CommRing R] (J : Finset ι) (f : ((j : ι) → ZM
   rw [h1]
   exact key _ t' (fun j hj => by simp [t', hj]) rfl
 
-/-- `∏_{j ∈ J} (δ_{s_j} - δ_0)(t_j)` -/
 def pfZ (J : Finset ι) (s t : (j : ι) → ZMod (p j)) : ℤ :=
   ∏ j ∈ J, ((if t j = s j then 1 else 0) - (if t j = 0 then 1 else 0))
 
+omit [Fintype ι] in
 lemma pfZ_update_of_not_mem (J : Finset ι) (s t : (j : ι) → ZMod (p j)) {j : ι} (hj : j ∉ J)
     (x : ZMod (p j)) : pfZ p J s (Function.update t j x) = pfZ p J s t := by
   unfold pfZ
   refine Finset.prod_congr rfl (fun j' hj' => ?_)
   rw [Function.update_of_ne (by rintro rfl; exact hj hj')]
 
+omit [Fintype ι] in
 lemma sum_pfZ_update (J : Finset ι) (s t : (j : ι) → ZMod (p j)) {j : ι} (hj : j ∈ J) :
     ∑ x, pfZ p J s (Function.update t j x) = 0 := by
   unfold pfZ
@@ -139,7 +139,7 @@ lemma pfZ_delta (J : Finset ι) {s s' : (j : ι) → ZMod (p j)} (hs : s ∈ TsJ
   have : ∀ j ∈ J, ((if s' j = s j then (1 : ℤ) else 0) - (if s' j = 0 then 1 else 0)) =
       if s' j = s j then 1 else 0 := by
     intro j hj
-    rw [if_neg ((hs' j).1 hj), sub_zero]
+    rw [ite_eq_right ((hs' j).1 hj), sub_zero]
   rw [Finset.prod_congr rfl this, Finset.prod_boole]
   congr 1
   apply propext
@@ -151,12 +151,14 @@ lemma pfZ_delta (J : Finset ι) {s s' : (j : ι) → ZMod (p j)} (hs : s ∈ TsJ
     · rw [not_not.1 (fun h' => hj ((hs' j).2 h')), not_not.1 (fun h' => hj ((hs j).2 h'))]
   · intro h j _; rw [h]
 
+omit [Fintype ι] [DecidableEq ι] hp in
 lemma pow_mod_eq (J : Finset ι) {M : Type*} [Monoid M] {ω : M} (hω : ω ^ mJ p J = 1) {j : ι}
     (hj : j ∈ J) (x : ℕ) : ω ^ (mJ p J / p j * (x % p j)) = ω ^ (mJ p J / p j * x) := by
   conv_rhs => rw [← Nat.mod_add_div x (p j)]
   rw [mul_add, pow_add, show mJ p J / p j * (p j * (x / p j)) = (p j * (mJ p J / p j)) * (x / p j) by ring,
     mul_mJ_div p J hj, pow_mul ω (mJ p J), hω, one_pow, mul_one]
 
+omit [Fintype ι] [DecidableEq ι] in
 lemma pow_iota_add (J : Finset ι) {M : Type*} [CommMonoid M] {ω : M} (hω : ω ^ mJ p J = 1)
     (t s : (j : ι) → ZMod (p j)) : ω ^ iota p J (t + s) = ω ^ iota p J t * ω ^ iota p J s := by
   unfold iota
@@ -190,6 +192,7 @@ lemma sum_pfZ_mul_pow {R : Type*} [CommRing R] (J : Finset ι) (ω : R) (s : (j 
   · simp only [hj, ite_false]
     simp [ZMod.card]
 
+omit [Fintype ι] in
 lemma totient_mJ (hinj : Function.Injective p) (J : Finset ι) :
     (mJ p J).totient = ∏ j ∈ J, (p j - 1) := by
   induction J using Finset.induction_on with
@@ -205,3 +208,5 @@ lemma totient_mJ (hinj : Function.Injective p) (J : Finset ι) :
 
 end AvgNT
 end SpherePack
+
+

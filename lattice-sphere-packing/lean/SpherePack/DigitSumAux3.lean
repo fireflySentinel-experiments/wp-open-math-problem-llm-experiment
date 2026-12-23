@@ -1,15 +1,14 @@
-import SpherePack.DigitSumAux2
+module
 
-/-!
-# Digit sums: discrete concavity slopes and the asymptotic facts in `k`
--/
+public import SpherePack.DigitSumAux2
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
 namespace SpherePack
 namespace DigitSumAux
 
-/-- chord slopes of a discretely concave function decrease -/
 lemma slope (f : ℕ → ℝ) (hf : ∀ n, 1 ≤ n → f (n - 1) + f (n + 1) ≤ 2 * f n) (x y z : ℕ)
     (hxy : x < y) (hyz : y < z) :
     (f z - f y) * ((y : ℝ) - x) ≤ (f y - f x) * ((z : ℝ) - y) := by
@@ -58,7 +57,6 @@ lemma log_le_quarter (y : ℝ) (hy : 64 ≤ y) : Real.log y ≤ y / 4 := by
   have hs : √y * √y = y := Real.mul_self_sqrt (by linarith)
   nlinarith
 
-/-- the asymptotic facts in `k` -/
 theorem asymK : ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
     64 ≤ Real.log k ∧ √(Real.log k / k) ≤ 1 / 100 ∧ 1 / (k : ℝ) ^ 2 < √(Real.log k / k) ∧
     (4 : ℝ) ≤ k ∧
@@ -91,11 +89,11 @@ theorem asymK : ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
   have hq0 : 0 < q := Real.sqrt_pos.2 (by positivity)
   have hq2 : q ^ 2 = lk / x := Real.sq_sqrt (by positivity)
   refine ⟨hl64, ?_, ?_, by linarith [Real.add_one_le_exp 64], ?_, ?_⟩
-  · -- q ≤ 1/100
+  ·
     have : q ^ 2 ≤ (1 / 100) ^ 2 := by
       rw [hq2, div_le_iff₀ hx0]; linarith
     exact (pow_le_pow_iff_left₀ hq0.le (by norm_num) (by norm_num)).1 this
-  · -- 1/x² < q
+  ·
     have hxx : 1 < x := by linarith
     have hA : 0 < 1 / x ^ 2 := by positivity
     have : (1 / x ^ 2) ^ 2 < q ^ 2 := by
@@ -106,7 +104,7 @@ theorem asymK : ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
         rw [div_lt_one (by positivity)]; nlinarith
       linarith
     exact (pow_lt_pow_iff_left₀ hA.le hq0.le (by norm_num)).1 this
-  · -- (lk + 3) · 8752 · q ≤ log 2
+  ·
     have hc : lk ^ 3 ≤ (1 / 1000) ^ 3 * x := by
       have h3' := pow_le_pow_left₀ (by linarith) h2 3
       rw [mul_pow, ← Real.rpow_natCast (x ^ ((1 : ℝ) / 3)), ← Real.rpow_mul hx0.le] at h3'
@@ -129,7 +127,7 @@ theorem asymK : ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
       apply mul_le_mul_of_nonneg_right _ hq0.le
       apply mul_le_mul_of_nonneg_right _ (by norm_num); linarith
     nlinarith
-  · -- (1/4) lk ≤ log (1/(4q))
+  ·
     have hl0 : 0 < lk := by linarith
     have hlogq : Real.log q = (Real.log lk - lk) / 2 := by
       rw [hq, Real.log_sqrt (by positivity), Real.log_div hl0.ne' hx0.ne']

@@ -1,8 +1,8 @@
-import SpherePack.SPXBAux12
+module
 
-/-!
-# Values of the `J_*`-part section function (proof of Proposition 6.1)
--/
+public import SpherePack.SPXBAux12
+
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -16,9 +16,9 @@ namespace BD
 variable {u v s : ℕ} (B : BD p k u v s)
 
 lemma hJ_ge (e : Bool) (𝓛 : Finset (Line p k)) : (B.nG * k : ℕ) * rr 𝓛 ≤ B.hJ e 𝓛 := by
-  haveI := (B.Jw_lat e 𝓛).1; haveI := (B.Jw_lat e 𝓛).2
-  haveI := (B.RJ_lat 𝓛).1; haveI := (B.RJ_lat 𝓛).2
-  haveI := (Rc_lat (p := p) (k := k) 𝓛).1; haveI := (Rc_lat (p := p) (k := k) 𝓛).2
+  have := (B.Jw_lat e 𝓛).1; have := (B.Jw_lat e 𝓛).2
+  have := (B.RJ_lat 𝓛).1; have := (B.RJ_lat 𝓛).2
+  have := (Rc_lat (p := p) (k := k) 𝓛).1; have := (Rc_lat (p := p) (k := k) 𝓛).2
   have h1 := covol_le_of_le _ _ (B.Jw_le e 𝓛)
   rw [B.covol_RJ] at h1
   have hR := ZLattice.covolume_pos (Rc (p := p) (k := k) 𝓛) MeasureTheory.volume
@@ -31,10 +31,10 @@ lemma hJ_ge (e : Bool) (𝓛 : Finset (Line p k)) : (B.nG * k : ℕ) * rr 𝓛 �
 lemma hJ_univ_true :
     B.hJ true Finset.univ = (B.nG * k : ℕ) * rr (Finset.univ : Finset (Line p k)) +
       2 * Real.log ((B.D.J.relIndex (Bk p k) : ℕ) ^ B.nG : ℕ) := by
-  haveI := (B.PJ_lat Finset.univ).1; haveI := (B.PJ_lat Finset.univ).2
-  haveI := (B.RJ_lat Finset.univ).1; haveI := (B.RJ_lat Finset.univ).2
-  haveI := (Rc_lat (p := p) (k := k) (Finset.univ : Finset (Line p k))).1
-  haveI := (Rc_lat (p := p) (k := k) (Finset.univ : Finset (Line p k))).2
+  have := (B.PJ_lat Finset.univ).1; have := (B.PJ_lat Finset.univ).2
+  have := (B.RJ_lat Finset.univ).1; have := (B.RJ_lat Finset.univ).2
+  have := (Rc_lat (p := p) (k := k) (Finset.univ : Finset (Line p k))).1
+  have := (Rc_lat (p := p) (k := k) (Finset.univ : Finset (Line p k))).2
   have h1 := covol_eq_mul_relIndex _ _ (B.PJ_le Finset.univ)
   rw [B.relIndex_PJ, B.covol_RJ] at h1
   have hpos := relIndex_pos _ _ (B.PJ_le Finset.univ)
@@ -50,8 +50,8 @@ lemma hJ_univ_true :
 
 lemma hJ_univ_false :
     B.hJ false Finset.univ = B.hJ true Finset.univ + 2 * (s * v) * Real.log p := by
-  haveI := (B.PJ_lat Finset.univ).1; haveI := (B.PJ_lat Finset.univ).2
-  haveI := (B.KJ_lat Finset.univ).1; haveI := (B.KJ_lat Finset.univ).2
+  have := (B.PJ_lat Finset.univ).1; have := (B.PJ_lat Finset.univ).2
+  have := (B.KJ_lat Finset.univ).1; have := (B.KJ_lat Finset.univ).2
   have h1 := covol_eq_mul_relIndex _ _ (B.KJ_le Finset.univ)
   rw [B.relIndex_KJ] at h1
   have hP := ZLattice.covolume_pos (B.PJ Finset.univ) MeasureTheory.volume

@@ -1,12 +1,10 @@
-import SpherePack.DigitAuxDiv
+module
 
-/-!
-# The ideal 𝔧 and the trivial quotient ψ (proof of Lemma 6.2)
--/
+public import SpherePack.DigitAuxDiv
+
+@[expose] public section
 
 open Finset
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack
@@ -14,7 +12,6 @@ namespace DigitAux
 
 variable {p k : ℕ} [hp : Fact p.Prime] [hk1 : Fact (1 < p ^ k)]
 
-/-- the hypotheses on the level Z and the selected indices U -/
 structure IHyp (p k s Z : ℕ) (U : Finset ℕ) : Prop where
   hs : 1 ≤ s
   hsP : (p ^ s - 1) ∣ (p ^ k - 1)
@@ -26,10 +23,8 @@ structure IHyp (p k s Z : ℕ) (U : Finset ℕ) : Prop where
 
 variable (p k)
 
-/-- e_u = z - r_u -/
 def eU (Z u : ℕ) : ℕ := (Z - dsum p k u) / (p - 1)
 
-/-- h_v = max(0, ⌈z + s - r_v⌉) -/
 def hv (s Z v : ℕ) : ℕ := (Z + s * (p - 1) - dsum p k v + (p - 2)) / (p - 1)
 
 def G1 (s Z : ℕ) : Set (GA p k) :=
@@ -41,21 +36,19 @@ def G2 (Z : ℕ) (U : Finset ℕ) : Set (GA p k) :=
 def G3 (Z : ℕ) (U : Finset ℕ) : Set (GA p k) :=
   {x | ∃ u ∈ U, x = (p : Rg p k) ^ eU p k Z u • E p k u}
 
-/-- the ideal 𝔧 (as an R-submodule) -/
 def Nj (s Z : ℕ) (U : Finset ℕ) : Submodule (Rg p k) (GA p k) :=
   Submodule.span (Rg p k) (G1 p k s Z ∪ G2 p k Z U ∪ G3 p k Z U)
 
-/-- the part of 𝔧 killed by ψ -/
 def N0 (s Z : ℕ) (U : Finset ℕ) : Submodule (Rg p k) (GA p k) :=
   Submodule.span (Rg p k) (G1 p k s Z ∪ G2 p k Z U)
 
-/-- ψ_v -/
 def psiV (Z : ℕ) (s v : ℕ) (x : GA p k) : Fin k → ZMod (p ^ s) := Dv (eU p k Z v) s (phi p k v x)
 
 variable {p k}
 
 lemma p_pos' : 0 < p - 1 := by have := hp.out.one_lt; omega
 
+omit hp hk1 in
 lemma eU_mul {s Z : ℕ} {U : Finset ℕ} (H : IHyp p k s Z U) (u : ℕ) (hu : u ∈ U) :
     eU p k Z u * (p - 1) = Z - dsum p k u := Nat.div_mul_cancel (H.hZd u hu)
 
@@ -63,6 +56,7 @@ lemma ceil_mul (a d : ℕ) (hd : 0 < d) : a ≤ (a + (d - 1)) / d * d := by
   have := Nat.lt_div_mul_add (a := a + (d - 1)) hd
   omega
 
+omit hk1 in
 lemma hv_ge {s Z : ℕ} {U : Finset ℕ} (H : IHyp p k s Z U) (v : ℕ) (hv' : v ∈ U) :
     eU p k Z v + s ≤ hv p k s Z v := by
   unfold hv
@@ -72,6 +66,7 @@ lemma hv_ge {s Z : ℕ} {U : Finset ℕ} (H : IHyp p k s Z U) (v : ℕ) (hv' : v
   have h3 : (eU p k Z v + s) * (p - 1) = eU p k Z v * (p - 1) + s * (p - 1) := by ring
   omega
 
+omit hk1 in
 lemma hv_mono (s Z v v' w N : ℕ) (hN : N * (p - 1) + dsum p k v' = dsum p k w + dsum p k v) :
     hv p k s Z v' ≤ hv p k s Z v + N := by
   have hd := p_pos' (p := p)
@@ -88,10 +83,10 @@ lemma hv_mono (s Z v v' w N : ℕ) (hN : N * (p - 1) + dsum p k v' = dsum p k w 
   rw [mul_add, mul_comm d q, mul_comm d N]
   omega
 
+omit hp hk1 in
 lemma E_mem_icc (u : ℕ) (hu : u ∈ Icc 1 (p ^ k - 1)) : 1 ≤ u := (Finset.mem_Icc.1 hu).1
 
-/-- multiplication by E_w maps 𝔧 into N0 -/
-lemma E_mul_mem {s Z : ℕ} {U : Finset ℕ} (H : IHyp p k s Z U) (w : ℕ) (hw : w ∈ Icc 1 (p ^ k - 1))
+lemma E_mul_mem {s Z : ℕ} {U : Finset ℕ} (_H : IHyp p k s Z U) (w : ℕ) (hw : w ∈ Icc 1 (p ^ k - 1))
     (x : GA p k) (hx : x ∈ Nj p k s Z U) : E p k w * x ∈ N0 p k s Z U := by
   induction hx using Submodule.span_induction with
   | mem g hg =>
@@ -121,14 +116,15 @@ lemma E_mul_mem {s Z : ℕ} {U : Finset ℕ} (H : IHyp p k s Z U) (w : ℕ) (hw 
   | smul r x _ hx => rw [mul_smul_comm]; exact Submodule.smul_mem _ _ hx
 
 lemma N0_le (s Z : ℕ) (U : Finset ℕ) : N0 p k s Z U ≤ Nj p k s Z U :=
-  Submodule.span_mono (fun x hx => Or.inl hx)
+  Submodule.span_mono (fun _x hx => Or.inl hx)
 
+omit hk1 in
 lemma one_eq_dl0 : (1 : GA p k) = dl 0 := rfl
 
+omit hk1 in
 lemma aug_dl (a : Fq p k) : aug (dl a : GA p k) = 1 := by
   unfold aug dl; simp only [cf_single]; rw [Finset.sum_ite_eq]; simp
 
-/-- translation invariance of 𝔧 -/
 lemma dl_mul_mem {s Z : ℕ} {U : Finset ℕ} (H : IHyp p k s Z U) (a : Fq p k)
     (x : GA p k) (hx : x ∈ Nj p k s Z U) : dl a * x ∈ Nj p k s Z U := by
   have haug : aug (dl a - dl 0 : GA p k) = 0 := by
@@ -145,10 +141,6 @@ lemma dl_mul_mem {s Z : ℕ} {U : Finset ℕ} (H : IHyp p k s Z U) (a : Fq p k)
   rw [smul_mul_assoc]
   exact Submodule.smul_mem _ _ (N0_le s Z U (E_mul_mem H v hv x hx))
 
-lemma sig_mul_smul (c : (Fq p k)ˣ) (r : Rg p k) (x : GA p k) : sig c (r • x) = r • sig c x :=
-  sig_smul c r x
-
-/-- invariance of 𝔧 under the multiplicative action -/
 lemma sig_mem {s Z : ℕ} {U : Finset ℕ} (c : (Fq p k)ˣ) (x : GA p k) (hx : x ∈ Nj p k s Z U) :
     sig c x ∈ Nj p k s Z U := by
   induction hx using Submodule.span_induction with
@@ -168,15 +160,14 @@ lemma sig_mem {s Z : ℕ} {U : Finset ℕ} (c : (Fq p k)ˣ) (x : GA p k) (hx : x
   | smul r x _ hx => rw [sig_smul]; exact Submodule.smul_mem _ _ hx
 
 lemma phi_E_self (v : ℕ) : phi p k v (E p k v) = 1 := by
-  rw [phi_E, if_pos (by rw [sub_self]; exact dvd_zero _)]
+  rw [phi_E, ite_eq_left (by rw [sub_self]; exact dvd_zero _)]
 
 lemma phi_E_ne (u v : ℕ) (hu : u ∈ Icc 1 (p ^ k - 1)) (hv : v ∈ Icc 1 (p ^ k - 1)) (h : u ≠ v) :
     phi p k v (E p k u) = 0 := by
-  rw [phi_E, if_neg]
+  rw [phi_E, ite_eq_right]
   intro hd
   exact h (eq_of_dvd_Icc u v hu hv (by rw [← dvd_neg, neg_sub]; exact hd))
 
-/-- the coordinates of N0 at v ∈ U are divisible by p^{e_v + s} -/
 lemma N0_dvd {s Z : ℕ} {U : Finset ℕ} (H : IHyp p k s Z U) (v : ℕ) (hv1 : v ∈ U) (x : GA p k)
     (hx : x ∈ N0 p k s Z U) : (p : Rg p k) ^ (eU p k Z v + s) ∣ phi p k v x := by
   have hvI := H.hU hv1
@@ -194,7 +185,7 @@ lemma N0_dvd {s Z : ℕ} {U : Finset ℕ} (H : IHyp p k s Z U) (v : ℕ) (hv1 : 
       · rw [h, phi_E_self, mul_one]
         obtain ⟨N, hN, hdvd⟩ := Jc_val (p := p) (k := k) u w (H.hU hu) hw
         rw [h] at hN
-        -- w ≡ 0 mod p^s - 1
+
         have hwd : (p ^ s - 1) ∣ w := by
           have h1 := vr_dvd (p := p) (k := k) (u + w) (by have := E_mem_icc u (H.hU hu); omega)
           rw [h] at h1
@@ -224,3 +215,4 @@ lemma N0_dvd {s Z : ℕ} {U : Finset ℕ} (H : IHyp p k s Z U) (v : ℕ) (hv1 : 
 
 end DigitAux
 end SpherePack
+

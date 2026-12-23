@@ -1,11 +1,8 @@
-import SpherePack.SPXBAux11
+module
 
-/-!
-# The section function of the scaled glued lattice (proof of Proposition 6.1)
+public import SpherePack.SPXBAux11
 
-With the scaling `μ` on the non-trivial coordinates and `p^{z/2}` on the trivial ones,
-`Hsec(𝓛, e) = u |𝓛| (p - 1)(2ψ₀ + 2 log μ) + e v z log p + #Unt · r(𝓛) + hJ(e, 𝓛)`.
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -15,11 +12,9 @@ open SPX LatGen Digit
 
 variable {p k : ℕ} [Fact p.Prime]
 
-/-- the Gram block of one line in Y-coordinates -/
 def M0 (p : ℕ) [Fact p.Prime] : Matrix {t : ZMod p // t ≠ 0} {t : ZMod p // t ≠ 0} ℝ :=
   fun t t' => (if t = t' then 1 else 0) + 1
 
-/-- the per-point share of the Gram determinant -/
 def ψ0 (p : ℕ) [Fact p.Prime] : ℝ :=
   Real.log (M0 p).det / (2 * Fintype.card {t : ZMod p // t ≠ 0})
 
@@ -43,7 +38,7 @@ lemma detLineF_eq {u v : ℕ} (ℓ : Line p k) (κ : Fin u) : detLineF p k u v �
   congr 1
   ext t t'
   simp only [Matrix.gram_apply, vF, inner_sub_left, inner_sub_right, EuclideanSpace.inner_single_left,
-    EuclideanSpace.single_apply, M0]
+    PiLp.single_apply, M0]
   have h1 : (Sum.inl (ℓ, κ, t.1) : FibX p k u v) ≠ Sum.inl (ℓ, κ, 0) := by
     intro h; simp at h; exact t.2 h
   have h2 : (Sum.inl (ℓ, κ, t'.1) : FibX p k u v) ≠ Sum.inl (ℓ, κ, 0) := by
@@ -51,17 +46,15 @@ lemma detLineF_eq {u v : ℕ} (ℓ : Line p k) (κ : Fin u) : detLineF p k u v �
   by_cases htt : t = t'
   · subst htt; simp [h1, Ne.symm t.2]
   · have h4 : t.1 ≠ t'.1 := fun h => htt (Subtype.ext h)
-    simp [htt, h4, t.2, t'.2, Ne.symm t.2, Ne.symm t'.2]
+    simp [htt, h4, t.2, Ne.symm t'.2]
 
 lemma ψF_inl {u v : ℕ} (x : Line p k × Fin u × ZMod p) : ψF p k u v (Sum.inl x) = ψ0 p := by
   simp only [ψF, ψ0, detLineF_eq]
 
-/-- the scaling -/
 def sc (p k u v : ℕ) (μ z : ℝ) : FibX p k u v → ℝ
   | Sum.inl _ => μ
   | Sum.inr _ => (p : ℝ) ^ (z / 2)
 
-/-- `r(𝓛) = 2 log covol(Rc 𝓛)` -/
 def rr (𝓛 : Finset (Line p k)) : ℝ := 2 * Real.log (ZLattice.covolume (Rc (p := p) (k := k) 𝓛))
 
 namespace BD
@@ -76,16 +69,16 @@ theorem Hsec_formula (μ z : ℝ) (hμ : 0 < μ) (𝓛 : Finset (Line p k)) (e :
     · exact hμ
     · exact Real.rpow_pos_of_pos SPAux.p_pos' _
   rw [Hsec_decomp p k u v B.Γ _ B.sandw hpos (fun _ _ _ _ => rfl)]
-  -- the covolume
+
   have hcov : Real.log (ZLattice.covolume (MF p k u v B.Γ 𝓛 e)) =
       Fintype.card B.Unt * Real.log (ZLattice.covolume (Rc (p := p) (k := k) 𝓛)) +
         Real.log (haveI := (B.Jw_lat e 𝓛).1; ZLattice.covolume (B.Jw e 𝓛)) := by
-    haveI := (Rc_lat (p := p) (k := k) 𝓛).1; haveI := (Rc_lat (p := p) (k := k) 𝓛).2
-    haveI := (B.Jw_lat e 𝓛).1; haveI := (B.Jw_lat e 𝓛).2
+    have := (Rc_lat (p := p) (k := k) 𝓛).1; have := (Rc_lat (p := p) (k := k) 𝓛).2
+    have := (B.Jw_lat e 𝓛).1; have := (B.Jw_lat e 𝓛).2
     have hR := ZLattice.covolume_pos (Rc (p := p) (k := k) 𝓛) MeasureTheory.volume
     have hJ := ZLattice.covolume_pos (B.Jw e 𝓛) MeasureTheory.volume
-    haveI := (B.KJ_lat 𝓛).1; haveI := (B.KJ_lat 𝓛).2
-    haveI := (B.PJ_lat 𝓛).1; haveI := (B.PJ_lat 𝓛).2
+    have := (B.KJ_lat 𝓛).1; have := (B.KJ_lat 𝓛).2
+    have := (B.PJ_lat 𝓛).1; have := (B.PJ_lat 𝓛).2
     cases e
     · have hJ' := ZLattice.covolume_pos (B.KJ 𝓛) MeasureTheory.volume
       show Real.log _ = _ + Real.log (ZLattice.covolume (B.KJ 𝓛) MeasureTheory.volume)
@@ -95,7 +88,7 @@ theorem Hsec_formula (μ z : ℝ) (hμ : 0 < μ) (𝓛 : Finset (Line p k)) (e :
       show Real.log _ = _ + Real.log (ZLattice.covolume (B.PJ 𝓛) MeasureTheory.volume)
       rw [B.covol_MF_true, B.covol_NN 𝓛 (B.PJ 𝓛) (B.Jw_le true 𝓛) (B.Jw_pk true 𝓛),
         Real.log_mul (pow_pos hR _).ne' hJ'.ne', Real.log_pow]
-  -- the sum over the Y-points
+
   have hsum : ∑ y : YF p k u v 𝓛 e, (ψF p k u v y.1 + Real.log (sc p k u v μ z y.1)) =
       u * (𝓛.card * ((p : ℝ) - 1)) * (ψ0 p + Real.log μ) +
         (if e then v * (z / 2 * Real.log p) else 0) := by

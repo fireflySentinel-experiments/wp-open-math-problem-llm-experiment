@@ -1,13 +1,8 @@
-import SpherePack.SPRegGram
+module
 
-/-!
-# Sections of `ℤ^ι` by rational subspaces
+public import SpherePack.SPRegGram
 
-For a subspace `W ⊆ ℝ^ι` spanned by integer vectors, the section `ℤ^ι ∩ W` is a lattice in `W`,
-its covolume squared is the Gram determinant of any of its `ℤ`-bases, the section of `Wᗮ` has the
-same covolume, and every `dim W` coordinates on which `W` projects isomorphically give an integer
-minor (proof of Lemma 5.1, (5.1)).
--/
+@[expose] public section
 
 open Module Matrix Finset MeasureTheory
 open scoped InnerProductSpace RealInnerProductSpace
@@ -17,13 +12,10 @@ namespace SpherePack
 namespace SPRegLat
 open SPRegGram
 
-set_option linter.unusedSectionVars false
-
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 abbrev Eu (ι : Type*) := EuclideanSpace ℝ ι
 
-/-- integer points -/
 def Zp (ι : Type*) [Fintype ι] : Submodule ℤ (Eu ι) where
   carrier := {F | ∀ x, ∃ m : ℤ, F x = m}
   add_mem' := by
@@ -37,22 +29,21 @@ def Zp (ι : Type*) [Fintype ι] : Submodule ℤ (Eu ι) where
     obtain ⟨m, hm⟩ := hF x
     exact ⟨n * m, by simp [hm]⟩
 
-/-- the section lattice `ℤ^ι ∩ W` as a lattice in `W` -/
 def secL (W : Submodule ℝ (Eu ι)) : Submodule ℤ W := (Zp ι).comap (W.subtype.restrictScalars ℤ)
 
+omit [DecidableEq ι] in
 lemma mem_secL {W : Submodule ℝ (Eu ι)} (w : W) : w ∈ secL W ↔ (w : Eu ι) ∈ Zp ι := Iff.rfl
 
-/-- `W` is spanned by integer vectors -/
 def IsRat (W : Submodule ℝ (Eu ι)) : Prop :=
   W ≤ Submodule.span ℝ {F | F ∈ W ∧ F ∈ Zp ι}
 
-/-! ### Covolume and Gram determinant -/
-
+omit [DecidableEq ι] in
 lemma gram_coe (W : Submodule ℝ (Eu ι)) {κ : Type*} (c : κ → W) :
     gram ℝ (fun k => (c k : Eu ι)) = gram ℝ c := by
   refine Matrix.ext fun i j => ?_
   simp [gram_apply, Submodule.coe_inner]
 
+omit [DecidableEq ι] in
 theorem covol_sq (W : Submodule ℝ (Eu ι)) {κ : Type*} [Fintype κ] [DecidableEq κ] (c : κ → W)
     (hli : LinearIndependent ℝ c) (hsp : ⊤ ≤ Submodule.span ℝ (Set.range c))
     (hL : secL W = Submodule.span ℤ (Set.range c)) :
@@ -74,27 +65,26 @@ theorem covol_sq (W : Submodule ℝ (Eu ι)) {κ : Type*} [Fintype κ] [Decidabl
     Matrix.conjTranspose_eq_transpose_of_trivial, det_mul, det_transpose, ← sq]
   congr 2
 
-/-! ### The cast `ℤ^ι → ℝ^ι` -/
-
-/-- the cast of integer vectors -/
 def castL : (ι → ℤ) →ₗ[ℤ] Eu ι where
   toFun z := WithLp.toLp 2 (fun x => (z x : ℝ))
   map_add' z z' := by ext x; simp
   map_smul' n z := by ext x; simp
 
+omit [Fintype ι] [DecidableEq ι] in
 @[simp] lemma castL_apply (z : ι → ℤ) (x : ι) : castL z x = (z x : ℝ) := rfl
 
+omit [DecidableEq ι] in
 lemma castL_mem_Zp (z : ι → ℤ) : castL z ∈ Zp ι := fun x => ⟨z x, rfl⟩
 
+omit [DecidableEq ι] in
 lemma exists_castL {F : Eu ι} (hF : F ∈ Zp ι) : ∃ z, castL z = F := by
   choose z hz using hF
   exact ⟨z, by ext x; simp [hz]⟩
 
+omit [DecidableEq ι] in
 lemma inner_castL (z z' : ι → ℤ) : ⟪castL z, castL z'⟫_ℝ = ∑ x, (z x : ℝ) * z' x := by
   simp only [PiLp.inner_apply, castL_apply, RCLike.inner_apply, conj_trivial]
   exact Finset.sum_congr rfl fun x _ => mul_comm _ _
-
-/-! ### Smith normal form of `ℤ^ι ∩ W` -/
 
 theorem snf (W : Submodule ℝ (Eu ι)) : ∃ (n : ℕ) (U : Matrix ι ι ℤ) (f : Fin n ↪ ι),
     IsUnit U.det ∧ (∀ i, castL (fun x => U x (f i)) ∈ W) ∧
@@ -130,8 +120,6 @@ theorem snf (W : Submodule ℝ (Eu ι)) : ∃ (n : ℕ) (U : Matrix ι ι ℤ) (
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [snf.snf i, smul_smul]
 
-/-! ### Jacobi's complementary minor -/
-
 lemma det_toBlocks₁₁ {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
     (G H : Matrix (m ⊕ n) (m ⊕ n) ℝ) (hGH : G * H = 1) :
     G.toBlocks₁₁.det = G.det * H.toBlocks₂₂.det := by
@@ -152,13 +140,10 @@ lemma det_toBlocks₁₁ {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [
   simp only [det_one, one_mul, mul_one] at h
   exact h.symm
 
-/-! ### The rational structure: bases, complement, covolumes -/
-
 section Rat
 
 variable (W : Submodule ℝ (Eu ι))
 
-/-- a basis of `W` that is a `ℤ`-basis of `ℤ^ι ∩ W` -/
 structure GoodBasis where
   n : ℕ
   c : Fin n → W
@@ -166,12 +151,11 @@ structure GoodBasis where
   sp : ⊤ ≤ Submodule.span ℝ (Set.range c)
   lat : secL W = Submodule.span ℤ (Set.range c)
 
-/-- the main construction: good bases of `W` and `Wᗮ` with equal Gram determinants -/
 theorem rat_main (hW : IsRat W) :
     ∃ (b1 : GoodBasis W) (b2 : GoodBasis Wᗮ), IsRat Wᗮ ∧
       (gram ℝ (fun k => (b1.c k : Eu ι))).det = (gram ℝ (fun k => (b2.c k : Eu ι))).det := by
   obtain ⟨n, U, f, hU, hcol, hint⟩ := snf W
-  -- real matrices
+
   let A : Matrix ι ι ℝ := U.map (Int.cast : ℤ → ℝ)
   let Vz : Matrix ι ι ℤ := (Uᵀ)⁻¹
   let B : Matrix ι ι ℝ := Vz.map (Int.cast : ℤ → ℝ)
@@ -198,7 +182,7 @@ theorem rat_main (hW : IsRat W) :
       exact (RingHom.map_det (Int.castRingHom ℝ) U).symm
     rw [this]
     rcases Int.isUnit_iff.1 hU with h | h <;> simp [h]
-  -- columns
+
   let Ucol : ι → Eu ι := fun y => castL (fun x => U x y)
   let Vcol : ι → Eu ι := fun y => castL (fun x => Vz x y)
   have hUcol : ∀ y x, Ucol y x = A x y := fun _ _ => rfl
@@ -229,7 +213,7 @@ theorem rat_main (hW : IsRat W) :
       rw [← this x', Finset.sum_mul]
       exact Finset.sum_congr rfl fun y _ => by ring
     simp only [e, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
-  -- the gram matrices of the columns
+
   have hgU : gram ℝ Ucol = Aᵀ * A := by
     refine Matrix.ext fun y y' => ?_
     simp only [gram_apply, inner_eq, hUcol, Matrix.mul_apply, Matrix.transpose_apply]
@@ -249,7 +233,7 @@ theorem rat_main (hW : IsRat W) :
     refine linearIndependent_of_det_gram_ne_zero ?_
     rw [hgV, det_mul, det_transpose]
     exact mul_ne_zero hdetB hdetB
-  -- W is the span of the columns `f i`
+
   have hW' : W = Submodule.span ℝ (Set.range fun i => Ucol (f i)) := by
     refine le_antisymm ?_ ?_
     · refine hW.trans (Submodule.span_le.2 ?_)
@@ -264,7 +248,7 @@ theorem rat_main (hW : IsRat W) :
   have hliUf : LinearIndependent ℝ (fun i => Ucol (f i)) := hliU.comp _ f.injective
   have hfinW : finrank ℝ W = n := by
     rw [hW', finrank_span_eq_card hliUf, Fintype.card_fin]
-  -- the good basis of `W`
+
   let c1 : Fin n → W := fun i => ⟨Ucol (f i), hcol i⟩
   have hli1 : LinearIndependent ℝ c1 := by
     refine LinearIndependent.of_comp W.subtype ?_
@@ -287,7 +271,7 @@ theorem rat_main (hW : IsRat W) :
       rintro _ ⟨i, rfl⟩
       exact castL_mem_Zp _
   let b1 : GoodBasis W := ⟨n, c1, hli1, hsp1, hlat1⟩
-  -- the complement
+
   let J2 := {y : ι // y ∉ Set.range f}
   have hVorth : ∀ j : J2, Vcol j.1 ∈ Wᗮ := by
     intro j
@@ -312,7 +296,7 @@ theorem rat_main (hW : IsRat W) :
     omega
   have hsp2 : ⊤ ≤ Submodule.span ℝ (Set.range c2) := by
     rw [hli2.span_eq_top_of_card_eq_finrank' hcardJ2]
-  -- expansion of vectors of `Wᗮ` in the `Vcol j`
+
   have hexp2 : ∀ F ∈ Wᗮ, F = ∑ j : J2, ⟪Ucol j.1, F⟫_ℝ • Vcol j.1 := by
     intro F hF
     conv_lhs => rw [hexp F]
@@ -359,7 +343,7 @@ theorem rat_main (hW : IsRat W) :
     refine Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ?_)
     exact ⟨hVorth j, castL_mem_Zp _⟩
   refine ⟨b1, b2, hrat2, ?_⟩
-  -- Jacobi
+
   let e : Fin n ⊕ J2 ≃ ι :=
     (Equiv.sumCongr (Equiv.ofInjective f f.injective) (Equiv.refl _)).trans
       (Equiv.sumCompl (fun y => y ∈ Set.range f))
@@ -389,8 +373,6 @@ theorem rat_main (hW : IsRat W) :
 
 end Rat
 
-/-! ### Consequences -/
-
 theorem covol_eq_compl (W : Submodule ℝ (Eu ι)) (hW : IsRat W) :
     IsRat Wᗮ ∧ ZLattice.covolume (secL W) volume = ZLattice.covolume (secL Wᗮ) volume := by
   obtain ⟨b1, b2, hrat, hdet⟩ := rat_main W hW
@@ -403,7 +385,6 @@ theorem covol_eq_compl (W : Submodule ℝ (Eu ι)) (hW : IsRat W) :
     rw [e1, e2, hdet]
   exact (pow_left_inj₀ p1 p2 two_ne_zero).1 this
 
-/-- the projection of the coordinate vector `e_x` to `W`, as an element of `W` -/
 def uproj (W : Submodule ℝ (Eu ι)) (x : ι) : W :=
   ⟨W.starProjection (EuclideanSpace.single x 1), W.starProjection_apply_mem _⟩
 
@@ -416,8 +397,6 @@ lemma inner_uproj (W : Submodule ℝ (Eu ι)) (x : ι) (w : W) :
   rw [← h, EuclideanSpace.inner_single_left]
   simp
 
-/-- integer minors: for `dim W` coordinates `T` on which the projected coordinate vectors are
-independent, `det G(u_T) · det G(c) ≥ 1` for every good basis `c` -/
 theorem minor_ge (W : Submodule ℝ (Eu ι)) (b : GoodBasis W) (T : Finset ι)
     (hT : T.card = finrank ℝ W)
     (hli : LinearIndependent ℝ (fun x : T => uproj W x)) :

@@ -1,12 +1,9 @@
-import SpherePack.ParamsX
-import SpherePack.PrimesLine
+module
 
-/-!
-# Dimension counts ((4.1), (7.9), proof of Lemma 8.2)
+public import SpherePack.ParamsX
+public import SpherePack.PrimesLine
 
-`C_b = ∑_{I ⊆ [b]} u_I ∏_{j ∈ [b] \ I} A_j'`, its recursion in `b`, `dim V = ∑ R_b C_b + R₀ U + R₋₁`
-and `mult i ≥ R_n u_{I(i)}`.
--/
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -29,9 +26,9 @@ lemma card_trivSet_fiber (T : Finset (Fin c.n)) :
     constructor
     · intro h j
       by_cases hj : j ∈ T
-      · rw [if_pos hj, mem_singleton]
+      · rw [ite_eq_left hj, mem_singleton]
         rw [← h] at hj; simpa [Config.trivSet] using hj
-      · rw [if_neg hj, mem_map]
+      · rw [ite_eq_right hj, mem_map]
         have : i j ≠ none := by
           intro hn; apply hj; rw [← h]; simp [Config.trivSet, hn]
         obtain ⟨a, ha⟩ := Option.ne_none_iff_exists.1 this
@@ -41,8 +38,8 @@ lemma card_trivSet_fiber (T : Finset (Fin c.n)) :
       simp only [Config.trivSet, mem_filter, mem_univ, true_and]
       have hj := h j
       by_cases hjT : j ∈ T
-      · rw [if_pos hjT, mem_singleton] at hj; simp [hj, hjT]
-      · rw [if_neg hjT, mem_map] at hj
+      · rw [ite_eq_left hjT, mem_singleton] at hj; simp [hj, hjT]
+      · rw [ite_eq_right hjT, mem_map] at hj
         obtain ⟨a, _, ha⟩ := hj
         simp [← ha, hjT]
   rw [hset, Fintype.card_piFinset]
@@ -50,12 +47,11 @@ lemma card_trivSet_fiber (T : Finset (Fin c.n)) :
   rw [← prod_sdiff (subset_univ T)]
   have h1 : ∏ j ∈ T, ((if j ∈ T then ({none} : Finset (Option (Line (c.p j) (c.k j))))
         else (univ : Finset (Line (c.p j) (c.k j))).map Function.Embedding.some).card : ℝ) = 1 := by
-    apply prod_eq_one; intro j hj; rw [if_pos hj]; simp
+    apply prod_eq_one; intro j hj; rw [ite_eq_left hj]; simp
   rw [h1, mul_one]
   apply prod_congr rfl; intro j hj
-  rw [if_neg (mem_sdiff.1 hj).2]; simp
+  rw [ite_eq_right (mem_sdiff.1 hj).2]; simp
 
-/-- `dS = ∑_T μ(T) ∏_{j ∉ T} (p_j^{k_j} - 1)` for multiplicities depending only on the trivial set -/
 theorem dS_trivSet (mu : Finset (Fin c.n) → ℕ) :
     (c.dS (fun i => mu (c.trivSet i)) univ : ℝ) =
       ∑ T : Finset (Fin c.n), (mu T : ℝ) * ∏ j ∈ univ \ T, (((c.p j : ℝ)) ^ (c.k j) - 1) := by
@@ -86,25 +82,22 @@ theorem dS_trivSet (mu : Finset (Fin c.n) → ℕ) :
 lemma mem_trivSet (c : Config) (i : c.Comp) (j : Fin c.n) : j ∈ c.trivSet i ↔ i j = none := by
   simp [Config.trivSet]
 
-/-! ### prefixes -/
-
-/-- restriction of a full-length index to the prefix `b` -/
 def restr (b : ℕ) (hb : b ≤ c.n) (i : c.Comp) : (c.pre b hb).Comp := fun j => i (Fin.castLE hb j)
 
 lemma ext_castLE (b : ℕ) (hb : b ≤ c.n) (i' : (c.pre b hb).Comp) (j' : Fin b) :
     c.ext b hb i' (Fin.castLE hb j') = i' j' := by
   unfold Config.ext
-  exact dif_pos j'.2
+  exact dite_eq_left j'.2
 
 lemma ext_lt (b : ℕ) (hb : b ≤ c.n) (i' : (c.pre b hb).Comp) (j : Fin c.n) (hj : j.val < b) :
     c.ext b hb i' j = i' ⟨j.val, hj⟩ := by
   unfold Config.ext
-  exact dif_pos hj
+  exact dite_eq_left hj
 
 lemma ext_ge (b : ℕ) (hb : b ≤ c.n) (i' : (c.pre b hb).Comp) (j : Fin c.n) (hj : b ≤ j.val) :
     c.ext b hb i' j = none := by
   unfold Config.ext
-  exact dif_neg (not_lt.2 hj)
+  exact dite_eq_right (not_lt.2 hj)
 
 lemma restr_ext (b : ℕ) (hb : b ≤ c.n) (i' : (c.pre b hb).Comp) :
     restr c b hb (c.ext b hb i') = i' := by
@@ -160,7 +153,6 @@ lemma adim_allTriv : c.adim c.allTriv = 1 := by
     ext j; simp [Config.allTriv]
   rw [this, prod_empty]
 
-/-- the prefix set `[b] = {j : j < b}` -/
 def Sb (b : ℕ) : Finset (Fin c.n) := univ.filter (fun j => j.val < b)
 
 lemma Sb_succ (b : ℕ) (hb : b < c.n) : Sb c (b + 1) = insert ⟨b, hb⟩ (Sb c b) := by
@@ -182,16 +174,13 @@ lemma Sb_zero : Sb c 0 = ∅ := by
   ext j; simp [Sb]
 
 lemma Sb_n : Sb c c.n = univ := by
-  ext j; simp [Sb, j.2]
+  ext j; simp [Sb]
 
 end Conf
-
-/-! ### `C_b` for the parameters -/
 
 section Params
 variable (Pm : PX)
 
-/-- `C_b` as a sum over subsets of `[b]` -/
 def Cs (b : ℕ) : ℝ :=
   ∑ I ∈ (Sb Pm.c b).powerset, (Pm.u I : ℝ) * ∏ j ∈ Sb Pm.c b \ I, Pm.Aj j
 
@@ -242,7 +231,6 @@ lemma Cs_zero : Cs Pm 0 = Pm.U := by
   unfold PX.u
   simp
 
-/-- the recursion `C_{b+1} = A_b C_b + ∑_{I ⊆ [b]} u_{I ∪ {b}} ∏_{[b] \ I} A'` -/
 lemma Cs_succ (b : ℕ) (hb : b < Pm.c.n) :
     Cs Pm (b + 1) = Pm.Aj ⟨b, hb⟩ * Cs Pm b +
       ∑ I ∈ (Sb Pm.c b).powerset, (Pm.u (insert ⟨b, hb⟩ I) : ℝ) * ∏ j ∈ Sb Pm.c b \ I, Pm.Aj j := by
@@ -268,8 +256,6 @@ lemma Cs_succ (b : ℕ) (hb : b < Pm.c.n) :
     · rintro ⟨h1, h2⟩
       refine ⟨h1, fun h => not_mem_Sb Pm.c b hb (h ▸ h1), h2⟩
 
-/-! ### the dimension of the final space -/
-
 lemma sum_trivFrom (b : ℕ) (hb : b ≤ Pm.c.n) :
     ∑ i ∈ (univ : Finset Pm.c.Comp).filter (Pm.c.TrivFrom b),
         Pm.c.adim i * Pm.u ((univ.filter (fun j : Fin Pm.c.n => j.val < b ∧ i j = none))) =
@@ -286,7 +272,6 @@ lemma sum_trivFrom (b : ℕ) (hb : b ≤ Pm.c.n) :
     conv_lhs => rw [← e]
     rw [adim_ext, filter_ext_eq]
 
-/-- the dimension of the final space (proof of Lemma 8.2) -/
 theorem sum_adim_mult :
     ∑ i, Pm.c.adim i * Pm.mult i =
       (∑ b ∈ (Finset.Icc 1 Pm.c.n).attach, Pm.R b * Pm.Cb b (Finset.mem_Icc.mp b.2).2) +
@@ -305,7 +290,7 @@ theorem sum_adim_mult :
     apply sum_congr rfl; intro i _
     split_ifs <;> ring
   · simp only [mul_ite, mul_zero]
-    rw [sum_ite_eq' univ Pm.c.allTriv, if_pos (mem_univ _), adim_allTriv, one_mul]
+    rw [sum_ite_eq' univ Pm.c.allTriv, ite_eq_left (mem_univ _), adim_allTriv, one_mul]
 
 theorem finrank_eq : Module.finrank ℝ (Pm.c.V Pm.mult) =
     (∑ b ∈ (Finset.Icc 1 Pm.c.n).attach, Pm.R b * Pm.Cb b (Finset.mem_Icc.mp b.2).2) +
@@ -313,18 +298,17 @@ theorem finrank_eq : Module.finrank ℝ (Pm.c.V Pm.mult) =
   rw [Config.finrank_V, ← sum_adim_mult]
   rfl
 
-/-- every multiplicity is at least `R_n u_{I(i)}` -/
 lemma mult_ge (hn : 1 ≤ Pm.c.n) (i : Pm.c.Comp) :
     Pm.R Pm.c.n * Pm.u (Pm.c.trivSet i) ≤ Pm.mult i := by
   unfold PX.mult
   have htriv : Pm.c.TrivFrom Pm.c.n i := fun j hj => absurd j.2 (not_lt.2 hj)
   have hset : (univ.filter (fun j : Fin Pm.c.n => j.val < Pm.c.n ∧ i j = none)) =
       Pm.c.trivSet i := by
-    ext j; simp [Config.trivSet, j.2]
+    ext j; simp [Config.trivSet]
   have h := single_le_sum (f := fun b => if Pm.c.TrivFrom b i then Pm.R b * Pm.u ((univ.filter
       (fun j : Fin Pm.c.n => j.val < b ∧ i j = none))) else 0) (fun b _ => Nat.zero_le _)
       (show Pm.c.n ∈ Finset.Icc 1 Pm.c.n from Finset.mem_Icc.2 ⟨hn, le_rfl⟩)
-  simp only [if_pos htriv, hset] at h
+  simp only [ite_eq_left htriv, hset] at h
   omega
 
 end Params

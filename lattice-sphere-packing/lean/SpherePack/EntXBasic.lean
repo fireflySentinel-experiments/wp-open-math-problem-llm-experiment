@@ -1,9 +1,9 @@
-import SpherePack.ParamsX
-import SpherePack.EntXAsym
+module
 
-/-!
-# Basic sizes from `Good` for large `t = log T`
--/
+public import SpherePack.ParamsX
+public import SpherePack.EntXAsym
+
+@[expose] public section
 
 open Finset Real
 
@@ -23,7 +23,6 @@ lemma xstar_cube_bounds : 68 / 1000 ≤ xstar ^ 3 ∧ xstar ^ 3 ≤ 7 / 100 := b
   · have := Real.pi_gt_d2; linarith
   · have := Real.pi_lt_d2; linarith
 
-/-- the basic sizes -/
 structure Basic (Pm : PX) (t : ℝ) : Prop where
   ht : 200000 ≤ t
   hT : Pm.T = Real.exp t

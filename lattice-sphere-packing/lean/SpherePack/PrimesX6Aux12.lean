@@ -1,8 +1,8 @@
-import SpherePack.PrimesX6Aux11
+module
 
-/-!
-# The parameter facts for `Good` parameters with `H` large
--/
+public import SpherePack.PrimesX6Aux11
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -11,7 +11,6 @@ namespace X
 namespace PrimesX6Aux
 namespace PXc
 variable {Pm : PX}
-
 
 lemma n_upper_aux (T D E H n q : ℝ) (hH : 1 ≤ H) (hD : 0 < D) (hE0 : 0 ≤ E) (hEH : E * H ≤ D)
     (hn : n * (D - E / 2) ≤ T - 10 * D) (hTD : T / D = q) (hq : 0 ≤ q) :
@@ -39,7 +38,6 @@ lemma n_upper_aux (T D E H n q : ℝ) (hH : 1 ≤ H) (hD : 0 < D) (hE0 : 0 ≤ E
   have h3 : q * (1 + 2 * y) ≤ q * (1 + 1 / H) := by gcongr
   linarith
 
-/-- the parameter facts -/
 structure PFacts (Pm : PX) (eps₀ CXmax : ℝ) : Prop where
   hT0 : 0 < Pm.T
   hTH : Pm.T = Real.exp Pm.H
@@ -68,7 +66,7 @@ theorem pfacts {d : ℕ} (hg : GoodFacts Pm d) (eps₀ CXmax : ℝ) (hCX : Pm.CX
   obtain ⟨hF, hH1, hQ4, hQ5, hQ6, hQ7, hQ8, hQ9⟩ := hHB
   have hF' := hF
   obtain ⟨hcL, hH, hl1, hl2, hl3, hl4, hl5, hl6⟩ := hF'
-  -- `T`
+
   have hTnn : 0 ≤ Pm.T := by rw [hg.hT]; exact Real.log_natCast_nonneg d
   have hT0 : 0 < Pm.T := by
     rcases eq_or_lt_of_le hTnn with h | h
@@ -77,13 +75,13 @@ theorem pfacts {d : ℕ} (hg : GoodFacts Pm d) (eps₀ CXmax : ℝ) (hCX : Pm.CX
   have hTH : Pm.T = Real.exp Pm.H := by unfold PX.H; rw [Real.exp_log hT0]
   have hHpos : 0 < Pm.H := by linarith
   have hT1 : 1 < Pm.T := by rw [hTH]; exact Real.one_lt_exp_iff.2 hHpos
-  -- `w`
+
   have hlHpos : 0 < Real.log Pm.H := by linarith
   have hw : Pm.w = 1 / Real.log Pm.H := rfl
   have hw0 : 0 < Pm.w := by rw [hw]; positivity
   have hw1 : Pm.w ≤ 1 := by rw [hw, div_le_one hlHpos]; linarith
   have hwl : Pm.w * Real.log Pm.H = 1 := by rw [hw]; field_simp
-  -- `L`
+
   obtain ⟨hL1, hL2⟩ := L_window hg CXmax hCX hT1 (by linarith) hw1 hw0
   have hL2' : Pm.L ≤ (2 / 3) * Pm.H + Real.log Pm.H / 3 + Real.log (Real.log Pm.H) + cLc CXmax := hL2
   clear hL2
@@ -94,15 +92,15 @@ theorem pfacts {d : ℕ} (hg : GoodFacts Pm d) (eps₀ CXmax : ℝ) (hCX : Pm.CX
     linarith
   have hLpos : 0 < Pm.L := by linarith
   have hL1' : 1 ≤ Pm.L := by linarith
-  -- `K`
+
   obtain ⟨hK1, hK2⟩ := K_bounds hT1 hTH hL1' hLle
   have hKpos : 0 < Pm.K := lt_of_lt_of_le (by positivity) hK1
-  -- `E`
+
   obtain ⟨hE0, hE1⟩ := E_bounds hLpos.le hw1 hw0.le
   have hE1' : Pm.E ≤ 2 * Real.exp (0.06 * Pm.H) * (Pm.H + 1) := by
     calc Pm.E ≤ 2 * Real.exp (0.06 * Pm.L) * (Pm.L + 1) := hE1
       _ ≤ 2 * Real.exp (0.06 * Pm.H) * (Pm.H + 1) := by gcongr
-  -- `D`
+
   have hD : Pm.D = Pm.K * Pm.L := rfl
   have hDpos : 0 < Pm.D := by rw [hD]; positivity
   have hEH : Pm.E * Pm.H ≤ Pm.D := by
@@ -118,7 +116,7 @@ theorem pfacts {d : ℕ} (hg : GoodFacts Pm d) (eps₀ CXmax : ℝ) (hCX : Pm.CX
       have := mul_le_mul_of_nonneg_left hL1' hKpos.le
       linarith
     linarith
-  -- `n`
+
   have hTD := T_div (Pm := Pm) hT0 hLpos
   have hEleD : Pm.E ≤ Pm.D := by
     have : Pm.E ≤ Pm.E * Pm.H := by
@@ -130,7 +128,7 @@ theorem pfacts {d : ℕ} (hg : GoodFacts Pm d) (eps₀ CXmax : ℝ) (hCX : Pm.CX
   have hn2' : (Pm.c.n : ℝ) ≤ xstar ^ 3 * Pm.K ^ 2 * (1 + 1 / Pm.H) :=
     n_upper_aux Pm.T Pm.D Pm.E Pm.H Pm.c.n (xstar ^ 3 * Pm.K ^ 2) (by linarith) hDpos hE0 hEH hn2 hTD
       (by have := xstar_pos; positivity)
-  -- `λ`
+
   have hB : Pm.K * xstar = (Pm.T / Pm.L) ^ ((1 : ℝ) / 3) := by
     unfold PX.K PX.B0; field_simp [xstar_pos.ne']
   have hlogK : Real.log Pm.K = (Pm.H - Real.log Pm.L) / 3 - Real.log xstar := by

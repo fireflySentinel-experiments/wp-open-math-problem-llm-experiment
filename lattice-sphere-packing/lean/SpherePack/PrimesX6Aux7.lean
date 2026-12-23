@@ -1,8 +1,8 @@
-import SpherePack.PrimesX6Aux6
+module
 
-/-!
-# Proposition 8.1: `F_n ≤ (3+λ) n + π K²/(16(2-λ)) + C n/L`.
--/
+public import SpherePack.PrimesX6Aux6
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -11,7 +11,6 @@ namespace X
 namespace PrimesX6Aux
 namespace PXc
 
-/-- the conditions used for Proposition 8.1: Lemma 7.3 and a few sizes -/
 structure NumHyp (Pm : PX) (eps₀ : ℝ) : Prop where
   hr : Pm.RecHyp
   hL : 10 ^ 10 ≤ Pm.L
@@ -42,7 +41,6 @@ lemma NumHyp.hLL (h : NumHyp Pm eps₀) : Pm.L ^ 3 ≤ Pm.c.n := by
   have := hr.nK2
   linarith
 
-/-- `L ∑ s_l ε_l ≤ (2000 + 27 log(4/ε₀)) n` -/
 lemma NumHyp.sum_eps_le' (h : NumHyp Pm eps₀) :
     Pm.L * ∑ l ∈ Ioc Pm.bstar Pm.c.n, (sS Pm l : ℝ) * epsL Pm l ≤
       (2000 + 27 * Real.log (4 / eps₀)) * Pm.c.n := by
@@ -147,7 +145,6 @@ lemma NumHyp.sum_eps_le' (h : NumHyp Pm eps₀) :
       2000 * Pm.c.n + 27 * (Real.log (4 / eps₀) * Pm.c.n) := by ring
   linarith
 
-/-- Proposition 8.1: `F_n ≤ (3+λ) n + π K²/(16(2-λ)) + C n/L` -/
 theorem NumHyp.F_n_final (h : NumHyp Pm eps₀) :
     Pm.F Pm.c.n ≤ (3 + Pm.lam) * Pm.c.n + π * Pm.K ^ 2 / (16 * (2 - Pm.lam)) +
       (100000 + 16 * Real.log (4 / eps₀)) * Pm.c.n / Pm.L := by

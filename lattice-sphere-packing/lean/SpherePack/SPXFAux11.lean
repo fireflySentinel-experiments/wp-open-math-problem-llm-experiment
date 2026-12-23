@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux10
+module
 
-/-!
-# The pieces partition the lines of each copy
--/
+public import SpherePack.SPXFAux10
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -15,12 +15,12 @@ open SPReg
 
 variable (p k : ℕ) [hp : Fact p.Prime] (l u nt s : ℕ) [NeZero u] (η : ℝ)
 
-/-- the parameter conditions of Proposition 5.3 (and of the case `l = 1`) -/
 def GoodL : Prop := 1 ≤ u ∧ 2 ≤ k ∧
-  ((l = 1 ∧ nt = u ∧ s = k) ∨ (l ≠ 1 ∧ 2 ≤ s ∧ 2 * s ≤ k ∧ u ≤ nt ∧ hcp p k l nt s ≤ u))
+  ((l = 1 ∧ nt = u ∧ s = k) ∨ (l ≠ 1 ∧ 2 ≤ s ∧ 2 * s ≤ k ∧ hcp p k l nt s ≤ u))
 
 variable {p k l u nt s η}
 
+omit hp [NeZero u] in
 lemma GoodL.hsk (h : GoodL p k l u nt s) : s ≤ k := by
   rcases h with ⟨_, _, ⟨_, _, rfl⟩ | ⟨_, _, h2, _⟩⟩ <;> omega
 
@@ -28,26 +28,26 @@ lemma topV_Jgraph (hsk : s ≤ k) (φ : (Fin s → ZMod p) →ₗ[ZMod p] (Fin (
     (y : Fin s → ZMod p) : topV p k s (Jgraph p k s φ y) = y := by
   funext i
   have hi : (i : ℕ) < s := i.2
-  simp only [topV, dif_pos (show (i : ℕ) < k by omega), Jgraph_apply, dif_pos hi]
+  simp only [topV, dite_eq_left (show (i : ℕ) < k by omega), Jgraph_apply, dite_eq_left hi]
 
 lemma botV_Jgraph (φ : (Fin s → ZMod p) →ₗ[ZMod p] (Fin (k - s) → ZMod p))
     (y : Fin s → ZMod p) : botV p k s (Jgraph p k s φ y) = φ y := by
   funext j
   have hj : (j : ℕ) < k - s := j.2
-  simp only [botV, dif_pos (show s + (j : ℕ) < k by omega), Jgraph_apply,
-    dif_neg (show ¬ (s + (j : ℕ) < s) by omega)]
+  simp only [botV, dite_eq_left (show s + (j : ℕ) < k by omega), Jgraph_apply,
+    dite_eq_right (show ¬ (s + (j : ℕ) < s) by omega)]
   exact congrArg (φ y) (Fin.ext (by simp))
 
 lemma topV_Jvert (hsk : s ≤ k) (z : Fin (k - s) → ZMod p) : topV p k s (Jvert p k s z) = 0 := by
   funext i
   have hi : (i : ℕ) < s := i.2
-  simp only [topV, dif_pos (show (i : ℕ) < k by omega), Jvert_apply, dif_pos hi, Pi.zero_apply]
+  simp only [topV, dite_eq_left (show (i : ℕ) < k by omega), Jvert_apply, dite_eq_left hi, Pi.zero_apply]
 
 lemma botV_Jvert (z : Fin (k - s) → ZMod p) : botV p k s (Jvert p k s z) = z := by
   funext j
   have hj : (j : ℕ) < k - s := j.2
-  simp only [botV, dif_pos (show s + (j : ℕ) < k by omega), Jvert_apply,
-    dif_neg (show ¬ (s + (j : ℕ) < s) by omega)]
+  simp only [botV, dite_eq_left (show s + (j : ℕ) < k by omega), Jvert_apply,
+    dite_eq_right (show ¬ (s + (j : ℕ) < s) by omega)]
   exact congrArg z (Fin.ext (by simp))
 
 lemma Jlin_injective (hsk : s ≤ k) (pc : PL p k s) : Function.Injective (Jlin p k s pc) := by
@@ -75,7 +75,7 @@ lemma gIdx_Jgraph (h1 : s ≤ k - s) (h2 : 1 ≤ k - s) (hsk : s ≤ k) (c : Fin
     refine ⟨c, ?_, ?_⟩
     · rw [topV_Jgraph hsk]; exact hy
     · rw [botV_Jgraph, topV_Jgraph hsk]
-  simp only [gIdx, dif_pos hex]
+  simp only [gIdx, dite_eq_left hex]
   congr 1
   obtain ⟨_, hb⟩ := Classical.choose_spec hex
   generalize Classical.choose hex = c₀ at hb ⊢
@@ -90,16 +90,17 @@ lemma gIdx_Jgraph (h1 : s ≤ k - s) (h2 : 1 ≤ k - s) (hsk : s ≤ k) (c : Fin
 lemma gIdx_Jvert (hsk : s ≤ k) {z : Fin (k - s) → ZMod p} (hcan : IsCanonical (Jvert p k s z)) :
     gIdx p k s ⟨_, hcan⟩ = none := by
   simp only [gIdx]
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨c, hc, _⟩
   exact hc (topV_Jvert hsk z)
 
+omit [NeZero u] in
 lemma lab_JL (h : GoodL p k l u nt s) {κ : Fin u} {pc : PL p k s} (hv : valid p k l u nt s κ pc)
     (ℓ' : Line p (vdim p k s pc)) : lab p k l u nt s κ (JL p k s h.hsk pc ℓ') = pc := by
   unfold valid at hv
   unfold lab
   split_ifs at hv ⊢ with hsplit
-  · -- split copy: l ≠ 1
+  ·
     have hl : l ≠ 1 := by
       intro hl1; simp [hcp, hl1] at hsplit
     obtain ⟨_, _, ⟨hl1, _⟩ | ⟨_, hs2, h2s, _⟩⟩ := h
@@ -120,12 +121,12 @@ lemma topV_canonical {w : Fin k → ZMod p} (hw : IsCanonical w) (hsk : s ≤ k)
     apply ht
     funext j
     have hj : (j : ℕ) < s := j.2
-    simp only [topV, dif_pos (show (j : ℕ) < k by omega), Pi.zero_apply]
+    simp only [topV, dite_eq_left (show (j : ℕ) < k by omega), Pi.zero_apply]
     exact hi0 _ (by rw [Fin.lt_def]; simp; omega)
   refine ⟨⟨i, his⟩, ?_, fun j hj => ?_⟩
-  · simp only [topV, dif_pos i.2]; exact hi1
+  · simp only [topV, dite_eq_left i.2]; exact hi1
   · rw [Fin.lt_def] at hj
-    simp only [topV, dif_pos (show (j : ℕ) < k by omega)]
+    simp only [topV, dite_eq_left (show (j : ℕ) < k by omega)]
     exact hi0 _ (by rw [Fin.lt_def]; simpa using hj)
 
 lemma botV_canonical {w : Fin k → ZMod p} (hw : IsCanonical w) (hsk : s ≤ k) (ht : topV p k s w = 0) :
@@ -134,37 +135,37 @@ lemma botV_canonical {w : Fin k → ZMod p} (hw : IsCanonical w) (hsk : s ≤ k)
   have his : s ≤ (i : ℕ) := by
     by_contra hcon
     have := congrFun ht ⟨i, by omega⟩
-    simp only [topV, dif_pos i.2, Pi.zero_apply] at this
+    simp only [topV, dite_eq_left i.2, Pi.zero_apply] at this
     rw [show (⟨(i : ℕ), _⟩ : Fin k) = i from rfl] at this
     rw [this] at hi1; simp at hi1
   refine ⟨⟨i - s, by have := i.2; omega⟩, ?_, fun j hj => ?_⟩
-  · simp only [botV, dif_pos (show s + ((i : ℕ) - s) < k by have := i.2; omega)]
+  · simp only [botV, dite_eq_left (show s + ((i : ℕ) - s) < k by have := i.2; omega)]
     convert hi1 using 2; ext; simp; omega
   · rw [Fin.lt_def] at hj
     simp only at hj
-    simp only [botV, dif_pos (show s + (j : ℕ) < k by have := i.2; omega)]
+    simp only [botV, dite_eq_left (show s + (j : ℕ) < k by have := i.2; omega)]
     exact hi0 _ (by rw [Fin.lt_def]; simp; omega)
 
-lemma Jvert_botV {w : Fin k → ZMod p} (hsk : s ≤ k) (ht : topV p k s w = 0) :
+lemma Jvert_botV {w : Fin k → ZMod p} (_hsk : s ≤ k) (ht : topV p k s w = 0) :
     Jvert p k s (botV p k s w) = w := by
   funext i
   rw [Jvert_apply]
   split_ifs with h
   · have := congrFun ht ⟨i, h⟩
-    simp only [topV, dif_pos i.2, Pi.zero_apply] at this
+    simp only [topV, dite_eq_left i.2, Pi.zero_apply] at this
     exact this.symm
-  · simp only [botV, dif_pos (show s + ((i : ℕ) - s) < k by have := i.2; omega)]
+  · simp only [botV, dite_eq_left (show s + ((i : ℕ) - s) < k by have := i.2; omega)]
     congr 1; ext; simp; omega
 
-lemma Jgraph_topV {w : Fin k → ZMod p} (hsk : s ≤ k)
+lemma Jgraph_topV {w : Fin k → ZMod p} (_hsk : s ≤ k)
     (φ : (Fin s → ZMod p) →ₗ[ZMod p] (Fin (k - s) → ZMod p)) (hb : botV p k s w = φ (topV p k s w)) :
     Jgraph p k s φ (topV p k s w) = w := by
   funext i
   rw [Jgraph_apply]
   split_ifs with h
-  · simp only [topV, dif_pos i.2]
+  · simp only [topV, dite_eq_left i.2]
   · rw [← hb]
-    simp only [botV, dif_pos (show s + ((i : ℕ) - s) < k by have := i.2; omega)]
+    simp only [botV, dite_eq_left (show s + ((i : ℕ) - s) < k by have := i.2; omega)]
     congr 1; ext; simp; omega
 
 lemma exists_c (h1 : s ≤ k - s) (h2 : 1 ≤ k - s) {y : Fin s → ZMod p} (hy : y ≠ 0)
@@ -181,10 +182,11 @@ lemma exists_c (h1 : s ≤ k - s) (h2 : 1 ≤ k - s) {y : Fin s → ZMod p} (hy 
       (β := Fin (k - s) → ZMod p)]
     · exact hinj
     · refine Fintype.equivOfCardEq ?_
-      simp [Fintype.card_fun, ZMod.card]
+      simp [ZMod.card]
   obtain ⟨c, hc⟩ := hsurj z
   exact ⟨c, hc.symm⟩
 
+omit [NeZero u] in
 lemma exists_JL (h : GoodL p k l u nt s) (κ : Fin u) (ℓ : Line p k) :
     ∃ pc, lab p k l u nt s κ ℓ = pc ∧ valid p k l u nt s κ pc ∧
       ∃ ℓ' : Line p (vdim p k s pc), JL p k s h.hsk pc ℓ' = ℓ := by
@@ -196,7 +198,7 @@ lemma exists_JL (h : GoodL p k l u nt s) (κ : Fin u) (ℓ : Line p k) :
     · exact absurd hl1 hl
     by_cases ht : topV p k s ℓ.1 = 0
     · have hg : gIdx p k s ℓ = none := by
-        simp only [gIdx]; rw [dif_neg]; rintro ⟨c, hc, _⟩; exact hc ht
+        simp only [gIdx]; rw [dite_eq_right]; rintro ⟨c, hc, _⟩; exact hc ht
       refine ⟨some none, by simp [lab, hsplit, hg], by simp [valid, hsplit], ?_⟩
       exact ⟨⟨botV p k s ℓ.1, botV_canonical ℓ.2 hsk ht⟩, Subtype.ext (Jvert_botV hsk ht)⟩
     · obtain ⟨c, hc⟩ := exists_c (p := p) (k := k) (s := s) (by omega) (by omega) ht (botV p k s ℓ.1)

@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux15
+module
 
-/-!
-# Decomposition of a fibre section into pieces
--/
+public import SpherePack.SPXFAux15
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -15,11 +15,9 @@ open SPReg
 
 variable {p k l u nt s : ℕ} [hp : Fact p.Prime] [NeZero u] {η : ℝ}
 
-/-- removing the metric -/
 def unsc (l s : ℕ) (η : ℝ) (z : SPX.FibE p k u nt) : SPX.FibE p k u nt :=
   WithLp.toLp 2 (fun y => z y / fibScale' p k l u nt s η y)
 
-/-- the model function of a piece -/
 def Gdec (l s : ℕ) (η : ℝ) (hsk : s ≤ k) (σ : Fin u × PL p k s) (z : SPX.FibE p k u nt) : RE p (vdim p k s σ.2) :=
   WithLp.toLp 2 (synth (triv p k l u nt s σ.1 σ.2 (unsc l s η z))
     (fun ℓ' t => unsc l s η z (Sum.inl (JL p k s hsk σ.2 ℓ', σ.1, t))))
@@ -67,7 +65,7 @@ lemma Gdec_mem (hsk : s ≤ k) {𝓛 : Finset (Line p k)} {e : Bool} {z : SPX.Fi
   · rw [coefL_Gdec hsk hz, unsc_apply, hz.2.1 _ (by simpa using hℓ') _ _, zero_div]
 
 open Classical in
-/-- the decomposition `z = ∑_σ Φ_σ (G_σ z)` -/
+
 theorem decomp (h : GoodL p k l u nt s) {𝓛 : Finset (Line p k)} {e : Bool} {z : SPX.FibE p k u nt}
     (hz : z ∈ SPX.fibSec p k u nt 𝓛 e) :
     z = ∑ σ ∈ univ.filter (fun σ : Fin u × PL p k s => valid p k l u nt s σ.1 σ.2),
@@ -91,18 +89,17 @@ theorem decomp (h : GoodL p k l u nt s) {𝓛 : Finset (Line p k)} {e : Bool} {z
       rw [mem_filter] at hσ
       apply PhiL_inl_zero h hσ.2 _ _ t
       by_contra hc
-      push_neg at hc
+      push Not at hc
       exact hne (Prod.ext hc.1.symm (hc.2.symm.trans hlab))
     · intro hn; exact absurd (by simp [hv₀]) hn
   · rw [Finset.sum_eq_single (attach p k l u nt s m)]
-    · rw [PhiL_inr, if_pos rfl, meanF_Gdec h.hsk hz, triv_eq_of_attach h, unsc_apply]
+    · rw [PhiL_inr, ite_eq_left rfl, meanF_Gdec h.hsk hz, triv_eq_of_attach h, unsc_apply]
       simp only [fibScale']
       field_simp [(sTriv_pos (p := p) (k := k) (l := l) (η := η) (s := s) (attach p k l u nt s m).2).ne']
     · intro σ _ hne
-      rw [PhiL_inr, if_neg (fun h' => hne h'.symm)]
+      rw [PhiL_inr, ite_eq_right (fun h' => hne h'.symm)]
     · intro hn; exact absurd (by simp [attach_valid h m]) hn
 
-/-- lattice points give integer model functions -/
 lemma Gdec_int (h : GoodL p k l u nt s) {z : SPX.FibE p k u nt}
     (hz : z ∈ SPX.scaled p k u nt (fibLatQ' p k l u nt s) (fibScale' p k l u nt s η))
     {σ : Fin u × PL p k s} (hσ : valid p k l u nt s σ.1 σ.2) :

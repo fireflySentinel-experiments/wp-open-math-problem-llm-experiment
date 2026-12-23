@@ -1,28 +1,38 @@
-import Mathlib
+module
 
-/-!
-# Lattice packings and the lattice packing density `Δ_d^L`
+public import Mathlib
 
-The definitions have the same text, in the same order, as in `SpherePack/Packing.lean`.
--/
+@[expose] public section
 
-open MeasureTheory Module Real Metric
+open MeasureTheory Module Real Metric Filter
 noncomputable section
 namespace SpherePack
 
-/-- A lattice packing in `ℝ^d`: a full-rank lattice all of whose non-zero vectors have norm `≥ 1`
-(balls of radius `1/2` centred at the lattice points are disjoint). -/
-structure LatticePacking (d : ℕ) where
+structure BallPacking (d : ℕ) where
+  r : ℝ
+  r_pos : 0 < r
+  centers : Set (EuclideanSpace ℝ (Fin d))
+  sep : ∀ x ∈ centers, ∀ y ∈ centers, x ≠ y → 2 * r ≤ dist x y
+
+def BallPacking.density {d : ℕ} (P : BallPacking d) : ENNReal :=
+  limsup (fun R : ℝ => volume ((⋃ x ∈ P.centers, ball x P.r) ∩ ball (0 : EuclideanSpace ℝ (Fin d)) R) /
+    volume (ball (0 : EuclideanSpace ℝ (Fin d)) R)) atTop
+
+def packingDensity (d : ℕ) : ENNReal := ⨆ P : BallPacking d, P.density
+
+structure FullRankLattice (d : ℕ) where
   L : Submodule ℤ (EuclideanSpace ℝ (Fin d))
   [discrete : DiscreteTopology L]
   [isLattice : IsZLattice ℝ L]
-  sep : ∀ v ∈ L, v ≠ 0 → 1 ≤ ‖v‖
 
-/-- density `vol(B(1/2)) / covol(L)` -/
-def LatticePacking.density {d : ℕ} (P : LatticePacking d) : ℝ :=
-  (volume (ball (0 : EuclideanSpace ℝ (Fin d)) (1 / 2))).toReal / ZLattice.covolume P.L
+def FullRankLattice.lambda1 {d : ℕ} (P : FullRankLattice d) : ℝ :=
+  sInf {t : ℝ | ∃ v ∈ P.L, v ≠ 0 ∧ t = ‖v‖}
 
-/-- `Δ_d^L`, the supremum of lattice packing densities -/
-def latticeDensity (d : ℕ) : ℝ := ⨆ P : LatticePacking d, P.density
+def unitBallVolume (d : ℕ) : ℝ := (volume (ball (0 : EuclideanSpace ℝ (Fin d)) 1)).toReal
+
+def FullRankLattice.ratio {d : ℕ} (P : FullRankLattice d) : ℝ :=
+  unitBallVolume d * P.lambda1 ^ d / ZLattice.covolume P.L
+
+def latticeDensity (d : ℕ) : ℝ := (⨆ P : FullRankLattice d, P.ratio) / 2 ^ d
 
 end SpherePack

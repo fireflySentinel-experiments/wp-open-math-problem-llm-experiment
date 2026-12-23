@@ -1,27 +1,23 @@
-import SpherePack.Defs
+module
 
-/-!
-# Lattice packings and the lattice packing density `Δ_d^L`
--/
+public import SpherePack.Defs
+
+@[expose] public section
 
 open MeasureTheory Module Real Metric
 noncomputable section
 namespace SpherePack
 
-/-- A lattice packing in `ℝ^d`: a full-rank lattice all of whose non-zero vectors have norm `≥ 1`
-(balls of radius `1/2` centred at the lattice points are disjoint). -/
 structure LatticePacking (d : ℕ) where
   L : Submodule ℤ (EuclideanSpace ℝ (Fin d))
   [discrete : DiscreteTopology L]
   [isLattice : IsZLattice ℝ L]
   sep : ∀ v ∈ L, v ≠ 0 → 1 ≤ ‖v‖
 
-/-- density `vol(B(1/2)) / covol(L)` -/
 def LatticePacking.density {d : ℕ} (P : LatticePacking d) : ℝ :=
   (volume (ball (0 : EuclideanSpace ℝ (Fin d)) (1 / 2))).toReal / ZLattice.covolume P.L
 
-/-- `Δ_d^L`, the supremum of lattice packing densities -/
-def latticeDensity (d : ℕ) : ℝ := ⨆ P : LatticePacking d, P.density
+def normLatticeDensity (d : ℕ) : ℝ := ⨆ P : LatticePacking d, P.density
 
 lemma density_le_one {d : ℕ} (P : LatticePacking d) : P.density ≤ 1 := by
   have := P.discrete
@@ -57,10 +53,9 @@ lemma density_le_one {d : ℕ} (P : LatticePacking d) : P.density ≤ 1 := by
   rw [mem_ball_zero_iff] at hu hw
   linarith
 
-lemma latticeDensity_bddAbove (d : ℕ) : BddAbove (Set.range (fun P : LatticePacking d => P.density)) :=
+lemma normLatticeDensity_bddAbove (d : ℕ) : BddAbove (Set.range (fun P : LatticePacking d => P.density)) :=
   ⟨1, by rintro _ ⟨P, rfl⟩; exact density_le_one P⟩
 
-/-- Transport a lattice with minimum `≥ 1` in a `d`-dimensional inner product space to `ℝ^d`. -/
 lemma exists_packing_of_lattice {d : ℕ} {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] (hfin : finrank ℝ V = d)
     (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L]

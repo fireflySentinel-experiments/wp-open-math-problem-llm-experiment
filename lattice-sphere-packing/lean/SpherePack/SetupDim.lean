@@ -1,17 +1,10 @@
-import Mathlib
+module
 
-/-!
-# Dimension of the space of functions on `∏_j ZMod (q j)` that are sum-zero in the variables `j`
-with `¬ T j` and independent of the variables `j` with `T j`
+public import Mathlib
 
-The dimension is `∏_{¬ T j} (q j - 1)`. Proof: the matrix `K(t, t') = ∏_j κ_j(t_j, t'_j)` with
-`κ_j(x, y) = 1/q` (if `T j`) or `[x = y] - 1/q` (if `¬ T j`) is a projection onto the space, so
-the dimension is its trace `∏_j ∑_x κ_j(x, x)`.
--/
+@[expose] public section
 
 open Module Finset Matrix
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack
@@ -20,11 +13,8 @@ namespace Dim
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (q : ι → ℕ) [∀ j, NeZero (q j)]
   (T : ι → Prop) [DecidablePred T]
 
-/-- points -/
 abbrev P := (j : ι) → ZMod (q j)
 
-/-- functions that are sum-zero in each variable `j` with `¬ T j` and independent of each
-variable `j` with `T j` -/
 def W : Submodule ℝ (P q → ℝ) where
   carrier := {f | ∀ (t : P q) (j : ι),
     (¬ T j → ∑ s : ZMod (q j), f (Function.update t j s) = 0) ∧
@@ -43,33 +33,35 @@ def W : Submodule ℝ (P q → ℝ) where
     · simp only [Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum, (hf t j).1 h, mul_zero]
     · simp only [Pi.smul_apply, smul_eq_mul, (hf t j).2 h s]
 
-/-- the one-variable kernel -/
 def kap (j : ι) (x y : ZMod (q j)) : ℝ :=
   if T j then 1 / (q j : ℝ) else (if x = y then 1 else 0) - 1 / (q j : ℝ)
 
-/-- the kernel of the projection onto `W` -/
 def K : Matrix (P q) (P q) ℝ := fun t t' => ∏ j, kap q T j (t j) (t' j)
 
-/-- the partial kernels: `κ_j` on the variables in `J`, the identity on the others -/
 def KJ (J : Finset ι) (t t' : P q) : ℝ :=
   ∏ j, if j ∈ J then kap q T j (t j) (t' j) else (if t j = t' j then 1 else 0)
 
 variable {q T}
 
+omit [Fintype ι] [DecidableEq ι] in
 lemma q_ne (j : ι) : (q j : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne _)
 
+omit [Fintype ι] [DecidableEq ι] [∀ (j : ι), NeZero (q j)] in
 lemma kap_triv {j : ι} (hT : T j) (x y : ZMod (q j)) : kap q T j x y = 1 / (q j : ℝ) := by
   simp [kap, hT]
 
+omit [Fintype ι] [DecidableEq ι] [∀ (j : ι), NeZero (q j)] in
 lemma kap_nontriv {j : ι} (hT : ¬ T j) (x y : ZMod (q j)) :
     kap q T j x y = (if x = y then 1 else 0) - 1 / (q j : ℝ) := by
   simp [kap, hT]
 
+omit [Fintype ι] [DecidableEq ι] in
 lemma sum_kap_left (j : ι) (hT : ¬ T j) (y : ZMod (q j)) : ∑ x, kap q T j x y = 0 := by
   simp only [kap_nontriv hT]
   rw [Finset.sum_sub_distrib]
   simp [ZMod.card]
 
+omit [Fintype ι] [DecidableEq ι] in
 lemma sum_kap_diag (j : ι) :
     ∑ x, kap q T j x x = if T j then (1 : ℝ) else (q j : ℝ) - 1 := by
   by_cases hT : T j
@@ -78,6 +70,7 @@ lemma sum_kap_diag (j : ι) :
   · simp only [kap_nontriv hT]
     simp [hT, ZMod.card]
 
+omit [Fintype ι] in
 lemma sum_kap_f {f : P q → ℝ} (hf : f ∈ W q T) (t : P q) (j : ι) :
     ∑ y, kap q T j (t j) y * f (Function.update t j y) = f t := by
   by_cases hT : T j
@@ -88,6 +81,7 @@ lemma sum_kap_f {f : P q → ℝ} (hf : f ∈ W q T) (t : P q) (j : ι) :
       mul_zero, sub_zero, ite_mul, one_mul, zero_mul]
     simp [Function.update_eq_self]
 
+omit [∀ (j : ι), NeZero (q j)] in
 lemma K_update (t t' : P q) (j : ι) (s : ZMod (q j)) :
     K q T (Function.update t j s) t' =
       kap q T j s (t' j) * ∏ j' ∈ univ.erase j, kap q T j' (t j') (t' j') := by
@@ -112,6 +106,7 @@ lemma K_mulVec_mem (g : P q → ℝ) : K q T *ᵥ g ∈ W q T := by
     have : K q T t t' = K q T (Function.update t j (t j)) t' := by rw [Function.update_eq_self]
     rw [this, K_update, K_update, kap_triv hT, kap_triv hT]
 
+omit [∀ (j : ι), NeZero (q j)] in
 lemma KJ_empty (t t' : P q) : KJ q T ∅ t t' = if t = t' then 1 else 0 := by
   simp only [KJ, Finset.notMem_empty, ↓reduceIte, Fintype.prod_boole, funext_iff]
 

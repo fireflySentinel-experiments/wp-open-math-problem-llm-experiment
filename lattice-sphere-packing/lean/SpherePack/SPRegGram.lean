@@ -1,10 +1,8 @@
-import Mathlib
+module
 
-/-!
-# Gram determinants: change of basis, orthogonal splitting, Hadamard, frame potential
+public import Mathlib
 
-Generic facts used for the sections of the regular representation (§5).
--/
+@[expose] public section
 
 open Module Matrix Finset
 open scoped InnerProductSpace RealInnerProductSpace
@@ -15,8 +13,7 @@ namespace SPRegGram
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-set_option linter.unusedSectionVars false
-
+omit [FiniteDimensional ℝ F] in
 lemma gram_comb {κ μ : Type*} [Fintype κ] (f : κ → F) (A : Matrix κ μ ℝ) :
     gram ℝ (fun j => ∑ i, A i j • f i) = Aᵀ * gram ℝ f * A := by
   refine Matrix.ext fun j j' => ?_
@@ -25,21 +22,23 @@ lemma gram_comb {κ μ : Type*} [Fintype κ] (f : κ → F) (A : Matrix κ μ �
   simp only [Matrix.mul_apply, Matrix.transpose_apply, gram_apply, Finset.sum_mul]
   refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 
+omit [FiniteDimensional ℝ F] in
 lemma gram_comp_equiv {κ μ : Type*} (v : κ → F) (e : μ ≃ κ) :
     gram ℝ (v ∘ e) = (gram ℝ v).submatrix e e := by
   ext i j
   rfl
 
+omit [FiniteDimensional ℝ F] in
 lemma det_gram_comp_equiv {κ μ : Type*} [Fintype κ] [DecidableEq κ] [Fintype μ] [DecidableEq μ]
     (v : κ → F) (e : μ ≃ κ) : (gram ℝ (v ∘ e)).det = (gram ℝ v).det := by
   rw [gram_comp_equiv, det_submatrix_equiv_self]
 
+omit [FiniteDimensional ℝ F] in
 lemma det_gram_nonneg {κ : Type*} [Fintype κ] [DecidableEq κ] (v : κ → F) :
     0 ≤ (gram ℝ v).det :=
   (posSemidef_gram ℝ v).det_nonneg
 
-/-- splitting off an orthogonal part: if `w j - r j ∈ span v` and `r j ⊥ v`, then
-`det G(v, w) = det G(v) det G(r)` -/
+omit [FiniteDimensional ℝ F] in
 lemma det_gram_sum_elim {κ μ : Type*} [Fintype κ] [DecidableEq κ] [Fintype μ] [DecidableEq μ]
     (v : κ → F) (w r : μ → F) (hw : ∀ j, w j - r j ∈ Submodule.span ℝ (Set.range v))
     (hr : ∀ i j, ⟪v i, r j⟫_ℝ = 0) :
@@ -57,7 +56,6 @@ lemma det_gram_sum_elim {κ μ : Type*} [Fintype κ] [DecidableEq κ] [Fintype �
     det_fromBlocks_zero₂₁]
   simp
 
-/-- the residual of `x` modulo a subspace -/
 def resid (K : Submodule ℝ F) (x : F) : F := x - K.starProjection x
 
 lemma resid_mem_orth (K : Submodule ℝ F) (x : F) : resid K x ∈ Kᗮ :=
@@ -84,15 +82,13 @@ lemma norm_resid_sq_le (K : Submodule ℝ F) (x : F) : ‖resid K x‖ ^ 2 ≤ �
   rw [norm_sq_eq_resid K x]
   nlinarith [sq_nonneg ‖x - resid K x‖]
 
-/-- splitting with the canonical residuals -/
 lemma det_gram_sum_elim_resid {κ μ : Type*} [Fintype κ] [DecidableEq κ] [Fintype μ]
     [DecidableEq μ] (v : κ → F) (w : μ → F) :
     (gram ℝ (Sum.elim v w)).det =
       (gram ℝ v).det * (gram ℝ (fun j => resid (Submodule.span ℝ (Set.range v)) (w j))).det :=
-  det_gram_sum_elim v w _ (fun j => sub_resid_mem _ _)
-    (fun i j => inner_resid _ _ _ (Submodule.subset_span ⟨i, rfl⟩))
+  det_gram_sum_elim v w _ (fun _j => sub_resid_mem _ _)
+    (fun i _j => inner_resid _ _ _ (Submodule.subset_span ⟨i, rfl⟩))
 
-/-- Hadamard's inequality for Gram determinants -/
 theorem hadamard_fin : ∀ (k : ℕ) (v : Fin k → F), (gram ℝ v).det ≤ ∏ i, ‖v i‖ ^ 2
   | 0, v => by simp
   | k + 1, v => by
@@ -109,7 +105,7 @@ theorem hadamard_fin : ∀ (k : ℕ) (v : Fin k → F), (gram ℝ v).det ≤ ∏
     have h1 : (gram ℝ (fun j : Fin 1 => resid K (v (Fin.natAdd k j)))).det =
         ‖resid K (v (Fin.last k))‖ ^ 2 := by
       rw [Matrix.det_unique]
-      simp [gram_apply, real_inner_self_eq_norm_sq]
+      simp [gram_apply]
       rfl
     rw [h1]
     have h2 := norm_resid_sq_le K (v (Fin.last k))
@@ -126,7 +122,6 @@ theorem hadamard {κ : Type*} [Fintype κ] [DecidableEq κ] (v : κ → F) :
   refine (hadamard_fin _ (v ∘ e)).trans (le_of_eq ?_)
   exact Fintype.prod_equiv e _ _ (fun _ => rfl)
 
-/-- frame potential: `(∑ ‖g s‖²)² ≤ dim K · ∑_{s,t} ⟪g s, g t⟫²` for vectors in `K` -/
 theorem frame_potential {σ : Type*} [Fintype σ] (K : Submodule ℝ F) (g : σ → F)
     (hg : ∀ s, g s ∈ K) :
     (∑ s, ‖g s‖ ^ 2) ^ 2 ≤ finrank ℝ K * ∑ s, ∑ t, ⟪g s, g t⟫_ℝ ^ 2 := by
@@ -175,7 +170,6 @@ theorem frame_potential {σ : Type*} [Fintype σ] (K : Submodule ℝ F) (g : σ 
   calc (∑ k, S k k) ^ 2 ≤ (finrank ℝ K : ℝ) * ∑ k, S k k ^ 2 := by exact_mod_cast h4
     _ ≤ _ := mul_le_mul_of_nonneg_left h3 (Nat.cast_nonneg _)
 
-/-- `det(⟪u i, c j⟫)² = det G(u) det G(c)` for two families of `dim F` vectors -/
 theorem det_inner_sq {κ : Type*} [Fintype κ] [DecidableEq κ] (u c : κ → F)
     (hκ : Fintype.card κ = finrank ℝ F) :
     (Matrix.of fun i j => ⟪u i, c j⟫_ℝ).det ^ 2 = (gram ℝ u).det * (gram ℝ c).det := by
@@ -204,7 +198,7 @@ theorem det_inner_sq {κ : Type*} [Fintype κ] [DecidableEq κ] (u c : κ → F)
   simp only [det_mul, det_transpose]
   ring
 
-/-- exchange: if `u x = ∑_{z ∈ T} c z • u z` with `c y ≠ 0`, then `T` can be exchanged at `y` -/
+omit [FiniteDimensional ℝ F] in
 lemma span_exchange {ι : Type*} [DecidableEq ι] (u : ι → F) (T : Finset ι) {x y : ι}
     (hy : y ∈ T) (c : ι → ℝ) (hc : u x = ∑ z ∈ T, c z • u z) (hcy : c y ≠ 0) :
     Submodule.span ℝ (u '' ↑T) ≤ Submodule.span ℝ (u '' ↑(insert x (T.erase y))) := by

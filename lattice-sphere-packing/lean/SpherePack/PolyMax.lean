@@ -1,11 +1,8 @@
-import SpherePack.Potential
-import SpherePack.PotCalc
+module
 
-/-!
-# Lemma 3.1: the maximum principle on a polytope
+public import SpherePack.PotCalc
 
-`Pt t y = erfc (y / (2√t))` and `Ft t y = ∫₀ᵗ Pt u y du` are the functions `φ_t`, `Φ_t` of the paper.
--/
+@[expose] public section
 
 open Real Module
 noncomputable section
@@ -14,8 +11,6 @@ namespace SpherePack
 namespace PolyMaxAux
 
 open MeasureTheory Set Filter Topology PotCalc
-
-/-! ### Continuity of `P_t` and `F_t` -/
 
 lemma pm_continuous_Pt_y (t : ℝ) : Continuous fun y => Pt t y := by
   unfold Pt
@@ -61,8 +56,6 @@ lemma pm_continuous_Ft : Continuous fun p : ℝ × ℝ => Ft p.1 p.2 := by
   calc |Ft t y - Ft t0 y0| ≤ |Ft t y - Ft t0 y| + |Ft t0 y - Ft t0 y0| := abs_sub_le _ _ _
     _ < ε := by linarith
 
-/-! ### The time inequality -/
-
 lemma pm_time {J : Type*} [Fintype J] (y : J → ℝ) (hy : ∀ j, 0 ≤ y j) {t K : ℝ} (ht : 0 < t)
     (hle : ∀ h ∈ Ioo 0 t, ∑ j, (Ft t (y j) - Ft (t - h) (y j)) ≤ K * h) :
     ∑ j, Pt t (y j) ≤ K := by
@@ -81,8 +74,6 @@ lemma pm_time {J : Type*} [Fintype J] (y : J → ℝ) (hy : ∀ j, 0 ≤ y j) {t
     exact ((pm_continuousAt_Pt_t ht (y j)).tendsto.comp hlin).mono_left nhdsWithin_le_nhds
   exact le_of_tendsto htend hev
 
-/-! ### The space inequality along a face -/
-
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
 lemma pm_space {J : Type*} [Fintype J] (a : J → F) (ha : ∀ j, ‖a j‖ = 1) (b : J → ℝ)
@@ -98,7 +89,7 @@ lemma pm_space {J : Type*} [Fintype J] (a : J → F) (ha : ∀ j, ‖a j‖ = 1)
   have hc1 : ∀ j, |c j| ≤ 1 := fun j => by
     have := abs_real_inner_le_norm (a j) e
     rwa [ha j, he, one_mul] at this
-  -- for small `ε > 0` the segment `x ± ε e` stays in the polytope
+
   have hev : ∀ᶠ ε in 𝓝[>] (0:ℝ), 0 < ε ∧ ∀ j, ε * |c j| ≤ y j := by
     suffices hall : ∀ᶠ ε in 𝓝[>] (0:ℝ), ∀ j, ε * |c j| ≤ y j by
       filter_upwards [self_mem_nhdsWithin, hall] with ε hε h
@@ -168,8 +159,6 @@ lemma pm_space {J : Type*} [Fintype J] (a : J → F) (ha : ∀ j, ‖a j‖ = 1)
     exact this.mono_left nhdsWithin_le_nhds
   exact ge_of_tendsto htend hev2
 
-/-! ### Combining the two inequalities -/
-
 lemma pm_combine [FiniteDimensional ℝ F] {J : Type*} [Fintype J] (a : J → F)
     (ha : ∀ j, ‖a j‖ = 1) (y : J → ℝ) {t δ : ℝ} (hδ : 0 < δ)
     (htime : ∑ j, Pt t (y j) ≤ (finrank ℝ F : ℝ) - δ)
@@ -183,7 +172,7 @@ lemma pm_combine [FiniteDimensional ℝ F] {J : Type*} [Fintype J] (a : J → F)
     intro v hv j hj
     have h := congrFun (LinearMap.mem_ker.1 hv) ⟨j, hj⟩
     simpa [L] using h
-  -- dimension count: `dim E + #J ≥ q`
+
   have hrank : finrank ℝ F ≤ finrank ℝ E + Fintype.card J' := by
     have h1 := LinearMap.finrank_range_add_finrank_ker L
     have h2 := Submodule.finrank_le (LinearMap.range L)
@@ -192,7 +181,7 @@ lemma pm_combine [FiniteDimensional ℝ F] {J : Type*} [Fintype J] (a : J → F)
     omega
   have hcardJ : (Fintype.card J' : ℝ) = ∑ j, if y j = 0 then (1:ℝ) else 0 := by
     rw [Finset.sum_boole, Fintype.card_subtype]
-  -- an orthonormal basis of `E`
+
   let B := stdOrthonormalBasis ℝ E
   let v : Fin (finrank ℝ E) → F := fun k => (B k : F)
   have hv : Orthonormal ℝ v := B.orthonormal.comp_linearIsometry E.subtypeₗᵢ
@@ -203,7 +192,7 @@ lemma pm_combine [FiniteDimensional ℝ F] {J : Type*} [Fintype J] (a : J → F)
   rw [Finset.sum_comm] at hsumk
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one,
     ← Finset.sum_mul] at hsumk
-  -- termwise comparison
+
   have hterm : ∀ j, (∑ k, inner ℝ (a j) (v k) ^ 2) * Pt t (y j) + (if y j = 0 then 1 else 0)
       ≤ Pt t (y j) := by
     intro j
@@ -229,14 +218,13 @@ lemma pm_combine [FiniteDimensional ℝ F] {J : Type*} [Fintype J] (a : J → F)
 end PolyMaxAux
 
 open PolyMaxAux in
-/-- Lemma 3.1. Let `C` be a bounded polytope in a Euclidean space of dimension `q`, given by
-inequalities `⟪a j, x⟫ ≤ b j` with `‖a j‖ = 1` and `b j > 0`. For every `s > 0`,
-`max_{x ∈ C} ‖x‖²/2 ≥ q s - ∑ⱼ Φ_s(b j)`. -/
+
 theorem polytope_max {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [FiniteDimensional ℝ F] {J : Type*} [Fintype J] (a : J → F) (ha : ∀ j, ‖a j‖ = 1)
     (b : J → ℝ) (hb : ∀ j, 0 < b j)
     (hbdd : Bornology.IsBounded {x : F | ∀ j, inner ℝ (a j) x ≤ b j}) {s : ℝ} (hs : 0 < s) :
     ∃ x : F, (∀ j, inner ℝ (a j) x ≤ b j) ∧
+      IsMaxOn (fun y : F => ‖y‖ ^ 2 / 2) {y | ∀ j, inner ℝ (a j) y ≤ b j} x ∧
       (finrank ℝ F : ℝ) * s - ∑ j, Ft s (b j) ≤ ‖x‖ ^ 2 / 2 := by
   classical
   set q : ℝ := (finrank ℝ F : ℝ) with hq
@@ -249,8 +237,8 @@ theorem polytope_max {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F
   have h0C : (0:F) ∈ C := fun j => by rw [inner_zero_right]; exact (hb j).le
   obtain ⟨x0, hx0C, hx0max⟩ := hCK.exists_isMaxOn ⟨0, h0C⟩
     ((continuous_norm.pow 2).div_const 2).continuousOn
-  refine ⟨x0, hx0C, ?_⟩
-  -- for every `δ > 0`, the maximum of `U - δ t` over `[0, s] × C` is attained at time zero
+  refine ⟨x0, hx0C, hx0max, ?_⟩
+
   have key : ∀ δ > 0, q * s - ∑ j, Ft s (b j) - δ * s ≤ ‖x0‖ ^ 2 / 2 := by
     intro δ hδ
     set V : ℝ × F → ℝ := fun p =>

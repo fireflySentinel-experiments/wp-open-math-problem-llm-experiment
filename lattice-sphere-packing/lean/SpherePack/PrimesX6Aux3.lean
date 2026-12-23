@@ -1,14 +1,10 @@
-import SpherePack.PrimesX6Aux1
-import SpherePack.PrimesX6Aux2
-import SpherePack.RecX
+module
 
-/-!
-# The back segment of the layer recursion for the actual parameters (Proposition 8.1)
+public import SpherePack.PrimesX6Aux1
+public import SpherePack.PrimesX6Aux2
+public import SpherePack.RecX
 
-From Lemma 7.3 (`RecX`): the recursion (8.1) `l ξ_l = (l-1) ξ_{l-1} + s_l + λ + ε_l` for `b_* < l ≤ n`, the
-hypotheses `BackHyp` (`ξ_l` decreases on the whole back range, `s_l ≥ 2`, `s_l/5 ≤ l(ξ_{l-1} - ξ_l) ≤ 2 s_l`), and
-`F_n ≤ (3+λ) n + (b_* Ψ(ξ_{b_*}) + 2M² + ∑ s_l ε_l)/(2-λ)`, `M = ξ_{b_*}/2 + 1`.
--/
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -18,9 +14,8 @@ namespace PrimesX6Aux
 namespace PXc
 variable {Pm : PX}
 
-/-- `s_l` -/
 def sS (Pm : PX) (l : ℕ) : ℕ := Pm.sB l (Pm.F (l - 1))
-/-- `ε_l = (s_l w + log(4/β_l) + 10)/L` -/
+
 def epsL (Pm : PX) (l : ℕ) : ℝ :=
   (sS Pm l : ℝ) * Pm.w / Pm.L + Real.log (4 / Pm.beta l) / Pm.L + 10 / Pm.L
 
@@ -48,7 +43,6 @@ lemma sS_eq (l : ℕ) (hl : 1 ≤ l) : sS Pm l = ⌈Pm.xiL (l - 1) / 2⌉₊ := 
   congr 2
   rw [Nat.cast_sub hl]; push_cast; ring
 
-/-- (8.1) -/
 lemma rec_back (h : Pm.RecHyp) (l : ℕ) (hlb : Pm.bstar < l) :
     (l : ℝ) * Pm.xiL l = ((l : ℝ) - 1) * Pm.xiL (l - 1) + sS Pm l + Pm.lam + epsL Pm l := by
   have hb2 := rec_bstar_two h
@@ -103,7 +97,6 @@ lemma xi_gt3 (h : Pm.RecHyp) (l : ℕ) (h1 : 1 ≤ l) (hn : l ≤ Pm.c.n) : 3 < 
   have : 0 < 10 / Pm.L := by positivity
   linarith
 
-/-- the facts of Lemma 7.3 on the back range, in the form of `BackHyp` -/
 theorem backHyp (h : Pm.RecHyp) : BackHyp Pm.lam Pm.xiL (epsL Pm) (sS Pm) Pm.bstar Pm.c.n := by
   have hb2 := rec_bstar_two h
   refine ⟨fun l hl _ => sS_eq l (by omega), fun l hl _ => rec_back h l hl,
@@ -113,7 +106,6 @@ theorem backHyp (h : Pm.RecHyp) : BackHyp Pm.lam Pm.xiL (epsL Pm) (sS Pm) Pm.bst
   · exact (h.back l hl hln).2.2.2.2.2.2.1
   · exact (h.back l hl hln).2.2.2.2.2.2.2
 
-/-- (8.2) at `l = n`: `F_n ≤ (3+λ) n + (b_* Ψ(ξ_{b_*}) + 2M² + ∑ s_l ε_l)/(2-λ)` -/
 theorem F_n_le (h : Pm.RecHyp) :
     Pm.F Pm.c.n ≤ (3 + Pm.lam) * Pm.c.n +
       (Pm.bstar * Psi Pm.lam (Pm.xiL Pm.bstar) + 2 * (Pm.xiL Pm.bstar / 2 + 1) ^ 2 +

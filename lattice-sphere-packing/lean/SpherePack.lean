@@ -1,3 +1,6 @@
-import SpherePack.Main
-import SpherePack.General
-import SpherePack.MainX
+module
+
+public import SpherePack.Main
+public import SpherePack.Symmetric
+public import SpherePack.SymMain
+public import SpherePack.ConstrFinal

@@ -1,18 +1,9 @@
-import SpherePack.ParamsX
-import SpherePack.PrimesX6Aux14
-import SpherePack.RecXHyp
+module
 
-/-!
-# §8 of the paper: the layer sum and the final count
+public import SpherePack.PrimesX6Aux14
+public import SpherePack.RecXHyp
 
-Proposition 8.1 `F_n ≤ (3+λ) n + π K²/(16(2-λ)) + O(n/L)` (the piecewise linear `Ψ`, Lemma 7.3 from `RecX`),
-`log(C/u_{[n]}) = F_n L + o(1)`,
-`r₀ ≥ R_n u_{[n]}`, and with `L = (2H + log H)/3 + log log H + O(1)`, `λ = 1/4 - (9/8) log H/H - (3/8) log log H/H + O(1/H)`:
-`r₀² M ≥ d³ exp(-C_* T^{2/3} H^{1/3} (1 - (76/273) log H/H + (32/91) log log H/H + C₂/H))`.
-
-The constant `C_X` of §7 (before Lemma 7.1) is an absolute constant; the window `L = (2H + log H)/3 + log log H + O(1)` needs
-`C_X ≤ C_X^{max}`, which is part of the hypotheses (the constant `C₂` depends on `ε₀` and `C_X^{max}`).
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -34,10 +25,10 @@ theorem final_count' : ∀ eps₀ : ℝ, 0 < eps₀ → ∀ CXmax : ℝ, 1 ≤ C
   refine ⟨cLc CXmax / 2 + 7 + 2 * CF eps₀, max (⌈Real.exp (Real.exp H₁)⌉₊ + 1) d₁, ?_⟩
   intro d hd' Pm hGood heps hCXle
   have hd : ⌈Real.exp (Real.exp H₁)⌉₊ + 1 ≤ d := le_trans (le_max_left _ _) hd'
-  -- Lemma 7.3
+
   have hr : Pm.RecHyp := hd₁ d (le_trans (le_max_right _ _) hd') Pm hGood heps hCXle
   have hg := goodFacts hGood
-  -- `H ≥ H₀`
+
   have hHge : H₀ ≤ Pm.H := by
     have hd' : Real.exp (Real.exp H₁) < d := by
       exact Nat.lt_of_ceil_lt (show ⌈Real.exp (Real.exp H₁)⌉₊ < d by omega)
@@ -63,12 +54,12 @@ theorem final_count' : ∀ eps₀ : ℝ, 0 < eps₀ → ∀ CXmax : ℝ, 1 ≤ C
     have : 0 ≤ Real.log (4 / eps₀) := by
       apply Real.log_nonneg; rw [le_div_iff₀ heps₀]; have := hg.heps1; linarith
     linarith
-  -- the final real inequality
+
   have hfr := final_real Pm.H Pm.T Pm.L Pm.lam Pm.K Pm.c.n Pm.D (CF eps₀) (cLc CXmax) hHB.hF hp.hT0
     hLpos hKpos hp.hL1 hp.hL2 hp.hlam1 hp.hlam2 hp.hB hp.hn2 hn0 hCF0 hsm
   have hCnat : 0 < Pm.Cb Pm.c.n le_rfl := by exact_mod_cast hCpos
   have hX0 : 0 ≤ Real.exp (-Pm.F Pm.c.n * Pm.L) * ∏ j, Pm.Aj j := by linarith
-  -- notation
+
   set X := Real.exp (-Pm.F Pm.c.n * Pm.L) * ∏ j, Pm.Aj j with hX
   set C := (Pm.Cb Pm.c.n le_rfl : ℝ) with hC
   have hApos : 0 < ∏ j, Pm.Aj j :=
@@ -80,7 +71,7 @@ theorem final_count' : ∀ eps₀ : ℝ, 0 < eps₀ → ∀ CXmax : ℝ, 1 ≤ C
     exact_mod_cast this
   have hdpos : (0 : ℝ) < d := by linarith
   have hd : (d : ℝ) = Real.exp Pm.T := by rw [hg.hT, Real.exp_log hdpos]
-  -- `R_n ≥ d/(2 C)`
+
   have hR : (d : ℝ) / (2 * C) ≤ Pm.R Pm.c.n := by
     rw [hg.hR]
     have h1 := Nat.div_add_mod d (Pm.Cb Pm.c.n le_rfl)
@@ -91,7 +82,7 @@ theorem final_count' : ∀ eps₀ : ℝ, 0 < eps₀ → ∀ CXmax : ℝ, 1 ≤ C
     rw [div_le_iff₀ (by positivity)]
     have : (d : ℝ) - C ≤ C * ((d / Pm.Cb Pm.c.n le_rfl : ℕ) : ℝ) := by linarith
     nlinarith
-  -- `u_{[n]} ≥ U X/2`
+
   have hu : (Pm.U : ℝ) * X / 2 ≤ Pm.u Finset.univ := by
     rw [u_univ Pm hn2]
     push_cast
@@ -99,7 +90,7 @@ theorem final_count' : ∀ eps₀ : ℝ, 0 < eps₀ → ∀ CXmax : ℝ, 1 ≤ C
     have : X / 2 ≤ (⌊X⌋₊ : ℝ) := by linarith
     rw [mul_div_assoc]
     exact mul_le_mul_of_nonneg_left this hUpos.le
-  -- `r₀ ≥ d e^{-F_n L}/(4(2n+4))`
+
   have hr : (d : ℝ) * Real.exp (-Pm.F Pm.c.n * Pm.L) / (4 * (2 * Pm.c.n + 4)) ≤ Pm.mult Pm.c.allTriv := by
     have hm := mult_allTriv_ge Pm hg.hn
     have hR0 : (0 : ℝ) ≤ d / (2 * C) := by positivity
@@ -111,14 +102,14 @@ theorem final_count' : ∀ eps₀ : ℝ, 0 < eps₀ → ∀ CXmax : ℝ, 1 ≤ C
       _ ≤ (Pm.R Pm.c.n : ℝ) * Pm.u Finset.univ := by
           apply mul_le_mul hR hu (by positivity) (Nat.cast_nonneg _)
       _ ≤ Pm.mult Pm.c.allTriv := hm
-  -- `M ≥ e^{T - 11 D}`
+
   have hM : Real.exp (Pm.T - 11 * Pm.D) ≤ Pm.c.M := by
     have hMpos : (0 : ℝ) < Pm.c.M := by
       unfold Config.M; push_cast
       apply Finset.prod_pos; intro j _; have := (Pm.c.prime j).pos; positivity
     rw [← Real.exp_log hMpos, log_M]
     exact Real.exp_le_exp.2 hg.hsum1
-  -- `log (16 (2n+4)²) ≤ 4 H`
+
   have hlog : Real.log (16 * (2 * Pm.c.n + 4) ^ 2) ≤ 4 * Pm.H := by
     have h1 : 2 * (Pm.c.n : ℝ) + 4 ≤ 6 * Real.exp Pm.H := by
       have : Real.exp (2 * Pm.H / 3) ≤ Real.exp Pm.H := Real.exp_le_exp.2 (by linarith)
@@ -137,7 +128,7 @@ theorem final_count' : ∀ eps₀ : ℝ, 0 < eps₀ → ∀ CXmax : ℝ, 1 ≤ C
     calc Real.log (16 * (2 * Pm.c.n + 4) ^ 2) ≤ Real.log (576 * Real.exp (2 * Pm.H)) :=
           Real.log_le_log (by positivity) h2
       _ ≤ 4 * Pm.H := by rw [h3]; linarith
-  -- assemble
+
   have hr0 : 0 ≤ (d : ℝ) * Real.exp (-Pm.F Pm.c.n * Pm.L) / (4 * (2 * Pm.c.n + 4)) := by positivity
   have hsq : ((d : ℝ) * Real.exp (-Pm.F Pm.c.n * Pm.L) / (4 * (2 * Pm.c.n + 4))) ^ 2 ≤
       (Pm.mult Pm.c.allTriv : ℝ) ^ 2 := pow_le_pow_left₀ hr0 hr 2

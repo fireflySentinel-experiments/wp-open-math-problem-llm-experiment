@@ -1,12 +1,10 @@
-import SpherePack.DigitAuxUnit
+module
 
-/-!
-# Carries: Y_i^p = c_i Y_{i+1} with p | c_i, and the valuation of J(u, w)
--/
+public import SpherePack.DigitAuxUnit
+
+@[expose] public section
 
 open Finset
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack
@@ -33,6 +31,7 @@ lemma E_vr (n : ℕ) (hn : 1 ≤ n) : E p k (vr (p := p) (k := k) n) = E p k n :
   | zero => simp
   | succ q ih => rw [Nat.succ_mul, ← add_assoc, E_add_period, ih]
 
+omit hp in
 lemma vr_eq_of_dvd (n m : ℕ) (hn : 1 ≤ n) (hm : 1 ≤ m) (h : ((p ^ k - 1 : ℕ) : ℤ) ∣ (n : ℤ) - m) :
     vr (p := p) (k := k) n = vr (p := p) (k := k) m := by
   apply eq_of_dvd_Icc _ _ (vr_mem n) (vr_mem m)
@@ -42,16 +41,12 @@ lemma vr_eq_of_dvd (n m : ℕ) (hn : 1 ≤ n) (hm : 1 ≤ m) (h : ((p ^ k - 1 : 
       (((vr (p := p) (k := k) n : ℕ) : ℤ) - n) - (((vr (p := p) (k := k) m : ℕ) : ℤ) - m) + ((n : ℤ) - m) := by ring
   rw [this]; exact dvd_add (dvd_sub h1 h2) h
 
-/-- Y_i = E_{p^i} -/
 def Y (i : ℕ) : GA p k := E p k (p ^ i)
 
-/-- monomials in the Y_i -/
 def Mo (e : Fin k → ℕ) : GA p k := ∏ i : Fin k, Y (p := p) (k := k) i ^ e i
 
-/-- value ∑ e_i p^i -/
 def Wv (p : ℕ) {k : ℕ} (e : Fin k → ℕ) : ℕ := ∑ i : Fin k, e i * p ^ (i : ℕ)
 
-/-- total exponent -/
 def Sv {k : ℕ} (e : Fin k → ℕ) : ℕ := ∑ i : Fin k, e i
 
 lemma Mo_add (e f : Fin k → ℕ) : Mo (p := p) (e + f) = Mo (p := p) e * Mo (p := p) f := by
@@ -62,25 +57,27 @@ lemma Mo_single (i : Fin k) (n : ℕ) : Mo (p := p) (Pi.single i n) = Y (p := p)
   unfold Mo
   rw [Finset.prod_eq_single i]
   · simp
-  · intro j _ hj; simp [Pi.single_apply, hj]
+  · intro j _ hj; simp [hj]
   · simp
 
+omit hp hk1 in
 lemma Wv_add (e f : Fin k → ℕ) : Wv p (e + f) = Wv p e + Wv p f := by
   simp [Wv, add_mul, Finset.sum_add_distrib]
 
 lemma Sv_add (e f : Fin k → ℕ) : Sv (e + f) = Sv e + Sv f := by
   simp [Sv, Finset.sum_add_distrib]
 
+omit hp hk1 in
 lemma Wv_single (i : Fin k) (n : ℕ) : Wv p (Pi.single i n) = n * p ^ (i : ℕ) := by
   unfold Wv; rw [Finset.sum_eq_single i]
   · simp
-  · intro j _ hj; simp [Pi.single_apply, hj]
+  · intro j _ hj; simp [hj]
   · simp
 
 lemma Sv_single (i : Fin k) (n : ℕ) : Sv (Pi.single i n) = n := by
   unfold Sv; rw [Finset.sum_eq_single i]
   · simp
-  · intro j _ hj; simp [Pi.single_apply, hj]
+  · intro j _ hj; simp [hj]
   · simp
 
 lemma aug_Y (i : ℕ) : aug (Y (p := p) (k := k) i) = 0 := aug_E _
@@ -93,7 +90,7 @@ lemma aug_pow_Y (i : ℕ) (n : ℕ) (hn : 1 ≤ n) : aug (Y (p := p) (k := k) i 
 
 lemma aug_Mo (e : Fin k → ℕ) (he : e ≠ 0) : aug (Mo (p := p) e) = 0 := by
   obtain ⟨i, hi⟩ : ∃ i, e i ≠ 0 := by
-    by_contra h; push_neg at h; exact he (funext h)
+    by_contra h; push Not at h; exact he (funext h)
   unfold Mo
   rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i), aug_mul, aug_pow_Y _ _ (by omega), zero_mul]
 
@@ -122,21 +119,18 @@ lemma sig_Mo (c : (Fq p k)ˣ) (e : Fin k → ℕ) :
   push_cast
   rw [chi_sum]
 
-/-- monomials are multiples of the eigenbasis -/
 lemma Mo_eigen (e : Fin k → ℕ) (he : e ≠ 0) :
     Mo (p := p) e = phi p k (vr (p := p) (k := k) (Wv p e)) (Mo (p := p) e) •
       E p k (vr (p := p) (k := k) (Wv p e)) := by
   have hW : 1 ≤ Wv p e := by
     obtain ⟨i, hi⟩ : ∃ i, e i ≠ 0 := by
-      by_contra h; push_neg at h; exact he (funext h)
+      by_contra h; push Not at h; exact he (funext h)
     unfold Wv
     have : 1 ≤ e i * p ^ (i : ℕ) := Nat.one_le_iff_ne_zero.2
       (Nat.mul_ne_zero hi (pow_ne_zero _ hp.out.ne_zero))
     exact le_trans this (Finset.single_le_sum (f := fun j => e j * p ^ (j : ℕ))
       (fun _ _ => Nat.zero_le _) (Finset.mem_univ i))
   exact eigen _ (aug_Mo e he) _ hW (fun c => sig_Mo c e)
-
-/-! ### Y_i^p ∈ p·R[𝔽_P] -/
 
 lemma pow_p_sum {A : Type*} [CommRing A] {ι : Type*} (s : Finset ι) (x : ι → A) :
     ∃ z, (∑ a ∈ s, x a) ^ p = ∑ a ∈ s, x a ^ p + (p : A) * z := by
@@ -149,12 +143,14 @@ lemma pow_p_sum {A : Type*} [CommRing A] {ι : Type*} (s : Finset ι) (x : ι �
     refine ⟨z + x a * (∑ a ∈ s, x a) * r, ?_⟩
     rw [Finset.sum_insert ha, Finset.sum_insert ha, hr, hz]; ring
 
+omit hk1 in
 lemma dl_pow_p (a : Fq p k) : (dl a : GA p k) ^ p = dl 0 := by
   unfold dl
   rw [AddMonoidAlgebra.single_pow, one_pow]
   congr 1
   rw [nsmul_eq_mul, CharP.cast_eq_zero, zero_mul]
 
+omit hk1 in
 lemma dl_sub_pow (a : Fq p k) : ∃ z : GA p k, (dl a - dl 0) ^ p = (p : GA p k) * z := by
   obtain ⟨r, hr⟩ := exists_add_pow_prime_eq hp.out (dl a : GA p k) (-dl 0)
   rcases hp.out.eq_two_or_odd' with h2 | hodd
@@ -180,31 +176,32 @@ lemma Y_pow_p (i : ℕ) : ∃ z : GA p k, Y (p := p) (k := k) i ^ p = (p : Rg p 
     rw [smul_comm, ← nsmul_eq_mul, ← Nat.cast_smul_eq_nsmul (Rg p k)]
   · rw [← nsmul_eq_mul, ← Nat.cast_smul_eq_nsmul (Rg p k)]
 
-/-! ### the carry rule -/
-
-/-- extension of a digit vector by zeros -/
 def extv (e : Fin k → ℕ) (j : ℕ) : ℕ := if h : j < k then e ⟨j, h⟩ else 0
 
 lemma extv_fin (e : Fin k → ℕ) (i : Fin k) : extv e i = e i := by simp [extv, i.isLt]
 
+omit hp hk1 in
 lemma Wv_eq_range (e : Fin k → ℕ) : Wv p e = ∑ j ∈ range k, extv e j * p ^ j := by
   unfold Wv; rw [← Fin.sum_univ_eq_sum_range (fun j => extv e j * p ^ j)]; simp [extv_fin]
 
 lemma Sv_eq_range (e : Fin k → ℕ) : Sv e = ∑ j ∈ range k, extv e j := by
   unfold Sv; rw [← Fin.sum_univ_eq_sum_range (fun j => extv e j)]; simp [extv_fin]
 
+omit hp hk1 in
 lemma extv_lt (e : Fin k → ℕ) (hlt : ∀ i, e i < p) : ∀ j < k, extv e j < p := by
-  intro j hj; simp only [extv, dif_pos hj]; exact hlt _
+  intro j hj; simp only [extv, dite_eq_left hj]; exact hlt _
 
+omit hk1 in
 lemma Wv_pos (e : Fin k → ℕ) (he : e ≠ 0) : 1 ≤ Wv p e := by
   obtain ⟨i, hi⟩ : ∃ i, e i ≠ 0 := by
-    by_contra h; push_neg at h; exact he (funext h)
+    by_contra h; push Not at h; exact he (funext h)
   unfold Wv
   have : 1 ≤ e i * p ^ (i : ℕ) := Nat.one_le_iff_ne_zero.2
     (Nat.mul_ne_zero hi (pow_ne_zero _ hp.out.ne_zero))
   exact le_trans this (Finset.single_le_sum (f := fun j => e j * p ^ (j : ℕ))
     (fun _ _ => Nat.zero_le _) (Finset.mem_univ i))
 
+omit hk1 in
 lemma Wv_mem (e : Fin k → ℕ) (he : e ≠ 0) (hlt : ∀ i, e i < p) :
     Wv p e ∈ Icc 1 (p ^ k - 1) := by
   rw [Finset.mem_Icc]
@@ -212,15 +209,17 @@ lemma Wv_mem (e : Fin k → ℕ) (he : e ≠ 0) (hlt : ∀ i, e i < p) :
   have := sum_lt_pow hp.out.pos k (extv e) (extv_lt e hlt)
   rw [← Wv_eq_range] at this; omega
 
+omit hk1 in
 lemma dsum_Wv (e : Fin k → ℕ) (hlt : ∀ i, e i < p) : dsum p k (Wv p e) = Sv e := by
   rw [Wv_eq_range, dsum_of_sum hp.out.pos k (extv e) (extv_lt e hlt), Sv_eq_range]
 
+omit hk1 in
 lemma dg_Wv (e : Fin k → ℕ) (hlt : ∀ i, e i < p) (i : Fin k) : dg p (Wv p e) i = e i := by
   rw [Wv_eq_range, dg_of_sum hp.out.pos k (extv e) (extv_lt e hlt) i i.isLt, extv_fin]
 
-/-- the next position (cyclically) -/
 def nx (i : Fin k) : Fin k := ⟨((i : ℕ) + 1) % k, Nat.mod_lt _ (by have := i.isLt; omega)⟩
 
+omit hp in
 lemma pow_nx_dvd (i : Fin k) :
     ((p ^ k - 1 : ℕ) : ℤ) ∣ ((p ^ ((nx i : Fin k) : ℕ) : ℕ) : ℤ) - ((p * p ^ (i : ℕ) : ℕ) : ℤ) := by
   have hi := i.isLt
@@ -261,7 +260,7 @@ lemma carry : ∀ (n : ℕ) (e : Fin k → ℕ), Sv e = n → e ≠ 0 →
   by_cases hlt : ∀ i, e i < p
   · refine ⟨_, 0, Mo_eigen e he, ?_, by simp⟩
     rw [vr_of_mem _ (Wv_mem e he hlt), dsum_Wv e hlt]; simp
-  · push_neg at hlt
+  · push Not at hlt
     obtain ⟨i, hi⟩ := hlt
     obtain ⟨c, hcd, hc⟩ := Y_pow_eq (p := p) (k := k) i
     set e₁ := e - Pi.single i p with he₁
@@ -270,7 +269,7 @@ lemma carry : ∀ (n : ℕ) (e : Fin k → ℕ), Sv e = n → e ≠ 0 →
       funext l
       by_cases h : l = i
       · subst h; simp [he₁]; omega
-      · simp [he₁, Pi.single_apply, h]
+      · simp [he₁, h]
     have hMo : Mo (p := p) e = c • Mo (p := p) e₂ := by
       conv_lhs => rw [hsplit]
       rw [Mo_add, Mo_single, hc, he₂, Mo_add, Mo_single, pow_one, mul_smul_comm]
@@ -307,13 +306,13 @@ lemma Mo_unit : ∀ (n : ℕ) (e : Fin k → ℕ), Sv e = n → e ≠ 0 → (∀
   | _ n ih =>
   intro e hn he hlt
   obtain ⟨i, hi⟩ : ∃ i, e i ≠ 0 := by
-    by_contra h; push_neg at h; exact he (funext h)
+    by_contra h; push Not at h; exact he (funext h)
   set e₁ := e - Pi.single i 1 with he₁
   have hsplit : e = e₁ + Pi.single i 1 := by
     funext l
     by_cases h : l = i
     · subst h; simp [he₁]; omega
-    · simp [he₁, Pi.single_apply, h]
+    · simp [he₁, h]
   by_cases h0 : e₁ = 0
   · refine ⟨1, isUnit_one, ?_⟩
     rw [hsplit, h0, zero_add, Mo_single, pow_one, Wv_single, one_mul, one_smul]; rfl
@@ -337,23 +336,24 @@ lemma Mo_unit : ∀ (n : ℕ) (e : Fin k → ℕ), Sv e = n → e ≠ 0 → (∀
     rw [Mo_add, Mo_single, pow_one, hM, Y, smul_mul_assoc, E_mul _ _ (Wv_pos e₁ h0) hpi, smul_smul,
       ← hW, vr_of_mem _ hmem]
 
-/-- the digit vector of u -/
 def dv (u : ℕ) : Fin k → ℕ := fun i => dg p u i
 
+omit hp hk1 in
 lemma Wv_dv (u : ℕ) (hu : u < p ^ k) : Wv p (dv (p := p) (k := k) u) = u := by
   rw [Wv_eq_range]
   conv_rhs => rw [eq_sum_dg p u k hu]
   refine Finset.sum_congr rfl (fun j hj => ?_)
   simp [extv, Finset.mem_range.1 hj, dv]
 
+omit hp hk1 in
 lemma Sv_dv (u : ℕ) : Sv (dv (p := p) (k := k) u) = dsum p k u := by
   rw [Sv_eq_range]; unfold dsum
   refine Finset.sum_congr rfl (fun j hj => ?_)
   simp [extv, Finset.mem_range.1 hj, dv]
 
+omit hk1 in
 lemma dv_lt (u : ℕ) (i : Fin k) : dv (p := p) (k := k) u i < p := dg_lt hp.out.pos _ _
 
-/-- the valuation of J(u, w) is at least the number of carries -/
 lemma Jc_val (u w : ℕ) (hu : u ∈ Icc 1 (p ^ k - 1)) (hw : w ∈ Icc 1 (p ^ k - 1)) :
     ∃ N, N * (p - 1) + dsum p k (vr (p := p) (k := k) (u + w)) = dsum p k u + dsum p k w ∧
       (p : Rg p k) ^ N ∣ Jc (p := p) (k := k) u w := by
@@ -379,10 +379,12 @@ lemma Jc_val (u w : ℕ) (hu : u ∈ Icc 1 (p ^ k - 1)) (hw : w ∈ Icc 1 (p ^ k
   refine ⟨N, h2, ?_⟩
   rw [Mo_add, hMu, hMw, hWu, hWw, smul_mul_smul_comm, E_mul _ _ hu.1 hw.1, smul_smul] at h1
   have h4 := congrArg (phi p k (vr (p := p) (k := k) (u + w))) h1
-  rw [phi_smul, phi_smul, phi_E, if_pos (by rw [sub_self]; exact dvd_zero _), mul_one,
+  rw [phi_smul, phi_smul, phi_E, ite_eq_left (by rw [sub_self]; exact dvd_zero _), mul_one,
     mul_one] at h4
   rw [← h4] at h3
   exact ((hlu.mul hlw).dvd_mul_left).1 h3
 
 end DigitAux
 end SpherePack
+
+

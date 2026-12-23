@@ -1,8 +1,8 @@
-import SpherePack.SPAux4
+module
 
-/-!
-# Covolume as a Gram determinant
--/
+public import SpherePack.SPAux4
+
+@[expose] public section
 
 open Module MeasureTheory Submodule
 noncomputable section
@@ -13,7 +13,6 @@ section Gram
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- Gram matrix -/
 def gram {ι : Type*} (w : ι → E) : Matrix ι ι ℝ := Matrix.of fun i j => inner ℝ (w i) (w j)
 
 theorem covol_span_sq {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι ℝ E) :
@@ -49,51 +48,6 @@ theorem covol_sq_of_basis (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice
 
 end Gram
 
-
-/-- matrix determinant lemma in the form used for the metric change -/
-lemma det_scaled_gram {ι : Type*} [Fintype ι] [DecidableEq ι] (G : Matrix ι ι ℝ) (hG : IsUnit G.det)
-    (a γ : ι → ℝ) (hγ : Matrix.mulVec G γ = a) (ha : a ⬝ᵥ γ = 1) (α β : ℝ) (hβ : β ≠ 0) :
-    (β • G + (α - β) • Matrix.vecMulVec a a).det = α * β ^ (Fintype.card ι - 1) * G.det := by
-  have hβG : IsUnit (β • G).det := by
-    rw [Matrix.det_smul]; exact IsUnit.mul ((Ne.isUnit hβ).pow _) hG
-  have hvv : (α - β) • Matrix.vecMulVec a a =
-      Matrix.replicateCol Unit ((α - β) • a) * Matrix.replicateRow Unit a := by
-    ext i j; simp [Matrix.vecMulVec_apply, Matrix.replicateCol, Matrix.replicateRow, mul_assoc,
-      Matrix.mul_apply]
-  have hinv : Matrix.mulVec (β • G)⁻¹ a = β⁻¹ • γ := by
-    have h1 : Matrix.mulVec (β • G) (β⁻¹ • γ) = a := by
-      rw [← hγ]
-      funext i
-      simp only [Matrix.mulVec, dotProduct, Matrix.smul_apply, Pi.smul_apply, smul_eq_mul]
-      refine Finset.sum_congr rfl (fun j _ => ?_)
-      field_simp
-    rw [← h1, Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hβG, Matrix.one_mulVec]
-  have hn : 1 ≤ Fintype.card ι := by
-    rcases isEmpty_or_nonempty ι with h | h
-    · exfalso; simp [dotProduct] at ha
-    · exact Fintype.card_pos
-  rw [hvv, Matrix.det_add_replicateCol_mul_replicateRow hβG,
-    Matrix.det_unique (1 + Matrix.replicateRow Unit a * (β • G)⁻¹ * Matrix.replicateCol Unit ((α - β) • a)),
-    Matrix.det_smul]
-  have hentry : (1 + Matrix.replicateRow Unit a * (β • G)⁻¹ * Matrix.replicateCol Unit ((α - β) • a) :
-      Matrix Unit Unit ℝ) default default = 1 + (α - β) * β⁻¹ := by
-    have : (Matrix.replicateRow Unit a * (β • G)⁻¹ * Matrix.replicateCol Unit ((α - β) • a) :
-        Matrix Unit Unit ℝ) default default = a ⬝ᵥ (Matrix.mulVec (β • G)⁻¹ ((α - β) • a)) := by
-      simp [Matrix.mul_apply, Matrix.mulVec, dotProduct, Finset.mul_sum, Finset.sum_mul, mul_comm,
-        mul_left_comm, mul_assoc]
-      rw [Finset.sum_comm]
-      exact Finset.sum_congr rfl (fun x _ => Finset.sum_congr rfl (fun i _ => by ring))
-    rw [Matrix.add_apply, this, Matrix.mulVec_smul, hinv, smul_smul, dotProduct_smul, ha]
-    simp
-  rw [hentry]
-  have : β ^ Fintype.card ι = β * β ^ (Fintype.card ι - 1) := by
-    rw [← pow_succ']; congr 1; omega
-  rw [this]
-  field_simp
-  ring
-
-
-/-- matrix determinant lemma, general normalisation -/
 lemma det_scaled_gram' {ι : Type*} [Fintype ι] [DecidableEq ι] (G : Matrix ι ι ℝ) (hG : IsUnit G.det)
     (a γ : ι → ℝ) (hγ : Matrix.mulVec G γ = a) (κ : ℝ) (ha : a ⬝ᵥ γ = κ) (c β : ℝ) (hβ : β ≠ 0)
     (hn : 1 ≤ Fintype.card ι) :
@@ -119,7 +73,7 @@ lemma det_scaled_gram' {ι : Type*} [Fintype ι] [DecidableEq ι] (G : Matrix ι
       Matrix Unit Unit ℝ) default default = 1 + c * κ * β⁻¹ := by
     have : (Matrix.replicateRow Unit a * (β • G)⁻¹ * Matrix.replicateCol Unit (c • a) :
         Matrix Unit Unit ℝ) default default = a ⬝ᵥ (Matrix.mulVec (β • G)⁻¹ (c • a)) := by
-      simp [Matrix.mul_apply, Matrix.mulVec, dotProduct, Finset.mul_sum, Finset.sum_mul, mul_comm,
+      simp [Matrix.mul_apply, Matrix.mulVec, dotProduct, Finset.mul_sum, mul_comm,
         mul_left_comm, mul_assoc]
       rw [Finset.sum_comm]
       exact Finset.sum_congr rfl (fun x _ => Finset.sum_congr rfl (fun i _ => by ring))
@@ -131,8 +85,6 @@ lemma det_scaled_gram' {ι : Type*} [Fintype ι] [DecidableEq ι] (G : Matrix ι
   rw [this]
   field_simp
 
-
-/-- determinant of a block-diagonal matrix with blocks of varying size -/
 lemma det_blockDiagonal'' {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι]
     {m' : ι → Type*} [∀ i, Fintype (m' i)] [∀ i, DecidableEq (m' i)]
     (M : ∀ i, Matrix (m' i) (m' i) R) : (Matrix.blockDiagonal' M).det = ∏ i, (M i).det := by

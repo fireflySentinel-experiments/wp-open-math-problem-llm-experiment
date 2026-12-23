@@ -1,14 +1,10 @@
-import SpherePack.SPXBAux2
-import SpherePack.SPXBAux3
-import SpherePack.LatGen
+module
 
-/-!
-# One copy of the regular representation in Y-coordinates (proof of Proposition 6.1)
+public import SpherePack.SPXBAux2
+public import SpherePack.SPXBAux3
+public import SpherePack.LatGen
 
-Y-points of a copy: `(ℓ, t)` with `ℓ ∈ 𝓛`, `t ≠ 0`. A function `g` on them is completed to a line function
-(sum zero on each line, zero off `𝓛`) and synthesised to a group function `gf g`. `Rc 𝓛`: the `g` with
-integral `gf g`. `2 log covol (Rc 𝓛) = H_R(S) - |𝓛| log d₁` with `d₁` the determinant of one line block.
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -18,21 +14,18 @@ open SPX LatGen
 
 variable {p k : ℕ} [Fact p.Prime]
 
-/-- Y-points of one copy -/
 abbrev Yc (p k : ℕ) [Fact p.Prime] (𝓛 : Finset (Line p k)) :=
   {q : Line p k × ZMod p // q.1 ∈ 𝓛 ∧ q.2 ≠ 0}
 
-/-- extension by zero of a function on the Y-points -/
 def ex (𝓛 : Finset (Line p k)) (g : Yc p k 𝓛 → ℝ) (ℓ : Line p k) (t : ZMod p) : ℝ :=
   if hh : ℓ ∈ 𝓛 ∧ t ≠ 0 then g ⟨(ℓ, t), hh⟩ else 0
 
-/-- completion of a function on the Y-points to a line function (sum zero on each line) -/
 def lf (𝓛 : Finset (Line p k)) (g : Yc p k 𝓛 → ℝ) (ℓ : Line p k) (t : ZMod p) : ℝ :=
   ex 𝓛 g ℓ t - if t = 0 then ∑ t'', ex 𝓛 g ℓ t'' else 0
 
 lemma lf_sum (𝓛 : Finset (Line p k)) (g : Yc p k 𝓛 → ℝ) (ℓ : Line p k) :
     ∑ t, lf 𝓛 g ℓ t = 0 := by
-  simp only [lf, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true, sub_self]
+  simp only [lf, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true, sub_self]
 
 lemma ex_add (𝓛 : Finset (Line p k)) (g g' : Yc p k 𝓛 → ℝ) (ℓ : Line p k) (t : ZMod p) :
     ex 𝓛 (g + g') ℓ t = ex 𝓛 g ℓ t + ex 𝓛 g' ℓ t := by
@@ -52,11 +45,11 @@ lemma lf_smul (𝓛 : Finset (Line p k)) (c : ℝ) (g : Yc p k 𝓛 → ℝ) (�
 
 lemma ex_Y (𝓛 : Finset (Line p k)) (g : Yc p k 𝓛 → ℝ) (q : Yc p k 𝓛) :
     ex 𝓛 g q.1.1 q.1.2 = g q := by
-  unfold ex; rw [dif_pos q.2]
+  unfold ex; rw [dite_eq_left q.2]
 
 lemma lf_Y (𝓛 : Finset (Line p k)) (g : Yc p k 𝓛 → ℝ) (q : Yc p k 𝓛) :
     lf 𝓛 g q.1.1 q.1.2 = g q := by
-  unfold lf; rw [if_neg q.2.2, ex_Y, sub_zero]
+  unfold lf; rw [ite_eq_right q.2.2, ex_Y, sub_zero]
 
 lemma ex_int (𝓛 : Finset (Line p k)) (g : Yc p k 𝓛 → ℝ) (hg : ∀ q, ∃ n : ℤ, g q = n)
     (ℓ : Line p k) (t : ZMod p) : ∃ n : ℤ, ex 𝓛 g ℓ t = n := by
@@ -73,7 +66,6 @@ lemma lf_int (𝓛 : Finset (Line p k)) (g : Yc p k 𝓛 → ℝ) (hg : ∀ q, �
   · exact ⟨n t - ∑ t'', n t'', by simp [hn]⟩
   · exact ⟨n t, by simp [hn]⟩
 
-/-- the group function of a copy -/
 def gf (𝓛 : Finset (Line p k)) (g : Yc p k 𝓛 → ℝ) : (Fin k → ZMod p) → ℝ :=
   SPAux.synth 0 (lf 𝓛 g)
 
@@ -106,7 +98,6 @@ lemma gf_int (𝓛 : Finset (Line p k)) (g : Yc p k 𝓛 → ℝ) (hg : ∀ q, �
   choose n hn using fun ℓ t => lf_int 𝓛 g hg ℓ t
   exact ⟨∑ ℓ : Line p k, n ℓ (SPReg.dot p k ℓ.1 y), by simp [gf_apply, hn]⟩
 
-/-- the integral functions on one copy -/
 def Rc (𝓛 : Finset (Line p k)) : Submodule ℤ (Yc p k 𝓛 → ℝ) where
   carrier := {g | ∀ y, ∃ n : ℤ, gf 𝓛 g y = n}
   add_mem' := by
@@ -120,10 +111,6 @@ def Rc (𝓛 : Finset (Line p k)) : Submodule ℤ (Yc p k 𝓛 → ℝ) where
     obtain ⟨m, hm⟩ := hg y
     exact ⟨n * m, by rw [gf_zsmul, hm]; push_cast; ring⟩
 
-lemma mem_Rc (𝓛 : Finset (Line p k)) (g : Yc p k 𝓛 → ℝ) :
-    g ∈ Rc 𝓛 ↔ ∀ y, ∃ n : ℤ, gf 𝓛 g y = n := Iff.rfl
-
-/-- integral group function forces `p^k g` integral -/
 lemma pk_int_of_gf (𝓛 : Finset (Line p k)) (g : Yc p k 𝓛 → ℝ) (hg : ∀ y, ∃ n : ℤ, gf 𝓛 g y = n)
     (q : Yc p k 𝓛) : ∃ n : ℤ, (p : ℝ) ^ k * g q = n := by
   obtain ⟨n, hn⟩ := SPAux.int_mul_coefL (k := k) le_rfl (SPAux.one_le_v_of_line q.1.1)
@@ -141,8 +128,6 @@ lemma Rc_lat (𝓛 : Finset (Line p k)) : ∃ _ : DiscreteTopology (Rc 𝓛), Is
     obtain ⟨n, hn⟩ := pk_int_of_gf 𝓛 g hg q
     exact ⟨n, by simp [← hn]⟩
 
-/-! ### Transport to the model section lattice -/
-
 lemma gf_mem_VS (𝓛 : Finset (Line p k)) (g : Yc p k 𝓛 → ℝ) :
     WithLp.toLp 2 (gf 𝓛 g) ∈ SPReg.VS p k (SPAux.lineSet 𝓛 false) := by
   rw [SPAux.mem_VS_iff]
@@ -152,7 +137,6 @@ lemma gf_mem_VS (𝓛 : Finset (Line p k)) (g : Yc p k 𝓛 → ℝ) :
   rw [coefL_gf]
   simp [lf, ex, hℓ]
 
-/-- `g ↦ gf g` into `V_S` -/
 def φc (𝓛 : Finset (Line p k)) : (Yc p k 𝓛 → ℝ) →ₗ[ℝ] SPReg.VS p k (SPAux.lineSet 𝓛 false) where
   toFun g := ⟨WithLp.toLp 2 (gf 𝓛 g), gf_mem_VS 𝓛 g⟩
   map_add' g g' := by
@@ -185,7 +169,7 @@ lemma φc_bij (hk : 1 ≤ k) (𝓛 : Finset (Line p k)) : Function.Bijective (φ
           unfold ex
           by_cases ht'' : t'' = 0
           · simp [ht'']
-          · rw [dif_pos ⟨hℓ, ht''⟩, if_neg ht'']
+          · rw [dite_eq_left ⟨hℓ, ht''⟩, ite_eq_right ht'']
         have hs : ∑ t'', ex 𝓛 g ℓ t'' = - c ℓ 0 := by
           simp only [hex]
           have h0 : ∑ t'', c ℓ t'' = 0 := SPAux.sum_coefL ℓ _
@@ -194,7 +178,7 @@ lemma φc_bij (hk : 1 ≤ k) (𝓛 : Finset (Line p k)) : Function.Bijective (φ
             refine Finset.sum_congr rfl fun t'' _ => ?_
             split_ifs <;> simp
           rw [h2, Finset.sum_add_distrib, Finset.sum_ite_eq'] at h0
-          simp only [Finset.mem_univ, if_true] at h0
+          simp only [Finset.mem_univ, ite_true] at h0
           linarith
         unfold lf
         rw [hs, hex]
@@ -202,7 +186,7 @@ lemma φc_bij (hk : 1 ≤ k) (𝓛 : Finset (Line p k)) : Function.Bijective (φ
         · subst ht; ring
         · ring
       · have hex : ∀ t'', ex 𝓛 g ℓ t'' = 0 := fun t'' => by
-          unfold ex; rw [dif_neg (fun h => hℓ h.1)]
+          unfold ex; rw [dite_eq_right (fun h => hℓ h.1)]
         unfold lf
         simp only [hex, Finset.sum_const_zero, ite_self, sub_zero]
         exact (hF.2 ℓ hℓ t).symm
@@ -218,7 +202,6 @@ lemma φc_bij (hk : 1 ≤ k) (𝓛 : Finset (Line p k)) : Function.Bijective (φ
     refine Finset.sum_congr rfl fun ℓ _ => ?_
     rw [hlf]
 
-/-- the linear isomorphism onto `V_S` -/
 def φe (hk : 1 ≤ k) (𝓛 : Finset (Line p k)) :
     (Yc p k 𝓛 → ℝ) ≃ₗ[ℝ] SPReg.VS p k (SPAux.lineSet 𝓛 false) :=
   LinearEquiv.ofBijective (φc 𝓛) (φc_bij hk 𝓛)
@@ -233,7 +216,7 @@ lemma ex_single (𝓛 : Finset (Line p k)) (q : Yc p k 𝓛) (ℓ : Line p k) (t
   · have : (⟨(ℓ, t), hh⟩ : Yc p k 𝓛) ≠ q := by
       intro h; apply h2
       rw [← h]; exact ⟨rfl, rfl⟩
-    simp [Pi.single_apply, this]
+    simp [this]
   · exfalso; apply hh
     rw [h2.1, h2.2]; exact q.2
   · rfl
@@ -244,9 +227,9 @@ lemma lf_single (𝓛 : Finset (Line p k)) (q : Yc p k 𝓛) (ℓ : Line p k) (t
   unfold lf
   simp only [ex_single]
   by_cases hℓ : ℓ = q.1.1
-  · simp only [hℓ, true_and, if_true]
+  · simp only [hℓ, true_and, ite_true]
     rw [Finset.sum_ite_eq']
-    simp only [Finset.mem_univ, if_true]
+    simp only [Finset.mem_univ, ite_true]
   · simp [hℓ]
 
 lemma tsum_helper (a b : ZMod p) (ha : a ≠ 0) (hb : b ≠ 0) :
@@ -263,14 +246,12 @@ lemma tsum_helper (a b : ZMod p) (ha : a ≠ 0) (hb : b ≠ 0) :
     · by_cases h0 : t = 0
       · subst h0; simp [Ne.symm ha, Ne.symm hb]
       · simp [h1, h0]
-  simp only [e1, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true, ite_self, Finset.sum_const_zero, sub_zero]
+  simp only [e1, Finset.sum_add_distrib, Finset.sum_ite_eq',
+    Finset.mem_univ, ite_true, ite_self, sub_zero]
 
-/-- one line block of the Gram matrix -/
 def M1 (p k : ℕ) [Fact p.Prime] : Matrix {t : ZMod p // t ≠ 0} {t : ZMod p // t ≠ 0} ℝ :=
   fun t t' => (p : ℝ) ^ (k - 1) * ((if t = t' then 1 else 0) + 1)
 
-/-- its determinant -/
 def d1 (p k : ℕ) [Fact p.Prime] : ℝ := (M1 p k).det
 
 lemma inner_φe (hk : 1 ≤ k) (𝓛 : Finset (Line p k)) (q q' : Yc p k 𝓛) :
@@ -284,17 +265,17 @@ lemma inner_φe (hk : 1 ≤ k) (𝓛 : Finset (Line p k)) (q q' : Yc p k 𝓛) :
     fun g x => rfl
   simp only [e1]
   rw [h]
-  simp only [mul_zero, zero_mul, zero_add]
+  simp only [mul_zero, zero_add]
   congr 1
   simp only [lf_single]
   by_cases hl : q.1.1 = q'.1.1
-  · rw [if_pos hl]
+  · rw [ite_eq_left hl]
     rw [Finset.sum_eq_single q.1.1]
-    · simp only [if_true, hl]
+    · simp only [ite_true, hl]
       exact tsum_helper q.1.2 q'.1.2 q.2.2 q'.2.2
     · intro ℓ _ hℓ; simp [hℓ]
     · simp
-  · rw [if_neg hl]
+  · rw [ite_eq_right hl]
     refine Finset.sum_eq_zero fun ℓ _ => Finset.sum_eq_zero fun t _ => ?_
     by_cases h1 : ℓ = q.1.1
     · have : ℓ ≠ q'.1.1 := fun h2 => hl (h1 ▸ h2)
@@ -305,12 +286,12 @@ lemma det_gram_φe (hk : 1 ≤ k) (𝓛 : Finset (Line p k)) :
     (Matrix.gram ℝ (fun q : Yc p k 𝓛 => φe hk 𝓛 (Pi.single q 1))).det = d1 p k ^ 𝓛.card := by
   classical
   rw [det_gram_blocks _ (fun q : Yc p k 𝓛 => q.1.1) (fun i j hij => by
-    rw [inner_φe, if_neg hij, mul_zero])]
+    rw [inner_φe, ite_eq_right hij, mul_zero])]
   have hblk : ∀ ℓ : Line p k, (Matrix.gram ℝ (fun i : {i : Yc p k 𝓛 // i.1.1 = ℓ} =>
       φe hk 𝓛 (Pi.single i.1 1))).det = if ℓ ∈ 𝓛 then d1 p k else 1 := by
     intro ℓ
     by_cases hℓ : ℓ ∈ 𝓛
-    · rw [if_pos hℓ]
+    · rw [ite_eq_left hℓ]
       let f : {t : ZMod p // t ≠ 0} → {i : Yc p k 𝓛 // i.1.1 = ℓ} :=
         fun t => ⟨⟨(ℓ, t.1), hℓ, t.2⟩, rfl⟩
       have hf : Function.Bijective f := by
@@ -327,27 +308,26 @@ lemma det_gram_φe (hk : 1 ≤ k) (𝓛 : Finset (Line p k)) :
       ext t t'
       simp only [Matrix.submatrix_apply, Equiv.ofBijective_apply, Matrix.gram_apply]
       rw [inner_φe]
-      simp only [f, if_true, M1]
+      simp only [f, ite_true, M1]
       congr 2
       by_cases htt : t = t'
       · simp [htt]
       · have : t.1 ≠ t'.1 := fun h => htt (Subtype.ext h)
         simp [htt, this]
-    · rw [if_neg hℓ]
+    · rw [ite_eq_right hℓ]
       have : IsEmpty {i : Yc p k 𝓛 // i.1.1 = ℓ} :=
         ⟨fun i => hℓ (i.2 ▸ i.1.2.1)⟩
       exact Matrix.det_isEmpty
   simp only [hblk]
   rw [Finset.prod_ite_mem, Finset.univ_inter, Finset.prod_const]
 
-/-- `2 log covol (Rc 𝓛) = H_R(S) - |𝓛| log d₁` -/
 theorem logcov_Rc (hk : 1 ≤ k) (𝓛 : Finset (Line p k)) :
     haveI := (Rc_lat 𝓛).1
     haveI := (Rc_lat (p := p) 𝓛).2
     2 * Real.log (ZLattice.covolume (Rc 𝓛)) =
       SPReg.HR p k (SPAux.lineSet 𝓛 false) - 𝓛.card * Real.log (d1 p k) := by
-  haveI := (Rc_lat 𝓛).1
-  haveI := (Rc_lat (p := p) 𝓛).2
+  have := (Rc_lat 𝓛).1
+  have := (Rc_lat (p := p) 𝓛).2
   have hc := covol_ips (φe hk 𝓛) (SPAux.ML (p := p) (SPAux.lineSet 𝓛 false)) (Rc 𝓛)
     (fun g => Iff.rfl)
   rw [det_gram_φe] at hc

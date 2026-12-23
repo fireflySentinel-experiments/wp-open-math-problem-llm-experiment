@@ -1,8 +1,8 @@
-import SpherePack.PrimesX6Aux13
+module
 
-/-!
-# The remaining estimates of §8: the dimension `C_n`, the floor in `u_{[n]}`, and the small terms
--/
+public import SpherePack.PrimesX6Aux13
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -12,7 +12,6 @@ namespace PrimesX6Aux
 namespace PXc
 variable {Pm : PX} {d : ℕ} {eps₀ CXmax : ℝ}
 
-/-- `l (log n + 1) ≤ F_l L` for `2 ≤ l ≤ n` -/
 lemma PFacts.F_lower_log (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HBig Pm.H eps₀ CXmax)
     (hr : Pm.RecHyp) :
     ∀ l, 2 ≤ l → l ≤ Pm.c.n → (l : ℝ) * (Real.log Pm.c.n + 1) ≤ Pm.F l * Pm.L := by
@@ -21,7 +20,7 @@ lemma PFacts.F_lower_log (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hH
   have hlogn := hp.logn_le hHB hg.hn
   have hn1 : (1 : ℝ) ≤ Pm.c.n := by exact_mod_cast hg.hn
   have hlpos : (0 : ℝ) < l := by exact_mod_cast (show 0 < l by omega)
-  -- Lemma 7.3: `F̄_l ≥ (√π/2) K/√l`
+
   have hFb := hr.Fbar_lower l hl hln
   unfold PX.Fbar at hFb
   have hFl : √π / 2 * Pm.K * √(l : ℝ) ≤ Pm.F l := by
@@ -40,7 +39,7 @@ lemma PFacts.F_lower_log (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hH
   have hpi : (1.7 : ℝ) ≤ √π := by
     rw [Real.le_sqrt (by norm_num) Real.pi_pos.le]; have := Real.pi_gt_three; nlinarith
   have hlog0 : 0 ≤ Real.log Pm.c.n := Real.log_nonneg hn1
-  -- `√n (log n + 1) ≤ (√π/2) K L`
+
   have key : √(Pm.c.n : ℝ) * (Real.log Pm.c.n + 1) ≤ √π / 2 * Pm.K * Pm.L := by
     calc √(Pm.c.n : ℝ) * (Real.log Pm.c.n + 1) ≤ (0.27 * Pm.K) * (Pm.L + 1) :=
           mul_le_mul hsn (by linarith) (by linarith) (by positivity)
@@ -56,7 +55,6 @@ lemma PFacts.F_lower_log (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hH
     _ = (√π / 2 * Pm.K * √(l : ℝ)) * Pm.L := by ring
     _ ≤ Pm.F l * Pm.L := by gcongr
 
-/-- `∏ A_j' ≤ M ≤ e^{T - 10D}` and `log ∏ A_j' ≥ T - 11 D - n log 2` -/
 lemma prodA_bounds (hg : GoodFacts Pm d) :
     ∏ j, Pm.Aj j ≤ Real.exp (Pm.T - 10 * Pm.D) ∧
       Pm.T - 11 * Pm.D - Pm.c.n * Real.log 2 ≤ Real.log (∏ j, Pm.Aj j) := by
@@ -89,12 +87,11 @@ lemma prodA_bounds (hg : GoodFacts Pm d) :
       have hA : (Pm.c.p j : ℝ) ^ (Pm.c.k j) / 2 ≤ Pm.Aj j := by unfold PX.Aj; linarith
       have := Real.log_le_log (by positivity) hA
       rw [Real.log_div (by positivity) (by norm_num), Real.log_pow] at this
-      unfold PX.Lj; push_cast at this ⊢; linarith
+      unfold PX.Lj; linarith
     have h1 := sum_le_sum this
     rw [sum_sub_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul] at h1
     linarith [hg.hsum1]
 
-/-- `F_n ≤ K²` -/
 lemma PFacts.Fn_le (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HBig Pm.H eps₀ CXmax)
     (hr : Pm.RecHyp) (heps₀ : 0 < eps₀) (heps : eps₀ ≤ Pm.eps) : Pm.F Pm.c.n ≤ Pm.K ^ 2 := by
   have hN := hp.numHyp hg hHB hr heps₀ heps
@@ -127,7 +124,6 @@ lemma PFacts.Fn_le (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HB
       _ ≤ 0.22 * Pm.K ^ 2 * Pm.L := by nlinarith [sq_nonneg Pm.K]
   linarith
 
-/-- `e^{-F_n L} ∏ A_j' ≥ 2` -/
 lemma PFacts.floor_arg (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HBig Pm.H eps₀ CXmax)
     (hr : Pm.RecHyp) (heps₀ : 0 < eps₀) (heps : eps₀ ≤ Pm.eps) :
     2 ≤ Real.exp (-Pm.F Pm.c.n * Pm.L) * ∏ j, Pm.Aj j := by
@@ -159,7 +155,7 @@ lemma PFacts.floor_arg (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB 
     rw [← Real.exp_add]; ring_nf
   have he23 : Real.exp (Pm.H / 3) ≤ Real.exp (2 * Pm.H / 3) := Real.exp_le_exp.2 (by linarith)
   have he0 : 1 ≤ Real.exp (Pm.H / 3) := Real.one_le_exp (by linarith)
-  -- the exponent
+
   have key : 1 ≤ -Pm.F Pm.c.n * Pm.L + Real.log (∏ j, Pm.Aj j) := by
     have hT := hp.hTH
     have : Pm.T - 11 * Pm.D - Pm.c.n * Real.log 2 - Pm.F Pm.c.n * Pm.L ≥ 1 := by
@@ -180,7 +176,6 @@ lemma PFacts.floor_arg (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB 
   rw [Real.exp_add, Real.exp_log hApos] at hex
   linarith
 
-/-- `2 C_n ≤ d` -/
 lemma PFacts.Cn_le (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HBig Pm.H eps₀ CXmax)
     (hr : Pm.RecHyp) (heps₀ : 0 < eps₀) (heps : eps₀ ≤ Pm.eps) :
     0 < (Pm.Cb Pm.c.n le_rfl : ℝ) ∧ 2 * (Pm.Cb Pm.c.n le_rfl : ℝ) ≤ d ∧
@@ -203,7 +198,7 @@ lemma PFacts.Cn_le (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HB
   have hUpos : 0 < Pm.U := by
     unfold PX.U
     exact Nat.mul_pos (Nat.ceil_pos.2 (by positivity)) (lcmUpTo_pos _)
-  -- positivity of `C_n`, through the all-trivial index
+
   have hn2 : 2 ≤ Pm.c.n := by have := (hp.bstar_range hHB); omega
   have hfl := hp.floor_arg hg hHB hr heps₀ heps
   have hCpos : 0 < Pm.Cb Pm.c.n le_rfl := by
@@ -227,10 +222,10 @@ lemma PFacts.Cn_le (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HB
       apply Nat.floor_pos.2
       linarith
   refine ⟨by exact_mod_cast hCpos, ?_, hCn⟩
-  -- `2 C_n ≤ d`
+
   have hdpos : (0 : ℝ) < d := by
     have : (0 : ℝ) < Real.log d := by rw [← hg.hT]; exact hT0
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     have : Real.log (d : ℝ) ≤ 0 := Real.log_nonpos (Nat.cast_nonneg _) (by linarith)
     linarith
   have hd : (d : ℝ) = Real.exp Pm.T := by rw [hg.hT, Real.exp_log hdpos]
@@ -294,7 +289,6 @@ lemma PFacts.Cn_le (hg : GoodFacts Pm d) (hp : PFacts Pm eps₀ CXmax) (hHB : HB
     _ ≤ Real.exp Pm.T := by apply Real.exp_le_exp.2; linarith
     _ = d := hd.symm
 
-/-- `11 D + 4H ≤ T^{2/3} H^{1/3}/H` -/
 lemma PFacts.small (hp : PFacts Pm eps₀ CXmax) (hHB : HBig Pm.H eps₀ CXmax) :
     11 * Pm.D + 4 * Pm.H ≤ Pm.T ^ ((2 : ℝ) / 3) * Pm.H ^ ((1 : ℝ) / 3) / Pm.H := by
   obtain ⟨hHpos, hLpos, hL10, hK3, hKpos, hKE, hne, hnK⟩ := hp.basics hHB

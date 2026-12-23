@@ -1,9 +1,8 @@
-import SpherePack.PrimesX6Aux4
+module
 
-/-!
-# The back range: `s_l ≤ 10 + K/√(2l-1)` (from the bound `F_l ≤ K' P_l + 16 l` of the proof of Lemma 7.3 and Wallis), the monotonicity of `s_l`,
-and the decomposition of `L s_l ε_l` used in (8.3).
--/
+public import SpherePack.PrimesX6Aux4
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -13,8 +12,6 @@ namespace PrimesX6Aux
 namespace PXc
 variable {Pm : PX}
 
-/-- the real-variable core of `s_bound`: `K' P_{l-1}/(2(l-1)) ≤ K/√(2l-1)` from `P_{l-1}² ≤ π(2l-1)/8`,
-`2l-1 ≤ 3(l-1)`, `K' ≤ (1 + 3/L) K` and `9π(1+3/L)² ≤ 32` -/
 lemma s_core (K Kp P t : ℝ) (ht : 2 ≤ t) (hK : 0 < K) (hKp0 : 0 ≤ Kp)
     (hKp : Kp ≤ K + 3 * K / 10 ^ 10) (hP : P ^ 2 ≤ π * (2 * t - 1) / 8) :
     Kp * P / (2 * (t - 1)) ≤ K / √(2 * t - 1) := by
@@ -58,7 +55,6 @@ lemma s_core (K Kp P t : ℝ) (ht : 2 ≤ t) (hK : 0 < K) (hKp0 : 0 ≤ Kp)
     abs_le_of_sq_le_sq (hY2.trans hY3) (by positivity)
   exact (le_abs_self _).trans hY
 
-/-- `s_l ≤ 10 + K/√(2l-1)` on the back range -/
 theorem s_bound (h : Pm.RecHyp) (hL : 10 ^ 10 ≤ Pm.L) (hEK : Pm.E ≤ Pm.K) :
     ∀ l ∈ Ioc Pm.bstar Pm.c.n, (sS Pm l : ℝ) ≤ 10 + Pm.K / √(2 * (l : ℝ) - 1) := by
   intro l hl
@@ -151,7 +147,6 @@ lemma decomp (h : Pm.RecHyp) (l : ℕ) (hl : l ∈ Ioc Pm.bstar Pm.c.n) :
   field_simp
   ring
 
-/-- `log(1/δ_{l-1}) = log 16 + log⁺(1/(2 s_{l-1} - ξ_{l-2} + 10/L))` for `l - 1 > b_*` -/
 lemma log_delta_eq (h : Pm.RecHyp) (l : ℕ) (hl : Pm.bstar + 1 < l) :
     Real.log (1 / Pm.delta (l - 1)) =
       Real.log 16 + logp (2 * sS Pm (l - 1) - Pm.xiL (l - 1 - 1) + 10 / Pm.L) := by

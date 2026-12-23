@@ -1,8 +1,9 @@
-import SpherePack.SPAux0
+module
 
-/-!
-# Canonical lines of `(ZMod p)^v`, fibres of the linear forms
--/
+public import SpherePack.SPReg
+public import SpherePack.Setup
+
+@[expose] public section
 
 open Finset
 noncomputable section
@@ -19,7 +20,6 @@ lemma canonical_ne_zero {v : ℕ} {w : Fin v → ZMod p} (h : IsCanonical w) : w
   rw [h0] at hi
   simp at hi
 
-/-- two canonical vectors that are proportional are equal -/
 lemma canonical_smul_eq_one {v : ℕ} {w : Fin v → ZMod p} (hw : IsCanonical w) {μ : ZMod p}
     (hμw : IsCanonical (μ • w)) : μ = 1 := by
   obtain ⟨i, hi1, hi0⟩ := hw
@@ -62,7 +62,6 @@ lemma exists_canonical {v : ℕ} {w : Fin v → ZMod p} (hw : w ≠ 0) :
 lemma card_ne_zero_zmod : (univ.filter (fun μ : ZMod p => μ ≠ 0)).card = p - 1 := by
   rw [Finset.filter_ne' univ (0 : ZMod p), card_erase_of_mem (mem_univ _), card_univ, ZMod.card]
 
-/-- counting nonzero vectors by their lines -/
 lemma card_nonzero_eq {v : ℕ} (Q : (Fin v → ZMod p) → Prop) [DecidablePred Q]
     (hQ : ∀ (w : Fin v → ZMod p) (μ : ZMod p), μ ≠ 0 → (Q (μ • w) ↔ Q w)) :
     (univ.filter (fun w : Fin v → ZMod p => w ≠ 0 ∧ Q w)).card =
@@ -89,7 +88,7 @@ lemma card_nonzero_eq {v : ℕ} (Q : (Fin v → ZMod p) → Prop) [DecidablePred
       exact this
     rw [h3, hμ]
   · intro w hw
-    simp only [coe_filter, mem_univ, true_and, Set.mem_setOf_eq] at hw
+    simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hw
     obtain ⟨ℓ, hℓ, μ, hμ, rfl⟩ := exists_canonical hw.1
     refine ⟨(⟨ℓ, hℓ⟩, μ), ?_, rfl⟩
     simp only [coe_product, Set.mem_prod, mem_coe, mem_filter, mem_univ, true_and]
@@ -116,15 +115,14 @@ lemma dot_single {v : ℕ} (l : Fin v → ZMod p) (i : Fin v) (c : ZMod p) :
     dot p v l (Pi.single i c) = l i * c := by
   simp [dot, Pi.single_apply]
 
-/-- equal fibres of an additive map translate into each other -/
 lemma card_fiber_const {α β : Type*} [Fintype α] [DecidableEq β] [AddCommGroup α]
     (φ : α → β) (T : β → β → α) (hT : ∀ b b' a, φ a = b' → φ (a + T b b') = b)
     (hT' : ∀ b b' a, φ a = b → φ (a - T b b') = b') (b b' : β) :
     (univ.filter (fun a => φ a = b)).card = (univ.filter (fun a => φ a = b')).card := by
   refine Finset.card_nbij' (fun a => a - T b b') (fun a => a + T b b') ?_ ?_ ?_ ?_
-  · intro a ha; simp only [coe_filter, mem_univ, true_and, Set.mem_setOf_eq] at ha ⊢
+  · intro a ha; simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at ha ⊢
     exact hT' b b' a ha
-  · intro a ha; simp only [coe_filter, mem_univ, true_and, Set.mem_setOf_eq] at ha ⊢
+  · intro a ha; simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at ha ⊢
     exact hT b b' a ha
   · intro a _; simp
   · intro a _; simp
@@ -146,7 +144,7 @@ lemma card_dot_fiber {v : ℕ} (ℓ : Line p v) (t : ZMod p) :
   have hsum : ∑ t' : ZMod p, (univ.filter (fun x : Fin v → ZMod p => dot p v ℓ.1 x = t')).card =
       p ^ v := by
     rw [← Finset.card_eq_sum_card_fiberwise (fun x _ => mem_univ (dot p v ℓ.1 x))]
-    simp [Fintype.card_fun]
+    simp
   simp only [heq, sum_const, card_univ, ZMod.card, smul_eq_mul] at hsum
   have : p ^ v = p * p ^ (v - 1) := by rw [← pow_succ']; congr 1; omega
   rw [this] at hsum
@@ -159,11 +157,10 @@ lemma sum_dot {v : ℕ} {R : Type*} [AddCommMonoid R] (ℓ : Line p v) (φ : ZMo
   refine sum_congr rfl (fun t _ => ?_)
   rw [sum_congr rfl (fun x hx => by rw [(mem_filter.mp hx).2]), sum_const, card_dot_fiber]
 
-/-- distinct canonical vectors have a nonzero `2 × 2` minor -/
 lemma exists_minor {v : ℕ} {ℓ ℓ' : Line p v} (h : ℓ ≠ ℓ') :
     ∃ i j, ℓ.1 i * ℓ'.1 j - ℓ.1 j * ℓ'.1 i ≠ 0 := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   obtain ⟨i, hi⟩ := canonical_first ℓ.2
   have hprop : ℓ'.1 = ℓ'.1 i • ℓ.1 := by
     funext j
@@ -182,7 +179,7 @@ lemma card_dot2_fiber {v : ℕ} {ℓ ℓ' : Line p v} (h : ℓ ≠ ℓ') (s t : 
   have hv : 2 ≤ v := by
     have : (({i, j} : Finset (Fin v))).card ≤ Fintype.card (Fin v) := card_le_univ _
     rw [card_pair hij, Fintype.card_fin] at this; exact this
-  -- solution vector for a target
+
   let sol : ZMod p × ZMod p → (Fin v → ZMod p) := fun q =>
     Pi.single i ((q.1 * ℓ'.1 j - q.2 * ℓ.1 j) / Δ) + Pi.single j ((q.2 * ℓ.1 i - q.1 * ℓ'.1 i) / Δ)
   have hsol : ∀ q, (dot p v ℓ.1 (sol q), dot p v ℓ'.1 (sol q)) = q := by
@@ -213,7 +210,7 @@ lemma card_dot2_fiber {v : ℕ} {ℓ ℓ' : Line p v} (h : ℓ ≠ ℓ') (s t : 
   have hsum : ∑ q : ZMod p × ZMod p,
       (univ.filter (fun x : Fin v → ZMod p => φ x = q)).card = p ^ v := by
     rw [← Finset.card_eq_sum_card_fiberwise (fun x _ => mem_univ _)]
-    simp [Fintype.card_fun]
+    simp
   simp only [heq, sum_const, card_univ, Fintype.card_prod, ZMod.card, smul_eq_mul] at hsum
   have : p ^ v = (p * p) * p ^ (v - 2) := by
     rw [← pow_two, ← pow_add]; congr 1; omega

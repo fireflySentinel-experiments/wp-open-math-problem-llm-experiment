@@ -1,9 +1,9 @@
-import SpherePack.RecX
-import SpherePack.EntXBasic
+module
 
-/-!
-# The sizes `RecHyp` of Lemma 7.3 hold for `Good` parameters in all large dimensions
--/
+public import SpherePack.RecX
+public import SpherePack.EntXBasic
+
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section
@@ -11,14 +11,12 @@ namespace SpherePack
 namespace X
 namespace PX
 
-/-- two further polynomial-versus-exponential conditions on `t = log T` -/
 lemma ev_reg2 (CX₀ eps : ℝ) : ∀ᶠ t in atTop,
     16 * CX₀ * (t + 1) ^ 2 ≤ Real.exp (1 / 12 * t) ∧
       1 / eps * (t + 1) ^ 3 ≤ Real.exp (1 / 200 * t) :=
   (EntXAux.ev_poly_exp (1 / 12) (16 * CX₀) (by norm_num) 2).and
     (EntXAux.ev_poly_exp (1 / 200) (1 / eps) (by norm_num) 3)
 
-/-- `L ≤ (3/4) log T` -/
 lemma L_le_three_quarters (Pm : PX) {d : ℕ} {CX₀ : ℝ} (hG : Pm.Good d) (hCX : Pm.CX ≤ CX₀)
     (hT1 : 1 < Pm.T) (r1 : 200000 ≤ Real.log Pm.T)
     (hR2 : 16 * CX₀ * (Real.log Pm.T + 1) ^ 2 ≤ Real.exp (1 / 12 * Real.log Pm.T)) :
@@ -50,7 +48,6 @@ lemma L_le_three_quarters (Pm : PX) {d : ℕ} {CX₀ : ℝ} (hG : Pm.Good d) (hC
     rwa [Real.log_exp] at this
   linarith
 
-/-- the `logn` size, in real variables -/
 lemma logn_aux {n L eps eps₀ K H bs t : ℝ} (hL0 : 0 < L) (hLt : L ≤ t) (hH0 : 0 < H)
     (hHt : H ≤ t) (he0 : 0 < eps₀) (he : eps₀ ≤ eps) (hbs : K ^ 2 / H ^ 2 ≤ bs) (hnK : 14 * n ≤ K ^ 2)
     (hK : 0 < K) :
@@ -233,7 +230,6 @@ lemma logK_bound (Pm : PX) {t : ℝ} (B : EntXAux.Basic Pm t) : Real.log (2 * Pm
     have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 6); linarith
   linarith [B.hL1]
 
-/-- all the sizes of `RecHyp`, from the basic sizes and `L ≤ (3/4) t` -/
 theorem recHyp_of_basic (Pm : PX) {CX₀ eps₀ : ℝ} (t : ℝ) (he0 : 0 < eps₀) (he : eps₀ ≤ Pm.eps)
     (B : EntXAux.Basic Pm t) (hR : EntXAux.Reg 0 eps₀ CX₀ t) (hLup : Pm.L ≤ 3 / 4 * t)
     (hR2 : 1 / eps₀ * (t + 1) ^ 3 ≤ Real.exp (1 / 200 * t)) : Pm.RecHyp := by
@@ -275,7 +271,7 @@ theorem recHyp_of_basic (Pm : PX) {CX₀ eps₀ : ℝ} (t : ℝ) (he0 : 0 < eps�
       lam0 := lam0
       lam1 := lam1
       eps0 := lt_of_lt_of_le he0 he
-      eps1 := B.heps1
+      eps1 := by linarith [B.heps1]
       logn := logn_bound Pm B he0 he hR2 hh40 hhL nK1
       logK := logK_bound Pm B }
 

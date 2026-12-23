@@ -1,43 +1,35 @@
-import Mathlib
+module
 
-/-!
-# Bad vectors are long (proof of Lemma 2.1)
+public import Mathlib
 
-Let `J` be a set of primes `p_j` (distinct), `m = ∏_{j ∈ J} p_j`, and let `f` be an integer
-function of `t ∈ ∏_j ℤ/p_j` which is sum-zero in every `t_j` (`j ∈ J`) and independent of the
-other `t_j`. Write `ι(t) = ∑_{j ∈ J} (m/p_j) t_j`. If `f ≠ 0` and `∑_t f(t) ω^{ι(t)} = 0` in
-`ZMod ℓ` for a primitive `m`-th root of unity `ω`, then `ℓ ≤ (∑_t |f t|)^{φ(m)}`:
-`x = ∑_t f(t) ζ^{ι(t)} ∈ ℤ[ζ_m]` is non-zero (Fourier inversion and irreducibility of the
-cyclotomic polynomial), lies in the kernel of `ζ ↦ ω` whose norm is `ℓ`, and every conjugate of
-`x` has absolute value at most `∑_t |f t|`.
--/
+@[expose] public section
 
 open Polynomial NumberField Module
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace SpherePack
 namespace AvgNT
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (p : ι → ℕ) [hp : ∀ j, Fact (p j).Prime]
 
-/-- product of the primes in `J` -/
 def mJ (J : Finset ι) : ℕ := ∏ j ∈ J, p j
 
+omit [Fintype ι] [DecidableEq ι] in
 lemma mJ_pos (J : Finset ι) : 0 < mJ p J := Finset.prod_pos (fun j _ => (hp j).out.pos)
 
-/-- `ι(t) = ∑_{j ∈ J} (m/p_j) t_j` -/
 def iota (J : Finset ι) (t : (j : ι) → ZMod (p j)) : ℕ := ∑ j ∈ J, (mJ p J / p j) * (t j).val
 
+omit [Fintype ι] in
 lemma mJ_div (J : Finset ι) {j : ι} (hj : j ∈ J) : mJ p J / p j = ∏ j' ∈ J.erase j, p j' := by
   unfold mJ
   rw [← Finset.mul_prod_erase J p hj, Nat.mul_div_cancel_left _ (hp j).out.pos]
 
+omit [Fintype ι] [DecidableEq ι] hp in
 lemma dvd_mJ (J : Finset ι) {j : ι} (hj : j ∈ J) : p j ∣ mJ p J := Finset.dvd_prod_of_mem p hj
 
+omit [Fintype ι] [DecidableEq ι] hp in
 lemma mul_mJ_div (J : Finset ι) {j : ι} (hj : j ∈ J) : p j * (mJ p J / p j) = mJ p J :=
   Nat.mul_div_cancel' (dvd_mJ p J hj)
 
-/-- fibre sums vanish -/
 lemma sum_mul_eq_zero {R : Type*} [CommRing R] (j : ι) (f g : ((j : ι) → ZMod (p j)) → R)
     (hf : ∀ t, ∑ s, f (Function.update t j s) = 0) (hg : ∀ t s, g (Function.update t j s) = g t) :
     ∑ t, f t * g t = 0 := by
@@ -58,6 +50,7 @@ lemma sum_mul_eq_zero {R : Type*} [CommRing R] (j : ι) (f g : ((j : ι) → ZMo
   simp_rw [hg, ← Finset.sum_mul]
   rw [hf, zero_mul]
 
+omit hp in
 lemma eq_of_agree (J : Finset ι) (f : ((j : ι) → ZMod (p j)) → ℤ)
     (hconst : ∀ t, ∀ j ∉ J, ∀ s, f (Function.update t j s) = f t) :
     ∀ t s, (∀ j ∈ J, t j = s j) → f t = f s := by
@@ -80,6 +73,7 @@ lemma eq_of_agree (J : Finset ι) (f : ((j : ι) → ZMod (p j)) → ℤ)
       · rw [Function.update_of_ne hja]; exact ht j (by simp [hja, hj])
     · intro j hj; exact hD j (Finset.mem_insert_of_mem hj)
 
+omit [Fintype ι] in
 lemma iota_update (J : Finset ι) {j : ι} (hj : j ∈ J) (t : (j : ι) → ZMod (p j)) (s : ZMod (p j)) :
     iota p J (Function.update t j s) = iota p J (Function.update t j 0) + (mJ p J / p j) * s.val := by
   unfold iota
@@ -92,12 +86,13 @@ lemma iota_update (J : Finset ι) {j : ι} (hj : j ∈ J) (t : (j : ι) → ZMod
   simp only [Function.update_self, ZMod.val_zero, mul_zero, zero_add]
   ring
 
+omit [Fintype ι] [DecidableEq ι] hp in
 lemma iota_eq_of_agree (J : Finset ι) {t s : (j : ι) → ZMod (p j)} (h : ∀ j ∈ J, t j = s j) :
     iota p J t = iota p J s := by
   unfold iota
   exact Finset.sum_congr rfl (fun j hj => by rw [h j hj])
 
-/-- the Chinese remainder step -/
+omit [Fintype ι] in
 lemma eq_of_iota_dvd (hinj : Function.Injective p) (J : Finset ι) {t s : (j : ι) → ZMod (p j)}
     (h : (mJ p J : ℤ) ∣ (iota p J t : ℤ) - iota p J s) : ∀ j ∈ J, t j = s j := by
   intro j hj
@@ -130,7 +125,6 @@ lemma eq_of_iota_dvd (hinj : Function.Injective p) (J : Finset ι) {t s : (j : �
     exact Finset.ne_of_mem_erase hj' (hinj this).symm
   exact mul_left_cancel₀ hne hcast
 
-/-- injectivity: `∑_t f(t) ζ^{ι(t)} = 0` forces `f = 0` -/
 lemma eq_zero_of_sum_eq_zero (hinj : Function.Injective p) (J : Finset ι)
     (f : ((j : ι) → ZMod (p j)) → ℤ)
     (hsum : ∀ t, ∀ j ∈ J, ∑ s, f (Function.update t j s) = 0)
@@ -206,12 +200,12 @@ lemma eq_zero_of_sum_eq_zero (hinj : Function.Injective p) (J : Finset ι)
         generalize m * (iota p J s / m) = P at hd ⊢
         omega
     by_cases hag : ∀ j ∈ J, t j = s j
-    · rw [ite_cond_eq_true _ _ (eq_true hag)]
+    · rw [ite_eq_left_of_eq_true _ _ (eq_true hag)]
       have : μ ^ (iota p J t + c) = 1 := by
         obtain ⟨q, hq⟩ := hdvd_iff.2 hag
         rw [hq, pow_mul, hμ.pow_eq_one, one_pow]
       simp [this]
-    · rw [ite_cond_eq_false _ _ (eq_false hag)]
+    · rw [ite_eq_right_of_eq_false _ _ (eq_false hag)]
       have hne : μ ^ (iota p J t + c) ≠ 1 := by
         intro h1
         exact hag (hdvd_iff.1 ((hμ.pow_eq_one_iff_dvd _).1 h1))
@@ -248,7 +242,6 @@ theorem cyc_inst (m : ℕ) [NeZero m] : IsCyclotomicExtension {m} ℚ (Cyclotomi
   convert inst using 1
   exact Subsingleton.elim _ _
 
-/-- the bad-vector bound -/
 theorem nt_bound (hinj : Function.Injective p) (J : Finset ι) (ℓ : ℕ) [hℓ : Fact ℓ.Prime]
     (ω : ZMod ℓ) (hω : IsPrimitiveRoot ω (mJ p J)) (f : ((j : ι) → ZMod (p j)) → ℤ)
     (hsum : ∀ t, ∀ j ∈ J, ∑ s, f (Function.update t j s) = 0)
@@ -257,7 +250,7 @@ theorem nt_bound (hinj : Function.Injective p) (J : Finset ι) (ℓ : ℕ) [hℓ
     (ℓ : ℝ) ≤ (∑ t, |(f t : ℝ)|) ^ (mJ p J).totient := by
   set m := mJ p J with hm
   have hmpos : 0 < m := mJ_pos p J
-  haveI : NeZero m := ⟨hmpos.ne'⟩
+  have : NeZero m := ⟨hmpos.ne'⟩
   have := cyc_inst m
   have hζ : IsPrimitiveRoot (IsCyclotomicExtension.zeta m ℚ (CyclotomicField m ℚ)) m :=
     IsCyclotomicExtension.zeta_spec m ℚ (CyclotomicField m ℚ)

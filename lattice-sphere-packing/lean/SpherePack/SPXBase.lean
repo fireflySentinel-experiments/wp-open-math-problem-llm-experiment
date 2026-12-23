@@ -1,19 +1,10 @@
-import SpherePack.SetupX
-import SpherePack.SPLem2
-import SpherePack.Digit
+module
 
-/-!
-# The fibre lattices of the proof of Proposition 7.2: shared definitions
+public import SpherePack.SetupX
+public import SpherePack.SPLem2
+public import SpherePack.Digit
 
-Fibre of the prime `p` (group `(ZMod p)^k`) over a trivial set `I ∋ j`, `J = I \ {j}`, `l = |I|`: `u = u_J` copies of
-every line and `v = u_I` trivial copies. Layer `l = 1`: `u` copies of `Λ(k, k-1/2)` (`v = u`). Front segment
-(`2 ≤ l ≤ b_*`): `h = ⌈v/p^{k-s}⌉` copies split into graph subspaces (`(ZMod p)^s ⊕ 𝔽_{p^{k-s}}`), `v` of the graph
-subspaces get one trivial copy each with `Λ(s, s - η)`, `η = δ L/log p`, the rest `Λ⁻`. Back segment (`l > b_*`):
-`h = ⌈v/(k m_s)⌉` groups of `k` copies replaced by `J_*` of `Digit.digit_quotient`, glued to the `v` trivial
-coordinates through `(ℤ/p^s)^v`, trivial part scaled by `p^{z/2}`; the bound for `t > 1/2` uses submodularity
-of the section function and transitivity of `𝔽_P^×` on lines.
-`L` below is the reference logarithm (`L ≤ log p`).
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -22,13 +13,11 @@ namespace SPX
 
 variable (p k : ℕ) [Fact p.Prime]
 
-/-- fibre coordinates: `u` copies of each line `(ℓ, κ, t)` and `v` trivial copies -/
 abbrev FibX (u v : ℕ) := (Line p k × Fin u × ZMod p) ⊕ Fin v
 abbrev FibE (u v : ℕ) := EuclideanSpace ℝ (FibX p k u v)
 
 instance (u v : ℕ) : DecidableEq (FibX p k u v) := Classical.decEq _
 
-/-- section subspace -/
 def fibSec (u v : ℕ) (𝓛 : Finset (Line p k)) (e : Bool) : Submodule ℝ (FibE p k u v) where
   carrier := {x | (∀ ℓ κ, ∑ t : ZMod p, x (Sum.inl (ℓ, κ, t)) = 0) ∧
     (∀ ℓ ∉ 𝓛, ∀ κ t, x (Sum.inl (ℓ, κ, t)) = 0) ∧ (e = false → ∀ m, x (Sum.inr m) = 0)}
@@ -47,7 +36,6 @@ def fibSec (u v : ℕ) (𝓛 : Finset (Line p k)) (e : Bool) : Submodule ℝ (Fi
     · simp only [PiLp.smul_apply, smul_eq_mul, hx2 ℓ hℓ κ t, mul_zero]
     · simp only [PiLp.smul_apply, smul_eq_mul, hx3 he m, mul_zero]
 
-/-- reference lattice -/
 def fibR (u v : ℕ) : Submodule ℤ (FibE p k u v) where
   carrier := {x | (∀ ℓ κ, ∑ t : ZMod p, x (Sum.inl (ℓ, κ, t)) = 0) ∧ (∀ y, ∃ m : ℤ, x y = m)}
   add_mem' := by
@@ -66,7 +54,6 @@ def fibR (u v : ℕ) : Submodule ℤ (FibE p k u v) where
     · obtain ⟨m, hm⟩ := hx2 z
       exact ⟨a * m, by simp [hm]⟩
 
-/-- fibre parameters: layer `l`, graph/digit dimension `s`, `δ`, `z`, reference log `L`, front segment? -/
 structure FibPar where
   l : ℕ
   s : ℕ
@@ -75,19 +62,16 @@ structure FibPar where
   L : ℝ
   front : Bool
 
-/-- the scaled lattice of a rational fibre lattice `Λ` and a diagonal scaling `σ` -/
 def scaled (u v : ℕ) (Λ : Submodule ℤ (FibE p k u v)) (σ : FibX p k u v → ℝ) : Submodule ℤ (FibE p k u v) :=
   Λ.map ((LinearMap.pi (fun y => (σ y) • LinearMap.proj y) :
         (FibX p k u v → ℝ) →ₗ[ℝ] (FibX p k u v → ℝ)).restrictScalars ℤ |>.comp
       (WithLp.linearEquiv 2 ℤ (FibX p k u v → ℝ)).toLinearMap |> fun f =>
         (WithLp.linearEquiv 2 ℤ (FibX p k u v → ℝ)).symm.toLinearMap.comp f)
 
-/-- `2 log covol (Λ' ∩ fibSec 𝓛 e)` -/
 def Hsec (u v : ℕ) (Λ' : Submodule ℤ (FibE p k u v)) (𝓛 : Finset (Line p k)) (e : Bool) : ℝ :=
   2 * Real.log (ZLattice.covolume (E := ↥(fibSec p k u v 𝓛 e))
     (Λ'.comap ((fibSec p k u v 𝓛 e).subtype.restrictScalars ℤ)) MeasureTheory.volume)
 
-/-- translation by `a` -/
 def fibTransl (u v : ℕ) (a : Fin k → ZMod p) : FibX p k u v ≃ FibX p k u v where
   toFun
     | Sum.inl (ℓ, κ, t) => Sum.inl (ℓ, κ, t + lin ℓ a)
@@ -106,8 +90,6 @@ def fibTransl (u v : ℕ) (a : Fin k → ZMod p) : FibX p k u v ≃ FibX p k u v
     · simp
     · rfl
 
-/-- the right-hand side of (4.4) with the coefficients of the proof of Proposition 7.2 (`a_{j,I} = zL`,
-`b_{j,I} = δL`, `h_{j,J} = Cerr·β·L`; for `l = 1` the term `u L t(1-t)/8` of (5.4)) -/
 def rhs9 (u v : ℕ) (fp : FibPar) (β Cerr : ℝ) (𝓛 : Finset (Line p k)) (e : Bool) : ℝ :=
   let A' : ℝ := (p : ℝ) ^ k - 1
   let t : ℝ := 𝓛.card / Fintype.card (Line p k)

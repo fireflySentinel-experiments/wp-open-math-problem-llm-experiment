@@ -1,9 +1,9 @@
-import SpherePack.Eigen
-import SpherePack.Defs
+module
 
-/-!
-# Deformation families: combinations, traces, Bessel
--/
+public import SpherePack.Eigen
+public import SpherePack.Defs
+
+@[expose] public section
 
 open MeasureTheory Real Module Metric Set
 open scoped ENNReal
@@ -30,11 +30,6 @@ lemma comb_symm (hH : IsDeformFamily H) (c : Fin m → ℝ) : (∑ k, c k • H 
   exact Finset.sum_congr rfl fun k _ => by rw [hH.symm k x y]
 
 omit [FiniteDimensional ℝ V] in
-lemma comb_trace (hH : IsDeformFamily H) (c : Fin m → ℝ) :
-    LinearMap.trace ℝ V (∑ k, c k • H k) = 0 := by
-  simp [map_sum, map_smul, hH.trace_zero]
-
-omit [FiniteDimensional ℝ V] in
 lemma comb_trace_sq (hH : IsDeformFamily H) (c : Fin m → ℝ) :
     LinearMap.trace ℝ V ((∑ k, c k • H k) ∘ₗ (∑ k, c k • H k)) = ∑ k, c k ^ 2 := by
   rw [← Module.End.mul_eq_comp, Finset.sum_mul_sum]
@@ -43,57 +38,6 @@ lemma comb_trace_sq (hH : IsDeformFamily H) (c : Fin m → ℝ) :
   refine Finset.sum_congr rfl fun k _ => ?_
   simp [sq]
 
-omit [FiniteDimensional ℝ V] in
-lemma norm_apply_sq_le_trace [FiniteDimensional ℝ V] (Y : V →ₗ[ℝ] V) (hY : Y.IsSymmetric) (v : V) :
-    ‖Y v‖ ^ 2 ≤ LinearMap.trace ℝ V (Y ∘ₗ Y) * ‖v‖ ^ 2 := by
-  obtain ⟨-, -, hsq⟩ := eigen_facts Y hY
-  set b := hY.eigenvectorBasis (rfl : finrank ℝ V = finrank ℝ V) with hb
-  set μ := hY.eigenvalues (rfl : finrank ℝ V = finrank ℝ V) with hμ
-  rw [hsq]
-  have h1 : ‖Y v‖ ^ 2 = ∑ i, (μ i * b.repr v i) ^ 2 := by
-    rw [← b.repr.norm_map, EuclideanSpace.norm_sq_eq]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [hb, hY.eigenvectorBasis_apply_self_apply, ← hb]
-    simp only [Real.norm_eq_abs, sq_abs]
-    rfl
-  have h2 : ‖v‖ ^ 2 = ∑ i, (b.repr v i) ^ 2 := by
-    rw [← b.repr.norm_map, EuclideanSpace.norm_sq_eq]
-    simp
-  rw [h1, h2, Finset.mul_sum]
-  refine Finset.sum_le_sum fun i _ => ?_
-  rw [mul_pow]
-  exact mul_le_mul_of_nonneg_right
-    (Finset.single_le_sum (f := fun j => μ j ^ 2) (fun j _ => sq_nonneg _) (Finset.mem_univ i))
-    (sq_nonneg _)
-
-/-- Bessel's inequality for the deformation family: `∑ ⟪H_k v, v⟫² ≤ ‖v‖⁴`. -/
-lemma sum_sq_inner_le (hH : IsDeformFamily H) (v : V) :
-    ∑ k, (inner ℝ (H k v) v) ^ 2 ≤ ‖v‖ ^ 4 := by
-  set c : Fin m → ℝ := fun k => inner ℝ (H k v) v with hc
-  set s := ∑ k, c k ^ 2 with hs
-  have hs0 : 0 ≤ s := Finset.sum_nonneg fun k _ => sq_nonneg _
-  set Y := ∑ k, c k • H k with hY
-  have hYv : inner ℝ (Y v) v = s := by
-    rw [hY, comb_apply_inner]
-    simp [hs, hc, sq]
-  have hnorm := norm_apply_sq_le_trace Y (comb_symm hH c) v
-  rw [hY, comb_trace_sq hH c, ← hY, ← hs] at hnorm
-  have hcs : s ^ 2 ≤ s * ‖v‖ ^ 4 := by
-    have h1 : |inner ℝ (Y v) v| ≤ ‖Y v‖ * ‖v‖ := abs_real_inner_le_norm _ _
-    rw [hYv, abs_of_nonneg hs0] at h1
-    have h2 : s ^ 2 ≤ ‖Y v‖ ^ 2 * ‖v‖ ^ 2 := by
-      rw [← mul_pow]
-      exact pow_le_pow_left₀ hs0 h1 2
-    calc s ^ 2 ≤ ‖Y v‖ ^ 2 * ‖v‖ ^ 2 := h2
-      _ ≤ s * ‖v‖ ^ 2 * ‖v‖ ^ 2 := mul_le_mul_of_nonneg_right hnorm (sq_nonneg _)
-      _ = s * ‖v‖ ^ 4 := by ring
-  rcases hs0.lt_or_eq with hpos | hzero
-  · have := (mul_le_mul_iff_of_pos_left hpos).mp (by nlinarith : s * s ≤ s * ‖v‖ ^ 4)
-    exact this
-  · rw [← hzero]
-    positivity
-
 end Deform
-
 
 end SpherePack.Conc

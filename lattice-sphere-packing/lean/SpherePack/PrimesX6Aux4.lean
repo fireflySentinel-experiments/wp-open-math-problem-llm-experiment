@@ -1,9 +1,8 @@
-import SpherePack.PrimesX6Aux3
+module
 
-/-!
-# The front segment at `b_*`: with `F_{b_*} = K' P_{b_*} + 16 b_*` ((7.4), `K' = K + 3ϖ/L`),
-`b_* Ψ(ξ_{b_*}) ≤ π K²/16 + 50000 n/L`.
--/
+public import SpherePack.PrimesX6Aux3
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -20,7 +19,6 @@ lemma Pl_nonneg' (l : ℕ) : 0 ≤ Pl l := by
   have hi2 : (2 : ℝ) ≤ i := by exact_mod_cast (Finset.mem_Icc.1 hi).1
   apply div_nonneg <;> linarith
 
-/-- `P ≤ 201 K/L` -/
 lemma P_le (K L h b P : ℝ) (hL0 : 0 < L) (hh0 : 0 < h) (hK0 : 0 < K) (hLK : L ≤ K)
     (hLh : L ≤ 200 * h) (hKh : 100 * h ≤ K)
     (hb2 : b < K ^ 2 / h ^ 2 + 1) (hb10 : 10000 ≤ b)
@@ -47,7 +45,7 @@ lemma P_le (K L h b P : ℝ) (hL0 : 0 < L) (hh0 : 0 < h) (hK0 : 0 < K) (hLK : L 
     _ = 201 * K / L := by ring
 
 set_option maxHeartbeats 1000000 in
-/-- the real-number core of `bstar_Psi_le` -/
+
 lemma core_bound (K L n E h b P : ℝ) (hL : 10 ^ 10 ≤ L) (hE0 : 0 ≤ E) (hEK : E ≤ K)
     (hh40 : 40 ≤ h) (hLh : L ≤ 200 * h) (hhL : h ≤ L / 100) (hKh : 100 * h ≤ K)
     (hKL3 : L ^ 3 ≤ K) (hnK2 : K ^ 2 ≤ 30 * n)
@@ -89,7 +87,7 @@ lemma core_bound (K L n E h b P : ℝ) (hL : 10 ^ 10 ≤ L) (hE0 : 0 ≤ E) (hEK
       rw [div_le_iff₀ hL0]
       nlinarith [mul_nonneg (sq_nonneg K) (by linarith : (0 : ℝ) ≤ L - 7)]
     linarith
-  -- sizes of `n/L`
+
   have hnL3 : L ^ 3 ≤ n := by
     have h6 : (L ^ 3) ^ 2 ≤ 30 * n := by
       calc (L ^ 3) ^ 2 ≤ K ^ 2 := pow_le_pow_left₀ (by positivity) hKL3 2
@@ -105,7 +103,7 @@ lemma core_bound (K L n E h b P : ℝ) (hL : 10 ^ 10 ≤ L) (hE0 : 0 ≤ E) (hEK
     have : K ^ 2 / L ≤ 30 * n / L := by gcongr
     calc K ^ 2 / L ≤ 30 * n / L := this
       _ = 30 * (n / L) := by ring
-  -- `b ≤ n/L + 1`
+
   have hh2 : 30 * L ≤ h ^ 2 := by
     have h1 : L ^ 2 ≤ (200 * h) ^ 2 := pow_le_pow_left₀ hL0.le hLh 2
     nlinarith [mul_le_mul_of_nonneg_right hL' hL0.le]
@@ -166,7 +164,6 @@ lemma core_bound (K L n E h b P : ℝ) (hL : 10 ^ 10 ≤ L) (hE0 : 0 ≤ E) (hEK
   rw [e]
   linarith [t1, t1a, t1b, t2, t3]
 
-/-- `b_* Ψ(ξ_{b_*}) ≤ b_* ξ_{b_*}²/4 ≤ π K²/16 + 50000 n/L` -/
 theorem bstar_Psi_le (h : Pm.RecHyp) (hL : 10 ^ 10 ≤ Pm.L) (hEK : Pm.E ≤ Pm.K) :
     (Pm.bstar : ℝ) * Psi Pm.lam (Pm.xiL Pm.bstar) ≤ π * Pm.K ^ 2 / 16 + 50000 * Pm.c.n / Pm.L := by
   have hb10 := rec_bstar_ge h

@@ -1,15 +1,14 @@
-import Mathlib
+module
 
-/-!
-# Exponentials beat polynomials; the regime of large `t = log T`
--/
+public import Mathlib
+
+@[expose] public section
 
 open Real Filter Topology
 
 noncomputable section
 namespace SpherePack.X.EntXAux
 
-/-- exponentials beat polynomials -/
 lemma ev_poly_exp (c C : ℝ) (hc : 0 < c) (k : ℕ) :
     ∀ᶠ t in atTop, C * (t + 1) ^ k ≤ Real.exp (c * t) := by
   have h1 : Tendsto (fun t : ℝ => Real.exp (c * t) / (c * t) ^ k) atTop atTop :=
@@ -27,7 +26,6 @@ lemma ev_poly_exp (c C : ℝ) (hc : 0 < c) (k : ℕ) :
     rw [hM, mul_assoc, ← mul_pow]; congr 2; field_simp
   linarith
 
-/-- the regime of large `t` -/
 def Reg (Cerr eps₀ CXmax : ℝ) (t : ℝ) : Prop :=
   200000 ≤ t ∧ 2 * (t + 1) ^ 1 ≤ Real.exp (6 / 1000 * t) ∧
     16 * CXmax * (t + 1) ^ 2 ≤ Real.exp (1 / 3 * t) ∧ 1 * (t + 1) ^ 3 ≤ Real.exp (1 / 4 * t) ∧

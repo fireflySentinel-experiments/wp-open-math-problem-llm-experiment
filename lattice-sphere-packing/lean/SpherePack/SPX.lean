@@ -1,10 +1,10 @@
-import SpherePack.SPXF
-import SpherePack.SPXB
-import SpherePack.SPXAsm
+module
 
-/-!
-# The fibre lattices of the proof of Proposition 7.2 ((5.4) for `l = 1`, Proposition 5.3, Proposition 6.1): assembly of `SPXF` and `SPXB`
--/
+public import SpherePack.SPXF
+public import SpherePack.SPXB
+public import SpherePack.SPXAsm
+
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -13,7 +13,6 @@ namespace SPX
 
 variable (p k : ℕ) [Fact p.Prime]
 
-/-- the rational fibre lattice: front construction for layer 1 and the front segment, back construction otherwise -/
 def fibLatQ (u v : ℕ) (fp : FibPar) : Submodule ℤ (FibE p k u v) :=
   if fp.l = 1 ∨ fp.front = true then fibLatQF p k u v fp else fibLatQB p k u v fp
 
@@ -55,8 +54,6 @@ lemma fibScale_inl (u v : ℕ) (fp : FibPar) (ℓ : Line p k) (κ : Fin u) (t t'
   · simp only [h, ↓reduceIte]; exact fibScaleF_inl p k u v fp ℓ κ t t'
   · simp only [h, ↓reduceIte]; exact fibScaleB_inl p k u v fp ℓ κ t t'
 
-/-- The local bound (4.4) for the fibre lattices of the proof of Proposition 7.2: (5.4) for `l = 1`,
-Proposition 5.3 for `2 ≤ l ≤ b_*`, Proposition 6.1 for `l > b_*`. -/
 theorem lemma3 : ∃ (p₀ k₀ : ℕ) (Cerr β₀ : ℝ), 0 ≤ Cerr ∧ 0 < β₀ ∧ ∀ (p k : ℕ) [Fact p.Prime], p₀ ≤ p →
     16 ≤ k → k₀ ≤ k → (k : ℝ) ≤ (p : ℝ) ^ ((2 : ℝ) / 3) →
     ∀ (u v : ℕ) (fp : FibPar) (β : ℝ), 1 ≤ u → 1 ≤ fp.l → 0 < fp.L → fp.L ≤ Real.log p →

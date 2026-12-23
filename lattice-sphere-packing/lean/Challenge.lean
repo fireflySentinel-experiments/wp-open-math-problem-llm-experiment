@@ -1,74 +1,57 @@
-import Challenge.Packing
-import Challenge.General
-import Challenge.ParamsX
+module
 
-/-!
-# Lower bounds for the lattice sphere packing density
+public import Challenge.Packing
+public import Challenge.ParamsX
+public import Challenge.Rational
 
-A lattice packing in `ℝ^d` is a full-rank lattice `L` all of whose non-zero vectors have norm at least
-`1`; its density is `vol(B(1/2)) / covol(L)`, and `Δ_d^L` (`SpherePack.latticeDensity d`) is the
-supremum of these densities. A packing is a set of centres at mutual distance at least `1`; its density
-is the upper density `limsup_{R → ∞} vol((⋃_x B(x, 1/2)) ∩ B(0, R)) / vol(B(0, R))`, and `Δ_d`
-(`SpherePack.packingDensity d`) is the supremum of these densities.
+@[expose] public section
 
-This file states the main results. The `Challenge` library imports only Mathlib. The definitions are in
-`Challenge/Packing.lean`, `Challenge/General.lean` and `Challenge/ParamsX.lean`, with the same text, in
-the same order, as in `SpherePack/Packing.lean`, `SpherePack/General.lean` and `SpherePack/ParamsX.lean`.
-
-* `SpherePack.main`: there are `C > 0` and `d₀` such that
-  `Δ_d^L ≥ 2^{-d} d³ exp(-C (log d)^{2/3} (log log d)^{1/3})` for all `d ≥ d₀`.
-* `SpherePack.main_general`: for all `d ≥ d₀`, the same lower bound holds for `Δ_d^L`, and
-  `Δ_d^L ≤ Δ_d`.
-* `SpherePack.latticeDensity_le_packingDensity`: `Δ_d^L ≤ Δ_d` for every `d > 0`.
-* `SpherePack.X.main_explicit`: with `C_* = 3 (169π/336)^{1/3}` (`SpherePack.X.Cstar`), `T = log d`
-  and `H = log T`, there are `C₂` and `d₀` such that
-  `Δ_d^L ≥ 2^{-d} d³ exp(-C_* T^{2/3} H^{1/3} (1 - (76/273) log H / H + (32/91) log log H / H + C₂ / H))`
-  for all `d ≥ d₀`.
-* `SpherePack.X.main_explicit_clean`: there is `d₀` such that
-  `Δ_d^L ≥ 2^{-d} d³ exp(-C_* (log d)^{2/3} (log log d)^{1/3})` for all `d ≥ d₀`.
--/
-
-open MeasureTheory Module Real Metric
+open MeasureTheory Module Real Metric Filter Topology Asymptotics
 noncomputable section
 namespace SpherePack
 
-/-- `Δ_d ≥ Δ_d^L` -/
-theorem latticeDensity_le_packingDensity (d : ℕ) (hd : 0 < d) :
-    ENNReal.ofReal (latticeDensity d) ≤ packingDensity d := by
+theorem main : ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
+    ENNReal.ofReal (latticeDensity d) ≤ packingDensity d ∧
+    ((2 : ℝ) ^ d)⁻¹ * (d : ℝ) ^ 3 * Real.exp (-X.Cstar * X.Rd d) ≤ latticeDensity d := by
   sorry
 
-namespace X
-
-theorem main_explicit : ∃ C₂ : ℝ, ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
-    (2 : ℝ) ^ (-(d : ℝ)) * (d : ℝ) ^ 3 *
-      Real.exp (-Cstar * Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3) *
-        (1 - 76 / 273 * Real.log (Real.log (Real.log d)) / Real.log (Real.log d) +
-          32 / 91 * Real.log (Real.log (Real.log (Real.log d))) / Real.log (Real.log d) +
-          C₂ / Real.log (Real.log d))) ≤ latticeDensity d := by
+theorem refined : ∃ E : ℝ → ℝ, E =O[atTop] (fun H : ℝ => 1 / H) ∧
+    ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
+    ENNReal.ofReal (latticeDensity d) ≤ packingDensity d ∧
+    ((2 : ℝ) ^ d)⁻¹ * (d : ℝ) ^ 3 *
+      Real.exp (-X.Cstar * X.Rd d *
+        (1 - 76 / 273 * Real.log (X.Hd d) / X.Hd d +
+          32 / 91 * Real.log (Real.log (X.Hd d)) / X.Hd d + E (X.Hd d))) ≤ latticeDensity d := by
   sorry
 
-/-- the clean form: `2^d Δ_d^L ≥ d³ exp(-C_* T^{2/3} H^{1/3})` for all large `d` -/
-theorem main_explicit_clean : ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
-    (2 : ℝ) ^ (-(d : ℝ)) * (d : ℝ) ^ 3 *
-      Real.exp (-Cstar * Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3)) ≤
-      latticeDensity d := by
+theorem sym (D : Set ℕ) (hD : D.Infinite) (Λ : (d : D) → Submodule ℤ (RE d))
+    (G : D → Type) [∀ d, CommGroup (G d)] [∀ d, Fintype (G d)]
+    (A : (d : D) → G d →* Matrix.orthogonalGroup (Fin d) ℝ)
+    (hΛ : ∀ d, ∃ _ : DiscreteTopology (Λ d), IsZLattice ℝ (Λ d) ∧ ZLattice.covolume (Λ d) = 1)
+    (hG : ∀ d, Odd (Fintype.card (G d)) ∧ Fintype.card (G d) < d ∧
+      Function.Injective (A d) ∧ PreservesLattice (A d) (Λ d) ∧ MultiplicityAtLeastTwo (A d) (Λ d))
+    (hM : ∃ ε : D → ℝ, Tendsto ε atTop (𝓝 0) ∧
+      ∀ d, (Fintype.card (G d) : ℝ) = ((d : ℕ) : ℝ) ^ (1 - ε d))
+    (hq : ∃ ε : D → ℝ, Tendsto ε atTop (𝓝 0) ∧
+      ∀ d, (finrank ℝ (Q0 (A d)) : ℝ) = ((d : ℕ) : ℝ) ^ (2 - ε d))
+    (hτ : ∃ τ : D → ℝ, Tendsto (fun d : D => τ d / Real.log (d : ℕ)) atTop atTop ∧
+      ∀ d, SectionCriterion (A d) (Λ d) (τ d)) :
+    ∃ ε : D → ℝ, Tendsto ε atTop (𝓝 0) ∧ ∀ d : D,
+      (1 - ε d) * ((Fintype.card (G d) : ℝ) * (finrank ℝ (Q0 (A d)) : ℝ) / Real.exp 1) ≤
+        (2 : ℝ) ^ (d : ℕ) * latticeDensity d := by
   sorry
 
-end X
-
-/-- `Δ_d^L ≥ 2^{-d} d³ exp(-C (log d)^{2/3} (log log d)^{1/3})` for all large `d` (Theorem 1.1, with `C = C_*`). -/
-theorem main : ∃ C : ℝ, 0 < C ∧ ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
-    (2 : ℝ) ^ (-(d : ℝ)) * (d : ℝ) ^ 3 *
-      Real.exp (-C * Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3)) ≤
-      latticeDensity d := by
-  sorry
-
-/-- Theorem 1.1, both inequalities. -/
-theorem main_general : ∃ C : ℝ, 0 < C ∧ ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
-    ENNReal.ofReal ((2 : ℝ) ^ (-(d : ℝ)) * (d : ℝ) ^ 3 *
-      Real.exp (-C * Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3))) ≤
-      ENNReal.ofReal (latticeDensity d) ∧
-    ENNReal.ofReal (latticeDensity d) ≤ packingDensity d := by
+theorem construction : ∃ (τ : ℕ → ℝ) (M m : ℕ → ℕ),
+    Tendsto (fun d : ℕ => τ d / Real.log d) atTop atTop ∧
+    (fun d : ℕ => Real.log ((d : ℝ) / M d)) =o[atTop] X.Rd ∧
+    (fun d : ℕ => Real.log ((d : ℝ) / m d)) =O[atTop] X.Rd ∧
+    ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
+      ∃ (G : Type) (_ : CommGroup G) (_ : Fintype G) (A : G →* Matrix.orthogonalGroup (Fin d) ℝ)
+        (Λ : Submodule ℤ (RE d)),
+        (∃ _ : DiscreteTopology Λ, IsZLattice ℝ Λ ∧ ZLattice.covolume Λ = 1) ∧
+        Odd (Fintype.card G) ∧ Fintype.card G < d ∧ Function.Injective A ∧
+        PreservesLattice A Λ ∧ MultiplicityAtLeastTwo A Λ ∧ SectionCriterion A Λ (τ d) ∧
+        Fintype.card G = M d ∧ finrank ℝ (fixedSpace A) = m d := by
   sorry
 
 end SpherePack

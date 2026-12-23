@@ -1,8 +1,8 @@
-import SpherePack.SPAux3
+module
 
-/-!
-# `SPReg.VS` of a union of lines, in terms of the decomposition
--/
+public import SpherePack.SPAux3
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -33,7 +33,6 @@ lemma sum_coefL (ℓ : Line p v) (G : (Fin v → ZMod p) → ℝ) : ∑ t, coefL
 
 lemma dot_zero_left (x : Fin v → ZMod p) : dot p v 0 x = 0 := by simp [dot]
 
-/-- membership in `V_S` for a union of lines -/
 theorem mem_VS_iff (𝓛 : Finset (Line p v)) (e : Bool) (F : RE p v) :
     F ∈ VS p v (lineSet 𝓛 e) ↔
       (e = false → meanF (fun x => F x) = 0) ∧ ∀ ℓ ∉ 𝓛, ∀ t, coefL ℓ (fun x => F x) t = 0 := by

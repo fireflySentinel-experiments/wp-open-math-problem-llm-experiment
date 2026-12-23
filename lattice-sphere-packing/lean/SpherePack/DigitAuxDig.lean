@@ -1,8 +1,8 @@
-import Mathlib
+module
 
-/-!
-# Base-p digits (for the proof of Lemma 6.2)
--/
+public import Mathlib
+
+@[expose] public section
 
 open Finset
 
@@ -12,10 +12,8 @@ namespace DigitAux
 
 variable {p : ℕ}
 
-/-- the j-th base-p digit -/
 def dg (p n j : ℕ) : ℕ := n / p ^ j % p
 
-/-- digit sum over the first k digits -/
 def dsum (p k n : ℕ) : ℕ := ∑ j ∈ range k, dg p n j
 
 lemma dg_lt (hp : 0 < p) (n j : ℕ) : dg p n j < p := Nat.mod_lt _ hp
@@ -43,7 +41,6 @@ lemma sum_lt_pow (hp : 0 < p) (k : ℕ) (d : ℕ → ℕ) (hd : ∀ j < k, d j <
       rw [mul_comm (p ^ k) p, ← Nat.succ_mul, Nat.succ_eq_add_one, Nat.sub_add_cancel hp]
     omega
 
-/-- digits of ∑ d_j p^j with d_j < p -/
 lemma dg_of_sum (hp : 0 < p) (k : ℕ) (d : ℕ → ℕ) (hd : ∀ j < k, d j < p) (i : ℕ) (hi : i < k) :
     dg p (∑ j ∈ range k, d j * p ^ j) i = d i := by
   induction k generalizing d i with

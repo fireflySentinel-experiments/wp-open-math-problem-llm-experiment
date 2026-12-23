@@ -1,15 +1,11 @@
-import SpherePack.PolyMax
-import SpherePack.Eigen
-import SpherePack.Net
-import SpherePack.MachAux
+module
 
-/-!
-# The ellipsoid machine, core step
+public import SpherePack.PolyMax
+public import SpherePack.Eigen
+public import SpherePack.Net
+public import SpherePack.MachAux
 
-From a single `G`-invariant lattice without short vectors (other than the shell of `full`
-vectors), build the deformed lattice `A^{1/2} L`, choosing the deformation by Lemma 3.1 (the maximum
-principle on the polytope cut out by the shell constraints and the net constraints).
--/
+@[expose] public section
 
 open MeasureTheory Real Module Metric
 noncomputable section
@@ -19,21 +15,17 @@ section Coords
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- `c_v = (⟪H_k v, v⟫)_k ∈ ℝ^m`. -/
 def cvec {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (v : V) : EuclideanSpace ℝ (Fin m) :=
   WithLp.toLp 2 (fun k => inner ℝ (H k v) v)
-
-lemma cvec_apply {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (v : V) (k : Fin m) :
-    cvec H v k = inner ℝ (H k v) v := rfl
 
 lemma norm_cvec {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (v : V) :
     ‖cvec H v‖ = √(∑ k, (inner ℝ (H k v) v) ^ 2) := by
   rw [EuclideanSpace.norm_eq]
-  simp [cvec_apply]
+  simp [cvec]
 
 lemma inner_cvec {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (v : V) (x : EuclideanSpace ℝ (Fin m)) :
     inner ℝ (cvec H v) x = ∑ k, x k * inner ℝ (H k v) v := by
-  simp [PiLp.inner_apply, cvec_apply]
+  simp [PiLp.inner_apply, cvec]
 
 lemma norm_cvec_pos {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (v : V)
     (h : ∑ k, (inner ℝ (H k v) v) ^ 2 ≠ 0) : 0 < ‖cvec H v‖ := by
@@ -44,7 +36,6 @@ lemma cvec_eq_zero {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (v : V)
     (h : ∑ k, (inner ℝ (H k v) v) ^ 2 = 0) : cvec H v = 0 := by
   rw [← norm_eq_zero, norm_cvec, h, Real.sqrt_zero]
 
-/-- The deformation `X_x = √(2/m) ∑ x_k H_k`. -/
 def Xop {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (x : EuclideanSpace ℝ (Fin m)) : V →ₗ[ℝ] V :=
   ∑ k, (√(2 / m) * x k) • H k
 
@@ -54,7 +45,6 @@ lemma inner_Xop {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (x : EuclideanSpace �
 
 end Coords
 
-/-- A symmetric operator whose quadratic form is bounded by `κ` has `tr X² ≤ dim · κ²`. -/
 theorem trace_sq_le_of_quad {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {X : V →ₗ[ℝ] V} (hX : X.IsSymmetric) {κ : ℝ}
     (hop : ∀ v, |inner ℝ (X v) v| ≤ κ * ‖v‖ ^ 2) :
@@ -92,7 +82,7 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
       2 * 9 ^ finrank ℝ V * Ft s (κ / 2 * √(m / 2)) ≤ m) :
     ∃ L' : Submodule ℤ V, (∃ (_ : DiscreteTopology L'), IsZLattice ℝ L') ∧
       (∀ v ∈ L', v ≠ 0 → 1 ≤ ‖v‖) ∧
-      ZLattice.covolume L' ≤ Real.exp (-(1 - κ) * (s - 3)) * ZLattice.covolume L := by
+      ZLattice.covolume L' ≤ Real.exp (-(1 - κ) * (s - 1)) * ZLattice.covolume L := by
   classical
   set n := Fintype.card G with hn
   have hn0 : 0 < n := Fintype.card_pos
@@ -102,7 +92,7 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     rw [← Real.sqrt_mul (by positivity)]
     rw [show (2 / (m : ℝ)) * (m / 2) = 1 by field_simp]
     exact Real.sqrt_one
-  -- the shell set
+
   set P : V → Prop := fun v => 1 < ‖v‖ ∧ ‖v‖ ≤ 1 + 4 * κ ∧ ∑ k, (inner ℝ (H k v) v) ^ 2 ≠ 0
     with hP
   have hShfin : ((L : Set V) ∩ full ∩ {v | P v}).Finite :=
@@ -112,7 +102,7 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   have hSh : ∀ v, v ∈ Sh ↔ v ∈ L ∧ v ∈ full ∧ P v := by
     intro v
     simp only [hShdef, Set.Finite.mem_toFinset, Set.mem_inter_iff, SetLike.mem_coe,
-      Set.mem_setOf_eq, and_assoc]
+      Set.mem_ofPred_eq, and_assoc]
   have hSh₂fin : ((L : Set V) ∩ {v | v ≠ 0 ∧ v ∉ full} ∩ {v | P v}).Finite :=
     (finite_inter_closedBall L (1 + 4 * κ)).subset
       (fun v hv => ⟨hv.1.1, mem_closedBall_zero_iff.2 hv.2.2.1⟩)
@@ -120,11 +110,11 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   have hSh₂ : ∀ v, v ∈ Sh₂ ↔ v ∈ L ∧ v ≠ 0 ∧ v ∉ full ∧ P v := by
     intro v
     simp only [hSh₂def, Set.Finite.mem_toFinset, Set.mem_inter_iff, SetLike.mem_coe,
-      Set.mem_setOf_eq, and_assoc]
-  -- orbit constraints
+      Set.mem_ofPred_eq, and_assoc]
+
   let orb : V → EuclideanSpace ℝ (Fin m) × ℝ := fun v => (-(‖cvec H v‖⁻¹) • cvec H v, bval H v)
   set C₁ := Sh.image orb with hC₁
-  -- net constraints
+
   obtain ⟨S, hS1, hScard, hSnet⟩ := exists_sphere_net (V := V)
   set NI := (S ×ˢ (Finset.univ : Finset Bool)).filter
     (fun p => ∑ k, (inner ℝ (H k p.1) p.1) ^ 2 ≠ 0) with hNI
@@ -134,7 +124,7 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   set C₂ := NI.image ν with hC₂
   set C₃ := Sh₂.image orb with hC₃
   set C := C₁ ∪ (C₂ ∪ C₃) with hC
-  -- the constraints are normalised and have positive offsets
+
   have hbval : ∀ v, bval H v = √(m / 2) * (‖v‖ ^ 2 - 1) / ‖cvec H v‖ := by
     intro v; rw [bval, norm_cvec]
   have horbprop : ∀ v : V, 1 < ‖v‖ → ∑ k, (inner ℝ (H k v) v) ^ 2 ≠ 0 →
@@ -169,7 +159,7 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
       · simp only [ν]
         positivity
   have hFnn : ∀ p ∈ C, 0 ≤ Ft s p.2 := fun p hp => Ft_nonneg hs0 (hCprop p hp).2.le
-  -- orbit invariance
+
   have horb : ∀ v₀ : V, ∀ q : G × Bool,
       (∀ k, inner ℝ (H k ((if q.2 then (-1 : ℝ) else 1) • act q.1 v₀))
           ((if q.2 then (-1 : ℝ) else 1) • act q.1 v₀) = inner ℝ (H k v₀) v₀) ∧
@@ -185,9 +175,9 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
       orb w = orb v := by
     intro v w hk hnorm
     have hc : cvec H w = cvec H v := by
-      ext k; simp only [cvec_apply, hk]
+      ext k; simp [cvec, hk]
     simp only [orb, hc, bval, hnorm, hk]
-  -- fibres of `orb` on the shell have at least `2n` elements
+
   have hmaps : ∀ v ∈ Sh, orb v ∈ C₁ := fun v hv => Finset.mem_image_of_mem orb hv
   have hfib : ∀ p ∈ C₁, (2 * n : ℝ) ≤ ((Sh.filter (fun v => orb v = p)).card : ℝ) := by
     intro p hp
@@ -285,14 +275,14 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     have hB := hle C₂ C₃ (fun p hp => hFnn p (Finset.mem_union_right _ hp))
     have : ∑ p ∈ C, Ft s p.2 = ∑ p ∈ C₁ ∪ (C₂ ∪ C₃), Ft s p.2 := rfl
     linarith
-  -- the deformation of a point `y` of the deformation space
+
   have hXXy : ∀ y : EuclideanSpace ℝ (Fin m),
       LinearMap.trace ℝ V (Xop H y ∘ₗ Xop H y) = 2 / m * ‖y‖ ^ 2 := by
     intro y
     rw [Xop, IsDeformFamily.trace_sum_comp hH, EuclideanSpace.real_norm_sq_eq, Finset.mul_sum]
     congr 1; ext k
     rw [mul_pow, Real.sq_sqrt (by positivity)]
-  -- operator norm control via the net, at every point of the polytope
+
   have hopC : ∀ y : EuclideanSpace ℝ (Fin m), (∀ p ∈ C, inner ℝ p.1 y ≤ p.2) →
       ∀ v, |inner ℝ (Xop H y v) v| ≤ κ * ‖v‖ ^ 2 := by
     intro y hyC
@@ -311,8 +301,8 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
             ⟨Finset.mem_product.2 ⟨hω, Finset.mem_univ _⟩, h0⟩)))
         have hT := hyC _ hmemT
         have hF := hyC _ hmemF
-        simp only [ν, if_true, one_smul, real_inner_smul_left] at hT
-        simp only [ν, Bool.false_eq_true, if_false, neg_smul, one_smul, inner_neg_left,
+        simp only [ν, ite_true, one_smul, real_inner_smul_left] at hT
+        simp only [ν, Bool.false_eq_true, ite_false, neg_smul, one_smul, inner_neg_left,
           real_inner_smul_left] at hF
         have hb : |inner ℝ (cvec H ω) y| ≤ κ / 2 * √(m / 2) := by
           rw [abs_le]
@@ -336,7 +326,7 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     calc |inner ℝ (Xop H y v) v| ≤ 2 * (κ / 2) * ‖v‖ ^ 2 :=
           hSnet (Xop H y) (IsDeformFamily.isSymmetric_sum hH _) (κ / 2) hnet v
       _ = κ * ‖v‖ ^ 2 := by ring
-  -- the polytope is bounded
+
   have hbdd : Bornology.IsBounded
       {y : EuclideanSpace ℝ (Fin m) | ∀ j : C, inner ℝ j.1.1 y ≤ j.1.2} := by
     rw [Metric.isBounded_iff_subset_closedBall 0]
@@ -356,11 +346,11 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     calc ‖y‖ ^ 2 ≤ m / 2 * (finrank ℝ V * κ ^ 2) := h1
       _ ≤ m / 2 * (finrank ℝ V * 1) := by gcongr
       _ ≤ m * finrank ℝ V := by nlinarith
-  -- Lemma 3.1 on the polytope
-  obtain ⟨x, hx, hxF⟩ := polytope_max (J := C) (fun j => j.1.1)
+
+  obtain ⟨x, hx, -, hxF⟩ := polytope_max (J := C) (fun j => j.1.1)
     (fun j => (hCprop j.1 j.2).1) (fun j => j.1.2) (fun j => (hCprop j.1 j.2).2) hbdd
     (s := s) (by linarith)
-  have hxn : 2 * m * (s - 3) ≤ ‖x‖ ^ 2 := by
+  have hxn : 2 * m * (s - 1) ≤ ‖x‖ ^ 2 := by
     rw [finrank_euclideanSpace_fin] at hxF
     have h1 : ∑ j : C, Ft s j.1.2 ≤ m := by
       rw [Finset.sum_coe_sort C (fun p : EuclideanSpace ℝ (Fin m) × ℝ => Ft s p.2)]
@@ -373,11 +363,11 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   have hXX : LinearMap.trace ℝ V (X ∘ₗ X) = 2 / m * ‖x‖ ^ 2 := hXXy x
   have hop : ∀ v, |inner ℝ (X v) v| ≤ κ * ‖v‖ ^ 2 := hopC x hxC
   obtain ⟨hdet, hlog⟩ := log_det_le hXs hXtr hκ0.le hκ hop
-  -- the positive operator `A = 1 + X` and its square root
+
   set A : V →ₗ[ℝ] V := 1 + X with hA
   have hAv : ∀ v, inner ℝ (A v) v = ‖v‖ ^ 2 + inner ℝ (X v) v := by
     intro v
-    simp [hA, inner_add_left, real_inner_self_eq_norm_sq]
+    simp [hA, inner_add_left]
   have hAs : A.IsSymmetric := by
     intro u w
     simp [hA, inner_add_left, inner_add_right, hXs u w]
@@ -397,7 +387,7 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   have hET' : E.symm.toLinearEquiv.toLinearMap = T := by
     ext v; exact hET v
   refine ⟨ZLattice.comap ℝ L E.toLinearMap, ⟨inferInstance, inferInstance⟩, ?_, ?_⟩
-  · -- minimum
+  ·
     intro w hw hw0
     obtain ⟨u, hu⟩ : ∃ u, u = E w := ⟨_, rfl⟩
     have hEw : u ∈ L := hu ▸ hw
@@ -450,11 +440,11 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
           linarith
       · exact hfar u (by linarith)
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have : ‖w‖ ^ 2 < 1 := by
-      rw [sq]; exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg w) hlt hlt.le
+      exact pow_lt_one₀ (norm_nonneg w) hlt (by decide)
     linarith
-  · -- covolume
+  ·
     rw [covolume_comap_eq L E, hET']
     have hcovpos := ZLattice.covolume_pos L
     gcongr
@@ -466,10 +456,10 @@ theorem machine_core {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
       rw [← Real.log_rpow habs, ← hdetT]
       · congr 1
         rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, sq_abs, sq]
-    have h3 : Real.log (LinearMap.det A) ≤ -(1 - κ) * (2 * (s - 3)) := by
+    have h3 : Real.log (LinearMap.det A) ≤ -(1 - κ) * (2 * (s - 1)) := by
       refine hlog.trans ?_
       rw [hXX]
-      have hx2 : 2 * (s - 3) ≤ ‖x‖ ^ 2 / m := by
+      have hx2 : 2 * (s - 1) ≤ ‖x‖ ^ 2 / m := by
         rw [le_div_iff₀ hm']; linarith
       have : 0 ≤ 1 - κ := by linarith
       have e : -(1 - κ) * (2 / m * ‖x‖ ^ 2) / 2 = -(1 - κ) * (‖x‖ ^ 2 / m) := by

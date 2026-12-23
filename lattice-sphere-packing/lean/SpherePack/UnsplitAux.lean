@@ -1,15 +1,14 @@
-import SpherePack.SPReg
+module
 
-/-!
-# Auxiliary lemmas for `SPAuxUnsplit.lean`
--/
+public import SpherePack.SPReg
+
+@[expose] public section
 
 open Real
 noncomputable section
 namespace SpherePack
 namespace UnsplitAux
 
-/-- `768 k log p ≤ p` for `p ≥ 4608^6` and `k ≤ p^{2/3}`. -/
 lemma unsplit_num2 {p k : ℝ} (hp : 4608 ^ 6 ≤ p) (hk : k ≤ p ^ ((2:ℝ) / 3)) :
     768 * (k * Real.log p) ≤ p := by
   have hp0 : 0 < p := lt_of_lt_of_le (by norm_num) hp
@@ -35,7 +34,6 @@ lemma unsplit_num2 {p k : ℝ} (hp : 4608 ^ 6 ≤ p) (hk : k ≤ p ^ ((2:ℝ) / 
     _ ≤ q * q ^ 5 := mul_le_mul_of_nonneg_right hqb hq5
     _ = p := by rw [← hq6]; ring
 
-/-- `b log(B/b) ≤ r log(B/r)` when `0 < r ≤ b` and `r + b = B`. -/
 lemma xlog_compare {r b B : ℝ} (hr : 0 < r) (hrb : r ≤ b) (hB : r + b = B) :
     b * Real.log (B / b) ≤ r * Real.log (B / r) := by
   have hb : 0 < b := lt_of_lt_of_le hr hrb
@@ -59,7 +57,6 @@ lemma xlog_compare {r b B : ℝ} (hr : 0 < r) (hrb : r ≤ b) (hB : r + b = B) :
   have e : (b - r) * (r / b) = r * ((b - r) / b) := by ring
   nlinarith
 
-/-- `b log(B/b) ≤ B - b` for `0 < b`. -/
 lemma xlog_le_sub {b B : ℝ} (hb : 0 < b) (hbB : b ≤ B) : b * Real.log (B / b) ≤ B - b := by
   have := Real.log_le_sub_one_of_pos (div_pos (lt_of_lt_of_le hb hbB) hb)
   have e : b * (B / b - 1) = B - b := by field_simp

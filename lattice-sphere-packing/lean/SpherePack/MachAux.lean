@@ -1,8 +1,8 @@
-import SpherePack.Defs
+module
 
-/-!
-# Auxiliary linear-algebra lemmas for the ellipsoid machine
--/
+public import SpherePack.Defs
+
+@[expose] public section
 
 open MeasureTheory Real Module Metric
 noncomputable section
@@ -12,6 +12,7 @@ section LinAlg
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
+omit [FiniteDimensional ℝ V] in
 theorem IsDeformFamily.linearIndependent {m : ℕ} {H : Fin m → V →ₗ[ℝ] V}
     (hH : IsDeformFamily H) : LinearIndependent ℝ H := by
   rw [Fintype.linearIndependent_iff]
@@ -20,7 +21,7 @@ theorem IsDeformFamily.linearIndependent {m : ℕ} {H : Fin m → V →ₗ[ℝ] 
   have h2 : (∑ i, c i • H i) ∘ₗ H l = ∑ i, c i • (H i ∘ₗ H l) := by
     ext v; simp
   simp only [h2, map_sum, map_smul, hH.orthonormal, smul_eq_mul, mul_ite, mul_one, mul_zero,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true, LinearMap.zero_comp, map_zero] at h1
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true, LinearMap.zero_comp, map_zero] at h1
   exact h1
 
 theorem IsDeformFamily.card_le {m : ℕ} {H : Fin m → V →ₗ[ℝ] V} (hH : IsDeformFamily H) :
@@ -28,7 +29,6 @@ theorem IsDeformFamily.card_le {m : ℕ} {H : Fin m → V →ₗ[ℝ] V} (hH : I
   have := (IsDeformFamily.linearIndependent hH).fintype_card_le_finrank
   simpa [Module.finrank_linearMap] using this
 
-/-- Bessel's inequality for the Hilbert–Schmidt orthonormal family `H`. -/
 theorem IsDeformFamily.sum_sq_le {m : ℕ} {H : Fin m → V →ₗ[ℝ] V} (hH : IsDeformFamily H)
     (v : V) : ∑ k, (inner ℝ (H k v) v) ^ 2 ≤ ‖v‖ ^ 4 := by
   set y : Fin m → ℝ := fun k => inner ℝ (H k v) v with hy
@@ -49,8 +49,8 @@ theorem IsDeformFamily.sum_sq_le {m : ℕ} {H : Fin m → V →ₗ[ℝ] V} (hH :
       simp [hY, Finset.smul_sum, smul_smul]
     rw [this]
     simp only [map_sum, map_smul, hH.orthonormal, smul_eq_mul, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq, Finset.mem_univ, if_true, hS, sq]
-  -- `‖Y v‖² ≤ tr(Y²) ‖v‖²`
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true, hS, sq]
+
   have hYn : ‖Y v‖ ^ 2 ≤ S * ‖v‖ ^ 2 := by
     let b := stdOrthonormalBasis ℝ V
     have e1 : ‖Y v‖ ^ 2 = ∑ i, (inner ℝ (Y (b i)) v) ^ 2 := by
@@ -82,6 +82,7 @@ theorem IsDeformFamily.sum_sq_le {m : ℕ} {H : Fin m → V →ₗ[ℝ] V} (hH :
   · nlinarith
   · rw [← h]; positivity
 
+omit [FiniteDimensional ℝ V] in
 theorem IsDeformFamily.isSymmetric_sum {m : ℕ} {H : Fin m → V →ₗ[ℝ] V} (hH : IsDeformFamily H)
     (y : Fin m → ℝ) : (∑ k, y k • H k).IsSymmetric := by
   intro u w
@@ -89,10 +90,12 @@ theorem IsDeformFamily.isSymmetric_sum {m : ℕ} {H : Fin m → V →ₗ[ℝ] V}
     inner_sum, inner_smul_left, inner_smul_right, (hH.symm _) u w]
   simp
 
+omit [FiniteDimensional ℝ V] in
 theorem IsDeformFamily.trace_sum {m : ℕ} {H : Fin m → V →ₗ[ℝ] V} (hH : IsDeformFamily H)
     (y : Fin m → ℝ) : LinearMap.trace ℝ V (∑ k, y k • H k) = 0 := by
   simp [map_sum, map_smul, hH.trace_zero]
 
+omit [FiniteDimensional ℝ V] in
 theorem IsDeformFamily.trace_sum_comp {m : ℕ} {H : Fin m → V →ₗ[ℝ] V} (hH : IsDeformFamily H)
     (y : Fin m → ℝ) :
     LinearMap.trace ℝ V ((∑ k, y k • H k) ∘ₗ (∑ k, y k • H k)) = ∑ k, y k ^ 2 := by
@@ -101,9 +104,8 @@ theorem IsDeformFamily.trace_sum_comp {m : ℕ} {H : Fin m → V →ₗ[ℝ] V} 
     simp [Finset.smul_sum, smul_smul]
   rw [this]
   simp only [map_sum, map_smul, hH.orthonormal, smul_eq_mul, mul_ite, mul_one, mul_zero,
-    Finset.sum_ite_eq, Finset.mem_univ, if_true, sq]
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true, sq]
 
-/-- Square root of a positive symmetric operator. -/
 theorem exists_sqrt_of_nonneg {A : V →ₗ[ℝ] V} (hA : A.IsSymmetric)
     (hpos : ∀ v, 0 ≤ inner ℝ (A v) v) :
     ∃ T : V →ₗ[ℝ] V, T.IsSymmetric ∧ T ∘ₗ T = A := by
@@ -181,13 +183,6 @@ theorem vball_pos (d : ℕ) : 0 < vball d := by
   have : 0 < √π := Real.sqrt_pos.2 Real.pi_pos
   positivity
 
-theorem exp_two_gt : (7 : ℝ) < Real.exp 2 := by
-  have h := Real.exp_one_gt_d9
-  have e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
-  rw [e]
-  calc (7 : ℝ) < 2.7182818283 ^ 2 := by norm_num
-    _ < Real.exp 1 ^ 2 := by gcongr
-
 theorem exp_three_gt : (20 : ℝ) < Real.exp 3 := by
   have h := Real.exp_one_gt_d9
   have e : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
@@ -195,7 +190,6 @@ theorem exp_three_gt : (20 : ℝ) < Real.exp 3 := by
   calc (20 : ℝ) < 2.7182818283 ^ 3 := by norm_num
     _ < Real.exp 1 ^ 3 := by gcongr
 
-/-- The bound used for the net constraints. -/
 theorem net_aux {D ℓ : ℝ} (hD : 1 ≤ D) (hℓ3 : 3 ≤ ℓ) (hℓD : ℓ ≤ D)
     (hℓ : ℓ ≤ D ^ ((1 : ℝ) / 10) / 1000) :
     2 * (9 : ℝ) ^ D * (4 * ℓ) * Real.exp (-(D ^ ((6 : ℝ) / 5)) / (128 * ℓ)) ≤ 1 := by
@@ -237,28 +231,22 @@ theorem net_aux {D ℓ : ℝ} (hD : 1 ≤ D) (hℓ3 : 3 ≤ ℓ) (hℓD : ℓ �
         rw [mul_inv_le_iff₀ (by positivity)]
         linarith
 
-theorem exp_two_lt : Real.exp 2 < 8 := by
-  have h := Real.exp_one_lt_d9
-  have e : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
-  rw [e]
-  calc Real.exp 1 ^ 2 < 2.7182818286 ^ 2 := by gcongr
-    _ < 8 := by norm_num
-
 section Bump
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The Lipschitz bump `min 1 (max 0 (d + 1 - d ‖x‖))`: `1` on the closed unit ball, `0` outside
-radius `1 + 1/d`. -/
 def bump (d : ℝ) (x : E) : ℝ := min 1 (max 0 (d + 1 - d * ‖x‖))
 
 omit [FiniteDimensional ℝ E] in
+omit [InnerProductSpace ℝ E] in
 lemma bump_nonneg (d : ℝ) (x : E) : 0 ≤ bump d x := le_min zero_le_one (le_max_left _ _)
 
 omit [FiniteDimensional ℝ E] in
+omit [InnerProductSpace ℝ E] in
 lemma bump_le_one (d : ℝ) (x : E) : bump d x ≤ 1 := min_le_left _ _
 
 omit [FiniteDimensional ℝ E] in
+omit [InnerProductSpace ℝ E] in
 lemma bump_eq_one {d : ℝ} (hd : 0 ≤ d) {x : E} (hx : ‖x‖ ≤ 1) : bump d x = 1 := by
   unfold bump
   apply min_eq_left
@@ -267,6 +255,7 @@ lemma bump_eq_one {d : ℝ} (hd : 0 ≤ d) {x : E} (hx : ‖x‖ ≤ 1) : bump d
   linarith
 
 omit [FiniteDimensional ℝ E] in
+omit [InnerProductSpace ℝ E] in
 lemma bump_eq_zero {d : ℝ} (hd : 0 < d) {x : E} (hx : 1 + 1 / d ≤ ‖x‖) : bump d x = 0 := by
   unfold bump
   have : d + 1 - d * ‖x‖ ≤ 0 := by
@@ -276,6 +265,7 @@ lemma bump_eq_zero {d : ℝ} (hd : 0 < d) {x : E} (hx : 1 + 1 / d ≤ ‖x‖) :
   rw [max_eq_left this, min_eq_right zero_le_one]
 
 omit [FiniteDimensional ℝ E] in
+omit [InnerProductSpace ℝ E] in
 lemma bump_lipschitz {d : ℝ} (hd : 0 ≤ d) : LipschitzWith (Real.toNNReal d) (bump (E := E) d) := by
   have hlin : LipschitzWith (Real.toNNReal d) (fun v : E => d + 1 - d * ‖v‖) := by
     apply LipschitzWith.of_dist_le_mul

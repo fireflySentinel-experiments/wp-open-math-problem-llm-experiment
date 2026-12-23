@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux18
+module
 
-/-!
-# `H_fib = ∑_σ H_σ`
--/
+public import SpherePack.SPXFAux18
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -15,12 +15,14 @@ open SPReg
 
 variable {p k l u nt s : ℕ} [hp : Fact p.Prime] [NeZero u] {η : ℝ}
 
+omit hp [NeZero u] in
 lemma mem_of_map_subtype {W : Submodule ℝ (SPX.FibE p k u nt)} {S : Set W} {z : W}
     (hz : (z : SPX.FibE p k u nt) ∈ span ℝ (W.subtype '' S)) : z ∈ span ℝ S := by
   rw [← Submodule.map_span] at hz
   rw [← Submodule.comap_map_eq_of_injective (f := W.subtype) Subtype.val_injective (span ℝ S)]
   exact hz
 
+omit hp [NeZero u] in
 lemma mem_of_map_subtypeZ {W : Submodule ℝ (SPX.FibE p k u nt)} {S : Set W} {z : W}
     (hz : (z : SPX.FibE p k u nt) ∈ span ℤ ((W.subtype.restrictScalars ℤ) '' S)) : z ∈ span ℤ S := by
   rw [← Submodule.map_span] at hz

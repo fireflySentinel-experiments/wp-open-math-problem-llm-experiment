@@ -1,8 +1,8 @@
-import SpherePack.SPAux5
+module
 
-/-!
-# An explicit basis of `V_S` (constants and line differences), and the model section lattices
--/
+public import SpherePack.SPAux5
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -13,21 +13,17 @@ open SPReg
 
 variable {p : ℕ} [hp : Fact p.Prime] {v : ℕ}
 
-/-- index of the ridge basis -/
 abbrev RIdx (𝓛 : Finset (Line p v)) (e : Bool) :=
   {_u : Unit // e = true} ⊕ (↥𝓛 × {t : ZMod p // t ≠ 0})
 
-/-- ridge vectors as functions -/
 def ridgeFun (𝓛 : Finset (Line p v)) (e : Bool) : RIdx 𝓛 e → (Fin v → ZMod p) → ℝ
   | Sum.inl _ => fun _ => 1
   | Sum.inr x => fun y =>
       (if dot p v x.1.1.1 y = x.2.1 then 1 else 0) - (if dot p v x.1.1.1 y = 0 then 1 else 0)
 
-/-- constant part of a combination -/
 def rc0 {𝓛 : Finset (Line p v)} {e : Bool} (c : RIdx 𝓛 e → ℝ) : ℝ :=
   ∑ u : {_u : Unit // e = true}, c (Sum.inl u)
 
-/-- line parts of a combination -/
 def rcf {𝓛 : Finset (Line p v)} {e : Bool} (c : RIdx 𝓛 e → ℝ) (ℓ : Line p v) (s : ZMod p) : ℝ :=
   ∑ x : ↥𝓛 × {t : ZMod p // t ≠ 0}, if x.1.1 = ℓ then
     c (Sum.inr x) * ((if s = x.2.1 then 1 else 0) - (if s = 0 then 1 else 0)) else 0
@@ -83,7 +79,7 @@ lemma ridgeFun_mem (𝓛 : Finset (Line p v)) (e : Bool) (i : RIdx 𝓛 e) :
   rw [mem_VS_iff]
   have hcomb := comb_ridge 𝓛 e (fun j => if j = i then 1 else 0)
   simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq'] at hcomb
-  simp only [mem_univ, if_true] at hcomb
+  simp only [mem_univ, ite_true] at hcomb
   have hF : (fun x => (WithLp.toLp 2 (ridgeFun 𝓛 e i) : RE p v) x) = ridgeFun 𝓛 e i := rfl
   have hcomb' : ridgeFun 𝓛 e i = synth (rc0 fun j => if j = i then (1 : ℝ) else 0)
       (rcf fun j => if j = i then (1 : ℝ) else 0) := hcomb
@@ -95,7 +91,6 @@ lemma ridgeFun_mem (𝓛 : Finset (Line p v)) (e : Bool) (i : RIdx 𝓛 e) :
     exact absurd u.2 (by simp [he])
   · rw [coefL_synth _ _ (sum_rcf _), rcf_of_not_mem _ hℓ]
 
-/-- the ridge vectors in `V_S` -/
 def ridgeVec (𝓛 : Finset (Line p v)) (e : Bool) (i : RIdx 𝓛 e) : VS p v (lineSet 𝓛 e) :=
   ⟨WithLp.toLp 2 (ridgeFun 𝓛 e i), ridgeFun_mem 𝓛 e i⟩
 
@@ -160,7 +155,6 @@ lemma ridgeVec_span (hv : 1 ≤ v) (𝓛 : Finset (Line p v)) (e : Bool) :
   rw [this]
   exact Submodule.sum_mem _ (fun i _ => Submodule.smul_mem _ _ (subset_span ⟨i, rfl⟩))
 
-/-- the ridge basis of `V_S` -/
 def ridgeBasis (hv : 1 ≤ v) (𝓛 : Finset (Line p v)) (e : Bool) :
     Basis (RIdx 𝓛 e) ℝ (VS p v (lineSet 𝓛 e)) :=
   Basis.mk (ridgeVec_li 𝓛 e) (ridgeVec_span hv 𝓛 e)
@@ -173,7 +167,7 @@ lemma finrank_VS (hv : 1 ≤ v) (𝓛 : Finset (Line p v)) (e : Bool) :
   rw [finrank_eq_card_basis (ridgeBasis hv 𝓛 e), card_lineSet]
   simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_coe, Fintype.card_subtype_compl,
     ZMod.card]
-  cases e <;> simp [Fintype.card_subtype, Finset.filter_ne', mul_comm, add_comm]
+  cases e <;> simp [Fintype.card_subtype, mul_comm]
 
 end SPAux
 end SpherePack

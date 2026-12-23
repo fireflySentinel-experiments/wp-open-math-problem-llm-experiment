@@ -1,14 +1,8 @@
-import SpherePack.SPX
-import SpherePack.LatGen
+module
 
-/-!
-# The fibre of one prime in Y-coordinates (auxiliary for `Lat.lean`)
+public import SpherePack.SPX
 
-Y-points of a section `(𝓛, e)` of `FibX p k u v`: the line points `(ℓ, κ, t)` with `ℓ ∈ 𝓛`, `t ≠ 0`,
-and, if `e`, all trivial points. `extF` maps functions on the Y-points isomorphically onto
-`fibSec p k u v 𝓛 e`. Under it `Hfib` splits into a sum over the Y-points of a local metric term and
-`2 log covol (MF …)`, where `MF` is `fibLatQ ∩ fibSec` in Y-coordinates.
--/
+@[expose] public section
 
 open Module MeasureTheory Real Submodule ZSpan
 noncomputable section
@@ -31,7 +25,6 @@ instance (𝓛 : Finset (Line p k)) (e : Bool) : DecidablePred (yF p k u v 𝓛 
 
 abbrev YF (𝓛 : Finset (Line p k)) (e : Bool) := {y : FibX p k u v // yF p k u v 𝓛 e y}
 
-/-- the vectors of the Y-points -/
 def vF : FibX p k u v → FibE p k u v
   | Sum.inl x => EuclideanSpace.single (Sum.inl x) 1 -
       EuclideanSpace.single (Sum.inl (x.1, x.2.1, 0)) 1
@@ -41,19 +34,19 @@ theorem vF_inl_inl (ℓ : Line p k) (κ : Fin u) (t : ZMod p) (ℓ' : Line p k) 
     (t' : ZMod p) :
     vF p k u v (Sum.inl (ℓ, κ, t)) (Sum.inl (ℓ', κ', t')) =
       (if ℓ' = ℓ ∧ κ' = κ ∧ t' = t then 1 else 0) - (if ℓ' = ℓ ∧ κ' = κ ∧ t' = 0 then 1 else 0) := by
-  simp [vF, EuclideanSpace.single_apply]
+  simp [vF, PiLp.single_apply]
 
 theorem vF_inl_inr (x : Line p k × Fin u × ZMod p) (m : Fin v) :
     vF p k u v (Sum.inl x) (Sum.inr m) = 0 := by
-  simp [vF, EuclideanSpace.single_apply]
+  simp [vF]
 
 theorem vF_inr_inl (m : Fin v) (x : Line p k × Fin u × ZMod p) :
     vF p k u v (Sum.inr m) (Sum.inl x) = 0 := by
-  simp [vF, EuclideanSpace.single_apply]
+  simp [vF]
 
 theorem vF_inr_inr (m m' : Fin v) :
     vF p k u v (Sum.inr m) (Sum.inr m') = if m' = m then 1 else 0 := by
-  simp [vF, EuclideanSpace.single_apply]
+  simp [vF, PiLp.single_apply]
 
 theorem mem_fibSec (𝓛 : Finset (Line p k)) (e : Bool) (x : FibE p k u v) :
     x ∈ fibSec p k u v 𝓛 e ↔
@@ -78,7 +71,7 @@ theorem vF_mem {𝓛 : Finset (Line p k)} {e : Bool} (y : YF p k u v 𝓛 e) :
       · simp [h]
       · have h1 : ∀ t'' : ZMod p, ¬ (ℓ' = ℓ ∧ κ' = κ ∧ t'' = t) := fun t'' h' => h ⟨h'.1, h'.2.1⟩
         have h2 : ∀ t'' : ZMod p, ¬ (ℓ' = ℓ ∧ κ' = κ ∧ t'' = 0) := fun t'' h' => h ⟨h'.1, h'.2.1⟩
-        simp only [h1, h2, if_false, Finset.sum_const_zero, sub_zero]
+        simp only [h1, h2, ite_false, Finset.sum_const_zero, sub_zero]
     · have : ℓ' ≠ ℓ := fun h => hl' (h ▸ hl)
       simp [vF_inl_inl, this]
   | inr m =>
@@ -99,11 +92,11 @@ theorem vF_Y {𝓛 : Finset (Line p k)} {e : Bool} (y y' : YF p k u v 𝓛 e) :
       have ht' : t' ≠ 0 := hy'.2
       rw [vF_inl_inl]
       have h0 : ¬ (ℓ' = ℓ ∧ κ' = κ ∧ t' = 0) := fun h => ht' h.2.2
-      rw [if_neg h0, sub_zero]
+      rw [ite_eq_right h0, sub_zero]
       simp only [Subtype.mk.injEq, Sum.inl.injEq, Prod.mk.injEq]
       by_cases h : ℓ' = ℓ ∧ κ' = κ ∧ t' = t
-      · rw [if_pos h, if_pos ⟨h.1.symm, h.2.1.symm, h.2.2.symm⟩]
-      · rw [if_neg h, if_neg (fun h' => h ⟨h'.1.symm, h'.2.1.symm, h'.2.2.symm⟩)]
+      · rw [ite_eq_left h, ite_eq_left ⟨h.1.symm, h.2.1.symm, h.2.2.symm⟩]
+      · rw [ite_eq_right h, ite_eq_right (fun h' => h ⟨h'.1.symm, h'.2.1.symm, h'.2.2.symm⟩)]
     | inr m' => simp [vF_inl_inr]
   | inr m =>
     cases y' with
@@ -113,11 +106,10 @@ theorem vF_Y {𝓛 : Finset (Line p k)} {e : Bool} (y y' : YF p k u v 𝓛 e) :
       simp only [Subtype.mk.injEq, Sum.inr.injEq]
       by_cases h : m' = m
       · simp [h]
-      · rw [if_neg h, if_neg (Ne.symm h)]
+      · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
 
 variable (p k u v)
 
-/-- the extension from Y-points -/
 def extF (𝓛 : Finset (Line p k)) (e : Bool) : (YF p k u v 𝓛 e → ℝ) →ₗ[ℝ] FibE p k u v :=
   Fintype.linearCombination ℝ (fun y : YF p k u v 𝓛 e => vF p k u v y.1)
 
@@ -138,7 +130,7 @@ theorem extF_Y (𝓛 : Finset (Line p k)) (e : Bool) (f : YF p k u v 𝓛 e → 
 theorem extF_single (𝓛 : Finset (Line p k)) (e : Bool) (y : YF p k u v 𝓛 e) :
     extF p k u v 𝓛 e (Pi.single y 1) = vF p k u v y.1 := by
   rw [extF, Fintype.linearCombination_apply]
-  rw [Finset.sum_eq_single y (fun b _ hb => by simp [Pi.single_apply, hb]) (by simp)]
+  rw [Finset.sum_eq_single y (fun b _ hb => by simp [hb]) (by simp)]
   simp
 
 theorem fibSec_eq_zero (𝓛 : Finset (Line p k)) (e : Bool) (x : FibE p k u v)
@@ -162,7 +154,6 @@ theorem fibSec_eq_zero (𝓛 : Finset (Line p k)) (e : Bool) (x : FibE p k u v)
     | true => exact h ⟨Sum.inr m, rfl⟩
     | false => exact hx.2.2 rfl m
 
-/-- the isomorphism from Y-coordinates onto the section space -/
 def φF (𝓛 : Finset (Line p k)) (e : Bool) : (YF p k u v 𝓛 e → ℝ) ≃ₗ[ℝ] fibSec p k u v 𝓛 e :=
   LinearEquiv.ofBijective ((extF p k u v 𝓛 e).codRestrict _ (extF_mem p k u v 𝓛 e))
     ⟨fun f f' hff' => by
@@ -188,8 +179,6 @@ theorem vF_linIndep (𝓛 : Finset (Line p k)) (e : Bool) :
   simp only at this
   rw [← extF_Y p k u v 𝓛 e c y, extF, Fintype.linearCombination_apply]
   simpa using this
-
-/-! ### Integrality -/
 
 theorem isInt_iff (x : ℝ) : (∃ m : ℤ, x = m) ↔ x ∈ (Int.castRingHom ℝ).range := by
   simp [RingHom.mem_range, eq_comm]
@@ -221,7 +210,6 @@ theorem extF_R (𝓛 : Finset (Line p k)) (e : Bool) (f : YF p k u v 𝓛 e → 
 
 variable (fp : FibPar)
 
-/-- `fibLatQ ∩ fibSec` in Y-coordinates -/
 def MF (𝓛 : Finset (Line p k)) (e : Bool) : Submodule ℤ (YF p k u v 𝓛 e → ℝ) :=
   (fibLatQ p k u v fp).comap ((extF p k u v 𝓛 e).restrictScalars ℤ)
 
@@ -242,8 +230,6 @@ theorem MF_lat (𝓛 : Finset (Line p k)) (e : Bool) :
     rw [← hm]
     push_cast
     simp [extF_Y]
-
-/-! ### The scaling -/
 
 theorem mem_fibLat (x : FibE p k u v) : x ∈ fibLat p k u v fp ↔
     ∃ w ∈ fibLatQ p k u v fp, ∀ y, x y = fibScale p k u v fp y * w y := by
@@ -283,7 +269,6 @@ theorem fibScale_eq_of_vF_ne (y w : FibX p k u v) (h : vF p k u v y w ≠ 0) :
       · rw [hm]
       · simp [hm] at h
 
-/-- `fibLat ∩ fibSec` in Y-coordinates -/
 def MZF (𝓛 : Finset (Line p k)) (e : Bool) : Submodule ℤ (YF p k u v 𝓛 e → ℝ) :=
   (fibLat p k u v fp).comap ((extF p k u v 𝓛 e).restrictScalars ℤ)
 
@@ -318,10 +303,6 @@ theorem mem_MZF (𝓛 : Finset (Line p k)) (e : Bool) (f : YF p k u v 𝓛 e →
   · intro h
     exact ⟨_, h, key⟩
 
-
-/-! ### Gram blocks and the decomposition of `Hfib` -/
-
-/-- Gram determinant of one line copy -/
 def detLineF (ℓ : Line p k) (κ : Fin u) : ℝ :=
   (Matrix.gram ℝ (fun t : {t : ZMod p // t ≠ 0} => vF p k u v (Sum.inl (ℓ, κ, t.1)))).det
 
@@ -336,13 +317,11 @@ theorem detLineF_pos (ℓ : Line p k) (κ : Fin u) : 0 < detLineF p k u v ℓ κ
   have h0 : detLineF p k u v ℓ κ ≠ 0 := Matrix.det_gram_ne_zero_iff_linearIndependent.2 hli
   exact lt_of_le_of_ne (det_gram_nonneg _) (Ne.symm h0)
 
-/-- the per-point share of the Gram determinant -/
 def ψF : FibX p k u v → ℝ
   | Sum.inl x => Real.log (detLineF p k u v x.1 x.2.1) /
       (2 * Fintype.card {t : ZMod p // t ≠ 0})
   | Sum.inr _ => 0
 
-/-- block of a coordinate -/
 def blkF : FibX p k u v → (Line p k × Fin u) ⊕ Fin v
   | Sum.inl x => Sum.inl (x.1, x.2.1)
   | Sum.inr m => Sum.inr m
@@ -397,7 +376,7 @@ theorem half_log_det_gram (𝓛 : Finset (Line p k)) (e : Bool) :
   classical
   set β : YF p k u v 𝓛 e → (Line p k × Fin u) ⊕ Fin v := fun y => blkF p k u v y.1
   rw [det_gram_blocks _ β (fun i j hij => vF_orth p k u v i.1 j.1 hij)]
-  -- each block
+
   have hc0 : (Fintype.card {t : ZMod p // t ≠ 0} : ℝ) ≠ 0 := by
     have : 0 < Fintype.card {t : ZMod p // t ≠ 0} :=
       Fintype.card_pos_iff.2 ⟨⟨1, one_ne_zero⟩⟩
@@ -459,7 +438,7 @@ theorem half_log_det_gram (𝓛 : Finset (Line p k)) (e : Bool) :
           | inr mj =>
             simp only [β, blkF, Sum.inr.injEq] at hi hj
             subst hi; subst hj
-            simp [Matrix.gram, vF, Matrix.one_apply]
+            simp [Matrix.gram, vF]
       simp [hg1]
   rw [Real.log_prod (fun a _ => (hblk a).2.ne'), Finset.sum_div]
   rw [sum_fiber_const β (fun y => ψF p k u v y.1) (fun a => match a with

@@ -1,20 +1,12 @@
-import SpherePack.GaussHalf
-import SpherePack.Ellipsoid
-import SpherePack.Net
-import SpherePack.Compr
-import SpherePack.GaussInt
-import SpherePack.MachAux
+module
 
-/-!
-# Lemma 3.2: the cost of the shell through random ellipsoids
+public import SpherePack.GaussHalf
+public import SpherePack.Ellipsoid
+public import SpherePack.Net
+public import SpherePack.Compr
+public import SpherePack.GaussInt
 
-For a standard Gaussian `Z = ∑ z_k H_k` in the deformation space and `Y = 2√(t/m) Z`, the cost
-`φ_t(b_v)` of a vector `v` with `‖v‖ > 1` is twice the probability that `v^T (1 + Y) v ≤ 1`.
-Integrating over a subspace `W` gives twice the expected volume of the part of the shell inside the
-random ellipsoid `{w ∈ W : w^T (1 + Y) w ≤ 1}`. When `‖Y‖_op ≤ ε` (which a net controls) this
-ellipsoid has volume `κ_j det(1 + Y_W)^{-1/2}`, and the Gaussian expectation of the latter is
-`(1 + o(1)) e^t`.
--/
+@[expose] public section
 
 open MeasureTheory Real Module Metric Set
 open scoped ENNReal
@@ -26,23 +18,22 @@ open SpherePack.Conc SpherePack.Mach
 variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-/-- `Y_t(z) = 2√(t/m) ∑ z_k H_k` (so `1 + Y_t(z) = A_x` with `x = √(2t) z`). -/
 def Yop {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (t : ℝ) (z : Fin m → ℝ) : V →ₗ[ℝ] V :=
   ∑ k, (2 * √(t / m) * z k) • H k
 
-/-- The quadratic form of `Y_t(z)` at `v`, as a linear form in `z`. -/
 def qf {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (t : ℝ) (z : Fin m → ℝ) (v : V) : ℝ :=
   ∑ k, (2 * √(t / m) * inner ℝ (H k v) v) * z k
 
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 lemma inner_Yop {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (t : ℝ) (z : Fin m → ℝ) (v : V) :
     inner ℝ (Yop H t z v) v = qf H t z v := by
   rw [Yop, comb_apply_inner, qf]
   exact Finset.sum_congr rfl fun k _ => by ring
 
-/-- The shell `1 < ‖w‖ ≤ 2` in `W`, without the vectors whose constraint is vacuous. -/
 def shellSet {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (W : Submodule ℝ V) : Set W :=
   {w : W | 1 < ‖w‖ ∧ ‖w‖ ≤ 2 ∧ ∑ k, (inner ℝ (H k w) (w : V)) ^ 2 ≠ 0}
 
+omit [MeasurableSpace V] [BorelSpace V] in
 lemma continuous_cH {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (k : Fin m) :
     Continuous fun v : V => inner ℝ (H k v) v :=
   ((H k).continuous_of_finiteDimensional).inner continuous_id
@@ -50,21 +41,22 @@ lemma continuous_cH {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (k : Fin m) :
 lemma measurableSet_shellSet {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (W : Submodule ℝ V) :
     MeasurableSet (shellSet H W) := by
   have hc : Continuous fun w : W => ∑ k, (inner ℝ (H k w) (w : V)) ^ 2 :=
-    continuous_finset_sum _ fun k _ => ((continuous_cH H k).comp continuous_subtype_val).pow 2
+    continuous_finsetSum _ fun k _ => ((continuous_cH H k).comp continuous_subtype_val).pow 2
   refine (measurableSet_lt measurable_const continuous_norm.measurable).inter
     ((measurableSet_le continuous_norm.measurable measurable_const).inter ?_)
   exact (isOpen_compl_singleton.preimage hc).measurableSet
 
+omit [MeasurableSpace V] [BorelSpace V] in
 lemma continuous_qf {m : ℕ} (H : Fin m → V →ₗ[ℝ] V) (t : ℝ) :
     Continuous fun p : V × (Fin m → ℝ) => qf H t p.2 p.1 := by
   unfold qf
-  refine continuous_finset_sum _ fun k _ => ?_
+  refine continuous_finsetSum _ fun k _ => ?_
   exact (continuous_const.mul ((continuous_cH H k).comp continuous_fst)).mul
     ((continuous_apply k).comp continuous_snd)
 
-/-- Step 1: `φ_t(b_v) = 2 P{v^T (1 + Y) v ≤ 1}`. -/
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 lemma ofReal_Pt_bval {m : ℕ} (hm : 0 < m) (H : Fin m → V →ₗ[ℝ] V) {t : ℝ} (ht : 0 < t)
-    {v : V} (hv : 1 < ‖v‖) (hc : ∑ k, (inner ℝ (H k v) v) ^ 2 ≠ 0) :
+    {v : V} (_hv : 1 < ‖v‖) (hc : ∑ k, (inner ℝ (H k v) v) ^ 2 ≠ 0) :
     ENNReal.ofReal (Pt t (bval H v)) = ENNReal.ofReal (2 / √(2 * π) ^ m) *
       ∫⁻ z, {z : Fin m → ℝ | ‖v‖ ^ 2 + qf H t z v ≤ 1}.indicator gw z := by
   set c : Fin m → ℝ := fun k => inner ℝ (H k v) v with hcdef
@@ -82,7 +74,7 @@ lemma ofReal_Pt_bval {m : ℕ} (hm : 0 < m) (H : Fin m → V →ₗ[ℝ] V) {t :
   set β := (‖v‖ ^ 2 - 1) / (2 * τ * N) with hβ
   have hset : {z : Fin m → ℝ | ‖v‖ ^ 2 + qf H t z v ≤ 1} = {z | β ≤ ∑ k, u k * z k} := by
     ext z
-    simp only [mem_setOf_eq]
+    simp only [mem_ofPred_eq]
     have e1 : qf H t z v = 2 * τ * ∑ k, c k * z k := by
       rw [qf, Finset.mul_sum]; exact Finset.sum_congr rfl fun k _ => by simp only [hcdef]; ring
     have e2 : ∑ k, u k * z k = -(∑ k, c k * z k) / N := by
@@ -108,9 +100,6 @@ lemma ofReal_Pt_bval {m : ℕ} (hm : 0 < m) (H : Fin m → V →ₗ[ℝ] V) {t :
   have hpi : (0 : ℝ) < √(2 * π) ^ m := by positivity
   field_simp
 
-/-- Lemma 3.2 for a fixed time `t`: uniformly over subspaces `W` of dimension `j ≥ 1`,
-`∫_{w ∈ W, 1 < ‖w‖ ≤ 2} φ_t(b_w) dw ≤ 2 κ_j (E det(1 + Y_W)^{-1/2} + 2^j P{‖Y‖_op > ε})`, with the
-Gaussian expectation computed explicitly and the probability bounded through a net. -/
 theorem shell_kernel {m : ℕ} (hm : 0 < m) (H : Fin m → V →ₗ[ℝ] V) (hH : IsDeformFamily H)
     (W : Submodule ℝ V) (hW : 0 < finrank ℝ W) {t ε : ℝ} (ht : 0 < t) (hε0 : 0 < ε)
     (hε : ε ≤ 1 / 2) (hx : 2 * t / (m * (1 - ε)) ≤ 1 / 2) :
@@ -120,7 +109,7 @@ theorem shell_kernel {m : ℕ} (hm : 0 < m) (H : Fin m → V →ₗ[ℝ] V) (hH 
             Real.exp (t * finrank ℝ W / (2 * m * (1 - 2 * t / (m * (1 - ε))))) +
           2 ^ finrank ℝ W * (2 * 9 ^ finrank ℝ V) * Real.exp (-(ε ^ 2 * m) / (32 * t)))) := by
   classical
-  haveI : Nontrivial W := Module.nontrivial_of_finrank_pos hW
+  have : Nontrivial W := Module.nontrivial_of_finrank_pos hW
   set j := finrank ℝ W with hj
   set d := finrank ℝ V with hd
   set M : ℝ := (m : ℝ) with hMdef
@@ -137,7 +126,7 @@ theorem shell_kernel {m : ℕ} (hm : 0 < m) (H : Fin m → V →ₗ[ℝ] V) (hH 
   have hc₀0 : 0 < c₀ := by positivity
   set vb := vball j with hvb
   have hvb0 : 0 < vb := vball_pos j
-  -- the net
+
   obtain ⟨S, hS1, hScard, hSnet⟩ := exists_sphere_net (V := V)
   set bad : Set (Fin m → ℝ) := {z | ∃ ω ∈ S, ε / 2 < |qf H t z ω|} with hbad
   have hbadm : MeasurableSet bad := by
@@ -147,10 +136,10 @@ theorem shell_kernel {m : ℕ} (hm : 0 < m) (H : Fin m → V →ₗ[ℝ] V) (hH 
     refine Finset.measurableSet_biUnion S fun ω _ => ?_
     refine measurableSet_lt measurable_const (Continuous.measurable ?_)
     exact (continuous_abs.comp ((continuous_qf H t).comp (continuous_const.prodMk continuous_id)))
-  -- the exponent of the Gaussian expectation
+
   set a : Fin m → ℝ := fun k => -τ * tauW H W k with ha
   set Q : (Fin m → ℝ) → ℝ := fun z => ∑ k, (lam * z k ^ 2 + a k * z k) with hQ
-  -- Step 3: the volume of the shell inside the random ellipsoid
+
   set E : (Fin m → ℝ) → Set W := fun z => {w : W | ‖w‖ ^ 2 + qf H t z w ≤ 1} with hE
   have hvol : ∀ z, volume (shellSet H W ∩ E z) ≤
       ENNReal.ofReal (vb * Real.exp (Q z)) + bad.indicator (fun _ => ENNReal.ofReal (2 ^ j * vb)) z := by
@@ -199,7 +188,7 @@ theorem shell_kernel {m : ℕ} (hm : 0 < m) (H : Fin m → V →ₗ[ℝ] V) (hH 
       obtain ⟨-, hvolE⟩ := volume_ellipsoid (1 + B) hAs hApos
       obtain ⟨hdet, hinv⟩ := inv_sqrt_det_le B hBs hε0.le hε hBop
       have hEz : E z = {w : W | inner ℝ ((1 + B) w) w ≤ 1} := by
-        ext w; simp only [hE, mem_setOf_eq, hAw]
+        ext w; simp only [hE, mem_ofPred_eq, hAw]
       have hexp : -(LinearMap.trace ℝ W B) / 2 + LinearMap.trace ℝ W (B ∘ₗ B) / (4 * (1 - ε)) ≤
           Q z := by
         have htr : LinearMap.trace ℝ W B = ∑ k, (2 * τ * z k) * tauW H W k := by
@@ -229,7 +218,7 @@ theorem shell_kernel {m : ℕ} (hm : 0 < m) (H : Fin m → V →ₗ[ℝ] V) (hH 
             apply ENNReal.ofReal_le_ofReal
             rw [div_eq_mul_one_div]
             exact mul_le_mul_of_nonneg_left (hinv.trans (Real.exp_le_exp.2 hexp)) hvb0.le
-  -- Step 2: Fubini
+
   set T : Set (W × (Fin m → ℝ)) := {p | p.1 ∈ shellSet H W ∧ ‖p.1‖ ^ 2 + qf H t p.2 p.1 ≤ 1}
     with hT
   have hTm : MeasurableSet T := by
@@ -273,7 +262,7 @@ theorem shell_kernel {m : ℕ} (hm : 0 < m) (H : Fin m → V →ₗ[ℝ] V) (hH 
     refine measurableSet_le (Continuous.measurable ?_) measurable_const
     have h1 : Continuous fun w : W => ((w : V), z) := continuous_subtype_val.prodMk continuous_const
     exact (continuous_norm.pow 2).add ((continuous_qf H t).comp h1)
-  -- Step 4: the Gaussian integrals
+
   have hGauss : ∫⁻ z, gw z * ENNReal.ofReal (vb * Real.exp (Q z)) =
       ENNReal.ofReal (vb * ∏ k, (√(π / (1 / 2 - lam)) * Real.exp (a k ^ 2 / (4 * (1 / 2 - lam))))) := by
     have hb : 0 < 1 / 2 - lam := by
@@ -336,7 +325,7 @@ theorem shell_kernel {m : ℕ} (hm : 0 < m) (H : Fin m → V →ₗ[ℝ] V) (hH 
     calc ∫⁻ z, bad.indicator gw z ≤ ∫⁻ z, ∑ ω ∈ S, {z : Fin m → ℝ | ε / 2 ≤ |qf H t z ω|}.indicator gw z :=
           lintegral_mono hpt
       _ = ∑ ω ∈ S, ∫⁻ z, {z : Fin m → ℝ | ε / 2 ≤ |qf H t z ω|}.indicator gw z := by
-          rw [lintegral_finset_sum]
+          rw [lintegral_finsetSum]
           intro ω _
           refine measurable_gw.indicator (measurableSet_le measurable_const (Continuous.measurable ?_))
           exact continuous_abs.comp ((continuous_qf H t).comp (continuous_const.prodMk continuous_id))
@@ -345,7 +334,7 @@ theorem shell_kernel {m : ℕ} (hm : 0 < m) (H : Fin m → V →ₗ[ℝ] V) (hH 
       _ = ENNReal.ofReal (S.card * (2 * √(2 * π) ^ m * Real.exp (-(ε ^ 2 * M) / (32 * t)))) := by
           rw [Finset.sum_const, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
             ← ENNReal.ofReal_mul (by positivity)]
-  -- assemble
+
   have hmain : ∫⁻ w : W, (shellSet H W).indicator
       (fun w => ENNReal.ofReal (Pt t (bval H (w : V)))) w ≤
       ENNReal.ofReal c₀ * (ENNReal.ofReal

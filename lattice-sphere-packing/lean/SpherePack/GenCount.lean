@@ -1,12 +1,8 @@
-import Mathlib
+module
 
-/-!
-# Lattice packings: the upper density of the ball packing centred at a lattice
+public import Mathlib
 
-For a full-rank lattice `L ⊆ ℝ^d` with minimum `≥ 1`, the upper density of the packing of balls of
-radius `1/2` centred at the points of `L` is at least `vol(B(1/2)) / covol(L)`
-(lattice point counting, `ZLattice.covolume.tendsto_card_le_div'`).
--/
+@[expose] public section
 
 open MeasureTheory Module Real Metric Filter Topology
 noncomputable section
@@ -15,8 +11,6 @@ namespace GenAux
 
 variable {d : ℕ}
 
-
-/-- lattice points in the closed ball of radius `r` (written as `‖x‖^d ≤ r^d`) -/
 def lpts (L : Submodule ℤ (EuclideanSpace ℝ (Fin d))) (r : ℝ) : Set (EuclideanSpace ℝ (Fin d)) :=
   {x | x ∈ (Set.univ : Set (EuclideanSpace ℝ (Fin d))) ∧ ‖x‖ ^ d ≤ r ^ d} ∩ (L : Set (EuclideanSpace ℝ (Fin d)))
 
@@ -29,7 +23,6 @@ lemma setOf_norm_pow_le_one (hd : 0 < d) :
   simp only [Set.mem_univ, true_and, Set.mem_ofPred_eq, mem_closedBall_zero_iff]
   exact pow_le_one_iff_of_nonneg (norm_nonneg x) hd.ne'
 
-/-- Lattice point counting in balls: `#(L ∩ B̄(0,r)) / r^d → vol(B(0,1)) / covol(L)`. -/
 lemma tendsto_card_lpts (hd : 0 < d) (L : Submodule ℤ (EuclideanSpace ℝ (Fin d))) [DiscreteTopology L]
     [IsZLattice ℝ L] :
     Tendsto (fun r : ℝ => (Nat.card (lpts L r) : ℝ) / r ^ d) atTop
@@ -46,7 +39,6 @@ lemma tendsto_card_lpts (hd : 0 < d) (L : Submodule ℤ (EuclideanSpace ℝ (Fin
   rw [setOf_norm_pow_le_one hd, Measure.addHaar_real_closedBall_eq_addHaar_real_ball] at h
   exact h.comp (tendsto_pow_atTop hd.ne')
 
-/-- The balls of radius `1/2` around the lattice points of norm `≤ R - 1/2` lie in `B(0,R)`. -/
 lemma card_mul_le (hd : 0 < d) (L : Submodule ℤ (EuclideanSpace ℝ (Fin d)))
     (hsep : ∀ v ∈ L, v ≠ 0 → 1 ≤ ‖v‖) {R : ℝ} (hR : 1 / 2 ≤ R) :
     (Nat.card (lpts L (R - 1 / 2)) : ENNReal) * volume (ball (0 : EuclideanSpace ℝ (Fin d)) (1 / 2)) ≤
@@ -81,7 +73,6 @@ lemma card_mul_le (hd : 0 < d) (L : Submodule ℤ (EuclideanSpace ℝ (Fin d)))
   · rw [Set.Infinite.card_eq_zero hS]
     simp
 
-/-- The upper density of the lattice packing is at least `vol(B(1/2)) / covol(L)`. -/
 theorem le_limsup_lattice (hd : 0 < d) (L : Submodule ℤ (EuclideanSpace ℝ (Fin d))) [DiscreteTopology L]
     [IsZLattice ℝ L] (hsep : ∀ v ∈ L, v ≠ 0 → 1 ≤ ‖v‖) :
     ENNReal.ofReal ((volume (ball (0 : EuclideanSpace ℝ (Fin d)) (1 / 2))).toReal / ZLattice.covolume L) ≤
@@ -96,7 +87,7 @@ theorem le_limsup_lattice (hd : 0 < d) (L : Submodule ℤ (EuclideanSpace ℝ (F
     rw [hω, measureReal_def]
     exact ENNReal.toReal_pos (measure_ball_pos volume 0 one_pos).ne' measure_ball_lt_top.ne
   have hκ0 : 0 < κ := ZLattice.covolume_pos L volume
-  -- the lower bound function
+
   set g : ℝ → ℝ := fun R => (Nat.card (lpts L (R - 1 / 2)) : ℝ) * a / (R ^ d * ω) with hg
   have hsub : Tendsto (fun R : ℝ => R - 1 / 2) atTop atTop := by
     simpa [sub_eq_add_neg] using tendsto_atTop_add_const_right atTop (-(1 / 2 : ℝ)) tendsto_id

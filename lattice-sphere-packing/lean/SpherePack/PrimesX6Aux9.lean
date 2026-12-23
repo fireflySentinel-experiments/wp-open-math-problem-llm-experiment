@@ -1,12 +1,8 @@
-import SpherePack.PrimesX6Aux8
+module
 
-/-!
-# Proof of Theorem 1.1: the expansion in `H`
+public import SpherePack.PrimesX6Aux8
 
-`λ = 1/4 - (9/8) log H/H - (3/8) log log H/H + O(1/H)`, `A(t) = (3+t) x_* + π/(16(2-t) x_*²)`,
-`2(2/3)^{1/3} A(1/4) = C_*`, `A'(1/4)/A(1/4) = 36/91`, and
-`2 L^{1/3} A(λ) ≤ C_* H^{1/3} (1 - (76/273) log H/H + (32/91) log log H/H + c/H)`.
--/
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -14,7 +10,6 @@ namespace SpherePack
 namespace X
 namespace PrimesX6Aux
 
-/-- `A(t) = (3+t) x_* + π/(16(2-t) x_*²)` -/
 def Afun (t : ℝ) : ℝ := (3 + t) * xstar + π / (16 * (2 - t) * xstar ^ 2)
 
 lemma pi_div_xstar_sq : π / xstar ^ 2 = 91 * xstar / 2 := by
@@ -30,7 +25,6 @@ lemma Afun_quarter : Afun (1 / 4) = 39 / 8 * xstar := by
   have e : π / (16 * (2 - 1 / 4) * xstar ^ 2) = (π / xstar ^ 2) / 28 := by field_simp; ring
   rw [e, pi_div_xstar_sq]; ring
 
-/-- the exact expansion of `A` around `1/4` -/
 lemma Afun_expand (h : ℝ) (hh : h < 7 / 4) :
     Afun (1 / 4 + h) = 39 / 8 * xstar * (1 + 36 / 91 * h + 16 / 147 * h ^ 2 / (1 - 4 * h / 7)) := by
   unfold Afun
@@ -47,7 +41,7 @@ lemma Afun_expand (h : ℝ) (hh : h < 7 / 4) :
   field_simp
   ring
 
-lemma Afun_le (h : ℝ) (hh1 : -1 / 4 ≤ h) (hh2 : h ≤ 1 / 4) :
+lemma Afun_le (h : ℝ) (_hh1 : -1 / 4 ≤ h) (hh2 : h ≤ 1 / 4) :
     Afun (1 / 4 + h) ≤ 39 / 8 * xstar * (1 + 36 / 91 * h + 8 / 63 * h ^ 2) := by
   rw [Afun_expand h (by linarith)]
   have hx := xstar_pos
@@ -59,7 +53,6 @@ lemma Afun_le (h : ℝ) (hh1 : -1 / 4 ≤ h) (hh2 : h ≤ 1 / 4) :
     nlinarith
   linarith
 
-/-- `C_* = 2 (2/3)^{1/3} A(1/4)` -/
 lemma Cstar_eq : Cstar = 2 * (2 / 3 : ℝ) ^ ((1 : ℝ) / 3) * Afun (1 / 4) := by
   rw [Afun_quarter]
   unfold Cstar xstar
@@ -88,7 +81,6 @@ lemma Cstar_ge : 3 ≤ Cstar := by
     Real.one_le_rpow (by nlinarith) (by norm_num)
   linarith
 
-/-- `λ` bounds. `ℓ = log H`, `ℓ₂ = log log H`. -/
 lemma lam_bounds (H L K cL : ℝ) (hcL : 0 ≤ cL) (hK0 : 0 < K)
     (hlogK : Real.log K = (H - Real.log L) / 3 - Real.log xstar)
     (hL1 : (2 / 3) * H + Real.log H / 3 + Real.log (Real.log H) - 1 ≤ L)
@@ -133,7 +125,7 @@ lemma lam_bounds (H L K cL : ℝ) (hcL : 0 ≤ cL) (hK0 : 0 < K)
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 3 / 2 by norm_num); linarith
   have hl4' : Real.log 4 ≤ 1.4 := by
     rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; have := Real.log_two_lt_d9; push_cast; linarith
-  -- `log K`
+
   have hK1 : H / 4 ≤ Real.log K := by rw [hlogK]; nlinarith
   have hK2 : Real.log K ≤ H / 3 - ℓ / 3 + 1 / 6 + 1 := by rw [hlogK]; linarith
   have hK3 : (H - ℓ) / 3 ≤ Real.log K := by rw [hlogK]; linarith
@@ -147,7 +139,7 @@ lemma lam_bounds (H L K cL : ℝ) (hcL : 0 ≤ cL) (hK0 : 0 < K)
     show Real.log (K / Real.log K) / (2 * L) = _
     rw [Real.log_div hK0.ne' hKpos.ne']
   constructor
-  · -- upper bound
+  ·
     rw [hlam_eq]
     set Nl := Real.log K - Real.log (Real.log K)
     have hN : Nl ≤ H / 3 - 4 / 3 * ℓ + 3.1 := by
@@ -174,7 +166,7 @@ lemma lam_bounds (H L K cL : ℝ) (hcL : 0 ≤ cL) (hK0 : 0 < K)
     have : Nl / (2 * Llo) ≤ 1 / 4 - 9 / 8 * ℓ / H - 3 / 8 * ℓ₂ / H + 3 / H := by
       rw [div_le_iff₀ (by positivity)]; exact target
     linarith
-  · -- lower bound
+  ·
     rw [hlam_eq, le_div_iff₀ (by positivity)]
     have hN : H / 3 - 4 / 3 * ℓ ≤ Real.log K - Real.log (Real.log K) := by linarith
     have h2L : 2 * L ≤ 4 / 3 * H + 3 * ℓ := by linarith

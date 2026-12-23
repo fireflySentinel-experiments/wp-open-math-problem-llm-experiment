@@ -1,12 +1,10 @@
-import SpherePack.EntXBlock
+module
 
-/-!
-# Summing the fibre bounds over the states; the block inequality
--/
+public import SpherePack.EntXBlock
+
+@[expose] public section
 
 open Finset Real
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack.X.EntXAux
@@ -16,7 +14,6 @@ open SpherePack.EntAux
 variable {c : Config} {m : Finset (Fin c.n) → ℝ} {z : ℕ → Fin c.n → ℝ} {δ β : ℕ → ℝ}
   {L Q Cerr ρ₂ ρ Amin : ℝ}
 
-/-- `Φ_I = δ_{|I|} |I| L w_I E|f_I - g|` -/
 def Phi (m : Finset (Fin c.n) → ℝ) (δ : ℕ → ℝ) (L : ℝ) (S : Finset c.Comp) (I : Finset (Fin c.n)) : ℝ :=
   δ I.card * I.card * L * wI c m I * Dl S I
 
@@ -84,7 +81,7 @@ lemma sum_card2 :
       3 * c.n ^ 2 * ρ₂ * wI c m ∅ / Amin := by
   set Sg := ∑ J ∈ (univ : Finset (Fin c.n)).powerset,
     (if 2 ≤ J.card then (J.card : ℝ) * wI c m J else 0) with hSg
-  -- Sg = ∑_I ∑_{j ∈ I} [2 ≤ |I|] w_I, reindexed
+
   have e1 : Sg = ∑ I ∈ (univ : Finset (Fin c.n)).powerset, ∑ j ∈ I,
       (if 2 ≤ I.card then wI c m I else 0) := by
     rw [hSg]; refine Finset.sum_congr rfl (fun I _ => ?_)

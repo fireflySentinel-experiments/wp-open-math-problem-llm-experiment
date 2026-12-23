@@ -1,20 +1,14 @@
-import SpherePack.Lem2Aux
+module
 
-/-!
-# Lemma 5.2 from the symmetry `H(S) = H(S^c)` and Lemma 5.1
+public import SpherePack.Lem2Aux
 
-Proved from `HR_compl`, `Dgap_nonneg`, `lemma1_a`, `lemma1_b` (and `H_R(S) ≥ log B` for non-empty proper
-`S`, which follows from them).
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
 namespace SpherePack
 namespace SPReg
 
-/-- Lemma 5.2: (5.4) for `16 ≤ k ≤ p^{2/3}`, the bound (5.3) for `Λ⁻(k)`
-(`H_R(S) - k L_p t ≥ A t log(1/t)` for `S` without the zero character), and (5.2) with a parameter
-`0 ≤ η ≤ 1/4`. It implies `lemma2_proof`. -/
 theorem lemma2_explicit : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ p → ∀ k : ℕ, 16 ≤ k →
     (k : ℝ) ≤ (p : ℝ) ^ ((2 : ℝ) / 3) →
     (∀ S : Finset (Ag p k), IsLineUnion p k S →
@@ -82,28 +76,6 @@ theorem lemma2_explicit : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤
       hP2 N5 rfl (by omega) rfl rfl (Lem2Aux.e_cases S) (Lem2Aux.e_le_card S)
       (Lem2Aux.card_le_real S) (Lem2Aux.full_e S) (Lem2Aux.e0_le S) (Lem2Aux.card_tri_real hS)
       hSc (Lem2Aux.F1 S hS) (Lem2Aux.F4 S hS)
-
-/-- Lemma 5.2 -/
-theorem lemma2_proof : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ p → ∀ k : ℕ, 16 ≤ k →
-    (k : ℝ) ≤ (p : ℝ) ^ ((1 : ℝ) / 10) →
-    (∀ S : Finset (Ag p k), IsLineUnion p k S →
-      let e : ℝ := if (0 : Ag p k) ∈ S then 1 else 0
-      let A : ℝ := (p : ℝ) ^ k - 1
-      let t : ℝ := (S.card - e) / A
-      A * (t * Real.log (1 / t)) +
-          Real.log p * ((k + 1 / 4) * e * (1 - t) + 1 / 4 * (1 - e) * t + 1 / 8 * t * (1 - t)) ≤
-        Hlam p k (k - 1 / 2) S) ∧
-    (∀ w : ℕ, 2 ≤ w → w ≤ k → ∀ S : Finset (Ag p w), IsLineUnion p w S →
-      let e : ℝ := if (0 : Ag p w) ∈ S then 1 else 0
-      let t : ℝ := (S.card - e) / ((p : ℝ) ^ w - 1)
-      Real.log p * ((2 * w - 1 / 4) * e * (1 - t) + 1 / 4 * (1 - e) * t) ≤ Hlam p w (w - 1 / 4) S) := by
-  obtain ⟨p₀, hp₀⟩ := lemma2_explicit
-  refine ⟨p₀, fun p _ hp k hk hkp => ?_⟩
-  have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (Fact.out : p.Prime).one_lt.le
-  have hk' : (k : ℝ) ≤ (p : ℝ) ^ ((2 : ℝ) / 3) :=
-    hkp.trans (Real.rpow_le_rpow_of_exponent_le hp1 (by norm_num))
-  obtain ⟨h4, -, h5⟩ := hp₀ p hp k hk hk'
-  exact ⟨h4, fun w hw2 hwk => h5 w hw2 hwk (1 / 4) (by norm_num) le_rfl⟩
 
 end SPReg
 end SpherePack

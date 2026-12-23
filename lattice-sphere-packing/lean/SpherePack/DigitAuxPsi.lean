@@ -1,12 +1,10 @@
-import SpherePack.DigitAuxIdeal
+module
 
-/-!
-# ψ on 𝔧, the identification with integer functions, J and the index bound
--/
+public import SpherePack.DigitAuxIdeal
+
+@[expose] public section
 
 open Finset
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack
@@ -25,9 +23,7 @@ lemma coordR_zero (i : Fin k) : coordR p k 0 i = 0 := by simp [coordR]
 
 lemma coordR_fsum {ι : Type*} (t : Finset ι) (z : ι → Rg p k) (i : Fin k) :
     coordR p k (∑ j ∈ t, z j) i = ∑ j ∈ t, coordR p k (z j) i := by
-  unfold coordR; rw [map_sum, Finsupp.finset_sum_apply]
-
-/-! ## ψ on 𝔧 -/
+  unfold coordR; rw [map_sum, Finsupp.finsetSum_apply]
 
 lemma Nj_dvd {s Z : ℕ} {U : Finset ℕ} (H : IHyp p k s Z U) (v : ℕ) (hv1 : v ∈ U) (x : GA p k)
     (hx : x ∈ Nj p k s Z U) : (p : Rg p k) ^ eU p k Z v ∣ phi p k v x := by
@@ -125,12 +121,11 @@ lemma psi_surj {s Z : ℕ} {U : Finset ℕ} (H : IHyp p k s Z U) {m : ℕ} (idx 
       rw [phi_smul, phi_E_ne _ _ (H.hU (hidx g')) (H.hU (hidx g)) (fun h => hg' (hinj h)), mul_zero]
     · intro h; exact absurd (Finset.mem_univ g) h
 
-/-! ## the identification Θ -/
-
 variable (p k) in
 def Th (f : Fin k → Fq p k → ℤ) : GA p k :=
   ∑ x : Fq p k, (∑ i, ((f i x : ℤ) : Rg p k) * bR p k i) • dl x
 
+omit hk1 in
 lemma cf_dl_smul (r : Rg p k) (x b : Fq p k) : cf (r • dl x) b = if x = b then r else 0 := by
   unfold dl; rw [cf_smul, cf_single]; split_ifs <;> simp
 
@@ -174,6 +169,7 @@ lemma aug_Th (f : Fin k → Fq p k → ℤ) :
 lemma aug_Th_zero (f : Fin k → Fq p k → ℤ) (hf : ∀ i, ∑ x, f i x = 0) : aug (Th p k f) = 0 := by
   rw [aug_Th]; simp [hf]
 
+omit hk1 in
 lemma cf_dl_mul (a : Fq p k) (y : GA p k) (c : Fq p k) : cf (dl a * y) c = cf y (c - a) := by
   rw [cf_mul]; simp only [dl, cf_single, ite_mul, one_mul, zero_mul]; simp
 
@@ -187,7 +183,6 @@ lemma Th_mulPerm (c : (Fq p k)ˣ) (f : Fin k → Fq p k → ℤ) :
   apply ext_cf; intro b
   rw [cf_sig, cf_Th, cf_Th]
 
-/-- integer coordinates -/
 def cR (y : Rg p k) (i : Fin k) : ℤ := ((coordR p k y i).val : ℤ)
 
 lemma cast_cR (y : Rg p k) (i : Fin k) :
@@ -223,14 +218,13 @@ lemma Th_surj (g : GA p k) (hg : aug g = 0) :
     simp only [e]
     exact sum_cR _
 
-/-! ## the index bound -/
-
 lemma index_bound {s Z : ℕ} {U : Finset ℕ} (B : AddSubgroup (Fin k → Fq p k → ℤ))
     (hB : ∀ f, f ∈ B ↔ ∀ i, ∑ x, f i x = 0) :
+    0 < (B ⊓ (Nj p k s Z U).toAddSubgroup.comap (ThH p k)).relIndex B ∧
     (B ⊓ (Nj p k s Z U).toAddSubgroup.comap (ThH p k)).relIndex B ≤
       p ^ (k * ∑ v ∈ Icc 1 (p ^ k - 1), min (hv p k s Z v) k) := by
-  haveI : NeZero p := ⟨hp.out.ne_zero⟩
-  haveI : NeZero (p ^ k) := ⟨pow_ne_zero _ hp.out.ne_zero⟩
+  have : NeZero p := ⟨hp.out.ne_zero⟩
+  have : NeZero (p ^ k) := ⟨pow_ne_zero _ hp.out.ne_zero⟩
   let M := (v : Icc 1 (p ^ k - 1)) → Fin k → ZMod (p ^ min (hv p k s Z v) k)
   let Φ : (Fin k → Fq p k → ℤ) →+ M :=
     { toFun := fun f v i => ZMod.castHom (pow_dvd_pow p (min_le_right _ _))
@@ -264,8 +258,15 @@ lemma index_bound {s Z : ℕ} {U : Finset ℕ} (B : AddSubgroup (Fin k → Fq p 
     exact Submodule.smul_mem _ _ (Submodule.subset_span (Or.inl (Or.inl ⟨v, hvI, rfl⟩)))
   have hrel : (Φ.ker).relIndex B = Nat.card (Φ.comp B.subtype).range := by
     rw [AddSubgroup.relIndex, ← AddSubgroup.index_ker]; rfl
-  haveI : Finite (Φ.comp B.subtype).range := Finite.of_injective _ Subtype.val_injective
+  have : Finite (Φ.comp B.subtype).range := Finite.of_injective _ Subtype.val_injective
   have hpos : (Φ.ker).relIndex B ≠ 0 := by rw [hrel]; exact Nat.card_pos.ne'
+  constructor
+  · have hd := AddSubgroup.relIndex_dvd_of_le_left B hker
+    rw [AddSubgroup.inf_relIndex_right] at hd
+    apply Nat.pos_of_ne_zero
+    intro hz
+    rw [hz, zero_dvd_iff] at hd
+    exact hpos hd
   have hcard : Nat.card M = p ^ (k * ∑ v ∈ Icc 1 (p ^ k - 1), min (hv p k s Z v) k) := by
     simp only [M]
     rw [Nat.card_eq_fintype_card, Fintype.card_pi]
@@ -283,14 +284,12 @@ lemma index_bound {s Z : ℕ} {U : Finset ℕ} (B : AddSubgroup (Fin k → Fq p 
     _ ≤ Nat.card M := Nat.card_le_card_of_injective _ Subtype.val_injective
     _ = _ := hcard
 
-/-! ## the construction -/
-
 theorem construct {s Z : ℕ} {U : Finset ℕ} (H : IHyp p k s Z U) (B : AddSubgroup (Fin k → Fq p k → ℤ))
     (hB : ∀ f, f ∈ B ↔ ∀ i, ∑ x, f i x = 0) :
     ∃ (J : AddSubgroup (Fin k → Fq p k → ℤ))
       (ψ : (Fin k → Fq p k → ℤ) → (Fin U.card → Fin k → ZMod (p ^ s))),
       J ≤ B ∧ (∀ f ∈ B, (p ^ k : ℤ) • f ∈ J) ∧ (∀ f ∈ B, ψ ((p ^ k : ℤ) • f) = 0) ∧
-      J.relIndex B ≤ p ^ (k * ∑ v ∈ Icc 1 (p ^ k - 1), min (hv p k s Z v) k) ∧
+      (0 < J.relIndex B ∧ J.relIndex B ≤ p ^ (k * ∑ v ∈ Icc 1 (p ^ k - 1), min (hv p k s Z v) k)) ∧
       (∀ f ∈ J, ∀ g ∈ J, ψ (f + g) = ψ f + ψ g) ∧
       (∀ y, ∃ f ∈ J, ψ f = y) ∧
       (∀ a f, f ∈ J → (fun i x => f i (x - a)) ∈ J ∧ ψ (fun i x => f i (x - a)) = ψ f) ∧

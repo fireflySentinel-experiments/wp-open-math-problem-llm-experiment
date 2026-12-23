@@ -1,19 +1,14 @@
-import Mathlib
+module
 
-/-!
-# Digit sums: the summation operator, symmetry and log-concavity of the counting function
+public import Mathlib
 
-`S p k Φ = ∑_{u < p^k} Φ(σ(u))` with `σ` the base-`p` digit sum; `G p k s = #{u < p^k : σ(u) ≤ s}`.
-`G` satisfies `G(s-1) G(s+1) ≤ G(s)²`: its Toeplitz kernel is TP2, being a product of interval kernels
-(2×2 Cauchy–Binet).
--/
+@[expose] public section
 
 open Finset Real
 noncomputable section
 namespace SpherePack
 namespace DigitSumAux
 
-/-- base-`p` digit sum -/
 def sig (p u : ℕ) : ℕ := (Nat.digits p u).sum
 
 lemma sig_eq (p n : ℕ) (hp : 2 ≤ p) : sig p n = n % p + sig p (n / p) := by
@@ -38,7 +33,6 @@ lemma sum_range_mul (f : ℕ → ℝ) (a b : ℕ) :
     rw [Nat.mul_succ, sum_range_add, ih, sum_range_succ]
     congr 1; apply sum_congr rfl; intro j _; ring_nf
 
-/-- `S_k Φ = ∑_{u < p^k} Φ(σ(u))` -/
 def S (p k : ℕ) (Φ : ℤ → ℝ) : ℝ := ∑ u ∈ range (p ^ k), Φ (sig p u)
 
 lemma S_zero (p : ℕ) (Φ : ℤ → ℝ) : S p 0 Φ = Φ 0 := by simp [S, sig]
@@ -52,7 +46,7 @@ lemma S_succ (p k : ℕ) (hp : 2 ≤ p) (Φ : ℤ → ℝ) :
   rw [sig_cons p d u hp (mem_range.1 hd)]; push_cast; rfl
 
 lemma S_mono (p k : ℕ) {Φ Ψ : ℤ → ℝ} (h : ∀ t, Φ t ≤ Ψ t) : S p k Φ ≤ S p k Ψ :=
-  sum_le_sum (fun u _ => h _)
+  sum_le_sum (fun _u _ => h _)
 
 lemma S_add (p k : ℕ) (Φ Ψ : ℤ → ℝ) : S p k (fun t => Φ t + Ψ t) = S p k Φ + S p k Ψ := by
   unfold S; rw [sum_add_distrib]
@@ -64,9 +58,8 @@ lemma S_const (p k : ℕ) (a : ℝ) : S p k (fun _ => a) = (p : ℝ) ^ k * a := 
   unfold S; rw [sum_const, card_range, nsmul_eq_mul]; push_cast; ring
 
 lemma S_nonneg (p k : ℕ) {Φ : ℤ → ℝ} (h : ∀ t, 0 ≤ Φ t) : 0 ≤ S p k Φ :=
-  sum_nonneg (fun u _ => h _)
+  sum_nonneg (fun _u _ => h _)
 
-/-- the digit complement `u ↦ p^k - 1 - u` reflects `σ` -/
 lemma S_reflect (p : ℕ) (hp : 2 ≤ p) (k : ℕ) (Φ : ℤ → ℝ) :
     S p k Φ = S p k (fun t => Φ (k * ((p : ℤ) - 1) - t)) := by
   induction k generalizing Φ with
@@ -82,9 +75,6 @@ lemma S_reflect (p : ℕ) (hp : 2 ≤ p) (k : ℕ) (Φ : ℤ → ℝ) :
     push_cast [show d ≤ p - 1 by omega, show 1 ≤ p by omega]
     ring
 
-/-! ### The counting function -/
-
-/-- `G p k s = #{u < p^k : σ(u) ≤ s}` -/
 def G (p k : ℕ) (s : ℤ) : ℝ := S p k (fun t => if t ≤ s then 1 else 0)
 
 lemma G_zero (p : ℕ) (s : ℤ) : G p 0 s = if 0 ≤ s then 1 else 0 := by
@@ -105,21 +95,16 @@ lemma G_neg (p k : ℕ) {s : ℤ} (hs : s < 0) : G p k s = 0 := by
   unfold G S
   apply sum_eq_zero; intro u _
   show (if ((sig p u : ℕ) : ℤ) ≤ s then (1 : ℝ) else 0) = 0
-  rw [if_neg]; omega
-
-lemma G_le (p k : ℕ) (s : ℤ) : G p k s ≤ (p : ℝ) ^ k := by
-  calc G p k s ≤ S p k (fun _ => 1) := S_mono p k (fun t => by split_ifs <;> norm_num)
-    _ = (p : ℝ) ^ k := by rw [S_const]; ring
+  rw [ite_eq_right]; omega
 
 lemma G_pos (p k : ℕ) (hp : 2 ≤ p) {s : ℤ} (hs : 0 ≤ s) : 1 ≤ G p k s := by
   unfold G S
   have h0 : 0 ∈ range (p ^ k) := mem_range.2 (pow_pos (by omega) _)
   have := single_le_sum (f := fun u => if (sig p u : ℤ) ≤ s then (1 : ℝ) else 0)
     (fun u _ => by split_ifs <;> norm_num) h0
-  simp only [sig, Nat.digits_zero, List.sum_nil, Nat.cast_zero, if_pos hs] at this
+  simp only [sig, Nat.digits_zero, List.sum_nil, Nat.cast_zero, ite_eq_left hs] at this
   exact this
 
-/-- symmetry: `G(s) + G(k(p-1) - s - 1) = p^k` -/
 lemma G_symm (p k : ℕ) (hp : 2 ≤ p) (s : ℤ) :
     G p k s + G p k (k * ((p : ℤ) - 1) - s - 1) = (p : ℝ) ^ k := by
   have h1 : G p k (k * ((p : ℤ) - 1) - s - 1) = S p k (fun t => if s + 1 ≤ t then 1 else 0) := by
@@ -138,8 +123,6 @@ lemma G_half (p k : ℕ) (hp : 2 ≤ p) (s : ℤ) (hs : k * ((p : ℤ) - 1) ≤ 
   have h2 : G p k (k * ((p : ℤ) - 1) - s - 1) ≤ G p k s := G_mono p k (by linarith)
   linarith
 
-/-! ### TP2 and log-concavity -/
-
 lemma window_sum (p : ℕ) (hp : 1 ≤ p) (f : ℤ → ℝ) (r L R : ℤ) (hL : L ≤ r - (p - 1)) (hR : r ≤ R) :
     ∑ l ∈ Icc L R, (if r - ((p : ℤ) - 1) ≤ l ∧ l ≤ r then f l else 0) =
       ∑ d ∈ range p, f (r - d) := by
@@ -157,7 +140,6 @@ lemma window_sum (p : ℕ) (hp : 1 ≤ p) (f : ℤ → ℝ) (r L R : ℤ) (hL : 
   · intro l hl; rw [mem_Icc] at hl
     congr 1; omega
 
-/-- the Toeplitz kernel of `G p k` is TP2 -/
 theorem G_TP2 (p : ℕ) (hp : 2 ≤ p) (k : ℕ) :
     ∀ i i' j j' : ℤ, i ≤ i' → j ≤ j' → G p k (i - j') * G p k (i' - j) ≤ G p k (i - j) * G p k (i' - j') := by
   induction k with
@@ -181,7 +163,7 @@ theorem G_TP2 (p : ℕ) (hp : 2 ≤ p) (k : ℕ) :
             apply sum_congr rfl; intro l _
             simp only [hD]; split_ifs <;> simp
     rw [hrep i le_rfl hi j', hrep i' hi le_rfl j, hrep i le_rfl hi j, hrep i' hi le_rfl j']
-    -- 2×2 Cauchy–Binet
+
     set a : ℤ → ℝ := fun l => D i l
     set a' : ℤ → ℝ := fun l => D i' l
     set b : ℤ → ℝ := fun l => G p k (l - j)
@@ -226,7 +208,6 @@ theorem G_TP2 (p : ℕ) (hp : 2 ≤ p) (k : ℕ) :
     simp only [a, a', b, b'] at this ⊢
     linarith
 
-/-- log-concavity of the counting function -/
 theorem G_logconcave (p : ℕ) (hp : 2 ≤ p) (k : ℕ) (s : ℤ) :
     G p k (s - 1) * G p k (s + 1) ≤ G p k s ^ 2 := by
   have h := G_TP2 p hp k s (s + 1) 0 1 (by omega) (by omega)

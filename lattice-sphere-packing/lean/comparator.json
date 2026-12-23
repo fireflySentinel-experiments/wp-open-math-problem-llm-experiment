@@ -3,10 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "SpherePack.main",
-    "SpherePack.main_general",
-    "SpherePack.latticeDensity_le_packingDensity",
-    "SpherePack.X.main_explicit",
-    "SpherePack.X.main_explicit_clean"
+    "SpherePack.refined",
+    "SpherePack.sym",
+    "SpherePack.construction"
   ],
   "definition_names": [],
   "permitted_axioms": [

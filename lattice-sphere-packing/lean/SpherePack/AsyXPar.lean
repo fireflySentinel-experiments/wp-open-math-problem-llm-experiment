@@ -1,13 +1,9 @@
-import SpherePack.AsyXAux
-import SpherePack.PrimesX
+module
 
-/-!
-# Parameter estimates used in AsyX.lean (Lemma 7.1, §7, proof of Lemma 8.2)
+public import SpherePack.AsyXAux
+public import SpherePack.PrimesX
 
-With C_X bounded and T large: L ≥ 12, n ≤ T, M Q^10 ≤ d (from (7.1)), U ≤ Q^2 (log D_m ≤ (log 4 + 4) m,
-Mathlib's Chebyshev bound), T^4 ≤ Q, p_j^2 ≥ T; from PrimesX.good_facts: u is monotone and
-u_I ≤ U ∏_{j ∈ I} p_j^{k_j - 2}.
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -70,7 +66,7 @@ theorem params (CXmax : ℝ) : ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (d : ℕ) (Pm 
   have h256 : 256 * t ≤ t ^ 3 := by
     calc 256 * t ≤ (t * t) * t := mul_le_mul_of_nonneg_right htt htpos.le
       _ = t ^ 3 := by ring
-  -- logarithms
+
   have hlogT : Real.log Pm.T = 9 * Real.log t := by rw [← htT, Real.log_pow]; norm_num
   have hlogt1 : Real.log t ≤ t - 1 := Real.log_le_sub_one_of_pos htpos
   have hlogT9 : Real.log Pm.T ≤ 9 * t := by rw [hlogT]; linarith
@@ -82,7 +78,7 @@ theorem params (CXmax : ℝ) : ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (d : ℕ) (Pm 
       rw [show (16 : ℝ) = 2 ^ 4 by norm_num, Real.log_pow]; norm_num
     have := Real.log_le_log (by norm_num) ht16
     linarith
-  -- H and w
+
   have hH3 : 3 ≤ Pm.H := by
     show 3 ≤ Real.log Pm.T
     rw [hlogT]; linarith
@@ -93,12 +89,12 @@ theorem params (CXmax : ℝ) : ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (d : ℕ) (Pm 
     show 0 < 1 / Real.log Pm.H; exact div_pos one_pos (by linarith)
   have hw1 : Pm.w ≤ 1 := by
     show 1 / Real.log Pm.H ≤ 1; rw [div_le_one (by linarith)]; exact hlogH
-  -- powers of T
+
   have hT23 : Pm.T ^ ((2 : ℝ) / 3) = t ^ 6 := by
     rw [← htT, ← Real.rpow_natCast t 9, ← Real.rpow_mul ht0]; norm_num
   have hT13 : Pm.T ^ ((1 : ℝ) / 3) = t ^ 3 := by
     rw [← htT, ← Real.rpow_natCast t 9, ← Real.rpow_mul ht0]; norm_num
-  -- Xw
+
   have hH1 : 1 ≤ Pm.H := by linarith
   have h6 : 0 < t ^ 6 := by positivity
   have hXw_lo : t ^ 6 ≤ Pm.Xw := by
@@ -135,7 +131,7 @@ theorem params (CXmax : ℝ) : ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (d : ℕ) (Pm 
     calc _ ≤ CXm * Pm.T ^ ((2 : ℝ) / 3) * Pm.T ^ ((1 : ℝ) / 3) * Pm.T := s3
       _ = CXm * (Pm.T ^ ((2 : ℝ) / 3) * Pm.T ^ ((1 : ℝ) / 3)) * Pm.T := by ring
       _ = CXm * Pm.T ^ 2 := by rw [h3]; ring
-  -- a prime and the bounds on L
+
   have j0 : Fin Pm.c.n := ⟨0, hn1⟩
   have hpj_lo : ∀ j, t ^ 6 ≤ (Pm.c.p j : ℝ) := fun j => le_trans hXw_lo (hp j).1
   have hL12 : 12 ≤ Pm.L := by
@@ -167,7 +163,7 @@ theorem params (CXmax : ℝ) : ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (d : ℕ) (Pm 
     have h2 := mul_le_mul_of_nonneg_right hct htpos.le
     have h3 := mul_le_mul_of_nonneg_left ht1 hc10
     linarith
-  -- K and D
+
   have hxs0 := xstar_pos
   have hxs1 := xstar_le_one
   have hL0 : 0 < Pm.L := by linarith
@@ -192,7 +188,7 @@ theorem params (CXmax : ℝ) : ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (d : ℕ) (Pm 
       Real.one_le_rpow (by rw [le_div_iff₀ hL0, one_mul]; exact hLT) (by norm_num)
     rw [le_div_iff₀ hxs0, one_mul]; linarith
   have hDK : Pm.D = Pm.K * Pm.L := rfl
-  -- D_{h_*} and E
+
   have hDh : (Pm.Dh : ℝ) ≤ Real.exp (c1 / 18) * t := by
     have h1 := lcmUpTo_le_exp Pm.hstar
     have h2 : (Pm.hstar : ℝ) ≤ Pm.L / 100 := Nat.floor_le (div_nonneg hL0.le (by norm_num))
@@ -227,7 +223,7 @@ theorem params (CXmax : ℝ) : ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (d : ℕ) (Pm 
     rw [e1]
     linarith
   have hlog2T : Real.log 2 + 8 * Real.log Pm.T ≤ t ^ 3 / 2 := by linarith
-  -- U ≤ Q^2
+
   have hU : (Pm.U : ℝ) ≤ Pm.Q ^ 2 := by
     have hy1 : 1 ≤ Pm.T ^ (8 : ℕ) * Real.exp (4 * Pm.E) :=
       one_le_mul_of_one_le_of_one_le (one_le_pow₀ hT1) (Real.one_le_exp (by linarith))
@@ -253,7 +249,7 @@ theorem params (CXmax : ℝ) : ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (d : ℕ) (Pm 
     push_cast
     rw [sq]
     exact mul_le_mul hA hlcm (Nat.cast_nonneg _) (Real.exp_pos _).le
-  -- Q ≥ T^4
+
   have hQ4 : Pm.T ^ 4 ≤ Pm.Q := by
     have e : Pm.T ^ 4 = Real.exp (4 * Real.log Pm.T) := by
       rw [show (4 : ℝ) * Real.log Pm.T = ((4 : ℕ) : ℝ) * Real.log Pm.T by norm_num, Real.exp_nat_mul,
@@ -261,7 +257,7 @@ theorem params (CXmax : ℝ) : ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (d : ℕ) (Pm 
     show Pm.T ^ 4 ≤ Real.exp Pm.D
     rw [e]; apply Real.exp_le_exp.mpr
     linarith
-  -- n ≤ T
+
   have hn : (Pm.c.n : ℝ) ≤ Pm.T := by
     have h1 : (Pm.c.n : ℝ) ≤ ∑ j, (Pm.c.k j : ℝ) * Pm.Lj j := by
       calc (Pm.c.n : ℝ) = ∑ _j : Fin Pm.c.n, (1 : ℝ) := by simp
@@ -271,7 +267,7 @@ theorem params (CXmax : ℝ) : ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (d : ℕ) (Pm 
           exact one_le_mul_of_one_le_of_one_le hk1 hLj
     have hD0 : 0 ≤ Pm.D := le_trans (by positivity) hDt3
     linarith
-  -- M Q^10 ≤ d
+
   have hd0 : (0 : ℝ) < d := by
     rcases Nat.eq_zero_or_pos d with h | h
     · exfalso; rw [h] at hT; simp at hT; linarith
@@ -290,7 +286,7 @@ theorem params (CXmax : ℝ) : ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (d : ℕ) (Pm 
     apply Real.exp_le_exp.mpr
     rw [hlogM, ← hT]
     linarith
-  -- p_j^2 ≥ T
+
   have hp2 : ∀ j, Pm.T ≤ (Pm.c.p j : ℝ) ^ 2 := by
     intro j
     have h1 : t ^ 12 ≤ (Pm.c.p j : ℝ) ^ 2 := by
@@ -300,7 +296,7 @@ theorem params (CXmax : ℝ) : ∃ T₀ : ℝ, 1 ≤ T₀ ∧ ∀ (d : ℕ) (Pm 
     linarith
   exact ⟨hL12, hn, hM, hU, hQ4, hp2, hE0⟩
 
-lemma betaF_le_one (Pm : PX) (l : ℕ) (hl2 : 2 ≤ l) (hln : l ≤ Pm.c.n) (hL1 : 1 ≤ Pm.L)
+lemma betaF_le_one (Pm : PX) (l : ℕ) (_hl2 : 2 ≤ l) (_hln : l ≤ Pm.c.n) (hL1 : 1 ≤ Pm.L)
     (hE0 : 0 ≤ Pm.E) : Pm.betaF l ≤ 1 := by
   unfold PX.betaF
   apply Real.exp_le_one_iff.mpr
@@ -317,7 +313,7 @@ theorem u_facts (eps₀ CXmax : ℝ) (heps₀ : 0 < eps₀) : ∃ d₀ : ℕ, �
   have hk16 : ∀ j, 16 ≤ Pm.c.k j := fun j => (hpk j).2.1
   have hcard1 : ∀ I : Finset (Fin Pm.c.n), I.card ≤ 1 → Pm.u I = Pm.U := by
     intro I hI; simp [PX.u, hI]
-  -- the one-step facts
+
   have hstep : ∀ j I, j ∈ I → Pm.u (I.erase j) ≤ Pm.u I ∧
       (2 ≤ I.card → (Pm.u I : ℝ) ≤ Pm.u (I.erase j) * (Pm.c.p j : ℝ) ^ (Pm.c.k j - 2)) := by
     intro j I hj
@@ -339,7 +335,7 @@ theorem u_facts (eps₀ CXmax : ℝ) (heps₀ : 0 < eps₀) : ∃ d₀ : ℕ, �
       · obtain ⟨hs2, -, -, -, -, -, huv, -, hceil⟩ := hf2 hge (decide_eq_true hb)
         refine ⟨huv, fun _ => ?_⟩
         have hβ : Pm.beta I.card ≤ 1 := by
-          rw [PX.beta, if_pos hb]; exact betaF_le_one Pm _ hge hIn hL1 hE0
+          rw [PX.beta, ite_eq_left hb]; exact betaF_le_one Pm _ hge hIn hL1 hE0
         set s := Pm.s I.card j
         have hps : 0 < (Pm.c.p j : ℝ) ^ (Pm.c.k j - s) := pow_pos (by linarith) _
         have h1 : (Pm.u I : ℝ) / (Pm.c.p j : ℝ) ^ (Pm.c.k j - s) ≤
@@ -385,15 +381,15 @@ theorem u_facts (eps₀ CXmax : ℝ) (heps₀ : 0 < eps₀) : ∃ d₀ : ℕ, �
     (fun j => one_le_pow₀ (by exact_mod_cast (Pm.c.prime j).one_le))
     (fun j I hj h2 => (hstep j I hj).2 h2)
 
-lemma numericX (c₀ T Q U L n Rn K : ℝ) (hc₀ : 0 < c₀) (hT : 3 + 132 / c₀ ≤ T) (hT1 : 1 ≤ T)
+lemma numericX (c₀ T Q U L n Rn K : ℝ) (hc₀ : 0 < c₀) (hT : 3 + 144 / c₀ ≤ T) (hT1 : 1 ≤ T)
     (hQ : T ^ 4 ≤ Q) (hU1 : 1 ≤ U) (hUQ : U ≤ Q ^ 2) (hn : n ≤ T) (hn0 : 0 ≤ n) (hL : 1 ≤ L)
     (hRn0 : 0 ≤ Rn) (hRn : Q ^ 10 ≤ (Rn + 1) * (3 * U)) (hK : K ≤ U * (4 * n * Q + U)) :
-    (5 / 2 * T + 2) + (T + 1) * K + (3 * T + 4) ≤ c₀ * L / Q * Rn / 2 := by
+    (5 / 2 * T + 2) + (T + 1) * K + (4 * T + 4) ≤ c₀ * L / Q * Rn / 2 := by
   have hQ1 : 1 ≤ Q := le_trans (one_le_pow₀ hT1) hQ
   have hQ0 : 0 < Q := by linarith
-  have hcT : 132 + 3 * c₀ ≤ c₀ * T := by
+  have hcT : 144 + 3 * c₀ ≤ c₀ * T := by
     have := mul_le_mul_of_nonneg_left hT hc₀.le
-    have e : c₀ * (3 + 132 / c₀) = 3 * c₀ + 132 := by
+    have e : c₀ * (3 + 144 / c₀) = 3 * c₀ + 144 := by
       rw [mul_add, mul_div_cancel₀ _ hc₀.ne']; ring
     linarith
   have hQQ : Q ≤ Q ^ 2 := by nlinarith
@@ -417,8 +413,8 @@ lemma numericX (c₀ T Q U L n Rn K : ℝ) (hc₀ : 0 < c₀) (hT : 3 + 132 / c�
     have : T ^ 2 ≤ T ^ 2 * Q ^ 4 := le_mul_of_one_le_right (by positivity) hQ4'
     linarith
   have e2 : 2 * T * (5 * T * Q ^ 4) = 10 * (T ^ 2 * Q ^ 4) := by ring
-  have hLHS : (5 / 2 * T + 2) + (T + 1) * K + (3 * T + 4) ≤ 22 * (T ^ 2 * Q ^ 4) := by linarith
-  -- the right side
+  have hLHS : (5 / 2 * T + 2) + (T + 1) * K + (4 * T + 4) ≤ 24 * (T ^ 2 * Q ^ 4) := by linarith
+
   have c1 : Q ^ 8 ≤ 3 * (Rn + 1) := by
     have h1 : (Rn + 1) * (3 * U) ≤ (Rn + 1) * (3 * Q ^ 2) :=
       mul_le_mul_of_nonneg_left (by linarith) (by linarith)
@@ -437,18 +433,18 @@ lemma numericX (c₀ T Q U L n Rn K : ℝ) (hc₀ : 0 < c₀) (hT : 3 + 132 / c�
     apply mul_le_mul_of_nonneg_left _ hc₀.le
     calc Q ^ 5 * T ^ 12 ≤ Q ^ 5 * Q ^ 3 := mul_le_mul_of_nonneg_left c2 (by positivity)
       _ = Q ^ 8 := by ring
-  have d2 : (132 + 3 * c₀) * (T ^ 11 * Q ^ 5) ≤ c₀ * T * (T ^ 11 * Q ^ 5) :=
+  have d2 : (144 + 3 * c₀) * (T ^ 11 * Q ^ 5) ≤ c₀ * T * (T ^ 11 * Q ^ 5) :=
     mul_le_mul_of_nonneg_right hcT (by positivity)
-  have d3 : 132 * (T ^ 2 * Q ^ 5) ≤ 132 * (T ^ 11 * Q ^ 5) :=
+  have d3 : 144 * (T ^ 2 * Q ^ 5) ≤ 144 * (T ^ 11 * Q ^ 5) :=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hT11 (by positivity)) (by norm_num)
   have d4 : 3 * c₀ ≤ 3 * c₀ * (T ^ 11 * Q ^ 5) :=
     le_mul_of_one_le_right (by positivity) (one_le_mul_of_one_le_of_one_le hT11' hQ5)
   have e3 : c₀ * T * (T ^ 11 * Q ^ 5) = c₀ * (Q ^ 5 * T ^ 12) := by ring
   have d5 : c₀ * Q ^ 8 ≤ c₀ * (3 * (Rn + 1)) := mul_le_mul_of_nonneg_left c1 hc₀.le
-  have hR : 44 * (T ^ 2 * Q ^ 5) ≤ c₀ * Rn := by nlinarith
-  have hRHS : 22 * (T ^ 2 * Q ^ 4) ≤ c₀ * Rn / (2 * Q) := by
+  have hR : 48 * (T ^ 2 * Q ^ 5) ≤ c₀ * Rn := by nlinarith
+  have hRHS : 24 * (T ^ 2 * Q ^ 4) ≤ c₀ * Rn / (2 * Q) := by
     rw [le_div_iff₀ (by positivity)]
-    have e : 22 * (T ^ 2 * Q ^ 4) * (2 * Q) = 44 * (T ^ 2 * Q ^ 5) := by ring
+    have e : 24 * (T ^ 2 * Q ^ 4) * (2 * Q) = 48 * (T ^ 2 * Q ^ 5) := by ring
     linarith
   have hLR : c₀ * Rn / (2 * Q) ≤ c₀ * L / Q * Rn / 2 := by
     have e : c₀ * L / Q * Rn / 2 = L * (c₀ * Rn / (2 * Q)) := by field_simp

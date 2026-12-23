@@ -1,21 +1,8 @@
-import SpherePack.SPRegGram
+module
 
-/-!
-# The geometry behind Lemma 5.1
+public import SpherePack.SPRegGram
 
-`u : ι → F` is a family of vectors of equal squared length `θ` in a Euclidean space `F` of
-dimension `r`, and `γ` is a lower bound for the Gram determinant of every subfamily that is a basis.
-
-* `lemma1a_core`: if no two of the `u x` are opposite and no vector pairs to `1` with all of them,
-  then `γ ≤ (3/4) θ^r`. In a basis some further row has two non-zero coefficients. Modulo the other
-  `r - 2` basis rows the two basis rows and this row give three lines in a plane, two of which make
-  an angle at most `π/3` (`three_lines`).
-* `lemma1b_core`: for a tight frame with `|⟪u x, u y⟫| ≤ θ/2` (`x ≠ y`) and at least `2r` rows,
-  `γ ≤ θ^r e^{-r/40}`. A basis is built by choosing at each step, among the rows outside the current
-  span, one with the largest projection onto that span (`Greedy`). The steps whose projection is at
-  least `θ/10` carry half of the squared length of every row not chosen, so there are at least
-  `r/4` of them.
--/
+@[expose] public section
 
 open Module Matrix Finset
 open scoped InnerProductSpace RealInnerProductSpace
@@ -25,35 +12,31 @@ namespace SpherePack
 namespace SPRegGeom
 open SPRegGram
 
-set_option linter.unusedSectionVars false
-
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (u : ι → F)
 
-/-- the subfamily on `T` -/
 def sub (T : Finset ι) : T → F := fun x => u x
 
-/-- Gram determinant of the subfamily on `T` -/
 def gd (T : Finset ι) : ℝ := (gram ℝ (sub u T)).det
 
-/-- `T` indexes a basis -/
 def IsB (T : Finset ι) : Prop := T.card = finrank ℝ F ∧ ⊤ ≤ Submodule.span ℝ (u '' ↑T)
 
+omit [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [Fintype ι] [DecidableEq ι] in
 lemma range_sub (T : Finset ι) : Set.range (sub u T) = u '' ↑T := by
   ext y
   simp [sub]
 
 variable {u}
 
+omit [FiniteDimensional ℝ F] [Fintype ι] [DecidableEq ι] in
 lemma IsB.li {T : Finset ι} (h : IsB u T) : LinearIndependent ℝ (sub u T) :=
   linearIndependent_of_top_le_span_of_card_eq_finrank (by rw [range_sub]; exact h.2)
     (by rw [Fintype.card_coe]; exact h.1)
 
-lemma IsB.gd_pos {T : Finset ι} (h : IsB u T) : 0 < gd u T :=
-  lt_of_le_of_ne (det_gram_nonneg _) (Ne.symm ((det_gram_ne_zero_iff_linearIndependent).2 h.li))
-
 variable (u)
 
+omit [Fintype ι] in
+omit [FiniteDimensional ℝ F] in
 lemma gd_union {A B : Finset ι} (h : Disjoint A B) :
     gd u (A ∪ B) = (gram ℝ (Sum.elim (sub u A) (sub u B))).det := by
   rw [gd, ← det_gram_comp_equiv (sub u (A ∪ B)) (Equiv.Finset.union A B h)]
@@ -61,10 +44,12 @@ lemma gd_union {A B : Finset ι} (h : Disjoint A B) :
   funext k
   rcases k with x | x <;> rfl
 
+omit [Fintype ι] in
 lemma gd_le {θ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (T : Finset ι) : gd u T ≤ θ ^ T.card := by
   refine (SPRegGram.hadamard _).trans (le_of_eq ?_)
   simp [sub, hθ, Finset.prod_const]
 
+omit [FiniteDimensional ℝ F] [Fintype ι] in
 lemma exists_expansion {T : Finset ι} (hT : ⊤ ≤ Submodule.span ℝ (u '' ↑T)) (y : F) :
     ∃ c : ι → ℝ, y = ∑ z ∈ T, c z • u z := by
   have hy : y ∈ Submodule.span ℝ (u '' ↑T) := hT trivial
@@ -75,6 +60,8 @@ lemma exists_expansion {T : Finset ι} (hT : ⊤ ≤ Submodule.span ℝ (u '' �
 
 variable {u}
 
+omit [Fintype ι] in
+omit [FiniteDimensional ℝ F] in
 lemma isB_exchange {T : Finset ι} (hT : IsB u T) {x y : ι} (hx : x ∉ T) (hy : y ∈ T)
     (c : ι → ℝ) (hc : u x = ∑ z ∈ T, c z • u z) (hcy : c y ≠ 0) :
     IsB u (insert x (T.erase y)) := by
@@ -83,9 +70,6 @@ lemma isB_exchange {T : Finset ι} (hT : IsB u T) {x y : ι} (hx : x ∉ T) (hy 
     Finset.card_erase_of_mem hy, ← hT.1]
   have := Finset.card_pos.2 ⟨y, hy⟩
   omega
-
-
-/-! ### Adding rows -/
 
 lemma resid_add' (M : Submodule ℝ F) (y z : F) : resid M (y + z) = resid M y + resid M z := by
   simp only [resid, map_add]; abel
@@ -96,12 +80,12 @@ lemma resid_smul' (M : Submodule ℝ F) (c : ℝ) (y : F) : resid M (c • y) = 
 lemma resid_of_mem (M : Submodule ℝ F) {y : F} (hy : y ∈ M) : resid M y = 0 := by
   simp only [resid, (Submodule.starProjection_eq_self_iff).2 hy, sub_self]
 
-
 lemma resid_eq_zero_iff (M : Submodule ℝ F) (y : F) : resid M y = 0 ↔ y ∈ M := by
   refine ⟨fun h => ?_, resid_of_mem M⟩
   have := sub_resid_mem M y
   rwa [h, sub_zero] at this
 
+omit [Fintype ι] in
 lemma gd_split (I0 S : Finset ι) (hdisj : Disjoint I0 S) :
     gd u (I0 ∪ S) =
       gd u I0 * (gram ℝ (fun k : S => resid (Submodule.span ℝ (u '' ↑I0)) (u k))).det := by
@@ -110,8 +94,7 @@ lemma gd_split (I0 S : Finset ι) (hdisj : Disjoint I0 S) :
   · rw [range_sub]; exact sub_resid_mem _ (u k)
   · exact inner_resid _ (u k) _ (Submodule.subset_span ⟨i, i.2, rfl⟩)
 
-
-/-- Gram–Schmidt: adding a row multiplies the Gram determinant by its squared residual -/
+omit [Fintype ι] in
 lemma gd_insert (T : Finset ι) {x : ι} (hx : x ∉ T) :
     gd u (insert x T) = gd u T * ‖resid (Submodule.span ℝ (u '' ↑T)) (u x)‖ ^ 2 := by
   have h := gd_split (u := u) T {x} (Finset.disjoint_singleton_right.2 hx)
@@ -124,8 +107,7 @@ lemma gd_insert (T : Finset ι) {x : ι} (hx : x ∉ T) :
     Finset.mem_singleton.1 (default : ↥({x} : Finset ι)).2
   rw [Matrix.det_unique, gram_apply, real_inner_self_eq_norm_sq, hd]
 
-/-- the residual after adding the row `x`: with `w` the residual of `u x`,
-`‖r'(z)‖² = ‖r(z)‖² - ⟪w, z⟫² / ‖w‖²` -/
+omit [Fintype ι] in
 lemma resid_insert (T : Finset ι) (x : ι) (z : F) :
     ‖resid (Submodule.span ℝ (u '' ↑(insert x T))) z‖ ^ 2 =
       ‖resid (Submodule.span ℝ (u '' ↑T)) z‖ ^ 2 -
@@ -191,8 +173,7 @@ lemma resid_insert (T : Finset ι) (x : ι) (z : F) :
   rw [e1, e2]
   ring
 
-/-- two rows added at once: `G(T ∪ {a, b}) = G(T) (‖w_a‖²‖w_b‖² - ⟪w_a, w_b⟫²)`, with `w` the
-residuals modulo the span of `T` -/
+omit [Fintype ι] in
 lemma gd_pair (T : Finset ι) {a b : ι} (ha : a ∉ T) (hb : b ∉ T) (hab : a ≠ b) :
     gd u (insert a (insert b T)) = gd u T *
       (‖resid (Submodule.span ℝ (u '' ↑T)) (u a)‖ ^ 2 *
@@ -215,10 +196,9 @@ lemma gd_pair (T : Finset ι) {a b : ι} (ha : a ∉ T) (hb : b ∉ T) (hab : a 
   · have : ‖wb‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 h0)
     field_simp
 
-/-! ### Lemma 5.1, first strict bound -/
-
 variable (u) in
-/-- a spanning family contains a basis -/
+
+omit [FiniteDimensional ℝ F] in
 lemma exists_isB (hsp : ⊤ ≤ Submodule.span ℝ (Set.range u)) : ∃ I : Finset ι, IsB u I := by
   obtain ⟨κ, a, ha, hspan, hli⟩ := exists_linearIndependent' ℝ u
   have : Finite κ := Finite.of_injective a ha
@@ -232,6 +212,7 @@ lemma exists_isB (hsp : ⊤ ≤ Submodule.span ℝ (Set.range u)) : ∃ I : Fins
     rw [← finrank_span_eq_card hli, this, finrank_top]
   · rw [himg, hspan]; exact hsp
 
+omit [DecidableEq ι] in
 lemma span_of_frame (hframe : ∀ w : F, ∑ x, ⟪u x, w⟫_ℝ ^ 2 = ‖w‖ ^ 2) :
     ⊤ ≤ Submodule.span ℝ (Set.range u) := by
   have : (Submodule.span ℝ (Set.range u))ᗮ = ⊥ := by
@@ -247,9 +228,6 @@ lemma span_of_frame (hframe : ∀ w : F, ∑ x, ⟪u x, w⟫_ℝ ^ 2 = ‖w‖ ^
   rw [Submodule.orthogonal_eq_bot_iff] at this
   rw [this]
 
-
-/-- Three vectors in a plane: two of them make an angle at most `π/3`, i.e. the squared cosine
-of their angle is at least `1/4`. -/
 lemma three_lines {w₁ w₂ w₃ : F} (h₃ : w₃ ∈ Submodule.span ℝ (Set.range ![w₁, w₂])) :
     ‖w₁‖ ^ 2 * ‖w₂‖ ^ 2 ≤ 4 * ⟪w₁, w₂⟫_ℝ ^ 2 ∨ ‖w₃‖ ^ 2 * ‖w₂‖ ^ 2 ≤ 4 * ⟪w₃, w₂⟫_ℝ ^ 2 ∨
       ‖w₃‖ ^ 2 * ‖w₁‖ ^ 2 ≤ 4 * ⟪w₃, w₁⟫_ℝ ^ 2 := by
@@ -269,7 +247,7 @@ lemma three_lines {w₁ w₂ w₃ : F} (h₃ : w₃ ∈ Submodule.span ℝ (Set.
     exact_mod_cast this
   have hm1 : w₁ ∈ K := Submodule.subset_span ⟨0, rfl⟩
   have hm2 : w₂ ∈ K := Submodule.subset_span ⟨1, rfl⟩
-  -- unit vectors on the three lines
+
   have unit : ∀ w : F, 0 < ‖w‖ → ‖‖w‖⁻¹ • w‖ ^ 2 = 1 := by
     intro w hw
     rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hw.ne', one_pow]
@@ -320,8 +298,6 @@ lemma three_lines {w₁ w₂ w₃ : F} (h₃ : w₃ ∈ Submodule.span ℝ (Set.
   have k3 : 1 / 4 ≤ ⟪e 2, e 0⟫_ℝ ^ 2 := by linarith
   exact Or.inr (Or.inr (tr w₃ w₁ n3 n1 k3))
 
-/-- Lemma 5.1, first strict bound (abstract): unless some vector pairs to `1` with all `u x`,
-`γ ≤ (3/4) θ^r` -/
 theorem lemma1a_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0 < θ)
     (hγ : ∀ T, IsB u T → γ ≤ gd u T) (hsp : ⊤ ≤ Submodule.span ℝ (Set.range u))
     (hneg : ∀ x y, ⟪u x, u y⟫_ℝ ≠ -θ) (hno : ¬ ∃ w : F, ∀ x, ⟪u x, w⟫_ℝ = 1) :
@@ -332,7 +308,7 @@ theorem lemma1a_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
   · obtain ⟨x, hxI, c, hc, y1, hy1, y2, hy2, hne, hc1, hc2⟩ := h
     have hy2' : y2 ∈ I.erase y1 := Finset.mem_erase.2 ⟨hne.symm, hy2⟩
     have hy1' : y1 ∈ I.erase y2 := Finset.mem_erase.2 ⟨hne, hy1⟩
-    -- the other `r - 2` basis rows
+
     obtain ⟨I0, hI0⟩ : ∃ I0, I0 = (I.erase y1).erase y2 := ⟨_, rfl⟩
     have hI0' : I0 = (I.erase y2).erase y1 := by rw [hI0]; exact Finset.erase_right_comm
     have h1 : y1 ∉ I0 := by rw [hI0']; exact Finset.notMem_erase y1 _
@@ -343,7 +319,7 @@ theorem lemma1a_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
     have hx2 : x ≠ y2 := fun h => hxI (h ▸ hy2)
     have e2 : insert y2 I0 = I.erase y1 := by rw [hI0]; exact Finset.insert_erase hy2'
     have e1 : insert y1 I0 = I.erase y2 := by rw [hI0']; exact Finset.insert_erase hy1'
-    -- the three bases
+
     have hB12 : IsB u (insert y1 (insert y2 I0)) := by rw [e2, Finset.insert_erase hy1]; exact hI
     have hB32 : IsB u (insert x (insert y2 I0)) := by
       rw [e2]; exact isB_exchange hI hxI hy1 c hc hc1
@@ -352,7 +328,7 @@ theorem lemma1a_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
     have hy12 : y1 ∉ insert y2 I0 := by simp [hne, h1]
     have hcard : I0.card + 2 = finrank ℝ F := by
       rw [← hB12.1, Finset.card_insert_of_notMem hy12, Finset.card_insert_of_notMem h2]
-    -- projecting off the span of `I0`, the further row is a combination of the two basis rows
+
     obtain ⟨Z, hZ⟩ : ∃ Z, Z = Submodule.span ℝ (u '' ↑I0) := ⟨_, rfl⟩
     have hw3 : resid Z (u x) = c y1 • resid Z (u y1) + c y2 • resid Z (u y2) := by
       have s1 : c y1 • u y1 + ∑ z ∈ I.erase y1, c z • u z = ∑ z ∈ I, c z • u z :=
@@ -370,7 +346,7 @@ theorem lemma1a_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
       rw [hw3]
       exact Submodule.add_mem _ (Submodule.smul_mem _ _ (Submodule.subset_span ⟨0, rfl⟩))
         (Submodule.smul_mem _ _ (Submodule.subset_span ⟨1, rfl⟩))
-    -- two of the three lines make an angle at most `π/3`
+
     have hres : ∀ y, ‖resid Z (u y)‖ ^ 2 ≤ θ := fun y =>
       (norm_resid_sq_le Z (u y)).trans (hθ y).le
     have hgd0 : 0 ≤ gd u I0 := det_gram_nonneg _
@@ -399,7 +375,7 @@ theorem lemma1a_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
   · push Not at h
     exfalso
     apply hno
-    -- a vector pairing to `1` with the basis
+
     let φ : F →ₗ[ℝ] (I → ℝ) :=
       { toFun := fun w y => ⟪u y, w⟫_ℝ
         map_add' := fun w w' => by funext y; simp [inner_add_right]
@@ -426,7 +402,7 @@ theorem lemma1a_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
     · exact hwI x hxI
     obtain ⟨c, hc⟩ := exists_expansion u hI.2 (u x)
     have hone := h x hxI c hc
-    -- some coefficient is non-zero
+
     obtain ⟨y, hy, hcy⟩ : ∃ y ∈ I, c y ≠ 0 := by
       by_contra hall
       push Not at hall
@@ -455,41 +431,38 @@ theorem lemma1a_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
       apply hneg x y
       rw [hux, h1, neg_one_smul, inner_neg_left, real_inner_self_eq_norm_sq, hθ y]
 
-
-/-! ### Lemma 5.1, second strict bound: the greedy basis -/
-
-/-- the rows chosen before step `i` -/
 def chosen (ch : ℕ → ι) (i : ℕ) : Finset ι := (range i).image ch
 
 variable (u) in
-/-- the span of the rows chosen before step `i` -/
+
 def spanC (ch : ℕ → ι) (i : ℕ) : Submodule ℝ F := Submodule.span ℝ (u '' ↑(chosen ch i))
 
 variable (u) in
-/-- the squared projection of `u y` onto the span of the rows chosen before step `i` -/
+
 def prj (ch : ℕ → ι) (i : ℕ) (y : ι) : ℝ := ‖u y - resid (spanC u ch i) (u y)‖ ^ 2
 
 variable (u) in
-/-- the squared residual of `u y` modulo the span of the rows chosen before step `i` -/
+
 def rho (ch : ℕ → ι) (i : ℕ) (y : ι) : ℝ := ‖resid (spanC u ch i) (u y)‖ ^ 2
 
 variable (u) in
-/-- the first `k` steps of the greedy choice: at each step, among the rows outside the current
-span, one with the largest projection onto that span -/
+
 def Greedy (ch : ℕ → ι) (k : ℕ) : Prop :=
   ∀ i < k, u (ch i) ∉ spanC u ch i ∧ ∀ y, u y ∉ spanC u ch i → prj u ch i y ≤ prj u ch i (ch i)
 
+omit [Fintype ι] in
 lemma chosen_succ (ch : ℕ → ι) (i : ℕ) : chosen ch (i + 1) = insert (ch i) (chosen ch i) := by
   rw [chosen, chosen, Finset.range_add_one, Finset.image_insert]
 
+omit [Fintype ι] in
 lemma chosen_congr {ch ch' : ℕ → ι} {i : ℕ} (h : ∀ j < i, ch j = ch' j) :
     chosen ch i = chosen ch' i :=
   Finset.image_congr fun j hj => h j (Finset.mem_range.1 hj)
 
+omit [FiniteDimensional ℝ F] [Fintype ι] in
 lemma mem_spanC {ch : ℕ → ι} {i : ℕ} {y : ι} (hy : y ∈ chosen ch i) : u y ∈ spanC u ch i :=
   Submodule.subset_span ⟨y, hy, rfl⟩
 
-/-- the greedy choice can be made for `dim F` steps -/
 lemma exists_greedy (hsp : ⊤ ≤ Submodule.span ℝ (Set.range u)) (x₀ : ι) :
     ∀ k ≤ finrank ℝ F, ∃ ch : ℕ → ι, Greedy u ch k := by
   classical
@@ -499,7 +472,7 @@ lemma exists_greedy (hsp : ⊤ ≤ Submodule.span ℝ (Set.range u)) (x₀ : ι)
   | succ k ih =>
     intro hk
     obtain ⟨ch, hch⟩ := ih (by omega)
-    -- the span of `k` rows is proper, so some row lies outside it
+
     have hout : ∃ y, u y ∉ spanC u ch k := by
       by_contra hall
       push Not at hall
@@ -539,9 +512,11 @@ section Greedy
 
 variable {ch : ℕ → ι} {k : ℕ}
 
+omit [Fintype ι] in
 lemma Greedy.notMem (hG : Greedy u ch k) {i : ℕ} (hi : i < k) : ch i ∉ chosen ch i :=
   fun h => (hG i hi).1 (mem_spanC h)
 
+omit [Fintype ι] in
 lemma Greedy.card (hG : Greedy u ch k) : ∀ i ≤ k, (chosen ch i).card = i := by
   intro i
   induction i with
@@ -550,7 +525,7 @@ lemma Greedy.card (hG : Greedy u ch k) : ∀ i ≤ k, (chosen ch i).card = i := 
     intro hi
     rw [chosen_succ, Finset.card_insert_of_notMem (hG.notMem (by omega)), ih (by omega)]
 
-/-- the Gram determinant of the chosen rows is the product of the squared residuals -/
+omit [Fintype ι] in
 lemma Greedy.gd_eq (hG : Greedy u ch k) :
     ∀ i ≤ k, gd u (chosen ch i) = ∏ j ∈ range i, rho u ch j (ch j) := by
   intro i
@@ -564,6 +539,7 @@ lemma Greedy.gd_eq (hG : Greedy u ch k) :
     rw [chosen_succ, gd_insert _ (hG.notMem (by omega)), ih (by omega), Finset.prod_range_succ]
     rfl
 
+omit [Fintype ι] in
 lemma Greedy.isB (hG : Greedy u ch (finrank ℝ F)) : IsB u (chosen ch (finrank ℝ F)) := by
   have hcard := hG.card (finrank ℝ F) le_rfl
   refine ⟨hcard, ?_⟩
@@ -581,8 +557,7 @@ lemma Greedy.isB (hG : Greedy u ch (finrank ℝ F)) : IsB u (chosen ch (finrank 
 
 end Greedy
 
-/-- one step of the count: `w` is the residual of the chosen row `u x`, whose squared projection
-is below `θ/10`; for a further row `u y` with no larger projection, `⟪w, u y⟫² ≤ (2θ/5) ‖w‖²` -/
+omit [Fintype ι] [DecidableEq ι] in
 lemma step_bound {θ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0 < θ)
     (hcorr : ∀ x y, x ≠ y → |⟪u x, u y⟫_ℝ| ≤ θ / 2) (M : Submodule ℝ F) {x y : ι} (hxy : x ≠ y)
     (hpx : ‖u x - resid M (u x)‖ ^ 2 < θ / 10)
@@ -614,9 +589,6 @@ lemma step_bound {θ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0 < θ)
       (θ / 2 + s) ^ 2 := sq_le_sq' (by linarith) (by linarith)
   nlinarith [mul_nonneg hs0 (sub_nonneg.2 hpx.le), mul_nonneg hθpos.le (sub_nonneg.2 hpx.le)]
 
-/-- the last step outside `J` with a non-zero contribution: if every such contribution is at most
-`2θ/5` and the contributions of all earlier steps sum to less than `θ/10`, then the steps outside
-`J` contribute at most `θ/2` -/
 lemma sum_outside_le {θ : ℝ} (hθ : 0 ≤ θ) (r : ℕ) (d : ℕ → ℝ) (p : ℕ → Prop) [DecidablePred p]
     (hd : ∀ i, 0 ≤ d i)
     (hlast : ∀ i < r, ¬ p i → 0 < d i → d i ≤ 2 * θ / 5 ∧ ∑ j ∈ range i, d j < θ / 10) :
@@ -659,7 +631,6 @@ lemma sum_outside_le {θ : ℝ} (hθ : 0 ≤ θ) (r : ℕ) (d : ℕ → ℝ) (p 
     rw [Finset.sum_range_succ] at h3
     linarith
 
-/-- Lemma 5.1, second strict bound (abstract): `γ ≤ θ^r e^{-r/40}` -/
 theorem lemma1b_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0 < θ)
     (hγ : ∀ T, IsB u T → γ ≤ gd u T) (hframe : ∀ w : F, ∑ x, ⟪u x, w⟫_ℝ ^ 2 = ‖w‖ ^ 2)
     (hcorr : ∀ x y, x ≠ y → |⟪u x, u y⟫_ℝ| ≤ θ / 2) (hn : 2 * finrank ℝ F ≤ Fintype.card ι)
@@ -671,7 +642,7 @@ theorem lemma1b_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
   obtain ⟨ch, hG⟩ := exists_greedy hsp x₀ (finrank ℝ F) le_rfl
   have hB := hG.isB
   set r := finrank ℝ F with hr_def
-  -- squared residuals `rho i y` and their decrements `rho i y - rho (i + 1) y`
+
   have hρθ : ∀ i y, rho u ch i y + prj u ch i y = θ := fun i y => by
     rw [← hθ y]; exact (norm_sq_eq_resid _ _).symm
   have hρnn : ∀ i y, 0 ≤ rho u ch i y := fun i y => sq_nonneg _
@@ -705,7 +676,7 @@ theorem lemma1b_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
     ring
   have hdnn : ∀ i y, 0 ≤ rho u ch i y - rho u ch (i + 1) y := fun i y => by
     rw [hstep]; exact div_nonneg (sq_nonneg _) (hρnn _ _)
-  -- each step carries total weight one
+
   have hdsum : ∀ i < r, ∑ y, (rho u ch i y - rho u ch (i + 1) y) = 1 := by
     intro i hi
     simp only [hstep]
@@ -719,7 +690,7 @@ theorem lemma1b_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
     induction m with
     | zero => simp [hρ0]
     | succ m ih => rw [Finset.sum_range_succ, ih]; ring
-  -- `θ n = r`
+
   have hθn : θ * Fintype.card ι = r := by
     have h1 : ∑ y : ι, ∑ i ∈ range r, (rho u ch i y - rho u ch (i + 1) y) =
         θ * Fintype.card ι := by
@@ -729,9 +700,9 @@ theorem lemma1b_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
       rw [Finset.sum_congr rfl fun i hi => hdsum i (Finset.mem_range.1 hi)]
       simp
     rw [← h1, Finset.sum_comm, h2]
-  -- the steps with squared projection at least `θ/10`
+
   obtain ⟨J, hJ⟩ : ∃ J, J = (range r).filter (fun i => θ / 10 ≤ prj u ch i (ch i)) := ⟨_, rfl⟩
-  -- every row not chosen has at least half of its squared length in the directions of `J`
+
   have hhalf : ∀ y, y ∉ chosen ch r →
       θ / 2 ≤ ∑ i ∈ J, (rho u ch i y - rho u ch (i + 1) y) := by
     intro y hy
@@ -739,7 +710,7 @@ theorem lemma1b_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
         (rho u ch i y - rho u ch (i + 1) y) ≤ θ / 2 := by
       refine sum_outside_le hθpos.le r (fun i => rho u ch i y - rho u ch (i + 1) y)
         (fun i => θ / 10 ≤ prj u ch i (ch i)) (fun i => hdnn i y) fun i hi hiJ hpos => ?_
-      -- `u y` lies outside the span at step `i`
+
       have hρy : 0 < rho u ch i y := by linarith [hρnn (i + 1) y]
       have hyout : u y ∉ spanC u ch i := fun h => by
         have : rho u ch i y = 0 := by rw [rho, resid_of_mem _ h]; simp
@@ -760,7 +731,7 @@ theorem lemma1b_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
       rw [hJ]; exact Finset.sum_filter_add_sum_filter_not _ _ _
     rw [htel, hρr] at hsplit
     linarith
-  -- counting over the rows not chosen: `|J| ≥ r/4`
+
   have hJcard : (r : ℝ) / 4 ≤ J.card := by
     have hU : (((chosen ch r)ᶜ).card : ℝ) = Fintype.card ι - r := by
       rw [Finset.card_compl, hG.card r le_rfl, Nat.cast_sub (by omega)]
@@ -788,7 +759,7 @@ theorem lemma1b_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
       have := mul_lt_mul_of_pos_right hc hn0
       linarith
     nlinarith [mul_le_mul_of_nonneg_left hθhalf hr0]
-  -- the Gram determinant of the greedy basis
+
   have hlin : ∀ i, rho u ch i (ch i) ≤ θ * Real.exp (-(prj u ch i (ch i) / θ)) := by
     intro i
     have h := Real.add_one_le_exp (-(prj u ch i (ch i) / θ))
@@ -819,3 +790,6 @@ theorem lemma1b_core {θ γ : ℝ} (hθ : ∀ x, ‖u x‖ ^ 2 = θ) (hθpos : 0
 
 end SPRegGeom
 end SpherePack
+
+
+

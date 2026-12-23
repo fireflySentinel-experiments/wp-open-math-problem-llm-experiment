@@ -1,8 +1,8 @@
-import Mathlib
+module
 
-/-!
-# Nets on the unit sphere and the log-determinant bound
--/
+public import Mathlib
+
+@[expose] public section
 
 open Real Module
 noncomputable section
@@ -17,7 +17,6 @@ open scoped ENNReal NNReal
 
 namespace NetAux
 
-/-- Volume bound: a `1/4`-separated subset of the unit sphere has at most `9^d` points. -/
 lemma card_le_of_sphere_separated (T : Finset V) (hT : ∀ x ∈ T, ‖x‖ = 1)
     (h : ∀ x ∈ T, ∀ y ∈ T, x ≠ y → (1 : ℝ) / 4 < ‖x - y‖) :
     (T.card : ℝ) ≤ 9 ^ finrank ℝ V := by
@@ -61,7 +60,6 @@ lemma card_le_of_sphere_separated (T : Finset V) (hT : ∀ x ∈ T, ‖x‖ = 1)
   rw [hρδ] at K
   exact le_of_mul_le_mul_right K (pow_pos δpos _)
 
-/-- The packing number of the unit sphere at scale `1/4` is at most `9^d`. -/
 lemma packingNumber_sphere_le :
     packingNumber (1 / 4 : ℝ≥0) (sphere (0 : V) 1) ≤ ((9 ^ finrank ℝ V : ℕ) : ℕ∞) := by
   simp only [packingNumber]
@@ -92,7 +90,6 @@ lemma packingNumber_sphere_le :
   push_cast at key
   linarith
 
-/-- A `1/4`-net of the unit sphere controls quadratic forms of symmetric operators. -/
 lemma quad_le_of_net {S : Set V} (hS : ∀ v : V, ‖v‖ = 1 → ∃ x ∈ S, ‖v - x‖ ≤ 1 / 4)
     (hS1 : ∀ x ∈ S, ‖x‖ = 1) (X : V →ₗ[ℝ] V) (hX : X.IsSymmetric) (c : ℝ)
     (hc : ∀ x ∈ S, |inner ℝ (X x) x| ≤ c) (v : V) :
@@ -145,7 +142,7 @@ lemma quad_le_of_net {S : Set V} (hS : ∀ v : V, ‖v‖ = 1 → ∃ x ∈ S, �
       constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
     rw [h3] at h4
     linarith
-  -- the key step at the maximiser `w₀`
+
   obtain ⟨x, hxS, hx⟩ := hS w₀ hw₀n
   have hxn : ‖x‖ = 1 := hS1 x hxS
   have hid : inner ℝ (X ((8 : ℝ) • (w₀ - x))) (w₀ + x) =
@@ -179,8 +176,6 @@ lemma quad_le_of_net {S : Set V} (hS : ∀ v : V, ‖v‖ = 1 → ∃ x ∈ S, �
 
 end NetAux
 
-/-- A `1/4`-net of the unit sphere with at most `9^d` points controls quadratic forms of
-symmetric operators. -/
 theorem exists_sphere_net : ∃ S : Finset V, (∀ x ∈ S, ‖x‖ = 1) ∧ (S.card : ℝ) ≤ 9 ^ finrank ℝ V ∧
     ∀ (X : V →ₗ[ℝ] V), X.IsSymmetric → ∀ c : ℝ, (∀ x ∈ S, |inner ℝ (X x) x| ≤ c) →
       ∀ v : V, |inner ℝ (X v) v| ≤ 2 * c * ‖v‖ ^ 2 := by
@@ -218,7 +213,6 @@ section LogDet
 
 namespace NetAux
 
-/-- `log (1 + x) ≤ x - (1 - κ) x² / 2` for `|x| ≤ κ ≤ 1/2`. -/
 lemma log_one_add_le {κ x : ℝ} (hκ : κ ≤ 1 / 2) (hx : |x| ≤ κ) :
     Real.log (1 + x) ≤ x - (1 - κ) * x ^ 2 / 2 := by
   have hκ0 : 0 ≤ κ := (abs_nonneg x).trans hx
@@ -238,9 +232,8 @@ lemma log_one_add_le {κ x : ℝ} (hκ : κ ≤ 1 / 2) (hx : |x| ≤ κ) :
 
 end NetAux
 
-/-- `-log det (1 + X) ≥ (1-κ) ‖X‖²_HS / 2` for a traceless symmetric `X` of operator norm `≤ κ ≤ 1/2`. -/
 theorem log_det_le {X : V →ₗ[ℝ] V} (hX : X.IsSymmetric) (htr : LinearMap.trace ℝ V X = 0)
-    {κ : ℝ} (hκ0 : 0 ≤ κ) (hκ : κ ≤ 1 / 2) (hop : ∀ v, |inner ℝ (X v) v| ≤ κ * ‖v‖ ^ 2) :
+    {κ : ℝ} (_hκ0 : 0 ≤ κ) (hκ : κ ≤ 1 / 2) (hop : ∀ v, |inner ℝ (X v) v| ≤ κ * ‖v‖ ^ 2) :
     0 < LinearMap.det (1 + X) ∧
     Real.log (LinearMap.det (1 + X)) ≤ -(1 - κ) * LinearMap.trace ℝ V (X ∘ₗ X) / 2 := by
   classical

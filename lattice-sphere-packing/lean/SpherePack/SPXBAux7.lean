@@ -1,12 +1,9 @@
-import SpherePack.SPXBAux1
-import SpherePack.SPXBAux6
+module
 
-/-!
-# Decomposition of the sections of the glued lattice (proof of Proposition 6.1)
+public import SpherePack.SPXBAux1
+public import SpherePack.SPXBAux6
 
-In Y-coordinates, `Γ ∩ fibSec 𝓛 e` splits into the untouched copies (each `Rc 𝓛`), the `J_*`-part
-(`PJ 𝓛` if `e`, `KJ 𝓛` otherwise) and, if `e`, the trivial coordinates (`ℤ^v` after projection).
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -19,7 +16,6 @@ variable {p k : ℕ} [Fact p.Prime]
 namespace BD
 variable {u v s : ℕ} (B : BD p k u v s)
 
-/-- copy `κ` of a Y-function -/
 def copyF {𝓛 : Finset (Line p k)} {e : Bool} (x : YF p k u v 𝓛 e → ℝ) (κ : Fin u) : Yc p k 𝓛 → ℝ :=
   fun q => x ⟨Sum.inl (q.1.1, κ, q.1.2), q.2⟩
 
@@ -45,14 +41,11 @@ lemma Gc_extF (𝓛 : Finset (Line p k)) (e : Bool) (x : YF p k u v 𝓛 e → �
   funext y
   simp only [Gc, gf_apply, extF_inl]
 
-/-- the `J_*`-part of a function on all copies -/
 def jr (𝓛 : Finset (Line p k)) (g : Fin u × Yc p k 𝓛 → ℝ) : B.YJ 𝓛 → ℝ :=
   fun a => g (B.cp a.1.1 a.1.2, a.2)
 
-/-- untouched copies -/
 abbrev Unt := {κ : Fin u // k * B.nG ≤ κ.1}
 
-/-- integral copies, `J_*`-part in `ΛJ` -/
 def NN (𝓛 : Finset (Line p k)) (ΛJ : Submodule ℤ (B.YJ 𝓛 → ℝ)) :
     Submodule ℤ (Fin u × Yc p k 𝓛 → ℝ) where
   carrier := {g | (∀ κ, (fun q => g (κ, q)) ∈ Rc 𝓛) ∧ B.jr 𝓛 g ∈ ΛJ}
@@ -61,7 +54,6 @@ def NN (𝓛 : Finset (Line p k)) (ΛJ : Submodule ℤ (B.YJ 𝓛 → ℝ)) :
   zero_mem' := ⟨fun _ => (Rc 𝓛).zero_mem, ΛJ.zero_mem⟩
   smul_mem' := fun n _ ⟨h1, h2⟩ => ⟨fun κ => (Rc 𝓛).smul_mem n (h1 κ), ΛJ.smul_mem n h2⟩
 
-/-- the untouched copies -/
 def UN (𝓛 : Finset (Line p k)) : Submodule ℤ (B.Unt × Yc p k 𝓛 → ℝ) where
   carrier := {g | ∀ κ, (fun q => g (κ, q)) ∈ Rc 𝓛}
   add_mem' := fun h1 h1' κ => (Rc 𝓛).add_mem (h1 κ) (h1' κ)
@@ -90,7 +82,6 @@ lemma NN_lat (𝓛 : Finset (Line p k)) (ΛJ : Submodule ℤ (B.YJ 𝓛 → ℝ)
     obtain ⟨n, hn⟩ := pk_int_of_gf 𝓛 _ (hf.1 y.1) y.2
     exact ⟨n, by simp [← hn]⟩
 
-/-- copies split into untouched ones and groups -/
 def cEq : B.Unt ⊕ (Fin B.nG × Fin k) ≃ Fin u where
   toFun z := match z with
     | Sum.inl κ => κ.1
@@ -101,7 +92,7 @@ def cEq : B.Unt ⊕ (Fin B.nG × Fin k) ≃ Fin u where
   left_inv z := by
     rcases z with κ | ⟨j, i⟩
     · simp only
-      rw [dif_neg (not_lt.2 κ.2)]
+      rw [dite_eq_right (not_lt.2 κ.2)]
     · simp only
       have hlt : (B.cp j i).1 < k * B.nG := by
         rw [cp_val]
@@ -110,7 +101,7 @@ def cEq : B.Unt ⊕ (Fin B.nG × Fin k) ≃ Fin u where
           _ = (j.1 + 1) * k := by ring
           _ ≤ B.nG * k := Nat.mul_le_mul_right _ (by omega)
           _ = k * B.nG := by ring
-      rw [dif_pos hlt]
+      rw [dite_eq_left hlt]
       have h1 : (j.1 * k + i.1) / k = j.1 := by
         rw [Nat.add_comm, Nat.add_mul_div_right _ _ B.hk, Nat.div_eq_of_lt i.2, zero_add]
       have h2 : (j.1 * k + i.1) % k = i.1 := by
@@ -120,13 +111,12 @@ def cEq : B.Unt ⊕ (Fin B.nG × Fin k) ≃ Fin u where
       · exact Fin.ext (by simp [cp_val, h2])
   right_inv κ := by
     by_cases h : κ.1 < k * B.nG
-    · simp only [dif_pos h]
+    · simp only [dite_eq_left h]
       apply Fin.ext
       rw [cp_val]
       exact Nat.div_add_mod' κ.1 k
-    · simp only [dif_neg h]
+    · simp only [dite_eq_right h]
 
-/-- coordinates: copies × Y-points of a copy -/
 def Eq2 (𝓛 : Finset (Line p k)) : Fin u × Yc p k 𝓛 ≃ (B.Unt × Yc p k 𝓛) ⊕ (B.YJ 𝓛) :=
   (Equiv.prodCongr B.cEq.symm (Equiv.refl _)).trans (Equiv.sumProdDistrib _ _ _)
 
@@ -162,9 +152,9 @@ theorem covol_NN (𝓛 : Finset (Line p k)) (ΛJ : Submodule ℤ (B.YJ 𝓛 → 
     haveI := (Rc_lat (p := p) (k := k) 𝓛).1; haveI := (Rc_lat (p := p) (k := k) 𝓛).2
     ZLattice.covolume (B.NN 𝓛 ΛJ) =
       ZLattice.covolume (Rc 𝓛) ^ Fintype.card B.Unt * ZLattice.covolume ΛJ := by
-  haveI := (B.NN_lat 𝓛 ΛJ hpk).1; haveI := (B.NN_lat 𝓛 ΛJ hpk).2
-  haveI := (Rc_lat (p := p) (k := k) 𝓛).1; haveI := (Rc_lat (p := p) (k := k) 𝓛).2
-  haveI := (B.UN_lat 𝓛).1; haveI := (B.UN_lat 𝓛).2
+  have := (B.NN_lat 𝓛 ΛJ hpk).1; have := (B.NN_lat 𝓛 ΛJ hpk).2
+  have := (Rc_lat (p := p) (k := k) 𝓛).1; have := (Rc_lat (p := p) (k := k) 𝓛).2
+  have := (B.UN_lat 𝓛).1; have := (B.UN_lat 𝓛).2
   classical
   let φ : ((B.Unt × Yc p k 𝓛) ⊕ B.YJ 𝓛 → ℝ) ≃ₗ[ℝ] (Fin u × Yc p k 𝓛 → ℝ) :=
     LinearEquiv.funCongrLeft ℝ ℝ (B.Eq2 𝓛)

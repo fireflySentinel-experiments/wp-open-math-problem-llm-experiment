@@ -1,12 +1,10 @@
-import SpherePack.EntXSum
+module
 
-/-!
-# The block inequality (7.3) for one configuration
--/
+public import SpherePack.EntXSum
+
+@[expose] public section
 
 open Finset Real
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack.X.EntXAux
@@ -32,9 +30,9 @@ lemma Phi_nonneg (S : Finset c.Comp) (I : Finset (Fin c.n)) : 0 ≤ Phi m δ L S
   have hD : 0 ≤ Dl S I := St.Dl_nonneg (LnC c) S I
   positivity
 
+omit hB in
 lemma Phi_empty (S : Finset c.Comp) : Phi m δ L S ∅ = 0 := by simp [Phi]
 
-/-- the per-state transfer bound, from `L ∑_{j ∈ I} z_{l,j} ≥ A_I + δ_l l L` (proof of Proposition 7.2, by (7.6)) -/
 lemma gamma (S : Finset c.Comp) (I : Finset (Fin c.n)) :
     3 / 4 * Phi m δ L S I ≤
       wI c m I * L * ((∑ j ∈ I, z I.card j) * St.dP (LnC c) S I +
@@ -61,7 +59,7 @@ lemma gamma (S : Finset c.Comp) (I : Finset (Fin c.n)) :
   have hcn : I.card ≤ c.n := by
     have := Finset.card_le_univ I; rwa [Fintype.card_fin] at this
   have hc1 : 1 ≤ I.card := Finset.card_pos.2 (Finset.nonempty_iff_ne_empty.2 h0)
-  -- the key: L ∑ z ≥ log(W/w) + δ |I| L
+
   have key : Real.log (W / wI c m I) + δ I.card * I.card * L ≤ L * ∑ j ∈ I, z I.card j := by
     by_cases h1 : I.card = 1
     · obtain ⟨j, rfl⟩ := Finset.card_eq_one.1 h1
@@ -92,7 +90,6 @@ lemma gamma (S : Finset c.Comp) (I : Finset (Fin c.n)) :
   rw [hPhi]
   nlinarith [k1, k2, k3]
 
-/-- the loss in the transfer term -/
 lemma sum_P3 (S : Finset c.Comp) :
     ∑ I ∈ (univ : Finset (Fin c.n)).powerset, ∑ j ∈ I,
         wI c m I * L * ((z I.card j + δ I.card) * Dl S (I.erase j)) ≤
@@ -103,7 +100,7 @@ lemma sum_P3 (S : Finset c.Comp) :
   refine Finset.sum_le_sum (fun J _ => ?_)
   by_cases hJ : J = ∅
   · subst hJ
-    rw [Phi_empty hB, mul_zero]
+    rw [Phi_empty (c := c) (m := m) (δ := δ) (L := L), mul_zero]
     refine le_of_eq (Finset.sum_eq_zero (fun j _ => ?_))
     simp [Dl_empty S]
   have hn : 1 ≤ c.n := by

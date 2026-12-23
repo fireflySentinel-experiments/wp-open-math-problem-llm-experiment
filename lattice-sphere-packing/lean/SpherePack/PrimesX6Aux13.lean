@@ -1,8 +1,8 @@
-import SpherePack.PrimesX6Aux12
+module
 
-/-!
-# From the parameter facts to `NumHyp` and the remaining estimates
--/
+public import SpherePack.PrimesX6Aux12
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -21,7 +21,6 @@ lemma xstar_cube_le : xstar ^ 3 ≤ (0.07 : ℝ) := by
 section
 variable {d : ℕ} {eps₀ CXmax : ℝ}
 
-/-- basic consequences -/
 lemma PFacts.basics (hp : PFacts Pm eps₀ CXmax) (hHB : HBig Pm.H eps₀ CXmax) :
     0 < Pm.H ∧ 0 < Pm.L ∧ 10 ^ 10 ≤ Pm.L ∧ Pm.H ^ 3 ≤ Pm.K ∧ 0 < Pm.K ∧
       Pm.E + Pm.H + 10 ≤ Pm.K ∧ (Pm.c.n : ℝ) ≤ Real.exp (2 * Pm.H / 3) ∧
@@ -93,7 +92,6 @@ lemma PFacts.hstar_bounds (hp : PFacts Pm eps₀ CXmax) (hHB : HBig Pm.H eps₀ 
   have h2 : Pm.L / 100 - 1 < (Pm.hstar : ℝ) := Nat.sub_one_lt_floor _
   refine ⟨by linarith, h1, by linarith⟩
 
-/-- `K²/h_*² ≥ 2` and `K²/h_*² + 1 < n` -/
 lemma PFacts.bstar_range (hp : PFacts Pm eps₀ CXmax) (hHB : HBig Pm.H eps₀ CXmax) :
     2 ≤ Pm.bstar ∧ Pm.bstar < Pm.c.n := by
   obtain ⟨hHpos, hLpos, hL10, hK3, hKpos, hKE, hne, hnK⟩ := hp.basics hHB
@@ -145,7 +143,6 @@ end
 section
 variable {d : ℕ} {eps₀ CXmax : ℝ}
 
-/-- `log n ≤ L` -/
 lemma PFacts.logn_le (hp : PFacts Pm eps₀ CXmax) (hHB : HBig Pm.H eps₀ CXmax) (hn : 1 ≤ Pm.c.n) :
     Real.log Pm.c.n ≤ Pm.L := by
   obtain ⟨hHpos, hLpos, hL10, hK3, hKpos, hKE, hne, hnK⟩ := hp.basics hHB

@@ -1,8 +1,8 @@
-import SpherePack.SPXBAux13
+module
 
-/-!
-# The main estimate for one back-segment datum (Proposition 6.1, `l > b_*`)
--/
+public import SpherePack.SPXBAux13
+
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -26,12 +26,6 @@ lemma xlog_le (t : ℝ) (h0 : 0 ≤ t) : t * Real.log (1 / t) ≤ 1 - t := by
     rw [mul_sub, mul_one_div_cancel h.ne', mul_one] at h2
     exact h2
 
-lemma xlog_nonneg (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 0 ≤ t * Real.log (1 / t) := by
-  rcases h0.eq_or_lt with h | h
-  · subst h; simp
-  · exact mul_nonneg h.le (Real.log_nonneg (by rw [le_div_iff₀ h]; linarith))
-
-/-- arithmetic, small `t` -/
 lemma arith_small (u A' ent D U K1 hJe hJt v z δ L lp t Cerr β Cq sv ee : ℝ)
     (hee : ee = 0 ∨ ee = 1) (hUK : U + K1 = u) (hDent : A' * ent ≤ D) (hu0 : 0 ≤ u)
     (hJd : K1 * D - 2 * t * Cq * A' * lp ≤ hJe - t * hJt)
@@ -54,13 +48,12 @@ lemma arith_small (u A' ent D U K1 hJe hJt v z δ L lp t Cerr β Cq sv ee : ℝ)
   · have p2 : 0 ≤ (lp - L) * (v * z * (1 - t)) := mul_nonneg (by linarith) (mul_nonneg hvz0 (by linarith))
     nlinarith [p1, p2, p3, p4, p7]
 
-/-- arithmetic, large `t` -/
 lemma arith_large (u A' ent D U K1 hJe hJt v z δ L lp t Cerr β sv ee : ℝ)
     (hee : ee = 0 ∨ ee = 1) (hUK : U + K1 = u) (hDent : A' * ent ≤ D) (hU0 : 0 ≤ U)
     (hJd : (1 - ee) * (2 * t * sv * lp) ≤ hJe - t * hJt)
     (hvzl : v * z * lp * t = 2 * sv * lp * t - δ * v * lp * t)
     (hvz0 : 0 ≤ v * z) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (hLp : L ≤ lp) (hL1 : 1 ≤ L)
-    (hent0 : 0 ≤ ent) (hent1 : ent ≤ 1 - t) (hK10 : 0 ≤ K1) (hA'0 : 0 ≤ A')
+    (hent1 : ent ≤ 1 - t) (hK10 : 0 ≤ K1) (hA'0 : 0 ≤ A')
     (hc3 : K1 ≤ Cerr * β * u) (hδv : 0 ≤ δ * v) :
     u * A' * ent + v * L * (z * ee * (1 - t) + δ * (1 - ee) * t) -
         Cerr * β * u * A' * L * (1 - t) ≤
@@ -81,11 +74,9 @@ lemma arith_large (u A' ent D U K1 hJe hJt v z δ L lp t Cerr β sv ee : ℝ)
 namespace BD
 variable {u v s : ℕ} (B : BD p k u v s)
 
-/-- the constant fixed by covolume one -/
 def Xc (z : ℝ) : ℝ :=
   v * z * Real.log p + Fintype.card B.Unt * rr (Finset.univ : Finset (Line p k)) + B.hJ true Finset.univ
 
-/-- the scaling of the non-trivial coordinates -/
 def μB (z : ℝ) : ℝ :=
   Real.exp (-ψ0 p - B.Xc z / (2 * (u * ((Fintype.card (Line p k) : ℝ) * ((p : ℝ) - 1)))))
 
@@ -130,13 +121,13 @@ theorem Hsec_B_univ (hu : 1 ≤ u) (hk : 1 ≤ k) (z : ℝ) :
   rw [Finset.card_univ, div_self hN]
   simp
 
-lemma hJ_univ_le (C : ℝ) (hC : 0 ≤ C)
+lemma hJ_univ_le (C : ℝ)
     (hrel : ((B.D.J.relIndex (Bk p k) : ℕ) : ℝ) ≤ (p : ℝ) ^ (C * k * ((p : ℝ) ^ k - 1))) :
     B.hJ true Finset.univ ≤ (B.nG * k : ℕ) * rr (Finset.univ : Finset (Line p k)) +
       2 * (B.nG * C * k) * ((p : ℝ) ^ k - 1) * Real.log p := by
   rw [B.hJ_univ_true]
-  haveI := (B.PJ_lat Finset.univ).1; haveI := (B.PJ_lat Finset.univ).2
-  haveI := (B.RJ_lat Finset.univ).1; haveI := (B.RJ_lat Finset.univ).2
+  have := (B.PJ_lat Finset.univ).1; have := (B.PJ_lat Finset.univ).2
+  have := (B.RJ_lat Finset.univ).1; have := (B.RJ_lat Finset.univ).2
   have h2 := relIndex_pos (B.PJ Finset.univ) (B.RJ Finset.univ) (B.PJ_le Finset.univ)
   rw [B.relIndex_PJ] at h2
   have hlogp : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
@@ -157,10 +148,9 @@ lemma hJ_univ_le (C : ℝ) (hC : 0 ≤ C)
     have hng : (0 : ℝ) ≤ B.nG := Nat.cast_nonneg _
     nlinarith [mul_le_mul_of_nonneg_left hl hng]
 
-/-- the main estimate for one datum -/
 theorem main_B (hu : 1 ≤ u) (hk : 1 ≤ k) (z δ L β Cerr C : ℝ) (hC : 0 ≤ C)
     (hrel : ((B.D.J.relIndex (Bk p k) : ℕ) : ℝ) ≤ (p : ℝ) ^ (C * k * ((p : ℝ) ^ k - 1)))
-    (hz : z = 2 * s - δ) (hz0 : 0 ≤ z) (hδ : 0 < δ) (hLp : L ≤ Real.log p) (hpL : Real.log p ≤ 2 * L)
+    (hz : z = 2 * s - δ) (hz0 : 0 ≤ z) (hδ : 0 ≤ δ) (hLp : L ≤ Real.log p) (hpL : Real.log p ≤ 2 * L)
     (hL1 : 1 ≤ L)
     (hc1 : 4 * (B.nG * C * k) * ((p : ℝ) ^ k - 1) + 4 * (s * v) ≤ Cerr * β * u * ((p : ℝ) ^ k - 1))
     (hc3 : (B.nG * k : ℝ) ≤ Cerr * β * u)
@@ -193,11 +183,11 @@ theorem main_B (hu : 1 ≤ u) (hk : 1 ≤ k) (z δ L β Cerr C : ℝ) (hC : 0 �
   have ht1 : t ≤ 1 := by
     rw [htdef, div_le_one hN]; exact_mod_cast Finset.card_le_univ 𝓛
   have hlp : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
-  -- the unsplit bound
+
   have hScard : ((SPAux.lineSet 𝓛 false).card : ℝ) / A' = t := by
     rw [SPAux.card_lineSet]
     have h1p : 1 ≤ p := (Fact.out : p.Prime).one_lt.le
-    simp only [Bool.false_eq_true, if_false, zero_add]
+    simp only [Bool.false_eq_true, ite_false, zero_add]
     push_cast [Nat.cast_sub h1p]
     rw [hA', htdef]
     field_simp
@@ -212,7 +202,6 @@ theorem main_B (hu : 1 ≤ u) (hk : 1 ≤ k) (z δ L β Cerr C : ℝ) (hC : 0 �
     rw [this]; ring
   rw [hrr]
   set D := SPReg.HR p k (SPAux.lineSet 𝓛 false) - k * Real.log p * t with hDdef
-  have hent0 := xlog_nonneg t ht0 ht1
   have hent1 := xlog_le t ht0
   have hUK := B.card_Unt
   have hU0 : (0 : ℝ) ≤ Fintype.card B.Unt := Nat.cast_nonneg _
@@ -221,7 +210,7 @@ theorem main_B (hu : 1 ≤ u) (hk : 1 ≤ k) (z δ L β Cerr C : ℝ) (hC : 0 �
   have hu0 : (0 : ℝ) ≤ u := Nat.cast_nonneg _
   have hsv : (0 : ℝ) ≤ s * v := by positivity
   have hvz0 : 0 ≤ v * z := mul_nonneg hv0 hz0
-  have hδv : 0 ≤ δ * v := mul_nonneg hδ.le hv0
+  have hδv : 0 ≤ δ * v := mul_nonneg hδ hv0
   have hvzl : v * z * Real.log p * t = 2 * (s * v) * Real.log p * t - δ * v * Real.log p * t := by
     rw [hz]; ring
   have hee : ee = 0 ∨ ee = 1 := by rw [heedef]; cases e <;> simp
@@ -229,7 +218,7 @@ theorem main_B (hu : 1 ≤ u) (hk : 1 ≤ k) (z δ L β Cerr C : ℝ) (hC : 0 �
   · have hmin : min t (1 - t) = t := min_eq_left (by linarith)
     rw [hmin]
     have hJe1 := B.hJ_ge e 𝓛
-    have hJt1 := B.hJ_univ_le C hC hrel
+    have hJt1 := B.hJ_univ_le C hrel
     push_cast at hJe1 hJt1
     have hJd : (B.nG * k : ℝ) * D - 2 * t * (B.nG * C * k) * A' * Real.log p ≤
         B.hJ e 𝓛 - t * B.hJ true Finset.univ := by
@@ -246,18 +235,18 @@ theorem main_B (hu : 1 ≤ u) (hk : 1 ≤ k) (z δ L β Cerr C : ℝ) (hC : 0 �
     have hJd : (1 - ee) * (2 * t * (s * v) * Real.log p) ≤ B.hJ e 𝓛 - t * B.hJ true Finset.univ := by
       cases e
       · have h2 := B.hJ_univ_false
-        simp only [heedef, Bool.false_eq_true, if_false, sub_zero, one_mul]
+        simp only [heedef, Bool.false_eq_true, ite_false, sub_zero, one_mul]
         rw [h2] at hsym
         change t * _ ≤ _ at hsym
         have h3 : t * (B.hJ true Finset.univ + 2 * ((s : ℝ) * v) * Real.log p) =
             t * B.hJ true Finset.univ + 2 * t * ((s : ℝ) * v) * Real.log p := by ring
         linarith
-      · simp only [heedef, if_true, sub_self, zero_mul]
+      · simp only [heedef, ite_true, sub_self, zero_mul]
         change t * _ ≤ _ at hsym
         linarith
     exact arith_large u A' (t * Real.log (1 / t)) D (Fintype.card B.Unt) (B.nG * k) (B.hJ e 𝓛)
       (B.hJ true Finset.univ) v z δ L (Real.log p) t Cerr β (s * v) ee hee hUK hD hU0 hJd hvzl hvz0
-      ht0 ht1 hLp hL1 hent0 hent1 hK10 hA'pos.le hc3 hδv
+      ht0 ht1 hLp hL1 hent1 hK10 hA'pos.le hc3 hδv
 
 end BD
 end SPXBAux

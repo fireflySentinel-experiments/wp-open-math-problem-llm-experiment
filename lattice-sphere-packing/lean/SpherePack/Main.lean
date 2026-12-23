@@ -1,32 +1,55 @@
-import SpherePack.MainX
-import SpherePack.General
+module
 
-/-!
-# Main theorem (Theorem 1.1): `Δ_d ≥ Δ_d^L ≥ 2^{-d} d³ exp(-C (log d)^{2/3} (log log d)^{1/3})`
+public import SpherePack.MainX
+public import SpherePack.General
 
-Consequences of `SpherePack.X.main_explicit_clean` with `C = C_* = 3 (169π/336)^{1/3}`.
--/
+@[expose] public section
 
-open MeasureTheory Module Real Metric
+open Filter Asymptotics
 noncomputable section
 namespace SpherePack
 
-/-- `Δ_d^L ≥ 2^{-d} d³ exp(-C (log d)^{2/3} (log log d)^{1/3})` for all large `d` (Theorem 1.1, with `C = C_*`). -/
-theorem main : ∃ C : ℝ, 0 < C ∧ ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
-    (2 : ℝ) ^ (-(d : ℝ)) * (d : ℝ) ^ 3 *
-      Real.exp (-C * Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3)) ≤
-      latticeDensity d := by
+theorem main : ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
+    ENNReal.ofReal (latticeDensity d) ≤ packingDensity d ∧
+    ((2 : ℝ) ^ d)⁻¹ * (d : ℝ) ^ 3 * Real.exp (-X.Cstar * X.Rd d) ≤ latticeDensity d := by
   obtain ⟨d₀, h⟩ := X.main_explicit_clean
-  exact ⟨X.Cstar, X.MainXAux.Cstar_pos, d₀, h⟩
+  refine ⟨max d₀ 1, fun d hd => ⟨latticeDensity_le_packingDensity d (by omega), ?_⟩⟩
+  have h1 := h d (le_of_max_le_left hd)
+  have e : ((2 : ℝ) ^ d)⁻¹ = (2 : ℝ) ^ (-(d : ℝ)) := by
+    rw [Real.rpow_neg (by norm_num), Real.rpow_natCast]
+  have e2 : -X.Cstar * X.Rd d =
+      -X.Cstar * Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3) := by
+    unfold X.Rd X.Hd X.Td
+    ring
+  rw [e, e2]
+  exact h1
 
-/-- Theorem 1.1, both inequalities. -/
-theorem main_general : ∃ C : ℝ, 0 < C ∧ ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
-    ENNReal.ofReal ((2 : ℝ) ^ (-(d : ℝ)) * (d : ℝ) ^ 3 *
-      Real.exp (-C * Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3))) ≤
-      ENNReal.ofReal (latticeDensity d) ∧
-    ENNReal.ofReal (latticeDensity d) ≤ packingDensity d := by
-  obtain ⟨C, hC, d₀, h⟩ := main
-  refine ⟨C, hC, max d₀ 1, fun d hd => ⟨ENNReal.ofReal_le_ofReal (h d (le_of_max_le_left hd)),
-    latticeDensity_le_packingDensity d (by omega)⟩⟩
+theorem refined : ∃ E : ℝ → ℝ, E =O[atTop] (fun H : ℝ => 1 / H) ∧
+    ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
+    ENNReal.ofReal (latticeDensity d) ≤ packingDensity d ∧
+    ((2 : ℝ) ^ d)⁻¹ * (d : ℝ) ^ 3 *
+      Real.exp (-X.Cstar * X.Rd d *
+        (1 - 76 / 273 * Real.log (X.Hd d) / X.Hd d +
+          32 / 91 * Real.log (Real.log (X.Hd d)) / X.Hd d + E (X.Hd d))) ≤ latticeDensity d := by
+  obtain ⟨C₂, d₀, h⟩ := X.main_explicit
+  refine ⟨fun H => C₂ / H, ?_, max d₀ 1, fun d hd =>
+    ⟨latticeDensity_le_packingDensity d (by omega), ?_⟩⟩
+  · simpa [div_eq_mul_inv] using
+      (isBigO_refl (fun H : ℝ => 1 / H) atTop).const_mul_left C₂
+  · have h1 := h d (le_of_max_le_left hd)
+    have e : ((2 : ℝ) ^ d)⁻¹ = (2 : ℝ) ^ (-(d : ℝ)) := by
+      rw [Real.rpow_neg (by norm_num), Real.rpow_natCast]
+    have e2 : -X.Cstar * X.Rd d *
+        (1 - 76 / 273 * Real.log (X.Hd d) / X.Hd d +
+          32 / 91 * Real.log (Real.log (X.Hd d)) / X.Hd d + C₂ / X.Hd d) =
+      -X.Cstar * Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3) *
+        (1 - 76 / 273 * Real.log (Real.log (Real.log d)) / Real.log (Real.log d) +
+          32 / 91 * Real.log (Real.log (Real.log (Real.log d))) / Real.log (Real.log d) +
+          C₂ / Real.log (Real.log d)) := by
+      unfold X.Rd X.Hd X.Td
+      ring
+    simp only []
+    rw [e, e2]
+    exact h1
 
 end SpherePack

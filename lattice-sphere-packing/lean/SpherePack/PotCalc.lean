@@ -1,17 +1,8 @@
-import SpherePack.Potential
+module
 
-/-!
-# Calculus of `erfc`, `P_t`, `F_t` (the functions `φ_t`, `Φ_t` of §3) used in Lemma 3.1
+public import SpherePack.Potential
 
-The main outputs are
-* `pc_Ft_sub_ge`: `F_τ(y) - F_{τ-h}(y) ≥ h P_{τ-h}(y)`;
-* `pc_Ft_second_diff`: `F_τ(y+δ) + F_τ(y-δ) - 2F_τ(y) ≤ δ² P_τ(y-|δ|)` for `|δ| ≤ y`;
-* `pc_Pt_sub_le`, `pc_one_sub_le_Pt`: Lipschitz bounds for `P_τ` when `τ ≥ 1`.
-
-The second-difference bound uses the closed form
-`F_τ(y) = (τ + y²/2) erfc(y/(2√τ)) - y √(τ/π) e^{-y²/(4τ)}` (`pc_Ft_eq_gW`), whose second
-`y`-derivative is `P_τ(y)`.
--/
+@[expose] public section
 
 open MeasureTheory Real Set Filter Topology
 noncomputable section
@@ -39,22 +30,7 @@ lemma pc_hasDerivAt_erfc (x : ℝ) : HasDerivAt erfc (-(2 / √π) * Real.exp (-
 lemma pc_continuous_erfc : Continuous erfc :=
   continuous_iff_continuousAt.2 fun x => (pc_hasDerivAt_erfc x).continuousAt
 
-lemma pc_erfc_sub_le {a b : ℝ} (hab : a ≤ b) : erfc a - erfc b ≤ 2 / √π * (b - a) := by
-  have hint : ∀ c d : ℝ, IntervalIntegrable (fun w : ℝ => Real.exp (-w ^ 2)) volume c d :=
-    fun c d => (by fun_prop : Continuous fun w : ℝ => Real.exp (-w ^ 2)).intervalIntegrable c d
-  have h := intervalIntegral.integral_interval_sub_left (hint 0 b) (hint 0 a)
-  have hle : ∫ w in a..b, Real.exp (-w ^ 2) ≤ ∫ w in a..b, (1:ℝ) :=
-    intervalIntegral.integral_mono_on hab (hint a b) intervalIntegrable_const (fun w _ => by
-      rw [Real.exp_le_one_iff]; nlinarith [sq_nonneg w])
-  rw [intervalIntegral.integral_const, smul_eq_mul, mul_one] at hle
-  have e : erfc a - erfc b = 2 / √π * ∫ w in a..b, Real.exp (-w ^ 2) := by
-    rw [pc_erfc_eq_sub, pc_erfc_eq_sub, ← h]; ring
-  rw [e]
-  exact mul_le_mul_of_nonneg_left hle (by positivity)
-
 lemma pc_one_le_sqrt_pi : 1 ≤ √π := Real.one_le_sqrt.2 (by linarith [Real.pi_gt_three])
-
-/-! ### `P_t` -/
 
 lemma pc_Pt_nonneg (t y : ℝ) : 0 ≤ Pt t y := erfc_nonneg _
 
@@ -70,23 +46,6 @@ lemma pc_Pt_mono_t {y : ℝ} (hy : 0 ≤ y) {t₁ t₂ : ℝ} (h1 : 0 < t₁) (h
   have hs : √t₁ ≤ √t₂ := Real.sqrt_le_sqrt h
   exact div_le_div_of_nonneg_left hy (by positivity) (by linarith)
 
-lemma pc_Pt_sub_le {t y δ : ℝ} (ht : 1 ≤ t) (hδ : 0 ≤ δ) : Pt t (y - δ) - Pt t y ≤ δ := by
-  unfold Pt
-  have hst : 1 ≤ √t := Real.one_le_sqrt.2 ht
-  have hsp := pc_one_le_sqrt_pi
-  have h := pc_erfc_sub_le (a := (y - δ) / (2 * √t)) (b := y / (2 * √t))
-    (div_le_div_of_nonneg_right (by linarith) (by positivity))
-  have e : 2 / √π * (y / (2 * √t) - (y - δ) / (2 * √t)) = δ / (√π * √t) := by
-    field_simp; ring
-  rw [e] at h
-  have : δ / (√π * √t) ≤ δ := div_le_self hδ (by nlinarith)
-  linarith
-
-lemma pc_one_sub_le_Pt {t y : ℝ} (ht : 1 ≤ t) (hy : 0 ≤ y) : 1 - y ≤ Pt t y := by
-  have h := pc_Pt_sub_le (y := y) ht hy
-  have h0 : Pt t (y - y) = 1 := by simp [Pt, erfc_zero]
-  linarith
-
 lemma pc_measurable_Pt_left (y : ℝ) : Measurable (fun u => Pt u y) := by
   unfold Pt
   exact pc_continuous_erfc.measurable.comp
@@ -99,8 +58,6 @@ lemma pc_intervalIntegrable_Pt (y a b : ℝ) : IntervalIntegrable (fun u => Pt u
   rw [abs_of_nonneg (pc_Pt_nonneg _ _), abs_of_pos two_pos]
   exact erfc_le_two _
 
-/-! ### `F_t` in the time variable -/
-
 lemma pc_Ft_sub_ge {τ h y : ℝ} (hτh : 0 < τ - h) (hh : 0 ≤ h) (hy : 0 ≤ y) :
     h * Pt (τ - h) y ≤ Ft τ y - Ft (τ - h) y := by
   unfold Ft
@@ -112,13 +69,9 @@ lemma pc_Ft_sub_ge {τ h y : ℝ} (hτh : 0 < τ - h) (hh : 0 ≤ h) (hy : 0 ≤
   rw [intervalIntegral.integral_const, smul_eq_mul, sub_sub_cancel] at this
   exact this
 
-/-! ### The closed form -/
-
-/-- Closed form of `F_{t²}(y)`. -/
 def pc_gW (t y : ℝ) : ℝ :=
   (t ^ 2 + y ^ 2 / 2) * erfc (y / (2 * t)) - y * t / √π * Real.exp (-(y / (2 * t)) ^ 2)
 
-/-- `∂_y pc_gW`. -/
 def pc_gW1 (t y : ℝ) : ℝ := y * erfc (y / (2 * t)) - 2 * t / √π * Real.exp (-(y / (2 * t)) ^ 2)
 
 lemma pc_hasDerivAt_gW_y {t : ℝ} (ht : t ≠ 0) (y : ℝ) :
@@ -214,7 +167,6 @@ lemma pc_tendsto_gW_sqrt_zero {y : ℝ} (hy : 0 ≤ y) :
     simp only [mul_zero, Real.sqrt_zero, add_zero] at this
     exact this.mono_left nhdsWithin_le_nhds
 
-/-- The closed form of `F_τ(y)` for `τ > 0`, `y ≥ 0`. -/
 lemma pc_Ft_eq_gW {τ y : ℝ} (hτ : 0 < τ) (hy : 0 ≤ y) : Ft τ y = pc_gW (√τ) y := by
   unfold Ft
   have hderiv : ∀ u ∈ Ioo 0 τ, HasDerivAt (fun u => pc_gW (√u) y) (Pt u y) u := by
@@ -236,7 +188,6 @@ lemma pc_Ft_eq_gW {τ y : ℝ} (hτ : 0 < τ) (hy : 0 ≤ y) : Ft τ y = pc_gW (
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_tendsto hτ hderiv
     (pc_intervalIntegrable_Pt y 0 τ) (pc_tendsto_gW_sqrt_zero hy) hcont, sub_zero]
 
-/-- Symmetric second differences of a function with bounded second derivative. -/
 lemma pc_second_diff_le {f f' f'' : ℝ → ℝ} (hf : ∀ x, HasDerivAt f (f' x) x)
     (hf' : ∀ x, HasDerivAt f' (f'' x) x) {y δ M : ℝ}
     (hM : ∀ x ∈ Icc (y - |δ|) (y + |δ|), f'' x ≤ M) :
@@ -270,7 +221,6 @@ lemma pc_second_diff_le {f f' f'' : ℝ → ℝ} (hf : ∀ x, HasDerivAt f (f' x
   ring_nf at this ⊢
   linarith
 
-/-- Second differences of `F_τ` in `y`. -/
 lemma pc_Ft_second_diff {τ y δ : ℝ} (hτ : 0 < τ) (hδy : |δ| ≤ y) :
     Ft τ (y + δ) + Ft τ (y - δ) - 2 * Ft τ y ≤ δ ^ 2 * Pt τ (y - |δ|) := by
   have ht : √τ ≠ 0 := (Real.sqrt_pos.2 hτ).ne'

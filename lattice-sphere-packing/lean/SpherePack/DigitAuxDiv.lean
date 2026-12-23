@@ -1,12 +1,10 @@
-import SpherePack.DigitAuxDsum
+module
 
-/-!
-# Dividing coordinates by p^e and reducing mod p^s
--/
+public import SpherePack.DigitAuxDsum
+
+@[expose] public section
 
 open Finset
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack
@@ -14,6 +12,7 @@ namespace DigitAux
 
 variable {p k : ℕ} [hp : Fact p.Prime] [hk1 : Fact (1 < p ^ k)]
 
+omit hk1 in
 lemma zmod_dvd_iff (j : ℕ) (hj : j ≤ k) (c : ZMod (p ^ k)) :
     (p : ZMod (p ^ k)) ^ j ∣ c ↔ p ^ j ∣ c.val := by
   constructor
@@ -31,13 +30,12 @@ lemma natCast_mod_of_dvd {d M : ℕ} (h : d ∣ M) (x : ℕ) : ((x % M : ℕ) : 
   push_cast
   rw [(ZMod.natCast_eq_zero_iff M d).2 h, zero_mul, add_zero]
 
-/-- divide all coordinates by p^e and reduce mod p^s -/
 def Dv (e s : ℕ) (y : Rg p k) : Fin k → ZMod (p ^ s) :=
   fun i => (((coordR p k y i).val / p ^ e : ℕ) : ZMod (p ^ s))
 
-/-- reduction of the coordinates mod p^s -/
 def rhoS (s : ℕ) (r : Rg p k) : Fin k → ZMod (p ^ s) := fun i => ((coordR p k r i).val : ZMod (p ^ s))
 
+omit hk1 in
 lemma val_div_aux (e s : ℕ) (hes : e + s ≤ k) (a : ℕ) :
     ((((p ^ e * a) % p ^ k) / p ^ e : ℕ) : ZMod (p ^ s)) = (a : ZMod (p ^ s)) := by
   have hk : p ^ k = p ^ e * p ^ (k - e) := by rw [← pow_add]; congr 1; omega

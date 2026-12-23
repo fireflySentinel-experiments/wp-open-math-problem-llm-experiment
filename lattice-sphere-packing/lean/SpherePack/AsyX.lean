@@ -1,11 +1,9 @@
-import SpherePack.ParamsX
-import SpherePack.AsyXAux
-import SpherePack.AsyXPar
-import SpherePack.AsyReal
+module
 
-/-!
-# The decomposition of the proof of Lemma 8.2, the criterion (1.1) and the bound (2.2): as `Asy.lean` with `Q = e^D` in place of `P^k`.
--/
+public import SpherePack.AsyXPar
+public import SpherePack.AsyReal
+
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -15,7 +13,7 @@ namespace PX
 
 set_option maxHeartbeats 4000000 in
 open SpherePack.AsyAux SpherePack.X.AsyXAux in
-theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ → ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
+theorem proper_crit_sum : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ → ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
     ∀ Pm : PX, Pm.Good d → eps₀ ≤ Pm.eps → Pm.CX ≤ CXmax →
     finrank ℝ (Pm.c.V Pm.mult) = d → (∀ I, 1 ≤ Pm.u I) →
     ∀ H : (b : ℕ) → (hb : b ≤ Pm.c.n) → Finset (Pm.c.pre b hb).Comp → ℝ,
@@ -25,17 +23,22 @@ theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ →
         c₀ * Pm.L / Pm.Q * min ((Pm.c.pre b hb).dS (Pm.multPre b hb) S : ℝ)
           (Pm.Cb b hb - (Pm.c.pre b hb).dS (Pm.multPre b hb) S) ≤
       H b hb S) →
+    (∀ S : Finset Pm.c.Comp, S.Nonempty → S ≠ Finset.univ →
+      (Pm.c.dS Pm.mult S : ℝ) * Real.log ((d : ℝ) / (Pm.c.dS Pm.mult S : ℝ)) +
+        Pm.T ^ 2 * min (S.card : ℝ) ((Sᶜ.card : ℕ) : ℝ) ≤
+        ∑ b ∈ (Finset.Icc 1 Pm.c.n).attach, (Pm.R b : ℝ) * H b (Finset.mem_Icc.mp b.2).2
+          (Pm.c.secPre b (Finset.mem_Icc.mp b.2).2 S)) ∧
     ∑ S ∈ Finset.univ.filter (fun S : Finset Pm.c.Comp => S.Nonempty ∧ S ≠ Finset.univ),
         vball (Pm.c.dS Pm.mult S) /
           (((d : ℝ) * vball d) ^ ((Pm.c.dS Pm.mult S : ℝ) / d) *
             Real.exp ((∑ b ∈ (Finset.Icc 1 Pm.c.n).attach,
               (Pm.R b : ℝ) * H b (Finset.mem_Icc.mp b.2).2
                 (Pm.c.secPre b (Finset.mem_Icc.mp b.2).2 S)) / 2))
-      ≤ 1 / (8 * (d : ℝ) ^ 2) := by
+      ≤ 1 / (d : ℝ) ^ 3 := by
   intro c₀ eps₀ CXmax hc₀ heps₀
   obtain ⟨T₀, hT₀1, hpar⟩ := params CXmax
   obtain ⟨d₁, hufacts⟩ := u_facts eps₀ CXmax heps₀
-  obtain ⟨Tm, hTm⟩ : ∃ Tm : ℝ, Tm = max T₀ (3 + 132 / c₀) := ⟨_, rfl⟩
+  obtain ⟨Tm, hTm⟩ : ∃ Tm : ℝ, Tm = max T₀ (3 + 144 / c₀) := ⟨_, rfl⟩
   refine ⟨max d₁ ⌈Real.exp Tm⌉₊, ?_⟩
   intro d hd Pm hgood heps hCX _ hu1 H hH
   have hd₁ : d₁ ≤ d := le_trans (le_max_left _ _) hd
@@ -46,10 +49,10 @@ theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ →
   have hTge : Tm ≤ Pm.T := by
     rw [hT, ← Real.log_exp Tm]; exact Real.log_le_log (Real.exp_pos _) hexp
   have hTT₀ : T₀ ≤ Pm.T := le_trans (by rw [hTm]; exact le_max_left _ _) hTge
-  have hTc : 3 + 132 / c₀ ≤ Pm.T := le_trans (by rw [hTm]; exact le_max_right _ _) hTge
+  have hTc : 3 + 144 / c₀ ≤ Pm.T := le_trans (by rw [hTm]; exact le_max_right _ _) hTge
   have hT1 : 1 ≤ Pm.T := le_trans hT₀1 hTT₀
   have hT0 : 0 < Pm.T := by linarith
-  have hT3 : 3 ≤ Pm.T := by have : 0 < 132 / c₀ := by positivity
+  have hT3 : 3 ≤ Pm.T := by have : 0 < 144 / c₀ := by positivity
                             linarith
   have hTm0 : (0 : ℝ) ≤ Tm := by rw [hTm]; exact le_trans (by linarith) (le_max_left _ _)
   have hd1 : (1 : ℝ) ≤ d := le_trans (Real.one_le_exp hTm0) hexp
@@ -65,7 +68,7 @@ theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ →
   have hQ0 : 0 < Pm.Q := Real.exp_pos _
   have hQ1 : 1 ≤ Pm.Q := le_trans (one_le_pow₀ hT1) hQ4
   have hL1 : 1 ≤ Pm.L := by linarith
-  -- C_n
+
   obtain ⟨Cn, hCnDef⟩ : ∃ Cn : ℕ, Cn = ∑ i, Dw Pm.c Pm.u Pm.c.n i := ⟨_, rfl⟩
   have hDn1 : ∀ i, 1 ≤ Dw Pm.c Pm.u Pm.c.n i := one_le_Dw_n Pm.c Pm.u hu1
   have hCn1 : 1 ≤ Cn := by
@@ -117,7 +120,7 @@ theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ →
       _ ≤ Pm.U * (Pm.c.M * 3) :=
           mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h3 hMpos.le) hU0
       _ = 3 * Pm.U * Pm.c.M := by ring
-  -- the decomposition of d
+
   have hCb : ∀ b (hb : b ≤ Pm.c.n), Pm.Cb b hb = ∑ i, Dw Pm.c Pm.u b i :=
     fun b hb => dimL_eq Pm.c Pm.u b hb
   have hdec' : d = ∑ b ∈ Finset.Icc 1 Pm.c.n, Pm.R b * ∑ i, Dw Pm.c Pm.u b i +
@@ -143,7 +146,7 @@ theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ →
           Finset.single_le_sum (f := fun b' => Pm.R b' * ∑ i, Dw Pm.c Pm.u b' i)
             (fun _ _ => Nat.zero_le _) hb
       _ ≤ _ := Nat.le_add_right _ _
-  -- R_n
+
   have hRnCn : d < (Pm.R Pm.c.n + 1) * Cn := by
     rw [hRn, hCb, ← hCnDef]
     have h1 := Nat.div_add_mod d Cn
@@ -178,7 +181,7 @@ theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ →
     exact_mod_cast this
   have hRn1 : 1 ≤ Pm.R Pm.c.n := by omega
   have hCnd : Cn ≤ d := by rw [hCnDef]; exact hCbd _ hn_mem hRn1
-  -- the constant K
+
   obtain ⟨K, hKdef⟩ : ∃ K : ℝ, K = (∑ b ∈ Finset.Ico 1 Pm.c.n, (Pm.R b : ℝ)) + E0 := ⟨_, rfl⟩
   have hK : K ≤ Pm.U * (4 * Pm.c.n * Pm.Q + Pm.U) := by
     have hs0 : 0 ≤ ∑ b ∈ Finset.Ico 1 Pm.c.n, (Pm.R b : ℝ) :=
@@ -195,7 +198,7 @@ theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ →
     linarith
   have hnum := numericX c₀ Pm.T Pm.Q Pm.U Pm.L Pm.c.n (Pm.R Pm.c.n) K hc₀ hTc hT1 hQ4 hU1R hUQ hn
     (Nat.cast_nonneg _) hL1 (Nat.cast_nonneg _) hRnQ hK
-  -- the section dimensions and q
+
   obtain ⟨x, hx⟩ : ∃ x : Finset Pm.c.Comp → ℕ → ℝ,
       x = fun S b => ((∑ i ∈ S, Dw Pm.c Pm.u b i : ℕ) : ℝ) := ⟨_, rfl⟩
   obtain ⟨q, hq⟩ : ∃ q : Finset Pm.c.Comp → ℝ,
@@ -233,14 +236,18 @@ theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ →
     · have : Sᶜ.Nonempty := by
         rw [Finset.nonempty_iff_ne_empty, Ne, Finset.compl_eq_empty_iff]; exact hnu
       exact_mod_cast Nat.succ_le_of_lt this.card_pos
-  -- one term
+
   have hterm : ∀ S ∈ Finset.univ.filter (fun S : Finset Pm.c.Comp => S.Nonempty ∧ S ≠ Finset.univ),
+      ((Pm.c.dS Pm.mult S : ℝ) * Real.log ((d : ℝ) / (Pm.c.dS Pm.mult S : ℝ)) +
+        Pm.T ^ 2 * min (S.card : ℝ) ((Sᶜ.card : ℕ) : ℝ) ≤
+        ∑ b ∈ (Finset.Icc 1 Pm.c.n).attach, (Pm.R b : ℝ) * H b (Finset.mem_Icc.mp b.2).2
+          (Pm.c.secPre b (Finset.mem_Icc.mp b.2).2 S)) ∧
       vball (Pm.c.dS Pm.mult S) /
           (((d : ℝ) * vball d) ^ ((Pm.c.dS Pm.mult S : ℝ) / d) *
             Real.exp ((∑ b ∈ (Finset.Icc 1 Pm.c.n).attach,
               (Pm.R b : ℝ) * H b (Finset.mem_Icc.mp b.2).2
                 (Pm.c.secPre b (Finset.mem_Icc.mp b.2).2 S)) / 2)) ≤
-        Real.exp (-(3 * Pm.T + 4) * q S) := by
+        Real.exp (-(4 * Pm.T + 4) * q S) := by
     intro S hS
     obtain ⟨hne, hnu⟩ := (Finset.mem_filter.mp hS).2
     have hqS := hqge1 S hne hnu
@@ -261,8 +268,12 @@ theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ →
       exact h
     generalize (∑ b ∈ (Finset.Icc 1 Pm.c.n).attach, (Pm.R b : ℝ) * H b (Finset.mem_Icc.mp b.2).2
         (Pm.c.secPre b (Finset.mem_Icc.mp b.2).2 S)) = Sg at hlow ⊢
-    apply term_le_exp _ _ hdpos
-    -- J = d_S
+    suffices hboth : ((Pm.c.dS Pm.mult S : ℝ) * Real.log ((d : ℝ) / (Pm.c.dS Pm.mult S : ℝ)) +
+        Pm.T ^ 2 * min (S.card : ℝ) ((Sᶜ.card : ℕ) : ℝ) ≤ Sg) ∧
+        (Real.log (vball (Pm.c.dS Pm.mult S)) - ((Pm.c.dS Pm.mult S : ℕ) / (d : ℕ) : ℝ) *
+          Real.log ((d : ℕ) * vball d) - Sg / 2 ≤ -(4 * Pm.T + 4) * q S) from
+      ⟨hboth.1, term_le_exp _ _ hdpos _ _ hboth.2⟩
+
     have hJnat : Pm.c.dS Pm.mult S = ∑ b ∈ Finset.Icc 1 Pm.c.n, Pm.R b * ∑ i ∈ S, Dw Pm.c Pm.u b i +
         (if Pm.c.allTriv ∈ S then Pm.R0 * Pm.U + Pm.Rm1 else 0) :=
       dS_multGen Pm.c Pm.u Pm.R (Pm.R0 * Pm.U + Pm.Rm1) S
@@ -288,7 +299,7 @@ theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ →
       rw [hJnat, hx, he, hE0']
       push_cast
       split_ifs <;> ring
-    -- entropy comparison
+
     have hν : Zd d (x S Pm.c.n / C Pm.c.n) := by
       rw [hx, hC]
       exact zd_of_nat _ _ _ (Finset.sum_le_sum_of_subset (Finset.subset_univ S))
@@ -362,7 +373,7 @@ theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ →
       rw [hφd, hφb, hφe, add_zero] at hent
       have hlogd : 0 ≤ Real.log d := Real.log_nonneg hd1
       exact le_trans hent (mul_le_mul_of_nonneg_left habs (by positivity))
-    -- the min terms
+
     have hmin : c₀ * Pm.L / Pm.Q * (Pm.R Pm.c.n) * q S ≤
         ∑ b ∈ Finset.Icc 1 Pm.c.n, (Pm.R b : ℝ) * (c₀ * Pm.L / Pm.Q * min (x S b) (C b - x S b)) := by
       have hcoef : 0 ≤ c₀ * Pm.L / Pm.Q :=
@@ -386,12 +397,60 @@ theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ →
     have hnq := mul_le_mul_of_nonneg_right hnum hq0
     have hT0' : 0 ≤ 5 / 2 * Pm.T + 2 := by linarith
     have hq5 := mul_le_mul_of_nonneg_left hqS hT0'
-    nlinarith
-  -- the sum
-  have hβ0 : 0 ≤ 3 * Pm.T + 4 := by linarith
-  have hy4 : Real.exp (-(3 * Pm.T + 4)) * (d : ℝ) ^ 3 = Real.exp (-4) := by
-    have : (d : ℝ) ^ 3 = Real.exp (3 * Pm.T) := by
-      rw [hT, show (3 : ℝ) * Real.log d = ((3 : ℕ) : ℝ) * Real.log d by norm_num, Real.exp_nat_mul,
+    have hDwU : ∀ i : Pm.c.Comp, (Pm.U : ℝ) ≤ (Dw Pm.c Pm.u Pm.c.n i : ℝ) := by
+      intro i
+      rw [Dw_n]
+      have h1 : Pm.u ∅ ≤ Pm.u (Pm.c.trivSet i) := hmono _ _ (Finset.empty_subset _)
+      have h2 : Pm.u ∅ = Pm.U := by simp [PX.u]
+      have h3 : Pm.U ≤ Pm.c.adim i * Pm.u (Pm.c.trivSet i) :=
+        calc Pm.U = 1 * Pm.U := (one_mul _).symm
+          _ ≤ Pm.c.adim i * Pm.u _ := Nat.mul_le_mul (adim_pos Pm.c i) (h2 ▸ h1)
+      exact_mod_cast h3
+    have hqU : (Pm.U : ℝ) * min (S.card : ℝ) ((Sᶜ.card : ℕ) : ℝ) ≤ q S := by
+      have hs1 : (Pm.U : ℝ) * S.card ≤ x S Pm.c.n := by
+        rw [hx]; beta_reduce
+        push_cast
+        calc (Pm.U : ℝ) * S.card = ∑ _i ∈ S, (Pm.U : ℝ) := by simp [mul_comm]
+          _ ≤ _ := Finset.sum_le_sum fun i _ => hDwU i
+      have hs2 : (Pm.U : ℝ) * (Sᶜ.card : ℕ) ≤ C Pm.c.n - x S Pm.c.n := by
+        rw [hcompl]
+        push_cast
+        calc (Pm.U : ℝ) * (Sᶜ.card : ℕ) = ∑ _i ∈ Sᶜ, (Pm.U : ℝ) := by simp [mul_comm]
+          _ ≤ _ := Finset.sum_le_sum fun i _ => hDwU i
+      rw [hq]; beta_reduce
+      rw [mul_min_of_nonneg _ _ (Nat.cast_nonneg _)]
+      exact min_le_min hs1 hs2
+    have hU8 : Pm.T ^ 8 ≤ (Pm.U : ℝ) := by
+      unfold PX.U
+      push_cast
+      have h1 : Pm.T ^ 8 ≤ (⌈Pm.T ^ 8 * Real.exp (4 * Pm.E)⌉₊ : ℝ) := by
+        refine le_trans ?_ (Nat.le_ceil _)
+        exact le_mul_of_one_le_right (pow_nonneg hT0.le 8) (Real.one_le_exp (by linarith))
+      have h2 : (1 : ℝ) ≤ (lcmUpTo ⌈Pm.K⌉₊ : ℝ) := by exact_mod_cast Nat.lcmUpto_pos _
+      exact le_trans h1 (le_mul_of_one_le_right (by positivity) h2)
+    have hq0' : 0 ≤ min (S.card : ℝ) ((Sᶜ.card : ℕ) : ℝ) :=
+      le_min (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+    have hcr : (Pm.c.dS Pm.mult S : ℝ) * Real.log ((d : ℝ) / (Pm.c.dS Pm.mult S : ℝ)) +
+        (13 * Pm.T + 12) * q S ≤ Sg := by
+      linarith [hlow, hsplit, hmin, hent2, hnq]
+    refine ⟨?_, by linarith [hcr, hV, hq5]⟩
+    have hT2 : Pm.T ^ 2 ≤ (13 * Pm.T + 12) * (Pm.U : ℝ) := by
+      calc Pm.T ^ 2 ≤ Pm.T ^ 8 := pow_le_pow_right₀ hT1 (by norm_num)
+        _ ≤ (Pm.U : ℝ) := hU8
+        _ ≤ (13 * Pm.T + 12) * (Pm.U : ℝ) :=
+          le_mul_of_one_le_left (by linarith) (by linarith)
+    have h3 : Pm.T ^ 2 * min (S.card : ℝ) ((Sᶜ.card : ℕ) : ℝ) ≤ (13 * Pm.T + 12) * q S :=
+      calc Pm.T ^ 2 * min (S.card : ℝ) ((Sᶜ.card : ℕ) : ℝ)
+          ≤ ((13 * Pm.T + 12) * (Pm.U : ℝ)) * min (S.card : ℝ) ((Sᶜ.card : ℕ) : ℝ) :=
+            mul_le_mul_of_nonneg_right hT2 hq0'
+        _ = (13 * Pm.T + 12) * ((Pm.U : ℝ) * min (S.card : ℝ) ((Sᶜ.card : ℕ) : ℝ)) := by ring
+        _ ≤ (13 * Pm.T + 12) * q S := mul_le_mul_of_nonneg_left hqU (by linarith)
+    linarith [hcr, h3]
+
+  have hβ0 : 0 ≤ 4 * Pm.T + 4 := by linarith
+  have hy4 : Real.exp (-(4 * Pm.T + 4)) * (d : ℝ) ^ 4 = Real.exp (-4) := by
+    have : (d : ℝ) ^ 4 = Real.exp (4 * Pm.T) := by
+      rw [hT, show (4 : ℝ) * Real.log d = ((4 : ℕ) : ℝ) * Real.log d by norm_num, Real.exp_nat_mul,
         Real.exp_log hd0]
     rw [this, ← Real.exp_add]
     ring_nf
@@ -404,32 +463,54 @@ theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ →
     have h5 : 0 < Real.exp (-4) := Real.exp_pos _
     nlinarith
   have hNd : (Fintype.card Pm.c.Comp : ℝ) ≤ d := by exact_mod_cast le_trans hN hCnd
-  have hypos : 0 < Real.exp (-(3 * Pm.T + 4)) := Real.exp_pos _
-  have hdy : (d : ℝ) * Real.exp (-(3 * Pm.T + 4)) ≤ 1 := by
-    have h1 : (1 : ℝ) ≤ (d : ℝ) ^ 2 := one_le_pow₀ hd1
+  have hypos : 0 < Real.exp (-(4 * Pm.T + 4)) := Real.exp_pos _
+  have hdy : (d : ℝ) * Real.exp (-(4 * Pm.T + 4)) ≤ 1 := by
+    have h1 : (1 : ℝ) ≤ (d : ℝ) ^ 3 := one_le_pow₀ hd1
     have h2 : Real.exp (-4) ≤ 1 := by
       rw [Real.exp_le_one_iff]; norm_num
-    have h3 : (d : ℝ) * Real.exp (-(3 * Pm.T + 4)) * (d : ℝ) ^ 2 = Real.exp (-4) := by
+    have h3 : (d : ℝ) * Real.exp (-(4 * Pm.T + 4)) * (d : ℝ) ^ 3 = Real.exp (-4) := by
       rw [← hy4]; ring
-    have h4 : 0 ≤ (d : ℝ) * Real.exp (-(3 * Pm.T + 4)) := by positivity
+    have h4 : 0 ≤ (d : ℝ) * Real.exp (-(4 * Pm.T + 4)) := by positivity
     nlinarith
-  have hNexp : (Fintype.card Pm.c.Comp : ℝ) * Real.exp (-(3 * Pm.T + 4)) ≤ 1 :=
+  have hNexp : (Fintype.card Pm.c.Comp : ℝ) * Real.exp (-(4 * Pm.T + 4)) ≤ 1 :=
     le_trans (mul_le_mul_of_nonneg_right hNd hypos.le) hdy
+  refine ⟨fun S hne hnu => (hterm S (Finset.mem_filter.2 ⟨Finset.mem_univ _, hne, hnu⟩)).1, ?_⟩
   calc _ ≤ ∑ S ∈ Finset.univ.filter (fun S : Finset Pm.c.Comp => S.Nonempty ∧ S ≠ Finset.univ),
-        Real.exp (-(3 * Pm.T + 4) * q S) := Finset.sum_le_sum hterm
-    _ ≤ 4 * Fintype.card Pm.c.Comp * Real.exp (-(3 * Pm.T + 4)) :=
+        Real.exp (-(4 * Pm.T + 4) * q S) := Finset.sum_le_sum fun S hS => (hterm S hS).2
+    _ ≤ 4 * Fintype.card Pm.c.Comp * Real.exp (-(4 * Pm.T + 4)) :=
         sum_filter_exp_le _ q hq1 hβ0 hNexp
-    _ ≤ 1 / (8 * (d : ℝ) ^ 2) := by
+    _ ≤ 1 / ((d : ℝ) ^ 3) := by
         rw [le_div_iff₀ (by positivity)]
-        have h1 : 4 * (Fintype.card Pm.c.Comp : ℝ) * Real.exp (-(3 * Pm.T + 4)) * (8 * (d : ℝ) ^ 2) ≤
-            4 * (d : ℝ) * Real.exp (-(3 * Pm.T + 4)) * (8 * (d : ℝ) ^ 2) := by
+        have h1 : 4 * (Fintype.card Pm.c.Comp : ℝ) * Real.exp (-(4 * Pm.T + 4)) * ((d : ℝ) ^ 3) ≤
+            4 * (d : ℝ) * Real.exp (-(4 * Pm.T + 4)) * ((d : ℝ) ^ 3) := by
           have := mul_le_mul_of_nonneg_right hNd hypos.le
-          have h8 : (0 : ℝ) ≤ 8 * (d : ℝ) ^ 2 := by positivity
+          have h8 : (0 : ℝ) ≤ (d : ℝ) ^ 3 := by positivity
           nlinarith
-        have h2 : 4 * (d : ℝ) * Real.exp (-(3 * Pm.T + 4)) * (8 * (d : ℝ) ^ 2) =
-            32 * (Real.exp (-(3 * Pm.T + 4)) * (d : ℝ) ^ 3) := by ring
+        have h2 : 4 * (d : ℝ) * Real.exp (-(4 * Pm.T + 4)) * ((d : ℝ) ^ 3) =
+            4 * (Real.exp (-(4 * Pm.T + 4)) * (d : ℝ) ^ 4) := by ring
         rw [h2, hy4] at h1
         linarith
+
+theorem proper_sum_le : ∀ c₀ eps₀ CXmax : ℝ, 0 < c₀ → 0 < eps₀ → ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
+    ∀ Pm : PX, Pm.Good d → eps₀ ≤ Pm.eps → Pm.CX ≤ CXmax →
+    finrank ℝ (Pm.c.V Pm.mult) = d → (∀ I, 1 ≤ Pm.u I) →
+    ∀ H : (b : ℕ) → (hb : b ≤ Pm.c.n) → Finset (Pm.c.pre b hb).Comp → ℝ,
+    (∀ (b : ℕ) (hb : b ≤ Pm.c.n), 1 ≤ b → ∀ S : Finset (Pm.c.pre b hb).Comp,
+      ((Pm.c.pre b hb).dS (Pm.multPre b hb) S : ℝ) *
+          Real.log (Pm.Cb b hb / (Pm.c.pre b hb).dS (Pm.multPre b hb) S) +
+        c₀ * Pm.L / Pm.Q * min ((Pm.c.pre b hb).dS (Pm.multPre b hb) S : ℝ)
+          (Pm.Cb b hb - (Pm.c.pre b hb).dS (Pm.multPre b hb) S) ≤
+      H b hb S) →
+    ∑ S ∈ Finset.univ.filter (fun S : Finset Pm.c.Comp => S.Nonempty ∧ S ≠ Finset.univ),
+        vball (Pm.c.dS Pm.mult S) /
+          (((d : ℝ) * vball d) ^ ((Pm.c.dS Pm.mult S : ℝ) / d) *
+            Real.exp ((∑ b ∈ (Finset.Icc 1 Pm.c.n).attach,
+              (Pm.R b : ℝ) * H b (Finset.mem_Icc.mp b.2).2
+                (Pm.c.secPre b (Finset.mem_Icc.mp b.2).2 S)) / 2))
+      ≤ 1 / (d : ℝ) ^ 3 := by
+  intro c₀ eps₀ CXmax hc₀ heps₀
+  obtain ⟨d₀, h⟩ := proper_crit_sum c₀ eps₀ CXmax hc₀ heps₀
+  exact ⟨d₀, fun d hd Pm hg he hCX hfin hu H hH => (h d hd Pm hg he hCX hfin hu H hH).2⟩
 
 end PX
 end X

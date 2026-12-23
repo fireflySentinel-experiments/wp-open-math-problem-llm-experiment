@@ -1,11 +1,8 @@
-import SpherePack.PrimesX6Aux9
+module
 
-/-!
-# Proof of Theorem 1.1: the final real inequality
+public import SpherePack.PrimesX6Aux9
 
-`2 L^{1/3} A(λ) ≤ C_* H^{1/3} (1 - (76/273) log H/H + (32/91) log log H/H + (c_L/2 + 4)/H)`, and the
-bound for `2 F_n L + 11 D + extra`.
--/
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -13,7 +10,6 @@ namespace SpherePack
 namespace X
 namespace PrimesX6Aux
 
-/-- the H-largeness facts used in the expansion -/
 structure HFacts (H cL : ℝ) : Prop where
   hcL : 0 ≤ cL
   hH : 100 ≤ H
@@ -39,7 +35,7 @@ theorem core_expansion (H L lam cL : ℝ) (hF : HFacts H cL)
   have hLge : (2 / 3) * H ≤ L := by linarith
   have hLpos : 0 < L := by linarith
   have hx := xstar_pos
-  -- `a = u/3`
+
   set a := L / (2 * H) - 1 / 3 with ha
   have ha0 : 0 ≤ a := by
     rw [ha, sub_nonneg, le_div_iff₀ (by positivity)]; linarith
@@ -56,7 +52,7 @@ theorem core_expansion (H L lam cL : ℝ) (hF : HFacts H cL)
         field_simp; ring, div_le_one (by positivity)]
       linarith
     linarith
-  -- `(L/H)^{1/3} ≤ (2/3)^{1/3} (1 + a)`
+
   have hLH : L = H * ((2 / 3) * (1 + 3 * a)) := by rw [ha]; field_simp; ring
   have hL13 : L ^ ((1 : ℝ) / 3) ≤ H ^ ((1 : ℝ) / 3) * ((2 / 3 : ℝ) ^ ((1 : ℝ) / 3) * (1 + a)) := by
     rw [hLH, Real.mul_rpow hHpos.le (by positivity), Real.mul_rpow (by norm_num) (by positivity)]
@@ -64,7 +60,7 @@ theorem core_expansion (H L lam cL : ℝ) (hF : HFacts H cL)
     have := rpow_one_add_le_one_add_mul_self (show (-1 : ℝ) ≤ 3 * a by linarith)
       (show (0 : ℝ) ≤ 1 / 3 by norm_num) (show (1 : ℝ) / 3 ≤ 1 by norm_num)
     linarith
-  -- `h = λ - 1/4`
+
   set h := lam - 1 / 4 with hh
   have hr0 : 0 ≤ 9 / 8 * ℓ / H + 3 / 8 * ℓ₂ / H := by positivity
   have hh1 : h ≤ 3 / H - (9 / 8 * ℓ / H + 3 / 8 * ℓ₂ / H) := by rw [hh]; linarith
@@ -80,7 +76,7 @@ theorem core_expansion (H L lam cL : ℝ) (hF : HFacts H cL)
     calc h ^ 2 ≤ (3 * ℓ / H) ^ 2 := this
       _ = 9 * ℓ ^ 2 / H ^ 2 := by ring
   have hlam_eq : lam = 1 / 4 + h := by rw [hh]; ring
-  -- `A(λ) ≤ A(1/4)(1 + b)`
+
   set b := 36 / 91 * h + 8 / 63 * h ^ 2 with hb
   have hA : Afun lam ≤ 39 / 8 * xstar * (1 + b) := by
     rw [hlam_eq, hb]
@@ -102,7 +98,7 @@ theorem core_expansion (H L lam cL : ℝ) (hF : HFacts H cL)
         ≤ 2 * (H ^ ((1 : ℝ) / 3) * ((2 / 3 : ℝ) ^ ((1 : ℝ) / 3) * (1 + a))) * (Afun (1 / 4) * (1 + b)) := by
           apply mul_le_mul (by linarith) hA hAlam (by positivity)
       _ = _ := by ring
-  -- `(1+a)(1+b) ≤ 1 + κ₁ ℓ/H + κ₂ ℓ₂/H + (cL/2 + 4)/H`
+
   have hb1 : b ≤ 36 / 91 * (3 / H - (9 / 8 * ℓ / H + 3 / 8 * ℓ₂ / H)) + 8 / 63 * (9 * ℓ ^ 2 / H ^ 2) := by
     rw [hb]
     have := mul_le_mul_of_nonneg_left hh1 (show (0 : ℝ) ≤ 36 / 91 by norm_num)
@@ -162,7 +158,6 @@ lemma rpow_third_div {H : ℝ} (hH : 0 < H) : H ^ ((1 : ℝ) / 3) / H = 1 / H ^ 
 lemma sq_rpow_third {T : ℝ} (hT : 0 ≤ T) : (T ^ ((1 : ℝ) / 3)) ^ 2 = T ^ ((2 : ℝ) / 3) := by
   rw [← Real.rpow_natCast, ← Real.rpow_mul hT]; norm_num
 
-/-- the rpow facts of the final inequality -/
 lemma final_rpow (T L H K : ℝ) (hT : 0 < T) (hL0 : 0 < L) (hH : 0 < H)
     (hB : K * xstar = (T / L) ^ ((1 : ℝ) / 3)) (hLge : (2 / 3) * H ≤ L) :
     (K * xstar) ^ 2 = T ^ ((2 : ℝ) / 3) / L ^ ((2 : ℝ) / 3) ∧
@@ -189,7 +184,6 @@ lemma final_rpow (T L H K : ℝ) (hT : 0 < T) (hL0 : 0 < L) (hH : 0 < H)
           ((2 / 3) * H ^ ((2 : ℝ) / 3)) := by field_simp; ring
       _ ≤ 1.5 * (T ^ ((2 : ℝ) / 3) * (1 / H ^ ((2 : ℝ) / 3))) * L ^ ((2 : ℝ) / 3) := by gcongr
 
-/-- the final real inequality -/
 theorem final_real (H T L lam K n D Cerr cL : ℝ) (hF : HFacts H cL)
     (hT : 0 < T) (hL0 : 0 < L) (hK0 : 0 < K)
     (hL1 : (2 / 3) * H + Real.log H / 3 + Real.log (Real.log H) - 1 ≤ L)
@@ -197,7 +191,7 @@ theorem final_real (H T L lam K n D Cerr cL : ℝ) (hF : HFacts H cL)
     (hlam1 : lam ≤ 1 / 4 - 9 / 8 * Real.log H / H - 3 / 8 * Real.log (Real.log H) / H + 3 / H)
     (hlam2 : 1 / 4 - 3 * Real.log H / H ≤ lam)
     (hB : K * xstar = (T / L) ^ ((1 : ℝ) / 3))
-    (hn : n ≤ xstar ^ 3 * K ^ 2 * (1 + 1 / H)) (hn0 : 0 ≤ n) (hCerr : 0 ≤ Cerr)
+    (hn : n ≤ xstar ^ 3 * K ^ 2 * (1 + 1 / H)) (_hn0 : 0 ≤ n) (hCerr : 0 ≤ Cerr)
     (hsmall : 11 * D + 4 * H ≤ T ^ ((2 : ℝ) / 3) * H ^ ((1 : ℝ) / 3) / H) :
     2 * L * ((3 + lam) * n + π * K ^ 2 / (16 * (2 - lam)) + Cerr * n / L) + 11 * D + 4 * H ≤
       Cstar * T ^ ((2 : ℝ) / 3) * H ^ ((1 : ℝ) / 3) *
@@ -223,7 +217,7 @@ theorem final_real (H T L lam K n D Cerr cL : ℝ) (hF : HFacts H cL)
   set Q := T ^ ((2 : ℝ) / 3) * H ^ ((1 : ℝ) / 3) with hQ
   have hQpos : 0 < Q := by positivity
   have hQH : 0 < Q / H := by positivity
-  -- the main term
+
   have hmain : 2 * L * ((3 + lam) * n + π * K ^ 2 / (16 * (2 - lam))) ≤
       2 * (L * (K * xstar) ^ 2) * (Afun lam + (3 + lam) * xstar / H) := by
     have hK2 : π * K ^ 2 / (16 * (2 - lam)) = (K * xstar) ^ 2 * (π / (16 * (2 - lam) * xstar ^ 2)) := by
@@ -242,7 +236,7 @@ theorem final_real (H T L lam K n D Cerr cL : ℝ) (hF : HFacts H cL)
     calc 2 * L * ((3 + lam) * n + π * K ^ 2 / (16 * (2 - lam)))
         ≤ 2 * L * ((K * xstar) ^ 2 * (Afun lam + (3 + lam) * xstar / H)) := by gcongr
       _ = 2 * (L * (K * xstar) ^ 2) * (Afun lam + (3 + lam) * xstar / H) := by ring
-  -- the error term `2 C n`
+
   have herr : 2 * L * (Cerr * n / L) ≤ 6 * Cerr * (Q / H) := by
     have e1 : 2 * L * (Cerr * n / L) = 2 * Cerr * n := by field_simp
     rw [e1]
@@ -258,7 +252,7 @@ theorem final_real (H T L lam K n D Cerr cL : ℝ) (hF : HFacts H cL)
     have h3 : n ≤ 3 * (Q / H) := by linarith
     have := mul_le_mul_of_nonneg_left h3 (show (0 : ℝ) ≤ 2 * Cerr by positivity)
     linarith
-  -- the term `(3 + λ) x_*/H`
+
   have hL13H : L ^ ((1 : ℝ) / 3) ≤ H ^ ((1 : ℝ) / 3) := Real.rpow_le_rpow hL0.le hLH (by norm_num)
   have hsec : 2 * (L * (K * xstar) ^ 2) * ((3 + lam) * xstar / H) ≤ 7 * (Q / H) := by
     rw [hLX2]
@@ -269,7 +263,7 @@ theorem final_real (H T L lam K n D Cerr cL : ℝ) (hF : HFacts H cL)
     calc 2 * (T ^ ((2 : ℝ) / 3) * L ^ ((1 : ℝ) / 3)) * ((3 + lam) * xstar / H)
         ≤ 2 * (T ^ ((2 : ℝ) / 3) * H ^ ((1 : ℝ) / 3)) * (3.5 / H) := by gcongr
       _ = 7 * (Q / H) := by rw [hQ]; ring
-  -- the core term
+
   have hcoreT : 2 * (L * (K * xstar) ^ 2) * Afun lam ≤ Cstar * Q *
       (1 - 76 / 273 * Real.log H / H + 32 / 91 * Real.log (Real.log H) / H + (cL / 2 + 4) / H) := by
     rw [hLX2, hQ]

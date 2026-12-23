@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux24
+module
 
-/-!
-# Proposition 5.3: the case `l ≥ 2`
--/
+public import SpherePack.SPXFAux24
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -34,7 +34,7 @@ lemma Hp_unsplit_ge (h : GoodL p k l u nt s) (hl : l ≠ 1)
   have ht' : ((lineSet 𝓛' false).card : ℝ) / ((p : ℝ) ^ k - 1) =
       (𝓛.card : ℝ) / (Fintype.card (Line p k) : ℝ) := by
     have := t_eq (p := p) k hk1 𝓛' false
-    simp only [Bool.false_eq_true, if_false, sub_zero] at this
+    simp only [Bool.false_eq_true, ite_false, sub_zero] at this
     rw [this, hc]
   simp only at hu'
   rw [ht'] at hu' ⊢
@@ -53,7 +53,7 @@ lemma Hp_graph_ge (h : GoodL p k l u nt s) (hl : l ≠ 1)
         (1 - tfr h 𝓛 (κ, some (some c))) +
       η * (1 - (if e = true then (1 : ℝ) else 0)) * tfr h 𝓛 (κ, some (some c))) ≤
       Hp p k l u nt s η h.hsk 𝓛 e (κ, some (some c)) := by
-  obtain ⟨_, _, ⟨hl1, _⟩ | ⟨_, hs2, h2s, _, _⟩⟩ := id h
+  obtain ⟨_, _, ⟨hl1, _⟩ | ⟨_, hs2, h2s, _⟩⟩ := id h
   · exact absurd hl1 hl
   rw [Hp_eq_att h 𝓛 e hA, lamL_ne1 hl]
   let 𝓛' : Finset (Line p s) := secLs h 𝓛 (κ, some (some c))
@@ -65,9 +65,10 @@ lemma Hp_graph_ge (h : GoodL p k l u nt s) (hl : l ≠ 1)
   rw [ht'] at h5'
   exact h5'
 
+omit hp [NeZero u] in
 lemma vdim_two (h : GoodL p k l u nt s) (hl : l ≠ 1) {pc : PL p k s} (hpc : pc ≠ none) :
     2 ≤ vdim p k s pc := by
-  obtain ⟨_, _, ⟨hl1, _⟩ | ⟨_, hs2, h2s, _, _⟩⟩ := h
+  obtain ⟨_, _, ⟨hl1, _⟩ | ⟨_, hs2, h2s, _⟩⟩ := h
   · exact absurd hl1 hl
   rcases pc with _ | _ | c
   · exact absurd rfl hpc

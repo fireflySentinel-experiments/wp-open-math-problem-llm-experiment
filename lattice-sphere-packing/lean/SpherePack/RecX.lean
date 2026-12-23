@@ -1,20 +1,8 @@
-import SpherePack.ParamsX
+module
 
-/-!
-# Lemma 7.3 of the paper (`lem:rec`): the exponents `F_l`, `s_{l,j}`, `δ_l`, `β_l`
+public import SpherePack.ParamsX
 
-Notation of `ParamsX`: `ϖ = E`, `F̄_l = F_l/l` (`Fbar`), `a_l = F_l - F_{l-1}` (`aL`), `ξ_l = F̄_l + 10/L` (`xiL`),
-`P_l = ∏_{i=2}^l 2i/(2i-1)` (`Pl`), `K' = K + 3ϖ/L` (`Kp`).
-
-* Front range `2 ≤ l ≤ b_*` ((7.4)): `F_l = K' P_l + 16 l`, `s_{l,j} = ⌈(F̄_l + 1) L/(2 L_j)⌉`, `δ_l = 1/8`,
-  `β_l = exp(-4L - 2ϖ 1_{l=2})`; the identity (7.8) `a_l - F̄_l/2 = 24 + 3ϖ/L` (`l = 2`), `= 8` (`3 ≤ l ≤ b_*`).
-* Back range `b_* < l ≤ n` ((7.5)): `s_l = ⌈ξ_{l-1}/2⌉`, `δ_l = min(1, 2 s_l - F̄_{l-1})/16`, `β_l = ε (l-1) δ_{l-1}/n`,
-  `F_l = F_{l-1} + s_l L_+/L + λ + log(4/β_l)/L`; `ξ_l` decreases throughout, `2 ≤ s_l ≤ h`,
-  `s_l/5 ≤ l(ξ_{l-1} - ξ_l) ≤ 2 s_l`, `3 < F̄_l`, `F̄_l ≥ (√π/2) K/√l`, `F_l ≤ K' P_l + 16 l` (proof of Lemma 7.3).
-* (7.6) for `2 ≤ l ≤ n`.
-
-`RecHyp` collects the sizes (consequences of `Good d` for large `d`, see `RecXHyp`).
--/
+@[expose] public section
 
 open Real
 noncomputable section
@@ -23,14 +11,12 @@ namespace X
 namespace PX
 variable (Pm : PX)
 
-/-- `F̄_l = F_l/l` -/
 def Fbar (l : ℕ) : ℝ := Pm.F l / l
-/-- `a_l = F_l - F_{l-1}` -/
+
 def aL (l : ℕ) : ℝ := Pm.F l - Pm.F (l - 1)
-/-- `ξ_l = F̄_l + 10/L` -/
+
 def xiL (l : ℕ) : ℝ := Pm.F l / l + 10 / Pm.L
 
-/-- the sizes used in Lemma 7.3 -/
 structure RecHyp : Prop where
   n1 : 1 ≤ Pm.c.n
   L_big : 10 ^ 4 ≤ Pm.L
@@ -50,11 +36,9 @@ structure RecHyp : Prop where
   lam0 : 1 / 5 ≤ Pm.lam
   lam1 : Pm.lam ≤ 3 / 10
   eps0 : 0 < Pm.eps
-  eps1 : Pm.eps ≤ 1 / 16
+  eps1 : Pm.eps ≤ 1 / 4
   logn : Real.log (8 * Pm.c.n * Pm.L / (Pm.eps * Pm.bstar)) ≤ Pm.L / 100
   logK : Real.log (2 * Pm.K) ≤ Pm.L
-
-/-! ### Unfolding the definitions -/
 
 lemma F_one : Pm.F 1 = Pm.K := rfl
 lemma delta_one : Pm.delta 1 = 1 / 8 := rfl
@@ -96,8 +80,6 @@ lemma z_back (l : ℕ) (h2 : 2 ≤ l) (hb : Pm.bstar < l) (j : Fin Pm.c.n) :
   rw [s_back Pm l hb j]
   simp only [z, show l ≠ 1 by omega, not_le.mpr hb, ↓reduceIte]
 
-/-! ### `P_l` -/
-
 lemma Pl_one : Pl 1 = 1 := by
   simp [Pl]
 
@@ -108,7 +90,6 @@ lemma Pl_succ (l : ℕ) (hl : 1 ≤ l) :
   push_cast
   ring
 
-/-- Wallis: `π l/4 ≤ P_l² ≤ π(2l+1)/8` -/
 lemma Pl_sq_eq (l : ℕ) (hl : 1 ≤ l) : Pl l ^ 2 = (2 * l + 1) * Real.Wallis.W l / 4 := by
   induction l, hl using Nat.le_induction with
   | base =>
@@ -156,7 +137,6 @@ lemma Pl_two : Pl 2 = 4 / 3 := by
   norm_num at e
   exact e
 
-/-- `P_l/l` decreases -/
 lemma Pl_div_anti {l m : ℕ} (hl : 1 ≤ l) (hlm : l ≤ m) : Pl m / m ≤ Pl l / l := by
   induction m, hlm using Nat.le_induction with
   | base => exact le_rfl
@@ -179,8 +159,6 @@ lemma Pl_div_anti {l m : ℕ} (hl : 1 ≤ l) (hlm : l ≤ m) : Pl m / m ≤ Pl l
 
 namespace RecHyp
 variable {Pm}
-
-/-! ### Elementary consequences of the sizes -/
 
 lemma L_pos (h : Pm.RecHyp) : 0 < Pm.L := by have := h.L_big; linarith
 
@@ -226,7 +204,7 @@ lemma bstar_ge' (h : Pm.RecHyp) : (10000 : ℝ) ≤ Pm.bstar ∧ 2 * (Pm.hstar :
   constructor
   · have : (100 * (Pm.hstar : ℝ)) ^ 2 ≤ Pm.K ^ 2 := pow_le_pow_left₀ (by positivity) hK 2
     nlinarith
-  · -- `K ≥ L^3 ≥ (100 h)^3`, so `K^2 ≥ K ≥ 2 h^3`
+  ·
     have h3 : (100 * (Pm.hstar : ℝ)) ^ 3 ≤ Pm.L ^ 3 := pow_le_pow_left₀ (by positivity) (by linarith) 3
     have hK1 : 1 ≤ Pm.K := by have := h.K_ge; linarith
     have : 2 * (Pm.hstar : ℝ) ^ 3 ≤ Pm.K ^ 2 := by nlinarith
@@ -243,15 +221,12 @@ lemma n_pos (h : Pm.RecHyp) : (0 : ℝ) < Pm.c.n := by
 lemma Lj_pos (h : Pm.RecHyp) (j : Fin Pm.c.n) : 0 < Pm.Lj j := by
   have := (h.Lj j).1; have := h.L_pos; linarith
 
-/-! ### The front range -/
-
 lemma Fbar_front_eq (l : ℕ) (h2 : 2 ≤ l) (hb : l ≤ Pm.bstar) : Pm.Fbar l = Pm.Kp * Pl l / l + 16 := by
   have h2' : (2 : ℝ) ≤ l := by exact_mod_cast h2
   have hl : (l : ℝ) ≠ 0 := by linarith
   rw [Fbar, (F_front Pm l h2 hb).1, FF]
   field_simp
 
-/-- (7.8) -/
 theorem slack (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hb : l ≤ Pm.bstar) :
     Pm.aL l - Pm.Fbar l / 2 = if l = 2 then 24 + 3 * Pm.E / Pm.L else 8 := by
   have hL := h.L_pos.ne'
@@ -272,7 +247,6 @@ theorem slack (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hb : l ≤ Pm.bstar) :
     field_simp
     ring
 
-/-- `F̄_l` decreases on the front range -/
 theorem Fbar_front_anti (h : Pm.RecHyp) {l m : ℕ} (h2 : 2 ≤ l) (hlm : l ≤ m) (hm : m ≤ Pm.bstar) :
     Pm.Fbar m ≤ Pm.Fbar l := by
   rw [Fbar_front_eq l h2 (hlm.trans hm), Fbar_front_eq m (h2.trans hlm) hm, mul_div_assoc, mul_div_assoc]
@@ -280,7 +254,6 @@ theorem Fbar_front_anti (h : Pm.RecHyp) {l m : ℕ} (h2 : 2 ≤ l) (hlm : l ≤ 
   have := h.Kp_pos
   gcongr
 
-/-- `ξ_{b_*} < 2h` -/
 theorem xi_bstar (h : Pm.RecHyp) : Pm.xiL Pm.bstar < 2 * Pm.hstar := by
   set B := Pm.bstar with hB
   have hB2 := h.two_le_bstar
@@ -295,7 +268,7 @@ theorem xi_bstar (h : Pm.RecHyp) : Pm.xiL Pm.bstar < 2 * Pm.hstar := by
   have hP0 := Pl_pos B
   have hpi := Real.pi_lt_d2
   have hB0 : (0 : ℝ) < B := by linarith
-  -- `x = K' P_B ≤ 0.9 h B`
+
   have hx : Pm.Kp * Pl B ≤ 9 / 10 * Pm.hstar * B := by
     have hsq : (Pm.Kp * Pl B) ^ 2 ≤ (9 / 10 * Pm.hstar * B) ^ 2 := by
       have e1 : (Pm.Kp * Pl B) ^ 2 ≤ (1003 / 1000 * Pm.K) ^ 2 * (3.15 * (2 * B + 1) / 8) := by
@@ -319,7 +292,6 @@ theorem xi_bstar (h : Pm.RecHyp) : Pm.xiL Pm.bstar < 2 * Pm.hstar := by
   have : 10 / Pm.L ≤ 1 := by rw [div_le_one (by linarith)]; linarith
   linarith
 
-/-- the ceiling in `s_{l,j}` -/
 theorem front_s (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hb : l ≤ Pm.bstar) (j : Fin Pm.c.n) :
     Pm.Fbar l + 1 ≤ 2 * (Pm.s l j : ℝ) * Pm.Lj j / Pm.L ∧
       (Pm.s l j : ℝ) * Pm.Lj j / Pm.L ≤ Pm.Fbar l / 2 + 2 := by
@@ -343,7 +315,6 @@ theorem front_s (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hb : l ≤ Pm.bstar) (
   · rw [div_le_iff₀ hL]
     nlinarith
 
-/-- Lemma 7.4, first range: `a_l L - s_{l,j} L_j ≥ log(2K/β_l)` -/
 theorem front_ratio (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hb : l ≤ Pm.bstar) (j : Fin Pm.c.n) :
     Real.log (2 * Pm.K / Pm.beta l) ≤ Pm.aL l * Pm.L - Pm.s l j * Pm.Lj j := by
   have hL := h.L_pos
@@ -364,8 +335,6 @@ theorem front_ratio (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hb : l ≤ Pm.bsta
       rw [show Pm.aL l = Pm.Fbar l / 2 + 8 by linarith]
       ring
     nlinarith
-
-/-! ### The back range -/
 
 lemma sB_succ (m : ℕ) (Fp : ℝ) : Pm.sB (m + 1) Fp = ⌈(Fp / m + 10 / Pm.L) / 2⌉₊ := by
   simp only [sB, Nat.cast_add, Nat.cast_one, add_sub_cancel_right]
@@ -508,7 +477,6 @@ lemma aL_back_upper (h : Pm.RecHyp) (m : ℕ) (hm : Pm.bstar ≤ m) (hmn : m ≤
     rw [div_le_iff₀ hL]; linarith
   linarith
 
-/-- the front range in squared form: `π K²/4 ≤ l F̄_l²` -/
 lemma lower_front (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hb : l ≤ Pm.bstar) :
     π * Pm.K ^ 2 / 4 ≤ l * Pm.Fbar l ^ 2 ∧ 0 ≤ Pm.Fbar l := by
   have hl : (0 : ℝ) < l := by
@@ -598,7 +566,6 @@ lemma gt3 (h : Pm.RecHyp) (l : ℕ) (h1 : 1 ≤ l) (hn : l ≤ Pm.c.n) : 3 < Pm.
     have e4 : (3 : ℝ) ^ 2 < Pm.Fbar l ^ 2 := by norm_num; exact lt_of_mul_lt_mul_left e3 hlp.le
     exact lt_of_pow_lt_pow_left₀ 2 hl0 e4
 
-/-- one step of the back induction -/
 lemma back_step (h : Pm.RecHyp) (m : ℕ) (hm : Pm.bstar ≤ m) (hmn : m + 1 ≤ Pm.c.n)
     (hxi : Pm.xiL m ≤ 2 * Pm.hstar) :
     Pm.xiL (m + 1) < Pm.xiL m ∧
@@ -660,8 +627,6 @@ lemma xi_le (h : Pm.RecHyp) (m : ℕ) (hm : Pm.bstar ≤ m) (hmn : m + 1 ≤ Pm.
     have := (h.back_step m hm (by omega) ih').1
     linarith
 
-/-- the induction of Lemma 7.3 on the back range: `ξ` decreases, `2 ≤ s_l ≤ h`, `a_l = s_l + λ + o(1)`,
-`F_l ≤ K' P_l + 16 l` -/
 theorem back (h : Pm.RecHyp) (l : ℕ) (hb : Pm.bstar < l) (hn : l ≤ Pm.c.n) :
     Pm.xiL (l - 1) ≤ 2 * Pm.hstar ∧ Pm.xiL l < Pm.xiL (l - 1) ∧
       2 ≤ Pm.sB l (Pm.F (l - 1)) ∧ Pm.sB l (Pm.F (l - 1)) ≤ Pm.hstar ∧
@@ -674,7 +639,6 @@ theorem back (h : Pm.RecHyp) (l : ℕ) (hb : Pm.bstar < l) (hn : l ≤ Pm.c.n) :
   have hxi := h.xi_le m (by omega) hn
   exact ⟨hxi, h.back_step m (by omega) hn hxi⟩
 
-/-- `F̄_l ≥ (√π/2) K/√l` -/
 theorem Fbar_lower (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hn : l ≤ Pm.c.n) :
     √π / 2 * Pm.K / √(l : ℝ) ≤ Pm.Fbar l := by
   have hsq : π * Pm.K ^ 2 / 4 ≤ l * Pm.Fbar l ^ 2 ∧ 0 ≤ Pm.Fbar l := by
@@ -692,7 +656,6 @@ theorem Fbar_lower (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hn : l ≤ Pm.c.n) 
 theorem Fbar_gt3 (h : Pm.RecHyp) (l : ℕ) (h1 : 1 ≤ l) (hn : l ≤ Pm.c.n) : 3 < Pm.Fbar l :=
   h.gt3 l h1 hn
 
-/-- `F_l ≤ K' P_l + 16 l` (proof of Lemma 7.3, used for (7.7)) -/
 theorem F_upper (h : Pm.RecHyp) (l : ℕ) (h1 : 1 ≤ l) (hn : l ≤ Pm.c.n) :
     Pm.F l ≤ Pm.Kp * Pl l + 16 * l := by
   induction l, h1 using Nat.le_induction with
@@ -747,7 +710,6 @@ theorem beta_back_bounds (h : Pm.RecHyp) (l : ℕ) (hb : Pm.bstar < l) (hn : l �
   rw [show ((m + 1 : ℕ) : ℝ) - 1 = m by push_cast; ring]
   exact h.beta_back' m (by omega) (by omega)
 
-/-- Lemma 7.4, second range -/
 theorem back_ratio (h : Pm.RecHyp) (l : ℕ) (hb : Pm.bstar < l) (hn : l ≤ Pm.c.n) (j : Fin Pm.c.n) :
     Pm.lam * Pm.L + Real.log (4 / Pm.beta l) ≤ Pm.aL l * Pm.L - Pm.s l j * Pm.Lj j := by
   obtain ⟨m, rfl⟩ : ∃ m, l = m + 1 := ⟨l - 1, by omega⟩
@@ -762,8 +724,6 @@ theorem back_ratio (h : Pm.RecHyp) (l : ℕ) (hb : Pm.bstar < l) (hn : l ≤ Pm.
   have : (Pm.sB (m + 1) (Pm.F m) : ℝ) * Pm.Lj j ≤ Pm.sB (m + 1) (Pm.F m) * Pm.Lp :=
     mul_le_mul_of_nonneg_left (h.Lj j).2 (Nat.cast_nonneg _)
   linarith
-
-/-! ### (7.6), for `2 ≤ l ≤ n` -/
 
 lemma aL_bounds (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hn : l ≤ Pm.c.n) :
     2 ≤ Pm.aL l ∧ Pm.aL l ≤ 0.34 * Pm.K := by
@@ -857,7 +817,7 @@ theorem room (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hn : l ≤ Pm.c.n) (j : F
       have e5 : 2 * (Pm.sB (m + 1) (Pm.F m) : ℝ) * Pm.Lj j ≤ (Pm.c.k j : ℝ) * Pm.Lj j := by nlinarith
       have : 2 * (Pm.sB (m + 1) (Pm.F m) : ℝ) ≤ Pm.c.k j := le_of_mul_le_mul_right e5 hLj
       exact_mod_cast this
-    · -- `F̄_{m+1} ≤ F̄_m ≤ 2 s` and `δ_{m+1} ≤ (2 s - F̄_m)/16`
+    ·
       have hc := Nat.le_ceil (Pm.xiL m / 2)
       rw [← sB_xi] at hc
       have hX : Pm.xiL m = Pm.Fbar m + 10 / Pm.L := rfl

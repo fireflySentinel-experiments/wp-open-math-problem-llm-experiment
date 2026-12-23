@@ -1,61 +1,149 @@
-import Mathlib
-import SpherePack.DigitSumAux4
+module
 
-/-!
-# Digit sums (Lemma 6.3)
+public import SpherePack.DigitSumAux4
 
-For `0 ≤ u < P = p^k` let `σ(u)` be the base-`p` digit sum and `r_u = σ(u)/(p-1)`; `F(v) = Pr(r_u ≤ v)` for
-`u` uniform. There is `z₀ ≤ k/2 + 1` (a point of the grid `ℤ/(p-1)`) with `F(z₀) ≥ α = √(log k / k)` and
-`E[(z₀ + h + 2 - r_u)₊] = O(1)` for `h ≤ log k`. (Log-concavity of `F` on the grid via Cauchy–Binet; with
-`m = k/2`, `y = √(k log k)` and `S = m - r_u`, the moment generating function bounds
-`e^{kt²/32} ≤ E e^{tS} ≤ e^{kt²/8}` give `F(m - y) ≤ k^{-2}` by Markov at `t = 4α` and `F(m - 2y) ≥ k^{-4376}`
-by splitting at `S = 2y` and Cauchy–Schwarz at `t = 100α`.)
--/
+@[expose] public section
 
 open Real
 noncomputable section
 namespace SpherePack
 namespace DigitSum
 
-/-- base-`p` digit sum -/
 def sigma (p u : ℕ) : ℕ := (Nat.digits p u).sum
 
-/-- `F(v) = #{u < p^k : σ(u)/(p-1) ≤ v} / p^k` -/
-def cdf (p k : ℕ) (v : ℝ) : ℝ :=
-  (((Finset.range (p ^ k)).filter (fun u => (sigma p u : ℝ) / (p - 1) ≤ v)).card : ℝ) / (p : ℝ) ^ k
+open DigitSumAux Finset
 
-open DigitSumAux Finset in
+private lemma alpha_upper (k : ℕ) (hk : 2 ≤ k) :
+    √(Real.log k / k) ≤ 1 / 2 + (2 / 5) / (k : ℝ) := by
+  have hkR : (2 : ℝ) ≤ k := by exact_mod_cast hk
+  have hk0 : (0 : ℝ) < k := by linarith
+  have h := Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < k / 4)
+  rw [Real.log_div hk0.ne' (by norm_num), show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow] at h
+  push_cast at h
+  have hlog : Real.log k ≤ (k : ℝ) / 4 + 2 / 5 := by linarith [Real.log_two_lt_d9]
+  rw [Real.sqrt_le_iff]
+  refine ⟨by positivity, ?_⟩
+  have h' := div_le_div_of_nonneg_right hlog hk0.le
+  rw [add_div, div_right_comm, div_self hk0.ne'] at h'
+  nlinarith [sq_nonneg ((2 / 5) / (k : ℝ))]
+
+private lemma logG_concave (p k : ℕ) (hp : 2 ≤ p) (n : ℕ) (hn : 1 ≤ n) :
+    Real.log (G p k (n - 1 : ℕ)) + Real.log (G p k (n + 1 : ℕ)) ≤ 2 * Real.log (G p k n) := by
+  have hGpos : ∀ a : ℕ, 0 < G p k a := fun a => lt_of_lt_of_le one_pos (G_pos p k hp (by positivity))
+  have h := G_logconcave p hp k n
+  have e1 : ((n : ℤ) - 1) = ((n - 1 : ℕ) : ℤ) := by push_cast [hn]; ring
+  have e2 : ((n : ℤ) + 1) = ((n + 1 : ℕ) : ℤ) := by push_cast; ring
+  rw [e1, e2] at h
+  rw [← Real.log_mul (hGpos _).ne' (hGpos _).ne', show 2 * Real.log (G p k n) = Real.log (G p k n ^ 2) by
+    rw [Real.log_pow]; norm_num]
+  exact Real.log_le_log (mul_pos (hGpos _) (hGpos _)) h
+
+set_option maxHeartbeats 600000 in
+private lemma grid_count (p k : ℕ) (hp : 2 ≤ p) (hk : 2 ≤ k) :
+    √(Real.log k / k) * (p : ℝ) ^ k ≤ G p k (↑(k * (p - 1) / 2 + (p - 1)) : ℤ) := by
+  set z := k * (p - 1) with hz
+  set x := z / 2 with hx
+  set y := x + (p - 1) with hy
+  set N := (p : ℝ) ^ k with hN
+  have hN0 : 0 < N := by rw [hN]; positivity
+  have hkR : (2 : ℝ) ≤ k := by exact_mod_cast hk
+  have hk0 : (0 : ℝ) < k := by linarith
+  have hpR : (2 : ℝ) ≤ p := by exact_mod_cast hp
+  have hp0 : 0 < (p : ℝ) - 1 := by linarith
+  have hzZ : (z : ℤ) = k * ((p : ℤ) - 1) := by rw [hz]; push_cast [show 1 ≤ p by omega]; rfl
+  have hzR : (z : ℝ) = k * ((p : ℝ) - 1) := by rw [hz]; push_cast [show 1 ≤ p by omega]; rfl
+  have hxy : x < y := by omega
+  have hyx : (y : ℝ) - x = (p : ℝ) - 1 := by rw [hy]; push_cast [show 1 ≤ p by omega]; ring
+  have hGx : N / 2 ≤ G p k x := G_half p k hp _ (by rw [← hzZ]; omega)
+  have hGz : G p k z = N := by
+    have h := G_symm p k hp z
+    rw [← hzZ, sub_self, G_neg p k (by norm_num : (0 : ℤ) - 1 < 0), add_zero] at h
+    exact h
+  have ha := alpha_upper k hk
+  by_cases hyz : y < z
+  · have hGxy : G p k x ≤ G p k y := G_mono p k (by exact_mod_cast hxy.le)
+    have hGy : 0 < G p k y := lt_of_lt_of_le (by positivity : 0 < N / 2) (hGx.trans hGxy)
+    have hfx : Real.log (N / 2) ≤ Real.log (G p k x) := Real.log_le_log (by positivity) hGx
+    have hfy : Real.log (N / 2) ≤ Real.log (G p k y) := Real.log_le_log (by positivity) (hGx.trans hGxy)
+    have hsl := slope (fun n => Real.log (G p k n)) (logG_concave p k hp) x y z hxy hyz
+    rw [hGz, hyx] at hsl
+    have hzy : (0 : ℝ) ≤ z - (y : ℝ) := sub_nonneg.mpr (by exact_mod_cast hyz.le)
+    have hz2 : 2 ≤ z := le_trans (by norm_num : 2 ≤ 2 * 1) (Nat.mul_le_mul hk (by omega))
+    have hzx : (z : ℝ) - x ≤ 3 / 4 * k * ((p : ℝ) - 1) := by
+      have h1 : 4 * z ≤ 3 * z + 4 * x := by omega
+      have h2 : (4 : ℝ) * z ≤ 3 * z + 4 * x := by exact_mod_cast h1
+      rw [hzR] at h2 ⊢
+      linarith
+    have h1 : ((p : ℝ) - 1) * (Real.log N - Real.log (N / 2)) ≤
+        3 / 4 * k * ((p : ℝ) - 1) * (Real.log (G p k y) - Real.log (N / 2)) := by
+      have hs : (Real.log N - Real.log (G p k y)) * ((p : ℝ) - 1) ≤
+          (Real.log (G p k y) - Real.log (N / 2)) * (z - (y : ℝ)) :=
+        hsl.trans (mul_le_mul_of_nonneg_right (sub_le_sub_left hfx _) hzy)
+      apply le_trans _ (mul_le_mul_of_nonneg_right hzx (sub_nonneg.mpr hfy))
+      rw [show (z : ℝ) - x = (z - (y : ℝ)) + ((p : ℝ) - 1) by linarith]
+      linarith only [hs]
+    have h2 : Real.log 2 ≤ 3 / 4 * k * (Real.log (G p k y) - Real.log (N / 2)) := by
+      apply le_of_mul_le_mul_left _ hp0
+      rw [Real.log_div hN0.ne' (by norm_num)] at h1 ⊢
+      linarith only [h1]
+    have h3 := Real.log_le_sub_one_of_pos (div_pos hGy (by positivity : 0 < N / 2))
+    rw [Real.log_div hGy.ne' (by positivity)] at h3
+    have h4 : 1 + (4 / 5) / (k : ℝ) ≤ G p k y / (N / 2) := by
+      rw [← le_sub_iff_add_le', div_le_iff₀ hk0]
+      linarith only [h2, Real.log_two_gt_d9, mul_le_mul_of_nonneg_left h3 hk0.le]
+    rw [le_div_iff₀ (by positivity : 0 < N / 2)] at h4
+    apply le_trans (mul_le_mul_of_nonneg_right ha hN0.le)
+    convert h4 using 1
+    ring
+  · have ha1 : √(Real.log k / k) ≤ 1 := by
+      have : (2 / 5) / (k : ℝ) ≤ 1 / 2 := by rw [div_le_iff₀ hk0]; linarith
+      linarith
+    apply le_trans (mul_le_of_le_one_left hN0.le ha1)
+    rw [← hGz]
+    exact G_mono p k (by omega)
+
+private lemma grid_card (p k t : ℕ) (hp : 2 ≤ p) :
+    (((range (p ^ k)).filter fun u => (sigma p u : ℝ) / (p - 1) ≤ (t : ℝ) / (p - 1)).card : ℝ) =
+      G p k t := by
+  have hpR : (2 : ℝ) ≤ p := by exact_mod_cast hp
+  have hfil : (range (p ^ k)).filter (fun u => (sigma p u : ℝ) / (p - 1) ≤ (t : ℝ) / (p - 1)) =
+      (range (p ^ k)).filter (fun u => ((sig p u : ℕ) : ℤ) ≤ ((t : ℕ) : ℤ)) := by
+    apply filter_congr
+    intro u _
+    rw [div_le_div_iff_of_pos_right (by linarith)]
+    unfold sigma
+    constructor <;> intro h <;> exact_mod_cast h
+  rw [G, S_indicator, hfil]
+
 set_option maxHeartbeats 4000000 in
-theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p → ∀ k : ℕ, k₀ ≤ k →
-    ∀ h : ℝ, 0 ≤ h → h ≤ Real.log k →
-    ∃ z₀ : ℝ, (∃ m : ℕ, z₀ = m / (p - 1 : ℝ)) ∧ z₀ ≤ k / 2 + 1 ∧
-      √(Real.log k / k) ≤ cdf p k z₀ ∧
-      (∑ u ∈ Finset.range (p ^ k), max 0 (z₀ + h + 2 - (sigma p u : ℝ) / (p - 1))) / (p : ℝ) ^ k ≤ C₁ := by
+theorem digit_estimate : ∃ k₀ : ℕ, ∀ p : ℕ, 2 ≤ p → ∀ k : ℕ, k₀ ≤ k →
+    ∃ θ : ℝ, (∃ m : ℕ, θ = m / (p - 1 : ℝ)) ∧ θ ≤ k / 2 + 1 ∧
+      √(Real.log k / k) * (p : ℝ) ^ k ≤
+        (((Finset.range (p ^ k)).filter fun u => (sigma p u : ℝ) / (p - 1) ≤ θ).card : ℝ) ∧
+      (∑ u ∈ Finset.range (p ^ k), max 0 (θ + Real.log k + 2 - (sigma p u : ℝ) / (p - 1))) /
+        (p : ℝ) ^ k ≤ 17 := by
   classical
   obtain ⟨k₀, hk₀⟩ := asymK
-  refine ⟨k₀, 17, fun p hp k hk h hh0 hh => ?_⟩
+  refine ⟨k₀, fun p hp2 k hk => ?_⟩
   obtain ⟨hl64, hq100, hqk, hk4, hqlog, hq4⟩ := hk₀ k hk
   set lk := Real.log k with hlk
   set q := √(lk / k) with hq
   have hq8 : q ≤ 1 / 8 := by linarith
-  have hp2 : 2 ≤ p := by omega
-  have hpR : (3 : ℝ) ≤ p := by exact_mod_cast hp
-  have hp1 : (2 : ℝ) ≤ (p : ℝ) - 1 := by linarith
+  have hpR : (2 : ℝ) ≤ p := by exact_mod_cast hp2
+  have hp1 : (1 : ℝ) ≤ (p : ℝ) - 1 := by linarith
   have hk0 : (0 : ℝ) < k := by linarith
   have hk1R : (1 : ℝ) ≤ k := by linarith
   have hl0 : 0 < lk := by linarith
   set N : ℝ := (p : ℝ) ^ k with hNdef
   have hN : 0 < N := by positivity
   have hc : 2 * cc p = (p : ℝ) - 1 := by unfold cc; ring
-  have hc1 : 1 ≤ cc p := by linarith
   set μ : ℝ := k * cc p with hμ
   set sk : ℝ := √(k * lk) with hskdef
   have hsk2 : sk ^ 2 = k * lk := Real.sq_sqrt (by positivity)
   have hsk0 : 0 < sk := Real.sqrt_pos.2 (by positivity)
-  have hsk1 : 1 ≤ sk := by
-    have : (1 : ℝ) ≤ k * lk := by nlinarith only [hl64, hk1R]
-    rw [hskdef]; calc (1 : ℝ) = √1 := Real.sqrt_one.symm
-      _ ≤ √(k * lk) := Real.sqrt_le_sqrt this
+  have hsk1 : 2 ≤ sk := by
+    have hl : (4 : ℝ) ≤ k * lk := by nlinarith only [hl64, hk4]
+    nlinarith only [hsk2, hsk0, hl]
   have hq0 : 0 < q := Real.sqrt_pos.2 (by positivity)
   have hqsk : lk / sk = q := by
     have h1 : (lk / sk) ^ 2 = q ^ 2 := by
@@ -65,7 +153,7 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
   have hkq : (k : ℝ) * q ^ 2 = lk := by rw [hq2]; field_simp
   have hqs : q * sk = lk := by rw [← hqsk]; field_simp
   set Q := q * N with hQ
-  -- the point t₂ near the median
+
   set t₂ : ℕ := (k * (p - 1) + 1) / 2 with ht₂def
   have hpm1 : ((p - 1 : ℕ) : ℝ) = (p : ℝ) - 1 := by rw [Nat.cast_sub (by omega)]; simp
   have ht₂a : (k : ℤ) * ((p : ℤ) - 1) ≤ 2 * (t₂ : ℤ) + 1 := by
@@ -81,14 +169,14 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
     have e : (k : ℝ) * ((p : ℝ) - 1) = 2 * (k * cc p) := by rw [← hc]; ring
     rw [hμ]; linarith
   have hGt₂ : N / 2 ≤ G p k t₂ := G_half p k hp2 t₂ ht₂a
-  -- the first grid point with F ≥ q
+
   have hQN : Q ≤ N / 2 := by rw [hQ]; nlinarith only [hq8, hN]
   have hex : ∃ t : ℕ, Q ≤ G p k t := ⟨t₂, by linarith⟩
   set t₀ := Nat.find hex with ht₀def
   have ht₀ : Q ≤ G p k t₀ := Nat.find_spec hex
   have ht₀min : ∀ t < t₀, G p k t < Q := fun t ht => not_le.1 (Nat.find_min hex ht)
   have ht₀t₂ : t₀ ≤ t₂ := Nat.find_min' hex (by linarith)
-  -- the first tail estimate `F(m - y) ≤ k^{-2}`: Markov at `t = 4α`
+
   have hexp2 : Real.exp (-(2 * lk)) = 1 / (k : ℝ) ^ 2 := by
     rw [Real.exp_neg, show 2 * lk = ((2 : ℕ) : ℝ) * lk by norm_num, Real.exp_nat_mul,
       hlk, Real.exp_log hk0]; ring
@@ -111,7 +199,7 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
     by_contra hcon
     have := hhoeff t₀ (by push_cast; linarith)
     linarith
-  -- the second tail estimate `F(m - 2y) ≥ k^{-4376}`: split at `S = 2y`, Cauchy–Schwarz at `t = 100α`
+
   set t₁' : ℤ := ⌊μ - 2 * ((p : ℝ) - 1) * sk⌋ with ht₁'def
   have ht₁up : (t₁' : ℝ) ≤ μ - 2 * ((p : ℝ) - 1) * sk := Int.floor_le _
   have ht₁lo : μ - 2 * ((p : ℝ) - 1) * sk < (t₁' : ℝ) + 1 := Int.lt_floor_add_one _
@@ -165,20 +253,11 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
   set t₁ : ℕ := t₁'.toNat with ht₁def
   have ht₁eq : (t₁ : ℤ) = t₁' := Int.toNat_of_nonneg ht₁pos
   have ht₁R : (t₁ : ℝ) = t₁' := by exact_mod_cast ht₁eq
-  -- the log of the counting function
+
   set f : ℕ → ℝ := fun n => Real.log (G p k n) with hfdef
   have hGpos : ∀ n : ℕ, 0 < G p k n := fun n => lt_of_lt_of_le one_pos (G_pos p k hp2 (by positivity))
-  have hfconc : ∀ n, 1 ≤ n → f (n - 1) + f (n + 1) ≤ 2 * f n := by
-    intro n hn
-    have h := G_logconcave p hp2 k n
-    have e1 : ((n : ℤ) - 1) = ((n - 1 : ℕ) : ℤ) := by push_cast [hn]; ring
-    have e2 : ((n : ℤ) + 1) = ((n + 1 : ℕ) : ℤ) := by push_cast; ring
-    rw [e1, e2] at h
-    simp only [hfdef]
-    rw [← Real.log_mul (hGpos _).ne' (hGpos _).ne', show 2 * Real.log (G p k n) = Real.log (G p k n ^ 2) by
-      rw [Real.log_pow]; norm_num]
-    exact Real.log_le_log (mul_pos (hGpos _) (hGpos _)) h
-  -- positions
+  have hfconc : ∀ n, 1 ≤ n → f (n - 1) + f (n + 1) ≤ 2 * f n := logG_concave p k hp2
+
   have hpsk : 2 ≤ ((p : ℝ) - 1) * sk := by nlinarith only [hp1, hsk1]
   have hμpos : 2 * ((p : ℝ) - 1) * sk ≤ μ := by
     have : (0 : ℝ) ≤ t₁' := by exact_mod_cast ht₁pos
@@ -192,16 +271,16 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
   have hxy : t₁ < t₀ - 1 := by
     have : (t₁ : ℝ) < ((t₀ - 1 : ℕ) : ℝ) := by linarith
     exact_mod_cast this
-  set W : ℝ := t₀ + ((p : ℝ) - 1) * (h + 2) with hWdef
+  set W : ℝ := t₀ + ((p : ℝ) - 1) * (lk + 2) with hWdef
   set Tw : ℕ := ⌊W⌋₊ with hTwdef
   have hW0 : 0 ≤ W := by positivity
   have hTw1 : t₀ ≤ Tw := by
     apply Nat.le_floor; rw [hWdef]
-    have : 0 ≤ ((p : ℝ) - 1) * (h + 2) := by positivity
+    have : 0 ≤ ((p : ℝ) - 1) * (lk + 2) := by positivity
     linarith
   have hTw2 : (Tw : ℝ) ≤ W := Nat.floor_le hW0
   have hTw3 : W < (Tw : ℝ) + 1 := Nat.lt_floor_add_one W
-  -- left slope
+
   have hL := slope f hfconc t₁ (t₀ - 1) Tw hxy (by omega)
   have hf1 : f (t₀ - 1) < Real.log Q :=
     Real.log_lt_log (hGpos _) (ht₀min (t₀ - 1) (by omega))
@@ -216,7 +295,7 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
   have hdiffL : f (t₀ - 1) - f t₁ ≤ 4376 * lk := by linarith
   have hTwd : ((Tw : ℝ) - ((t₀ - 1 : ℕ) : ℝ)) ≤ ((p : ℝ) - 1) * (lk + 3) := by
     rw [ht₀m1]
-    have : ((p : ℝ) - 1) * (h + 2) + 1 ≤ ((p : ℝ) - 1) * (lk + 3) := by nlinarith only [hp1, hh]
+    have : ((p : ℝ) - 1) * (lk + 2) + 1 ≤ ((p : ℝ) - 1) * (lk + 3) := by linarith only [hp1]
     linarith
   have hTwd0 : 0 ≤ ((Tw : ℝ) - ((t₀ - 1 : ℕ) : ℝ)) := by
     have : ((t₀ - 1 : ℕ) : ℝ) ≤ Tw := by exact_mod_cast (show t₀ - 1 ≤ Tw by omega)
@@ -234,7 +313,7 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
   have hGTw : G p k Tw ≤ 2 * Q := by
     have := Real.exp_le_exp.2 hfTw
     rwa [Real.exp_log (hGpos _), Real.exp_log (by positivity)] at this
-  -- right slope
+
   have hTwt₂ : Tw < t₂ := by
     by_contra hcon
     have h1 : G p k t₂ ≤ G p k Tw := G_mono p k (by exact_mod_cast (not_lt.1 hcon))
@@ -293,30 +372,20 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
     have hQ0 : 0 ≤ 2 * Q := by positivity
     calc ∑ t ∈ range (Tw + 1), G p k t ≤ 2 * Q * ∑ j ∈ range (Tw + 1), Real.exp (-sR) ^ j := by rw [← h2]; exact h1
       _ ≤ 2 * Q * (1 + 1 / sR) := mul_le_mul_of_nonneg_left h34 hQ0
-  -- the choice of z₀
+
   refine ⟨(t₀ : ℝ) / ((p : ℝ) - 1), ⟨t₀, rfl⟩, ?_, ?_, ?_⟩
   · have : (t₀ : ℝ) ≤ μ + 1 / 2 := le_trans (by exact_mod_cast ht₀t₂) ht₂b
     rw [div_le_iff₀ (by linarith)]
     have e : ((k : ℝ) / 2 + 1) * ((p : ℝ) - 1) = k * cc p + ((p : ℝ) - 1) := by rw [← hc]; ring
     rw [e, ← hμ]; linarith
-  · -- F(z₀) ≥ q
-    have hcdf : cdf p k ((t₀ : ℝ) / ((p : ℝ) - 1)) = G p k t₀ / N := by
-      have hfil : (Finset.range (p ^ k)).filter (fun u => (sigma p u : ℝ) / (p - 1) ≤ (t₀ : ℝ) / ((p : ℝ) - 1)) =
-          (Finset.range (p ^ k)).filter (fun u => ((sig p u : ℕ) : ℤ) ≤ ((t₀ : ℕ) : ℤ)) := by
-        apply Finset.filter_congr
-        intro u _
-        rw [div_le_div_iff_of_pos_right (by linarith)]
-        unfold sigma
-        constructor <;> intro hh' <;> exact_mod_cast hh'
-      unfold cdf G
-      rw [S_indicator, hfil]
-    rw [hcdf, le_div_iff₀ hN]; rw [hQ] at ht₀; linarith
-  · -- the expectation
+  · rw [grid_card p k t₀ hp2]
+    exact ht₀
+  ·
     have hpm : (0 : ℝ) < (p : ℝ) - 1 := by linarith
-    have hmax : ∀ u ∈ range (p ^ k), max 0 ((t₀ : ℝ) / ((p : ℝ) - 1) + h + 2 - (sigma p u : ℝ) / (p - 1)) ≤
+    have hmax : ∀ u ∈ range (p ^ k), max 0 ((t₀ : ℝ) / ((p : ℝ) - 1) + Real.log k + 2 - (sigma p u : ℝ) / (p - 1)) ≤
         (∑ t ∈ range (Tw + 1), if ((sig p u : ℕ) : ℤ) ≤ (t : ℤ) then (1 : ℝ) else 0) / ((p : ℝ) - 1) := by
       intro u _
-      have e : (t₀ : ℝ) / ((p : ℝ) - 1) + h + 2 - (sigma p u : ℝ) / (p - 1) = (W - sig p u) / ((p : ℝ) - 1) := by
+      have e : (t₀ : ℝ) / ((p : ℝ) - 1) + Real.log k + 2 - (sigma p u : ℝ) / (p - 1) = (W - sig p u) / ((p : ℝ) - 1) := by
         rw [hWdef]; unfold sigma sig; field_simp; ring
       rw [e]
       rw [le_div_iff₀ hpm, max_mul_of_nonneg _ _ hpm.le, zero_mul, div_mul_cancel₀ _ hpm.ne']
@@ -337,7 +406,7 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
     have hswap : ∑ u ∈ range (p ^ k), (∑ t ∈ range (Tw + 1), if ((sig p u : ℕ) : ℤ) ≤ (t : ℤ) then (1 : ℝ) else 0) =
         ∑ t ∈ range (Tw + 1), G p k t := by
       rw [sum_comm]; rfl
-    calc (∑ u ∈ range (p ^ k), max 0 ((t₀ : ℝ) / ((p : ℝ) - 1) + h + 2 - (sigma p u : ℝ) / (p - 1))) / N
+    calc (∑ u ∈ range (p ^ k), max 0 ((t₀ : ℝ) / ((p : ℝ) - 1) + Real.log k + 2 - (sigma p u : ℝ) / (p - 1))) / N
         ≤ (∑ u ∈ range (p ^ k), (∑ t ∈ range (Tw + 1),
             if ((sig p u : ℕ) : ℤ) ≤ (t : ℤ) then (1 : ℝ) else 0) / ((p : ℝ) - 1)) / N :=
           div_le_div_of_nonneg_right (sum_le_sum hmax) hN.le
@@ -347,6 +416,51 @@ theorem digit_estimate : ∃ (k₀ : ℕ) (C₁ : ℝ), ∀ p : ℕ, 3 ≤ p →
           exact div_le_div_of_nonneg_right hsumG hpm.le
       _ = 2 * q * (1 + 1 / sR) / ((p : ℝ) - 1) := by rw [hQ]; field_simp
       _ ≤ 17 := final_arith q ((p : ℝ) - 1) sR hq0 hq8 hp1 hsR hsR0
+
+theorem quantile : ∃ C : ℝ, 0 < C ∧ ∀ p : ℕ, 2 ≤ p → ∀ k : ℕ,
+    ∃ θ : ℝ, (∃ m : ℕ, θ = m / (p - 1 : ℝ)) ∧ θ ≤ k / 2 + 1 ∧
+      √(Real.log k / k) * (p : ℝ) ^ k ≤
+        (((Finset.range (p ^ k)).filter fun u => (sigma p u : ℝ) / (p - 1) ≤ θ).card : ℝ) ∧
+      (∑ u ∈ Finset.range (p ^ k), max 0 (θ + Real.log k + 2 - (sigma p u : ℝ) / (p - 1))) /
+        (p : ℝ) ^ k ≤ C := by
+  obtain ⟨k₀, h⟩ := digit_estimate
+  set C : ℝ := max 17 (2 * k₀ + 3) with hC
+  have h17 : 17 ≤ C := le_max_left _ _
+  refine ⟨C, by linarith, fun p hp k => ?_⟩
+  rcases le_or_gt k₀ k with hk | hk
+  · obtain ⟨θ, hθ, hθk, hc, hs⟩ := h p hp k hk
+    exact ⟨θ, hθ, hθk, hc, hs.trans h17⟩
+  set m := k * (p - 1) / 2 + (p - 1) with hm
+  set θ := (m : ℝ) / ((p : ℝ) - 1) with hθ
+  have hpR : (2 : ℝ) ≤ p := by exact_mod_cast hp
+  have hp0 : (0 : ℝ) < p - (1 : ℝ) := by linarith
+  have hθk : θ ≤ k / 2 + 1 := by
+    rw [hθ, div_le_iff₀ hp0]
+    have h1 : 2 * m ≤ k * (p - 1) + 2 * (p - 1) := by omega
+    have h2 : (2 : ℝ) * m ≤ (k : ℝ) * ((p - 1 : ℕ) : ℝ) + 2 * ((p - 1 : ℕ) : ℝ) :=
+      by exact_mod_cast h1
+    rw [Nat.cast_sub (by omega), Nat.cast_one] at h2
+    linarith
+  refine ⟨θ, ⟨m, rfl⟩, hθk, ?_, ?_⟩
+  · rw [hθ, grid_card p k m hp]
+    rcases le_or_gt 2 k with h2 | h2
+    · exact grid_count p k hp h2
+    · interval_cases k <;> simp <;> exact G_nonneg _ _ _
+  · have hlk : Real.log k ≤ k := by
+      rcases Nat.eq_zero_or_pos k with h0 | h0
+      · simp [h0]
+      · linarith [Real.log_le_sub_one_of_pos (by exact_mod_cast h0 : (0 : ℝ) < k)]
+    have hkR : (k : ℝ) < k₀ := by exact_mod_cast hk
+    have hCk : 2 * (k₀ : ℝ) + 3 ≤ C := le_max_right _ _
+    rw [div_le_iff₀ (by positivity)]
+    calc
+      _ ≤ ∑ _u ∈ range (p ^ k), C := by
+            apply sum_le_sum
+            intro u _
+            exact max_le (by linarith) (by
+              have : 0 ≤ (sigma p u : ℝ) / (p - 1) := by positivity
+              linarith)
+      _ = _ := by simp [mul_comm]
 
 end DigitSum
 end SpherePack

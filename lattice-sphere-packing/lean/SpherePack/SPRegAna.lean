@@ -1,14 +1,13 @@
-import Mathlib
+module
 
-/-!
-# From a Gram determinant bound to a lower bound for `D` (Lemma 5.1)
--/
+public import Mathlib
+
+@[expose] public section
 
 noncomputable section
 namespace SpherePack
 namespace SPRegAna
 
-/-- turning `1/G ≤ θ^b e^{-δ}` into a bound for `log G` -/
 lemma log_bound (G θ δ : ℝ) (b : ℕ) (hG : 0 < G) (hθ : 0 < θ)
     (h : 1 / G ≤ θ ^ b * Real.exp (-δ)) : δ + b * Real.log (1 / θ) ≤ Real.log G := by
   have h1 := Real.log_le_log (by positivity) h

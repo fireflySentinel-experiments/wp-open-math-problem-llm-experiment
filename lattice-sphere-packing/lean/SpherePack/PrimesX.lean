@@ -1,17 +1,9 @@
-import SpherePack.LatX
-import SpherePack.PrimesXAuxFacts
-import SpherePack.PrimesXAuxExist
+module
 
-/-!
-# Parameters exist, their consequences, and the final count (Lemma 7.1, §7.1, (7.9), proof of Lemma 8.2,
-§8)
+public import SpherePack.LatX
+public import SpherePack.PrimesXAuxExist
 
-* existence: primes in `[X, 16X]` with logarithms in a window `[L, L + w]` (via `D_{2m}/D_m ∣ C(2m,m) ∣ D_{2m}`), the
-  longest prefix with (7.1), the greedy decomposition of the proof of Lemma 8.2;
-* consequences: dimension count, `r_i ≥ 2`, `M ≤ d`, the hypotheses of `SPX.lemma3` for every fibre `(j, I)`
-  ((7.1), (7.6), (7.9), (7.10) and the bounds on `g`);
-* §8 is in `PrimesX6.lean`.
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -88,21 +80,21 @@ theorem good_facts : ∀ (p₀ k₀ : ℕ) (β₀ eps₀ CXmax : ℝ), 0 < β₀
       H := hH₀ Pm.H (le_trans (le_max_left _ _) hHge) }
   have hU := h.regU
   have hdT : (d : ℝ) = Real.exp Pm.T := by rw [hT, Real.exp_log hd0]
-  -- M ≤ d e^{-10D}
+
   have hM : (Pm.c.M : ℝ) ≤ d * Real.exp (-(10 * Pm.D)) := by
     have e1 : (Pm.c.M : ℝ) = Real.exp (∑ j, (Pm.c.k j : ℝ) * Pm.Lj j) := by
       unfold Config.M
       push_cast
       rw [Real.exp_sum]
-      exact Finset.prod_congr rfl fun j _ => h.pk_eq j
+      exact Finset.prod_congr rfl fun j _ => PrimesXAux.Inp.pk_eq (Pm := Pm) j
     rw [e1, hdT, ← Real.exp_add]
     exact Real.exp_le_exp.mpr (by linarith)
-  have hD0 : 0 ≤ Pm.D := by rw [h.D_eq]; have := h.K_pos; have := h.L0; positivity
+  have hD0 : 0 ≤ Pm.D := by rw [PrimesXAux.Base.D_eq (Pm := Pm)]; have := h.K_pos; have := h.L0; positivity
   have hMd : (Pm.c.M : ℝ) ≤ d := by
     refine le_trans hM ?_
     have : Real.exp (-(10 * Pm.D)) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
     nlinarith
-  -- R_n ≥ 2
+
   have hCpos : 0 < Pm.Cb Pm.c.n le_rfl := by
     have h1 := hU.Cs_ge Pm.c.n
     rw [← PrimesXAux.Cb_eq Pm Pm.c.n le_rfl] at h1

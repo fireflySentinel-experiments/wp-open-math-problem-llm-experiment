@@ -1,8 +1,8 @@
-import SpherePack.SPAux1
+module
 
-/-!
-# The decomposition `F = c + ∑_ℓ f_ℓ ∘ ℓ` of real functions on `(ZMod p)^v`
--/
+public import SpherePack.SPAux1
+
+@[expose] public section
 
 open Finset
 noncomputable section
@@ -13,15 +13,14 @@ open SPReg
 
 variable {p : ℕ} [hp : Fact p.Prime] {v : ℕ}
 
-/-- mean -/
 def meanF (G : (Fin v → ZMod p) → ℝ) : ℝ := (∑ x, G x) / (p : ℝ) ^ v
-/-- fibre sum along a line -/
+
 def fibS (ℓ : Line p v) (G : (Fin v → ZMod p) → ℝ) (t : ZMod p) : ℝ :=
   ∑ x ∈ univ.filter (fun x => dot p v ℓ.1 x = t), G x
-/-- the line component `f_ℓ` -/
+
 def coefL (ℓ : Line p v) (G : (Fin v → ZMod p) → ℝ) (t : ZMod p) : ℝ :=
   fibS ℓ G t / (p : ℝ) ^ (v - 1) - meanF G
-/-- synthesis `c + ∑_ℓ f_ℓ(ℓ ·)` -/
+
 def synth (c : ℝ) (f : Line p v → ZMod p → ℝ) : (Fin v → ZMod p) → ℝ :=
   fun y => c + ∑ ℓ : Line p v, f ℓ (dot p v ℓ.1 y)
 
@@ -87,7 +86,6 @@ lemma card_line_real (v : ℕ) : (Fintype.card (Line p v) : ℝ) * ((p : ℝ) - 
   push_cast [Nat.cast_sub hp1, Nat.cast_sub (Nat.one_le_pow v p hp.out.pos)] at this
   linarith
 
-/-- `∑_ℓ fibS_ℓ G (ℓ y) = (#lines in a hyperplane) ∑ G + p^{v-1} G y` (times `p - 1`) -/
 lemma sum_fibS_lin (G : (Fin v → ZMod p) → ℝ) (y : Fin v → ZMod p) :
     (∑ ℓ : Line p v, fibS ℓ G (dot p v ℓ.1 y)) * ((p : ℝ) - 1) =
       ((p : ℝ) ^ (v - 1) - 1) * ∑ x, G x + ((p : ℝ) ^ v - (p : ℝ) ^ (v - 1)) * G y := by
@@ -110,16 +108,15 @@ lemma sum_fibS_lin (G : (Fin v → ZMod p) → ℝ) (y : Fin v → ZMod p) :
     rw [hfeq]
     by_cases hxy : x = y
     · subst hxy
-      simp only [sub_self, if_true] at hc ⊢
+      simp only [sub_self, ite_true] at hc ⊢
       rw [mul_comm _ (G x), mul_assoc, hc]; ring
     · have : x - y ≠ 0 := sub_ne_zero.mpr hxy
-      simp only [this, if_false, hxy] at hc ⊢
+      simp only [this, ite_false, hxy] at hc ⊢
       rw [mul_comm _ (G x), mul_assoc, hc]; ring
   rw [Finset.sum_mul, sum_congr rfl (fun x _ => key x), sum_add_distrib, ← Finset.mul_sum,
     Finset.sum_ite_eq']
   simp
 
-/-- reconstruction `G = c + ∑ f_ℓ ∘ ℓ` -/
 lemma synth_dec (hv : 1 ≤ v) (G : (Fin v → ZMod p) → ℝ) :
     synth (meanF G) (fun ℓ => coefL ℓ G) = G := by
   funext y
@@ -166,7 +163,7 @@ lemma fibS_line (ℓ₀ ℓ : Line p v) (φ : ZMod p → ℝ) (hφ : ∑ t, φ t
   · rw [Finset.sum_filter]
     have := sum_dot2_real (Ne.symm h) (fun s s' => if s = t then φ s' else 0)
     rw [this]
-    simp [Finset.sum_ite_eq', hφ]
+    simp [hφ]
 
 lemma fibS_const (ℓ₀ : Line p v) (c : ℝ) (t : ZMod p) :
     fibS ℓ₀ (fun _ => c) t = (p : ℝ) ^ (v - 1) * c := by
@@ -193,7 +190,6 @@ lemma coefL_synth (c : ℝ) (f : Line p v → ZMod p → ℝ) (hf : ∀ ℓ, ∑
   field_simp [pow_ne_zero (v - 1) p_ne']
   ring
 
-/-- the norm identity `⟨F, F'⟩ = p^v c c' + p^{v-1} ∑ ⟨f_ℓ, f'_ℓ⟩` -/
 lemma inner_synth (c c' : ℝ) (f f' : Line p v → ZMod p → ℝ) (hf : ∀ ℓ, ∑ t, f ℓ t = 0)
     (hf' : ∀ ℓ, ∑ t, f' ℓ t = 0) :
     ∑ y, synth c f y * synth c' f' y =
@@ -216,13 +212,13 @@ lemma inner_synth (c c' : ℝ) (f f' : Line p v → ZMod p → ℝ) (hf : ∀ �
     · exact sum_dot_real (φ := fun t => f ℓ t * f' ℓ t) ℓ
     · intro ℓ' _ hne
       rw [sum_dot2_real (Ne.symm hne) (fun s s' => f ℓ s * f' ℓ' s')]
-      simp [← Finset.mul_sum, ← Finset.sum_mul, hf, hf']
+      simp [← Finset.mul_sum, hf']
     · simp
   rw [sum_congr rfl (fun y _ => hsplit y), sum_add_distrib, sum_add_distrib, sum_add_distrib]
   rw [show ∑ x : Fin v → ZMod p, c * S' x = c * ∑ x, S' x from (Finset.mul_sum _ _ _).symm,
     show ∑ x : Fin v → ZMod p, c' * S x = c' * ∑ x, S x from (Finset.mul_sum _ _ _).symm,
     hS0, hS0', hSS]
-  simp [Fintype.card_fun, ZMod.card]
+  simp [ZMod.card]
   ring
 
 end SPAux

@@ -1,8 +1,8 @@
-import Mathlib
+module
 
-/-!
-# The greedy decomposition of the proof of Lemma 8.2: `d = ∑_{b=1}^n R_b C_b + R₀ U + R₋₁`
--/
+public import Mathlib
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -10,12 +10,10 @@ namespace SpherePack
 namespace X
 namespace PrimesXAux
 
-/-- remainders of the greedy division by `C_n, C_{n-1}, …` -/
 def grem (C : ℕ → ℕ) (d n : ℕ) : ℕ → ℕ
   | 0 => d
   | t + 1 => grem C d n t % C (n - t)
 
-/-- the greedy quotients `R_b` -/
 def gR (C : ℕ → ℕ) (d n b : ℕ) : ℕ := grem C d n (n - b) / C b
 
 theorem greedy_sum (C : ℕ → ℕ) (d n : ℕ) : ∀ t, t ≤ n →
@@ -67,7 +65,6 @@ lemma R0_mul_lt (C : ℕ → ℕ) (U d n : ℕ) (hn : 1 ≤ n) (hC : 0 < C 1) :
   have h3 : grem C d (m + 1) (m + 1) < C 1 := by rw [h2]; exact Nat.mod_lt _ hC
   omega
 
-/-- the size of the remaining parts of the greedy decomposition -/
 theorem greedy_rest_le (C : ℕ → ℕ) (U d n : ℕ) (ρ ρ' : ℝ) (hn : 1 ≤ n) (hU : 0 < U)
     (hpos : ∀ b, 1 ≤ b → b ≤ n → 0 < C b)
     (hρ : ∀ b, 1 ≤ b → b < n → (C (b + 1) : ℝ) ≤ ρ * C b) (hρ' : (C 1 : ℝ) ≤ ρ' * U) :

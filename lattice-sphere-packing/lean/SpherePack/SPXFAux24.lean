@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux23
+module
 
-/-!
-# Proposition 5.3 (assembly)
--/
+public import SpherePack.SPXFAux23
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -15,20 +15,20 @@ open SPReg
 
 variable {p k l u nt s : ℕ} [hp : Fact p.Prime] [NeZero u] {η : ℝ}
 
+omit hp [NeZero u] in
 lemma goodL_of (hk : 16 ≤ k) (hu : 1 ≤ u) (hl : 1 ≤ l) (h1 : l = 1 → nt = u ∧ s = k)
-    (h2 : 2 ≤ l → 2 ≤ s ∧ 2 * s ≤ k ∧ u ≤ nt ∧ (⌈(nt : ℝ) / (p : ℝ) ^ (k - s)⌉₊ : ℝ) ≤ u) :
+    (h2 : 2 ≤ l → 2 ≤ s ∧ 2 * s ≤ k ∧ (⌈(nt : ℝ) / (p : ℝ) ^ (k - s)⌉₊ : ℝ) ≤ u) :
     GoodL p k l u nt s := by
   refine ⟨hu, by omega, ?_⟩
   by_cases hl1 : l = 1
   · exact Or.inl ⟨hl1, h1 hl1⟩
-  · obtain ⟨a, b, c, d⟩ := h2 (by omega)
-    refine Or.inr ⟨hl1, a, b, c, ?_⟩
-    simp only [hcp, if_neg hl1]; exact_mod_cast d
+  · obtain ⟨a, b, d⟩ := h2 (by omega)
+    refine Or.inr ⟨hl1, a, b, ?_⟩
+    simp only [hcp, ite_eq_right hl1]; exact_mod_cast d
 
 lemma card_Ag (v : ℕ) : ((univ : Finset (Ag p v)).card : ℝ) = (p : ℝ) ^ v := by
-  simp [Fintype.card_fun, ZMod.card]
+  simp [ZMod.card]
 
-/-- every piece of the full section has section quantity zero -/
 lemma Hp_univ (h : GoodL p k l u nt s) {σ : Fin u × PL p k s} (hσ : valid p k l u nt s σ.1 σ.2) :
     Hp p k l u nt s η h.hsk univ true σ = 0 := by
   classical
@@ -38,10 +38,10 @@ lemma Hp_univ (h : GoodL p k l u nt s) {σ : Fin u × PL p k s} (hσ : valid p k
     have : (1 : ℝ) < (p : ℝ) ^ vdim p k s σ.2 := one_lt_pow₀ hp1 (by omega); linarith
   by_cases hA : isAtt p k l u nt s σ.1 σ.2
   · rw [Hp_eq_att h univ true hA, secLs_univ, lineSet_univ, Hlam]
-    simp only [mem_univ, if_true, HR_univ hv, card_Ag]
+    simp only [mem_univ, ite_true, HR_univ hv, card_Ag]
     rw [div_self hpv]; ring
   · rw [Hp_eq_natt h univ true hA, secLs_univ, HR_nonzero hv, card_lineSet]
-    simp only [Bool.false_eq_true, if_false, zero_add, card_univ]
+    simp only [Bool.false_eq_true, ite_false, zero_add, card_univ]
     have := card_line_real (p := p) (vdim p k s σ.2)
     have hp1' : 1 ≤ p := hp.out.one_lt.le
     push_cast [Nat.cast_sub hp1']

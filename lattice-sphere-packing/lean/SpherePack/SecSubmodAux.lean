@@ -1,8 +1,8 @@
-import Mathlib
+module
 
-/-!
-# Auxiliary lemmas for `SecSubmod.lean`: submodular functions with a transitive symmetry
--/
+public import Mathlib
+
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -11,7 +11,6 @@ namespace SecSubmodAux
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- Diminishing returns. -/
 lemma dim_returns (h : Finset ι → ℝ) (hsub : ∀ S S', h (S ∪ S') + h (S ∩ S') ≤ h S + h S')
     {T U : Finset ι} (hTU : T ⊆ U) {a : ι} (ha : a ∉ U) :
     h (insert a U) - h U ≤ h (insert a T) - h T := by
@@ -31,7 +30,6 @@ lemma dim_returns (h : Finset ι → ℝ) (hsub : ∀ S S', h (S ∪ S') + h (S 
 
 variable [Fintype ι]
 
-/-- The increments along the ordering given by `e`. -/
 def incr (h : Finset ι → ℝ) (e : ι ≃ Fin (Fintype.card ι)) (a : ι) : ℝ :=
   h (insert a (Finset.univ.filter fun j => e j < e a)) - h (Finset.univ.filter fun j => e j < e a)
 
@@ -80,8 +78,6 @@ lemma sum_incr_eq (h : Finset ι → ℝ) (h0 : h ∅ = 0) (e : ι ≃ Fin (Fint
     ring
   exact key Finset.univ (by simp)
 
-/-- A submodular function with `h ∅ = 0`, invariant under a transitive action, satisfies
-`h(S) ≥ (|S| / |ι|) h(univ)`. -/
 theorem submodular_symm_aux {G : Type*} [Group G] [MulAction G ι]
     (hT : MulAction.IsPretransitive G ι) (h : Finset ι → ℝ) (h0 : h ∅ = 0)
     (hsub : ∀ S S', h (S ∪ S') + h (S ∩ S') ≤ h S + h S')

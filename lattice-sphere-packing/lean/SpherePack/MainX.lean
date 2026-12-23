@@ -1,21 +1,16 @@
-import SpherePack.Packing
-import SpherePack.MainAux
-import SpherePack.Machine
-import SpherePack.LatX
-import SpherePack.EntX
-import SpherePack.AsyX
-import SpherePack.PrimesX
-import SpherePack.PrimesX6
-import SpherePack.CommX
-import SpherePack.AvgX
-import SpherePack.MainXAux
+module
 
-/-!
-# Theorem 1.1
+public import SpherePack.Packing
+public import SpherePack.General
+public import SpherePack.Machine
+public import SpherePack.EntX
+public import SpherePack.AsyX
+public import SpherePack.PrimesX6
+public import SpherePack.CommX
+public import SpherePack.AvgX
+public import SpherePack.MainXAux
 
-`T = log d`, `H = log T`, `C_* = 3(169π/336)^{1/3}`:
-`Δ_d ≥ Δ_d^L ≥ 2^{-d} d³ exp(-C_* T^{2/3} H^{1/3} Ξ(H))`, `Ξ(H) = 1 - (76/273) log H/H + (32/91) log log H/H + O(1/H)`.
--/
+@[expose] public section
 
 open MeasureTheory Module Real Metric
 noncomputable section
@@ -42,7 +37,7 @@ theorem main_explicit : ∃ C₂ : ℝ, ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d 
   obtain ⟨CX₀, hgood⟩ := PX.good_exists
   obtain ⟨c₀, d5, hc₀, hlem5⟩ := PX.lemma5 Cerr eps CX₀ hCerr heps0
   obtain ⟨dA, hasy⟩ := PX.proper_sum_le c₀ eps CX₀ hc₀ heps0
-  obtain ⟨dM, hmach⟩ := ellipsoid_machine
+  obtain ⟨dM, hmach⟩ := ellipsoid_machine (1 / 12) (by norm_num) le_rfl
   obtain ⟨dG, hgood⟩ := hgood eps heps0 heps16
   obtain ⟨dF, hfacts⟩ := PX.good_facts p₀ k₀ β₀ eps CX₀ hβ₀ heps0
   obtain ⟨C₂, dC, hfinal⟩ := PX.final_count eps CX₀ heps0
@@ -58,7 +53,7 @@ theorem main_explicit : ∃ C₂ : ℝ, ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d 
   have hT : Pm.T = Real.log d := hPm.1
   have hdpos : 0 < d := hd1
   have hdR : (0 : ℝ) < d := by exact_mod_cast hdpos
-  -- (4.4) at every fibre `(j, I)` ((5.4), Proposition 5.3, Proposition 6.1)
+
   have hL3 : ∀ (j : Fin Pm.c.n) (I : Finset (Fin Pm.c.n)), j ∈ I →
       SPX.Hfib (Pm.c.p j) (Pm.c.k j) (Pm.u (I.erase j)) (Pm.u I) (Pm.fpar j I) Finset.univ true = 0 ∧
       ∀ 𝓛 e, SPX.rhs9 (Pm.c.p j) (Pm.c.k j) (Pm.u (I.erase j)) (Pm.u I) (Pm.fpar j I)
@@ -68,10 +63,10 @@ theorem main_explicit : ∃ C₂ : ℝ, ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d 
     obtain ⟨c1, c2, c3⟩ := hfib j I hj
     exact hlem3 (Pm.c.p j) (Pm.c.k j) (hpj j).1 (hpj j).2.1 (hk₀ j) (hpj j).2.2 _ _ _ _ (hU _)
       (Finset.card_pos.mpr ⟨j, hj⟩) hL0 (hLp j) (hLp2 j) c1 c2 c3
-  -- the lattice `Γ₀`
+
   obtain ⟨⟨hdisc, hlat⟩, -, hrat, hcov, hsecf⟩ :=
     Pm.Gamma0_props d hfin hdpos hU (fun j I hj => (hL3 j I hj).1)
-  -- (7.3) for every prefix (Proposition 7.2)
+
   have hH5 : ∀ (b : ℕ) (hb : b ≤ Pm.c.n), 1 ≤ b → ∀ S : Finset (Pm.c.pre b hb).Comp,
       ((Pm.c.pre b hb).dS (Pm.multPre b hb) S : ℝ) *
           Real.log (Pm.Cb b hb / (Pm.c.pre b hb).dS (Pm.multPre b hb) S) +
@@ -90,19 +85,19 @@ theorem main_explicit : ∃ C₂ : ℝ, ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d 
       convert (Finset.map_erase (Fin.castLEEmb hb) I j).symm using 1 <;> rfl
     rw [herase] at h
     exact h
-  -- (1.1), (2.2): the proper supports
+
   have hasyd := hasy d hdA Pm hPm hepsle hCX hfin hU
     (fun b hb S => (Pm.c.pre b hb).fiberSum (Pm.HsX b hb) S) hH5
   have hprop : ∑ S ∈ Finset.univ.filter (fun S : Finset Pm.c.Comp => S.Nonempty ∧ S ≠ Finset.univ),
       vball (Pm.c.dS Pm.mult S) / Pm.c.secCovol Pm.mult (Pm.Gamma0 d) S ≤
-        1 / (8 * (finrank ℝ (Pm.c.V Pm.mult) : ℝ) ^ 2) := by
+        1 / (finrank ℝ (Pm.c.V Pm.mult) : ℝ) ^ 3 := by
     rw [hfin]
     refine le_trans (le_of_eq ?_) hasyd
     refine Finset.sum_congr rfl (fun S hS => ?_)
     rw [Finset.mem_filter] at hS
     rw [hsecf S hS.2.1]
   have havg := Pm.c.avgHyp_of_rat Pm.mult hmult2 (Pm.Gamma0 d) hrat (by rw [hcov, hfin]) hprop
-  -- deformations and free orbits
+
   obtain ⟨m, H, hHdef, hHcomm, hm⟩ := Pm.c.deform_exists Pm.mult (hmult2 _)
   obtain ⟨hf1, hf2, hf3⟩ := Pm.c.full_props Pm.mult
   have hcardG : (Fintype.card (Multiplicative Pm.c.Grp) : ℝ) = Pm.c.M := by
@@ -110,7 +105,7 @@ theorem main_explicit : ∃ C₂ : ℝ, ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d 
   have hMpos : (0 : ℝ) < Pm.c.M := by
     rw [← hcardG]
     exact_mod_cast Fintype.card_pos
-  -- §8: the final count
+
   have hprod : (d : ℝ) ^ 3 * Real.exp (-(MainXAux.expo C₂ (Real.log d))) ≤
       (Pm.mult Pm.c.allTriv : ℝ) ^ 2 * Pm.c.M := by
     have h := hfinal d hdC Pm hPm hepsle hCX
@@ -121,16 +116,17 @@ theorem main_explicit : ∃ C₂ : ℝ, ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d 
     ring
   have hm' : (d : ℝ) ^ ((19 : ℝ) / 10) ≤ m := m_bound hdR hMd hprod hm hEm
   have hmpos : (0 : ℝ) < m := lt_of_lt_of_le (Real.rpow_pos_of_pos hdR _) hm'
-  -- the ellipsoid machine
+
   obtain ⟨L, ⟨hLd, hLl⟩, hLsep, hLcov⟩ := hmach (V := Pm.c.V Pm.mult) (by rw [hfin]; exact hdM)
     (Multiplicative Pm.c.Grp) (Pm.c.actV Pm.mult) H hHdef hHcomm (by rw [hfin]; exact hm')
     (by rw [hfin, hcardG]; exact hMd) (Pm.c.full Pm.mult) hf1 hf2 hf3 havg
-  -- transport to `ℝ^d` and the final estimate
+
   obtain ⟨P, hcovP⟩ := exists_packing_of_lattice hfin L hLsep
-  refine le_trans ?_ (le_ciSup (latticeDensity_bddAbove d) P)
+  rw [latticeDensity_eq_normLatticeDensity d hdpos]
+  refine le_trans ?_ (le_ciSup (normLatticeDensity_bddAbove d) P)
   unfold LatticePacking.density
   rw [hcovP, volume_ball_half_toReal d hdpos]
-  rw [hfin, hcardG] at hLcov
+  rw [hfin, hcardG, show (1 : ℝ) + 6 * (1 / 12) = 3 / 2 by norm_num] at hLcov
   have hexp : -Cstar * Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3) *
         (1 - 76 / 273 * Real.log (Real.log (Real.log d)) / Real.log (Real.log d) +
           32 / 91 * Real.log (Real.log (Real.log (Real.log d))) / Real.log (Real.log d) +
@@ -143,7 +139,6 @@ theorem main_explicit : ∃ C₂ : ℝ, ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d 
   exact MainXAux.final_estimate_X hZ (vball_pos d) (ZLattice.covolume_pos L volume) hMpos hmpos
     hprod hm hLcov
 
-/-- the clean form: `2^d Δ_d^L ≥ d³ exp(-C_* T^{2/3} H^{1/3})` for all large `d` -/
 theorem main_explicit_clean : ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
     (2 : ℝ) ^ (-(d : ℝ)) * (d : ℝ) ^ 3 *
       Real.exp (-Cstar * Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3)) ≤

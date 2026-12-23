@@ -1,24 +1,16 @@
-import SpherePack.DigitSumAux
+module
 
-/-!
-# Digit sums: the moment generating function and the two tail estimates
+public import SpherePack.DigitSumAux
 
-`c = (p-1)/2`. For uniform `u < p^k` the variable `S = (kc - σ(u))/(p-1) = k/2 - r_u` is the sum of `k`
-independent symmetric variables in `[-1/2, 1/2]`, each of variance `(p+1)/(12(p-1)) ≥ 1/12`. Their moment
-generating functions lie between `1 + t²/24` and `cosh(t/2) ≤ e^{t²/8}`, so `e^{kt²/32} ≤ E e^{tS} ≤ e^{kt²/8}`
-for `|t| ≤ 1`. Markov's inequality bounds `#{S ≥ y}` from above; splitting at `S = y` and Cauchy–Schwarz bound
-it from below.
--/
+@[expose] public section
 
 open Finset Real
 noncomputable section
 namespace SpherePack
 namespace DigitSumAux
 
-/-- half the digit range -/
 def cc (p : ℕ) : ℝ := ((p : ℝ) - 1) / 2
 
-/-- variance of one digit -/
 def vv (p : ℕ) : ℝ := ((p : ℝ) ^ 2 - 1) / 12
 
 lemma sum_reflect_odd (p : ℕ) (hp : 1 ≤ p) (f : ℝ → ℝ) (hf : ∀ x, f (-x) = -f x) :
@@ -53,15 +45,10 @@ lemma S_indicator (p k : ℕ) (P : ℤ → Prop) [DecidablePred P] :
     S p k (fun t => if P t then 1 else 0) = (((range (p ^ k)).filter (fun u => P (sig p u))).card : ℝ) := by
   unfold S; rw [← sum_boole]
 
-/-! ### The moment generating function -/
-
-/-- `e^{t(kc - s)/(p-1)}` -/
 def ex (p k : ℕ) (t : ℝ) (s : ℤ) : ℝ := Real.exp (t * (k * cc p - s) / ((p : ℝ) - 1))
 
-/-- `p^k E e^{tS}` -/
 def mgf (p k : ℕ) (t : ℝ) : ℝ := S p k (ex p k t)
 
-/-- `p E e^{tX}` for one digit -/
 def mgf1 (p : ℕ) (t : ℝ) : ℝ := ∑ d ∈ range p, Real.exp (t * (cc p - d) / ((p : ℝ) - 1))
 
 lemma mgf_eq (p : ℕ) (hp : 2 ≤ p) (k : ℕ) (t : ℝ) : mgf p k t = mgf1 p t ^ k := by
@@ -163,7 +150,6 @@ lemma exp_le_quad (t : ℝ) (ht : t ^ 2 ≤ 1) : Real.exp (t ^ 2 / 32) ≤ 1 + t
     linarith
   linarith
 
-/-- `E e^{tS} ≤ e^{kt²/8}` -/
 theorem mgf_le (p : ℕ) (hp : 2 ≤ p) (k : ℕ) (t : ℝ) :
     mgf p k t ≤ (p : ℝ) ^ k * Real.exp (k * t ^ 2 / 8) := by
   have h0 : 0 ≤ mgf1 p t := by unfold mgf1; exact sum_nonneg (fun d _ => (Real.exp_pos _).le)
@@ -172,7 +158,6 @@ theorem mgf_le (p : ℕ) (hp : 2 ≤ p) (k : ℕ) (t : ℝ) :
     _ = (p : ℝ) ^ k * Real.exp (k * t ^ 2 / 8) := by
         rw [mul_pow, ← Real.exp_nat_mul]; congr 2; ring
 
-/-- `E e^{tS} ≥ e^{kt²/32}` for `|t| ≤ 1` -/
 theorem mgf_ge (p : ℕ) (hp : 2 ≤ p) (k : ℕ) (t : ℝ) (ht : t ^ 2 ≤ 1) :
     (p : ℝ) ^ k * Real.exp (k * t ^ 2 / 32) ≤ mgf p k t := by
   have h1 : (p : ℝ) * Real.exp (t ^ 2 / 32) ≤ mgf1 p t :=
@@ -182,9 +167,6 @@ theorem mgf_ge (p : ℕ) (hp : 2 ≤ p) (k : ℕ) (t : ℝ) (ht : t ^ 2 ≤ 1) :
         rw [mul_pow, ← Real.exp_nat_mul]; congr 2; ring
     _ ≤ mgf1 p t ^ k := pow_le_pow_left₀ (by positivity) h1 k
 
-/-! ### The two tail estimates -/
-
-/-- Markov: `#{S ≥ y} ≤ e^{-ty} p^k E e^{tS}` for `t ≥ 0` -/
 theorem G_markov (p : ℕ) (hp : 2 ≤ p) (k : ℕ) (t y : ℝ) (ht : 0 ≤ t) (s : ℤ)
     (hs : (s : ℝ) ≤ k * cc p - ((p : ℝ) - 1) * y) : G p k s ≤ Real.exp (-(t * y)) * mgf p k t := by
   have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast hp
@@ -201,7 +183,6 @@ theorem G_markov (p : ℕ) (hp : 2 ≤ p) (k : ℕ) (t y : ℝ) (ht : 0 ≤ t) (
     rw [mul_div_assoc]; linarith
   · positivity
 
-/-- splitting at `S = y` and Cauchy–Schwarz: `(p^k E e^{tS} - p^k e^{ty})² ≤ #{S ≥ y} · p^k E e^{2tS}` -/
 theorem G_cs (p : ℕ) (hp : 2 ≤ p) (k : ℕ) (t y : ℝ) (ht : 0 ≤ t) (s : ℤ)
     (hs : k * cc p - ((p : ℝ) - 1) * y < s + 1) (hX : (p : ℝ) ^ k * Real.exp (t * y) ≤ mgf p k t) :
     (mgf p k t - (p : ℝ) ^ k * Real.exp (t * y)) ^ 2 ≤ G p k s * mgf p k (2 * t) := by

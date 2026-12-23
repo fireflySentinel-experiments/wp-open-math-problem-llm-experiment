@@ -1,8 +1,8 @@
-import SpherePack.Setup
+module
 
-/-!
-# Counting lines: `|Line q k| (q - 1) = q^k - 1`
--/
+public import SpherePack.Setup
+
+@[expose] public section
 
 open Finset
 noncomputable section
@@ -25,10 +25,6 @@ lemma isCanonical_cons {q k : ℕ} (a : ZMod q) (v : Fin k → ZMod q) :
       cases i' using Fin.cases with
       | zero => simpa using h0
       | succ i' => simpa using hi0 i' (Fin.succ_lt_succ_iff.1 hi')
-
-lemma card_line_zero (q : ℕ) : Fintype.card (Line q 0) = 0 := by
-  rw [Fintype.card_eq_zero_iff]
-  exact ⟨fun ℓ => by obtain ⟨i, _⟩ := ℓ.2; exact Fin.elim0 i⟩
 
 lemma card_line_succ (q k : ℕ) [Fact q.Prime] :
     Fintype.card (Line q (k + 1)) = q ^ k + Fintype.card (Line q k) := by
@@ -56,7 +52,6 @@ lemma card_line_succ (q k : ℕ) [Fact q.Prime] :
     rw [h1] at h2
     exact one_ne_zero h2.1
 
-/-- `|Line q k| (q - 1) = q^k - 1` -/
 lemma card_line_mul (q k : ℕ) [Fact q.Prime] :
     (Fintype.card (Line q k) : ℝ) * ((q : ℝ) - 1) = (q : ℝ) ^ k - 1 := by
   induction k with

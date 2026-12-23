@@ -1,14 +1,10 @@
-import SpherePack.EntXHyp
+module
 
-/-!
-# `BlkHyp` for a sub-configuration `c'` embedded in `Pm.c` (a prefix)
+public import SpherePack.EntXHyp
 
-`ρ₂ = e^{-a_2 L}`, `ρ = 2 e^{-2L}`, `A_min = e^{D - ϖ}`; the layer facts come from Lemma 7.3 (`RecX`, via `EntXLayer`).
--/
+@[expose] public section
 
 open Finset Real
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack.X.EntXAux
@@ -16,12 +12,13 @@ namespace SpherePack.X.EntXAux
 variable {Pm : PX} (hR : Pm.RecHyp) (hS : Sz Pm)
 include hR hS
 
+omit hS in
 lemma beta2_eq : Pm.beta 2 = Real.exp (-(4 * Pm.L) - 2 * Pm.E) := by
   rw [PX.beta_front Pm 2 (by have := bstar_ge hR; omega)]
   unfold PX.betaF
   simp
 
-/-- Lemma 7.4 at `l = 2`: `e^{-a_2 L} ≤ β_2/(2K)` -/
+omit hS in
 lemma rho2_le : Real.exp (-(Pm.F 2 - Pm.K) * Pm.L) ≤ Pm.beta 2 / (2 * Pm.K) := by
   have hL := L_pos hR
   have hK := K_pos hR
@@ -37,28 +34,30 @@ lemma rho2_le : Real.exp (-(Pm.F 2 - Pm.K) * Pm.L) ≤ Pm.beta 2 / (2 * Pm.K) :=
     rw [e]; exact Real.exp_le_exp.2 (by linarith)
   rwa [Real.exp_neg, Real.exp_log (by positivity), inv_div] at h2
 
-/-- `e^{-a_2 L} ≤ β_2 ≤ e^{-4L}` -/
+omit hS in
 lemma rho2_le_beta : Real.exp (-(Pm.F 2 - Pm.K) * Pm.L) ≤ Pm.beta 2 := by
   have hK := K_big hR
   have hb := (beta_pos_front 2 (by have := bstar_ge hR; omega : 2 ≤ Pm.bstar)).le
-  exact (rho2_le hR hS).trans (div_le_self hb (by linarith))
+  exact (rho2_le hR).trans (div_le_self hb (by linarith))
 
+omit hS in
 lemma beta2_le : Pm.beta 2 ≤ Real.exp (-(4 * Pm.L)) := by
-  rw [beta2_eq hR hS]
+  rw [beta2_eq hR]
   apply Real.exp_le_exp.2
   linarith [hR.E0]
 
+omit hS in
 lemma K30 : 30 ≤ Pm.K := by linarith [K_big hR]
-
-/-! ### the sub-configuration -/
 
 variable (c' : Config) (e : Fin c'.n ↪ Fin Pm.c.n) (hp : ∀ j, c'.p j = Pm.c.p (e j))
   (hk : ∀ j, c'.k j = Pm.c.k (e j))
 
 include hp hk in
+omit hR hS in
 lemma Aj_e (j : Fin c'.n) : Aj c' j = Pm.Aj (e j) := by
   unfold Aj PX.Aj; rw [hp, hk]
 
+omit hR hS in
 lemma n_e (e' : Fin c'.n ↪ Fin Pm.c.n) : (c'.n : ℝ) ≤ Pm.c.n := by
   have := Fintype.card_le_of_embedding e'
   simp only [Fintype.card_fin] at this
@@ -67,9 +66,9 @@ lemma n_e (e' : Fin c'.n ↪ Fin Pm.c.n) : (c'.n : ℝ) ≤ Pm.c.n := by
 include hp hk in
 lemma f_z15a (j : Fin c'.n) :
     Real.log (2 * Aj c' j) + Pm.delta 1 * Pm.L ≤ Pm.L * Pm.z 1 (e j) := by
-  rw [Aj_e hR hS c' e hp hk, PX.delta_one, PX.z_one]
+  rw [Aj_e (Pm := Pm) c' e hp hk, PX.delta_one, PX.z_one]
   have hL := L_pos hR
-  have hA := Aj_pos' hR hS (e j)
+  have hA := Aj_pos' hS (e j)
   have hp0 : (0 : ℝ) < Pm.c.p (e j) := by exact_mod_cast (Pm.c.prime _).pos
   have hlog : Real.log (Pm.Aj (e j)) ≤ Pm.c.k (e j) * Pm.Lj (e j) := by
     have : Pm.Aj (e j) ≤ (Pm.c.p (e j) : ℝ) ^ (Pm.c.k (e j)) := by unfold PX.Aj; linarith
@@ -92,12 +91,12 @@ lemma f_z15b (I : Finset (Fin c'.n)) (hI : 2 ≤ I.card) :
   set I' := I.map e with hI'
   have hc' : I'.card = I.card := Finset.card_map _
   have hp' : ∏ j ∈ I, Aj c' j = ∏ j ∈ I', Pm.Aj j := by
-    rw [hI', Finset.prod_map]; exact Finset.prod_congr rfl (fun j _ => Aj_e hR hS c' e hp hk j)
-  rw [Finset.map_empty, u_small hR hS _ (by simp), hp']
+    rw [hI', Finset.prod_map]; exact Finset.prod_congr rfl (fun j _ => Aj_e (Pm := Pm) c' e hp hk j)
+  rw [Finset.map_empty, u_small (Pm := Pm) _ (by simp), hp']
   obtain ⟨hlo, -⟩ := u_big hR hS I' (by rw [hc']; exact hI)
   have hln : I.card ≤ Pm.c.n := by
     have := Finset.card_le_univ I'; rwa [Fintype.card_fin, hc'] at this
-  have hprod : 0 < ∏ j ∈ I', Pm.Aj j := Finset.prod_pos (fun j _ => Aj_pos' hR hS j)
+  have hprod : 0 < ∏ j ∈ I', Pm.Aj j := Finset.prod_pos (fun j _ => Aj_pos' hS j)
   have hu := u_pos hR hS I'
   have hU1 : (1 : ℝ) ≤ Pm.U := by exact_mod_cast hS.U1
   have hlog : Real.log (2 * Pm.U * (∏ j ∈ I', Pm.Aj j) / Pm.u I') ≤ Real.log 4 + Pm.F I.card * Pm.L := by
@@ -132,7 +131,7 @@ include hp hk in
 lemma f_rat2 (i j : Fin c'.n) (hij : i ≠ j) :
     (Pm.u ((insert j {i} : Finset (Fin c'.n)).map e) : ℝ) ≤
       Real.exp (-(Pm.F 2 - Pm.K) * Pm.L) * (Pm.u (({i} : Finset (Fin c'.n)).map e) : ℝ) * Aj c' j := by
-  rw [Finset.map_insert, Finset.map_singleton, u_small hR hS {e i} (by simp), Aj_e hR hS c' e hp hk]
+  rw [Finset.map_insert, Finset.map_singleton, u_small (Pm := Pm) {e i} (by simp), Aj_e (Pm := Pm) c' e hp hk]
   have hij' : e j ∉ ({e i} : Finset (Fin Pm.c.n)) := by
     simp only [Finset.mem_singleton]
     intro h; exact hij (e.injective h).symm
@@ -141,8 +140,8 @@ lemma f_rat2 (i j : Fin c'.n) (hij : i ≠ j) :
   obtain ⟨-, hhi⟩ := u_big hR hS (insert (e j) {e i}) (by rw [hc2])
   unfold yI at hhi
   rw [hc2, Finset.prod_insert hij', Finset.prod_singleton] at hhi
-  have hAi := Aj_le hR hS (e i)
-  have hAj := Aj_pos' hR hS (e j)
+  have hAi := Aj_le hR (e i)
+  have hAj := Aj_pos' hS (e j)
   have e2 : Real.exp (-Pm.F 2 * Pm.L) * Pm.Q = Real.exp (-(Pm.F 2 - Pm.K) * Pm.L) := by
     unfold PX.Q PX.D; rw [← Real.exp_add]; ring_nf
   have h1 : Real.exp (-Pm.F 2 * Pm.L) * (Pm.Aj (e j) * Pm.Aj (e i)) ≤
@@ -157,7 +156,7 @@ include hp hk in
 lemma f_rat (J : Finset (Fin c'.n)) (hJ : 2 ≤ J.card) (j : Fin c'.n) (hj : j ∉ J) :
     (Pm.u ((insert j J).map e) : ℝ) ≤ 2 * Real.exp (-2 * Pm.L) * (Pm.u (J.map e) : ℝ) * Aj c' j := by
   have hL := L_pos hR
-  rw [Finset.map_insert, Aj_e hR hS c' e hp hk]
+  rw [Finset.map_insert, Aj_e (Pm := Pm) c' e hp hk]
   set J' := J.map e with hJ'
   have hjJ : e j ∉ J' := by
     rw [hJ', Finset.mem_map]; rintro ⟨x, hx, h⟩
@@ -178,8 +177,8 @@ lemma f_rat (J : Finset (Fin c'.n)) (hJ : 2 ≤ J.card) (j : Fin c'.n) (hj : j �
     rw [← Real.exp_add]; apply Real.exp_le_exp.2
     have := mul_le_mul_of_nonneg_right ha hL.le
     nlinarith
-  have hAj := Aj_pos' hR hS (e j)
-  have hprod : 0 ≤ ∏ i ∈ J', Pm.Aj i := Finset.prod_nonneg (fun i _ => (Aj_pos' hR hS i).le)
+  have hAj := Aj_pos' hS (e j)
+  have hprod : 0 ≤ ∏ i ∈ J', Pm.Aj i := Finset.prod_nonneg (fun i _ => (Aj_pos' hS i).le)
   have hU0 : (0 : ℝ) ≤ Pm.U := by positivity
   have h1 : (Pm.u (insert (e j) J') : ℝ) ≤
       Pm.U * (Real.exp (-2 * Pm.L) * Real.exp (-Pm.F J.card * Pm.L) * (Pm.Aj (e j) * ∏ i ∈ J', Pm.Aj i)) := by
@@ -202,7 +201,7 @@ lemma f_lossT2 (hbn : (c'.n : ℝ) ≤ Pm.c.n) (j : Fin c'.n) :
   have hd0 := delta_nonneg hR 2 hn2
   have hb0 : (0 : ℝ) < c'.n := by have := Fin.pos j; exact_mod_cast this
   have hρ' : Real.exp (-(Pm.F 2 - Pm.K) * Pm.L) ≤ Real.exp (-(4 * Pm.L)) / (2 * Pm.K) :=
-    (rho2_le hR hS).trans (div_le_div_of_nonneg_right (beta2_le hR hS) (by positivity))
+    (rho2_le hR).trans (div_le_div_of_nonneg_right (beta2_le hR) (by positivity))
   have h1 : Real.exp (-(Pm.F 2 - Pm.K) * Pm.L) * Pm.L * (Pm.z 2 (e j) + Pm.delta 2) ≤
       Real.exp (-(4 * Pm.L)) / (2 * Pm.K) * Pm.L * (2 * Pm.K) :=
     mul_le_mul (mul_le_mul_of_nonneg_right hρ' hL.le) hzd (by linarith) (by positivity)
@@ -334,7 +333,7 @@ lemma f_nρ (hbn : (c'.n : ℝ) ≤ Pm.c.n) : (c'.n : ℝ) * (2 * Real.exp (-2 *
   have hL := L_pos hR
   have hK := K_pos hR
   have h1 := hS.nKL
-  have hKL : 1 ≤ Pm.K * Pm.L := by nlinarith [K30 hR hS, hR.L_big]
+  have hKL : 1 ≤ Pm.K * Pm.L := by nlinarith [K30 hR, hR.L_big]
   have hn := n_pos hR
   have h2 : 8 * (Pm.c.n : ℝ) ≤ Real.exp (2 * Pm.L) := by nlinarith
   have h5 : Real.exp (2 * Pm.L) * Real.exp (-2 * Pm.L) = 1 := by rw [← Real.exp_add]; simp
@@ -343,6 +342,7 @@ lemma f_nρ (hbn : (c'.n : ℝ) ≤ Pm.c.n) : (c'.n : ℝ) * (2 * Real.exp (-2 *
   have h7 := mul_le_mul_of_nonneg_right h2 (Real.exp_pos (-2 * Pm.L)).le
   linarith
 
+omit hR in
 lemma f_W1 (hbn : (c'.n : ℝ) ≤ Pm.c.n) : (c'.n : ℝ) / Real.exp (Pm.D - Pm.E) ≤ 1 / 4 := by
   have := hS.nDE
   rw [div_le_div_iff₀ (Real.exp_pos _) (by norm_num)]
@@ -353,7 +353,7 @@ lemma f_W2 (hbn : (c'.n : ℝ) ≤ Pm.c.n) :
   have hL := L_pos hR
   have hn := n_pos hR
   rw [div_le_div_iff₀ (Real.exp_pos _) (by norm_num)]
-  have hρ := (rho2_le_beta hR hS).trans (beta2_le hR hS)
+  have hρ := (rho2_le_beta hR).trans (beta2_le hR)
   have hb2 : (c'.n : ℝ) ^ 2 ≤ (Pm.c.n : ℝ) ^ 2 := pow_le_pow_left₀ (by positivity) hbn 2
   have h1 : (c'.n : ℝ) ^ 2 * Real.exp (-(Pm.F 2 - Pm.K) * Pm.L) ≤
       (Pm.c.n : ℝ) ^ 2 * Real.exp (-(4 * Pm.L)) :=
@@ -373,9 +373,9 @@ lemma f_E2 (hbn : (c'.n : ℝ) ≤ Pm.c.n) (Cerr : ℝ) (hC0 : 0 ≤ Cerr) (hC64
   have hL := L_pos hR
   have hE0 := hR.E0
   have hb0 : 0 ≤ Pm.beta 2 := (beta_pos_front 2 (by have := bstar_ge hR; omega)).le
-  have hρ := rho2_le_beta hR hS
+  have hρ := rho2_le_beta hR
   have hb2 : (c'.n : ℝ) ^ 2 ≤ (Pm.c.n : ℝ) ^ 2 := pow_le_pow_left₀ (by positivity) hbn 2
-  -- the bracket is at most `4 n² β₂`
+
   have hsum : Pm.beta 2 * c'.n * c'.n + 3 * (c'.n : ℝ) ^ 2 * Real.exp (-(Pm.F 2 - Pm.K) * Pm.L) ≤
       4 * ((Pm.c.n : ℝ) ^ 2 * Pm.beta 2) := by
     have h1 : Pm.beta 2 * c'.n * c'.n = (c'.n : ℝ) ^ 2 * Pm.beta 2 := by ring
@@ -387,9 +387,9 @@ lemma f_E2 (hbn : (c'.n : ℝ) ≤ Pm.c.n) (Cerr : ℝ) (hC0 : 0 ≤ Cerr) (hC64
   set x := Real.exp (-Pm.E) with hx
   have hx0 : 0 < x := Real.exp_pos _
   have hx1 : x ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
-  -- `n² β₂ = n² e^{-4L} e^{-2ϖ} ≤ x²/(256 L⁴)`
+
   have hnb : (Pm.c.n : ℝ) ^ 2 * Pm.beta 2 ≤ 1 / (256 * Pm.L ^ 4) * (x * x) := by
-    rw [beta2_eq hR hS]
+    rw [beta2_eq hR]
     have e : Real.exp (-(4 * Pm.L) - 2 * Pm.E) = Real.exp (-(4 * Pm.L)) * (x * x) := by
       rw [hx, ← Real.exp_add, ← Real.exp_add]; ring_nf
     rw [e]
@@ -419,12 +419,12 @@ lemma f_E2 (hbn : (c'.n : ℝ) ≤ Pm.c.n) (Cerr : ℝ) (hC0 : 0 ≤ Cerr) (hC64
   nlinarith
 
 include hp hk in
-/-- `BlkHyp` for the sub-configuration -/
+
 theorem blkhyp (Cerr : ℝ) (hC0 : 0 ≤ Cerr) (hC64 : 64 * Cerr ≤ Pm.L ^ 4)
     (hCe : Pm.eps * Cerr ≤ 1 / 8) :
     BlkHyp c' (fun I => (Pm.u (I.map e) : ℝ)) (fun l j => Pm.z l (e j)) Pm.delta Pm.beta Pm.L Pm.Q Cerr
       (Real.exp (-(Pm.F 2 - Pm.K) * Pm.L)) (2 * Real.exp (-2 * Pm.L)) (Real.exp (Pm.D - Pm.E)) := by
-  have hbn := n_e hR hS c' e
+  have hbn := n_e (Pm := Pm) c' e
   have hle : ∀ l : ℕ, l ≤ c'.n → l ≤ Pm.c.n := fun l hl => by
     have : (l : ℝ) ≤ Pm.c.n := le_trans (by exact_mod_cast hl) hbn
     exact_mod_cast this
@@ -432,9 +432,9 @@ theorem blkhyp (Cerr : ℝ) (hC0 : 0 ≤ Cerr) (hC64 : 64 * Cerr ≤ Pm.L ^ 4)
     { m_pos := fun I => u_pos hR hS _
       m_single := fun j => by
         simp only [Finset.map_singleton, Finset.map_empty]
-        rw [u_small hR hS _ (by simp), u_small hR hS _ (by simp)]
-      A_le := fun j => by rw [Aj_e hR hS c' e hp hk]; exact Aj_le hR hS (e j)
-      A_ge := fun j => by rw [Aj_e hR hS c' e hp hk]; exact Aj_ge hR hS (e j)
+        rw [u_small (Pm := Pm) _ (by simp), u_small (Pm := Pm) _ (by simp)]
+      A_le := fun j => by rw [Aj_e (Pm := Pm) c' e hp hk]; exact Aj_le hR (e j)
+      A_ge := fun j => by rw [Aj_e (Pm := Pm) c' e hp hk]; exact Aj_ge hS (e j)
       Amin_pos := Real.exp_pos _
       z_nonneg := fun l h1 hlb j => lay_z0 hR l h1 (hle l hlb) _
       δ_nonneg := fun l hl => delta_nonneg hR l (hle l hl)
@@ -446,7 +446,7 @@ theorem blkhyp (Cerr : ℝ) (hC0 : 0 ≤ Cerr) (hC64 : 64 * Cerr ≤ Pm.L ^ 4)
         unfold PX.Q PX.D
         have h1 := Real.add_one_le_exp Pm.L
         have h2 : Real.exp Pm.L ≤ Real.exp (Pm.K * Pm.L) :=
-          Real.exp_le_exp.2 (by nlinarith [K30 hR hS, L_pos hR])
+          Real.exp_le_exp.2 (by nlinarith [K30 hR, L_pos hR])
         linarith
       ρ₂_nonneg := (Real.exp_pos _).le
       ρ_nonneg := by positivity
@@ -460,8 +460,9 @@ theorem blkhyp (Cerr : ℝ) (hC0 : 0 ≤ Cerr) (hC64 : 64 * Cerr ≤ Pm.L ^ 4)
       lossE1 := fun l h2 hlb => f_lossE1 hR hS c' hbn Cerr hC0 hC64 hCe l h2 hlb
       βl := fun l h3 hlb => f_βl hR hS c' hbn l h3 hlb
       nρ := f_nρ hR hS c' hbn
-      W1 := f_W1 hR hS c' hbn
+      W1 := f_W1 hS c' hbn
       W2 := f_W2 hR hS c' hbn
       E2 := f_E2 hR hS c' hbn Cerr hC0 hC64 }
 
 end SpherePack.X.EntXAux
+

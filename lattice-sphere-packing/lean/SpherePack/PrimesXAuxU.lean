@@ -1,9 +1,9 @@
-import SpherePack.PrimesXAuxLayer
-import SpherePack.PrimesXAuxDim
+module
 
-/-!
-# The multiplicities `u_I` (7.9) and the prefix dimensions `C_b`
--/
+public import SpherePack.PrimesXAuxLayer
+public import SpherePack.PrimesXAuxDim
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -13,11 +13,9 @@ namespace PrimesXAux
 
 variable {Pm : PX}
 
-/-- `x_I = e^{-F_{|I|} L} ∏_{j ∈ I} A_j'` -/
 def xI (Pm : PX) (I : Finset (Fin Pm.c.n)) : ℝ :=
   Real.exp (-Pm.F I.card * Pm.L) * ∏ j ∈ I, Pm.Aj j
 
-/-- the hypotheses on the group orders used for `u` and `C_b` -/
 structure RegU (Pm : PX) : Prop where
   rh : Pm.RecHyp
   pk : ∀ j, (Pm.c.p j : ℝ) ^ (Pm.c.k j) ≤ Real.exp Pm.D
@@ -28,10 +26,10 @@ structure RegU (Pm : PX) : Prop where
   U1 : 1 ≤ Pm.U
 
 lemma u_small (I : Finset (Fin Pm.c.n)) (hI : I.card ≤ 1) : Pm.u I = Pm.U := by
-  unfold PX.u; rw [if_pos hI]
+  unfold PX.u; rw [ite_eq_left hI]
 
 lemma u_big (I : Finset (Fin Pm.c.n)) (hI : 2 ≤ I.card) : Pm.u I = Pm.U * ⌊xI Pm I⌋₊ := by
-  unfold PX.u xI; rw [if_neg (by omega)]
+  unfold PX.u xI; rw [ite_eq_right (by omega)]
 
 lemma xI_nonneg (h : RegU Pm) (I : Finset (Fin Pm.c.n)) : 0 ≤ xI Pm I := by
   unfold xI
@@ -44,16 +42,9 @@ lemma u_le_x (h : RegU Pm) (I : Finset (Fin Pm.c.n)) (hI : 2 ≤ I.card) :
   push_cast
   exact mul_le_mul_of_nonneg_left (Nat.floor_le (xI_nonneg h I)) (by positivity)
 
-lemma RegU.D_eq (h : RegU Pm) : Pm.D = Pm.K * Pm.L := rfl
-
 lemma RegU.A_le (h : RegU Pm) (j : Fin Pm.c.n) : Pm.Aj j ≤ Real.exp Pm.D := by
   unfold PX.Aj; linarith [h.pk j]
 
-lemma RegU.logA_le (h : RegU Pm) (j : Fin Pm.c.n) : Real.log (Pm.Aj j) ≤ Pm.D := by
-  rw [Real.log_le_iff_le_exp (lt_of_lt_of_le zero_lt_one (h.A1 j))]
-  exact h.A_le j
-
-/-- `x_I ≥ 1` for `2 ≤ |I| ≤ n` -/
 lemma RegU.xI_ge (h : RegU Pm) (I : Finset (Fin Pm.c.n)) (hI : 2 ≤ I.card) (hIn : I.card ≤ Pm.c.n) :
     1 ≤ xI Pm I := by
   have hF := rF_le h.rh I.card (by omega) hIn
@@ -96,7 +87,6 @@ lemma xI_erase (I : Finset (Fin Pm.c.n)) (j : Fin Pm.c.n) (hj : j ∈ I) :
     rw [← Real.exp_add]; congr 1; ring
   rw [this]; ring
 
-/-- the fibre ratio: `u_J ≤ u_I ≤ 2 u_J e^{-a_l L} A_j'` -/
 lemma RegU.u_fiber (h : RegU Pm) (I : Finset (Fin Pm.c.n)) (j : Fin Pm.c.n) (hj : j ∈ I)
     (hI : 2 ≤ I.card) (hIn : I.card ≤ Pm.c.n) :
     Pm.u (I.erase j) ≤ Pm.u I ∧
@@ -106,7 +96,7 @@ lemma RegU.u_fiber (h : RegU Pm) (I : Finset (Fin Pm.c.n)) (j : Fin Pm.c.n) (hj 
   set g := Real.exp (-((Pm.F I.card - Pm.F (I.card - 1)) * Pm.L)) * Pm.Aj j with hg
   have hA := h.A1 j
   have hL := rL0 h.rh
-  -- g ≥ 1
+
   have hg1 : 1 ≤ g := by
     have ha := ra_le h.rh I.card hI hIn
     have hlog := h.Alow j
@@ -121,13 +111,13 @@ lemma RegU.u_fiber (h : RegU Pm) (I : Finset (Fin Pm.c.n)) (j : Fin Pm.c.n) (hj 
   have hxI := xI_erase I j hj
   rw [← hg] at hxI
   rcases Nat.lt_or_ge I.card 3 with h3 | h3
-  · -- |I| = 2, |J| = 1
+  ·
     have hJ1 : (I.erase j).card ≤ 1 := by omega
     rw [u_small _ hJ1]
     constructor
     · exact h.u_ge I hIn
     · have hu := u_le_x h I hI
-      -- x_J = e^{-K L} A_{j'} ≤ 1
+
       have hxJ : xI Pm (I.erase j) ≤ 1 := by
         unfold xI
         rw [hJc, show I.card - 1 = 1 by omega, PX.F_one]
@@ -169,7 +159,6 @@ lemma RegU.u_fiber (h : RegU Pm) (I : Finset (Fin Pm.c.n)) (j : Fin Pm.c.n) (hj 
             linarith
         _ = 2 * (Pm.U * ⌊xI Pm (I.erase j)⌋₊) * g := by ring
 
-/-- `C(n,m) e^{-F_{m+1} L} ≤ n e^{-D}` -/
 lemma RegU.binom_exp_le (h : RegU Pm) : ∀ m, 1 ≤ m → m + 1 ≤ Pm.c.n →
     (Pm.c.n.choose m : ℝ) * Real.exp (-Pm.F (m + 1) * Pm.L) ≤ Pm.c.n * Real.exp (-Pm.D) := by
   have hL := rL0 h.rh
@@ -231,7 +220,6 @@ lemma RegU.binom_exp_le (h : RegU Pm) : ∀ m, 1 ≤ m → m + 1 ≤ Pm.c.n →
           have : 0 ≤ (Pm.c.n : ℝ) * Real.exp (-Pm.D) := by positivity
           linarith
 
-/-- `C_b ≥ U` -/
 lemma RegU.Cs_ge (h : RegU Pm) (b : ℕ) : (Pm.U : ℝ) ≤ Cs Pm b := by
   unfold Cs
   have hmem : (∅ : Finset (Fin Pm.c.n)) ∈ (Sb Pm.c b).powerset := empty_mem_powerset _
@@ -253,7 +241,6 @@ lemma card_Sb (c : Config) (b : ℕ) (hb : b ≤ c.n) : (Sb c b).card = b := by
     · rintro ⟨j', rfl⟩; exact j'.2]
   simp
 
-/-- the recursion bound `C_{b+1} ≤ C_b (A_b' (1 + n² e^{-D}) + 1)` -/
 lemma RegU.Cs_succ_le (h : RegU Pm) (b : ℕ) (hb : b < Pm.c.n) :
     Cs Pm (b + 1) ≤ Cs Pm b * (Pm.Aj ⟨b, hb⟩ * (1 + (Pm.c.n : ℝ) ^ 2 * Real.exp (-Pm.D)) + 1) := by
   classical
@@ -263,7 +250,7 @@ lemma RegU.Cs_succ_le (h : RegU Pm) (b : ℕ) (hb : b < Pm.c.n) :
   have hCs := h.Cs_ge b
   set P := ∏ j ∈ Sb Pm.c b, Pm.Aj j with hP
   have hP1 : 1 ≤ P := one_le_prod₀ (fun j _ => h.A1 j)
-  -- U P ≤ C_b
+
   have hUP : (Pm.U : ℝ) * P ≤ Cs Pm b := by
     unfold Cs
     have hmem : (∅ : Finset (Fin Pm.c.n)) ∈ (Sb Pm.c b).powerset := empty_mem_powerset _
@@ -273,7 +260,7 @@ lemma RegU.Cs_succ_le (h : RegU Pm) (b : ℕ) (hb : b < Pm.c.n) :
     rw [u_small ∅ (by simp), sdiff_empty] at this
     exact this
   have hbS : (⟨b, hb⟩ : Fin Pm.c.n) ∉ Sb Pm.c b := not_mem_Sb Pm.c b hb
-  -- each term with `I ≠ ∅`
+
   have hterm : ∀ I ∈ (Sb Pm.c b).powerset,
       (Pm.u (insert ⟨b, hb⟩ I) : ℝ) * ∏ j ∈ Sb Pm.c b \ I, Pm.Aj j ≤
         (if I = ∅ then (Pm.U : ℝ) * P else 0) +
@@ -283,9 +270,9 @@ lemma RegU.Cs_succ_le (h : RegU Pm) (b : ℕ) (hb : b < Pm.c.n) :
     have hbI : (⟨b, hb⟩ : Fin Pm.c.n) ∉ I := fun hh => hbS (hI hh)
     by_cases hI0 : I = ∅
     · subst hI0
-      simp only [if_true, mul_zero, add_zero, sdiff_empty]
+      simp only [ite_true, mul_zero, add_zero, sdiff_empty]
       rw [u_small _ (by simp)]
-    · simp only [if_neg hI0, zero_add, mul_one]
+    · simp only [ite_eq_right hI0, zero_add, mul_one]
       have hcard : (insert (⟨b, hb⟩ : Fin Pm.c.n) I).card = I.card + 1 := card_insert_of_notMem hbI
       have hc2 : 2 ≤ (insert (⟨b, hb⟩ : Fin Pm.c.n) I).card := by
         rw [hcard]; have := card_pos.2 (nonempty_iff_ne_empty.2 hI0); omega
@@ -303,8 +290,8 @@ lemma RegU.Cs_succ_le (h : RegU Pm) (b : ℕ) (hb : b < Pm.c.n) :
               ((∏ j ∈ I, Pm.Aj j) * ∏ j ∈ Sb Pm.c b \ I, Pm.Aj j) := by ring
         _ = Pm.U * P * Ab * Real.exp (-Pm.F (I.card + 1) * Pm.L) := by rw [hsd]; ring
   have hsum := sum_le_sum hterm
-  rw [sum_add_distrib, sum_ite_eq' _ _ (fun _ => (Pm.U : ℝ) * P), if_pos (empty_mem_powerset _)] at hsum
-  -- the binomial sum
+  rw [sum_add_distrib, sum_ite_eq' _ _ (fun _ => (Pm.U : ℝ) * P), ite_eq_left (empty_mem_powerset _)] at hsum
+
   have hbin : ∑ I ∈ (Sb Pm.c b).powerset,
       (Pm.U : ℝ) * P * Ab * Real.exp (-Pm.F (I.card + 1) * Pm.L) * (if I = ∅ then 0 else 1) ≤
       Pm.U * P * Ab * ((Pm.c.n : ℝ) ^ 2 * Real.exp (-Pm.D)) := by

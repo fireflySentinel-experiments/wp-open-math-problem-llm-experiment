@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux9
+module
 
-/-!
-# Structural facts of the fibre lattice
--/
+public import SpherePack.SPXFAux9
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section

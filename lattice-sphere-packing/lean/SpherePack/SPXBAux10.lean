@@ -1,8 +1,8 @@
-import SpherePack.SPXBAux9
+module
 
-/-!
-# Pulling back the `J_*`-part along `π_c` (proof of Proposition 6.1)
--/
+public import SpherePack.SPXBAux9
+
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -15,7 +15,6 @@ variable {p k : ℕ} [Fact p.Prime]
 namespace BD
 variable {u v s : ℕ} (B : BD p k u v s)
 
-/-- `(ℓ, t) ↦ (π_c ℓ, λ_c(ℓ)⁻¹ t)` -/
 def σc (c : (Fld p k)ˣ) (𝓛 : Finset (Line p k)) (q : Yc p k 𝓛) : Yc p k (𝓛.image (B.πc c)) :=
   ⟨(B.πc c q.1.1, (B.lamc c q.1.1)⁻¹ * q.1.2), Finset.mem_image_of_mem _ q.2.1,
     mul_ne_zero (inv_ne_zero (B.lamc_ne c _)) q.2.2⟩
@@ -52,11 +51,11 @@ lemma lf_comp (c : (Fld p k)ˣ) (𝓛 : Finset (Line p k)) (f : Yc p k (𝓛.ima
     intro t ht
     have ht' : (B.lamc c ℓ)⁻¹ * t ≠ 0 := mul_ne_zero (inv_ne_zero (B.lamc_ne c ℓ)) ht
     unfold lf ex
-    rw [if_neg ht, if_neg ht', sub_zero, sub_zero]
+    rw [ite_eq_right ht, ite_eq_right ht', sub_zero, sub_zero]
     by_cases hℓ : ℓ ∈ 𝓛
-    · rw [dif_pos ⟨hℓ, ht⟩, dif_pos ⟨(B.mem_image_πc c 𝓛 ℓ).2 hℓ, ht'⟩]
+    · rw [dite_eq_left ⟨hℓ, ht⟩, dite_eq_left ⟨(B.mem_image_πc c 𝓛 ℓ).2 hℓ, ht'⟩]
       rfl
-    · rw [dif_neg (fun h => hℓ h.1), dif_neg (fun h => hℓ ((B.mem_image_πc c 𝓛 ℓ).1 h.1))]
+    · rw [dite_eq_right (fun h => hℓ h.1), dite_eq_right (fun h => hℓ ((B.mem_image_πc c 𝓛 ℓ).1 h.1))]
   by_cases ht : t = 0
   · subst ht
     refine SPAux.eq_zero_of_sum_eq (f := fun t => lf 𝓛 (f ∘ B.σc c 𝓛) ℓ t)
@@ -73,7 +72,6 @@ lemma gf_comp (c : (Fld p k)ˣ) (𝓛 : Finset (Line p k)) (f : Yc p k (𝓛.ima
   simp only [lf_comp, B.dot_Tl, ← mul_assoc, inv_mul_cancel₀ (B.lamc_ne c _), one_mul]
   exact (B.πc_bij c).sum_comp (fun ℓ' => lf (𝓛.image (B.πc c)) f ℓ' (SPReg.dot p k ℓ'.1 y))
 
-/-- pull-back of a function on the `J_*`-part -/
 def pb (c : (Fld p k)ˣ) (𝓛 : Finset (Line p k)) (f : B.YJ (𝓛.image (B.πc c)) → ℝ) : B.YJ 𝓛 → ℝ :=
   fun x => f (x.1, B.σc c 𝓛 x.2)
 
@@ -106,7 +104,6 @@ lemma PJ_pb (c : (Fld p k)ˣ) (𝓛 : Finset (Line p k)) (f : B.YJ (𝓛.image (
   show _ = ((mulPerm p k c⁻¹ (b j) i z : ℤ) : ℝ)
   rw [mulPerm_inv_apply]
 
-/-- `ψ = 0` is preserved by `mulPerm` (all groups of outputs are complete since `k ∣ v`) -/
 lemma ψt_mulPerm (b : Fin B.nG → Fin k → Fld p k → ℤ) (hb : ∀ j, b j ∈ B.D.J) (h0 : B.ψt b = 0)
     (c' : (Fld p k)ˣ) : B.ψt (fun j => mulPerm p k c' (b j)) = 0 := by
   classical

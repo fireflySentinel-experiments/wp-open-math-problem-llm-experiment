@@ -1,15 +1,11 @@
-import SpherePack.LatX
-import SpherePack.EntXSz
-import SpherePack.EntXHyp2
-import SpherePack.EntXBlk
-import SpherePack.RecXHyp
+module
 
-/-!
-# The section inequality (7.3) of Proposition 7.2 (via Proposition 4.3)
+public import SpherePack.LatX
+public import SpherePack.EntXSz
+public import SpherePack.EntXHyp2
+public import SpherePack.RecXHyp
 
-For every prefix `b` and every set `S` of its indices, the fibre sum of any section functions satisfying (4.4)
-(`SPX.rhs9` with the parameters of `(j, I)`) is at least `c(S) log(W/c(S)) + c₀ L Q⁻¹ min(c(S), W - c(S))` (7.3).
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -37,9 +33,9 @@ theorem lemma5 : ∀ Cerr eps₀ CXmax : ℝ, 0 ≤ Cerr → 0 < eps₀ → ∃ 
   obtain ⟨d₁, hd₁⟩ := rechyp_eventually eps₀ CXmax he0
   refine ⟨1 / 64, max (⌈Real.exp (Real.exp (max t₀ 1))⌉₊ + 1) d₁, by norm_num, ?_⟩
   intro d hd Pm hG heps hCX hCe b hb hb1 Hs hHs S
-  -- Lemma 7.3
+
   have hRec : Pm.RecHyp := hd₁ d (le_trans (le_max_right _ _) hd) Pm hG heps hCX
-  -- the regime
+
   have hd' : Real.exp (Real.exp (max t₀ 1)) < d := by
     have h1 := Nat.le_ceil (Real.exp (Real.exp (max t₀ 1)))
     have h2 : ((⌈Real.exp (Real.exp (max t₀ 1))⌉₊ + 1 : ℕ) : ℝ) ≤ d := by
@@ -65,7 +61,7 @@ theorem lemma5 : ∀ Cerr eps₀ CXmax : ℝ, 0 ≤ Cerr → 0 < eps₀ → ∃ 
   have hC64 := EntXAux.s_L4 B hR
   have hB := EntXAux.blkhyp hRec hS (Pm.c.pre b hb) (Fin.castLEEmb hb) (fun _ => rfl) (fun _ => rfl)
     Cerr hC0 hC64 hCe
-  -- (4.4) in the abstract form
+
   have hHs' : ∀ j I 𝓛 e, j ∈ I →
       EntXAux.Rfib (Pm.c.pre b hb) (fun I => (Pm.u (I.map (Fin.castLEEmb hb)) : ℝ))
         (fun l j => Pm.z l (Fin.castLEEmb hb j)) Pm.delta Pm.beta Pm.L Cerr j I 𝓛 e ≤ Hs j I 𝓛 e := by
@@ -75,7 +71,7 @@ theorem lemma5 : ∀ Cerr eps₀ CXmax : ℝ, 0 ≤ Cerr → 0 < eps₀ → ∃ 
     simp only [EntXAux.Rfib, SPX.rhs9, PX.fpar, EntXAux.Aj, hc]
     rfl
   have hblock := EntXAux.block hB Hs hHs' S
-  -- dimensions
+
   have hm : ∀ x, ((Pm.multPre b hb x : ℕ) : ℝ) =
       (fun I : Finset (Fin (Pm.c.pre b hb).n) => (Pm.u (I.map (Fin.castLEEmb hb)) : ℝ))
         (EntAux.St.trivS x) := fun _ => rfl

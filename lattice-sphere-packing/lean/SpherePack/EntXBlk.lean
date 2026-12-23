@@ -1,12 +1,10 @@
-import SpherePack.EntXFin
+module
 
-/-!
-# The block inequality (7.3) for one configuration: the error term and the assembly
--/
+public import SpherePack.EntXFin
+
+@[expose] public section
 
 open Finset Real
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack.X.EntXAux
@@ -20,16 +18,17 @@ section
 variable (hB : BlkHyp c m z δ β L Q Cerr ρ₂ ρ Amin)
 include hB
 
+omit hB in
 lemma card_compl_le (J : Finset (Fin c.n)) : ((univ \ J).card : ℝ) ≤ c.n := by
   have := Finset.card_le_univ (univ \ J); rw [Fintype.card_fin] at this; exact_mod_cast this
 
+omit hB in
 lemma card_lt_of_compl (J : Finset (Fin c.n)) (h : (univ \ J).card ≠ 0) : J.card + 1 ≤ c.n := by
   obtain ⟨j, hj⟩ := Finset.card_pos.1 (Nat.pos_of_ne_zero h)
   have hjJ := (Finset.mem_sdiff.1 hj).2
   have := Finset.card_le_univ (insert j J)
   rwa [Fintype.card_fin, Finset.card_insert_of_notMem hjJ] at this
 
-/-- the error weights of the non-empty states -/
 lemma sum_err :
     ∑ J ∈ (univ : Finset (Fin c.n)).powerset.erase ∅,
         ((univ \ J).card : ℝ) * Cerr * β (J.card + 1) * wI c m J ≤
@@ -42,7 +41,7 @@ lemma sum_err :
     have hJ0 : J ≠ ∅ := Finset.ne_of_mem_erase hJ
     have hw := (wI_pos hB J).le
     have hC := hB.Cerr_nonneg
-    have hcc := card_compl_le hB J
+    have hcc := card_compl_le (c := c) J
     by_cases hz : (univ \ J).card = 0
     · rw [hz, Nat.cast_zero, zero_mul, zero_mul, zero_mul]
       have h1 : 0 ≤ (if J.card = 1 then β 2 * c.n * wI c m J else 0) := by
@@ -54,7 +53,7 @@ lemma sum_err :
         · exact mul_nonneg (Nat.cast_nonneg _) hw
         · exact le_rfl
       nlinarith
-    have hcn := card_lt_of_compl hB J hz
+    have hcn := card_lt_of_compl (c := c) J hz
     have hb0 := hB.β_nonneg (J.card + 1)
       (by have := Finset.card_pos.2 (Finset.nonempty_iff_ne_empty.2 hJ0); omega) hcn
     have h0 : ((univ \ J).card : ℝ) * Cerr * β (J.card + 1) * wI c m J ≤
@@ -105,7 +104,6 @@ lemma sum_err :
   rw [e]
   exact mul_le_mul_of_nonneg_left (by linarith) hB.Cerr_nonneg
 
-/-- the remainder terms of (4.4), summed -/
 lemma sum_P4 (S : Finset c.Comp) :
     L / (16 * Q) * wI c m ∅ * (th S ∅ * (1 - th S ∅)) -
         1 / 8 * ∑ J ∈ (univ : Finset (Fin c.n)).powerset, Phi m δ L S J ≤
@@ -119,7 +117,7 @@ lemma sum_P4 (S : Finset c.Comp) :
   have hL := hB.L_pos
   have hQ : 0 < Q := lt_of_lt_of_le hL hB.L_le_Q
   have hw0 := wI_pos hB ∅
-  -- the empty state: the variance term
+
   have hE : L / (8 * Q) * wI c m ∅ * A0 ≤
       ∑ j ∈ univ \ (∅ : Finset (Fin c.n)), P4 m β L Cerr S (insert j ∅) j := by
     have hterm : ∀ j ∈ univ \ (∅ : Finset (Fin c.n)), L / (8 * Q) * wI c m ∅ *
@@ -128,7 +126,7 @@ lemma sum_P4 (S : Finset c.Comp) :
       intro j _
       have hj1 : (insert j (∅ : Finset (Fin c.n))).card = 1 := by simp
       unfold P4
-      rw [if_pos hj1]
+      rw [ite_eq_left hj1]
       have hEI : St.EI (LnC c) (insert j ∅) (fun x => St.tj (LnC c) S j x * (1 - St.tj (LnC c) S j x)) =
           St.EI (LnC c) ∅ (fun x => St.tj (LnC c) S j x * (1 - St.tj (LnC c) S j x)) :=
         St.EI_insert (LnC c) ∅ j _ (fun x v => by simp only [St.tj_update])
@@ -144,7 +142,7 @@ lemma sum_P4 (S : Finset c.Comp) :
       have hAQ := hB.A_le j
       have hAp := Aj_pos c j
       have hwj0 := (wI_pos hB {j}).le
-      -- w∅/Q ≤ w{j}
+
       have h1 : wI c m ∅ / Q ≤ wI c m {j} := by
         rw [div_le_iff₀ hQ, ← hs]; exact mul_le_mul_of_nonneg_left hAQ hwj0
       have e1 : (∏ i ∈ univ \ insert j (∅ : Finset (Fin c.n)), Aj c i) * (1 / 8 * m ∅ * L) *
@@ -160,7 +158,7 @@ lemma sum_P4 (S : Finset c.Comp) :
     rw [← Finset.mul_sum, Finset.sdiff_empty]
     have hv := St.var_empty (LnC c) S
     exact mul_le_mul_of_nonneg_left hv (by positivity)
-  -- the non-empty states
+
   have hN : ∀ J ∈ (univ : Finset (Fin c.n)).powerset.erase ∅,
       -(1 / 8 * Phi m δ L S J) - 2 * A0 * L * (((univ \ J).card : ℝ) * Cerr * β (J.card + 1) * wI c m J)
         ≤ ∑ j ∈ univ \ J, P4 m β L Cerr S (insert j J) j := by
@@ -174,7 +172,7 @@ lemma sum_P4 (S : Finset c.Comp) :
       have hc1 : (insert j J).card ≠ 1 := by
         rw [hc]; have : J.card ≠ 0 := fun h => hJ0 (Finset.card_eq_zero.1 h); omega
       unfold P4
-      rw [if_neg hc1, Finset.erase_insert hjJ, hc, hA0]
+      rw [ite_eq_right hc1, Finset.erase_insert hjJ, hc, hA0]
       ring
     rw [Finset.sum_congr rfl e, Finset.sum_const, nsmul_eq_mul]
     have hD0 : 0 ≤ Dl S J := St.Dl_nonneg (LnC c) S J
@@ -183,14 +181,14 @@ lemma sum_P4 (S : Finset c.Comp) :
     by_cases hz : (univ \ J).card = 0
     · rw [hz]; simp only [Nat.cast_zero, zero_mul, mul_zero, sub_zero]
       linarith [Phi_nonneg hB S J]
-    have hcn := card_lt_of_compl hB J hz
+    have hcn := card_lt_of_compl (c := c) J hz
     have hb0 := hB.β_nonneg (J.card + 1)
       (by have := Finset.card_pos.2 (Finset.nonempty_iff_ne_empty.2 hJ0); omega) hcn
     have hc1 : 1 ≤ J.card := Finset.card_pos.2 (Finset.nonempty_iff_ne_empty.2 hJ0)
     have hl := hB.lossE1 (J.card + 1) (by omega) hcn
     simp only [Nat.add_sub_cancel] at hl
-    have hcc := card_compl_le hB J
-    -- card(univ \ J) Cerr β ≤ n Cerr β ≤ δ |J| |J| / 8
+    have hcc := card_compl_le (c := c) J
+
     have h1 : ((univ \ J).card : ℝ) * (Cerr * β (J.card + 1)) ≤ δ J.card * J.card / 8 := by
       have := mul_le_mul_of_nonneg_right hcc (mul_nonneg hC hb0)
       linarith
@@ -205,7 +203,7 @@ lemma sum_P4 (S : Finset c.Comp) :
       ∑ J ∈ (univ : Finset (Fin c.n)).powerset, Phi m δ L S J :=
     Finset.sum_le_sum_of_subset_of_nonneg (Finset.erase_subset _ _)
       (fun J _ _ => Phi_nonneg hB S J)
-  -- 2 A0 L · (error weights) ≤ A0 L w∅/(16 Q)
+
   have hAm := hB.Amin_pos
   have h3 : 2 * A0 * L * (Cerr * (β 2 * c.n * c.n + 3 * c.n ^ 2 * ρ₂) * wI c m ∅ / Amin) ≤
       L / (16 * Q) * wI c m ∅ * A0 := by
@@ -220,11 +218,10 @@ lemma sum_P4 (S : Finset c.Comp) :
       2 * A0 * L * (Cerr * (β 2 * c.n * c.n + 3 * c.n ^ 2 * ρ₂) * wI c m ∅ / Amin) :=
     mul_le_mul_of_nonneg_left herr (by positivity)
   have e8 : L / (8 * Q) * wI c m ∅ * A0 = 2 * (L / (16 * Q) * wI c m ∅ * A0) := by ring
-  have hP0 := Phi_empty hB S (m := m)
+  have hP0 := Phi_empty (c := c) (m := m) (δ := δ) (L := L) S
   rw [← Finset.add_sum_erase _ (fun J => Phi m δ L S J) (Finset.empty_mem_powerset univ)] at hPhi_le ⊢
   linarith
 
-/-- the last step: `min(C, W - C)` against the gains -/
 lemma final_bound (S : Finset c.Comp) :
     1 / 64 * L / Q * min (∑ I ∈ (univ : Finset (Fin c.n)).powerset, wI c m I * th S I)
         ((∑ I ∈ (univ : Finset (Fin c.n)).powerset, wI c m I) -
@@ -312,7 +309,6 @@ open SpherePack.EntAux
 variable {c : Config} {m : Finset (Fin c.n) → ℝ} {z : ℕ → Fin c.n → ℝ} {δ β : ℕ → ℝ}
   {L Q Cerr ρ₂ ρ Amin : ℝ}
 
-/-- (7.3) for one configuration -/
 theorem block (hB : BlkHyp c m z δ β L Q Cerr ρ₂ ρ Amin)
     (Hs : (j : Fin c.n) → Finset (Fin c.n) → Finset (Line (c.p j) (c.k j)) → Bool → ℝ)
     (hHs : ∀ j I 𝓛 e, j ∈ I → Rfib c m z δ β L Cerr j I 𝓛 e ≤ Hs j I 𝓛 e) (S : Finset c.Comp) :

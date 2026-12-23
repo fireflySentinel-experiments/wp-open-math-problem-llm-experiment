@@ -1,16 +1,8 @@
-import SpherePack.SetupX
+module
 
-/-!
-# Auxiliary lemmas for `Comm.lean`
+public import SpherePack.SetupX
 
-Deformations: a symmetric matrix `A` on `ℝ^{r₀}` (`r₀ = mult allTriv`) acts on `V` through the coordinates
-`π v = (v ⟨allTriv, κ, 0⟩)_κ` of the all-trivial component and the embedding `ι` of `ℝ^{r₀}` into it
-(`lift A = ι ∘ A ∘ π`); `π ∘ ι = id`, so `tr (lift A ∘ lift B) = tr (A B)`; `⟪ι u, w⟫ = |Pt| ⟪u, π w⟫`, so
-`lift A` is symmetric; `G` acts trivially on the all-trivial component, so `lift A` commutes with `G`.
-The family is `A_z = (E_{κκ'} + E_{κ'κ})/√2`, `z = {κ, κ'}`, `κ ≠ κ'`: `r₀(r₀-1)/2 ≥ r₀²/4` matrices.
-
-Free orbits: see `fixed_full`.
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -30,22 +22,17 @@ lemma mem_V_iff' {F : c.E mult} : F ∈ c.V mult ↔ ∀ (i : c.Comp) (κ : Fin 
 lemma mem_full_iff' {v : c.V mult} : v ∈ c.full mult ↔ ∀ i, c.cproj mult i (v : c.E mult) ≠ 0 :=
   Iff.rfl
 
-lemma actE_apply' (a : c.Grp) (F : c.E mult) (x : c.X mult) :
-    c.actE mult a F x = F ((c.perm mult a).symm x) := rfl
-
 lemma perm_symm_apply' (a : c.Grp) (i : c.Comp) (κ : Fin (mult i)) (t : c.Pt) :
     (c.perm mult a).symm ⟨i, κ, t⟩ = ⟨i, κ, t - c.shift i a⟩ := rfl
 
-lemma perm_fst' (a : c.Grp) (x : c.X mult) : (c.perm mult a x).1 = x.1 := rfl
-
-lemma cproj_apply' (i : c.Comp) (F : c.E mult) (x : c.X mult) :
+lemma cproj_apply' (i : c.Comp) (F : c.E mult) (x : c.Index mult) :
     c.cproj mult i F x = if x.1 = i then F x else 0 := rfl
 
 lemma shift_allTriv (a : c.Grp) : c.shift c.allTriv a = 0 := by
   funext j
   rfl
 
-lemma actV_coe (a : Multiplicative c.Grp) (v : c.V mult) (x : c.X mult) :
+lemma actV_coe (a : Multiplicative c.Grp) (v : c.V mult) (x : c.Index mult) :
     (c.actV mult a v : c.E mult) x =
       (v : c.E mult) ((c.perm mult (Multiplicative.toAdd a)).symm x) := by
   rw [c.actV_apply]
@@ -53,12 +40,9 @@ lemma actV_coe (a : Multiplicative c.Grp) (v : c.V mult) (x : c.X mult) :
 
 end Basic
 
-/-! ### The all-trivial component -/
-
 section Deform
 variable (mult : c.Comp → ℕ)
 
-/-- coordinates on the all-trivial component -/
 def piT : c.V mult →ₗ[ℝ] (Fin (mult c.allTriv) → ℝ) where
   toFun v κ := (v : c.E mult) ⟨c.allTriv, κ, 0⟩
   map_add' v w := by funext κ; simp
@@ -67,7 +51,6 @@ def piT : c.V mult →ₗ[ℝ] (Fin (mult c.allTriv) → ℝ) where
 lemma piT_apply (v : c.V mult) (κ : Fin (mult c.allTriv)) :
     c.piT mult v κ = (v : c.E mult) ⟨c.allTriv, κ, 0⟩ := rfl
 
-/-- the embedding of `ℝ^{r₀}` as the functions on the all-trivial component constant in `t` -/
 def iotaE : (Fin (mult c.allTriv) → ℝ) →ₗ[ℝ] c.E mult where
   toFun u := WithLp.toLp 2
     (fun x => if h : x.1 = c.allTriv then u (Fin.cast (congrArg mult h) x.2.1) else 0)
@@ -99,7 +82,6 @@ lemma iotaE_mem (u : Fin (mult c.allTriv) → ℝ) : c.iotaE mult u ∈ c.V mult
     · simp [iotaE_ne _ _ _ hi]
     · rw [iotaE_ne _ _ _ hi, iotaE_ne _ _ _ hi]
 
-/-- `ι` -/
 def iota : (Fin (mult c.allTriv) → ℝ) →ₗ[ℝ] c.V mult :=
   (c.iotaE mult).codRestrict (c.V mult) (c.iotaE_mem mult)
 
@@ -114,7 +96,6 @@ lemma piT_iota : c.piT mult ∘ₗ c.iota mult = LinearMap.id := by
   refine LinearMap.ext fun u => ?_
   simp
 
-/-- vectors of `V` are constant in `t` on the all-trivial component -/
 lemma mem_V_triv (v : c.V mult) (κ : Fin (mult c.allTriv)) (t : c.Pt) :
     (v : c.E mult) ⟨c.allTriv, κ, t⟩ = (v : c.E mult) ⟨c.allTriv, κ, 0⟩ := by
   have hv := c.mem_V_iff'.1 v.2
@@ -174,7 +155,6 @@ lemma act_iota (a : Multiplicative c.Grp) (u : Fin (mult c.allTriv) → ℝ) :
     rw [iota_coe, iotaE_triv, iotaE_triv]
   · rw [iota_coe, iotaE_ne _ _ _ hi, iotaE_ne _ _ _ hi]
 
-/-- `lift P = ι ∘ P ∘ π` -/
 def lift (P : (Fin (mult c.allTriv) → ℝ) →ₗ[ℝ] (Fin (mult c.allTriv) → ℝ)) :
     c.V mult →ₗ[ℝ] c.V mult :=
   c.iota mult ∘ₗ P ∘ₗ c.piT mult
@@ -206,12 +186,9 @@ lemma lift_symm (P : (Fin (mult c.allTriv) → ℝ) →ₗ[ℝ] (Fin (mult c.all
 
 end Deform
 
-/-! ### The matrices `A_z` -/
-
 section Mat
 variable {r : ℕ}
 
-/-- `A_z = (E_{κκ'} + E_{κ'κ})/√2` for `z = s(κ, κ')` -/
 def Amat (z : Sym2 (Fin r)) : Matrix (Fin r) (Fin r) ℝ :=
   Matrix.of fun κ κ' => if s(κ, κ') = z then (√2)⁻¹ else 0
 
@@ -280,8 +257,6 @@ lemma trace_Amat_mul (z w : Sym2 (Fin r)) (hz : ¬ z.IsDiag) :
 
 end Mat
 
-/-! ### Free orbits -/
-
 section Orbits
 variable {mult : c.Comp → ℕ}
 
@@ -320,9 +295,6 @@ lemma periodic_sum_zero {q : ℕ} [Fact q.Prime] (g : ZMod q → ℝ) (c0 : ZMod
   rw [hs] at hsum
   exact (mul_eq_zero.1 hsum).resolve_left hq
 
-/-- A full-support vector is fixed by no non-trivial translation: on the component with the single
-non-trivial prime `j` and the line `ℓ = e_{i₀}` (`a j i₀ ≠ 0`), `v` would be periodic in the sum-zero
-variable `t_j` with a non-zero period. -/
 lemma fixed_full (v : c.V mult) (hv : v ∈ c.full mult) (a : c.Grp)
     (h : ∀ x, (v : c.E mult) ((c.perm mult a).symm x) = (v : c.E mult) x) : a = 0 := by
   by_contra ha

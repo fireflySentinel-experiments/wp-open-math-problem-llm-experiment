@@ -1,13 +1,9 @@
-import SpherePack.PrimesX6Aux7
-import Mathlib.NumberTheory.Chebyshev
+module
 
-/-!
-# Parameter facts from `Good` (Lemma 7.1, (7.2))
+public import SpherePack.PrimesX6Aux7
+public import Mathlib.NumberTheory.Chebyshev
 
-* `log D_m ≤ 6 m` (Chebyshev);
-* the window `L = (2/3) H + (1/3) log H + log log H + O(1)`;
-* the counts `T - 11D ≤ n D` and `n (D - E/2) ≤ T - 10 D`.
--/
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -15,7 +11,6 @@ namespace SpherePack
 namespace X
 namespace PrimesX6Aux
 
-/-- `log D_m ≤ 6 m` -/
 lemma log_lcmUpTo_le (m : ℕ) : Real.log (lcmUpTo m) ≤ 6 * m := by
   have e : (lcmUpTo m : ℝ) = (Nat.lcmUpto m : ℝ) := rfl
   rw [e, ← Chebyshev.psi_eq_log_lcmUpto]
@@ -45,7 +40,6 @@ lemma lcmUpTo_pos (m : ℕ) : 0 < lcmUpTo m := Nat.lcmUpto_pos m
 namespace PXc
 variable {Pm : PX}
 
-/-- basic facts extracted from `Good` -/
 structure GoodFacts (Pm : PX) (d : ℕ) : Prop where
   hT : Pm.T = Real.log d
   hCX : 1 ≤ Pm.CX
@@ -64,7 +58,6 @@ lemma goodFacts {d : ℕ} (hg : Pm.Good d) : GoodFacts Pm d := by
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, -⟩ := hg
   exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩
 
-/-- `log M = ∑ k_j L_j` -/
 lemma log_M (Pm : PX) : Real.log Pm.c.M = ∑ j, (Pm.c.k j : ℝ) * Pm.Lj j := by
   unfold Config.M PX.Lj
   push_cast
@@ -74,7 +67,6 @@ lemma log_M (Pm : PX) : Real.log Pm.c.M = ∑ j, (Pm.c.k j : ℝ) * Pm.Lj j := b
   apply sum_congr rfl; intro j _
   rw [Real.log_pow]
 
-/-- `k_j L_j ≤ D` and `D - D_h L_j ≤ k_j L_j` -/
 lemma kL_bounds (Pm : PX) {d : ℕ} (hg : GoodFacts Pm d) (j : Fin Pm.c.n) (hLj : 0 < Pm.Lj j)
     (hD : 0 ≤ Pm.D) :
     (Pm.c.k j : ℝ) * Pm.Lj j ≤ Pm.D ∧ Pm.D - Pm.Dh * Pm.Lj j ≤ (Pm.c.k j : ℝ) * Pm.Lj j := by
@@ -110,21 +102,20 @@ lemma xstar_bounds : 0.4 ≤ xstar ∧ xstar ≤ 1 := by
   have hpi2 := Real.pi_lt_d2
   constructor
   · by_contra h
-    push_neg at h
+    push Not at h
     have : xstar ^ 3 < 0.4 ^ 3 := by
       apply pow_lt_pow_left₀ h hp.le (by norm_num)
     rw [h3] at this; nlinarith
   · by_contra h
-    push_neg at h
+    push Not at h
     have : 1 ^ 3 < xstar ^ 3 := pow_lt_pow_left₀ h (by norm_num) (by norm_num)
     rw [h3] at this; nlinarith
 
 namespace PXc
 variable {Pm : PX}
 
-/-- the window for `L` -/
 lemma L_window {d : ℕ} (hg : GoodFacts Pm d) (CXmax : ℝ) (hCX : Pm.CX ≤ CXmax)
-    (hT0 : 1 < Pm.T) (hH0 : 1 < Pm.H) (hw1 : Pm.w ≤ 1) (hw0 : 0 < Pm.w) :
+    (hT0 : 1 < Pm.T) (hH0 : 1 < Pm.H) (hw1 : Pm.w ≤ 1) (_hw0 : 0 < Pm.w) :
     (2 / 3) * Pm.H + Real.log Pm.H / 3 + Real.log (Real.log Pm.H) - 1 ≤ Pm.L ∧
     Pm.L ≤ (2 / 3) * Pm.H + Real.log Pm.H / 3 + Real.log (Real.log Pm.H) +
       (Real.log CXmax + Real.log 16) := by
@@ -151,7 +142,6 @@ lemma L_window {d : ℕ} (hg : GoodFacts Pm d) (CXmax : ℝ) (hCX : Pm.CX ≤ CX
   have hlCX1 : Real.log Pm.CX ≤ Real.log CXmax := Real.log_le_log hCX0 hCX
   constructor <;> linarith
 
-/-- `T/L = x_*³ K³` and `T/D = x_*³ K²` -/
 lemma T_div (hT : 0 < Pm.T) (hL : 0 < Pm.L) :
     Pm.T / Pm.D = xstar ^ 3 * Pm.K ^ 2 := by
   have hx := xstar_pos
@@ -163,7 +153,6 @@ lemma T_div (hT : 0 < Pm.T) (hL : 0 < Pm.L) :
   have : Pm.T = Pm.B0 ^ 3 * Pm.L := by rw [hB]; field_simp
   rw [this]; field_simp
 
-/-- `K` in terms of `e^{H/3}` -/
 lemma K_bounds (hT : 1 < Pm.T) (hTH : Pm.T = Real.exp Pm.H) (hL1 : 1 ≤ Pm.L) (hLH : Pm.L ≤ Pm.H) :
     Real.exp (Pm.H / 3) / Pm.H ≤ Pm.K ∧ Pm.K ≤ 2.5 * Real.exp (Pm.H / 3) := by
   have hx := xstar_bounds
@@ -192,7 +181,6 @@ lemma K_bounds (hT : 1 < Pm.T) (hTH : Pm.T = Real.exp Pm.H) (hL1 : 1 ≤ Pm.L) (
       _ ≤ 2.5 * Real.exp (Pm.H / 3) * (1 * 0.4) := by nlinarith
       _ ≤ 2.5 * Real.exp (Pm.H / 3) * (Pm.L ^ ((1 : ℝ) / 3) * xstar) := by gcongr; exact hx.1
 
-/-- `D_h ≤ e^{0.06 L}`, `E ≤ 2 e^{0.06 L}(L+1)` -/
 lemma E_bounds (hL : 0 ≤ Pm.L) (hw1 : Pm.w ≤ 1) (hw0 : 0 ≤ Pm.w) :
     0 ≤ Pm.E ∧ Pm.E ≤ 2 * Real.exp (0.06 * Pm.L) * (Pm.L + 1) := by
   have hDh : (Pm.Dh : ℝ) ≤ Real.exp (0.06 * Pm.L) := by
@@ -208,9 +196,8 @@ lemma E_bounds (hL : 0 ≤ Pm.L) (hw1 : Pm.w ≤ 1) (hw0 : 0 ≤ Pm.w) :
   · positivity
   · calc 2 * (Pm.Dh : ℝ) * (Pm.L + Pm.w) ≤ 2 * Real.exp (0.06 * Pm.L) * (Pm.L + 1) := by gcongr
 
-/-- the counts for `n` -/
 lemma n_bounds {d : ℕ} (hg : GoodFacts Pm d) (hD : 0 < Pm.D) (hLpos : 0 < Pm.L)
-    (hE : Pm.E ≤ Pm.D) (hw1 : Pm.w ≤ 1) (hw0 : 0 < Pm.w) :
+    (_hE : Pm.E ≤ Pm.D) (_hw1 : Pm.w ≤ 1) (_hw0 : 0 < Pm.w) :
     Pm.T / Pm.D - 11 ≤ Pm.c.n ∧ (Pm.c.n : ℝ) * (Pm.D - Pm.E / 2) ≤ Pm.T - 10 * Pm.D := by
   have hLj : ∀ j, 0 < Pm.Lj j := fun j => by linarith [(hg.hp j).2.2.1]
   constructor

@@ -1,13 +1,11 @@
-import SpherePack.DigitAuxCarry
-import SpherePack.DigitSum
+module
 
-/-!
-# Digit sums: σ(u) ≡ u mod (p-1), agreement with Nat.digits, and σ(w) ≥ s(p-1) for (p^s-1) | w
--/
+public import SpherePack.DigitAuxCarry
+public import SpherePack.DigitSum
+
+@[expose] public section
 
 open Finset
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack
@@ -32,6 +30,7 @@ lemma sigma_eq_dsum {p : ℕ} (hp : 2 ≤ p) (k u : ℕ) (hu : u < p ^ k) :
 
 variable {p k : ℕ} [hp : Fact p.Prime] [hk1 : Fact (1 < p ^ k)]
 
+omit hk1 in
 lemma dsum_modEq (u : ℕ) (hu : u < p ^ k) :
     ((p - 1 : ℕ) : ℤ) ∣ (u : ℤ) - (dsum p k u : ℤ) := by
   have hu' : (u : ℤ) = ∑ j ∈ range k, (dg p u j : ℤ) * (p : ℤ) ^ j := by
@@ -48,8 +47,9 @@ lemma dsum_modEq (u : ℕ) (hu : u < p ^ k) :
 lemma dsum_pow_sub_one (s : ℕ) : dsum p s (p ^ s - 1) = s * (p - 1) := by
   have h := geom_digits (p := p) hp.out.one_lt.le s
   rw [← h, dsum_of_sum hp.out.pos s (fun _ => p - 1) (fun _ _ => by have := hp.out.one_lt; omega)]
-  simp [mul_comm]
+  simp
 
+omit hp hk1 in
 lemma dsum_pos (w : ℕ) (hw1 : 1 ≤ w) (hw : w < p ^ k) : 1 ≤ dsum p k w := by
   by_contra h
   have h0 : dsum p k w = 0 := by omega
@@ -61,12 +61,11 @@ lemma dsum_pos (w : ℕ) (hw1 : 1 ≤ w) (hw : w < p ^ k) : 1 ≤ dsum p k w := 
   rw [Finset.sum_congr rfl (fun j hj => by rw [hall j hj, zero_mul])] at this
   simp at this; omega
 
-/-- σ(w) ≥ s (p - 1) whenever (p^s - 1) ∣ w, w ∈ [1, P-1], s ∣ k -/
 lemma dsum_ge_of_dvd (s : ℕ) (hs : 1 ≤ s) (w : ℕ) (hw : w ∈ Icc 1 (p ^ k - 1))
     (hdvd : (p ^ s - 1) ∣ w) : s * (p - 1) ≤ dsum p k w := by
   rw [Finset.mem_Icc] at hw
   have hP := one_le_P p k
-  haveI : Fact (1 < p ^ s) := ⟨Nat.one_lt_pow (by omega) hp.out.one_lt⟩
+  have : Fact (1 < p ^ s) := ⟨Nat.one_lt_pow (by omega) hp.out.one_lt⟩
   let g : ℕ → Fin s := fun i => ⟨i % s, Nat.mod_lt _ (by omega)⟩
   let D : Fin s → ℕ := fun j => ∑ i ∈ (range k).filter (fun i => g i = j), dg p w i
   have hSv : Sv D = dsum p k w := by
@@ -79,7 +78,7 @@ lemma dsum_ge_of_dvd (s : ℕ) (hs : 1 ≤ s) (w : ℕ) (hw : w ∈ Icc 1 (p ^ k
     rw [hSv] at this
     have := dsum_pos (p := p) (k := k) w hw.1 (by omega); omega
   obtain ⟨γ, N, _, h2, _⟩ := carry (p := p) (k := s) _ D rfl hD
-  -- the value of D is ≡ w
+
   have hWD : ((p ^ s - 1 : ℕ) : ℤ) ∣ (Wv p D : ℤ) - (w : ℤ) := by
     have e1 : (Wv p D : ℤ) = ∑ i ∈ range k, (dg p w i : ℤ) * (p : ℤ) ^ ((g i : Fin s) : ℕ) := by
       unfold Wv

@@ -1,18 +1,14 @@
-import SpherePack.AsyAux
+module
 
-/-!
-# Real-variable estimates for the proof of Lemma 8.2 and for (2.2)
+public import SpherePack.AsyAux
 
-Lipschitz bound for x log(1/x) on {0} ∪ [1/D, 1], the comparison of d phi(d_S/d) with the weighted sum
-of the prefix entropies, the Stirling part of one term, and the count over the proper supports.
--/
+@[expose] public section
 
 open Real
 noncomputable section
 namespace SpherePack
 namespace AsyAux
 
-/-- x lies in {0} ∪ [1/D, 1] -/
 def Zd (D x : ℝ) : Prop := 0 ≤ x ∧ x ≤ 1 ∧ (x = 0 ∨ 1 / D ≤ x)
 
 lemma negMulLog_sub_le_of_le (D a b : ℝ) (hD : 1 ≤ D) (ha : 1 / D ≤ a) (hab : a ≤ b)
@@ -75,7 +71,7 @@ lemma negMulLog_lip (D a b : ℝ) (hD : 1 ≤ D) (ha : Zd D a) (hb : Zd D b) :
 
 lemma entropy_cmp {ι : Type*} (s : Finset ι) (w y : ι → ℝ) (w0 y0 ν μ D : ℝ) (hD : 1 ≤ D)
     (hw : ∀ a ∈ s, 0 ≤ w a) (hw0 : 0 ≤ w0)
-    (hy : ∀ a ∈ s, w a = 0 ∨ Zd D (y a)) (hy0 : Zd D y0) (hν : Zd D ν) (hμ : Zd D μ)
+    (hy : ∀ a ∈ s, w a = 0 ∨ Zd D (y a)) (hy0 : Zd D y0) (_hν : Zd D ν) (hμ : Zd D μ)
     (hμW : μ * (∑ a ∈ s, w a + w0) = ∑ a ∈ s, w a * y a + w0 * y0) :
     (∑ a ∈ s, w a + w0) * negMulLog μ - (∑ a ∈ s, w a * negMulLog (y a) + w0 * negMulLog y0) ≤
       2 * (log D + 1) * (∑ a ∈ s, w a * |y a - ν| + w0 * |y0 - ν|) := by
@@ -123,7 +119,6 @@ lemma entropy_cmp {ι : Type*} (s : Finset ι) (w y : ι → ℝ) (w0 y0 ν μ D
   have hW' := mul_le_mul_of_nonneg_left hW hΛ
   nlinarith
 
-/-- the Stirling part of one term -/
 lemma vball_part (J D : ℕ) (hJ : 2 ≤ J) (hJD : J ≤ D) :
     log (vball J) - (J / D : ℝ) * log (D * vball D) - (J : ℝ) * log ((D : ℝ) / J) / 2 ≤
       5 / 2 * log D + 2 := by
@@ -160,7 +155,6 @@ lemma vball_part (J D : ℕ) (hJ : 2 ≤ J) (hJD : J ≤ D) :
   rw [hBlog, h5]
   nlinarith
 
-/-- one term as an exponential -/
 lemma term_le_exp (J D : ℕ) (hD : 0 < D) (Sg e : ℝ)
     (h : log (vball J) - (J / D : ℝ) * log (D * vball D) - Sg / 2 ≤ e) :
     vball J / (((D : ℝ) * vball D) ^ ((J : ℝ) / D) * Real.exp (Sg / 2)) ≤ Real.exp e := by
@@ -171,7 +165,6 @@ lemma term_le_exp (J D : ℕ) (hD : 0 < D) (Sg e : ℝ)
   have : log (D * vball D) * (J / D) = (J / D : ℝ) * log (D * vball D) := mul_comm _ _
   linarith
 
-/-- the count over the proper supports -/
 lemma sum_filter_exp_le {α : Type*} [Fintype α] [DecidableEq α] (β : ℝ) (q : Finset α → ℝ)
     (hq : ∀ S : Finset α, S.Nonempty → S ≠ Finset.univ → min (S.card : ℝ) (Sᶜ.card : ℝ) ≤ q S)
     (hβ : 0 ≤ β) (hN : (Fintype.card α : ℝ) * Real.exp (-β) ≤ 1) :
@@ -242,8 +235,7 @@ lemma sum_filter_exp_le {α : Type*} [Fintype α] [DecidableEq α] (β : ℝ) (q
     _ ≤ 2 * (2 * N * y) := by linarith
     _ = 4 * N * y := by ring
 
-
-lemma zd_of_nat (x C D : ℕ) (hxC : x ≤ C) (hCD : C ≤ D) (hD : 1 ≤ D) :
+lemma zd_of_nat (x C D : ℕ) (hxC : x ≤ C) (hCD : C ≤ D) (_hD : 1 ≤ D) :
     Zd (D : ℝ) ((x : ℝ) / C) := by
   rcases Nat.eq_zero_or_pos C with hC | hC
   · have hx : x = 0 := by omega
@@ -292,86 +284,6 @@ lemma cmp_q (x C X C' : ℝ) (hx0 : 0 ≤ x) (hxX : x ≤ X) (hcomp : C - x ≤ 
     apply le_min
     · rw [abs_le]; constructor <;> nlinarith
     · rw [abs_le]; constructor <;> nlinarith
-
-lemma numeric (c₀ T Q U L n Rn K : ℝ) (hc₀ : 0 < c₀) (hT : 6 + 432 / c₀ ≤ T) (hQ : T ^ 4 ≤ Q)
-    (hU1 : 1 ≤ U) (hU : U ≤ T ^ 8 + 1) (hn : n ≤ T) (hn0 : 0 ≤ n) (hL : 1 ≤ L) (hRn0 : 0 ≤ Rn)
-    (hRn : Q ^ 10 ≤ (Rn + 1) * (3 * U)) (hK : K ≤ U * (4 * n * Q + U)) :
-    (5 / 2 * T + 2) + (T + 1) * K + (3 * T + 4) ≤ c₀ * L * Q⁻¹ * Rn / 2 := by
-  have hT6 : 6 ≤ T := by have : 0 < 432 / c₀ := by positivity
-                         linarith
-  have hT1 : 1 ≤ T := by linarith
-  have hT0 : 0 < T := by linarith
-  have hcT : 432 + 6 * c₀ ≤ c₀ * T := by
-    have := mul_le_mul_of_nonneg_left hT hc₀.le
-    have e : c₀ * (6 + 432 / c₀) = 6 * c₀ + 432 := by
-      rw [mul_add, mul_div_cancel₀ _ hc₀.ne']; ring
-    linarith
-  have hQ1 : 1 ≤ Q := le_trans (one_le_pow₀ hT1) hQ
-  have hQ0 : 0 < Q := by linarith
-  have h8 : 1 ≤ T ^ 8 := one_le_pow₀ hT1
-  have hT8 : T ≤ T ^ 8 := le_self_pow₀ hT1 (by norm_num)
-  have hU2 : U ≤ 2 * T ^ 8 := by linarith
-  have hU0 : 0 ≤ U := by linarith
-  -- K
-  have hK1 : 4 * n * Q + U ≤ 6 * T ^ 8 * Q := by
-    have a1 : n * Q ≤ T * Q := mul_le_mul_of_nonneg_right hn hQ0.le
-    have a2 : T * Q ≤ T ^ 8 * Q := mul_le_mul_of_nonneg_right hT8 hQ0.le
-    have a3 : T ^ 8 ≤ T ^ 8 * Q := le_mul_of_one_le_right (by linarith) hQ1
-    nlinarith
-  have hK2 : U * (4 * n * Q + U) ≤ 2 * T ^ 8 * (6 * T ^ 8 * Q) :=
-    mul_le_mul hU2 hK1 (by positivity) (by positivity)
-  have hK' : K ≤ 12 * T ^ 16 * Q := by
-    have e : 2 * T ^ 8 * (6 * T ^ 8 * Q) = 12 * T ^ 16 * Q := by ring
-    linarith
-  -- left side
-  have hT17 : T ≤ T ^ 17 := le_self_pow₀ hT1 (by norm_num)
-  have hT17Q : T ^ 17 ≤ T ^ 17 * Q := le_mul_of_one_le_right (by positivity) hQ1
-  have hTK : (T + 1) * K ≤ (T + 1) * (12 * T ^ 16 * Q) := mul_le_mul_of_nonneg_left hK' (by linarith)
-  have hTK2 : (T + 1) * (12 * T ^ 16 * Q) ≤ 2 * T * (12 * T ^ 16 * Q) :=
-    mul_le_mul_of_nonneg_right (by linarith) (by positivity)
-  have e17 : 2 * T * (12 * T ^ 16 * Q) = 24 * (T ^ 17 * Q) := by ring
-  have hLHS : (5 / 2 * T + 2) + (T + 1) * K + (3 * T + 4) ≤ 36 * (T ^ 17 * Q) := by
-    nlinarith
-  -- right side
-  have hRn6 : Q ^ 10 ≤ (Rn + 1) * (6 * T ^ 8) :=
-    le_trans hRn (mul_le_mul_of_nonneg_left (by linarith) (by linarith))
-  have hQ8 : T ^ 32 ≤ Q ^ 8 := by
-    calc T ^ 32 = (T ^ 4) ^ 8 := by ring
-      _ ≤ Q ^ 8 := pow_le_pow_left₀ (by positivity) hQ 8
-  have hQ2 : 1 ≤ Q ^ 2 := one_le_pow₀ hQ1
-  have hT31 : T ^ 25 ≤ T ^ 31 := pow_le_pow_right₀ hT1 (by norm_num)
-  have hT31' : T ^ 8 ≤ T ^ 31 := pow_le_pow_right₀ hT1 (by norm_num)
-  have hA : (432 + 6 * c₀) * (T ^ 31 * Q ^ 2) ≤ c₀ * T * (T ^ 31 * Q ^ 2) :=
-    mul_le_mul_of_nonneg_right hcT (by positivity)
-  have hB : 432 * (T ^ 25 * Q ^ 2) ≤ 432 * (T ^ 31 * Q ^ 2) :=
-    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hT31 (by positivity)) (by norm_num)
-  have hB' : 6 * c₀ * T ^ 8 ≤ 6 * c₀ * (T ^ 31 * Q ^ 2) :=
-    mul_le_mul_of_nonneg_left (le_trans hT31' (le_mul_of_one_le_right (by positivity) hQ2))
-      (by positivity)
-  have hC : c₀ * (T ^ 32 * Q ^ 2) ≤ c₀ * Q ^ 10 := by
-    apply mul_le_mul_of_nonneg_left _ hc₀.le
-    calc T ^ 32 * Q ^ 2 ≤ Q ^ 8 * Q ^ 2 := mul_le_mul_of_nonneg_right hQ8 (by positivity)
-      _ = Q ^ 10 := by ring
-  have hD : c₀ * Q ^ 10 ≤ c₀ * ((Rn + 1) * (6 * T ^ 8)) := mul_le_mul_of_nonneg_left hRn6 hc₀.le
-  have hR : 432 * T ^ 25 * Q ^ 2 ≤ c₀ * Rn * (6 * T ^ 8) := by
-    have e1 : c₀ * T * (T ^ 31 * Q ^ 2) = c₀ * (T ^ 32 * Q ^ 2) := by ring
-    have e2 : c₀ * ((Rn + 1) * (6 * T ^ 8)) = c₀ * Rn * (6 * T ^ 8) + 6 * c₀ * T ^ 8 := by ring
-    nlinarith
-  have hR' : 72 * T ^ 17 * Q ^ 2 ≤ c₀ * Rn := by
-    have hpos : 0 < 6 * T ^ 8 := by positivity
-    have e : 432 * T ^ 25 * Q ^ 2 = (72 * T ^ 17 * Q ^ 2) * (6 * T ^ 8) := by ring
-    rw [e] at hR
-    exact le_of_mul_le_mul_right hR hpos
-  have hRHS : 36 * (T ^ 17 * Q) ≤ c₀ * Q⁻¹ * Rn / 2 := by
-    have e : c₀ * Q⁻¹ * Rn / 2 = c₀ * Rn / (2 * Q) := by field_simp
-    rw [e, le_div_iff₀ (by positivity)]
-    nlinarith
-  have hLR : c₀ * Q⁻¹ * Rn / 2 ≤ c₀ * L * Q⁻¹ * Rn / 2 := by
-    have h0 : 0 ≤ c₀ * Q⁻¹ * Rn := by positivity
-    have e : c₀ * L * Q⁻¹ * Rn / 2 = L * (c₀ * Q⁻¹ * Rn) / 2 := by ring
-    rw [e]
-    nlinarith
-  linarith
 
 end AsyAux
 end SpherePack

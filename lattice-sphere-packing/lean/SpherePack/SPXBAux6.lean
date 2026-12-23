@@ -1,8 +1,8 @@
-import SpherePack.SPXBAux5
+module
 
-/-!
-# Indices in the `J_*`-part: `[RJ : PJ] = [B^k : J_*]^{nG}` and `[PJ : KJ] = p^{s v}`
--/
+public import SpherePack.SPXBAux5
+
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -19,12 +19,11 @@ lemma covol_RJ (𝓛 : Finset (Line p k)) :
     haveI := (B.RJ_lat 𝓛).1; haveI := (B.RJ_lat 𝓛).2
     haveI := (Rc_lat (p := p) (k := k) 𝓛).1; haveI := (Rc_lat (p := p) (k := k) 𝓛).2
     ZLattice.covolume (B.RJ 𝓛) = ZLattice.covolume (Rc 𝓛) ^ (B.nG * k) := by
-  haveI := (B.RJ_lat 𝓛).1; haveI := (B.RJ_lat 𝓛).2
-  haveI := (Rc_lat (p := p) (k := k) 𝓛).1; haveI := (Rc_lat (p := p) (k := k) 𝓛).2
+  have := (B.RJ_lat 𝓛).1; have := (B.RJ_lat 𝓛).2
+  have := (Rc_lat (p := p) (k := k) 𝓛).1; have := (Rc_lat (p := p) (k := k) 𝓛).2
   rw [covol_prod_const (Rc 𝓛) (B.RJ 𝓛) (fun f => Iff.rfl)]
   simp [Fintype.card_prod, Fintype.card_fin]
 
-/-- integer group values -/
 def bZ (f : B.YJ Finset.univ → ℝ) (j : Fin B.nG) (i : Fin k) (z : Fld p k) : ℤ :=
   ⌊B.bOf Finset.univ f j i z⌋
 
@@ -50,7 +49,6 @@ lemma bZ_mem_Bk (f : B.YJ Finset.univ → ℝ) (hf : f ∈ B.RJ Finset.univ) (j 
   simp only [← B.bZ_eq f hf] at h
   exact_mod_cast h
 
-/-- Y-coordinates of group data -/
 def yOf (b : Fin B.nG → Fin k → Fld p k → ℤ) : B.YJ Finset.univ → ℝ :=
   fun x => cY Finset.univ (fun y => (b x.1.1 x.1.2 (B.e y) : ℝ)) x.2
 
@@ -72,7 +70,6 @@ lemma yOf_mem (b : Fin B.nG → Fin k → Fld p k → ℤ) (hb : ∀ j, b j ∈ 
   simp only [bOf, LinearEquiv.symm_apply_apply] at this
   exact ⟨_, this⟩
 
-/-- the group values modulo `J_*` -/
 def Φq : (B.RJ Finset.univ).toAddSubgroup →+ (Fin B.nG → (Bk p k ⧸ B.D.J.addSubgroupOf (Bk p k))) where
   toFun f := fun j => QuotientAddGroup.mk ⟨B.bZ f.1 j, B.bZ_mem_Bk f.1 f.2 j⟩
   map_zero' := by
@@ -124,8 +121,6 @@ theorem relIndex_PJ :
     Nat.card_eq_fintype_card (α := Fin B.nG), Fintype.card_fin]
   rfl
 
-/-! ### The kernel of `ψ` -/
-
 lemma bZ_PJ (f : B.YJ Finset.univ → ℝ) (hf : f ∈ B.PJ Finset.univ) (j : Fin B.nG) :
     B.bZ f j ∈ B.D.J := by
   obtain ⟨_, b, hb, hbf⟩ := hf
@@ -173,7 +168,7 @@ lemma Ψq_surj : Function.Surjective B.Ψq := by
     simp only [ψt, hbψ, T]
     have hex : ∃ m'', B.oj m'' = B.oj m' ∧ B.og m'' = B.og m' ∧ B.oi m'' = B.oi m' :=
       ⟨m', rfl, rfl, rfl⟩
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     have hs := hex.choose_spec
     rw [B.o_inj _ _ hs.1 hs.2.1 hs.2.2]
   have hmem : B.yOf b ∈ B.PJ Finset.univ :=

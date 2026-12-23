@@ -1,13 +1,10 @@
-import SpherePack.PrimesXAuxFacts
-import SpherePack.PrimesXAuxPrime
-import SpherePack.PrimesXAuxGreedy
+module
 
-/-!
-# Existence of good parameters (Lemma 7.1, (7.1), and the decomposition of the proof of Lemma 8.2)
+public import SpherePack.PrimesXAuxFacts
+public import SpherePack.PrimesXAuxPrime
+public import SpherePack.PrimesXAuxGreedy
 
-The primes of a window `[L, L + w]` in `[X, 16X]`, sorted, the longest prefix with
-`∑ k_j L_j ≤ T - 10 D`, and the greedy decomposition of `d`.
--/
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -15,7 +12,6 @@ namespace SpherePack
 namespace X
 namespace PrimesXAux
 
-/-- the empty configuration -/
 def c0 : Config where
   n := 0
   p := fun j => j.elim0
@@ -25,18 +21,16 @@ def c0 : Config where
   k := fun j => j.elim0
   one_le_k := fun j => j.elim0
 
-/-- the configuration of the first `n` primes of an injective enumeration -/
 def cfg (m : ℕ) (e : Fin m → ℕ) (he : Function.Injective e) (hp : ∀ i, (e i).Prime)
     (hodd : ∀ i, e i ≠ 2) (κ : Fin m → ℕ) (hκ : ∀ i, 1 ≤ κ i) (n : ℕ) (hn : n ≤ m) : Config where
   n := n
   p := fun j => e (Fin.castLE hn j)
-  prime := fun j => hp _
-  odd := fun j => hodd _
+  prime := fun _j => hp _
+  odd := fun _j => hodd _
   inj := fun _ _ h => Fin.castLE_injective hn (he h)
   k := fun j => κ (Fin.castLE hn j)
-  one_le_k := fun j => hκ _
+  one_le_k := fun _j => hκ _
 
-/-- the layers do not depend on the decomposition fields -/
 lemma layer_with (Pm : PX) (R : ℕ → ℕ) (R0 Rm1 : ℕ) :
     (⟨Pm.c, Pm.T, Pm.L, Pm.eps, Pm.CX, R, R0, Rm1⟩ : PX).layer = Pm.layer := by
   funext l
@@ -86,7 +80,7 @@ theorem exists_good (eps : ℝ) (he0 : 0 < eps) (he1 : eps ≤ 1 / 16) :
     have : Real.exp 0 < Real.exp H₁ := Real.exp_lt_exp.mpr (by rw [hH₁]; linarith [le_max_right H₀ 10])
     rw [Real.exp_zero] at this; linarith
   have hHB := hH₀ (Real.log T) (le_trans (le_max_left _ _) hHge)
-  -- the preliminary parameters
+
   set Xw0 : ℝ := 1 * T ^ ((2 : ℝ) / 3) * (Real.log T) ^ ((1 : ℝ) / 3) * Real.log (Real.log T) with hXw0
   set Pre : PX := ⟨c0, T, Real.log Xw0, eps, 1, fun _ => 0, 0, 0⟩ with hPre
   have hPreX : Pre.Xw = Xw0 := rfl
@@ -102,7 +96,7 @@ theorem exists_good (eps : ℝ) (he0 : 0 < eps) (he1 : eps ≤ 1 / 16) :
         show Real.log Xw0 ≤ Real.log 16 + Real.log Pre.Xw
         rw [hPreX]; have := Real.log_nonneg (show (1 : ℝ) ≤ 16 by norm_num); linarith
       H := hHB }
-  -- the window
+
   obtain ⟨L, Q, hL1, hL2, hQ, hQsum⟩ := prime_window Pre.Xw Pre.w hB0.Xw_big hB0.w0
   set Pm₀ : PX := ⟨c0, T, L, eps, 1, fun _ => 0, 0, 0⟩ with hPm₀
   have hB : Base Pm₀ 1 eps 0 0 :=
@@ -116,7 +110,7 @@ theorem exists_good (eps : ℝ) (he0 : 0 < eps) (he1 : eps ≤ 1 / 16) :
       H := hHB }
   have hXeq : Pm₀.Xw = Pre.Xw := rfl
   have hweq : Pm₀.w = Pre.w := rfl
-  -- enumeration of the window
+
   set m := Q.card with hm
   set e : Fin m → ℕ := fun i => Q.orderEmbOfFin rfl i with he
   have he_mem : ∀ i, e i ∈ Q := fun i => Q.orderEmbOfFin_mem rfl i
@@ -135,10 +129,10 @@ theorem exists_good (eps : ℝ) (he0 : 0 < eps) (he1 : eps ≤ 1 / 16) :
       (κ i : ℝ) * Real.log (e i) ≤ Pm₀.D :=
     fun i => hB.kgen (Real.log (e i)) (heQ i).2.2.2.1 (heQ i).2.2.2.2
   set D := Pm₀.D with hD
-  have hD0 : 0 < D := by rw [hD, hB.D_eq]; have := hB.K_pos; have := hB.L0; positivity
+  have hD0 : 0 < D := by rw [hD, Base.D_eq (Pm := Pm₀)]; have := hB.K_pos; have := hB.L0; positivity
   have hE := hB.E_le
   have hTD := hB.T_ge_D
-  -- the partial sums
+
   set g : ℕ → ℝ := fun i => if h : i < m then (κ ⟨i, h⟩ : ℝ) * Real.log (e ⟨i, h⟩) else 0 with hg
   have hgle : ∀ i, g i ≤ D := by
     intro i; simp only [hg]; split_ifs with h
@@ -148,14 +142,14 @@ theorem exists_good (eps : ℝ) (he0 : 0 < eps) (he1 : eps ≤ 1 / 16) :
     rw [← Fin.sum_univ_eq_sum_range]
     apply sum_congr rfl
     intro i _
-    simp only [hg, dif_pos i.2]
+    simp only [hg, dite_eq_left i.2]
   have hSm : T - 10 * D < ∑ i ∈ range m, g i := by
     rw [hgsum]
     have hlow : (m : ℝ) * (D - Pm₀.E / 2) ≤ ∑ i : Fin m, (κ i : ℝ) * Real.log (e i) := by
       have := sum_le_sum (fun i (_ : i ∈ (univ : Finset (Fin m))) => (hκ i).2.1)
       rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul] at this
       exact this
-    -- `m ℓ₁ ≥ ∑ log q`
+
     set ℓ₁ := Real.log (16 * Pm₀.Xw) with hℓ₁
     have hX0 := hB.Xw_pos
     have hlq : ∑ q ∈ Q, Real.log q ≤ m * ℓ₁ := by
@@ -185,7 +179,7 @@ theorem exists_good (eps : ℝ) (he0 : 0 < eps) (he1 : eps ≤ 1 / 16) :
       exact lt_of_mul_lt_mul_right h1 hNl.le
     have hm0 : (0 : ℝ) ≤ m := by positivity
     nlinarith
-  -- the prefix
+
   have hm1 : 1 ≤ m := by
     by_contra h0
     push Not at h0
@@ -213,7 +207,7 @@ theorem exists_good (eps : ℝ) (he0 : 0 < eps) (he1 : eps ≤ 1 / 16) :
     rw [sum_range_succ] at hnS
     have := hgle n
     linarith
-  -- the configuration
+
   have hnm' : n ≤ m := by omega
   have hprime : ∀ i, (e i).Prime := fun i => (heQ i).1
   set c := cfg m e he_inj hprime hodd κ (fun i => (hκ i).1) n hnm' with hc
@@ -224,7 +218,7 @@ theorem exists_good (eps : ℝ) (he0 : 0 < eps) (he1 : eps ≤ 1 / 16) :
     apply sum_congr rfl
     intro j _
     have hj : j.val < m := lt_of_lt_of_le j.2 hnm'
-    simp only [hg, dif_pos hj]
+    simp only [hg, dite_eq_left hj]
     rfl
   have hInp : Inp Pm₁ 1 eps 0 0 :=
     { T1 := hT1, CX1 := le_rfl, CX2 := le_rfl, e0 := he0, eps0 := le_rfl, eps1 := he1,
@@ -234,10 +228,10 @@ theorem exists_good (eps : ℝ) (he0 : 0 < eps) (he1 : eps ≤ 1 / 16) :
       sum1 := by rw [hsumc]; exact hS1
       sum2 := by rw [hsumc]; exact hS2 }
   have hU := hInp.regU
-  -- the greedy decomposition
+
   set U := Pm₁.U with hUdef
   set C : ℕ → ℕ := fun b => if h : b ≤ n then Pm₁.Cb b h else 1 with hC
-  have hCb : ∀ b (h : b ≤ n), C b = Pm₁.Cb b h := fun b h => by simp only [hC, dif_pos h]
+  have hCb : ∀ b (h : b ≤ n), C b = Pm₁.Cb b h := fun b h => by simp only [hC, dite_eq_left h]
   have hU1 : 1 ≤ U := hU.U1
   have hCpos : ∀ b, 1 ≤ b → b ≤ n → 0 < C b := by
     intro b _ hb
@@ -247,7 +241,7 @@ theorem exists_good (eps : ℝ) (he0 : 0 < eps) (he1 : eps ≤ 1 / 16) :
     have : (1 : ℝ) ≤ U := by exact_mod_cast hU1
     exact_mod_cast (show (0 : ℝ) < Pm₁.Cb b hb by linarith)
   set Qd := Real.exp Pm₁.D with hQd
-  have hQ1 : 1 ≤ Qd := Real.one_le_exp (by rw [hInp.D_eq]; have := hInp.K_pos; have := hInp.L0; positivity)
+  have hQ1 : 1 ≤ Qd := Real.one_le_exp (by rw [Base.D_eq (Pm := Pm₁)]; have := hInp.K_pos; have := hInp.L0; positivity)
   have hσ : (Pm₁.c.n : ℝ) ^ 2 * Real.exp (-Pm₁.D) ≤ 1 := by
     have h3 := hU.nD
     have hn1R : (1 : ℝ) ≤ Pm₁.c.n := by exact_mod_cast hn1
@@ -297,7 +291,7 @@ theorem exists_good (eps : ℝ) (he0 : 0 < eps) (he1 : eps ≤ 1 / 16) :
   have hCbPm : ∀ b (h : b ≤ n), Pm.Cb b h = Pm₁.Cb b h := fun b h => Cb_with Pm₁ _ _ _ b h
   refine ⟨Pm, rfl, rfl, ?_⟩
   refine ⟨rfl, le_rfl, he0, he1, hn1, hInp.pw, hInp.kf, hInp.sum1, hInp.sum2, ?_, ?_, ?_⟩
-  · -- the decomposition of `d`
+  ·
     have htot := greedy_total C U d n
     show d = (∑ b ∈ (Finset.Icc 1 n).attach, gR C d n b * Pm.Cb b (Finset.mem_Icc.mp b.2).2) +
       grem C d n n / U * U + grem C d n n % U

@@ -1,13 +1,8 @@
-import Mathlib
+module
 
-/-!
-# Abstract analysis for §8 of the paper (Proposition 8.1)
+public import Mathlib
 
-* the piecewise linear `Ψ` and the back recursion `l ξ_l = (l-1) ξ_{l-1} + s_l + λ + ε_l` (8.1), (8.2),
-  under the facts of Lemma 7.3: `ξ_l` decreases on the whole back range, `s_l ≥ 2`,
-  `s_l/5 ≤ l(ξ_{l-1} - ξ_l) ≤ 2 s_l`;
-* the potential bound for `∑ s_l log⁺(1/(θ_l + η))` used in (8.3).
--/
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -15,12 +10,8 @@ namespace SpherePack
 namespace X
 namespace PrimesX6Aux
 
-/-! ### The piecewise linear `Ψ` -/
-
-/-- the linear piece `ψ_s(t) = (s - 1 - λ)(t - s - λ)` -/
 def psiL (lam : ℝ) (s : ℕ) (t : ℝ) : ℝ := ((s : ℝ) - 1 - lam) * (t - s - lam)
 
-/-- `Ψ(t) = ψ_{⌈t/2⌉}(t)` -/
 def Psi (lam t : ℝ) : ℝ := psiL lam ⌈t / 2⌉₊ t
 
 lemma psiL_sub (lam t : ℝ) (s r : ℕ) :
@@ -33,7 +24,6 @@ lemma ceil_half_spec {t : ℝ} (ht : 0 < t) :
   have h2 := Nat.le_ceil (t / 2)
   constructor <;> linarith
 
-/-- every linear piece lies below `Ψ` (convexity) -/
 lemma psiL_le_Psi (lam : ℝ) {t : ℝ} (ht : 0 < t) (r : ℕ) : psiL lam r t ≤ Psi lam t := by
   unfold Psi
   have h := psiL_sub lam t ⌈t / 2⌉₊ r
@@ -49,7 +39,6 @@ lemma psiL_le_Psi (lam : ℝ) {t : ℝ} (ht : 0 < t) (r : ℕ) : psiL lam r t �
       apply mul_nonneg_of_nonpos_of_nonpos <;> linarith
   linarith
 
-/-- `ξ ≤ 3 + λ + Ψ(ξ)/(2-λ)` -/
 lemma le_of_Psi (lam : ℝ) (hlam : lam < 2) {t : ℝ} (ht : 0 < t) :
     t ≤ 3 + lam + Psi lam t / (2 - lam) := by
   have h := psiL_le_Psi lam ht 3
@@ -67,9 +56,6 @@ lemma Psi_le_sq (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam ≤ 1) {t : ℝ} (ht : 2 
   have hs : (2 : ℝ) ≤ (⌈t / 2⌉₊ : ℝ) := by exact_mod_cast hs'
   nlinarith [sq_nonneg (t / 2 - (⌈t / 2⌉₊ : ℝ) + 1 + lam)]
 
-/-! ### The back recursion -/
-
-/-- the back recursion `l ξ_l = (l-1) ξ_{l-1} + s_l + λ + ε_l`, `s_l = ⌈ξ_{l-1}/2⌉`, with the facts of Lemma 7.3 -/
 structure BackHyp (lam : ℝ) (ξ ε : ℕ → ℝ) (s : ℕ → ℕ) (l₀ Nmax : ℕ) : Prop where
   hs : ∀ l, l₀ < l → l ≤ Nmax → s l = ⌈ξ (l - 1) / 2⌉₊
   hrec : ∀ l, l₀ < l → l ≤ Nmax → (l : ℝ) * ξ l = ((l : ℝ) - 1) * ξ (l - 1) + s l + lam + ε l
@@ -121,7 +107,6 @@ lemma s_anti (h : BackHyp lam ξ ε s l₀ Nmax) (l : ℕ) (hl : l₀ < l) (hlN 
   simp only [Nat.add_sub_cancel]
   linarith
 
-/-- (8.2) with the crossing errors: an upper bound for `N Ψ(ξ_N)`. -/
 theorem segment (h : BackHyp lam ξ ε s l₀ Nmax) :
     ∀ N, l₀ ≤ N → N ≤ Nmax →
       (N : ℝ) * Psi lam (ξ N) + 2 * (ξ l₀ / 2 + 1) * ⌈ξ N / 2⌉₊ ≤
@@ -201,9 +186,6 @@ theorem segment (h : BackHyp lam ξ ε s l₀ Nmax) :
 
 end BackHyp
 
-/-! ### The potential for `∑ s_l log⁺(1/(θ_l + η))` (for (8.3)) -/
-
-/-- `log⁺(1/x)` -/
 def logp (x : ℝ) : ℝ := max 0 (-Real.log x)
 
 lemma logp_nonneg (x : ℝ) : 0 ≤ logp x := le_max_left _ _
@@ -213,7 +195,6 @@ lemma logp_anti {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) : logp y ≤ logp x := 
   have := Real.log_le_log hx hxy
   apply max_le_max le_rfl; linarith
 
-/-- `G(θ) = ∫_0^θ log⁺(1/t) dt` -/
 def Gf (θ : ℝ) : ℝ := if θ ≤ 1 then θ - θ * Real.log θ else 1
 
 lemma Gf_nonneg {θ : ℝ} (h : 0 ≤ θ) : 0 ≤ Gf θ := by
@@ -230,7 +211,7 @@ lemma Gf_le_one {θ : ℝ} (h : 0 ≤ θ) : Gf θ ≤ 1 := by
   split_ifs with h1
   · rcases eq_or_lt_of_le h with h0 | h0
     · rw [← h0]; simp
-    · -- θ (1 - log θ) ≤ 1
+    ·
       have := Real.add_one_le_exp (Real.log (1 / θ))
       rw [Real.exp_log (by positivity), Real.log_div one_ne_zero h0.ne', Real.log_one] at this
       have e : θ - θ * Real.log θ = θ * (1 - Real.log θ) := by ring
@@ -247,7 +228,7 @@ lemma Gf_mono {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
   · have : max 0 (-Real.log b) = 0 := by
       apply max_eq_left; have := Real.log_nonneg hb1; linarith
     rw [this, mul_zero, sub_nonneg]
-    -- Gf a ≤ Gf b = 1
+
     have hGb : Gf b = 1 ∨ b = 1 := by
       unfold Gf; split_ifs with h; · right; linarith
       · left; rfl
@@ -256,20 +237,20 @@ lemma Gf_mono {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
     · subst h
       have : Gf 1 = 1 := by unfold Gf; simp
       rw [this]; exact Gf_le_one ha
-  push_neg at hb1
+  push Not at hb1
   have hlb : max 0 (-Real.log b) = -Real.log b := by
     apply max_eq_right
     rcases eq_or_lt_of_le (ha.trans hab) with h0 | h0
     · rw [← h0]; simp
     · have := Real.log_nonpos h0.le hb1.le; linarith
   rw [hlb]
-  have hGb : Gf b = b - b * Real.log b := by unfold Gf; rw [if_pos hb1.le]
-  have hGa : Gf a = a - a * Real.log a := by unfold Gf; rw [if_pos (by linarith)]
+  have hGb : Gf b = b - b * Real.log b := by unfold Gf; rw [ite_eq_left hb1.le]
+  have hGa : Gf a = a - a * Real.log a := by unfold Gf; rw [ite_eq_left (by linarith)]
   rw [hGb, hGa]
   rcases eq_or_lt_of_le ha with h0 | h0
   · rw [← h0] at hab ⊢; simp; linarith
   · have hbpos : 0 < b := by linarith
-    -- (b - a) + a log (a/b) ≥ 0
+
     have := Real.add_one_le_exp (Real.log (b / a))
     rw [Real.exp_log (by positivity)] at this
     have hlog : Real.log (b / a) = Real.log b - Real.log a := Real.log_div hbpos.ne' h0.ne'
@@ -278,7 +259,6 @@ lemma Gf_mono {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
     rw [mul_div_cancel₀ _ h0.ne'] at this
     nlinarith
 
-/-- (8.3): the sum of `s_l log⁺(1/(θ_l + η))`, `θ_l = 2 s_l - ξ_{l-1}`, along the back recursion. -/
 theorem BackHyp.delta_sum {lam : ℝ} {ξ ε : ℕ → ℝ} {s : ℕ → ℕ} {l₀ Nmax : ℕ}
     (h : BackHyp lam ξ ε s l₀ Nmax) (η A : ℝ) (hη : 0 < η) :
     ∀ N, l₀ < N → N ≤ Nmax →
@@ -300,7 +280,7 @@ theorem BackHyp.delta_sum {lam : ℝ} {ξ ε : ℕ → ℝ} {s : ℕ → ℕ} {l
   | zero => omega
   | succ N ih =>
     rcases eq_or_lt_of_le (show l₀ + 1 ≤ N + 1 by omega) with heq | hlt
-    · -- base
+    ·
       rw [← heq]
       have hl : l₀ < l₀ + 1 := by omega
       simp only [Icc_self, sum_singleton]
@@ -327,7 +307,7 @@ theorem BackHyp.delta_sum {lam : ℝ} {ξ ε : ℕ → ℝ} {s : ℕ → ℕ} {l
     have ih' := ih hN1 (by omega) (fun l h1 h2 => hA l h1 (by omega))
     rw [Finset.sum_Icc_succ_top (by omega)]
     simp only [Nat.add_sub_cancel] at ih' ⊢
-    -- notation
+
     have hsN1 := h.hs (N + 1) (by omega) hNm
     simp only [Nat.add_sub_cancel] at hsN1
     have hsN := h.hs N hN1 (by omega)
@@ -337,7 +317,7 @@ theorem BackHyp.delta_sum {lam : ℝ} {ξ ε : ℕ → ℝ} {s : ℕ → ℕ} {l
     have hNpos : (0 : ℝ) < N := by
       have : 0 < N := by omega
       exact_mod_cast this
-    -- the decrement `Δ = ξ_{N-1} - ξ_N ≥ s_N/(5N)`
+
     have hΔ : (s N : ℝ) / (5 * N) ≤ ξ (N - 1) - ξ N := by
       rw [div_le_iff₀ (by positivity)]
       have := h.hstep1 N hN1 (by omega)
@@ -348,7 +328,7 @@ theorem BackHyp.delta_sum {lam : ℝ} {ξ ε : ℕ → ℝ} {s : ℕ → ℕ} {l
       rw [hsN1, hsN]; exact Nat.ceil_mono (by linarith)
     have hlogη := logp_nonneg η
     rcases eq_or_lt_of_le hs'le with heq | hlt'
-    · -- same run
+    ·
       rw [heq]
       set σ := s N with hσ
       have hθN := hθ N hN1 (by omega)
@@ -381,7 +361,7 @@ theorem BackHyp.delta_sum {lam : ℝ} {ξ ε : ℕ → ℝ} {s : ℕ → ℕ} {l
           A * (Gf (2 * σ - ξ N) - Gf (2 * σ - ξ (N - 1))) / (σ : ℝ) ^ 2 =
           A * (Gf (2 * σ - ξ N) / (σ : ℝ) ^ 2 + 1 / σ) := by ring
       linarith
-    · -- the run changes
+    ·
       have hθN1 := hθ (N + 1) (by omega) hNm
       simp only [Nat.add_sub_cancel] at hθN1
       have hs1 : (s (N + 1) : ℝ) + 1 ≤ s N := by
@@ -419,8 +399,6 @@ theorem BackHyp.delta_sum {lam : ℝ} {ξ ε : ℕ → ℝ} {s : ℕ → ℕ} {l
         have e3 : 0 ≤ Gf (2 * s (N + 1) - ξ N) / (s (N + 1) : ℝ) ^ 2 := by positivity
         linarith
       linarith
-
-/-! ### Elementary sums -/
 
 lemma sum_inv_sqrt_le (N : ℕ) : ∑ m ∈ Icc 1 N, 1 / √(m : ℝ) ≤ 2 * √(N : ℝ) := by
   induction N with
@@ -529,7 +507,7 @@ lemma sum_log_div_sqrt_le (N : ℕ) :
     have hmpos : (0 : ℝ) < m := by exact_mod_cast hm1
     have hNpos : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by simp at hm; omega)
     have hq : 0 < (N : ℝ) / m := by positivity
-    -- log q ≤ 4 (q^{1/4} - 1) ≤ 4 q^{1/4}
+
     have h1 : Real.log ((N : ℝ) / m) ≤ 4 * √√((N : ℝ) / m) := by
       have hs : Real.log ((N : ℝ) / m) = 4 * Real.log (√√((N : ℝ) / m)) := by
         rw [Real.log_sqrt (Real.sqrt_nonneg _), Real.log_sqrt hq.le]; ring

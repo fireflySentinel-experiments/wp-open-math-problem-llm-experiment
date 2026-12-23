@@ -1,16 +1,11 @@
-import SpherePack.Defs
-import SpherePack.SPRegFourier
-import SpherePack.SPRegGeom
-import SpherePack.SPRegAna
+module
 
-/-!
-# Sections of the regular representation (§5, Lemma 5.1)
+public import SpherePack.Defs
+public import SpherePack.SPRegFourier
+public import SpherePack.SPRegGeom
+public import SpherePack.SPRegAna
 
-`A = (ZMod p)^v`, `B = p^v`, lattice `ℤ^A` in `ℝ^A` (coordinate inner product). Characters are indexed by
-`l ∈ A` (`x ↦ e^{2πi ⟨l,x⟩/p}`); `S` is a union of non-zero parts of lines through `0`, possibly with `0`;
-`V_S` = real functions with Fourier support in `S`; `H_R(S) = 2 log covol(ℤ^A ∩ V_S)`, `b = |S|`,
-`D = H_R(S) - b log(B/b)`.
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -22,14 +17,11 @@ variable (p v : ℕ) [Fact p.Prime]
 abbrev Ag := Fin v → ZMod p
 abbrev RE := EuclideanSpace ℝ (Ag p v)
 
-/-- the pairing `⟨l, x⟩` -/
 def dot (l x : Ag p v) : ZMod p := ∑ i, l i * x i
 
-/-- unions of (non-zero parts of) lines through `0`, possibly containing `0` -/
 def IsLineUnion (S : Finset (Ag p v)) : Prop :=
   ∀ l ∈ S, ∀ c : ZMod p, c ≠ 0 → c • l ∈ S
 
-/-- `V_S`: real functions orthogonal to the characters outside `S` -/
 def VS (S : Finset (Ag p v)) : Submodule ℝ (RE p v) where
   carrier := {F | ∀ l ∉ S,
     ∑ x, F x * Real.cos (2 * π * ((dot p v l x).val : ℝ) / p) = 0 ∧
@@ -54,7 +46,6 @@ def VS (S : Finset (Ag p v)) : Submodule ℝ (RE p v) where
       simp_rw [mul_assoc c]
       rw [← Finset.mul_sum, (hF l hl).2, mul_zero]
 
-/-- integer points -/
 def Zpts : Submodule ℤ (RE p v) where
   carrier := {F | ∀ x, ∃ m : ℤ, F x = m}
   add_mem' := by
@@ -68,17 +59,12 @@ def Zpts : Submodule ℤ (RE p v) where
     obtain ⟨m, hm⟩ := hF x
     exact ⟨n * m, by simp [hm]⟩
 
-/-- `H_R(S) = 2 log covol(ℤ^A ∩ V_S)` -/
 def HR (S : Finset (Ag p v)) : ℝ :=
   2 * Real.log (ZLattice.covolume (E := ↥(VS p v S))
     ((Zpts p v).comap ((VS p v S).subtype.restrictScalars ℤ)) MeasureTheory.volume)
 
-/-- `D = H_R(S) - b log(B/b)` (with `0 log(B/0) = 0`) -/
 def Dgap (S : Finset (Ag p v)) : ℝ :=
   HR p v S - (S.card : ℝ) * Real.log ((p : ℝ) ^ v / S.card)
-
-
-/-! ### Reduction to the abstract statements (`SPRegLat`, `SPRegFourier`, `SPRegGeom`) -/
 
 section Infra
 open Matrix SPRegGram SPRegLat SPRegF SPRegGeom
@@ -96,7 +82,6 @@ lemma HR_congr {W W' : Submodule ℝ (RE p v)} (h : W = W') :
       2 * Real.log (ZLattice.covolume (secL W') MeasureTheory.volume) := by
   subst h; rfl
 
-/-- `H_R(S) = log G` with `1/G` below every integral basis Gram determinant -/
 lemma bundle (S : Finset (Ag p v)) (hS : IsLineUnion p v S) :
     ∃ G : ℝ, 0 < G ∧ HR p v S = Real.log G ∧
       ∀ T : Finset (Ag p v), IsB (uproj (VS p v S)) T → 1 / G ≤ gd (uproj (VS p v S)) T := by
@@ -135,7 +120,6 @@ lemma finrank_VS (S : Finset (Ag p v)) (hS : IsLineUnion p v S) :
 lemma card_Ag' : ((Fintype.card (Ag p v) : ℕ) : ℝ) = (p : ℝ) ^ v := by
   rw [SPRegF.card_Ag]; push_cast; rfl
 
-/-- the general lower bound: from `1/G ≤ θ^b e^{-δ}` to `δ ≤ D` -/
 lemma Dgap_of (S : Finset (Ag p v)) (G δ : ℝ) (hG : 0 < G) (hHR : HR p v S = Real.log G)
     (hb : 1 ≤ S.card)
     (h : 1 / G ≤ ((S.card : ℝ) / (p : ℝ) ^ v) ^ S.card * Real.exp (-δ)) :
@@ -149,7 +133,6 @@ lemma Dgap_of (S : Finset (Ag p v)) (G δ : ℝ) (hG : 0 < G) (hHR : HR p v S = 
 
 end Infra
 
-/-- `H(S) = H(S^c)` (Lemma 5.1) -/
 theorem HR_compl (S : Finset (Ag p v)) (hS : IsLineUnion p v S) : HR p v Sᶜ = HR p v S := by
   have hS' : SPRegF.IsLU S := hS
   have hrat := SPRegF.isRat_V S (VS p v S) (VS_iff S) hS'
@@ -177,7 +160,6 @@ theorem Dgap_nonneg (S : Finset (Ag p v)) (hS : IsLineUnion p v S) : 0 ≤ Dgap 
     rw [neg_zero, Real.exp_zero, mul_one]
     exact h1.trans h2
 
-/-- Lemma 5.1 (`0 ∉ S`) -/
 theorem lemma1_a (S : Finset (Ag p v)) (hS : IsLineUnion p v S) (hne : S.Nonempty)
     (h0 : (0 : Ag p v) ∉ S) (hp : p ≠ 2) : 1 / 4 ≤ Dgap p v S := by
   open scoped RealInnerProductSpace in
@@ -206,7 +188,7 @@ theorem lemma1_a (S : Finset (Ag p v)) (hS : IsLineUnion p v S) (hne : S.Nonempt
   have hno : ¬ ∃ w : VS p v S, ∀ x, inner ℝ (SPRegLat.uproj (VS p v S) x) w = (1 : ℝ) := by
     rintro ⟨w, hw⟩
     apply h0
-    refine SPRegF.zero_mem_of_one S (VS p v S) (VS_iff S) hS ?_
+    refine SPRegF.zero_mem_of_one S (VS p v S) (VS_iff S) ?_
     have : (w : RE p v) = WithLp.toLp 2 (fun _ => (1 : ℝ)) := by
       ext x
       rw [← SPRegLat.inner_uproj, hw x]
@@ -220,7 +202,7 @@ theorem lemma1_a (S : Finset (Ag p v)) (hS : IsLineUnion p v S) (hne : S.Nonempt
   have hD := Dgap_of S G (Real.log (4 / 3)) hG hHR hb (le_of_le_of_eq key (by
     rw [finrank_VS S hS, h43]
     ring))
-  -- `D ≥ log(4/3) > 1/4`
+
   have hlog := Real.one_sub_inv_le_log_of_pos (show (0 : ℝ) < 4 / 3 by norm_num)
   have h14 : (1 : ℝ) - (4 / 3)⁻¹ = 1 / 4 := by norm_num
   linarith
@@ -276,7 +258,6 @@ theorem lemma1_b (S : Finset (Ag p v)) (hS : IsLineUnion p v S)
   rw [finrank_VS S hS]
   ring_nf
 
-/-- `H_{v,λ}(S) = H_R(S) + λ L_p (e - t)`, `e = [0 ∈ S]`, `t = (|S| - e)/(p^v - 1)` (§5, before Lemma 5.2) -/
 def Hlam (lam : ℝ) (S : Finset (Ag p v)) : ℝ :=
   let e : ℝ := if (0 : Ag p v) ∈ S then 1 else 0
   let t : ℝ := (S.card - e) / ((p : ℝ) ^ v - 1)

@@ -1,8 +1,8 @@
-import SpherePack.PrimesX6Aux10
+module
 
-/-!
-# The largeness conditions on `H = log log d` used in §8, and the fact that they hold eventually.
--/
+public import SpherePack.PrimesX6Aux10
+
+@[expose] public section
 
 open Filter Real
 noncomputable section
@@ -10,13 +10,10 @@ namespace SpherePack
 namespace X
 namespace PrimesX6Aux
 
-/-- `C_F = 10⁵ + 16 log(4/ε₀)` -/
 def CF (eps₀ : ℝ) : ℝ := 100000 + 16 * Real.log (4 / eps₀)
 
-/-- `c_L = log C_X^{max} + log 16` -/
 def cLc (CXmax : ℝ) : ℝ := Real.log CXmax + Real.log 16
 
-/-- the largeness conditions -/
 structure HBig (H eps₀ CXmax : ℝ) : Prop where
   hF : HFacts H (cLc CXmax)
   hH1 : 2 * 10 ^ 10 ≤ H
@@ -60,7 +57,6 @@ lemma ev_log_sq_le : ∀ᶠ x : ℝ in atTop, 9 * Real.log x ^ 2 ≤ x := by
     _ = (x ^ ((1 : ℝ) / 2)) ^ 2 := by ring
     _ = x := hsq
 
-/-- the largeness conditions hold for all large `H` -/
 theorem ev_HBig (eps₀ CXmax : ℝ) (hCX : 1 ≤ CXmax) :
     ∀ᶠ H : ℝ in atTop, HBig H eps₀ CXmax := by
   have hcL : 0 ≤ cLc CXmax := by
@@ -70,7 +66,7 @@ theorem ev_HBig (eps₀ CXmax : ℝ) (hCX : 1 ≤ CXmax) :
     linarith
   have hlog := Real.tendsto_log_atTop
   have hloglog := hlog.comp hlog
-  -- conditions on `log H`
+
   have e1 : ∀ᶠ H : ℝ in atTop, 3 ≤ Real.log H := hlog.eventually_ge_atTop 3
   have e2 : ∀ᶠ H : ℝ in atTop, 3 / 2 ≤ Real.log (Real.log H) := hloglog.eventually_ge_atTop (3 / 2)
   have e3 : ∀ᶠ H : ℝ in atTop, Real.log (Real.log H) ≤ Real.log H := by

@@ -1,13 +1,8 @@
-import SpherePack.SPRegLat
+module
 
-/-!
-# The space `V_S` of real functions on `(ZMod p)^v` with Fourier support in a union of lines
+public import SpherePack.SPRegLat
 
-For a union `S` of lines through `0` (closed under non-zero scalars), the orthogonal projection onto
-`V_S` has the kernel `κ_S(x - y)` with `κ_S(u) = (p |S ∩ u^⊥| - |S|) / ((p - 1) p^v)`; hence
-`dim V_S = |S|`, `V_S` is rational, `V_{Sᶜ} = V_Sᗮ`, and `⟨u_x, u_y⟩ = κ_S(x - y)` for the projected
-coordinate vectors (§5; proof of Lemma 5.1).
--/
+@[expose] public section
 
 open Module Matrix Finset Real
 open scoped InnerProductSpace RealInnerProductSpace
@@ -17,16 +12,12 @@ namespace SpherePack
 namespace SPRegF
 open SPRegGram SPRegLat
 
-set_option linter.unusedSectionVars false
-
 abbrev Ag (p v : ℕ) := Fin v → ZMod p
 
 variable {p v : ℕ} [hp : Fact p.Prime]
 
-/-- the pairing -/
 def dot (l x : Ag p v) : ZMod p := ∑ i, l i * x i
 
-/-- unions of lines through `0` -/
 def IsLU (S : Finset (Ag p v)) : Prop := ∀ l ∈ S, ∀ c : ZMod p, c ≠ 0 → c • l ∈ S
 
 lemma dot_add_right (l x y : Ag p v) : dot l (x + y) = dot l x + dot l y := by
@@ -54,9 +45,6 @@ lemma dot_zero_right (l : Ag p v) : dot l 0 = 0 := by simp [dot]
 
 lemma dot_zero_left (x : Ag p v) : dot 0 x = 0 := by simp [dot]
 
-/-! ### The character `ψ(u) = exp(2πi u/p)` -/
-
-/-- the standard character of `ZMod p` -/
 def ψ (u : ZMod p) : ℂ := ZMod.stdAddChar u
 
 lemma ψ_add (a b : ZMod p) : ψ (a + b) = ψ a * ψ b := AddChar.map_add_eq_mul _ a b
@@ -87,9 +75,8 @@ lemma sum_ψ_hom {G : Type*} [AddCommGroup G] [Fintype G] (φ : G →+ ZMod p) (
   · exact absurd (sub_eq_zero.1 h) ψ_one_ne
 
 lemma card_Ag : Fintype.card (Ag p v) = p ^ v := by
-  simp [Fintype.card_fun, ZMod.card]
+  simp [ZMod.card]
 
-/-- the additive hom `x ↦ ⟨l, x⟩` -/
 def dotHom (l : Ag p v) : Ag p v →+ ZMod p where
   toFun := dot l
   map_zero' := dot_zero_right l
@@ -98,7 +85,7 @@ def dotHom (l : Ag p v) : Ag p v →+ ZMod p where
 lemma sum_ψ_dot (l : Ag p v) : ∑ x, ψ (dot l x) = if l = 0 then (p : ℂ) ^ v else 0 := by
   split_ifs with hl
   · subst hl
-    simp [dot_zero_left, ψ_zero, card_Ag]
+    simp [dot_zero_left, ψ_zero]
   · obtain ⟨i, hi⟩ : ∃ i, l i ≠ 0 := by
       by_contra h
       push Not at h
@@ -117,14 +104,10 @@ lemma sum_ψ_mul_erase (w : ZMod p) :
   rw [← sum_ψ_mul w, ← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : ZMod p))]
   simp [ψ_zero]
 
-/-! ### The defining condition and Fourier coefficients -/
-
-/-- the condition defining `V_S` (as in `SPReg.VS`) -/
 def InV (S : Finset (Ag p v)) (F : Eu (Ag p v)) : Prop :=
   ∀ l ∉ S, ∑ x, F x * Real.cos (2 * π * ((dot l x).val : ℝ) / p) = 0 ∧
     ∑ x, F x * Real.sin (2 * π * ((dot l x).val : ℝ) / p) = 0
 
-/-- Fourier coefficients -/
 def fhat (F : Eu (Ag p v)) (l : Ag p v) : ℂ := ∑ x, (F x : ℂ) * ψ (dot l x)
 
 lemma fhat_re (F : Eu (Ag p v)) (l : Ag p v) :
@@ -162,14 +145,10 @@ lemma inversion (F : Eu (Ag p v)) (y : Ag p v) :
     simp only [e, sub_eq_zero, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rw [this, mul_div_assoc, div_self hB, mul_one]
 
-/-! ### The kernel -/
-
 variable (S : Finset (Ag p v))
 
-/-- `|S ∩ u^⊥|` -/
 def cnt (u : Ag p v) : ℕ := (S.filter (fun l => dot l u = 0)).card
 
-/-- the kernel of the projection onto `V_S` -/
 def κ (u : Ag p v) : ℝ := ((p : ℝ) * cnt S u - S.card) / (((p : ℝ) - 1) * (p : ℝ) ^ v)
 
 lemma p_sub_one_pos : (0 : ℝ) < (p : ℝ) - 1 := by
@@ -244,7 +223,6 @@ lemma κ_compl (hS : IsLU S) (u : Ag p v) : κ Sᶜ u + κ S u = if u = 0 then 1
   have hB : (p : ℂ) ^ v ≠ 0 := pow_ne_zero _ (by exact_mod_cast hp.out.ne_zero)
   split_ifs <;> simp [hB]
 
-/-- the hyperplane count: `p · |u^⊥| = p^v` for `u ≠ 0` -/
 lemma cnt_univ (u : Ag p v) (hu : u ≠ 0) : (p : ℝ) * cnt Finset.univ u = (p : ℝ) ^ v := by
   apply Complex.ofReal_injective
   push_cast
@@ -267,25 +245,6 @@ lemma cnt_univ (u : Ag p v) (hu : u ≠ 0) : (p : ℝ) * cnt Finset.univ u = (p 
 lemma cnt_le (u : Ag p v) : cnt S u ≤ cnt Finset.univ u :=
   Finset.card_le_card (Finset.filter_subset_filter _ (Finset.subset_univ S))
 
-/-- `|S| ≥ p - 1` for the complement of a union of lines missing a non-zero vector -/
-lemma card_compl_ge (hS : IsLU S) (l : Ag p v) (hl : l ∉ S) (hl0 : l ≠ 0) :
-    p - 1 ≤ (Sᶜ).card := by
-  have hsub : (Finset.univ.erase (0 : ZMod p)).image (fun c => c • l) ⊆ Sᶜ := by
-    intro y hy
-    rw [Finset.mem_image] at hy
-    obtain ⟨c, hc, rfl⟩ := hy
-    exact isLU_compl S hS l (Finset.mem_compl.2 hl) c (Finset.ne_of_mem_erase hc)
-  have hinj : Set.InjOn (fun c : ZMod p => c • l) ↑(Finset.univ.erase (0 : ZMod p)) := by
-    intro c _ c' _ h
-    exact smul_left_injective (ZMod p) hl0 h
-  have := Finset.card_le_card hsub
-  rw [Finset.card_image_of_injOn hinj, Finset.card_erase_of_mem (Finset.mem_univ _),
-    Finset.card_univ, ZMod.card] at this
-  exact this
-
-/-! ### The projection -/
-
-/-- the projection onto `V_S` -/
 def Pj : Eu (Ag p v) →ₗ[ℝ] Eu (Ag p v) where
   toFun F := WithLp.toLp 2 (fun y => ∑ x, κ S (x - y) * F x)
   map_add' F G := by
@@ -347,8 +306,6 @@ lemma Pj_single (x y : Ag p v) : Pj S (EuclideanSpace.single x 1) y = κ S (x - 
   rw [Pj_apply]
   simp
 
-/-! ### Consequences for a submodule given by the defining condition -/
-
 variable (V : Submodule ℝ (Eu (Ag p v))) (hV : ∀ F, F ∈ V ↔ InV S F) (hS : IsLU S)
 include hV
 
@@ -404,7 +361,7 @@ lemma isRat_V : IsRat V := by
     ring
   rw [hF']
   refine Submodule.sum_mem _ fun x _ => Submodule.smul_mem _ _ ?_
-  -- `Pj e_x` is a rational multiple of an integer vector of `V`
+
   let z : Ag p v → ℤ := fun y => (p : ℤ) * cnt S (x - y) - S.card
   have hpos : (0 : ℝ) < ((p : ℝ) - 1) * (p : ℝ) ^ v := mul_pos p_sub_one_pos B_pos
   have hz : Pj S (EuclideanSpace.single x 1) = (((p : ℝ) - 1) * (p : ℝ) ^ v)⁻¹ • castL z := by
@@ -457,11 +414,12 @@ lemma compl_V (V' : Submodule ℝ (Eu (Ag p v))) (hV' : ∀ F, F ∈ V' ↔ InV 
     have := Pj_mem Sᶜ V' hV' hSc F
     rwa [hPc, h, sub_zero] at this
 
+omit hS in
 lemma zero_mem_of_one (h1 : (WithLp.toLp 2 (fun _ => (1 : ℝ)) : Eu (Ag p v)) ∈ V) :
     (0 : Ag p v) ∈ S := by
   by_contra h0
   have := (mem_V_iff S V hV _).1 h1 0 h0
-  simp only [fhat, PiLp.toLp_apply, Complex.ofReal_one, one_mul, dot_zero_left, ψ_zero,
+  simp only [fhat, Complex.ofReal_one, dot_zero_left, ψ_zero,
     Finset.sum_const, Finset.card_univ, card_Ag, nsmul_eq_mul, mul_one] at this
   have hp0 : (p : ℂ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
   exact pow_ne_zero v hp0 (by exact_mod_cast this)

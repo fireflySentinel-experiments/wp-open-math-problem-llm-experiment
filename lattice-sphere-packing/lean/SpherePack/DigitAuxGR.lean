@@ -1,12 +1,10 @@
-import SpherePack.DigitAuxRing
+module
 
-/-!
-# Characters, the group ring R[𝔽_P] and its eigenbasis E_u (proof of Lemma 6.2)
--/
+public import SpherePack.DigitAuxRing
+
+@[expose] public section
 
 open Finset
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack
@@ -16,36 +14,30 @@ variable (p k : ℕ) [hp : Fact p.Prime] [hk1 : Fact (1 < p ^ k)]
 
 abbrev Fq := GaloisField p k
 
-/-- P = p^k -/
-abbrev PP : ℕ := p ^ k
-
 lemma card_Fq : Fintype.card (Fq p k) = p ^ k := by
   rw [Fintype.card_eq_nat_card, GaloisField.card p k (k_ne_zero p k)]
 
 lemma card_units : Fintype.card (Fq p k)ˣ = p ^ k - 1 := by
   rw [Fintype.card_units, card_Fq]
 
+omit hp in
 lemma one_le_P : 1 ≤ p ^ k := hk1.out.le
 
 lemma red_P : red p k ((p ^ k : ℕ) : Rg p k) = 0 := by
   rw [map_natCast]; exact (CharP.cast_eq_zero_iff (Fq p k) p _).2 (dvd_pow_self p (k_ne_zero p k))
 
-/-- (P - 1) is a unit -/
 lemma isUnit_Pm1 : IsUnit (((p ^ k - 1 : ℕ) : Rg p k)) := by
   apply isUnit_of_red_ne_zero
   rw [Nat.cast_sub (one_le_P p k), Nat.cast_one, map_sub, red_P, map_one, zero_sub]
   exact neg_ne_zero.2 one_ne_zero
 
-/-- (P - 1)⁻¹ -/
 def iP : Rg p k := ((isUnit_Pm1 p k).unit⁻¹ : (Rg p k)ˣ)
 
 lemma iP_mul : iP p k * ((p ^ k - 1 : ℕ) : Rg p k) = 1 := by
   unfold iP; exact (isUnit_Pm1 p k).val_inv_mul
 
-/-- Teichmüller on units -/
 def Tu : (Fq p k)ˣ →* (Rg p k)ˣ := Units.map (T p k)
 
-/-- the character a ↦ [a]^j -/
 def chi (j : ℤ) (a : (Fq p k)ˣ) : Rg p k := ((Tu p k a ^ j : (Rg p k)ˣ) : Rg p k)
 
 lemma chi_add (i j : ℤ) (a : (Fq p k)ˣ) : chi p k (i + j) a = chi p k i a * chi p k j a := by
@@ -66,9 +58,6 @@ lemma red_chi (j : ℤ) (a : (Fq p k)ˣ) : red p k (chi p k j a) = ((a ^ j : (Fq
   rw [map_zpow] at h2
   exact h2
 
-lemma chi_isUnit (j : ℤ) (a : (Fq p k)ˣ) : IsUnit (chi p k j a) := by
-  simp [chi]
-
 lemma pow_card_sub_one (a : (Fq p k)ˣ) : a ^ (p ^ k - 1) = 1 := by
   rw [← card_units]; exact pow_card_eq_one
 
@@ -80,11 +69,10 @@ lemma chi_periodic (j : ℤ) (a : (Fq p k)ˣ) :
     chi p k (j + (p ^ k - 1 : ℕ)) a = chi p k j a := by
   rw [chi_add]
   have : chi p k ((p ^ k - 1 : ℕ) : ℤ) a = 1 := by
-    simp only [chi, map_zpow]
+    simp only [chi]
     rw [← map_zpow, zpow_natCast, pow_card_sub_one, map_one, Units.val_one]
   rw [this, mul_one]
 
-/-- a generator of the cyclic group 𝔽_P^× -/
 lemma exists_gen : ∃ g : (Fq p k)ˣ, ∀ j : ℤ, g ^ j = 1 → ((p ^ k - 1 : ℕ) : ℤ) ∣ j := by
   obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := (Fq p k)ˣ)
   refine ⟨g, fun j hj => ?_⟩
@@ -92,7 +80,6 @@ lemma exists_gen : ∃ g : (Fq p k)ˣ, ∀ j : ℤ, g ^ j = 1 → ((p ^ k - 1 : 
     rw [← card_units, ← Nat.card_eq_fintype_card]; exact orderOf_eq_card_of_forall_mem_zpowers hg
   rw [← ho]; exact orderOf_dvd_iff_zpow_eq_one.2 hj
 
-/-- orthogonality of characters -/
 lemma sum_chi (j : ℤ) :
     ∑ a : (Fq p k)ˣ, chi p k j a = if ((p ^ k - 1 : ℕ) : ℤ) ∣ j then ((p ^ k - 1 : ℕ) : Rg p k) else 0 := by
   split_ifs with h
@@ -117,7 +104,6 @@ lemma sum_Icc_one {M : Type*} [AddCommMonoid M] (n : ℕ) (f : ℕ → M) :
   | zero => simp
   | succ n ih => rw [Finset.sum_Icc_succ_top (by omega), ih, Finset.sum_range_succ]
 
-/-- the geometric sum over a full period -/
 lemma sum_Icc_chi (c : (Fq p k)ˣ) :
     ∑ v ∈ Icc 1 (p ^ k - 1), chi p k v c = if c = 1 then ((p ^ k - 1 : ℕ) : Rg p k) else 0 := by
   split_ifs with h
@@ -142,49 +128,53 @@ lemma sum_Icc_chi (c : (Fq p k)ˣ) :
       rw [chi_natCast, pow_succ, mul_comm]
     rw [e, hg0, mul_zero]
 
-/-! ### the group ring -/
-
 abbrev GA := AddMonoidAlgebra (Rg p k) (Fq p k)
 
 variable {p k}
 
-/-- coefficients -/
 def cf (x : GA p k) (a : Fq p k) : Rg p k := x.coeff a
 
+omit hk1 in
 lemma ext_cf {x y : GA p k} (h : ∀ a, cf x a = cf y a) : x = y := by
   apply AddMonoidAlgebra.ext; ext a; exact h a
 
+omit hk1 in
 @[simp] lemma cf_add (x y : GA p k) (a : Fq p k) : cf (x + y) a = cf x a + cf y a := by
   simp [cf]
 
+omit hk1 in
 @[simp] lemma cf_sub (x y : GA p k) (a : Fq p k) : cf (x - y) a = cf x a - cf y a := by
   simp [cf]
 
+omit hk1 in
 @[simp] lemma cf_smul (r : Rg p k) (x : GA p k) (a : Fq p k) : cf (r • x) a = r * cf x a := by
   simp [cf]
 
+omit hk1 in
 @[simp] lemma cf_sum {ι : Type*} (s : Finset ι) (f : ι → GA p k) (a : Fq p k) :
     cf (∑ i ∈ s, f i) a = ∑ i ∈ s, cf (f i) a := by
   simp [cf]
 
+omit hk1 in
 @[simp] lemma cf_single (b : Fq p k) (r : Rg p k) (a : Fq p k) :
     cf (AddMonoidAlgebra.single b r) a = if b = a then r else 0 := by
   simp [cf, Finsupp.single_apply]
 
+omit hk1 in
 @[simp] lemma cf_zero (a : Fq p k) : cf (0 : GA p k) a = 0 := by simp [cf]
 
+omit hk1 in
 lemma cf_mul (x y : GA p k) (c : Fq p k) : cf (x * y) c = ∑ a, cf x a * cf y (c - a) := by
   unfold cf
   rw [AddMonoidAlgebra.coeff_mul_apply_left, Finsupp.sum_fintype _ _ (fun _ => by simp)]
   refine Finset.sum_congr rfl (fun a _ => ?_)
   rw [neg_add_eq_sub]
 
-/-- δ_a -/
 def dl (a : Fq p k) : GA p k := AddMonoidAlgebra.single a 1
 
-/-- augmentation -/
 def aug (x : GA p k) : Rg p k := ∑ a, cf x a
 
+omit hk1 in
 lemma aug_mul (x y : GA p k) : aug (x * y) = aug x * aug y := by
   unfold aug
   simp only [cf_mul]
@@ -194,6 +184,7 @@ lemma aug_mul (x y : GA p k) : aug (x * y) = aug x * aug y := by
   congr 1
   exact Fintype.sum_equiv (Equiv.subRight a) _ _ (fun c => rfl)
 
+omit hk1 in
 lemma sum_F (f : Fq p k → Rg p k) : ∑ b, f b = f 0 + ∑ a : (Fq p k)ˣ, f a := by
   rw [← Finset.add_sum_erase _ _ (Finset.mem_univ 0)]
   congr 1
@@ -210,10 +201,8 @@ lemma sum_F (f : Fq p k → Rg p k) : ∑ b, f b = f 0 + ∑ a : (Fq p k)ˣ, f a
 
 variable (p k)
 
-/-- E_u = ∑_{a ≠ 0} [a]^{-u} (δ_a - δ_0) -/
 def E (u : ℕ) : GA p k := ∑ a : (Fq p k)ˣ, chi p k (-(u : ℤ)) a • (dl (a : Fq p k) - dl 0)
 
-/-- the coordinate functional φ_v(x) = (P-1)⁻¹ ∑_{a ≠ 0} [a]^v x(a) -/
 def phi (v : ℕ) (x : GA p k) : Rg p k := iP p k * ∑ a : (Fq p k)ˣ, chi p k v a * cf x a
 
 variable {p k}
@@ -248,11 +237,6 @@ lemma phi_smul (v : ℕ) (r : Rg p k) (x : GA p k) : phi p k v (r • x) = r * p
   simp only [phi, cf_smul, Finset.mul_sum]
   refine Finset.sum_congr rfl (fun a _ => by ring)
 
-lemma phi_sum {ι : Type*} (v : ℕ) (s : Finset ι) (f : ι → GA p k) :
-    phi p k v (∑ i ∈ s, f i) = ∑ i ∈ s, phi p k v (f i) := by
-  simp only [phi, cf_sum, Finset.mul_sum]
-  rw [Finset.sum_comm]
-
 lemma phi_zero (v : ℕ) : phi p k v 0 = 0 := by simp [phi]
 
 lemma phi_E (u v : ℕ) :
@@ -264,7 +248,6 @@ lemma phi_E (u v : ℕ) :
   · exact iP_mul p k
   · simp
 
-/-- expansion in the basis E_v, v ∈ [1, P-1] -/
 lemma expand (x : GA p k) (hx : aug x = 0) :
     ∑ v ∈ Icc 1 (p ^ k - 1), phi p k v x • E p k v = x := by
   apply ext_cf
@@ -279,8 +262,8 @@ lemma expand (x : GA p k) (hx : aug x = 0) :
       intro v hv
       rw [Finset.mem_Icc] at hv
       by_cases hv1 : v = p ^ k - 1
-      · rw [if_pos hv1, if_pos (by rw [hv1]; exact dvd_neg.2 dvd_rfl)]; ring
-      · rw [if_neg hv1, if_neg, neg_zero, mul_zero]
+      · rw [ite_eq_left hv1, ite_eq_left (by rw [hv1]; exact dvd_neg.2 dvd_rfl)]; ring
+      · rw [ite_eq_right hv1, ite_eq_right, neg_zero, mul_zero]
         rw [dvd_neg]
         intro hd
         have hd' : (p ^ k - 1) ∣ v := Int.natCast_dvd_natCast.1 hd
@@ -297,7 +280,7 @@ lemma expand (x : GA p k) (hx : aug x = 0) :
             _ ≤ p ^ k := Nat.le_self_pow (k_ne_zero p k) p
         omega
       · exact le_refl _
-    rw [if_pos hmem]
+    rw [ite_eq_left hmem]
     unfold phi aug at *
     rw [sum_F] at hx
     have hchi : ∀ a : (Fq p k)ˣ, chi p k ((p ^ k - 1 : ℕ) : ℕ) a = 1 := fun a => by
@@ -322,13 +305,10 @@ lemma expand (x : GA p k) (hx : aug x = 0) :
     rw [Finset.sum_congr rfl (fun a _ => h1 a)]
     simp only [sum_Icc_chi, mul_inv_eq_one]
     rw [Finset.sum_eq_single b']
-    · rw [if_pos rfl, mul_right_comm, iP_mul, one_mul]
-    · intro a _ hab; rw [if_neg hab, mul_zero]
+    · rw [ite_eq_left rfl, mul_right_comm, iP_mul, one_mul]
+    · intro a _ hab; rw [ite_eq_right hab, mul_zero]
     · simp
 
-/-! ### the multiplicative action -/
-
-/-- multiplication by a unit as an additive automorphism -/
 def mulE (c : (Fq p k)ˣ) : Fq p k ≃+ Fq p k where
   toFun x := c * x
   invFun x := ((c⁻¹ : (Fq p k)ˣ) : Fq p k) * x
@@ -336,10 +316,10 @@ def mulE (c : (Fq p k)ˣ) : Fq p k ≃+ Fq p k where
   right_inv x := by simp
   map_add' x y := mul_add _ _ _
 
-/-- the ring automorphism δ_a ↦ δ_{c a} -/
 def sig (c : (Fq p k)ˣ) : GA p k →+* GA p k :=
   (AddMonoidAlgebra.mapDomainRingEquiv (Rg p k) (mulE c)).toRingHom
 
+omit hk1 in
 lemma cf_sig (c : (Fq p k)ˣ) (x : GA p k) (b : Fq p k) :
     cf (sig c x) b = cf x (((c⁻¹ : (Fq p k)ˣ) : Fq p k) * b) := by
   unfold sig cf
@@ -355,10 +335,7 @@ lemma phi_sig (v : ℕ) (c : (Fq p k)ˣ) (x : GA p k) : phi p k v (sig c x) = ch
     rw [← chi_mul, mul_inv_cancel_left]
   rw [this]; ring
 
-lemma sig_dl (c : (Fq p k)ˣ) (a : Fq p k) : sig c (dl a) = dl ((c : Fq p k) * a) := by
-  unfold sig dl
-  simp [mulE]
-
+omit hk1 in
 lemma sig_smul (c : (Fq p k)ˣ) (r : Rg p k) (x : GA p k) : sig c (r • x) = r • sig c x := by
   apply ext_cf; intro b; simp [cf_sig]
 
@@ -386,16 +363,18 @@ lemma sig_E (c : (Fq p k)ˣ) (u : ℕ) : sig c (E p k u) = chi p k u c • E p k
       rw [hbb, Units.val_mul]
     rw [h2, cf_E_unit, hbb, cf_E_unit, chi_mul, chi_neg_inv]
 
-/-- representative in [1, P-1] of n ≥ 1 modulo P - 1 -/
 def vr (n : ℕ) : ℕ := (n - 1) % (p ^ k - 1) + 1
 
+omit hp in
 lemma Pm1_pos : 0 < p ^ k - 1 := by have := hk1.out; omega
 
+omit hp in
 lemma vr_mem (n : ℕ) : vr (p := p) (k := k) n ∈ Icc 1 (p ^ k - 1) := by
   unfold vr
   have h := Nat.mod_lt (n - 1) (Pm1_pos (p := p) (k := k))
   rw [Finset.mem_Icc]; omega
 
+omit hp hk1 in
 lemma vr_dvd (n : ℕ) (hn : 1 ≤ n) :
     ((p ^ k - 1 : ℕ) : ℤ) ∣ ((vr (p := p) (k := k) n : ℕ) : ℤ) - (n : ℤ) := by
   unfold vr
@@ -407,6 +386,7 @@ lemma vr_dvd (n : ℕ) (hn : 1 ≤ n) :
       = (n : ℤ) - 1 := by rw [← this]; exact_mod_cast h
   linarith
 
+omit hp in
 lemma eq_of_dvd_Icc (v w : ℕ) (hv : v ∈ Icc 1 (p ^ k - 1)) (hw : w ∈ Icc 1 (p ^ k - 1))
     (h : ((p ^ k - 1 : ℕ) : ℤ) ∣ (v : ℤ) - (w : ℤ)) : v = w := by
   rw [Finset.mem_Icc] at hv hw
@@ -423,7 +403,6 @@ lemma eq_of_dvd_Icc (v w : ℕ) (hv : v ∈ Icc 1 (p ^ k - 1)) (hw : w ∈ Icc 1
       omega
   rw [ht0, mul_zero] at ht; omega
 
-/-- an element of the augmentation ideal on which 𝔽_P^× acts by [c]^w is a multiple of E_{vr w} -/
 lemma eigen (x : GA p k) (hx : aug x = 0) (w : ℕ) (hw1 : 1 ≤ w)
     (hw : ∀ c, sig c x = chi p k w c • x) :
     x = phi p k (vr (p := p) (k := k) w) x • E p k (vr (p := p) (k := k) w) := by
@@ -452,7 +431,6 @@ lemma eigen (x : GA p k) (hx : aug x = 0) (w : ℕ) (hw1 : 1 ≤ w)
   · intro v hv hne; rw [hz v hv hne, zero_smul]
   · intro h; exact absurd (vr_mem w) h
 
-/-- products of the E's: E_u E_w = J(u,w) E_{u+w} -/
 def Jc (u w : ℕ) : Rg p k := phi p k (vr (p := p) (k := k) (u + w)) (E p k u * E p k w)
 
 lemma E_mul (u w : ℕ) (hu : 1 ≤ u) (hw : 1 ≤ w) :
@@ -466,3 +444,4 @@ lemma E_mul (u w : ℕ) (hu : 1 ≤ u) (hw : 1 ≤ w) :
 
 end DigitAux
 end SpherePack
+

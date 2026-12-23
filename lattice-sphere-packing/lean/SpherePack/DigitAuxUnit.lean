@@ -1,13 +1,11 @@
-import SpherePack.DigitAuxGR
-import SpherePack.DigitAuxDig
+module
 
-/-!
-# J(x, p^i) is a unit when adding p^i to x has no carry (mod-p computation and Lucas's theorem)
--/
+public import SpherePack.DigitAuxGR
+public import SpherePack.DigitAuxDig
+
+@[expose] public section
 
 open Finset
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack
@@ -31,11 +29,13 @@ lemma red_iP : red p k (iP p k) = -1 := by
 lemma Fq_Pm1 : ((p ^ k - 1 : ℕ) : Fq p k) = -1 := by
   have := red_Pm1 (p := p) (k := k); rwa [map_natCast] at this
 
+omit hp hk1 in
 lemma vr_of_mem (n : ℕ) (hn : n ∈ Icc 1 (p ^ k - 1)) : vr (p := p) (k := k) n = n := by
   rw [Finset.mem_Icc] at hn
   unfold vr
   rw [Nat.mod_eq_of_lt (by omega)]; omega
 
+omit hp hk1 in
 lemma not_dvd_of_lt (t : ℕ) (h1 : 1 ≤ t) (h2 : t < p ^ k - 1) : ¬ (p ^ k - 1) ∣ t := by
   intro h; have := Nat.le_of_dvd (by omega) h; omega
 
@@ -44,7 +44,7 @@ lemma red_cfE (x : ℕ) (hx1 : 1 ≤ x) (hx2 : x ≤ p ^ k - 2) (b : Fq p k) :
   have hP := two_le_P (p := p) (k := k)
   by_cases hb : b = 0
   · subst hb
-    rw [cf_E_zero, map_neg, sum_chi, if_neg, map_zero, neg_zero, zero_pow (by omega)]
+    rw [cf_E_zero, map_neg, sum_chi, ite_eq_right, map_zero, neg_zero, zero_pow (by omega)]
     rw [dvd_neg]
     intro hd
     exact not_dvd_of_lt x hx1 (by omega) (Int.natCast_dvd_natCast.1 hd)
@@ -69,6 +69,7 @@ lemma red_cf_mul (z w : GA p k) (c : Fq p k) :
     red p k (cf (z * w) c) = ∑ b, red p k (cf z b) * red p k (cf w (c - b)) := by
   rw [cf_mul, map_sum]; simp only [map_mul]
 
+omit hk1 in
 lemma sum_F' (f : Fq p k → Fq p k) : ∑ b, f b = f 0 + ∑ a : (Fq p k)ˣ, f a := by
   rw [← Finset.add_sum_erase _ _ (Finset.mem_univ 0)]
   congr 1
@@ -106,9 +107,9 @@ lemma Ksum (x y : ℕ) (hx : 1 ≤ x) (hy : 1 ≤ y) (hxy : x + y ≤ p ^ k - 1)
   rw [Finset.sum_congr rfl (fun b _ => e1 b), Finset.sum_comm]
   simp only [← Finset.mul_sum]
   rw [Finset.sum_eq_single x]
-  · rw [powsum _ (by omega), if_pos (by rw [hm]; exact ⟨1, by omega⟩)]; ring
+  · rw [powsum _ (by omega), ite_eq_left (by rw [hm]; exact ⟨1, by omega⟩)]; ring
   · intro j hj hjx
-    rw [powsum _ (by omega), if_neg, mul_zero]
+    rw [powsum _ (by omega), ite_eq_right, mul_zero]
     have hj' := Finset.mem_range.1 hj
     intro hd
     obtain ⟨t, ht⟩ := hd
@@ -153,6 +154,7 @@ lemma not_dvd_choose_small (a b : ℕ) (ha : a < p) (hb : b ≤ a) : ¬ p ∣ Na
     rw [← h1]; exact Dvd.dvd.mul_right (Dvd.dvd.mul_right h _) _
   rw [hp.out.dvd_factorial] at h2; omega
 
+omit hk1 in
 lemma digits_Pm1_sub (i : ℕ) (hi : i < k) (j : ℕ) (hj : j < k) :
     dg p (p ^ k - 1 - p ^ i) j = if j = i then p - 2 else p - 1 := by
   have hp2 := hp.out.two_le

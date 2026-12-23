@@ -1,12 +1,9 @@
-import SpherePack.ParamsX
-import SpherePack.PrimesLine
+module
 
-/-!
-# Combinatorics for §8
+public import SpherePack.ParamsX
+public import SpherePack.PrimesLine
 
-* `r₀ ≥ R_n u_{[n]}`;
-* the dimension count `C_n = ∑_I u_I ∏_{j ∉ I} A_j'` (upper bound with weights).
--/
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -28,9 +25,9 @@ lemma card_trivSet_fiber (T : Finset (Fin c.n)) :
     constructor
     · intro h j
       by_cases hj : j ∈ T
-      · rw [if_pos hj, mem_singleton]
+      · rw [ite_eq_left hj, mem_singleton]
         rw [← h] at hj; simpa [Config.trivSet] using hj
-      · rw [if_neg hj, mem_map]
+      · rw [ite_eq_right hj, mem_map]
         have : i j ≠ none := by
           intro hn; apply hj; rw [← h]; simp [Config.trivSet, hn]
         obtain ⟨a, ha⟩ := Option.ne_none_iff_exists.1 this
@@ -40,8 +37,8 @@ lemma card_trivSet_fiber (T : Finset (Fin c.n)) :
       simp only [Config.trivSet, mem_filter, mem_univ, true_and]
       have hj := h j
       by_cases hjT : j ∈ T
-      · rw [if_pos hjT, mem_singleton] at hj; simp [hj, hjT]
-      · rw [if_neg hjT, mem_map] at hj
+      · rw [ite_eq_left hjT, mem_singleton] at hj; simp [hj, hjT]
+      · rw [ite_eq_right hjT, mem_map] at hj
         obtain ⟨a, _, ha⟩ := hj
         simp [← ha, hjT]
   rw [hset, Fintype.card_piFinset]
@@ -49,12 +46,11 @@ lemma card_trivSet_fiber (T : Finset (Fin c.n)) :
   rw [← prod_sdiff (subset_univ T)]
   have h1 : ∏ j ∈ T, ((if j ∈ T then ({none} : Finset (Option (Line (c.p j) (c.k j))))
         else (univ : Finset (Line (c.p j) (c.k j))).map Function.Embedding.some).card : ℝ) = 1 := by
-    apply prod_eq_one; intro j hj; rw [if_pos hj]; simp
+    apply prod_eq_one; intro j hj; rw [ite_eq_left hj]; simp
   rw [h1, mul_one]
   apply prod_congr rfl; intro j hj
-  rw [if_neg (mem_sdiff.1 hj).2]; simp
+  rw [ite_eq_right (mem_sdiff.1 hj).2]; simp
 
-/-- `∑_i a_i g(I(i)) = ∑_T g(T) ∏_{j ∉ T} (p_j^{k_j} - 1)` -/
 theorem sum_adim_mul (g : Finset (Fin c.n) → ℝ) :
     ∑ i : c.Comp, (c.adim i : ℝ) * g (c.trivSet i) =
       ∑ T : Finset (Fin c.n), g T * ∏ j ∈ univ \ T, (((c.p j : ℝ)) ^ (c.k j) - 1) := by
@@ -97,7 +93,6 @@ lemma Aj_ge_one (j : Fin Pm.c.n) : 1 ≤ Pm.Aj j := by
       _ ≤ _ := pow_le_pow_right₀ (by linarith) hk
   linarith
 
-/-- `r₀ ≥ R_n u_{[n]}` -/
 lemma mult_allTriv_ge (hn : 1 ≤ Pm.c.n) :
     (Pm.R Pm.c.n : ℝ) * Pm.u univ ≤ Pm.mult Pm.c.allTriv := by
   unfold PX.mult
@@ -108,7 +103,7 @@ lemma mult_allTriv_ge (hn : 1 ≤ Pm.c.n) :
     have h2 : (Finset.univ.filter (fun j : Fin Pm.c.n => j.val < Pm.c.n ∧ Pm.c.allTriv j = none)) =
         univ := by
       ext j; simp only [mem_filter, mem_univ, true_and, iff_true]; exact ⟨j.2, rfl⟩
-    rw [if_pos h1, h2]
+    rw [ite_eq_left h1, h2]
   have hmem : Pm.c.n ∈ Finset.Icc 1 Pm.c.n := Finset.mem_Icc.2 ⟨hn, le_rfl⟩
   have := Finset.single_le_sum (f := fun b => if Pm.c.TrivFrom b Pm.c.allTriv then Pm.R b *
       Pm.u (Finset.univ.filter (fun j : Fin Pm.c.n => j.val < b ∧ Pm.c.allTriv j = none)) else 0)
@@ -119,17 +114,16 @@ lemma mult_allTriv_ge (hn : 1 ≤ Pm.c.n) :
 lemma u_univ (hn : 2 ≤ Pm.c.n) :
     Pm.u univ = Pm.U * ⌊Real.exp (-Pm.F Pm.c.n * Pm.L) * ∏ j, Pm.Aj j⌋₊ := by
   unfold PX.u
-  rw [if_neg (by rw [card_univ, Fintype.card_fin]; omega), card_univ, Fintype.card_fin]
+  rw [ite_eq_right (by rw [card_univ, Fintype.card_fin]; omega), card_univ, Fintype.card_fin]
 
-/-- the weight of `u_I/(U ∏_{j∈I} A_j')` -/
 def wt (l : ℕ) : ℝ := if l ≤ 1 then 1 else Real.exp (-Pm.F l * Pm.L)
 
-lemma u_le (hF : ∀ l, l ≤ Pm.c.n → 0 ≤ Pm.F l) (hL : 0 ≤ Pm.L) (I : Finset (Fin Pm.c.n)) :
+lemma u_le (hF : ∀ l, l ≤ Pm.c.n → 0 ≤ Pm.F l) (_hL : 0 ≤ Pm.L) (I : Finset (Fin Pm.c.n)) :
     (Pm.u I : ℝ) ≤ Pm.U * (wt Pm I.card * ∏ j ∈ I, Pm.Aj j) := by
   unfold PX.u wt
   have hA : 1 ≤ ∏ j ∈ I, Pm.Aj j := one_le_prod₀ (fun j _ => Aj_ge_one Pm j)
   split_ifs with h
-  · push_cast; rw [one_mul]
+  · rw [one_mul]
     have : (0 : ℝ) ≤ Pm.U := Nat.cast_nonneg _
     nlinarith
   · push_cast
@@ -140,7 +134,6 @@ lemma u_le (hF : ∀ l, l ≤ Pm.c.n → 0 ≤ Pm.F l) (hL : 0 ≤ Pm.L) (I : Fi
     have : 0 ≤ ∏ j ∈ I, Pm.Aj j := le_trans zero_le_one hA
     positivity
 
-/-- `C_n ≤ U ∏_j A_j' ∑_T wt(|T|)` -/
 theorem Cb_le (hF : ∀ l, l ≤ Pm.c.n → 0 ≤ Pm.F l) (hL : 0 ≤ Pm.L) :
     (Pm.Cb Pm.c.n le_rfl : ℝ) ≤
       Pm.U * (∏ j, Pm.Aj j) * ∑ T : Finset (Fin Pm.c.n), wt Pm T.card := by
@@ -148,7 +141,7 @@ theorem Cb_le (hF : ∀ l, l ≤ Pm.c.n → 0 ≤ Pm.F l) (hL : 0 ≤ Pm.L) :
   let c' := Pm.c.pre Pm.c.n le_rfl
   unfold PX.Cb PX.multPre Config.dS
   push_cast
-  -- the prefix of full length is the configuration itself
+
   have hcast : ∀ j : Fin c'.n, (Fin.castLE (le_refl Pm.c.n) j : Fin Pm.c.n) = j := fun j => rfl
   have hA' : ∀ j : Fin c'.n, Pm.Aj (Fin.castLE (le_refl Pm.c.n) j) =
       ((c'.p j : ℝ)) ^ (c'.k j) - 1 := fun j => rfl
@@ -182,7 +175,6 @@ theorem Cb_le (hF : ∀ l, l ≤ Pm.c.n → 0 ≤ Pm.F l) (hL : 0 ≤ Pm.L) :
         rw [← sum_mul, mul_comm (∑ T : Finset (Fin c'.n), wt Pm T.card), ← mul_assoc]
         rfl
 
-/-- `∑_T wt(|T|) = ∑_l C(n,l) wt(l)` -/
 lemma sum_wt (Pm : PX) :
     ∑ T : Finset (Fin Pm.c.n), wt Pm T.card =
       ∑ l ∈ range (Pm.c.n + 1), (Pm.c.n.choose l : ℝ) * wt Pm l := by
@@ -191,7 +183,6 @@ lemma sum_wt (Pm : PX) :
   rw [this]
   simp [nsmul_eq_mul]
 
-/-- if `F_l L ≥ l (log n + 1)` for `l ≥ 2`, then `∑_T wt(|T|) ≤ 2n + 4` -/
 lemma sum_wt_le (Pm : PX) (hn : 1 ≤ Pm.c.n)
     (hF : ∀ l, 2 ≤ l → l ≤ Pm.c.n → (l : ℝ) * (Real.log Pm.c.n + 1) ≤ Pm.F l * Pm.L) :
     ∑ T : Finset (Fin Pm.c.n), wt Pm T.card ≤ 2 * Pm.c.n + 4 := by

@@ -1,9 +1,8 @@
-import SpherePack.Defs
-import SpherePack.MachAux
+module
 
-/-!
-# Volumes of ellipsoids and a lower bound for the log-determinant (Lemma 3.2)
--/
+public import SpherePack.MachAux
+
+@[expose] public section
 
 open MeasureTheory Real Module
 open scoped ENNReal
@@ -12,7 +11,6 @@ namespace SpherePack.Ell
 
 namespace EllAux
 
-/-- `x - x² / (2(1-ε)) ≤ log (1 + x)` for `|x| ≤ ε ≤ 1/2`. -/
 lemma le_log_one_add {ε x : ℝ} (hε : ε ≤ 1 / 2) (hx : |x| ≤ ε) :
     x - x ^ 2 / (2 * (1 - ε)) ≤ Real.log (1 + x) := by
   have hε0 : 0 ≤ ε := (abs_nonneg x).trans hx
@@ -21,7 +19,7 @@ lemma le_log_one_add {ε x : ℝ} (hε : ε ≤ 1 / 2) (hx : |x| ≤ ε) :
   have hx1' : 0 < 1 + x := by linarith
   have hne : 1 + x ≠ 0 := hx1'.ne'
   rcases le_or_gt 0 x with h0 | h0
-  · -- `log (1 + x) = -log (1 - s)` with `s = x / (1 + x) ∈ [0, 1)`
+  ·
     have hs0 : 0 ≤ x / (1 + x) := div_nonneg h0 hx1'.le
     have hs1 : x / (1 + x) < 1 := by rw [div_lt_one hx1']; linarith
     have habs : |x / (1 + x)| < 1 := by rw [abs_of_nonneg hs0]; exact hs1
@@ -45,7 +43,7 @@ lemma le_log_one_add {ε x : ℝ} (hε : ε ≤ 1 / 2) (hx : |x| ≤ ε) :
     have key2 : x ^ 2 / 2 ≤ x ^ 2 / (2 * (1 - ε)) :=
       div_le_div_of_nonneg_left (sq_nonneg x) h1ε (by linarith)
     linarith
-  · -- `-log (1 + x) = ∑ t^(n+1)/(n+1)` with `t = -x ∈ (0, ε]`, compared with a geometric series
+  ·
     have ht0 : 0 < -x := by linarith
     have ht1 : -x < 1 := by linarith
     have habs : |-x| < 1 := by rw [abs_of_pos ht0]; exact ht1
@@ -76,7 +74,6 @@ end EllAux
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
   [MeasurableSpace W] [BorelSpace W]
 
-/-- Volume of the ellipsoid `{w : ⟪A w, w⟫ ≤ 1}` of a positive definite symmetric operator. -/
 theorem volume_ellipsoid (A : W →ₗ[ℝ] W) (hA : A.IsSymmetric)
     (hpos : ∀ w, w ≠ 0 → 0 < inner ℝ (A w) w) :
     0 < LinearMap.det A ∧
@@ -84,7 +81,7 @@ theorem volume_ellipsoid (A : W →ₗ[ℝ] W) (hA : A.IsSymmetric)
         ENNReal.ofReal (vball (finrank ℝ W) / √(LinearMap.det A)) := by
   classical
   have hn : finrank ℝ W = finrank ℝ W := rfl
-  -- `det A > 0` from the eigenvalues
+
   have hdetA : 0 < LinearMap.det A := by
     rw [hA.det_eq_prod_eigenvalues hn]
     refine Finset.prod_pos fun i _ => ?_
@@ -99,7 +96,7 @@ theorem volume_ellipsoid (A : W →ₗ[ℝ] W) (hA : A.IsSymmetric)
     have h := hpos _ hb0
     rw [hb, real_inner_smul_left, real_inner_self_eq_norm_sq, hbn] at h
     simpa using h
-  -- the volume of the unit ball
+
   have hball : volume (Metric.closedBall (0 : W) 1) = ENNReal.ofReal (vball (finrank ℝ W)) := by
     rcases subsingleton_or_nontrivial W with hW | hW
     · have h0 : finrank ℝ W = 0 := Module.finrank_zero_of_subsingleton
@@ -114,7 +111,7 @@ theorem volume_ellipsoid (A : W →ₗ[ℝ] W) (hA : A.IsSymmetric)
       simp [vball]
     · rw [InnerProductSpace.volume_closedBall, ENNReal.ofReal_one, one_pow, one_mul]
       rfl
-  -- a symmetric square root `T` of `A`
+
   obtain ⟨T, hT, hTT⟩ := SpherePack.Mach.exists_sqrt_of_nonneg hA (fun v => by
     by_cases hv : v = 0
     · simp [hv]
@@ -139,9 +136,8 @@ theorem volume_ellipsoid (A : W →ₗ[ℝ] W) (hA : A.IsSymmetric)
   rw [hset, MeasureTheory.Measure.addHaar_preimage_linearMap (μ := volume) hT0, hball, hsq,
     abs_inv, ← ENNReal.ofReal_mul (inv_nonneg.mpr (abs_nonneg _)), inv_mul_eq_div]
 
-/-- `det(1+B)^{-1/2} ≤ exp(-tr B/2 + tr B²/(4(1-ε)))` when the quadratic form of the symmetric
-operator `B` is bounded by `ε ≤ 1/2`. -/
-theorem inv_sqrt_det_le (B : W →ₗ[ℝ] W) (hB : B.IsSymmetric) {ε : ℝ} (hε0 : 0 ≤ ε)
+omit [MeasurableSpace W] [BorelSpace W] in
+theorem inv_sqrt_det_le (B : W →ₗ[ℝ] W) (hB : B.IsSymmetric) {ε : ℝ} (_hε0 : 0 ≤ ε)
     (hε : ε ≤ 1 / 2) (hop : ∀ w, |inner ℝ (B w) w| ≤ ε * ‖w‖ ^ 2) :
     0 < LinearMap.det (1 + B) ∧
       1 / √(LinearMap.det (1 + B)) ≤

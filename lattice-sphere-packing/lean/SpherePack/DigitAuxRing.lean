@@ -1,12 +1,10 @@
-import Mathlib
+module
 
-/-!
-# The Galois ring R = (ZMod p^k)[X]/(f) and Teichmüller lifts (proof of Lemma 6.2)
--/
+public import Mathlib
+
+@[expose] public section
 
 open Polynomial
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack
@@ -17,10 +15,8 @@ variable (p k : ℕ) [hp : Fact p.Prime]
 noncomputable instance instFintypeGF : Fintype (GaloisField p k) := Fintype.ofFinite _
 noncomputable instance instDecEqGF : DecidableEq (GaloisField p k) := Classical.decEq _
 
-/-- a power basis of 𝔽_P over 𝔽_p -/
 def pbF : PowerBasis (ZMod p) (GaloisField p k) := Field.powerBasisOfFiniteOfSeparable _ _
 
-/-- the minimal polynomial of its generator -/
 def gpoly : (ZMod p)[X] := minpoly (ZMod p) (pbF p k).gen
 
 lemma gpoly_monic : (gpoly p k).Monic := minpoly.monic (pbF p k).isIntegral_gen
@@ -30,10 +26,8 @@ lemma gpoly_natDegree : (gpoly p k).natDegree = (pbF p k).dim := (pbF p k).natDe
 lemma pbF_dim (hk : k ≠ 0) : (pbF p k).dim = k := by
   rw [← (pbF p k).finrank, GaloisField.finrank p hk]
 
-/-- the standard lift of a residue -/
 def liftZ (c : ZMod p) : ZMod (p ^ k) := (c.val : ZMod (p ^ k))
 
-/-- a monic lift of the minimal polynomial -/
 def fpoly : (ZMod (p ^ k))[X] :=
   X ^ (pbF p k).dim + ∑ i : Fin (pbF p k).dim, C (liftZ p k ((gpoly p k).coeff i)) * X ^ (i : ℕ)
 
@@ -50,7 +44,6 @@ lemma fpoly_natDegree : (fpoly p k).natDegree = (pbF p k).dim := by
   rw [degree_X_pow]
   exact degree_sum_fin_lt _
 
-/-- reduction ZMod p^k → ZMod p -/
 def redZ : ZMod (p ^ k) →+* ZMod p := ZMod.castHom (dvd_pow_self p (k_ne_zero p k)) (ZMod p)
 
 lemma redZ_liftZ (c : ZMod p) : redZ p k (liftZ p k c) = c := by
@@ -75,16 +68,13 @@ lemma fpoly_map : (fpoly p k).map (redZ p k) = gpoly p k := by
   congr 1
   exact (Fin.sum_univ_eq_sum_range (fun i => C ((gpoly p k).coeff i) * X ^ i) _)
 
-/-- the Galois ring -/
 abbrev Rg := AdjoinRoot (fpoly p k)
 
-/-- its power basis over ZMod p^k -/
 def pbR : PowerBasis (ZMod (p ^ k)) (Rg p k) := AdjoinRoot.powerBasis' (fpoly_monic p k)
 
 lemma pbR_dim : (pbR p k).dim = (pbF p k).dim := by
   simp [pbR, fpoly_natDegree]
 
-/-- the reduction R → 𝔽_P -/
 def red : Rg p k →+* GaloisField p k :=
   AdjoinRoot.lift ((algebraMap (ZMod p) (GaloisField p k)).comp (redZ p k)) (pbF p k).gen (by
     rw [← Polynomial.eval₂_map, fpoly_map, ← Polynomial.aeval_def]
@@ -100,6 +90,7 @@ lemma red_smul (c : ZMod (p ^ k)) (x : Rg p k) : red p k (c • x) = redZ p k c 
   congr 1
   exact red_of p k c
 
+omit hk1 in
 lemma pbR_gen : (pbR p k).gen = AdjoinRoot.root (fpoly p k) := by simp [pbR]
 
 lemma red_expand (x : Rg p k) :
@@ -147,11 +138,13 @@ lemma red_eq_zero_iff (x : Rg p k) : red p k x = 0 ↔ (p : Rg p k) ∣ x := by
   · rintro ⟨y, rfl⟩
     rw [map_mul, map_natCast, CharP.cast_eq_zero, zero_mul]
 
+omit hk1 in
 lemma p_pow_eq_zero : (p : Rg p k) ^ k = 0 := by
   have : ((p ^ k : ℕ) : Rg p k) = 0 := by
     rw [← map_natCast (algebraMap (ZMod (p ^ k)) (Rg p k)), ZMod.natCast_self, map_zero]
   exact_mod_cast this
 
+omit hk1 in
 lemma p_pow_eq_zero_of_le {j : ℕ} (hj : k ≤ j) : (p : Rg p k) ^ j = 0 := by
   rw [← Nat.add_sub_cancel' hj, pow_add, p_pow_eq_zero, zero_mul]
 
@@ -166,11 +159,9 @@ lemma isUnit_of_red_ne_zero (x : Rg p k) (hx : red p k x ≠ 0) : IsUnit x := by
     rw [this]; exact hnil.isUnit_one_add
   exact isUnit_of_mul_isUnit_left hu
 
-/-- a basis of R over ZMod p^k indexed by Fin k -/
 def bR : Module.Basis (Fin k) (ZMod (p ^ k)) (Rg p k) :=
   (pbR p k).basis.reindex (finCongr ((pbR_dim p k).trans (pbF_dim p k (k_ne_zero p k))))
 
-/-- coordinates in R -/
 def coordR (x : Rg p k) (i : Fin k) : ZMod (p ^ k) := (bR p k).repr x i
 
 lemma coordR_add (x y : Rg p k) (i : Fin k) : coordR p k (x + y) i = coordR p k x i + coordR p k y i := by
@@ -198,7 +189,6 @@ lemma dvd_iff_coord (j : ℕ) (x : Rg p k) :
     have : (bR p k).repr x i = coordR p k x i := rfl
     rw [this, hz i]; simp only [Algebra.smul_def, map_mul, map_pow, map_natCast]; ring
 
-/-- the Teichmüller lift, x ↦ (any lift)^(p^(k k)) -/
 def Lf (a : GaloisField p k) : Rg p k := Function.surjInv (red_surj p k) a
 
 lemma red_Lf (a : GaloisField p k) : red p k (Lf p k a) = a := Function.surjInv_eq _ a
@@ -225,8 +215,6 @@ lemma red_T (a : GaloisField p k) : red p k (T p k a) = a := by
     rw [Fintype.card_eq_nat_card, GaloisField.card p k (k_ne_zero p k)]
   rw [pow_mul, ← hc, FiniteField.pow_card_pow]
 
-lemma T_isUnit (a : GaloisField p k) (ha : a ≠ 0) : IsUnit (T p k a) :=
-  isUnit_of_red_ne_zero p k _ (by rw [red_T]; exact ha)
-
 end DigitAux
 end SpherePack
+

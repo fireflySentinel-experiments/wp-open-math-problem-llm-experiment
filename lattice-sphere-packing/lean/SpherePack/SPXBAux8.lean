@@ -1,11 +1,8 @@
-import SpherePack.SPXBAux7
+module
 
-/-!
-# The sections of the glued lattice: trivial coordinates (proof of Proposition 6.1)
+public import SpherePack.SPXBAux7
 
-`covol (Γ ∩ fibSec 𝓛 true) = covol (NN (PJ 𝓛))` (projection, slice `ℤ^v`) and
-`covol (Γ ∩ fibSec 𝓛 false) = covol (NN (KJ 𝓛))`, in Y-coordinates.
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -15,7 +12,6 @@ open SPX LatGen Digit
 
 variable {p k : ℕ} [Fact p.Prime]
 
-/-- Y-points with `e = true` -/
 def eTr (u v : ℕ) (𝓛 : Finset (Line p k)) : YF p k u v 𝓛 true ≃ (Fin u × Yc p k 𝓛) ⊕ Fin v where
   toFun y := match y with
     | ⟨Sum.inl (ℓ, κ, t), h⟩ => Sum.inl (κ, ⟨(ℓ, t), h⟩)
@@ -28,7 +24,6 @@ def eTr (u v : ℕ) (𝓛 : Finset (Line p k)) : YF p k u v 𝓛 true ≃ (Fin u
   right_inv z := by
     rcases z with ⟨κ, ⟨⟨ℓ, t⟩, h⟩⟩ | m <;> rfl
 
-/-- Y-points with `e = false` -/
 def eFa (u v : ℕ) (𝓛 : Finset (Line p k)) : YF p k u v 𝓛 false ≃ Fin u × Yc p k 𝓛 where
   toFun y := match y with
     | ⟨Sum.inl (ℓ, κ, t), h⟩ => (κ, ⟨(ℓ, t), h⟩)
@@ -67,10 +62,10 @@ theorem covol_MF_true (𝓛 : Finset (Line p k)) :
     haveI := (B.NN_lat 𝓛 (B.PJ 𝓛) (fun f hf => B.KJ_le 𝓛 (B.pk_mem 𝓛 f hf))).1
     haveI := (B.NN_lat 𝓛 (B.PJ 𝓛) (fun f hf => B.KJ_le 𝓛 (B.pk_mem 𝓛 f hf))).2
     ZLattice.covolume (MF p k u v B.Γ 𝓛 true) = ZLattice.covolume (B.NN 𝓛 (B.PJ 𝓛)) := by
-  haveI := (MF_lat p k u v B.Γ B.sandw 𝓛 true).1
-  haveI := (MF_lat p k u v B.Γ B.sandw 𝓛 true).2
-  haveI := (B.NN_lat 𝓛 (B.PJ 𝓛) (fun f hf => B.KJ_le 𝓛 (B.pk_mem 𝓛 f hf))).1
-  haveI := (B.NN_lat 𝓛 (B.PJ 𝓛) (fun f hf => B.KJ_le 𝓛 (B.pk_mem 𝓛 f hf))).2
+  have := (MF_lat p k u v B.Γ B.sandw 𝓛 true).1
+  have := (MF_lat p k u v B.Γ B.sandw 𝓛 true).2
+  have := (B.NN_lat 𝓛 (B.PJ 𝓛) (fun f hf => B.KJ_le 𝓛 (B.pk_mem 𝓛 f hf))).1
+  have := (B.NN_lat 𝓛 (B.PJ 𝓛) (fun f hf => B.KJ_le 𝓛 (B.pk_mem 𝓛 f hf))).2
   classical
   let φ : ((Fin u × Yc p k 𝓛) ⊕ Fin v → ℝ) ≃ₗ[ℝ] (YF p k u v 𝓛 true → ℝ) :=
     LinearEquiv.funCongrLeft ℝ ℝ (eTr u v 𝓛)
@@ -148,10 +143,10 @@ theorem covol_MF_false (𝓛 : Finset (Line p k)) :
     haveI := (B.NN_lat 𝓛 (B.KJ 𝓛) (fun f hf => B.pk_mem 𝓛 f hf)).1
     haveI := (B.NN_lat 𝓛 (B.KJ 𝓛) (fun f hf => B.pk_mem 𝓛 f hf)).2
     ZLattice.covolume (MF p k u v B.Γ 𝓛 false) = ZLattice.covolume (B.NN 𝓛 (B.KJ 𝓛)) := by
-  haveI := (MF_lat p k u v B.Γ B.sandw 𝓛 false).1
-  haveI := (MF_lat p k u v B.Γ B.sandw 𝓛 false).2
-  haveI := (B.NN_lat 𝓛 (B.KJ 𝓛) (fun f hf => B.pk_mem 𝓛 f hf)).1
-  haveI := (B.NN_lat 𝓛 (B.KJ 𝓛) (fun f hf => B.pk_mem 𝓛 f hf)).2
+  have := (MF_lat p k u v B.Γ B.sandw 𝓛 false).1
+  have := (MF_lat p k u v B.Γ B.sandw 𝓛 false).2
+  have := (B.NN_lat 𝓛 (B.KJ 𝓛) (fun f hf => B.pk_mem 𝓛 f hf)).1
+  have := (B.NN_lat 𝓛 (B.KJ 𝓛) (fun f hf => B.pk_mem 𝓛 f hf)).2
   refine covol_reindex (eFa u v 𝓛) (B.NN 𝓛 (B.KJ 𝓛)) _ (fun x => ?_)
   have hcopy : ∀ κ, copyF x κ = fun q => x ((eFa u v 𝓛).symm (κ, q)) := fun κ => rfl
   have htriv : ∀ m', extF p k u v 𝓛 false x (Sum.inr m') = 0 := fun m' =>

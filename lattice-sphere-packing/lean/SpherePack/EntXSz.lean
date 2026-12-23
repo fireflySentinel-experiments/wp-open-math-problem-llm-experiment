@@ -1,13 +1,11 @@
-import SpherePack.EntXBasic
-import SpherePack.EntXLayer
+module
 
-/-!
-# `Sz` (and `64 Cerr ≤ L⁴`) from `Basic` and the regime `Reg`
--/
+public import SpherePack.EntXBasic
+public import SpherePack.EntXLayer
+
+@[expose] public section
 
 open Finset Real
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack.X.EntXAux
@@ -17,22 +15,23 @@ lemma D_eq (Pm : PX) : Pm.D = Pm.K * Pm.L := rfl
 variable {Pm : PX} {t Cerr eps₀ CXmax : ℝ} (B : Basic Pm t) (R : Reg Cerr eps₀ CXmax t)
 include B R
 
+omit R in
 lemma s_L2 : t / 2 ≤ Pm.L := by linarith [B.hL1, B.ht]
-lemma s_Lpos : 0 < Pm.L := by linarith [s_L2 B R, B.ht]
-lemma s_L1 : 1 ≤ Pm.L := by linarith [s_L2 B R, B.ht]
+omit R in
+lemma s_L1 : 1 ≤ Pm.L := by linarith [s_L2 B, B.ht]
 
+omit B in
 lemma s_t3 : (t + 1) ^ 3 ≤ Real.exp (t / 4) := by
   obtain ⟨-, -, -, r4, -⟩ := id R
   have e : Real.exp (t / 4) = Real.exp (1 / 4 * t) := by ring_nf
   rw [e]; linarith
 
-lemma s_K3 : (t + 1) ^ 3 ≤ Pm.K := le_trans (s_t3 B R) B.hK1
+lemma s_K3 : (t + 1) ^ 3 ≤ Pm.K := le_trans (s_t3 R) B.hK1
 
 lemma s_Kt : t + 1 ≤ Pm.K := by
   have h1 : t + 1 ≤ (t + 1) ^ 3 := le_self_pow₀ (by linarith [B.ht]) (by norm_num)
   linarith [s_K3 B R]
 
-/-- `M e^{0.06 t} ≤ K` with `M = (130/3)(t+1)²` -/
 lemma s_KE : 130 / 3 * (t + 1) ^ 2 * Real.exp (6 / 100 * t) ≤ Pm.K := by
   obtain ⟨-, -, -, -, r5, -⟩ := id R
   have e : Real.exp (t / 4) = Real.exp (19 / 100 * t) * Real.exp (6 / 100 * t) := by
@@ -40,17 +39,17 @@ lemma s_KE : 130 / 3 * (t + 1) ^ 2 * Real.exp (6 / 100 * t) ≤ Pm.K := by
   have h := mul_le_mul_of_nonneg_right r5 (Real.exp_pos (6 / 100 * t)).le
   linarith [B.hK1]
 
+omit R in
 lemma s_X1 : 1 ≤ Real.exp (6 / 100 * t) := Real.one_le_exp (by linarith [B.ht])
 
 lemma s_KL : (t + 1) * (t / 2) ≤ Pm.K * Pm.L :=
-  mul_le_mul (s_Kt B R) (s_L2 B R) (by linarith [B.ht]) B.hK0.le
+  mul_le_mul (s_Kt B R) (s_L2 B) (by linarith [B.ht]) B.hK0.le
 
-/-- `E ≤ D/2` -/
 lemma s_ED : 2 * Pm.E ≤ Pm.D := by
   have hE := B.hE2
   have hKE := s_KE B R
-  have hX := s_X1 B R
-  have hL := s_L1 B R
+  have hX := s_X1 B
+  have hL := s_L1 B
   have ht : (2 : ℝ) ≤ 130 / 3 * (t + 1) ^ 2 := by nlinarith [B.ht]
   have h1 : 2 * Real.exp (6 / 100 * t) ≤ 130 / 3 * (t + 1) ^ 2 * Real.exp (6 / 100 * t) :=
     mul_le_mul_of_nonneg_right ht (by linarith)
@@ -60,7 +59,6 @@ lemma s_ED : 2 * Pm.E ≤ Pm.D := by
 lemma s_D1 : 1 ≤ Pm.D := by
   rw [D_eq Pm]; nlinarith [s_KL B R, B.ht]
 
-/-- `n D ≤ (4/3) T` -/
 lemma s_nTD : (Pm.c.n : ℝ) * Pm.D ≤ 4 / 3 * Pm.T := by
   have h1 := B.hn2
   have h2 := s_ED B R
@@ -117,19 +115,37 @@ lemma s_nDE : 4 * (Pm.c.n : ℝ) ≤ Real.exp (Pm.D - Pm.E) := by
 
 lemma s_L4 : 64 * Cerr ≤ Pm.L ^ 4 := by
   obtain ⟨-, -, -, -, -, -, -, -, r9⟩ := id R
-  have hL := s_L2 B R
-  have hL1 := s_L1 B R
+  have hL := s_L2 B
+  have hL1 := s_L1 B
   have h1 : Pm.L ≤ Pm.L ^ 4 := le_self_pow₀ hL1 (by norm_num)
   have h2 : Cerr ≤ |Cerr| := le_abs_self Cerr
   linarith
 
 theorem sz_of : Sz Pm where
-  kL_ge := B.hkL2
-  E_log2 := by
-    have := Real.log_two_lt_d9
-    linarith [B.hE1, s_L1 B R]
+  Aj_ge := by
+    intro j
+    unfold PX.Aj
+    have hp2 : (2 : ℝ) ≤ Pm.c.p j := by exact_mod_cast (Pm.c.prime j).two_le
+    have hp : (0 : ℝ) < Pm.c.p j := by linarith
+    have e : (Pm.c.p j : ℝ) ^ (Pm.c.k j) = Real.exp (Pm.c.k j * Pm.Lj j) := by
+      unfold PX.Lj; rw [← Real.log_pow, Real.exp_log (by positivity)]
+    have hpk : (2 : ℝ) ≤ (Pm.c.p j : ℝ) ^ (Pm.c.k j) :=
+      le_trans hp2 (le_self_pow₀ (by linarith) (by have := Pm.c.one_le_k j; omega))
+    rw [e] at hpk ⊢
+    have h1 : Real.exp (Pm.D - Pm.E) * 2 ≤ Real.exp (Pm.c.k j * Pm.Lj j) := by
+      have h2 : Real.exp (Pm.D - Pm.E) * 2 ≤ Real.exp (Pm.D - Pm.E / 2) := by
+        have : Real.exp (Pm.D - Pm.E / 2) = Real.exp (Pm.D - Pm.E) * Real.exp (Pm.E / 2) := by
+          rw [← Real.exp_add]; ring_nf
+        rw [this]
+        apply mul_le_mul_of_nonneg_left _ (Real.exp_pos _).le
+        have : Real.log 2 ≤ Pm.E / 2 := by linarith [Real.log_two_lt_d9, B.hE1, s_L1 B]
+        calc (2 : ℝ) = Real.exp (Real.log 2) := (Real.exp_log (by norm_num)).symm
+          _ ≤ Real.exp (Pm.E / 2) := Real.exp_le_exp.2 this
+      exact h2.trans (Real.exp_le_exp.2 (B.hkL2 j))
+    linarith
   nKL := s_nKL B R
   nDE := s_nDE B R
   U1 := B.hU
 
 end SpherePack.X.EntXAux
+

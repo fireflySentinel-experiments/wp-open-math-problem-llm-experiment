@@ -1,8 +1,8 @@
-import SpherePack.Setup
+module
 
-/-!
-# Number of lines: (number of canonical vectors) * (p - 1) = p^k - 1
--/
+public import SpherePack.Setup
+
+@[expose] public section
 
 open Finset
 
@@ -69,7 +69,7 @@ lemma card_line_pos (p k : ℕ) [Fact p.Prime] (hk : 1 ≤ k) : 0 < Fintype.card
   have hp := (Fact.out : p.Prime).two_le
   have : p ≤ p ^ k := Nat.le_self_pow (by omega) p
   by_contra h0
-  push_neg at h0
+  push Not at h0
   rw [Nat.le_zero.1 h0, zero_mul] at h
   omega
 

@@ -1,12 +1,10 @@
-import SpherePack.EntXAux
+module
 
-/-!
-# The block inequality: (7.3) for one configuration from `BlkHyp`
--/
+public import SpherePack.EntXAux
+
+@[expose] public section
 
 open Finset Real
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack.X.EntXAux
@@ -29,10 +27,8 @@ lemma Rfib_at (m : Finset (Fin c.n) → ℝ) (z : ℕ → Fin c.n → ℝ) (δ �
   simp only [Rfib, St.tj, St.ind, St.NL, negMulLog, one_div, Real.log_inv, decide_eq_true_eq]
   split_ifs <;> ring
 
-/-- `θ_I` of a section -/
 abbrev th (S : Finset c.Comp) (I : Finset (Fin c.n)) : ℝ := St.θ (LnC c) S I
 
-/-- `E|f_I - g|` -/
 abbrev Dl (S : Finset c.Comp) (I : Finset (Fin c.n)) : ℝ := St.Dl (LnC c) S I
 
 lemma EI_min_le (S : Finset c.Comp) (J : Finset (Fin c.n)) (j : Fin c.n) (hj : j ∉ J) :
@@ -65,7 +61,6 @@ include hB
 
 lemma wI_pos (I : Finset (Fin c.n)) : 0 < wI c m I := mul_pos (hB.m_pos I) (prodA_pos c I)
 
-/-- the four parts of the lower bound on the fibre `(j, I)` -/
 def P4 (m : Finset (Fin c.n) → ℝ) (β : ℕ → ℝ) (L Cerr : ℝ) (S : Finset c.Comp)
     (I : Finset (Fin c.n)) (j : Fin c.n) : ℝ :=
   if I.card = 1 then (∏ i ∈ univ \ I, Aj c i) * (1 / 8 * m (I.erase j) * L) *
@@ -88,12 +83,12 @@ lemma fibre_lower (S : Finset c.Comp) (I : Finset (Fin c.n)) (j : Fin c.n) (hj :
   rw [St.EI_add, St.EI_add, St.EI_mul_left, St.EI_mul_left, mul_add (∏ i ∈ univ \ I, Aj c i),
     mul_add (∏ i ∈ univ \ I, Aj c i)]
   have hw := wI_erase c m I j hj
-  -- first part
+
   have e1 : (∏ i ∈ univ \ I, Aj c i) * (m (I.erase j) * Aj c j *
       St.EI (LnC c) I (fun x => negMulLog (St.tj (LnC c) S j x))) =
       wI c m (I.erase j) * St.EI (LnC c) I (fun x => negMulLog (St.tj (LnC c) S j x)) := by
     rw [← hw]; ring
-  -- second part
+
   have hI1 : 1 ≤ I.card := Finset.card_pos.2 ⟨j, hj⟩
   have hIn : I.card ≤ c.n := by have := Finset.card_le_univ I; rwa [Fintype.card_fin] at this
   have hbr := St.bracket_bound (LnC c) S (I.erase j) j hJ (z I.card j) (δ I.card)
@@ -107,8 +102,12 @@ lemma fibre_lower (S : Finset c.Comp) (I : Finset (Fin c.n)) (j : Fin c.n) (hj :
           δ I.card * (1 - St.ind S x) * St.tj (LnC c) S j x) := by
     unfold wI; ring
   have hwL : 0 ≤ wI c m I * L := mul_nonneg (wI_pos hB I).le hB.L_pos.le
-  have h2 := mul_le_mul_of_nonneg_left hbr.1 hwL
-  -- third part
+  have hm : max (z I.card j) (δ I.card) ≤ z I.card j + δ I.card :=
+    max_le (le_add_of_nonneg_right (hB.δ_nonneg _ hIn))
+      (le_add_of_nonneg_left (hB.z_nonneg _ hI1 hIn _))
+  have h2 := mul_le_mul_of_nonneg_left ((sub_le_sub_left
+    (mul_le_mul_of_nonneg_right hm (St.Dl_nonneg (LnC c) S (I.erase j))) _).trans hbr.1) hwL
+
   have h3 : P4 m β L Cerr S I j ≤ (∏ i ∈ univ \ I, Aj c i) * St.EI (LnC c) I (fun x =>
       if I.card = 1 then
           1 / 8 * m (I.erase j) * L * (St.tj (LnC c) S j x * (1 - St.tj (LnC c) S j x))

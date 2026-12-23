@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux21
+module
 
-/-!
-# Proposition 5.3: counting lines in the graph pieces of a split copy
--/
+public import SpherePack.SPXFAux21
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -42,6 +42,7 @@ lemma tlog_le (m N : ℕ) (hmN : m ≤ N) (hN : 0 < N) (K : ℝ) (hK1 : 1 ≤ K)
       _ = K * ((m : ℝ) / N) := by ring
   · nlinarith
 
+omit hp [NeZero u] in
 lemma card_split (hcpu : hcp p k l nt s ≤ u) :
     (univ.filter (fun κ : Fin u => (κ : ℕ) < hcp p k l nt s)).card = hcp p k l nt s := by
   rw [← Finset.card_range (hcp p k l nt s)]
@@ -50,6 +51,7 @@ lemma card_split (hcpu : hcp p k l nt s ≤ u) :
   rw [mem_range] at hn
   exact ⟨⟨n, by omega⟩, by simpa using hn, rfl⟩
 
+omit [NeZero u] in
 lemma JL_graph_ne (h : GoodL p k l u nt s) {κ : Fin u} (hκ : (κ : ℕ) < hcp p k l nt s)
     {c c' : Fin (p ^ (k - s))} (hcc : c ≠ c') (a : Line p (vdim p k s (some (some c))))
     (b : Line p (vdim p k s (some (some c')))) :
@@ -62,7 +64,8 @@ lemma JL_graph_ne (h : GoodL p k l u nt s) {κ : Fin u} (hκ : (κ : ℕ) < hcp 
   exact hcc (by simpa using h2)
 
 open Classical in
-/-- lines of the graph pieces inside (resp. outside) `𝓛` are counted at most once -/
+
+omit [NeZero u] in
 lemma sum_card_graph (h : GoodL p k l u nt s) {κ : Fin u} (hκ : (κ : ℕ) < hcp p k l nt s)
     (𝓛 : Finset (Line p k)) :
     ∑ c : Fin (p ^ (k - s)), ((univ.filter (fun ℓ' : Line p (vdim p k s (some (some c))) =>
@@ -83,6 +86,7 @@ lemma sum_card_graph (h : GoodL p k l u nt s) {κ : Fin u} (hκ : (κ : ℕ) < h
   exact_mod_cast this
 
 open Classical in
+omit [NeZero u] in
 lemma sum_card_graph_compl (h : GoodL p k l u nt s) {κ : Fin u} (hκ : (κ : ℕ) < hcp p k l nt s)
     (𝓛 : Finset (Line p k)) :
     ∑ c : Fin (p ^ (k - s)), ((univ.filter (fun ℓ' : Line p (vdim p k s (some (some c))) =>

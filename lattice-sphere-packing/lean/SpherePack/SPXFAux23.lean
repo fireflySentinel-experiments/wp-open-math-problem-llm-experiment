@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux22
+module
 
-/-!
-# Proposition 5.3: the deviation of the line fractions of the graph pieces
--/
+public import SpherePack.SPXFAux22
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -15,7 +15,6 @@ open SPReg
 
 variable {p k l u nt s : ℕ} [hp : Fact p.Prime] [NeZero u] {η : ℝ}
 
-/-- the line fraction of a piece -/
 def tfr (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (σ : Fin u × PL p k s) : ℝ :=
   (secLs h 𝓛 σ).card / Fintype.card (Line p (vdim p k s σ.2))
 
@@ -34,7 +33,7 @@ lemma ratio_le (h2s : 2 ≤ s) (hsk : s ≤ k) :
       _ ≤ (p : ℝ) ^ 2 := by gcongr
       _ ≤ (p : ℝ) ^ s := pow_le_pow_right₀ hp1.le h2s
   have hP : (1 : ℝ) ≤ (p : ℝ) ^ (k - s) := one_le_pow₀ hp1.le
-  -- multiply by p - 1
+
   have key : (Fintype.card (Line p k) : ℝ) * ((p : ℝ) - 1) ≤
       2 * (p : ℝ) ^ (k - s) * (Fintype.card (Line p s) : ℝ) * ((p : ℝ) - 1) := by
     rw [hk, mul_assoc, hs, hps]
@@ -42,12 +41,13 @@ lemma ratio_le (h2s : 2 ≤ s) (hsk : s ≤ k) :
   exact le_of_mul_le_mul_right key hpm
 
 open Classical in
+omit [NeZero u] in
 lemma graph_dev (h : GoodL p k l u nt s) (hl : l ≠ 1) {κ : Fin u} (hκ : (κ : ℕ) < hcp p k l nt s)
     (𝓛 : Finset (Line p k)) :
     ∑ c : Fin (p ^ (k - s)), |tfr h 𝓛 (κ, some (some c)) - (𝓛.card : ℝ) / Fintype.card (Line p k)| ≤
       3 * (p : ℝ) ^ (k - s) * min ((𝓛.card : ℝ) / Fintype.card (Line p k))
         (1 - (𝓛.card : ℝ) / Fintype.card (Line p k)) := by
-  obtain ⟨hu, hk2, ⟨hl1, _⟩ | ⟨_, hs2, h2s, _, _⟩⟩ := id h
+  obtain ⟨hu, hk2, ⟨hl1, _⟩ | ⟨_, hs2, h2s, _⟩⟩ := id h
   · exact absurd hl1 hl
   have hsk : s ≤ k := by omega
   set N : ℝ := (Fintype.card (Line p k) : ℝ) with hN

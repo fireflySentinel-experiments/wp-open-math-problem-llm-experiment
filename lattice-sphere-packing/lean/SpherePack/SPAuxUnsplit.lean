@@ -1,13 +1,8 @@
-import SpherePack.SPReg
-import SpherePack.UnsplitAux
+module
 
-/-!
-# Sections of `Λ⁻(k)`: (5.3) (the unpartitioned copies in the proof of Proposition 5.3)
+public import SpherePack.UnsplitAux
 
-For a union `S` of non-zero parts of lines in the dual of `(ZMod p)^k` (no zero character),
-`t = |S|/(p^k - 1)`: `H_R(S) - k L_p t ≥ (p^k - 1) t log(1/t)`. Follows from `SPReg.Dgap_nonneg`,
-`SPReg.lemma1_a`, `SPReg.lemma1_b` and `SPReg.HR_compl` by the case analysis of the proof of Lemma 5.2.
--/
+@[expose] public section
 
 open Real
 namespace SpherePack
@@ -36,7 +31,7 @@ theorem unsplit_bound2 : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ 
   have hA : A = B - 1 := rfl
   have hBp : (p:ℝ) ≤ B := le_trans (by nlinarith) hBp2
   have hA0 : 0 < A := by rw [hA]; nlinarith
-  -- cardinalities
+
   have hcard_univ := UnsplitAux.card_univ_Ag p k
   have hpk1 : 1 ≤ p ^ k := Nat.one_le_pow _ _ (Fact.out : p.Prime).pos
   have hbN : S.card + 1 ≤ p ^ k := by
@@ -56,7 +51,7 @@ theorem unsplit_bound2 : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ 
   rw [hLHS]
   have hD : ∀ T : Finset (SPReg.Ag p k),
       SPReg.Dgap p k T = SPReg.HR p k T - (T.card : ℝ) * Real.log (B / T.card) := fun T => rfl
-  -- `t = 0`
+
   rcases Nat.eq_zero_or_pos S.card with hb0 | hbpos
   · have := SPReg.Dgap_nonneg p k S hS
     rw [hD, hb0] at this
@@ -71,7 +66,7 @@ theorem unsplit_bound2 : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ 
   have hHR : SPReg.HR p k S = SPReg.Dgap p k S + S.card * Real.log (B / S.card) := by
     rw [hD]; ring
   have htb : (k:ℝ) * Real.log p * t = k * Real.log p * S.card / A := by rw [ht]; ring
-  -- `t = 1`
+
   by_cases hbA' : (S.card : ℝ) = A
   · have hbN' : S.card + 1 = p ^ k := by
       have : ((S.card + 1 : ℕ) : ℝ) = ((p ^ k : ℕ) : ℝ) := by
@@ -101,7 +96,7 @@ theorem unsplit_bound2 : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ 
     push_cast at this
     rw [hA, ← hpkR]; push_cast; linarith
   by_cases hb2 : (S.card : ℝ) < 2 * B / p
-  · -- small `b`: Lemma 5.1, case `0 ∉ S`
+  ·
     have hDa := SPReg.lemma1_a p k S hS (Finset.card_pos.1 hbpos) h0 hp2
     have hb2' : (S.card : ℝ) * p < 2 * B := by rwa [lt_div_iff₀ hp0] at hb2
     have hkt : (k:ℝ) * Real.log p * t ≤ 1 / 4 := by
@@ -112,7 +107,7 @@ theorem unsplit_bound2 : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ 
     linarith
   push Not at hb2
   by_cases hb3 : (S.card : ℝ) ≤ B / 2
-  · -- middle `b`: Lemma 5.1, case `2P/p ≤ |S| ≤ P/2`
+  ·
     have hDb := SPReg.lemma1_b p k S hS hb2 hb3
     have hkt : (k:ℝ) * Real.log p * t ≤ S.card / 40 := by
       rw [htb, div_le_iff₀ hA0]
@@ -120,7 +115,7 @@ theorem unsplit_bound2 : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ 
       nlinarith
     linarith
   push Not at hb3
-  -- large `b`: pass to the complement
+
   have hSc := UnsplitAux.lineUnion_compl p k hS
   have hrN : Sᶜ.card = p ^ k - S.card := by rw [Finset.card_compl, ← Finset.card_univ, hcard_univ]
   have hrR : (Sᶜ.card : ℝ) = B - S.card := by
@@ -166,17 +161,6 @@ theorem unsplit_bound2 : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ 
       mul_le_mul_of_nonneg_left hlog2 hr0.le
     have : (k:ℝ) * Real.log p ≤ Sᶜ.card := by linarith
     linarith
-
-theorem unsplit_bound : ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ p → ∀ k : ℕ, 16 ≤ k →
-    (k : ℝ) ≤ (p : ℝ) ^ ((1 : ℝ) / 10) → ∀ S : Finset (SPReg.Ag p k), SPReg.IsLineUnion p k S →
-    (0 : SPReg.Ag p k) ∉ S →
-    let A : ℝ := (p : ℝ) ^ k - 1
-    let t : ℝ := S.card / A
-    A * (t * Real.log (1 / t)) ≤ SPReg.HR p k S - k * Real.log p * t := by
-  obtain ⟨p₀, h⟩ := unsplit_bound2
-  refine ⟨p₀, fun p _ hp k hk16 hkp S hS h0 => h p hp k hk16 ?_ S hS h0⟩
-  have hp1 : (1:ℝ) ≤ p := by exact_mod_cast (Fact.out : p.Prime).one_lt.le
-  exact hkp.trans (Real.rpow_le_rpow_of_exponent_le hp1 (by norm_num))
 
 end SPAux
 end SpherePack

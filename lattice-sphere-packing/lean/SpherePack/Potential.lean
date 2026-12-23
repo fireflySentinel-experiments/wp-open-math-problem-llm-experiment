@@ -1,32 +1,20 @@
-import Mathlib
+module
 
-/-!
-# The potential functions `erfc`, `P_t`, `F_t`
+public import Mathlib
 
-`erfc x = 2/√π ∫_x^∞ e^{-w²} dw`, `P_t(y) = erfc (y / (2√t))`, `F_t(y) = ∫_0^t P_u(y) du`
-These are the functions `φ_t = P_t` and `Φ_t = F_t` of §3 of the paper: `φ_t(b) = 2 P{√(2t) ξ ≥ b}`
-for a standard normal `ξ`. They are used in Lemma 3.1 (`PolyMax.lean`) and Lemma 3.2 (`ShellKernel.lean`,
-`Shell.lean`).
--/
+@[expose] public section
 
 open MeasureTheory Real Set Filter Topology
 noncomputable section
 namespace SpherePack
 
-/-- `erfc x = 2/√π ∫_x^∞ e^{-w²} dw`. -/
 def erfc (x : ℝ) : ℝ := 2 / √π * ∫ w in Ioi x, Real.exp (-w ^ 2)
 
-/-- `P_t(y) = erfc (y / (2 √t))`. -/
 def Pt (t y : ℝ) : ℝ := erfc (y / (2 * √t))
 
-/-- `F_t(y) = ∫_0^t P_u(y) du`. -/
 def Ft (t y : ℝ) : ℝ := ∫ u in (0:ℝ)..t, Pt u y
 
-/-! Auxiliary lemmas live in `SpherePack.PotAux`. -/
-
 namespace PotAux
-
-/-! ### Gaussian integrals -/
 
 lemma integrable_exp_neg_sq : Integrable (fun w : ℝ => Real.exp (-w ^ 2)) := by
   simpa using integrable_exp_neg_mul_sq (b := 1) one_pos
@@ -36,11 +24,6 @@ lemma integral_Ioi_zero_exp_neg_sq : ∫ w in Ioi (0:ℝ), Real.exp (-w ^ 2) = �
 
 lemma integral_exp_neg_sq : ∫ w : ℝ, Real.exp (-w ^ 2) = √π := by
   simpa using integral_gaussian 1
-
-lemma tendsto_exp_neg_sq : Tendsto (fun x : ℝ => Real.exp (-x ^ 2)) atTop (𝓝 0) :=
-  Real.tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp (tendsto_pow_atTop two_ne_zero))
-
-/-! ### `erfc` -/
 
 lemma erfc_eq_one_sub (x : ℝ) :
     erfc x = 1 - 2 / √π * ∫ w in (0:ℝ)..x, Real.exp (-w ^ 2) := by
@@ -96,7 +79,6 @@ lemma erfc_antitone : Antitone erfc := by
       (ae_of_all _ fun w => (Real.exp_pos _).le) (Ioi_subset_Ioi hxy).eventuallyLE)
     (by positivity)
 
-/-- Gaussian tail bound. -/
 lemma erfc_le_exp {x : ℝ} (hx : 0 ≤ x) : erfc x ≤ Real.exp (-x ^ 2) := by
   have hpi : (0:ℝ) < √π := Real.sqrt_pos.2 Real.pi_pos
   have hcov : ∫ t in Ioi (0:ℝ), Real.exp (-(t + x) ^ 2) = ∫ w in Ioi x, Real.exp (-w ^ 2) := by
@@ -124,13 +106,6 @@ lemma erfc_le_exp {x : ℝ} (hx : 0 ≤ x) : erfc x ≤ Real.exp (-x ^ 2) := by
 
 namespace PotAux
 
-lemma tendsto_erfc_atTop : Tendsto erfc atTop (𝓝 0) := by
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds tendsto_exp_neg_sq
-    (Eventually.of_forall erfc_nonneg) ?_
-  filter_upwards [eventually_ge_atTop 0] with x hx using erfc_le_exp hx
-
-/-! ### `P_t` and `F_t` -/
-
 lemma measurable_Pt_left (y : ℝ) : Measurable fun u => Pt u y := by
   unfold Pt
   exact measurable_erfc.comp
@@ -152,7 +127,7 @@ lemma Pt_le_one (u : ℝ) {y : ℝ} (hy : 0 ≤ y) : Pt u y ≤ 1 :=
 
 end PotAux
 
-lemma Ft_nonneg {t y : ℝ} (ht : 0 ≤ t) (hy : 0 ≤ y) : 0 ≤ Ft t y :=
+lemma Ft_nonneg {t y : ℝ} (ht : 0 ≤ t) (_hy : 0 ≤ y) : 0 ≤ Ft t y :=
   intervalIntegral.integral_nonneg ht fun u _ => Pt_nonneg u y
 
 lemma Ft_le {t y : ℝ} (ht : 0 ≤ t) (hy : 0 ≤ y) : Ft t y ≤ t := by
@@ -161,10 +136,6 @@ lemma Ft_le {t y : ℝ} (ht : 0 ≤ t) (hy : 0 ≤ y) : Ft t y ≤ t := by
   unfold Ft
   simpa using h
 
-lemma Ft_zero_right {t : ℝ} (ht : 0 ≤ t) : Ft t 0 = t := by
-  simp [Ft, Pt, erfc_zero]
-
-/-- `F_t` is antitone in `y` on `[0, ∞)`. -/
 lemma Ft_antitoneOn {t : ℝ} (ht : 0 ≤ t) : AntitoneOn (Ft t) (Ici 0) := by
   intro y₁ _ y₂ _ h
   apply intervalIntegral.integral_mono_on ht (intervalIntegrable_Pt _ _ _)
@@ -172,7 +143,6 @@ lemma Ft_antitoneOn {t : ℝ} (ht : 0 ≤ t) : AntitoneOn (Ft t) (Ici 0) := by
   intro u _
   exact erfc_antitone (by gcongr)
 
-/-- Crude tail bound used for the operator-norm constraints. -/
 lemma Ft_le_exp {t y : ℝ} (ht : 0 < t) (hy : 0 ≤ y) : Ft t y ≤ t * Real.exp (-y ^ 2 / (4 * t)) := by
   have hpt : ∀ u ∈ Ioo (0:ℝ) t, Pt u y ≤ Real.exp (-y ^ 2 / (4 * t)) := by
     intro u hu

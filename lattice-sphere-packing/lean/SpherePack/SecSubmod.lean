@@ -1,17 +1,9 @@
-import Mathlib
-import SpherePack.SecSubmodAux
-import SpherePack.SecSubmodAux2
+module
 
-/-!
-# Submodularity of section covolumes and its symmetric consequence
-(the inequality (6.3), used in the proof of Proposition 6.1)
+public import SpherePack.SecSubmodAux
+public import SpherePack.SecSubmodAux2
 
-`h(S) = 2 log covol(Λ ∩ V_S)` for an orthogonal decomposition `E = ⊕_i V_i` and a lattice `Λ` all of whose sections
-are full rank is submodular: `h(S) + h(S') ≥ h(S ∪ S') + h(S ∩ S')` (extend a basis of the intersection section to bases
-of the two sections; together they span a full-rank sublattice of the union section; project to the orthogonal
-complement of the intersection). A submodular `h` with `h(∅) = 0` invariant under a transitive group action satisfies
-`h(S) ≥ (|S|/|ι|) h(univ)` (increments along an ordering, averaged over the group).
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -21,13 +13,11 @@ namespace SecSubmod
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- `V_S = ⨆_{i ∈ S} V_i` -/
 def VSec {ι : Type*} (V : ι → Submodule ℝ E) (S : Finset ι) : Submodule ℝ E := ⨆ i ∈ S, V i
 
 instance {ι : Type*} (V : ι → Submodule ℝ E) (S : Finset ι) : MeasureTheory.MeasureSpace (VSec V S) :=
   measureSpaceOfInnerProductSpace
 
-/-- `h(S) = 2 log covol(Λ ∩ V_S)` -/
 def hsec {ι : Type*} (Λ : Submodule ℤ E) (V : ι → Submodule ℝ E) (S : Finset ι) : ℝ :=
   2 * Real.log (ZLattice.covolume (E := ↥(VSec V S))
     (Λ.comap ((VSec V S).subtype.restrictScalars ℤ)) MeasureTheory.volume)
@@ -39,7 +29,7 @@ theorem hsec_submodular {ι : Type*} [DecidableEq ι] (Λ : Submodule ℤ E) [Di
     (S S' : Finset ι) :
     hsec Λ V (S ∪ S') + hsec Λ V (S ∩ S') ≤ hsec Λ V S + hsec Λ V S' := by
   classical
-  -- the three pieces
+
   set A := S ∩ S' with hA
   set B := S \ S' with hB
   set C := S' \ S with hC
@@ -71,7 +61,7 @@ theorem hsec_submodular {ι : Type*} [DecidableEq ι] (Λ : Submodule ℤ E) [Di
   have hVS' : VSec V S' = VSec V A ⊔ VSec V C := by rw [← hunion, ← hS'AC]
   have hVU : VSec V (S ∪ S') = VSec V A ⊔ (VSec V B ⊔ VSec V C) := by
     rw [← hunion, ← hunion, ← hUABC]
-  -- bases of the three section lattices
+
   obtain ⟨κA, _, _, bA, hbAW, hbAΛ, hbAli, hbAsp, hbAZ⟩ :=
     SecSubmodAux.family_of_lattice (VSec V A) Λ (hfull A)
   obtain ⟨κB, _, _, bB, hbBW, hbBΛ, hbBli, hbBsp, hbBZ⟩ :=
@@ -88,7 +78,7 @@ theorem hsec_submodular {ι : Type*} [DecidableEq ι] (Λ : Submodule ℤ E) [Di
   have hgA0 : 0 < gA := gpos bA hbAli
   have hgB0 : 0 < gB := gpos bB hbBli
   have hgC0 : 0 < gC := gpos bC hbCli
-  -- orthogonality of the families
+
   have oAB : ∀ i j, inner ℝ (bA i) (bB j) = 0 := fun i j => hAB.inner_eq (hbAW i) (hbBW j)
   have oAC : ∀ i j, inner ℝ (bA i) (bC j) = 0 := fun i j => hAC.inner_eq (hbAW i) (hbCW j)
   have oBC : ∀ i j, inner ℝ (bB i) (bC j) = 0 := fun i j => hBC.inner_eq (hbBW i) (hbCW j)
@@ -96,7 +86,7 @@ theorem hsec_submodular {ι : Type*} [DecidableEq ι] (Λ : Submodule ℤ E) [Di
     intro i j; cases j with
     | inl j => exact oAB i j
     | inr j => exact oAC i j
-  -- covolumes of the pieces
+
   have hcovX : ∀ (X : Finset ι) {κ : Type u_1} [Fintype κ] [DecidableEq κ] (b : κ → E),
       (∀ i, b i ∈ VSec V X) → (∀ i, b i ∈ Λ) → LinearIndependent ℝ b →
       VSec V X ≤ Submodule.span ℝ (Set.range b) →
@@ -109,7 +99,7 @@ theorem hsec_submodular {ι : Type*} [DecidableEq ι] (Λ : Submodule ℤ E) [Di
   set cA := ZLattice.covolume (Λ.comap ((VSec V A).subtype.restrictScalars ℤ)) MeasureTheory.volume
     with hcA
   have hcA2 : cA ^ 2 = gA := hcovX A bA hbAW hbAΛ hbAli hbAsp hbAZ
-  -- the three concatenated families
+
   set u₁ := Sum.elim bA bB with hu₁
   set u₂ := Sum.elim bA bC with hu₂
   set u := Sum.elim bA (Sum.elim bB bC) with hu
@@ -135,7 +125,7 @@ theorem hsec_submodular {ι : Type*} [DecidableEq ι] (Λ : Submodule ℤ E) [Di
     intro κ₁ κ₂ f g
     rw [Set.Sum.elim_range]
     exact ⟨Set.subset_union_left, Set.subset_union_right⟩
-  -- index identities
+
   have h1 := SecSubmodAux.idx_lemma (VSec V S) Λ (hfull S) u₁
     (by
       intro i; rw [hVS]; cases i with
@@ -197,7 +187,7 @@ theorem hsec_submodular {ι : Type*} [DecidableEq ι] (Λ : Submodule ℤ E) [Di
     (Λ ⊓ (VSec V S').restrictScalars ℤ).toAddSubgroup with hi₂
   set i₃ := (Submodule.span ℤ (Set.range u)).toAddSubgroup.relIndex
     (Λ ⊓ (VSec V (S ∪ S')).restrictScalars ℤ).toAddSubgroup with hi₃
-  -- the index inequality
+
   have hi₃0 : i₃ ≠ 0 := by
     intro h0
     rw [h0, Nat.cast_zero, mul_zero, zero_pow two_ne_zero] at h3
@@ -236,7 +226,7 @@ theorem hsec_submodular {ι : Type*} [DecidableEq ι] (Λ : Submodule ℤ E) [Di
       rw [hVS'] at hy
       exact SecSubmodAux.key_decomp hAB hAC hBC Λ hx.1 hx.2 hy.1 hy.2 hxy
     · exact hi₃0
-  -- conclude
+
   have hc0 : ∀ c : ℝ, c ^ 2 > 0 → 0 ≤ c → 0 < c := fun c h hc =>
     lt_of_le_of_ne hc (fun h' => by rw [← h'] at h; simp at h)
   have nn : ∀ (W : Submodule ℝ E), 0 ≤ ZLattice.covolume

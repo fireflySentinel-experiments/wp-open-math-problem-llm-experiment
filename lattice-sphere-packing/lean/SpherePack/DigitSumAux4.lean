@@ -1,8 +1,8 @@
-import SpherePack.DigitSumAux3
+module
 
-/-!
-# Digit sums: small arithmetic lemmas for the final assembly
--/
+public import SpherePack.DigitSumAux3
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -31,7 +31,7 @@ lemma geom_exp_le (s : ℝ) (hs : 0 < s) (n : ℕ) : ∑ j ∈ range n, Real.exp
     linarith
   linarith
 
-lemma final_arith (q P s : ℝ) (hq0 : 0 < q) (hq8 : q ≤ 1 / 8) (hP : 2 ≤ P) (hs : q / (8 * P) ≤ s)
+lemma final_arith (q P s : ℝ) (hq0 : 0 < q) (hq8 : q ≤ 1 / 8) (hP : 1 ≤ P) (hs : q / (8 * P) ≤ s)
     (hs0 : 0 < s) : 2 * q * (1 + 1 / s) / P ≤ 17 := by
   have hP0 : 0 < P := by linarith
   have h1 : 1 / s ≤ 8 * P / q := by
@@ -42,14 +42,13 @@ lemma final_arith (q P s : ℝ) (hq0 : 0 < q) (hq8 : q ≤ 1 / 8) (hP : 2 ≤ P)
   rw [div_le_iff₀ hP0]
   linarith
 
-/-- from a chord inequality `a b ≤ x y` to an explicit bound on `a` -/
 lemma chord_bound (a b x y X Y B : ℝ) (hy : 0 ≤ y) (hab : a * b ≤ x * y) (hB : 0 < B) (hbB : B ≤ b)
     (hx : x ≤ X) (hyY : y ≤ Y) (hX : 0 ≤ X) : a ≤ X * Y / B := by
   rw [le_div_iff₀ hB]
   by_cases ha : a ≤ 0
   · have : 0 ≤ X * Y := mul_nonneg hX (le_trans hy hyY)
     nlinarith
-  · push_neg at ha
+  · push Not at ha
     have h1 : a * B ≤ a * b := mul_le_mul_of_nonneg_left hbB ha.le
     have h2 : x * y ≤ X * y := mul_le_mul_of_nonneg_right hx hy
     have h3 : X * y ≤ X * Y := mul_le_mul_of_nonneg_left hyY hX

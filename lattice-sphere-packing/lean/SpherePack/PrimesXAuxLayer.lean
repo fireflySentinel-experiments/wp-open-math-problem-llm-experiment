@@ -1,8 +1,8 @@
-import SpherePack.RecX
+module
 
-/-!
-# Consequences of Lemma 7.3 (`RecX`) used for the multiplicities `u_I`
--/
+public import SpherePack.RecX
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -27,7 +27,6 @@ lemma rbstar1 (h : Pm.RecHyp) : 1 ≤ Pm.bstar := by
     linarith
   exact Nat.one_le_iff_ne_zero.mpr (Nat.ceil_pos.mpr (div_pos (pow_pos (rK0 h) 2) (pow_pos hh 2))).ne'
 
-/-- `a_l ≤ 0.4 K` -/
 lemma ra_le (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hln : l ≤ Pm.c.n) :
     Pm.F l - Pm.F (l - 1) ≤ 0.4 * Pm.K := by
   have ha : Pm.aL l ≤ 0.34 * Pm.K := (h.room l h2 hln ⟨0, by omega⟩).2.2.2.2.2.2
@@ -35,12 +34,10 @@ lemma ra_le (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hln : l ≤ Pm.c.n) :
   have hK := rK0 h
   linarith
 
-/-- `a_l ≥ 2` -/
 lemma ra_ge (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hln : l ≤ Pm.c.n) :
     2 ≤ Pm.F l - Pm.F (l - 1) :=
   (h.room l h2 hln ⟨0, by omega⟩).2.2.2.2.2.1
 
-/-- `F_l ≤ K + 0.4 K (l - 1)` -/
 lemma rF_le (h : Pm.RecHyp) : ∀ l, 1 ≤ l → l ≤ Pm.c.n → Pm.F l ≤ Pm.K + 0.4 * Pm.K * (l - 1) := by
   intro l hl
   induction l, hl using Nat.le_induction with
@@ -53,7 +50,6 @@ lemma rF_le (h : Pm.RecHyp) : ∀ l, 1 ≤ l → l ≤ Pm.c.n → Pm.F l ≤ Pm.
     push_cast
     linarith
 
-/-- the ratio bound for the greedy count: `e^{-a_l L} ≤ (l-1)/(4n)` -/
 lemma rexp_a_le (h : Pm.RecHyp) (l : ℕ) (h2 : 2 ≤ l) (hln : l ≤ Pm.c.n) :
     Real.exp (-((Pm.F l - Pm.F (l - 1)) * Pm.L)) ≤ ((l : ℝ) - 1) / (4 * Pm.c.n) := by
   have hL := rL0 h

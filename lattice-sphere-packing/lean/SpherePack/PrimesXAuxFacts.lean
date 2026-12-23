@@ -1,9 +1,8 @@
-import SpherePack.PrimesXAuxAsym
+module
 
-/-!
-# The consequences of `Good d` used by the main theorem: `C_n ≤ e U M` and the fibre hypotheses of
-`SPX.lemma3` (as verified in the proof of Proposition 7.2)
--/
+public import SpherePack.PrimesXAuxAsym
+
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -12,8 +11,6 @@ namespace X
 namespace PrimesXAux
 
 variable {Pm : PX}
-
-/-! ### `C_n ≤ e U M` -/
 
 lemma RegU.Cs_le (h : RegU Pm) : ∀ b, b ≤ Pm.c.n →
     Cs Pm b ≤ Pm.U * (∏ j ∈ Sb Pm.c b, (Pm.c.p j : ℝ) ^ (Pm.c.k j)) *
@@ -59,17 +56,13 @@ lemma RegU.Cn_le (h : RegU Pm) : Cs Pm Pm.c.n ≤ Real.exp 1 * Pm.U * Pm.c.M := 
     _ ≤ Pm.U * Pm.c.M * Real.exp 1 := mul_le_mul_of_nonneg_left hpow hUM
     _ = Real.exp 1 * Pm.U * Pm.c.M := by ring
 
-/-! ### helper identities -/
-
 lemma exp_neg_sLj (j : Fin Pm.c.n) (s : ℕ) (hp : 0 < (Pm.c.p j : ℝ)) :
     Real.exp (-((s : ℝ) * Pm.Lj j)) = ((Pm.c.p j : ℝ) ^ s)⁻¹ := by
   unfold PX.Lj
   rw [Real.exp_neg, ← Real.log_pow, Real.exp_log (by positivity)]
 
-lemma pow_sub_mul (p : ℝ) (hp : 0 < p) (k s : ℕ) (hs : s ≤ k) : p ^ (k - s) * p ^ s = p ^ k := by
+lemma pow_sub_mul (p : ℝ) (_hp : 0 < p) (k s : ℕ) (hs : s ≤ k) : p ^ (k - s) * p ^ s = p ^ k := by
   rw [← pow_add, Nat.sub_add_cancel hs]
-
-/-! ### the fibre facts -/
 
 section Fib
 variable {CXmax eps₀ : ℝ} {p0 k0 : ℕ} (h : Inp Pm CXmax eps₀ p0 k0)
@@ -116,7 +109,7 @@ lemma Inp.fib_front (j : Fin Pm.c.n) (I : Finset (Fin Pm.c.n)) (hj : j ∈ I) (h
   rw [hβ] at hr
   obtain ⟨huv, hvle⟩ := hU.u_fiber I j hj h2 hIn
   rw [← hl] at hvle
-  have hpj : (0 : ℝ) < Pm.c.p j := by have := h.p_pos j; linarith
+  have hpj : (0 : ℝ) < Pm.c.p j := by have := Inp.p_pos (Pm := Pm) j; linarith
   have hβpos : 0 < Pm.betaF l := by unfold PX.betaF; positivity
   have hβ1 : Pm.betaF l ≤ 1 := by
     unfold PX.betaF
@@ -133,7 +126,7 @@ lemma Inp.fib_front (j : Fin Pm.c.n) (I : Finset (Fin Pm.c.n)) (hj : j ∈ I) (h
   · rw [hδ]
     show 1 / 8 * Pm.L ≤ Pm.Lj j / 4
     linarith
-  · -- the ceiling bound
+  ·
     rw [hβ]
     set s := Pm.s l j with hsdef
     set u := Pm.u (I.erase j) with hu
@@ -143,7 +136,7 @@ lemma Inp.fib_front (j : Fin Pm.c.n) (I : Finset (Fin Pm.c.n)) (hj : j ∈ I) (h
     rw [hae] at hr
     have hsk : s ≤ Pm.c.k j := by omega
     have hK := h.K_pos
-    -- e^{-a L} ≤ (β/(2K)) p^{-s}
+
     have hexp : Real.exp (-(a * Pm.L)) ≤ Pm.betaF l / (2 * Pm.K) * ((Pm.c.p j : ℝ) ^ s)⁻¹ := by
       calc Real.exp (-(a * Pm.L)) ≤ Real.exp (-Real.log (2 * Pm.K / Pm.betaF l) + -((s : ℝ) * Pm.Lj j)) :=
             Real.exp_le_exp.mpr (by linarith)
@@ -156,7 +149,7 @@ lemma Inp.fib_front (j : Fin Pm.c.n) (I : Finset (Fin Pm.c.n)) (hj : j ∈ I) (h
       pow_sub_mul _ hpj _ _ hsk
     have hps : 0 < (Pm.c.p j : ℝ) ^ s := by positivity
     have hpks : 0 < (Pm.c.p j : ℝ) ^ (Pm.c.k j - s) := by positivity
-    -- v / p^{k-s} ≤ u β / K
+
     have hvq : (v : ℝ) / (Pm.c.p j : ℝ) ^ (Pm.c.k j - s) ≤ u * Pm.betaF l / Pm.K := by
       rw [div_le_iff₀ hpks]
       calc (v : ℝ) ≤ 2 * u * (Real.exp (-(a * Pm.L)) * Pm.Aj j) := hvle
@@ -182,7 +175,6 @@ lemma Inp.fib_front (j : Fin Pm.c.n) (I : Finset (Fin Pm.c.n)) (hj : j ∈ I) (h
           rw [mul_add, mul_one, mul_div_assoc', mul_div_cancel_left₀ _ hK.ne']
       _ ≤ 2 * Pm.betaF l * u := by linarith [hbu]
 
-/-- `β_l ≥ ε₀/(2T²)` in the back range -/
 lemma Inp.beta_back_low (l : ℕ) (hb : Pm.bstar < l) (hn : l ≤ Pm.c.n) :
     eps₀ / (2 * Pm.T ^ 2) ≤ Pm.beta l := by
   have hR := h.rechyp
@@ -220,7 +212,7 @@ lemma Inp.back_v (j : Fin Pm.c.n) (I : Finset (Fin Pm.c.n)) (hj : j ∈ I) (h2 :
   have h2s := (hR.room l h2 hIn j).2.1
   obtain ⟨-, hvle⟩ := hU.u_fiber I j hj h2 hIn
   rw [← hl] at hvle
-  have hpj : (0 : ℝ) < Pm.c.p j := by have := h.p_pos j; linarith
+  have hpj : (0 : ℝ) < Pm.c.p j := by have := Inp.p_pos (Pm := Pm) j; linarith
   set s := Pm.s l j with hsdef
   set u := Pm.u (I.erase j) with hu
   set v := Pm.u I with hv

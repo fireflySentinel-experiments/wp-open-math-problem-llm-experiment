@@ -1,8 +1,8 @@
-import SpherePack.SPXBAux14
+module
 
-/-!
-# Choice of the digit data and of the number of groups (proof of Proposition 6.1)
--/
+public import SpherePack.SPXBAux14
+
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -10,101 +10,75 @@ namespace SpherePack
 namespace SPXBAux
 open SPX LatGen Digit
 
-/-- the constants of `Digit.digit_quotient` -/
-def pD : ℕ := Classical.choose digit_quotient
-def kD : ℕ := Classical.choose (Classical.choose_spec digit_quotient)
-def cD : ℝ := Classical.choose (Classical.choose_spec (Classical.choose_spec digit_quotient))
-def CD : ℝ :=
-  Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec digit_quotient)))
+def kD : ℕ := Classical.choose digit_quotient
 
-/-- the conclusion of `digit_quotient` for given data -/
-def DQP (p k s : ℕ) [Fact p.Prime] (m : ℕ) (J : AddSubgroup (Fin k → Fld p k → ℤ))
-    (ψ : (Fin k → Fld p k → ℤ) → (Fin m → Fin k → ZMod (p ^ s))) : Prop :=
-      cD * (p : ℝ) ^ (k - s) * √(Real.log k / k) ≤ m ∧
-      J ≤ Bk p k ∧ (∀ f ∈ Bk p k, (p ^ k : ℤ) • f ∈ J) ∧
-      (∀ f ∈ Bk p k, ψ ((p ^ k : ℤ) • f) = 0) ∧
-      ((J.relIndex (Bk p k) : ℕ) : ℝ) ≤ (p : ℝ) ^ (CD * k * ((p : ℝ) ^ k - 1)) ∧
-      (∀ f ∈ J, ∀ g ∈ J, ψ (f + g) = ψ f + ψ g) ∧
-      (∀ y, ∃ f ∈ J, ψ f = y) ∧
-      (∀ a f, f ∈ J → transl p k a f ∈ J ∧ ψ (transl p k a f) = ψ f) ∧
-      (∀ c' f, f ∈ J → mulPerm p k c' f ∈ J) ∧
-      (∀ (G : Finset (Fin m)) c' f, f ∈ J → (∀ g ∈ G, ψ f g = 0) →
-        ∀ g ∈ G, ψ (mulPerm p k c' f) g = 0)
+def DOK (k s : ℕ) : Prop := kD ≤ k ∧ 2 ≤ s ∧ (s : ℝ) ≤ Real.log k ∧ s ∣ k
 
-lemma dq_all : 0 < cD ∧ ∀ (p : ℕ) [Fact p.Prime], pD ≤ p →
-    ∀ k : ℕ, kD ≤ k → ∀ s : ℕ, 2 ≤ s → (s : ℝ) ≤ Real.log k / 10 → s ∣ k →
-    ∃ (m : ℕ) (J : AddSubgroup (Fin k → Fld p k → ℤ))
-      (ψ : (Fin k → Fld p k → ℤ) → (Fin m → Fin k → ZMod (p ^ s))), DQP p k s m J ψ :=
-  Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec digit_quotient)))
-
-lemma cD_pos : 0 < cD := dq_all.1
-
-variable {p k : ℕ} [Fact p.Prime]
-
-/-- the hypotheses of `digit_quotient` -/
-def DOK (p k s : ℕ) : Prop := pD ≤ p ∧ kD ≤ k ∧ 2 ≤ s ∧ (s : ℝ) ≤ Real.log k / 10 ∧ s ∣ k
-
-lemma dq_ex {s : ℕ} (h : DOK p k s) : ∃ (m : ℕ) (J : AddSubgroup (Fin k → Fld p k → ℤ))
-      (ψ : (Fin k → Fld p k → ℤ) → (Fin m → Fin k → ZMod (p ^ s))), DQP p k s m J ψ :=
-  dq_all.2 p h.1 k h.2.1 s h.2.2.1 h.2.2.2.1 h.2.2.2.2
-
-def dm {s : ℕ} (h : DOK p k s) : ℕ := Classical.choose (dq_ex h)
-def dJ {s : ℕ} (h : DOK p k s) : AddSubgroup (Fin k → Fld p k → ℤ) :=
-  Classical.choose (Classical.choose_spec (dq_ex h))
-def dψ {s : ℕ} (h : DOK p k s) : (Fin k → Fld p k → ℤ) → (Fin (dm h) → Fin k → ZMod (p ^ s)) :=
-  Classical.choose (Classical.choose_spec (Classical.choose_spec (dq_ex h)))
-lemma dP {s : ℕ} (h : DOK p k s) : DQP p k s (dm h) (dJ h) (dψ h) :=
-  Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (dq_ex h)))
-
-/-- the chosen digit data -/
-def datOf {s : ℕ} (h : DOK p k s) : DQ p k s where
-  m := dm h
-  J := dJ h
-  ψ := dψ h
-  JB := (dP h).2.1
-  pJ := (dP h).2.2.1
-  pψ := (dP h).2.2.2.1
-  add := (dP h).2.2.2.2.2.1
-  surj := (dP h).2.2.2.2.2.2.1
-  tr := (dP h).2.2.2.2.2.2.2.1
-  mul := (dP h).2.2.2.2.2.2.2.2.1
-  ker := (dP h).2.2.2.2.2.2.2.2.2
-
-lemma datOf_m {s : ℕ} (h : DOK p k s) :
-    cD * (p : ℝ) ^ (k - s) * √(Real.log k / k) ≤ (datOf h).m := (dP h).1
-
-lemma datOf_rel {s : ℕ} (h : DOK p k s) :
-    (((datOf h).J.relIndex (Bk p k) : ℕ) : ℝ) ≤ (p : ℝ) ^ (CD * k * ((p : ℝ) ^ k - 1)) :=
-  (dP h).2.2.2.2.1
-
-lemma DOK_logk {s : ℕ} (h : DOK p k s) : 20 ≤ Real.log k := by
-  have h1 : (2 : ℝ) ≤ s := by exact_mod_cast h.2.2.1
-  linarith [h.2.2.2.1]
-
-lemma DOK_k {s : ℕ} (h : DOK p k s) : 1 < k := by
+lemma DOK_k {k s : ℕ} (h : DOK k s) : 1 < k := by
+  have hl : 2 ≤ Real.log k := le_trans (by exact_mod_cast h.2.1) h.2.2.1
   by_contra hk
-  push_neg at hk
-  have hl := DOK_logk h
+  push Not at hk
   interval_cases k <;> simp at hl <;> linarith
 
-lemma DOK_sk {s : ℕ} (h : DOK p k s) : s ≤ k := by
-  have h1 := h.2.2.2.1
-  have hk : (0 : ℝ) < k := by exact_mod_cast (lt_trans zero_lt_one (DOK_k h))
-  have h2 := Real.log_le_sub_one_of_pos hk
-  have : (s : ℝ) ≤ k := by linarith
-  exact_mod_cast this
+lemma DOK_sk {k s : ℕ} (h : DOK k s) : s ≤ k :=
+  Nat.le_of_dvd (lt_trans zero_lt_one (DOK_k h)) h.2.2.2
 
-lemma DOK_m {s : ℕ} (h : DOK p k s) : 0 < (datOf h).m := by
-  have h1 := datOf_m h
+lemma dq_ex (p : ℕ) [hp : Fact p.Prime] {k s : ℕ} (h : DOK k s) :
+    ∃ D : DQ p k s, 1 / 2 * (p : ℝ) ^ (k - s) * √(Real.log k / k) ≤ D.m ∧
+    ((D.J.relIndex (Bk p k) : ℕ) : ℝ) ≤ (p : ℝ) ^ (34 * k * ((p : ℝ) ^ k - 1)) := by
+  classical
+  obtain ⟨m, J, ψ, hpk, htr, hmul, hJB, _, hsurj, hm, hidxfin, hidx, hψpk, hψtr, hker⟩ :=
+    Classical.choose_spec digit_quotient p k h.1 s h.2.1 h.2.2.1 h.2.2.2
+  let Ψ : (Fin k → Fld p k → ℤ) → (Fin m → Fin k → ZMod (p ^ s)) :=
+    fun x => if hx : x ∈ J then ψ ⟨x, hx⟩ else 0
+  have app (x) (hx : x ∈ J) : Ψ x = ψ ⟨x, hx⟩ := by simp [Ψ, hx]
+  let D : DQ p k s :=
+    { m := m
+      J := J
+      ψ := Ψ
+      JB := hJB
+      pJ := hpk
+      pψ := fun x hx => (app _ (hpk x hx)).trans (hψpk x hx)
+      add := by
+        intro x hx y hy
+        rw [app _ (J.add_mem hx hy), app x hx, app y hy]
+        exact map_add ψ ⟨x, hx⟩ ⟨y, hy⟩
+      surj := by
+        intro y
+        obtain ⟨x, hx⟩ := hsurj y
+        exact ⟨x, x.property, (app x x.property).trans hx⟩
+      tr := fun a x hx => ⟨htr a x hx, (app _ (htr a x hx)).trans
+        ((hψtr a ⟨x, hx⟩).trans (app x hx).symm)⟩
+      mul := hmul
+      ker := by
+        intro I c f hf hI i hi
+        rw [app _ (hmul c f hf)]
+        simp only [app _ hf] at hI
+        exact hker (I : Set (Fin m)) c ⟨f, hf⟩ hI i hi }
+  refine ⟨D, ?_, (Real.logb_le_iff_le_rpow (by exact_mod_cast hp.out.one_lt)
+    (by exact_mod_cast Nat.pos_of_ne_zero hidxfin.relIndex_ne_zero)).mp hidx⟩
+  rw [mul_right_comm]
+  exact hm
+
+def datOf (p : ℕ) [Fact p.Prime] {k s : ℕ} (h : DOK k s) : DQ p k s :=
+  Classical.choose (dq_ex p h)
+
+lemma datOf_m (p : ℕ) [Fact p.Prime] {k s : ℕ} (h : DOK k s) :
+    1 / 2 * (p : ℝ) ^ (k - s) * √(Real.log k / k) ≤ (datOf p h).m :=
+  (Classical.choose_spec (dq_ex p h)).1
+
+lemma datOf_rel (p : ℕ) [Fact p.Prime] {k s : ℕ} (h : DOK k s) :
+    (((datOf p h).J.relIndex (Bk p k) : ℕ) : ℝ) ≤ (p : ℝ) ^ (34 * k * ((p : ℝ) ^ k - 1)) :=
+  (Classical.choose_spec (dq_ex p h)).2
+
+lemma DOK_m (p : ℕ) [Fact p.Prime] {k s : ℕ} (h : DOK k s) : 0 < (datOf p h).m := by
   have hk : (1 : ℝ) < k := by exact_mod_cast DOK_k h
   have hlk : 0 < Real.log k := Real.log_pos hk
-  have hpos : 0 < cD * (p : ℝ) ^ (k - s) * √(Real.log k / k) :=
-    mul_pos (mul_pos cD_pos (pow_pos SPAux.p_pos' _))
-      (Real.sqrt_pos.2 (div_pos hlk (by linarith)))
-  have : (0 : ℝ) < (datOf h).m := lt_of_lt_of_le hpos h1
-  exact_mod_cast this
+  have hp : (0 : ℝ) < p := SPAux.p_pos'
+  have hpos : 0 < 1 / 2 * (p : ℝ) ^ (k - s) * √(Real.log k / k) :=
+    mul_pos (by positivity) (Real.sqrt_pos.2 (div_pos hlk (by linarith)))
+  exact_mod_cast (hpos.trans_le (datOf_m p h))
 
-/-- the number of groups `⌈⌈v/k⌉/m⌉` -/
 def ngr (v k m : ℕ) : ℕ := ((v + k - 1) / k + m - 1) / m
 
 lemma ngr_cap (v k m : ℕ) (hm : 0 < m) : (v + k - 1) / k ≤ ngr v k m * m := by
@@ -140,18 +114,16 @@ lemma ngr_le (v k m : ℕ) (hk : 0 < k) (hkv : k ∣ v) (hm : 0 < m) :
   calc (k : ℝ) * (((c + m - 1) / m : ℕ) : ℝ) ≤ k * (c / m + 1) := this
     _ = k * c / m + k := by ring
 
-/-- the fitting condition -/
 def Good (p k u v s : ℕ) [Fact p.Prime] : Prop :=
-  ∃ h : DOK p k s, k * ngr v k (datOf h).m ≤ u ∧ k ∣ v
+  ∃ h : DOK k s, k * ngr v k (datOf p h).m ≤ u ∧ k ∣ v
 
-/-- the back-segment datum -/
-def bdOf {u v s : ℕ} (h : Good p k u v s) : BD p k u v s where
-  D := datOf h.1
-  nG := ngr v k (datOf h.1).m
+def bdOf {p k : ℕ} [Fact p.Prime] {u v s : ℕ} (h : Good p k u v s) : BD p k u v s where
+  D := datOf p h.1
+  nG := ngr v k (datOf p h.1).m
   hk := lt_trans zero_lt_one (DOK_k h.1)
   hs := DOK_sk h.1
-  hm := DOK_m h.1
-  hcap := ngr_cap v k _ (DOK_m h.1)
+  hm := DOK_m p h.1
+  hcap := ngr_cap v k _ (DOK_m p h.1)
   hu := h.2.1
   hkv := h.2.2
 

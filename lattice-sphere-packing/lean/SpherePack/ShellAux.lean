@@ -1,8 +1,8 @@
-import SpherePack.Potential
+module
 
-/-!
-# Auxiliary lemmas for `Shell.lean`: Lipschitz continuity of `F_s` in `y`
--/
+public import SpherePack.Potential
+
+@[expose] public section
 
 open MeasureTheory Real Set
 noncomputable section

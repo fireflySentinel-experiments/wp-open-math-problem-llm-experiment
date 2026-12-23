@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux14
+module
 
-/-!
-# Inner products of the piece embeddings, and the decomposition of a section into pieces
--/
+public import SpherePack.SPXFAux14
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -15,6 +15,7 @@ open SPReg
 
 variable {p k l u nt s : ℕ} [hp : Fact p.Prime] [NeZero u] {η : ℝ}
 
+omit [NeZero u] in
 lemma inner_FibE (z z' : SPX.FibE p k u nt) : inner ℝ z z' = ∑ y, z y * z' y := by
   simp [PiLp.inner_apply, mul_comm]
 
@@ -26,11 +27,11 @@ lemma PhiL_ne_zero_inl (h : GoodL p k l u nt s) {σ : Fin u × PL p k s}
   apply hne
   apply PhiL_inl_zero h hσ G _ t
   by_contra hc'
-  push_neg at hc'
+  push Not at hc'
   exact hc ⟨hc'.1, hc'.2⟩
 
-/-- sums over the line coordinates of a piece -/
-lemma sum_piece (h : GoodL p k l u nt s) {σ : Fin u × PL p k s} (hσ : valid p k l u nt s σ.1 σ.2)
+omit [NeZero u] in
+lemma sum_piece (h : GoodL p k l u nt s) {σ : Fin u × PL p k s} (_hσ : valid p k l u nt s σ.1 σ.2)
     (f : Line p k × Fin u × ZMod p → ℝ)
     (hf : ∀ ℓ κ' t, f (ℓ, κ', t) ≠ 0 → κ' = σ.1 ∧ lab p k l u nt s κ' ℓ = σ.2) :
     ∑ y, f y = ∑ ℓ' : Line p (vdim p k s σ.2), ∑ t, f (JL p k s h.hsk σ.2 ℓ', σ.1, t) := by
@@ -57,7 +58,7 @@ lemma sum_piece (h : GoodL p k l u nt s) {σ : Fin u × PL p k s} (hσ : valid p
   simp [φ, hℓ']
 
 open Classical in
-/-- E3: inner product of two embedded vectors in the same piece -/
+
 lemma inner_PhiL_same (h : GoodL p k l u nt s) {σ : Fin u × PL p k s}
     (hσ : valid p k l u nt s σ.1 σ.2) (G G' : RE p (vdim p k s σ.2)) :
     inner ℝ (PhiL p k l u nt s η h.hsk σ G) (PhiL p k l u nt s η h.hsk σ G') =
@@ -90,7 +91,6 @@ lemma inner_PhiL_same (h : GoodL p k l u nt s) {σ : Fin u × PL p k s}
   simp only [Finset.mul_sum]
   ring_nf
 
-/-- E3: embedded vectors of distinct pieces are orthogonal -/
 lemma inner_PhiL_ne (h : GoodL p k l u nt s) {σ σ' : Fin u × PL p k s}
     (hσ : valid p k l u nt s σ.1 σ.2) (hσ' : valid p k l u nt s σ'.1 σ'.2) (hne : σ ≠ σ')
     (G : RE p (vdim p k s σ.2)) (G' : RE p (vdim p k s σ'.2)) :

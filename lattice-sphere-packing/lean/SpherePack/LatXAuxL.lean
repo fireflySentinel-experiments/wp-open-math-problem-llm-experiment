@@ -1,17 +1,10 @@
-import SpherePack.ParamsX
-import SpherePack.LatXAuxFib
-import SpherePack.LatXAuxY
+module
 
-/-!
-# The global lattice of `4.1 (auxiliary for `Lat.lean`)
+public import SpherePack.ParamsX
+public import SpherePack.LatXAuxFib
+public import SpherePack.LatXAuxY
 
-The multiplicity space of a component `i` of `V Pm.mult` is identified (by an arbitrary bijection)
-with `Copies i`: `R b` copies of `Fin (u_{l})` for each prefix length `b` beyond which `i` is
-trivial, plus `R₀ U + R₋₁` extra copies for the all-trivial component. At the prime `j`, a fibre
-`(b, ρ, i', σ)` (`j < b`, `i' j = none`) collects the copies `ρ` of the prefix lattice `Λ_b` on the
-components `update i' j (some ℓ)` and `i'` at the other coordinates `σ`; `Lj j` asks every fibre
-slice to lie in `fibLatQ` and all other coordinates to be integers.
--/
+@[expose] public section
 
 open Module MeasureTheory Real Submodule ZSpan
 noncomputable section
@@ -21,7 +14,6 @@ namespace LatXAux
 namespace L
 open LatGen LatXAux.Y LatXAux.Fib Config SPX
 
-/-- the fibre parameters of the fibre `(j, I)` (as `PX.fpar` in `LatX.lean`) -/
 def fparA (Pm : PX) (j : Fin Pm.c.n) (I : Finset (Fin Pm.c.n)) : SPX.FibPar where
   l := I.card
   s := Pm.s I.card j
@@ -32,10 +24,8 @@ def fparA (Pm : PX) (j : Fin Pm.c.n) (I : Finset (Fin Pm.c.n)) : SPX.FibPar wher
 
 variable (Pm : PX)
 
-/-- prefix lengths -/
 abbrev Blk := {b : ℕ // b ∈ Finset.Icc 1 Pm.c.n}
 
-/-- the trivial coordinates of `i` among the first `b` primes -/
 def Ib (c : Config) (b : ℕ) (i : c.Comp) : Finset (Fin c.n) :=
   Finset.univ.filter (fun j : Fin c.n => j.val < b ∧ i j = none)
 
@@ -56,19 +46,18 @@ theorem card_CopiesB (i : Pm.c.Comp) : Fintype.card (CopiesB Pm i) =
   rw [Fintype.card_subtype, Finset.card_filter, Fintype.sum_sigma]
   rw [← Finset.sum_coe_sort (Finset.Icc 1 Pm.c.n)]
   refine Finset.sum_congr rfl fun b _ => ?_
-  split_ifs with h <;> simp [h]
+  split_ifs with h <;> simp
 
 theorem card_CopiesE (i : Pm.c.Comp) : Fintype.card (CopiesE Pm i) =
     if i = Pm.c.allTriv then Pm.R0 * Pm.U + Pm.Rm1 else 0 := by
   classical
   rw [Fintype.card_subtype, Finset.card_filter]
-  split_ifs with h <;> simp [h]
+  split_ifs with h <;> simp
 
 theorem card_Copies (i : Pm.c.Comp) : Fintype.card (Copies Pm i) = Pm.mult i := by
   rw [Fintype.card_sum, card_CopiesB, card_CopiesE]
   rfl
 
-/-- decoding of the multiplicity index -/
 def dec (i : Pm.c.Comp) : Fin (Pm.mult i) ≃ Copies Pm i :=
   (Fintype.equivFinOfCardEq (card_Copies Pm i)).symm
 
@@ -90,15 +79,13 @@ theorem enc_val_congr {i₁ i₂ : Pm.c.Comp} (h : i₁ = i₂) (b : Blk Pm) (ρ
   subst h
   rw [Fin.ext hκ]
 
-/-! ### Trivial sets -/
-
 theorem Ib_update_some (b : ℕ) (i : Pm.c.Comp) (j : Fin Pm.c.n) (hjb : j.val < b)
     (hi : i j = none) (ℓ : Line (Pm.c.p j) (Pm.c.k j)) :
     Ib Pm.c b (Function.update i j (some ℓ)) = (Ib Pm.c b i).erase j := by
   ext j'
   by_cases h : j' = j
   · subst h; simp [Ib]
-  · simp [Ib, h, Function.update_of_ne h]
+  · simp [Ib, h]
 
 theorem mem_Ib (b : ℕ) (i : Pm.c.Comp) (j : Fin Pm.c.n) (hjb : j.val < b) (hi : i j = none) :
     j ∈ Ib Pm.c b i := by
@@ -111,8 +98,6 @@ theorem trivFrom_update (b : ℕ) (i : Pm.c.Comp) (j : Fin Pm.c.n) (hjb : j.val 
   have : j' ≠ j := fun h => by subst h; omega
   rw [Function.update_of_ne this]; exact hT j' hj'
 
-/-! ### Fibre slices -/
-
 variable {Pm}
 
 theorem castL_eq (b : Blk Pm) (i : Pm.c.Comp) (j : Fin Pm.c.n) (hjb : j.val < b.1) (hi : i j = none)
@@ -120,7 +105,6 @@ theorem castL_eq (b : Blk Pm) (i : Pm.c.Comp) (j : Fin Pm.c.n) (hjb : j.val < b.
     Pm.u ((Ib Pm.c b.1 i).erase j) = Pm.u (Ib Pm.c b.1 (Function.update i j (some ℓ))) := by
   rw [Ib_update_some Pm b.1 i j hjb hi ℓ]
 
-/-- the slice of a fibre -/
 def sliceF (j : Fin Pm.c.n) (b : Blk Pm) (ρ : Fin (Pm.R b.1)) (i : Pm.c.Comp) (σ : Pm.c.Pt)
     (hjb : j.val < b.1) (hi : i j = none) (hT : Pm.c.TrivFrom b.1 i) (x : Pm.c.E Pm.mult) :
     FibX (Pm.c.p j) (Pm.c.k j) (Pm.u ((Ib Pm.c b.1 i).erase j)) (Pm.u (Ib Pm.c b.1 i)) → ℝ
@@ -150,11 +134,9 @@ theorem slice_inr (j : Fin Pm.c.n) (b : Blk Pm) (ρ : Fin (Pm.R b.1)) (i : Pm.c.
     slice j b ρ i σ hjb hi hT x (Sum.inr m) =
       x ⟨i, (enc Pm i (Sum.inl ⟨⟨b, (ρ, m)⟩, hT⟩), σ)⟩ := rfl
 
-/-- `z` is a coordinate of a copy of a prefix lattice containing the prime `j` -/
-def InJ (j : Fin Pm.c.n) (z : Pm.c.X Pm.mult) : Prop :=
+def InJ (j : Fin Pm.c.n) (z : Pm.c.Index Pm.mult) : Prop :=
   ∃ x : CopiesB Pm z.1, dec Pm z.1 z.2.1 = Sum.inl x ∧ j.val < x.1.1.1
 
-/-- the lattice at the prime `j` -/
 def Lj (j : Fin Pm.c.n) : Submodule ℤ (Pm.c.V Pm.mult) where
   carrier := {x | (∀ (b : Blk Pm) (ρ : Fin (Pm.R b.1)) (i : Pm.c.Comp) (σ : Pm.c.Pt)
       (hjb : j.val < b.1) (hi : i j = none) (hT : Pm.c.TrivFrom b.1 i),
@@ -181,8 +163,6 @@ def Lj (j : Fin Pm.c.n) : Submodule ℤ (Pm.c.V Pm.mult) where
     · obtain ⟨m, hm⟩ := hx2 z hz
       exact ⟨n * m, by simp [hm]⟩
 
-/-! ### Sandwich and invariance of `Lj` -/
-
 theorem slice_fibR (j : Fin Pm.c.n) (b : Blk Pm) (ρ : Fin (Pm.R b.1)) (i : Pm.c.Comp) (σ : Pm.c.Pt)
     (hjb : j.val < b.1) (hi : i j = none) (hT : Pm.c.TrivFrom b.1 i) (x : Pm.c.V Pm.mult)
     (hx : x ∈ Pm.c.Zint Pm.mult) :
@@ -204,7 +184,6 @@ theorem Zint_le_Lj (j : Fin Pm.c.n) (x : Pm.c.V Pm.mult) (hx : x ∈ Pm.c.Zint P
     exact ⟨(Pm.c.p j ^ Pm.c.k j : ℕ) * m, by
       rw [Submodule.coe_smul, PiLp.smul_apply, hm, smul_eq_mul]; push_cast; ring⟩
 
-/-- every coordinate of a copy containing `j` is a coordinate of some slice (line case) -/
 theorem cover_line (j : Fin Pm.c.n) (x : Pm.c.E Pm.mult) (i : Pm.c.Comp) (κ : Fin (Pm.mult i))
     (t : Pm.c.Pt) (b : Blk Pm) (ρ : Fin (Pm.R b.1)) (κb : Fin (Pm.u (Ib Pm.c b.1 i)))
     (hT : Pm.c.TrivFrom b.1 i) (hdec : dec Pm i κ = Sum.inl ⟨⟨b, (ρ, κb)⟩, hT⟩) (hjb : j.val < b.1)
@@ -220,7 +199,7 @@ theorem cover_line (j : Fin Pm.c.n) (x : Pm.c.E Pm.mult) (i : Pm.c.Comp) (κ : F
     exact this.symm
   refine ⟨Fin.cast (by rw [hI]) κb, ?_⟩
   rw [slice_inl]
-  refine congrArg (fun w : Pm.c.X Pm.mult => x w) ?_
+  refine congrArg (fun w : Pm.c.Index Pm.mult => x w) ?_
   rw [X_eq_iff]
   refine ⟨hcomp, ?_, Function.update_eq_self j t⟩
   conv_rhs => rw [← enc_dec Pm i κ, hdec]
@@ -232,7 +211,7 @@ theorem cover_triv (j : Fin Pm.c.n) (x : Pm.c.E Pm.mult) (i : Pm.c.Comp) (κ : F
     (hij : i j = none) :
     slice j b ρ i t hjb hij hT x (Sum.inr κb) = x ⟨i, κ, t⟩ := by
   rw [slice_inr]
-  refine congrArg (fun w : Pm.c.X Pm.mult => x w) ?_
+  refine congrArg (fun w : Pm.c.Index Pm.mult => x w) ?_
   conv_rhs => rw [← enc_dec Pm i κ, hdec]
 
 theorem Lj_le (j : Fin Pm.c.n) (x : Pm.c.V Pm.mult) (hx : x ∈ Lj j) :
@@ -275,7 +254,7 @@ theorem slice_actE (j : Fin Pm.c.n) (b : Blk Pm) (ρ : Fin (Pm.R b.1)) (i : Pm.c
     show slice j b ρ i σ hjb hi hT (Pm.c.actE Pm.mult a x) (Sum.inl (ℓ, κ, s)) =
       slice j b ρ i (σ - Pm.c.shift i a) hjb hi hT x (Sum.inl (ℓ, κ, s - lin ℓ (a j)))
     rw [slice_inl, slice_inl, actE_eval]
-    refine congrArg (fun w : Pm.c.X Pm.mult => x w) ?_
+    refine congrArg (fun w : Pm.c.Index Pm.mult => x w) ?_
     dsimp only
     rw [X_eq_iff]
     refine ⟨rfl, rfl, ?_⟩
@@ -288,9 +267,6 @@ theorem slice_actE (j : Fin Pm.c.n) (b : Blk Pm) (ρ : Fin (Pm.R b.1)) (i : Pm.c
     show slice j b ρ i σ hjb hi hT (Pm.c.actE Pm.mult a x) (Sum.inr m) =
       slice j b ρ i (σ - Pm.c.shift i a) hjb hi hT x (Sum.inr m)
     rw [slice_inr, slice_inr, actE_eval]
-
-theorem InJ_congr (j : Fin Pm.c.n) (z : Pm.c.X Pm.mult) (t : Pm.c.Pt) :
-    InJ j ⟨z.1, z.2.1, t⟩ ↔ InJ j z := Iff.rfl
 
 theorem Lj_actV (j : Fin Pm.c.n) (a : Multiplicative Pm.c.Grp) (x : Pm.c.V Pm.mult) (hx : x ∈ Lj j) :
     Pm.c.actV Pm.mult a x ∈ Lj j := by
@@ -306,13 +282,10 @@ theorem Zint_actV (a : Multiplicative Pm.c.Grp) (x : Pm.c.V Pm.mult)
   rw [actV_apply, actE_eval]
   exact hx _
 
-/-! ### The glued lattice -/
-
 def qj (Pm : PX) (j : Fin Pm.c.n) : ℕ := Pm.c.p j ^ Pm.c.k j
 
 variable (Pm)
 
-/-- `Λ = ⊕_b Λ_b^{R_b} ⊕ ℤ^{…}` before the metric: `Q x ∈ Zint`, `(Q/q_j) x ∈ Lj j` -/
 def Λtot : Submodule ℤ (Pm.c.V Pm.mult) where
   carrier := {x | ((∏ j, qj Pm j : ℕ) : ℝ) • x ∈ Pm.c.Zint Pm.mult ∧
     ∀ j, ((∏ j' ∈ Finset.univ.erase j, qj Pm j' : ℕ) : ℝ) • x ∈ Lj j}
@@ -357,16 +330,13 @@ theorem Λtot_actV (a : Multiplicative Pm.c.Grp) (x : Pm.c.V Pm.mult) (hx : x �
   · rw [hs]; exact Zint_actV a _ hx.1
   · rw [hs]; exact Lj_actV j a _ (hx.2 j)
 
-/-! ### Metric scaling -/
-
-/-- diagonal scaling, constant on every copy -/
 def scaleE (τ : (i : Pm.c.Comp) → Fin (Pm.mult i) → ℝ) : Pm.c.E Pm.mult →ₗ[ℝ] Pm.c.E Pm.mult where
   toFun F := WithLp.toLp 2 (fun z => τ z.1 z.2.1 * F z)
   map_add' F G := by ext z; simp [mul_add]
   map_smul' r F := by ext z; simp; ring
 
 theorem scaleE_apply (τ : (i : Pm.c.Comp) → Fin (Pm.mult i) → ℝ) (F : Pm.c.E Pm.mult)
-    (z : Pm.c.X Pm.mult) : scaleE τ F z = τ z.1 z.2.1 * F z := rfl
+    (z : Pm.c.Index Pm.mult) : scaleE τ F z = τ z.1 z.2.1 * F z := rfl
 
 theorem scaleE_mem (τ : (i : Pm.c.Comp) → Fin (Pm.mult i) → ℝ) (F : Pm.c.E Pm.mult)
     (hF : F ∈ Pm.c.V Pm.mult) : scaleE τ F ∈ Pm.c.V Pm.mult := by
@@ -378,10 +348,9 @@ theorem scaleE_mem (τ : (i : Pm.c.Comp) → Fin (Pm.mult i) → ℝ) (F : Pm.c.
   · simp only [scaleE_apply]
     rw [(hF i κ t j).2 hj s]
 
-/-- the metric as an automorphism of `V` -/
 def scaleV (τ : (i : Pm.c.Comp) → Fin (Pm.mult i) → ℝ) (hτ : ∀ i κ, τ i κ ≠ 0) :
     Pm.c.V Pm.mult ≃ₗ[ℝ] Pm.c.V Pm.mult :=
-  LinearEquiv.ofLinear ((scaleE τ).restrict fun F hF => scaleE_mem τ F hF)
+  LinearEquiv.ofLinearMap ((scaleE τ).restrict fun F hF => scaleE_mem τ F hF)
     ((scaleE (fun i κ => (τ i κ)⁻¹)).restrict fun F hF => scaleE_mem _ F hF)
     (by ext x z; simp [LinearMap.restrict_apply, scaleE_apply, ← mul_assoc, mul_inv_cancel₀ (hτ _ _)])
     (by ext x z; simp [LinearMap.restrict_apply, scaleE_apply, ← mul_assoc, inv_mul_cancel₀ (hτ _ _)])
@@ -415,7 +384,6 @@ theorem scaleV_compSub (τ : (i : Pm.c.Comp) → Fin (Pm.mult i) → ℝ) (hτ :
 
 variable (Pm)
 
-/-- `Γ₀` for a given metric -/
 def GammaT (τ : (i : Pm.c.Comp) → Fin (Pm.mult i) → ℝ) (hτ : ∀ i κ, τ i κ ≠ 0) :
     Submodule ℤ (Pm.c.V Pm.mult) :=
   (Λtot Pm).map ((scaleV τ hτ).toLinearMap.restrictScalars ℤ)

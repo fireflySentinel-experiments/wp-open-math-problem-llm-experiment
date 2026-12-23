@@ -1,9 +1,9 @@
-import SpherePack.ParamsX
-import SpherePack.MainAux
+module
 
-/-!
-# Auxiliary lemmas for MainX.lean (asymptotic inequalities in `d` and the final estimate)
--/
+public import SpherePack.ParamsX
+public import SpherePack.MainAux
+
+@[expose] public section
 
 open Module Real Filter
 noncomputable section
@@ -13,11 +13,9 @@ namespace MainXAux
 
 lemma Cstar_pos : 0 < Cstar := by unfold Cstar; positivity
 
-/-- `Ξ(H) = 1 - (76/273) log H/H + (32/91) log log H/H + C₂/H` -/
 def Xi (C₂ H : ℝ) : ℝ :=
   1 - 76 / 273 * Real.log H / H + 32 / 91 * Real.log (Real.log H) / H + C₂ / H
 
-/-- the exponent `C_* T^{2/3} H^{1/3} Ξ(H)`, `H = log T` -/
 def expo (C₂ T : ℝ) : ℝ :=
   Cstar * T ^ ((2 : ℝ) / 3) * Real.log T ^ ((1 : ℝ) / 3) * Xi C₂ (Real.log T)
 
@@ -68,8 +66,8 @@ lemma eventually_Xi_le_one (C₂ : ℝ) : ∀ᶠ H : ℝ in atTop, Xi C₂ H ≤
   linarith
 
 lemma eventually_Z : ∀ᶠ T : ℝ in atTop,
-    Real.log 4 + 9 ≤ Cstar * T ^ ((2 : ℝ) / 3) * Real.log T ^ ((1 : ℝ) / 3) * (1 / Real.log T) := by
-  have hK0 : 0 < Real.log 4 + 9 := by
+    Real.log 4 + 3 / 2 ≤ Cstar * T ^ ((2 : ℝ) / 3) * Real.log T ^ ((1 : ℝ) / 3) * (1 / Real.log T) := by
+  have hK0 : 0 < Real.log 4 + 3 / 2 := by
     have := Real.log_pos (by norm_num : (1 : ℝ) < 4)
     linarith
   have ho := (isLittleO_log_rpow_atTop (by norm_num : (0 : ℝ) < 2 / 3)).def
@@ -80,11 +78,11 @@ lemma eventually_Z : ∀ᶠ T : ℝ in atTop,
   have hA0 : 0 ≤ T ^ ((2 : ℝ) / 3) := Real.rpow_nonneg hT0.le _
   rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (by linarith), abs_of_nonneg hA0] at hT
   have hs : 1 ≤ Real.log T ^ ((1 : ℝ) / 3) := Real.one_le_rpow hl1 (by norm_num)
-  have hKne : Real.log 4 + 9 ≠ 0 := hK0.ne'
-  have h1 : Real.log T * (Real.log 4 + 9) ≤ Cstar * T ^ ((2 : ℝ) / 3) := by
+  have hKne : Real.log 4 + 3 / 2 ≠ 0 := hK0.ne'
+  have h1 : Real.log T * (Real.log 4 + 3 / 2) ≤ Cstar * T ^ ((2 : ℝ) / 3) := by
     have := mul_le_mul_of_nonneg_right hT hK0.le
-    calc Real.log T * (Real.log 4 + 9)
-        ≤ Cstar / (Real.log 4 + 9) * T ^ ((2 : ℝ) / 3) * (Real.log 4 + 9) := this
+    calc Real.log T * (Real.log 4 + 3 / 2)
+        ≤ Cstar / (Real.log 4 + 3 / 2) * T ^ ((2 : ℝ) / 3) * (Real.log 4 + 3 / 2) := this
       _ = Cstar * T ^ ((2 : ℝ) / 3) := by field_simp
   rw [mul_one_div, le_div_iff₀ (by linarith)]
   nlinarith [mul_le_mul_of_nonneg_right h1 (by linarith : (0 : ℝ) ≤ Real.log T ^ ((1 : ℝ) / 3)),
@@ -97,10 +95,9 @@ lemma tendsto_log_nat : Tendsto (fun d : ℕ => Real.log d) atTop atTop :=
 lemma tendsto_loglog_nat : Tendsto (fun d : ℕ => Real.log (Real.log d)) atTop atTop :=
   Real.tendsto_log_atTop.comp tendsto_log_nat
 
-/-- the asymptotic facts used in `main_explicit` -/
 lemma eventually_main (C₂ : ℝ) : ∀ᶠ d : ℕ in atTop, 1 ≤ d ∧
     4 * (d : ℝ) ^ ((19 : ℝ) / 10) ≤ (d : ℝ) ^ 2 * Real.exp (-(expo C₂ (Real.log d))) ∧
-    Real.log 4 + 9 ≤ Cstar * Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3) *
+    Real.log 4 + 3 / 2 ≤ Cstar * Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3) *
       (1 / Real.log (Real.log d)) := by
   have hX := tendsto_loglog_nat.eventually (eventually_Xi_le_two C₂)
   have hZ := tendsto_log_nat.eventually eventually_Z
@@ -124,7 +121,6 @@ lemma eventually_main (C₂ : ℝ) : ∀ᶠ d : ℕ in atTop, 1 ≤ d ∧
         gcongr
         nlinarith
 
-/-- the asymptotic facts used in `main_explicit_clean` -/
 lemma eventually_clean (C₂ : ℝ) : ∀ᶠ d : ℕ in atTop, Xi C₂ (Real.log (Real.log d)) ≤ 1 ∧
     0 ≤ Real.log d ^ ((2 : ℝ) / 3) * Real.log (Real.log d) ^ ((1 : ℝ) / 3) := by
   have hX := tendsto_loglog_nat.eventually (eventually_Xi_le_one C₂)
@@ -134,18 +130,17 @@ lemma eventually_clean (C₂ : ℝ) : ∀ᶠ d : ℕ in atTop, Xi C₂ (Real.log
   have hll : 0 ≤ Real.log (Real.log d) := Real.log_nonneg hl1
   exact ⟨hXd, mul_nonneg (Real.rpow_nonneg (by linarith) _) (Real.rpow_nonneg hll _)⟩
 
-/-- the real-arithmetic part of the final estimate -/
-lemma final_estimate_X {d : ℕ} {Y Z A M m V K : ℝ} (hZ : Real.log 4 + 9 ≤ Z) (hV : 0 < V)
+lemma final_estimate_X {d : ℕ} {Y Z A M m V K : ℝ} (hZ : Real.log 4 + 3 / 2 ≤ Z) (hV : 0 < V)
     (hK : 0 < K) (hM : 0 < M) (hm0 : 0 < m) (hprod : (d : ℝ) ^ 3 * Real.exp (-Y) ≤ A ^ 2 * M)
-    (hm : A ^ 2 / 4 ≤ m) (hKle : K ≤ Real.exp 9 * V / (m * M)) :
+    (hm : A ^ 2 / 4 ≤ m) (hKle : K ≤ Real.exp (3 / 2) * V / (m * M)) :
     (2 : ℝ) ^ (-(d : ℝ)) * (d : ℝ) ^ 3 * Real.exp (-(Y + Z)) ≤ (1 / 2) ^ d * V / K := by
   have h2d : (2 : ℝ) ^ (-(d : ℝ)) = (1 / 2) ^ d := by
     rw [Real.rpow_neg (by norm_num), Real.rpow_natCast, one_div, inv_pow]
   have hsplit : Real.exp (-(Y + Z)) = Real.exp (-Y) * Real.exp (-Z) := by
     rw [← Real.exp_add]
     ring_nf
-  have hZe : Real.exp (-Z) ≤ Real.exp (-(Real.log 4 + 9)) := Real.exp_le_exp.mpr (by linarith)
-  have he : Real.exp (-(Real.log 4 + 9)) = 1 / (4 * Real.exp 9) := by
+  have hZe : Real.exp (-Z) ≤ Real.exp (-(Real.log 4 + 3 / 2)) := Real.exp_le_exp.mpr (by linarith)
+  have he : Real.exp (-(Real.log 4 + 3 / 2)) = 1 / (4 * Real.exp (3 / 2)) := by
     rw [Real.exp_neg, Real.exp_add, Real.exp_log (by norm_num), one_div]
   have hY : (d : ℝ) ^ 3 * Real.exp (-Y) ≤ 4 * m * M := by
     have := mul_le_mul_of_nonneg_right (show A ^ 2 ≤ 4 * m by linarith) hM.le
@@ -153,15 +148,15 @@ lemma final_estimate_X {d : ℕ} {Y Z A M m V K : ℝ} (hZ : Real.log 4 + 9 ≤ 
   have hp : (0 : ℝ) < (1 / 2) ^ d := by positivity
   have hmM : 0 < m * M := mul_pos hm0 hM
   have h4mM : 0 < 4 * m * M := mul_pos (mul_pos (by norm_num) hm0) hM
-  have hE9 : 0 < Real.exp 9 := Real.exp_pos 9
+  have hE : 0 < Real.exp (3 / 2) := Real.exp_pos (3 / 2)
   calc (2 : ℝ) ^ (-(d : ℝ)) * (d : ℝ) ^ 3 * Real.exp (-(Y + Z))
       = (1 / 2) ^ d * ((d : ℝ) ^ 3 * Real.exp (-Y)) * Real.exp (-Z) := by
         rw [h2d, hsplit]
         ring
-    _ ≤ (1 / 2) ^ d * (4 * m * M) * (1 / (4 * Real.exp 9)) :=
+    _ ≤ (1 / 2) ^ d * (4 * m * M) * (1 / (4 * Real.exp (3 / 2))) :=
         mul_le_mul (mul_le_mul_of_nonneg_left hY hp.le) (hZe.trans he.le) (Real.exp_pos _).le
           (mul_pos hp h4mM).le
-    _ = (1 / 2) ^ d * V / (Real.exp 9 * V / (m * M)) := by
+    _ = (1 / 2) ^ d * V / (Real.exp (3 / 2) * V / (m * M)) := by
         field_simp
     _ ≤ (1 / 2) ^ d * V / K := div_le_div_of_nonneg_left (by positivity) hK hKle
 

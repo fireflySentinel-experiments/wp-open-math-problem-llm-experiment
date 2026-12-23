@@ -1,19 +1,18 @@
-import SpherePack.SetupX
-import SpherePack.AvgFun
+module
 
-/-!
-# Rational basis of the component spaces, dimensions of `V_S`, componentwise scalings
--/
+public import SpherePack.SetupX
+public import SpherePack.AvgFun
+
+@[expose] public section
 
 open Module Real Finset
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace SpherePack
 namespace X
 namespace AvgAux
 variable (c : Config) (mult : c.Comp → ℕ)
 
-lemma E_sum_apply {α : Type*} (s : Finset α) (f : α → c.E mult) (x : c.X mult) :
+lemma E_sum_apply {α : Type*} (s : Finset α) (f : α → c.E mult) (x : c.Index mult) :
     (∑ a ∈ s, f a) x = ∑ a ∈ s, f a x := by
   classical
   induction s using Finset.induction_on with
@@ -24,10 +23,9 @@ lemma mem_V_iff (F : c.E mult) : F ∈ c.V mult ↔ ∀ (i : c.Comp) (κ : Fin (
     (i j ≠ none → ∑ s : ZMod (c.p j), F ⟨i, κ, Function.update t j s⟩ = 0) ∧
     (i j = none → ∀ s : ZMod (c.p j), F ⟨i, κ, Function.update t j s⟩ = F ⟨i, κ, t⟩) := Iff.rfl
 
-lemma cproj_apply (i : c.Comp) (F : c.E mult) (x : c.X mult) :
+lemma cproj_apply (i : c.Comp) (F : c.E mult) (x : c.Index mult) :
     c.cproj mult i F x = if x.1 = i then F x else 0 := rfl
 
-/-- non-trivial primes of a component -/
 def ntr (i : c.Comp) : Finset (Fin c.n) := Finset.univ.filter (fun j => i j ≠ none)
 
 lemma mem_ntr (i : c.Comp) (j : Fin c.n) : j ∈ ntr c i ↔ i j ≠ none := by simp [ntr]
@@ -38,18 +36,15 @@ lemma adim_pos (i : c.Comp) : 0 < c.adim i := by
   rw [adim_eq]
   exact Finset.prod_pos (fun j _ => by have := (c.prime j).two_le; omega)
 
-/-- copies `(i, κ)` -/
 abbrev Cpy := Σ i : c.Comp, Fin (mult i)
 
-/-- the point `(i, κ, s)` -/
-def pt (q : Cpy c mult) (s : c.Pt) : c.X mult := ⟨q.1, q.2, s⟩
+def pt (q : Cpy c mult) (s : c.Pt) : c.Index mult := ⟨q.1, q.2, s⟩
 
-/-- the rational basis vector `[copy = q] ∏_{j ∈ ntr} (δ_{s_j} - δ_0)(t_j)` -/
 def bvE (q : Cpy c mult) (s : c.Pt) : c.E mult :=
   WithLp.toLp 2 (fun x => if (⟨x.1, x.2.1⟩ : Cpy c mult) = q then
     (AvgNT.pfZ c.p (ntr c q.1) s x.2.2 : ℝ) else 0)
 
-lemma bvE_apply (q : Cpy c mult) (s : c.Pt) (x : c.X mult) :
+lemma bvE_apply (q : Cpy c mult) (s : c.Pt) (x : c.Index mult) :
     bvE c mult q s x = if (⟨x.1, x.2.1⟩ : Cpy c mult) = q then
       (AvgNT.pfZ c.p (ntr c q.1) s x.2.2 : ℝ) else 0 := rfl
 
@@ -66,7 +61,7 @@ lemma bvE_mem (q : Cpy c mult) (s : c.Pt) : bvE c mult q s ∈ c.V mult := by
       rw [AvgNT.pfZ_update_of_not_mem c.p (ntr c i) s t (fun h => ((mem_ntr c i j).1 h) hj)]
   · simp [bvE_apply, hq]
 
-lemma bvE_int (q : Cpy c mult) (s : c.Pt) (x : c.X mult) : ∃ m : ℤ, bvE c mult q s x = m := by
+lemma bvE_int (q : Cpy c mult) (s : c.Pt) (x : c.Index mult) : ∃ m : ℤ, bvE c mult q s x = m := by
   rw [bvE_apply]
   split_ifs
   · exact ⟨_, rfl⟩
@@ -93,7 +88,6 @@ lemma bvE_cproj (q : Cpy c mult) (s : c.Pt) (i : c.Comp) (hi : i ≠ q.1) :
   · rfl
   · rfl
 
-/-- uniqueness: a vector of `V` vanishing at all rational base points is zero -/
 lemma eq_zero_of_pt (F : c.E mult) (hF : F ∈ c.V mult)
     (hz : ∀ (q : Cpy c mult) (s : c.Pt), s ∈ AvgNT.TsJ c.p (ntr c q.1) → F (pt c mult q s) = 0) :
     F = 0 := by
@@ -114,11 +108,7 @@ lemma bvE_pt_self (q : Cpy c mult) (s s' : c.Pt) (hs : s ∈ AvgNT.TsJ c.p (ntr 
     bvE c mult q s (pt c mult q s') = if s' = s then 1 else 0 := by
   rw [bvE_pt c mult q q s s' hs hs']; simp
 
-/-- the basis vectors as elements of `V` -/
 def bvec (q : Cpy c mult) (s : c.Pt) : c.V mult := ⟨bvE c mult q s, bvE_mem c mult q s⟩
-
-lemma bvec_mem_compSub (q : Cpy c mult) (s : c.Pt) : bvec c mult q s ∈ c.compSub mult q.1 :=
-  fun i hi => bvE_cproj c mult q s i hi
 
 lemma bvec_mem_VS (S : Finset c.Comp) (q : Cpy c mult) (s : c.Pt) (hq : q.1 ∈ S) :
     bvec c mult q s ∈ c.VS mult S :=
@@ -127,7 +117,6 @@ lemma bvec_mem_VS (S : Finset c.Comp) (q : Cpy c mult) (s : c.Pt) (hq : q.1 ∈ 
 lemma bvec_mem_Zint (q : Cpy c mult) (s : c.Pt) : bvec c mult q s ∈ c.Zint mult :=
   fun y => bvE_int c mult q s y
 
-/-- index set of the rational basis of `V_S` -/
 abbrev Ix (S : Finset c.Comp) :=
   {qs : Cpy c mult × c.Pt // qs.1.1 ∈ S ∧ qs.2 ∈ AvgNT.TsJ c.p (ntr c qs.1.1)}
 
@@ -138,7 +127,6 @@ instance instDecEqCpyPt : DecidableEq (Cpy c mult × c.Pt) :=
 instance instFintypeIx (S : Finset c.Comp) : Fintype (Ix c mult S) := Subtype.fintype _
 instance instDecEqIx (S : Finset c.Comp) : DecidableEq (Ix c mult S) := Subtype.instDecidableEq
 
-/-- the basis family of `V_S` -/
 def bfam (S : Finset c.Comp) : Ix c mult S → c.VS mult S :=
   fun qs => ⟨bvec c mult qs.1.1 qs.1.2, bvec_mem_VS c mult S _ _ qs.2.1⟩
 
@@ -155,7 +143,7 @@ lemma bfam_pt (S : Finset c.Comp) (qs qs' : Ix c mult S) :
     constructor
     · intro h; apply Subtype.ext; exact Prod.ext hq h
     · intro h; rw [h]
-  · rw [bvE_pt_ne c mult _ _ _ _ hq, if_neg]
+  · rw [bvE_pt_ne c mult _ _ _ _ hq, ite_eq_right]
     intro h; exact hq (by rw [h])
 
 lemma bfam_li (S : Finset c.Comp) : LinearIndependent ℝ (bfam c mult S) := by
@@ -165,8 +153,8 @@ lemma bfam_li (S : Finset c.Comp) : LinearIndependent ℝ (bfam c mult S) := by
     have := congrArg (fun F : c.E mult => F (pt c mult qs.1.1 qs.1.2)) hg
     simp only [E_sum_apply, PiLp.smul_apply, smul_eq_mul, PiLp.zero_apply] at this
     rw [Finset.sum_eq_single qs] at this
-    · rw [bfam_pt, if_pos rfl, mul_one] at this; exact this
-    · intro b _ hb; rw [bfam_pt, if_neg (Ne.symm hb), mul_zero]
+    · rw [bfam_pt, ite_eq_left rfl, mul_one] at this; exact this
+    · intro b _ hb; rw [bfam_pt, ite_eq_right (Ne.symm hb), mul_zero]
     · intro h; exact absurd hqs h
   exact LinearIndependent.of_comp ((c.V mult).subtype.comp (c.VS mult S).subtype) h
 
@@ -193,10 +181,10 @@ lemma bfam_span (S : Finset c.Comp) : ⊤ ≤ Submodule.span ℝ (Set.range (bfa
       by_cases hqS : q.1 ∈ S
       · let qs0 : Ix c mult S := ⟨(q, s), hqS, hs⟩
         rw [Finset.sum_eq_single qs0]
-        · rw [show pt c mult q s = pt c mult qs0.1.1 qs0.1.2 from rfl, bfam_pt, if_pos rfl, mul_one,
+        · rw [show pt c mult q s = pt c mult qs0.1.1 qs0.1.2 from rfl, bfam_pt, ite_eq_left rfl, mul_one,
             sub_self]
         · intro b _ hb
-          rw [show pt c mult q s = pt c mult qs0.1.1 qs0.1.2 from rfl, bfam_pt, if_neg (Ne.symm hb),
+          rw [show pt c mult q s = pt c mult qs0.1.1 qs0.1.2 from rfl, bfam_pt, ite_eq_right (Ne.symm hb),
             mul_zero]
         · intro h; exact absurd (Finset.mem_univ _) h
       · rw [VS_pt_eq_zero c mult S y q s hqS, zero_sub, neg_eq_zero]
@@ -205,7 +193,6 @@ lemma bfam_span (S : Finset c.Comp) : ⊤ ≤ Submodule.span ℝ (Set.range (bfa
   rw [hy]
   exact Submodule.sum_mem _ (fun qs _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨qs, rfl⟩))
 
-/-- the rational basis of `V_S` -/
 def bS (S : Finset c.Comp) : Basis (Ix c mult S) ℝ (c.VS mult S) :=
   Basis.mk (bfam_li c mult S) (bfam_span c mult S)
 
@@ -232,7 +219,7 @@ lemma sum_Ix (S : Finset c.Comp) {M : Type*} [AddCommMonoid M] (f : c.Comp → M
   rw [Finset.sum_eq_zero (s := Finset.univ.filter (fun i => i ∉ S)) (fun i hi => by
     simp [(Finset.mem_filter.1 hi).2]), add_zero, Finset.filter_mem_eq_inter, Finset.univ_inter]
   refine Finset.sum_congr rfl (fun i hi => ?_)
-  rw [if_pos hi, smul_smul, mul_comm]
+  rw [ite_eq_left hi, smul_smul, mul_comm]
 
 lemma prod_Ix (S : Finset c.Comp) {M : Type*} [CommMonoid M] (f : c.Comp → M) :
     ∏ qs : Ix c mult S, f qs.1.1.1 = ∏ i ∈ S, f i ^ (c.adim i * mult i) := by

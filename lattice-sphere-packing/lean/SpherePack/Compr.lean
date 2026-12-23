@@ -1,8 +1,8 @@
-import SpherePack.DeformAux
+module
 
-/-!
-# Compressions of operators to a subspace
--/
+public import SpherePack.DeformAux
+
+@[expose] public section
 
 open MeasureTheory Real Module Metric Set
 noncomputable section
@@ -10,7 +10,6 @@ namespace SpherePack.Conc
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- `P_W T|_W`. -/
 def compr (W : Submodule ℝ V) (T : V →ₗ[ℝ] V) : W →ₗ[ℝ] W :=
   W.orthogonalProjectionOnto.toLinearMap ∘ₗ T ∘ₗ W.subtype
 
@@ -32,7 +31,6 @@ lemma compr_norm_le (W : Submodule ℝ V) (T : V →ₗ[ℝ] V) (w : W) : ‖com
   simp only [compr, LinearMap.comp_apply, Submodule.subtype_apply, ContinuousLinearMap.coe_coe]
   exact Submodule.norm_orthogonalProjectionOnto_apply_le W _
 
-/-- `∑ ‖X e_i‖² ≤ tr(X²)` for an orthonormal family. -/
 lemma sum_norm_sq_le_trace {ι : Type*} [Fintype ι] (X : V →ₗ[ℝ] V) (hX : X.IsSymmetric)
     (e : ι → V) (he : Orthonormal ℝ e) :
     ∑ i, ‖X (e i)‖ ^ 2 ≤ LinearMap.trace ℝ V (X ∘ₗ X) := by
@@ -59,7 +57,6 @@ lemma sum_norm_sq_le_trace {ι : Type*} [Fintype ι] (X : V →ₗ[ℝ] V) (hX :
     _ ≤ μ l ^ 2 * 1 := mul_le_mul_of_nonneg_left hB (sq_nonneg _)
     _ = μ l ^ 2 := mul_one _
 
-/-- The orthonormal basis of `W` used to compute traces. -/
 abbrev wbasis (W : Submodule ℝ V) : OrthonormalBasis (Fin (finrank ℝ W)) ℝ W :=
   stdOrthonormalBasis ℝ W
 
@@ -87,7 +84,6 @@ lemma compr_trace_sq_le (W : Submodule ℝ V) {X : V →ₗ[ℝ] V} (hX : X.IsSy
 
 variable {m : ℕ} {H : Fin m → V →ₗ[ℝ] V}
 
-/-- `τ_k = tr(P_W H_k)`. -/
 def tauW (H : Fin m → V →ₗ[ℝ] V) (W : Submodule ℝ V) (k : Fin m) : ℝ :=
   ∑ i, inner ℝ (H k (wbasis W i)) ((wbasis W i : W) : V)
 
@@ -97,7 +93,6 @@ lemma compr_comb_trace (W : Submodule ℝ V) (c : Fin m → ℝ) :
   simp_rw [comb_apply_inner, tauW, Finset.mul_sum]
   exact Finset.sum_comm
 
-/-- `∑_k tr(P_W H_k)² ≤ dim W`. -/
 lemma sum_tauW_sq_le (hH : IsDeformFamily H) (W : Submodule ℝ V) :
     ∑ k, (tauW H W k) ^ 2 ≤ finrank ℝ W := by
   set τ := tauW H W with hτ

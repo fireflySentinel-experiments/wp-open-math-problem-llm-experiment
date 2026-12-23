@@ -1,18 +1,14 @@
-import SpherePack.Setup
+module
 
-/-!
-# The global component model with per-prime group dimensions (§2; beginning of §4)
+public import SpherePack.Setup
 
-Same as `Setup.lean` but the group at the prime `p_j` is `(ZMod p_j)^{k_j}` with `k_j` depending on `j`.
-Uses `SpherePack.Line`, `SpherePack.lin` from `Setup.lean`.
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
 namespace SpherePack
 namespace X
 
-/-- primes and the group dimensions `k_j` -/
 structure Config where
   n : ℕ
   p : Fin n → ℕ
@@ -27,24 +23,20 @@ variable (c : Config)
 
 instance (j : Fin c.n) : Fact (c.p j).Prime := ⟨c.prime j⟩
 
-/-- component index -/
 abbrev Comp := (j : Fin c.n) → Option (Line (c.p j) (c.k j))
 
 def allTriv : c.Comp := fun _ => none
 
 def trivSet (i : c.Comp) : Finset (Fin c.n) := Finset.univ.filter (fun j => i j = none)
 
-/-- `a_i = ∏_{j non-trivial} (p_j - 1)` -/
 def adim (i : c.Comp) : ℕ := ∏ j ∈ Finset.univ.filter (fun j => i j ≠ none), (c.p j - 1)
 
-/-- `|G| = M = ∏ p_j^k` -/
 def M : ℕ := ∏ j, c.p j ^ c.k j
 
 abbrev Pt := (j : Fin c.n) → ZMod (c.p j)
-/-- the group `G = ∏_j (ZMod p_j)^k` (additive) -/
+
 abbrev Grp := (j : Fin c.n) → Fin (c.k j) → ZMod (c.p j)
 
-/-- translation of component `i` by `a` -/
 def shift (i : c.Comp) (a : c.Grp) : c.Pt := fun j =>
   match i j with
   | none => 0
@@ -52,12 +44,10 @@ def shift (i : c.Comp) (a : c.Grp) : c.Pt := fun j =>
 
 variable (mult : c.Comp → ℕ)
 
-/-- coordinates -/
-abbrev X := Σ i : c.Comp, Fin (mult i) × c.Pt
+abbrev Index := Σ i : c.Comp, Fin (mult i) × c.Pt
 
-abbrev E := EuclideanSpace ℝ (c.X mult)
+abbrev E := EuclideanSpace ℝ (c.Index mult)
 
-/-- the space `V` -/
 def V : Submodule ℝ (c.E mult) where
   carrier := {F | ∀ (i : c.Comp) (κ : Fin (mult i)) (t : c.Pt) (j : Fin c.n),
     (i j ≠ none → ∑ s : ZMod (c.p j), F ⟨i, κ, Function.update t j s⟩ = 0) ∧
@@ -77,7 +67,6 @@ def V : Submodule ℝ (c.E mult) where
     · simp only [PiLp.smul_apply, smul_eq_mul, ← Finset.mul_sum, (hF i κ t j).1 h, mul_zero]
     · simp only [PiLp.smul_apply, smul_eq_mul, (hF i κ t j).2 h s]
 
-/-- projection of the ambient space onto the coordinates of component `i` -/
 def cproj (i : c.Comp) : c.E mult →ₗ[ℝ] c.E mult where
   toFun F := WithLp.toLp 2 (fun x => if x.1 = i then F x else 0)
   map_add' F G := by
@@ -89,7 +78,6 @@ def cproj (i : c.Comp) : c.E mult →ₗ[ℝ] c.E mult where
     simp only [PiLp.smul_apply, RingHom.id_apply, smul_eq_mul]
     split_ifs <;> simp
 
-/-- the component subspace `V_i` -/
 def compSub (i : c.Comp) : Submodule ℝ (c.V mult) where
   carrier := {x | ∀ i', i' ≠ i → c.cproj mult i' (x : c.E mult) = 0}
   add_mem' := by
@@ -102,7 +90,6 @@ def compSub (i : c.Comp) : Submodule ℝ (c.V mult) where
     intro a x hx i' hi'
     simp [hx i' hi']
 
-/-- `V_S = ⊕_{i ∈ S} V_i` -/
 def VS (S : Finset c.Comp) : Submodule ℝ (c.V mult) where
   carrier := {x | ∀ i ∉ S, c.cproj mult i (x : c.E mult) = 0}
   add_mem' := by
@@ -115,11 +102,9 @@ def VS (S : Finset c.Comp) : Submodule ℝ (c.V mult) where
     intro a x hx i hi
     simp [hx i hi]
 
-/-- full-support vectors -/
 def full : Set (c.V mult) := {x | ∀ i, c.cproj mult i (x : c.E mult) ≠ 0}
 
-/-- the coordinate permutation by which `a` acts -/
-def perm (a : c.Grp) : c.X mult ≃ c.X mult where
+def perm (a : c.Grp) : c.Index mult ≃ c.Index mult where
   toFun x := ⟨x.1, x.2.1, x.2.2 + c.shift x.1 a⟩
   invFun x := ⟨x.1, x.2.1, x.2.2 - c.shift x.1 a⟩
   left_inv := by
@@ -129,7 +114,6 @@ def perm (a : c.Grp) : c.X mult ≃ c.X mult where
     rintro ⟨i, κ, t⟩
     simp
 
-/-- the action on the ambient space: `(a • F)(x) = F (perm a⁻¹ x)` -/
 def actE (a : c.Grp) : c.E mult ≃ₗᵢ[ℝ] c.E mult :=
   LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (c.perm mult a)
 
@@ -150,12 +134,6 @@ lemma shift_zero (i : c.Comp) : c.shift i 0 = 0 := by
   simp only [shift, Pi.zero_apply]
   cases i j <;> simp [lin_zero]
 
-lemma actE_apply (a : c.Grp) (F : c.E mult) (x : c.X mult) :
-    c.actE mult a F x = F ((c.perm mult a).symm x) := rfl
-
-lemma perm_symm_mk (a : c.Grp) (i : c.Comp) (κ : Fin (mult i)) (t : c.Pt) :
-    (c.perm mult a).symm ⟨i, κ, t⟩ = ⟨i, κ, t - c.shift i a⟩ := rfl
-
 lemma actE_mem (a : c.Grp) {F : c.E mult} (hF : F ∈ c.V mult) : c.actE mult a F ∈ c.V mult := by
   intro i κ t j
   have key : ∀ s : ZMod (c.p j), Function.update t j s - c.shift i a =
@@ -166,7 +144,9 @@ lemma actE_mem (a : c.Grp) {F : c.E mult} (hF : F ∈ c.V mult) : c.actE mult a 
     · subst h
       simp
     · simp [Function.update_of_ne h]
-  simp only [actE_apply, perm_symm_mk, key]
+  change ((i j ≠ none → ∑ s : ZMod (c.p j), F ⟨i, κ, Function.update t j s - c.shift i a⟩ = 0) ∧
+    (i j = none → ∀ s : ZMod (c.p j), F ⟨i, κ, Function.update t j s - c.shift i a⟩ = F ⟨i, κ, t - c.shift i a⟩))
+  simp only [key]
   refine ⟨fun h => ?_, fun h s => ?_⟩
   · rw [← (hF i κ (t - c.shift i a) j).1 h]
     exact Fintype.sum_equiv (Equiv.subRight (c.shift i a j)) _ _ (fun s => rfl)
@@ -176,14 +156,15 @@ lemma actE_add (a a' : c.Grp) (F : c.E mult) :
     c.actE mult (a + a') F = c.actE mult a (c.actE mult a' F) := by
   ext x
   rcases x with ⟨i, κ, t⟩
-  simp only [actE_apply, perm_symm_mk, shift_add, sub_add_eq_sub_sub]
+  change F ⟨i, κ, t - c.shift i (a + a')⟩ = F ⟨i, κ, t - c.shift i a - c.shift i a'⟩
+  rw [shift_add, sub_add_eq_sub_sub]
 
 lemma actE_zero (F : c.E mult) : c.actE mult 0 F = F := by
   ext x
   rcases x with ⟨i, κ, t⟩
-  simp only [actE_apply, perm_symm_mk, shift_zero, sub_zero]
+  change F ⟨i, κ, t - c.shift i 0⟩ = F ⟨i, κ, t⟩
+  rw [shift_zero, sub_zero]
 
-/-- the action of one group element on `V` -/
 def actVe (a : c.Grp) : c.V mult ≃ₗᵢ[ℝ] c.V mult where
   toFun x := ⟨c.actE mult a x, c.actE_mem mult a x.2⟩
   invFun x := ⟨c.actE mult (-a) x, c.actE_mem mult (-a) x.2⟩
@@ -203,7 +184,6 @@ def actVe (a : c.Grp) : c.V mult ≃ₗᵢ[ℝ] c.V mult where
     rw [← actE_add, add_neg_cancel, actE_zero]
   norm_map' x := (c.actE mult a).norm_map x
 
-/-- the action on `V` -/
 def actV : Multiplicative c.Grp →* (c.V mult ≃ₗᵢ[ℝ] c.V mult) where
   toFun a := c.actVe mult (Multiplicative.toAdd a)
   map_one' := by
@@ -220,7 +200,6 @@ def actV : Multiplicative c.Grp →* (c.V mult ≃ₗᵢ[ℝ] c.V mult) where
 lemma actV_apply (a : Multiplicative c.Grp) (x : c.V mult) :
     ((c.actV mult a x : c.V mult) : c.E mult) = c.actE mult (Multiplicative.toAdd a) x := rfl
 
-/-- integer points of `V` -/
 def Zint : Submodule ℤ (c.V mult) where
   carrier := {x | ∀ y, ∃ m : ℤ, (x : c.E mult) y = m}
   add_mem' := by
@@ -236,22 +215,17 @@ def Zint : Submodule ℤ (c.V mult) where
     obtain ⟨m, hm⟩ := hx y
     exact ⟨n * m, by simp [hm]⟩
 
-instance instDecEqX : DecidableEq (c.X mult) := Classical.decEq _
-instance instMeasureSpaceE : MeasureTheory.MeasureSpace (c.E mult) := measureSpaceOfInnerProductSpace
+instance instDecEqX : DecidableEq (c.Index mult) := Classical.decEq _
 instance instMeasureSpaceV : MeasureTheory.MeasureSpace (c.V mult) := measureSpaceOfInnerProductSpace
 instance instMeasureSpaceVS (S : Finset c.Comp) : MeasureTheory.MeasureSpace (c.VS mult S) :=
   measureSpaceOfInnerProductSpace
 
-/-- covolume of the section `Γ ∩ V_S` as a lattice in `V_S` -/
 def secCovol (Γ : Submodule ℤ (c.V mult)) (S : Finset c.Comp) : ℝ :=
   ZLattice.covolume (E := ↥(c.VS mult S)) (Γ.comap ((c.VS mult S).subtype.restrictScalars ℤ))
     MeasureTheory.volume
 
-/-- `d_S = dim V_S = ∑_{i ∈ S} a_i · mult i` -/
 def dS (S : Finset c.Comp) : ℕ := ∑ i ∈ S, c.adim i * mult i
 
-/-- A lattice of rational type (proof of Lemma 2.1): `Γ = T(Γr)` with `Γr` a `G`-invariant lattice between
-`N · Zint` and `N⁻¹ · Zint`, and `T` a `G`-equivariant automorphism preserving the components. -/
 def IsRatLattice (Γ : Submodule ℤ (c.V mult)) : Prop :=
   ∃ (Γr : Submodule ℤ (c.V mult)) (N : ℕ) (T : c.V mult ≃ₗ[ℝ] c.V mult), 0 < N ∧
     (∀ x ∈ c.Zint mult, (N : ℝ) • x ∈ Γr) ∧ (∀ x ∈ Γr, (N : ℝ) • x ∈ c.Zint mult) ∧
@@ -260,10 +234,8 @@ def IsRatLattice (Γ : Submodule ℤ (c.V mult)) : Prop :=
     (∀ i x, x ∈ c.compSub mult i → T x ∈ c.compSub mult i) ∧
     Γ = Γr.map (T.toLinearMap.restrictScalars ℤ)
 
-/-- the space of one block of coordinates of component `i` -/
 abbrev Wc (i : c.Comp) : Submodule ℝ (c.Pt → ℝ) := Dim.W c.p (fun j => i j = none)
 
-/-- `V` splits into the blocks `(i, κ)` -/
 def Vequiv : c.V mult ≃ₗ[ℝ] ((q : Σ i : c.Comp, Fin (mult i)) → c.Wc q.1) where
   toFun F q := ⟨fun t => (F : c.E mult) ⟨q.1, q.2, t⟩, fun t j => F.2 q.1 q.2 t j⟩
   map_add' F G := rfl

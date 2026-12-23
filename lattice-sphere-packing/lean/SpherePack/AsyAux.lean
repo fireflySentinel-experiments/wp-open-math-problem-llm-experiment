@@ -1,8 +1,8 @@
-import SpherePack.Defs
+module
 
-/-!
-# Stirling-type bounds for `vball` (used in `Asy.lean`)
--/
+public import SpherePack.Defs
+
+@[expose] public section
 
 open Real
 
@@ -19,7 +19,6 @@ lemma half_floor_bounds (j : ℕ) :
   have hm0 : (0 : ℝ) ≤ ((j % 2 : ℕ) : ℝ) := by positivity
   constructor <;> linarith
 
-/-- `log Γ(x+1) ≥ x log x - x - (1/2) log x` at `x = j/2`, `j ≥ 2`. -/
 lemma log_Gamma_half_ge (j : ℕ) (hj : 2 ≤ j) :
     (j / 2 : ℝ) * log (j / 2) - j / 2 - 1 / 2 * log (j / 2) ≤ log (Real.Gamma (j / 2 + 1)) := by
   obtain ⟨hk1, hk2⟩ := half_floor_bounds j
@@ -51,7 +50,6 @@ lemma log_Gamma_half_ge (j : ℕ) (hj : 2 ≤ j) :
   have h3 : (x - k) * log x ≤ 1 / 2 * log x := mul_le_mul_of_nonneg_right (by linarith) hlogx
   nlinarith
 
-/-- `log Γ(x+1) ≤ x log x - x + 2 log (x+1) + 2` at `x = j/2`, `j ≥ 2`. -/
 lemma log_Gamma_half_le (j : ℕ) (hj : 2 ≤ j) :
     log (Real.Gamma (j / 2 + 1)) ≤ (j / 2 : ℝ) * log (j / 2) - j / 2 + 2 * log (j / 2 + 1) + 2 := by
   obtain ⟨hk1, hk2⟩ := half_floor_bounds j
@@ -68,7 +66,7 @@ lemma log_Gamma_half_le (j : ℕ) (hj : 2 ≤ j) :
   rw [hG] at hmono
   have hGpos : 0 < Real.Gamma (x + 1) := Real.Gamma_pos_of_pos (by linarith)
   have hlogG : log (Real.Gamma (x + 1)) ≤ log (Nat.factorial (k + 1) : ℝ) := Real.log_le_log hGpos hmono
-  -- Stirling upper bound for (k+1)!
+
   have hS : Stirling.stirlingSeq (k + 1) ≤ Stirling.stirlingSeq 1 :=
     Stirling.stirlingSeq'_antitone (Nat.zero_le k)
   have hL := Real.log_le_log (Stirling.stirlingSeq'_pos k) hS
@@ -88,7 +86,7 @@ lemma log_Gamma_half_le (j : ℕ) (hj : 2 ≤ j) :
     have := Real.log_two_lt_d9; norm_num at this; linarith
   have hfacb : log (Nat.factorial (k + 1) : ℝ) ≤ m * log m - m + 1 / 2 * log m + 3 / 2 := by
     nlinarith
-  -- compare m log m - m with x log x - x
+
   have hxpos : 0 < x := by linarith
   have hl : log (m / x) ≤ m / x - 1 := Real.log_le_sub_one_of_pos (by positivity)
   rw [Real.log_div hmpos.ne' hxpos.ne'] at hl

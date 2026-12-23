@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux26
+module
 
-/-!
-# The fibre bound for `l = 1` ((5.4))
--/
+public import SpherePack.SPXFAux26
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section

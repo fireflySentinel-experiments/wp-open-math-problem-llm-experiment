@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux13
+module
 
-/-!
-# Lattice points, inner products and the decomposition of a fibre section into pieces
--/
+public import SpherePack.SPXFAux13
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -15,6 +15,7 @@ open SPReg
 
 variable {p k l u nt s : ℕ} [hp : Fact p.Prime] [NeZero u] {η : ℝ}
 
+omit hp [NeZero u] in
 lemma mem_fibLatG {L : Submodule ℤ (SPX.FibE p k u nt)} {sc : SPX.FibX p k u nt → ℝ} {z : SPX.FibE p k u nt} :
     z ∈ SPX.scaled p k u nt L sc ↔ ∃ x ∈ L, ∀ y, z y = sc y * x y := by
   constructor
@@ -58,14 +59,16 @@ lemma int_mul_meanF {v : ℕ} (hvk : v ≤ k) (G : (Fin v → ZMod p) → ℝ) (
     rw [← pow_add]; congr 1; omega
   rw [h2]; field_simp [pow_ne_zero v (p_ne' (p := p))]
 
+omit hp in
 lemma vdim_le (pc : PL p k s) (hsk : s ≤ k) : vdim p k s pc ≤ k := by
-  rcases pc with _ | _ | c <;> simp [vdim] <;> omega
+  rcases pc with _ | _ | c <;> simp [vdim]; omega
 
+omit hp [NeZero u] in
 lemma vdim_pos (h : GoodL p k l u nt s) {κ : Fin u} {pc : PL p k s} (hv : valid p k l u nt s κ pc) :
     1 ≤ vdim p k s pc := by
   obtain ⟨_, hk, ⟨hl, _, rfl⟩ | ⟨_, hs2, h2s, _⟩⟩ := h
   · have : pc = none := by
-      simp only [valid, hcp, if_pos hl, Nat.not_lt_zero, if_false] at hv; exact hv
+      simp only [valid, hcp, ite_eq_left hl, Nat.not_lt_zero, ite_false] at hv; exact hv
     subst this; simp [vdim]; omega
   · rcases pc with _ | _ | c <;> simp [vdim] <;> omega
 
@@ -74,13 +77,8 @@ lemma sLine_pos (κ : Fin u) (pc : PL p k s) : 0 < sLine p k l u nt s η κ pc :
 
 lemma sTriv_pos (pc : PL p k s) : 0 < sTriv p k l s η pc := Real.rpow_pos_of_pos p_pos' _
 
-lemma fibScale_inl_eq (h : GoodL p k l u nt s) {σ : Fin u × PL p k s}
-    (hσ : valid p k l u nt s σ.1 σ.2) (ℓ' : Line p (vdim p k s σ.2)) (t : ZMod p) :
-    fibScale' p k l u nt s η (Sum.inl (JL p k s h.hsk σ.2 ℓ', σ.1, t)) = sLine p k l u nt s η σ.1 σ.2 := by
-  simp only [fibScale', lab_JL h hσ ℓ']
-
 open Classical in
-/-- E2: integer points of the model section go to lattice points -/
+
 lemma PhiL_mem_lat (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool)
     {σ : Fin u × PL p k s} (hσ : valid p k l u nt s σ.1 σ.2) (G : RE p (vdim p k s σ.2))
     (hG : G ∈ VS p _ (lineSet (univ.filter (fun ℓ' => JL p k s h.hsk σ.2 ℓ' ∈ 𝓛))
@@ -96,7 +94,7 @@ lemma PhiL_mem_lat (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool
   refine mem_fibLatG.mpr ⟨x, ?_, fun y => ?_⟩
   swap
   · simp only [hx, WithLp.ofLp_toLp]; field_simp [(hpos y).ne']
-  -- values of x
+
   have hxl : ∀ ℓ κ' t, x (Sum.inl (ℓ, κ', t)) =
       if κ' = σ.1 ∧ lab p k l u nt s κ' ℓ = σ.2 then
         ∑ ℓ' : Line p (vdim p k s σ.2), (if JL p k s h.hsk σ.2 ℓ' = ℓ then coefL ℓ' (fun x => G x) t else 0)
@@ -104,7 +102,7 @@ lemma PhiL_mem_lat (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool
     intro ℓ κ' t
     simp only [hx, WithLp.ofLp_toLp]
     split_ifs with hc
-    · rw [PhiL_inl, if_pos hc.1, Finset.sum_div]
+    · rw [PhiL_inl, ite_eq_left hc.1, Finset.sum_div]
       refine Finset.sum_congr rfl (fun ℓ' _ => ?_)
       split_ifs with hJ
       · rw [fibScale', hc.2, hc.1]
@@ -131,17 +129,17 @@ lemma PhiL_mem_lat (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool
       split_ifs
       · rcases Classical.em (∃ ℓ', JL p k s h.hsk σ.2 ℓ' = ℓ) with ⟨ℓ'₀, hℓ'₀⟩ | hno
         · rw [Finset.sum_eq_single ℓ'₀ (fun b _ hb => by
-            rw [if_neg]; intro hb'; exact hb (JL_injective h.hsk _ (hb'.trans hℓ'₀.symm))) (by simp),
-            if_pos hℓ'₀]
+            rw [ite_eq_right]; intro hb'; exact hb (JL_injective h.hsk _ (hb'.trans hℓ'₀.symm))) (by simp),
+            ite_eq_left hℓ'₀]
           exact int_mul_coefL hvk hv _ hint ℓ'₀ t
-        · rw [Finset.sum_eq_zero (fun ℓ' _ => by rw [if_neg (fun h' => hno ⟨ℓ', h'⟩)])]
+        · rw [Finset.sum_eq_zero (fun ℓ' _ => by rw [ite_eq_right (fun h' => hno ⟨ℓ', h'⟩)])]
           exact ⟨0, by simp⟩
       · exact ⟨0, by simp⟩
     · rw [hxr]
       split_ifs
       · exact int_mul_meanF hvk _ hint
       · exact ⟨0, by simp⟩
-  · -- piece conditions
+  ·
     by_cases hσσ : (κ₁, pc₁) = σ
     · subst hσσ
       obtain ⟨m, hm⟩ := hint w
@@ -149,9 +147,9 @@ lemma PhiL_mem_lat (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool
       have hline : ∀ ℓ'', x (Sum.inl (JL p k s hsk' pc₁ ℓ'', κ₁, dot p _ ℓ''.1 w)) =
           coefL ℓ'' (fun x => G x) (dot p _ ℓ''.1 w) := by
         intro ℓ''
-        rw [hxl, if_pos ⟨rfl, lab_JL h hv₁ ℓ''⟩]
+        rw [hxl, ite_eq_left ⟨rfl, lab_JL h hv₁ ℓ''⟩]
         rw [Finset.sum_eq_single ℓ'' (fun b _ hb => by
-          rw [if_neg]; intro hb'; exact hb (JL_injective h.hsk _ hb')) (by simp), if_pos rfl]
+          rw [ite_eq_right]; intro hb'; exact hb (JL_injective h.hsk _ hb')) (by simp), ite_eq_left rfl]
       simp only [hline]
       have hsynth := congrFun (synth_dec hv (fun x => G x)) w
       simp only [synth] at hsynth
@@ -160,7 +158,7 @@ lemma PhiL_mem_lat (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool
         · obtain ⟨m₀, hm₀⟩ := hA
           have := triv_eq_of_attach h x m₀
           rw [hm₀] at this
-          rw [this, hxr, if_pos hm₀]
+          rw [this, hxr, ite_eq_left hm₀]
         · rw [triv_eq_zero_of_not_isAtt _ _ hA, hG'.1 (by simp [hA])]
       rw [htriv, ← hm, hsynth]
     · refine ⟨0, ?_⟩
@@ -168,11 +166,11 @@ lemma PhiL_mem_lat (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool
         simp only [triv]
         refine Finset.sum_eq_zero (fun m _ => ?_)
         split_ifs with hm
-        · rw [hxr, if_neg (fun h' => hσσ (hm.symm.trans h'))]
+        · rw [hxr, ite_eq_right (fun h' => hσσ (hm.symm.trans h'))]
         · rfl
       have hline : ∀ ℓ'', x (Sum.inl (JL p k s hsk' pc₁ ℓ'', κ₁, dot p _ ℓ''.1 w)) = 0 := by
         intro ℓ''
-        rw [hxl, if_neg]
+        rw [hxl, ite_eq_right]
         rintro ⟨h1, h2⟩
         apply hσσ
         rw [lab_JL h hv₁ ℓ''] at h2

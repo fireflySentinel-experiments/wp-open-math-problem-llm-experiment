@@ -1,12 +1,8 @@
-import SpherePack.LatXAuxL
+module
 
-/-!
-# The section formula (auxiliary for `Lat.lean`)
+public import SpherePack.LatXAuxL
 
-For a prime `j` the Y-points of `V_S` split into the fibres `o = (b, ρ, i', σ)` (`FibIdx j`) and the
-rest; under this split the comap of `Lj j` is the product of the fibre lattices `MF` and integer
-lattices (`covol_Mj`), and per-point sums split accordingly (`sum_phiJ`).
--/
+@[expose] public section
 
 open Module MeasureTheory Real Submodule ZSpan
 noncomputable section
@@ -18,7 +14,6 @@ open LatGen LatXAux.Y LatXAux.Fib LatXAux.L Config SPX
 
 variable {Pm : PX}
 
-/-- fibre indices at the prime `j` -/
 abbrev FibIdx (j : Fin Pm.c.n) :=
   {o : (Σ b : Blk Pm, Fin (Pm.R b.1)) × Pm.c.Comp × Pm.c.Pt //
     j.val < o.1.1.1 ∧ o.2.1 j = none ∧ Pm.c.TrivFrom o.1.1.1 o.2.1 ∧ good Pm.c o.2.1 o.2.2}
@@ -68,7 +63,6 @@ theorem good_update_none {c : Config} (i : c.Comp) (t : c.Pt) (hg : good c i t) 
 
 theorem oσ_j (o : FibIdx j) : oσ o j = 0 := (ohg o j).2 (ohi o)
 
-/-- the Y-point of `V_S` at a Y-point of the fibre -/
 def Ψ (S : Finset Pm.c.Comp) (o : FibIdx j) : YFo S o → YS Pm.c Pm.mult S
   | ⟨Sum.inl y, hy⟩ => ⟨⟨Function.update (oi o) j (some y.1),
       enc Pm _ (Sum.inl ⟨⟨ob o, (oρ o, Fin.cast (castL_eq (ob o) (oi o) j (ojb o) (ohi o) y.1) y.2.1)⟩,
@@ -87,7 +81,6 @@ theorem slice_Ψ (S : Finset Pm.c.Comp) (o : FibIdx j) (x : Pm.c.E Pm.mult) (pos
   | inl y => rfl
   | inr m => rfl
 
-/-- the fibre of a Y-point (`none` if its copy does not contain `j`) -/
 def βj (S : Finset Pm.c.Comp) (j : Fin Pm.c.n) (y : YS Pm.c Pm.mult S) : Option (FibIdx j) :=
   match dec Pm y.1.1 y.1.2.1 with
   | Sum.inl x => if hjb : j.val < x.1.1.1 then
@@ -105,10 +98,10 @@ theorem βj_none_iff (S : Finset Pm.c.Comp) (y : YS Pm.c Pm.mult S) :
     · intro hb ⟨x', hx', hjb'⟩
       rw [hx] at hx'
       cases hx'
-      rw [dif_pos hjb'] at hb
+      rw [dite_eq_left hjb'] at hb
       exact absurd hb (by simp)
     · intro hn
-      rw [dif_neg]
+      rw [dite_eq_right]
       exact fun hjb => hn ⟨x, hx, hjb⟩
   · next x hx =>
     refine ⟨fun _ ⟨x', hx', _⟩ => ?_, fun _ => rfl⟩
@@ -124,7 +117,7 @@ theorem βj_of (S : Finset Pm.c.Comp) (y : YS Pm.c Pm.mult S) (x : CopiesB Pm y.
   · next x' hx' =>
     rw [hx] at hx'
     cases hx'
-    rw [dif_pos hjb]
+    rw [dite_eq_left hjb]
   · next x' hx' =>
     rw [hx] at hx'
     cases hx'
@@ -153,7 +146,7 @@ theorem βj_of' (S : Finset Pm.c.Comp) (y : YS Pm.c Pm.mult S) (i : Pm.c.Comp) (
     simp only at hx'
     rw [hx] at hx'
     cases hx'
-    rw [dif_pos hjb]
+    rw [dite_eq_left hjb]
   · next x' hx' =>
     simp only at hx'
     rw [hx] at hx'
@@ -256,7 +249,7 @@ theorem Ψ_surj (S : Finset Pm.c.Comp) (o : FibIdx j) (y : YS Pm.c Pm.mult S)
         · show secE S _ = true
           simp only [secE, oi, hi', decide_eq_true_eq]; exact hS
         · apply Subtype.ext
-          show (⟨Function.update i j none, _, Function.update t j 0⟩ : Pm.c.X Pm.mult) = ⟨i, κ, t⟩
+          show (⟨Function.update i j none, _, Function.update t j 0⟩ : Pm.c.Index Pm.mult) = ⟨i, κ, t⟩
           rw [X_eq_iff]
           refine ⟨hi', ?_, ht'⟩
           conv_rhs => rw [← enc_dec Pm i κ, hx]
@@ -276,7 +269,7 @@ theorem Ψ_surj (S : Finset Pm.c.Comp) (o : FibIdx j) (y : YS Pm.c Pm.mult S)
         · exact htj
         · apply Subtype.ext
           show (⟨Function.update (Function.update i j none) j (some ℓ), _,
-            Function.update (Function.update t j 0) j (t j)⟩ : Pm.c.X Pm.mult) = ⟨i, κ, t⟩
+            Function.update (Function.update t j 0) j (t j)⟩ : Pm.c.Index Pm.mult) = ⟨i, κ, t⟩
           rw [X_eq_iff]
           refine ⟨hcomp, ?_, ?_⟩
           · conv_rhs => rw [← enc_dec Pm i κ, hx]
@@ -291,7 +284,6 @@ theorem Ψ_surj (S : Finset Pm.c.Comp) (o : FibIdx j) (y : YS Pm.c Pm.mult S)
         simp only at hx'; rw [hx] at hx'; cases hx'
     rw [this] at hy; exact absurd hy (by simp)
 
-/-- the fibre `o` as a block of Y-points -/
 def blockEquiv (S : Finset Pm.c.Comp) (o : FibIdx j) : YFo S o ≃ {y // βj S j y = some o} :=
   Equiv.ofBijective (fun pos => ⟨Ψ S o pos, βj_Ψ S o pos⟩)
     ⟨fun p p' h => Ψ_injective S o (congrArg Subtype.val h),
@@ -299,10 +291,6 @@ def blockEquiv (S : Finset Pm.c.Comp) (o : FibIdx j) : YFo S o ≃ {y // βj S j
       obtain ⟨pos, hpos⟩ := Ψ_surj S o y.1 y.2
       exact ⟨pos, Subtype.ext hpos⟩⟩
 
-
-/-! ### The comap of `Lj` in Y-coordinates -/
-
-/-- Y-coordinates of `V_S` inside `V` -/
 def ψS (S : Finset Pm.c.Comp) : (YS Pm.c Pm.mult S → ℝ) →ₗ[ℝ] Pm.c.V Pm.mult :=
   (Pm.c.VS Pm.mult S).subtype ∘ₗ (φG Pm.c Pm.mult S).toLinearMap
 
@@ -396,7 +384,7 @@ theorem slice_all (b : Blk Pm) (ρ : Fin (Pm.R b.1)) (i : Pm.c.Comp)
     rw [hs]
     exact neg_mem (Submodule.sum_mem _ fun s hs' => h s (Finset.ne_of_mem_erase hs'))
 
-theorem InJ_sigma (w w' : Pm.c.X Pm.mult)
+theorem InJ_sigma (w w' : Pm.c.Index Pm.mult)
     (h : (⟨w.1, w.2.1⟩ : Σ i, Fin (Pm.mult i)) = ⟨w'.1, w'.2.1⟩) : InJ j w ↔ InJ j w' := by
   obtain ⟨w1, w2, w3⟩ := w
   obtain ⟨w1', w2', w3'⟩ := w'
@@ -476,8 +464,8 @@ theorem covol_Mj (S : Finset Pm.c.Comp) :
         (LinearEquiv.funCongrLeft ℝ ℝ (blockEquiv S o)).toContinuousLinearEquiv
       exact zlat_of_eq (L' := ZLattice.comap ℝ _
         (LinearEquiv.funCongrLeft ℝ ℝ (blockEquiv S o)).toContinuousLinearEquiv.toLinearMap) rfl
-  haveI : ∀ a, DiscreteTopology (M a) := fun a => (hM a).fst
-  haveI : ∀ a, IsZLattice ℝ (M a) := fun a => (hM a).snd
+  have : ∀ a, DiscreteTopology (M a) := fun a => (hM a).fst
+  have : ∀ a, IsZLattice ℝ (M a) := fun a => (hM a).snd
   rw [covol_blocks (βj S j) M (Mj j S) (fun f => by
     rw [mem_Mj, Option.forall]
     constructor
@@ -491,8 +479,6 @@ theorem covol_Mj (S : Finset Pm.c.Comp) :
   refine Finset.prod_congr rfl fun o _ => ?_
   obtain ⟨_, _⟩ := MF_lat (Pm.c.p j) (Pm.c.k j) (ul o) (gl o) (fpo o) (secL S o) (secE S o)
   exact covol_reindex (blockEquiv S o).symm _ (M (some o)) (fun g => Iff.rfl)
-
-/-! ### The per-point metric terms -/
 
 variable (j) in
 def lineVal (I : Finset (Fin Pm.c.n)) (ℓ : Line (Pm.c.p j) (Pm.c.k j)) (κn : ℕ) : ℝ :=
@@ -511,8 +497,8 @@ def trivVal (I : Finset (Fin Pm.c.n)) (mn : ℕ) : ℝ :=
   else 0
 
 variable (j) in
-/-- the share of the prime `j` in the metric of a point -/
-def phiJ (z : Pm.c.X Pm.mult) : ℝ :=
+
+def phiJ (z : Pm.c.Index Pm.mult) : ℝ :=
   match dec Pm z.1 z.2.1 with
   | Sum.inl x => if j.val < x.1.1.1 then
       (match z.1 j with
@@ -532,17 +518,17 @@ theorem phiJ_of (i : Pm.c.Comp) (κ : Fin (Pm.mult i)) (t : Pm.c.Pt) (x : Copies
     simp only at hx'
     rw [hx] at hx'
     cases hx'
-    rw [if_pos hjb]
+    rw [ite_eq_left hjb]
   · next x' hx' =>
     simp only at hx'
     rw [hx] at hx'
     cases hx'
 
-theorem phiJ_eq_zero (z : Pm.c.X Pm.mult) (hz : ¬ InJ j z) : phiJ j z = 0 := by
+theorem phiJ_eq_zero (z : Pm.c.Index Pm.mult) (hz : ¬ InJ j z) : phiJ j z = 0 := by
   unfold phiJ
   split
   · next x hx =>
-    rw [if_neg]
+    rw [ite_eq_right]
     exact fun hjb => hz ⟨x, hx, hjb⟩
   · rfl
 
@@ -556,16 +542,16 @@ theorem phiJ_Ψ (S : Finset Pm.c.Comp) (o : FibIdx j) (pos : YFo S o) :
     rw [Ψ_inl, phiJ_of _ _ _ _ (dec_enc Pm _ _) (ojb o)]
     simp only [Function.update_self, Function.update_idem]
     rw [Function.update_eq_self_iff.2 (ohi o).symm]
-    simp only [lineVal, Fin.coe_cast]
-    rw [dif_pos κ.2]
+    simp only [lineVal, Fin.val_cast]
+    rw [dite_eq_left κ.2]
     have h1 : ψF (Pm.c.p j) (Pm.c.k j) (ul o) (gl o) (Sum.inl (ℓ, κ, s)) =
         ψF (Pm.c.p j) (Pm.c.k j) (ul o) (gl o) (Sum.inl (ℓ, κ, 0)) := rfl
     rw [h1, fibScale_inl (Pm.c.p j) (Pm.c.k j) (ul o) (gl o) (fpo o) ℓ κ s 0]
   | inr m =>
     rw [Ψ_inr, phiJ_of _ _ _ _ (dec_enc Pm _ _) (ojb o)]
     simp only [ohi o]
-    simp only [trivVal, Fin.coe_cast]
-    rw [dif_pos m.2]
+    simp only [trivVal]
+    rw [dite_eq_left m.2]
 
 theorem phiJ_t (i : Pm.c.Comp) (κ : Fin (Pm.mult i)) (t t' : Pm.c.Pt) :
     phiJ j ⟨i, κ, t⟩ = phiJ j ⟨i, κ, t'⟩ := by
@@ -591,9 +577,6 @@ theorem sum_phiJ (S : Finset Pm.c.Comp) :
   rw [← (blockEquiv S o).sum_comp]
   refine Finset.sum_congr rfl fun pos _ => ?_
   exact phiJ_Ψ S o pos
-
-
-/-! ### The glued lattice in Y-coordinates -/
 
 def MΛ (S : Finset Pm.c.Comp) : Submodule ℤ (YS Pm.c Pm.mult S → ℝ) :=
   (Λtot Pm).comap ((ψS S).restrictScalars ℤ)
@@ -628,8 +611,6 @@ theorem MΛ_covol (S : Finset Pm.c.Comp) :
   exact crt (fun j => qj_pos Pm j) qj_coprime (fun j => (Mj_sandwich S).1)
     (fun j => (Mj_sandwich S).2) Finset.univ
 
-/-! ### Section covolumes in Y-coordinates -/
-
 theorem secCovol_eq (Γ : Submodule ℤ (Pm.c.V Pm.mult)) (S : Finset Pm.c.Comp)
     [DiscreteTopology (Γ.comap ((ψS S).restrictScalars ℤ))]
     [IsZLattice ℝ (Γ.comap ((ψS S).restrictScalars ℤ))] :
@@ -645,8 +626,6 @@ theorem secCovol_eq (Γ : Submodule ℤ (Pm.c.V Pm.mult)) (S : Finset Pm.c.Comp)
   rw [extG_single, extG_single]
   rfl
 
-/-! ### The metric -/
-
 variable (Pm) in
 def logτ (i : Pm.c.Comp) (κ : Fin (Pm.mult i)) : ℝ :=
   ∑ j, phiJ j ⟨i, κ, 0⟩ - ψG Pm.c Pm.mult ⟨i, κ, 0⟩
@@ -661,7 +640,7 @@ theorem τ_pos (d : ℕ) (hdv : 0 < (d : ℝ) * vball d) (i : Pm.c.Comp) (κ : F
 theorem scaleV_symm_ψS (τ' : (i : Pm.c.Comp) → Fin (Pm.mult i) → ℝ) (hτ : ∀ i κ, τ' i κ ≠ 0)
     (S : Finset Pm.c.Comp) (f : YS Pm.c Pm.mult S → ℝ) :
     (scaleV τ' hτ).symm (ψS S f) = ψS S (diagEquiv (fun y : YS Pm.c Pm.mult S => (τ' y.1.1 y.1.2.1)⁻¹)
-      (fun y => inv_ne_zero (hτ _ _)) f) := by
+      (fun _y => inv_ne_zero (hτ _ _)) f) := by
   apply Subtype.ext
   ext z
   rw [scaleV_symm_apply, scaleE_apply, ψS_apply, ψS_apply, extG_apply, extG_apply, Finset.mul_sum]
@@ -701,7 +680,7 @@ theorem secCovol_GammaT (d : ℕ) (hdv : 0 < (d : ℝ) * vball d) (S : Finset Pm
       Finset.prod_inv_distrib, abs_inv, div_inv_eq_mul,
       abs_of_pos (Finset.prod_pos fun y _ => τ_pos d hdv _ _)]
   rw [hcovM, hcovΛ]
-  -- Gram part
+
   have hdet0 : (Matrix.gram ℝ (fun y : YS Pm.c Pm.mult S => vecG Pm.c Pm.mult y.1)).det ≠ 0 :=
     Matrix.det_gram_ne_zero_iff_linearIndependent.2 (vecG_linIndep _ _ S)
   have hdpos : 0 < (Matrix.gram ℝ (fun y : YS Pm.c Pm.mult S => vecG Pm.c Pm.mult y.1)).det :=
@@ -709,7 +688,7 @@ theorem secCovol_GammaT (d : ℕ) (hdv : 0 < (d : ℝ) * vball d) (S : Finset Pm
   have hsq : √(Matrix.gram ℝ (fun y : YS Pm.c Pm.mult S => vecG Pm.c Pm.mult y.1)).det =
       Real.exp (∑ y : YS Pm.c Pm.mult S, ψG Pm.c Pm.mult y.1) := by
     rw [← half_log_det_gramG, ← Real.log_sqrt hdpos.le, Real.exp_log (Real.sqrt_pos.2 hdpos)]
-  -- the fibre covolumes
+
   have hMF : ∀ j : Fin Pm.c.n, ZLattice.covolume (Mj j S) = Real.exp (∑ o : FibIdx j,
       Real.log (ZLattice.covolume (MF (Pm.c.p j) (Pm.c.k j) (ul o) (gl o) (fpo o)
         (secL S o) (secE S o)))) := by
@@ -718,7 +697,7 @@ theorem secCovol_GammaT (d : ℕ) (hdv : 0 < (d : ℝ) * vball d) (S : Finset Pm
     refine Finset.prod_congr rfl fun o _ => ?_
     obtain ⟨_, _⟩ := MF_lat (Pm.c.p j) (Pm.c.k j) (ul o) (gl o) (fpo o) (secL S o) (secE S o)
     rw [Real.exp_log (ZLattice.covolume_pos _ _)]
-  -- the metric
+
   have hτprod : ∏ y : YS Pm.c Pm.mult S, τ Pm d y.1.1 y.1.2.1 =
       ((d : ℝ) * vball d) ^ ((Fintype.card (YS Pm.c Pm.mult S) : ℝ) / d) *
         Real.exp (∑ y : YS Pm.c Pm.mult S, logτ Pm y.1.1 y.1.2.1) := by
@@ -730,7 +709,7 @@ theorem secCovol_GammaT (d : ℕ) (hdv : 0 < (d : ℝ) * vball d) (S : Finset Pm
   rw [show ∀ A X B C : ℝ, A * (X * B) * C = X * (A * B * C) from fun A X B C => by ring,
     ← Real.exp_add, ← Real.exp_add]
   congr 2
-  -- the exponent
+
   have hlog : ∀ y : YS Pm.c Pm.mult S, logτ Pm y.1.1 y.1.2.1 =
       ∑ j, phiJ j y.1 - ψG Pm.c Pm.mult y.1 := by
     rintro ⟨⟨i, κ, t⟩, _, _⟩

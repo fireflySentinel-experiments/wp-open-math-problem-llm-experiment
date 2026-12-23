@@ -1,17 +1,14 @@
-import SpherePack.Potential
+module
 
-/-!
-# Gaussian integrals on `ℝ^m` for the random ellipsoid (Lemma 3.2)
+public import SpherePack.Potential
 
-`gw z = exp(-|z|²/2)` is the unnormalised standard Gaussian weight on `Fin m → ℝ`.
--/
+@[expose] public section
 
 open MeasureTheory Real ProbabilityTheory
 open scoped ENNReal
 noncomputable section
 namespace SpherePack.Ell
 
-/-- The unnormalised standard Gaussian weight `exp(-|z|²/2)` on `ℝ^m`. -/
 def gw {m : ℕ} (z : Fin m → ℝ) : ℝ≥0∞ := ENNReal.ofReal (Real.exp (∑ k, -(z k) ^ 2 / 2))
 
 theorem measurable_gw {m : ℕ} : Measurable (gw (m := m)) := by
@@ -137,16 +134,13 @@ end GaussHalfAux
 
 open GaussHalfAux
 
-/-- Gaussian measure of a half-space: for a unit vector `u`,
-`∫ 1{β ≤ ⟨u,z⟩} e^{-|z|²/2} dz = (2π)^{m/2} erfc(β/√2)/2`. -/
 theorem lintegral_gw_halfspace {m : ℕ} (u : Fin m → ℝ) (hu : ∑ k, u k ^ 2 = 1) (β : ℝ) :
     ∫⁻ z, {z : Fin m → ℝ | β ≤ ∑ k, u k * z k}.indicator gw z =
       ENNReal.ofReal (√(2 * π) ^ m * (erfc (β / √2) / 2)) := by
   rw [lintegral_indicator (measurableSet_half u β), ← withDensity_apply _ (measurableSet_half u β)]
   exact withDensity_gw_half u hu β
 
-/-- Two-sided Gaussian tail bound for a linear form. -/
-theorem lintegral_gw_tail_abs {m : ℕ} (a : Fin m → ℝ) {σ2 β : ℝ} (hσ0 : 0 < σ2)
+theorem lintegral_gw_tail_abs {m : ℕ} (a : Fin m → ℝ) {σ2 β : ℝ} (_hσ0 : 0 < σ2)
     (hσ : ∑ k, a k ^ 2 ≤ σ2) (hβ : 0 ≤ β) :
     ∫⁻ z, {z : Fin m → ℝ | β ≤ |∑ k, a k * z k|}.indicator gw z ≤
       ENNReal.ofReal (2 * √(2 * π) ^ m * Real.exp (-β ^ 2 / (2 * σ2))) := by

@@ -1,12 +1,9 @@
-import SpherePack.ParamsX
-import SpherePack.AsyComb
+module
 
-/-!
-# Combinatorics of the prefix decomposition (proof of Lemma 8.2)
+public import SpherePack.ParamsX
+public import SpherePack.AsyComb
 
-Same as AsyComb.lean, for the per-prime group dimensions k_j and a multiplicity function u on sets of primes.
-Dw c u b i is the dimension that one copy of Lambda_b gives to the full-length index i.
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -16,13 +13,11 @@ namespace AsyXAux
 
 variable (c : Config)
 
-/-- dimension of the full-length index i in one copy of Lambda_b -/
 def Dw (u : Finset (Fin c.n) → ℕ) (b : ℕ) (i : c.Comp) : ℕ :=
   if c.TrivFrom b i then
     c.adim i * u (Finset.univ.filter (fun j : Fin c.n => j.val < b ∧ i j = none))
   else 0
 
-/-- restriction of a full-length index to the prefix b -/
 def restr (b : ℕ) (hb : b ≤ c.n) (i : c.Comp) : (c.pre b hb).Comp := fun j => i (Fin.castLE hb j)
 
 lemma ext_castLE (b : ℕ) (hb : b ≤ c.n) (i : (c.pre b hb).Comp) (j : Fin b) :
@@ -49,7 +44,7 @@ lemma ext_restr (b : ℕ) (hb : b ≤ c.n) (i : c.Comp) (h : c.TrivFrom b i) :
     c.ext b hb (restr c b hb i) = i := by
   funext j
   by_cases hj : j.val < b
-  · simp only [Config.ext, restr, dif_pos hj]
+  · simp only [Config.ext, restr, dite_eq_left hj]
     rfl
   · rw [ext_of_le c b hb _ j (not_lt.mp hj), h j (not_lt.mp hj)]
 
@@ -150,7 +145,7 @@ lemma adim_pos (i : c.Comp) : 1 ≤ c.adim i := by
 
 lemma Dw_n (u : Finset (Fin c.n) → ℕ) (i : c.Comp) : Dw c u c.n i = c.adim i * u (c.trivSet i) := by
   unfold Dw Config.trivSet
-  rw [if_pos (trivFrom_n c i)]
+  rw [ite_eq_left (trivFrom_n c i)]
   have e : Finset.univ.filter (fun j : Fin c.n => j.val < c.n ∧ i j = none) =
       Finset.univ.filter (fun j : Fin c.n => i j = none) := by
     ext j; simp
@@ -159,7 +154,7 @@ lemma Dw_n (u : Finset (Fin c.n) → ℕ) (i : c.Comp) : Dw c u c.n i = c.adim i
 lemma Dw_le (u : Finset (Fin c.n) → ℕ) (hmono : ∀ I J, I ⊆ J → u I ≤ u J) (b : ℕ) (i : c.Comp) :
     Dw c u b i ≤ Dw c u c.n i := by
   unfold Dw
-  rw [if_pos (trivFrom_n c i)]
+  rw [ite_eq_left (trivFrom_n c i)]
   split_ifs
   · apply Nat.mul_le_mul_left
     apply hmono
@@ -211,7 +206,7 @@ lemma sum_Dw_n_le (u : Finset (Fin c.n) → ℕ) (U : ℝ) (G : Fin c.n → ℝ)
           · linarith [hp1 j]
         · intro j _
           rw [Fintype.sum_option]
-          simp only [f, if_pos rfl, reduceCtorEq, if_false, Finset.sum_const, Finset.card_univ,
+          simp only [f, ite_eq_left rfl, reduceCtorEq, ite_false, Finset.sum_const, Finset.card_univ,
             nsmul_eq_mul]
           have h := SpherePack.AsyAux.card_line_mul_le (c.p j) (c.k j)
           have h' : ((Fintype.card (Line (c.p j) (c.k j)) * (c.p j - 1) : ℕ) : ℝ) ≤
@@ -219,7 +214,6 @@ lemma sum_Dw_n_le (u : Finset (Fin c.n) → ℕ) (U : ℝ) (G : Fin c.n → ℝ)
           push_cast [Nat.cast_sub (c.prime j).one_le] at h'
           linarith
 
-/-- monotonicity of u from the one-step inequalities -/
 lemma u_mono_of {n : ℕ} (u : Finset (Fin n) → ℕ) (h : ∀ j I, j ∈ I → u (I.erase j) ≤ u I) :
     ∀ I J, I ⊆ J → u I ≤ u J := by
   intro I J hIJ
@@ -239,7 +233,6 @@ lemma u_mono_of {n : ℕ} (u : Finset (Fin n) → ℕ) (h : ∀ j I, j ∈ I →
   have := key (J \ I)
   rwa [Finset.union_sdiff_of_subset hIJ] at this
 
-/-- u_I ≤ U ∏_{j ∈ I} G_j from the one-step growth bounds -/
 lemma u_le_prod_of {n : ℕ} (u : Finset (Fin n) → ℕ) (U : ℝ) (G : Fin n → ℝ)
     (hU : ∀ I : Finset (Fin n), I.card ≤ 1 → (u I : ℝ) = U) (hU0 : 0 ≤ U) (hG : ∀ j, 1 ≤ G j)
     (h2 : ∀ j I, j ∈ I → 2 ≤ I.card → (u I : ℝ) ≤ u (I.erase j) * G j) :

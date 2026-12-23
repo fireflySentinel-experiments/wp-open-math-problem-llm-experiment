@@ -1,21 +1,14 @@
-import Mathlib
+module
 
-/-!
-# General facts on lattices used by `Lat.lean`
+public import Mathlib
 
-Block determinants, Gram determinants and volumes of fundamental domains, transport of
-covolumes along linear equivalences, lattices sandwiched between multiples of a lattice,
-the identity `covol (X ⊓ Y) covol (X ⊔ Y) = covol X covol Y`, the CRT gluing of lattices at
-distinct primes, and covolumes of block-product lattices.
--/
+@[expose] public section
 
 open Module MeasureTheory Submodule ZSpan Matrix
 
 noncomputable section
 namespace SpherePack
 namespace LatGen
-
-/-! ### Block diagonal determinants -/
 
 theorem det_blockdiag {ι α R : Type*} [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α]
     [CommRing R] (M : Matrix ι ι R) (β : ι → α) (h : ∀ i j, β i ≠ β j → M i j = 0) :
@@ -29,8 +22,6 @@ theorem det_blockdiag {ι α R : Type*} [Fintype ι] [DecidableEq ι] [Fintype �
   have : IsEmpty {i // β i = a} :=
     ⟨fun ⟨i, hi⟩ => ha (Finset.mem_image.2 ⟨i, Finset.mem_univ _, hi⟩)⟩
   exact Matrix.det_isEmpty
-
-/-! ### Gram determinants -/
 
 theorem det_gram_nonneg {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (v : ι → F) : 0 ≤ (Matrix.gram ℝ v).det :=
@@ -60,16 +51,12 @@ theorem volume_real_fd_eq_sqrt_det_gram {F : Type*} [NormedAddCommGroup F]
     rw [real_inner_comm (b j) (o i)]
   rw [hg, Matrix.det_mul, Matrix.det_transpose, ← Basis.det_apply, ← sq, Real.sqrt_sq_eq_abs]
 
-/-- If the family splits into mutually orthogonal blocks, its Gram determinant is the product of
-the Gram determinants of the blocks. -/
 theorem det_gram_blocks {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {ι α : Type*} [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α] (v : ι → F)
     (β : ι → α) (h : ∀ i j, β i ≠ β j → inner ℝ (v i) (v j) = 0) :
     (Matrix.gram ℝ v).det = ∏ a, (Matrix.gram ℝ (fun i : {i // β i = a} => v i)).det := by
   rw [det_blockdiag _ β (fun i j hij => by simp [Matrix.gram, h i j hij])]
   rfl
-
-/-! ### Transport of covolumes -/
 
 theorem covol_eq_covol_comap_mul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] (μ : Measure F)
@@ -107,8 +94,6 @@ theorem covol_span_basis {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     ZLattice.covolume (span ℤ (Set.range b)) μ = μ.real (fundamentalDomain b) :=
   ZLattice.covolume_eq_measure_fundamentalDomain _ μ (ZSpan.isAddFundamentalDomain b μ)
 
-/-! ### The standard lattice -/
-
 abbrev Zpi (ι : Type*) [Fintype ι] : Submodule ℤ (ι → ℝ) :=
   span ℤ (Set.range (Pi.basisFun ℝ ι))
 
@@ -131,8 +116,6 @@ theorem natsmul_mem {E : Type*} [AddCommGroup E] [Module ℝ E] (L : Submodule �
 theorem intsmul_mem {E : Type*} [AddCommGroup E] [Module ℝ E] (L : Submodule ℤ E) {x : E}
     (hx : x ∈ L) (n : ℤ) : (n : ℝ) • x ∈ L := by
   rw [Int.cast_smul_eq_zsmul]; exact L.smul_mem n hx
-
-/-! ### Sandwiched lattices -/
 
 theorem sandwich {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (R L : Submodule ℤ E)
     [DiscreteTopology R] [IsZLattice ℝ R] (N : ℕ) (hN : 0 < N)
@@ -157,8 +140,6 @@ theorem zlat_of_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {L L' 
     (h : L = L') [DiscreteTopology L'] [IsZLattice ℝ L'] :
     ∃ _ : DiscreteTopology L, IsZLattice ℝ L := by
   subst h; exact ⟨inferInstance, inferInstance⟩
-
-/-! ### Covolumes in `ι → ℝ` -/
 
 section Pi
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -185,7 +166,6 @@ theorem covol_smul_comap (L : Submodule ℤ (ι → ℝ)) [DiscreteTopology L] [
       (ι → ℝ) →ₗ[ℝ] (ι → ℝ)) = c • LinearMap.id := by ext; simp
   rw [this, LinearMap.det_smul, LinearMap.det_id, mul_one, abs_pow, Module.finrank_fintype_fun_eq_card]
 
-/-- diagonal scaling -/
 def diagEquiv (d : ι → ℝ) (hd : ∀ i, d i ≠ 0) : (ι → ℝ) ≃ₗ[ℝ] (ι → ℝ) :=
   LinearEquiv.piCongrRight (fun i => LinearEquiv.smulOfNeZero ℝ ℝ (d i) (hd i))
 
@@ -241,13 +221,9 @@ theorem covol_reindex {κ : Type*} [Fintype κ] [DecidableEq κ] (e : ι ≃ κ)
 
 end Pi
 
-
-/-! ### CRT gluing at distinct primes -/
-
 section CRT
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- `{x | c • x ∈ L}` -/
 def smulPre (c : ℝ) (L : Submodule ℤ (ι → ℝ)) : Submodule ℤ (ι → ℝ) where
   carrier := {x | c • x ∈ L}
   add_mem' := by
@@ -257,16 +233,11 @@ def smulPre (c : ℝ) (L : Submodule ℤ (ι → ℝ)) : Submodule ℤ (ι → �
     intro n x hx; simp only [Set.mem_ofPred_eq] at *; rw [smul_comm]; exact L.smul_mem n hx
 
 omit [Fintype ι] [DecidableEq ι] in
-theorem mem_smulPre (c : ℝ) (L : Submodule ℤ (ι → ℝ)) (x : ι → ℝ) :
-    x ∈ smulPre c L ↔ c • x ∈ L := Iff.rfl
-
-omit [Fintype ι] [DecidableEq ι] in
 theorem smul_nat_nat (a b : ℕ) (x : ι → ℝ) : (a : ℝ) • (b : ℝ) • x = ((a * b : ℕ) : ℝ) • x := by
   rw [smul_smul, Nat.cast_mul]
 
 variable {J : Type*} [DecidableEq J] (p : J → ℕ) (M : J → Submodule ℤ (ι → ℝ))
 
-/-- CRT gluing: `{x | Q x ∈ ℤ^ι, (Q / p_j) x ∈ M_j}` with `Q = ∏_{j ∈ s} p_j`. -/
 def crtLat (s : Finset J) : Submodule ℤ (ι → ℝ) where
   carrier := {x | ((∏ j ∈ s, p j : ℕ) : ℝ) • x ∈ Zpi ι ∧
     ∀ j ∈ s, ((∏ k ∈ s.erase j, p k : ℕ) : ℝ) • x ∈ M j}
@@ -292,6 +263,7 @@ variable (hp : ∀ j, 0 < p j) (hinj : ∀ i j, i ≠ j → Nat.Coprime (p i) (p
 include h1 h2
 
 omit [DecidableEq ι] in
+omit h2 in
 theorem crtLat_sandwich (s : Finset J) :
     (∀ x ∈ Zpi ι, ((∏ j ∈ s, p j : ℕ) : ℝ) • x ∈ crtLat p M s) ∧
       (∀ x ∈ crtLat p M s, ((∏ j ∈ s, p j : ℕ) : ℝ) • x ∈ Zpi ι) := by
@@ -305,6 +277,7 @@ theorem crtLat_sandwich (s : Finset J) :
 
 include hp in
 omit [DecidableEq ι] in
+omit [DecidableEq J] in
 theorem M_lat (j : J) : ∃ _ : DiscreteTopology (M j), IsZLattice ℝ (M j) :=
   sandwich (Zpi ι) (M j) (p j) (hp j) (h1 j) (h2 j)
 
@@ -324,11 +297,11 @@ theorem crt (s : Finset J) :
     set Q := ∏ j ∈ s, p j with hQ
     have hqpos : 0 < q := hp a
     have hQpos : 0 < Q := Finset.prod_pos fun j _ => hp j
-    have hsw := crtLat_sandwich h1 h2 s
+    have hsw := crtLat_sandwich h1 s
     let X := smulPre (Q : ℝ) (M a)
     let Y := smulPre (q : ℝ) (crtLat p M s)
     let Z := smulPre ((q * Q : ℕ) : ℝ) (Zpi ι)
-    -- lattices
+
     obtain ⟨_, _⟩ : ∃ _ : DiscreteTopology X, IsZLattice ℝ X := by
       refine sandwich (Zpi ι) X (q * Q) (Nat.mul_pos hqpos hQpos) (fun x hx => ?_) (fun x hx => ?_)
       · show (Q : ℝ) • ((q * Q : ℕ) : ℝ) • x ∈ M a
@@ -353,7 +326,7 @@ theorem crt (s : Finset J) :
       refine sandwich (Zpi ι) Z (q * Q) (Nat.mul_pos hqpos hQpos) (fun x hx => ?_) (fun x hx => hx)
       show ((q * Q : ℕ) : ℝ) • ((q * Q : ℕ) : ℝ) • x ∈ Zpi ι
       rw [smul_nat_nat]; exact natsmul_mem _ hx _
-    -- X ⊓ Y is the new lattice
+
     have hinf : crtLat p M (insert a s) = X ⊓ Y := by
       ext x
       rw [Submodule.mem_inf]
@@ -380,7 +353,7 @@ theorem crt (s : Finset J) :
         rcases Finset.mem_insert.1 hj with rfl | hj
         · rw [hea]; exact hXa
         · rw [herase j hj]; exact hm j hj
-    -- X ⊔ Y = Z
+
     have hsup : X ⊔ Y = Z := by
       apply le_antisymm
       · refine sup_le (fun x hx => ?_) (fun x hx => ?_)
@@ -408,13 +381,13 @@ theorem crt (s : Finset J) :
           rw [this, one_smul]
         rw [hx_eq]
         refine Submodule.add_mem_sup ?_ ?_
-        · -- in X
+        ·
           show (Q : ℝ) • (((v * (q : ℤ) ^ 2 : ℤ)) : ℝ) • x ∈ M a
           have : (Q : ℝ) • (((v * (q : ℤ) ^ 2 : ℤ)) : ℝ) • x =
               ((v : ℤ) : ℝ) • ((q : ℝ) • ((q * Q : ℕ) : ℝ) • x) := by
             rw [smul_smul, smul_smul, smul_smul]; congr 1; push_cast; ring
           rw [this]; exact intsmul_mem _ (h1 a _ hx') _
-        · -- in Y
+        ·
           show (q : ℝ) • (((u * (Q : ℤ) ^ 2 : ℤ)) : ℝ) • x ∈ crtLat p M s
           refine ⟨?_, fun j hj => ?_⟩
           · have : ((∏ j ∈ s, p j : ℕ) : ℝ) • (q : ℝ) • (((u * (Q : ℤ) ^ 2 : ℤ)) : ℝ) • x =
@@ -429,7 +402,7 @@ theorem crt (s : Finset J) :
               rw [smul_smul, smul_smul, smul_smul, smul_smul]; congr 1; push_cast
               rw [hQj]; ring
             rw [this]; exact intsmul_mem _ (h1 j _ hx') _
-    have hsw' := crtLat_sandwich h1 h2 (insert a s)
+    have hsw' := crtLat_sandwich h1 (insert a s)
     obtain ⟨_, _⟩ := sandwich (Zpi ι) (crtLat p M (insert a s)) _
       (Finset.prod_pos fun j _ => hp j) hsw'.1 hsw'.2
     obtain ⟨_, _⟩ := zlat_of_eq hinf.symm
@@ -455,8 +428,6 @@ theorem crt (s : Finset J) :
     linarith [key]
 
 end CRT
-
-/-! ### Block products -/
 
 theorem covol_sigma {α : Type*} [Fintype α] [DecidableEq α] {κ : α → Type*}
     [∀ a, Fintype (κ a)] [∀ a, DecidableEq (κ a)]
@@ -497,7 +468,6 @@ theorem covol_sigma {α : Type*} [Fintype α] [DecidableEq α] {κ : α → Type
   rw [hent]
   simp
 
-
 theorem sum_fiberwise_const {ι α : Type*} [Fintype ι] [Fintype α] [DecidableEq α] (β : ι → α)
     (G : ι → ℝ) (c : α → ℝ) (h : ∀ i, G i = c (β i)) :
     ∑ i, G i = ∑ a, (Fintype.card {i // β i = a} : ℝ) * c a := by
@@ -505,7 +475,6 @@ theorem sum_fiberwise_const {ι α : Type*} [Fintype ι] [Fintype α] [Decidable
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [Finset.sum_congr rfl fun (i : {i // β i = a}) _ => (h i.1).trans (by rw [i.2])]
   simp
-
 
 theorem covol_blocks {ι α : Type*} [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α]
     (β : ι → α) (M : ∀ a, Submodule ℤ ({i // β i = a} → ℝ)) [∀ a, DiscreteTopology (M a)]
@@ -536,8 +505,6 @@ theorem covol_blocks {ι α : Type*} [Fintype ι] [DecidableEq ι] [Fintype α] 
       funext i; simp [φ, LinearEquiv.funCongrLeft_apply, LinearMap.funLeft]
     rw [this])
 
-
-/-- covolume transport in an inner product space, all structure taken from the inner product -/
 theorem covol_ips {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [MeasurableSpace F]
     [BorelSpace F] {ι : Type*} [Fintype ι] [DecidableEq ι] (φ : (ι → ℝ) ≃ₗ[ℝ] F)
     (L : Submodule ℤ F) (M : Submodule ℤ (ι → ℝ)) [DiscreteTopology M] [IsZLattice ℝ M]
@@ -545,7 +512,7 @@ theorem covol_ips {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [
     haveI : FiniteDimensional ℝ F := LinearEquiv.finiteDimensional φ
     ZLattice.covolume L MeasureTheory.volume =
       ZLattice.covolume M * √(Matrix.gram ℝ (fun i => φ (Pi.single i 1))).det := by
-  haveI : FiniteDimensional ℝ F := LinearEquiv.finiteDimensional φ
+  have : FiniteDimensional ℝ F := LinearEquiv.finiteDimensional φ
   let Φ := φ.toContinuousLinearEquiv
   have hL : L = ZLattice.comap ℝ M Φ.symm.toLinearMap := by
     ext x

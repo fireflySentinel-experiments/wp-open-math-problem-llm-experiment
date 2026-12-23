@@ -1,20 +1,12 @@
-import SpherePack.ParamsX
-import SpherePack.EntState
-import SpherePack.EntLine
+module
 
-/-!
-# (7.3) of Proposition 7.2 for one configuration, via Proposition 4.3, from abstract parameter bounds
+public import SpherePack.ParamsX
+public import SpherePack.EntState
+public import SpherePack.EntLine
 
-For a configuration `c` (a prefix), state multiplicities `m I`, transfer coefficients `z l j`, `δ l`,
-error weights `β l`, the fibre sum of any section functions dominating the right-hand side of (4.4) is at least
-`C log(W/C) + (1/64) (L/Q) min(C, W - C)`, where `w_I = m_I ∏_{j ∉ I} A_j'`, `W = ∑ w_I`, `C = ∑ w_I θ_I`.
-The hypotheses (`BlkHyp`) are the per-state forms of the weight ratios of Lemma 7.4 ((7.10), (7.11)) and of
-(4.5), as verified in the proof of Proposition 7.2.
--/
+@[expose] public section
 
 open Finset Real
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack.X.EntXAux
@@ -23,13 +15,11 @@ open SpherePack.EntAux
 
 variable (c : Config)
 
-/-- the line sets of the configuration -/
 abbrev LnC : Fin c.n → Type := fun j => Line (c.p j) (c.k j)
 
 instance instNonemptyLnC (j : Fin c.n) : Nonempty (LnC c j) :=
   Fintype.card_pos_iff.1 (card_line_pos (c.p j) (c.k j) (c.one_le_k j))
 
-/-- `A_j' = p_j^{k_j} - 1` -/
 def Aj (j : Fin c.n) : ℝ := (c.p j : ℝ) ^ (c.k j) - 1
 
 lemma Aj_eq (j : Fin c.n) : Aj c j = ((c.p j : ℝ) - 1) * St.NL (LnC c) j := by
@@ -49,7 +39,6 @@ lemma Aj_pos (j : Fin c.n) : 0 < Aj c j := by
   have : (c.p j : ℝ) ≤ (c.p j : ℝ) ^ (c.k j) := le_self_pow₀ (by linarith) (by omega)
   linarith
 
-/-- state weights -/
 def wI (m : Finset (Fin c.n) → ℝ) (I : Finset (Fin c.n)) : ℝ := m I * ∏ j ∈ univ \ I, Aj c j
 
 lemma prodA_pos (I : Finset (Fin c.n)) : 0 < ∏ j ∈ univ \ I, Aj c j :=
@@ -80,7 +69,6 @@ lemma adim_eq (x : c.Comp) : (c.adim x : ℝ) = ∏ i ∈ univ \ St.trivS x, ((c
   refine Finset.prod_congr rfl (fun i _ => ?_)
   rw [Nat.cast_sub (c.prime i).one_lt.le, Nat.cast_one]
 
-/-- the fibre sum grouped by states -/
 lemma fiberSum_eq (Hs : (j : Fin c.n) → Finset (Fin c.n) → Finset (Line (c.p j) (c.k j)) → Bool → ℝ)
     (S : Finset c.Comp) :
     c.fiberSum Hs S = ∑ I ∈ (univ : Finset (Fin c.n)).powerset, ∑ j ∈ I,
@@ -96,7 +84,6 @@ lemma fiberSum_eq (Hs : (j : Fin c.n) → Finset (Fin c.n) → Finset (Line (c.p
   rw [adim_eq]
   rfl
 
-/-- dimensions grouped by states -/
 lemma dS_eq (m : Finset (Fin c.n) → ℝ) (mult : c.Comp → ℕ)
     (hm : ∀ x, (mult x : ℝ) = m (St.trivS x)) (S : Finset c.Comp) :
     (c.dS mult S : ℝ) = ∑ I ∈ (univ : Finset (Fin c.n)).powerset, wI c m I * St.θ (LnC c) S I := by
@@ -112,9 +99,6 @@ lemma dS_eq (m : Finset (Fin c.n) → ℝ) (mult : c.Comp → ℕ)
   rw [h2, h]
   rfl
 
-/-! ### The right-hand side of (4.4) in abstract form -/
-
-/-- right-hand side of (4.4) on the fibre `(j, I)` -/
 def Rfib (m : Finset (Fin c.n) → ℝ) (z : ℕ → Fin c.n → ℝ) (δ β : ℕ → ℝ) (L Cerr : ℝ)
     (j : Fin c.n) (I : Finset (Fin c.n)) (𝓛 : Finset (Line (c.p j) (c.k j))) (e : Bool) : ℝ :=
   let t : ℝ := 𝓛.card / Fintype.card (Line (c.p j) (c.k j))
@@ -124,7 +108,6 @@ def Rfib (m : Finset (Fin c.n) → ℝ) (z : ℕ → Fin c.n → ℝ) (δ β : �
     (if I.card = 1 then 1 / 8 * m (I.erase j) * L * t * (1 - t)
       else -Cerr * β I.card * m (I.erase j) * Aj c j * L * min t (1 - t))
 
-/-- abstract hypotheses: the per-state forms of (7.10), (7.11) and (4.5) -/
 structure BlkHyp (m : Finset (Fin c.n) → ℝ) (z : ℕ → Fin c.n → ℝ) (δ β : ℕ → ℝ)
     (L Q Cerr ρ₂ ρ Amin : ℝ) : Prop where
   m_pos : ∀ I, 0 < m I

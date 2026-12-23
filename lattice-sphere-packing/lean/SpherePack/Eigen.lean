@@ -1,8 +1,8 @@
-import Mathlib
+module
 
-/-!
-# Eigenvalues of a symmetric operator: traces of `M` and `M²`
--/
+public import Mathlib
+
+@[expose] public section
 
 open Module
 noncomputable section
@@ -10,7 +10,6 @@ namespace SpherePack.Conc
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- Eigenvalue facts for a symmetric operator. -/
 lemma eigen_facts (M : V →ₗ[ℝ] V) (hM : M.IsSymmetric) :
     (∀ i, hM.eigenvalues rfl i =
       inner ℝ (M (hM.eigenvectorBasis rfl i)) (hM.eigenvectorBasis rfl i)) ∧

@@ -1,29 +1,23 @@
-import SpherePack.RecX
+module
 
-/-!
-# The layer facts used in Proposition 7.2, from Lemma 7.3 (`RecX`)
+public import SpherePack.RecX
 
-`Sz Pm` collects the sizes of `k_j L_j`, `ϖ = E`, `n`, `U` that are not contained in `RecHyp` and hold for large `d`
-(`EntXSz`). From `RecHyp` (Lemma 7.3) we derive, for `1 ≤ l ≤ n`: `1/(2L) ≤ δ_l ≤ 1/8`, `δ_l l L ≥ 4`, `a_l ≥ 2`,
-`F̄_l + 4δ_l ≤ z_{l,j}`, `z_{l,j} + δ_l ≤ 2K`, `F_l ≤ l(K - ϖ/L) - 1`, and `β_l ≤ e^{-4L}` for `l ≤ b_*`.
--/
+@[expose] public section
 
 open Finset Real
-
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace SpherePack.X.EntXAux
 
 variable (Pm : PX)
 
-/-- the size hypotheses not contained in `RecHyp` -/
 structure Sz : Prop where
-  kL_ge : ∀ j, Pm.D - Pm.E / 2 ≤ (Pm.c.k j : ℝ) * Pm.Lj j
-  E_log2 : 2 * Real.log 2 ≤ Pm.E
+  Aj_ge : ∀ j, Real.exp (Pm.D - Pm.E) ≤ Pm.Aj j
   nKL : 16 * Pm.c.n * Pm.K * Pm.L ≤ Real.exp (2 * Pm.L)
   nDE : 4 * Pm.c.n ≤ Real.exp (Pm.D - Pm.E)
   U1 : 1 ≤ Pm.U
+
+export Sz (Aj_ge)
 
 variable {Pm}
 
@@ -104,7 +98,6 @@ lemma lay_dL (l : ℕ) (h1 : 1 ≤ l) (hln : l ≤ Pm.c.n) : 4 ≤ Pm.delta l * 
 lemma lay_a (l : ℕ) (h2 : 2 ≤ l) (hln : l ≤ Pm.c.n) : 2 ≤ Pm.F l - Pm.F (l - 1) :=
   (hR.room l h2 hln ⟨0, hR.n1⟩).2.2.2.2.2.1
 
-/-- `F_l ≤ K + 0.34 K (l - 1)` (from `a_l ≤ 0.34 K`) -/
 lemma F_le : ∀ l, 1 ≤ l → l ≤ Pm.c.n → Pm.F l ≤ Pm.K + 34 / 100 * Pm.K * ((l : ℝ) - 1) := by
   intro l hl1
   induction l, hl1 using Nat.le_induction with
@@ -130,7 +123,6 @@ lemma Fbar_le (l : ℕ) (h1 : 1 ≤ l) (hln : l ≤ Pm.c.n) : Pm.F l / l ≤ Pm.
   rw [div_le_iff₀ hl]
   linarith [F_le_lK hR l h1 hln]
 
-/-- the floor condition: `F_l ≤ l(K - ϖ/L) - 1` -/
 lemma lay_floor (l : ℕ) (h2 : 2 ≤ l) (hln : l ≤ Pm.c.n) : Pm.F l ≤ l * (Pm.K - Pm.E / Pm.L) - 1 := by
   have h := F_le hR l (by omega) hln
   have hL := L_pos hR

@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux27
+module
 
-/-!
-# The fibre bound for `l = 1` ((5.4)) and for `2 ≤ l ≤ b_*` (Proposition 5.3): assembly
--/
+public import SpherePack.SPXFAux27
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -13,18 +13,14 @@ open SPAux SPReg
 
 variable (p k : ℕ) [hp : Fact p.Prime]
 
-/-- the effective graph dimension (`k` on layer 1) -/
 def sE (fp : SPX.FibPar) : ℕ := if fp.l = 1 then k else fp.s
 
-/-- `η = δ L / log p` -/
 def ηE (fp : SPX.FibPar) : ℝ := fp.δ * fp.L / Real.log p
 
-/-- the rational fibre lattice (layer 1 and front segment) -/
 def fibLatQF' (u v : ℕ) (fp : SPX.FibPar) : Submodule ℤ (SPX.FibE p k u v) :=
   if hu : u = 0 then SPX.fibR p k u v
   else haveI : NeZero u := ⟨hu⟩; fibLatQ' p k fp.l u v (sE k fp)
 
-/-- the metric scaling (layer 1 and front segment) -/
 def fibScaleF' (u v : ℕ) (fp : SPX.FibPar) : SPX.FibX p k u v → ℝ :=
   if hu : u = 0 then fun _ => 1
   else haveI : NeZero u := ⟨hu⟩; fibScale' p k fp.l u v (sE k fp) (ηE p fp)
@@ -42,7 +38,7 @@ lemma fibLatQF_sandwich' (u v : ℕ) (fp : SPX.FibPar) :
   unfold fibLatQF'
   split_ifs with hu
   · exact ⟨fun x hx => fibR_zsmul p k u v x hx, fun x hx => fibR_zsmul p k u v x hx⟩
-  · haveI : NeZero u := ⟨hu⟩
+  · have : NeZero u := ⟨hu⟩
     exact ⟨fun x hx => fibR_le' p k fp.l u v (sE k fp) _ (fibR_zsmul p k u v x hx),
       fun x hx => fibLatQ_le' p k fp.l u v (sE k fp) x hx⟩
 
@@ -58,14 +54,14 @@ lemma fibLatQF_transl' (u v : ℕ) (fp : SPX.FibPar) (a : Fin k → ZMod p) (x :
     · exact κ.elim0
     · obtain ⟨n, hn⟩ := hx2 (Sum.inr m)
       exact ⟨n, by rw [piLpCongrLeft_apply']; exact hn⟩
-  · haveI : NeZero u := ⟨hu⟩
+  · have : NeZero u := ⟨hu⟩
     exact fibLatQ_transl' p k fp.l u v (sE k fp) a x hx
 
 lemma fibScaleF_pos' (u v : ℕ) (fp : SPX.FibPar) (y : SPX.FibX p k u v) : 0 < fibScaleF' p k u v fp y := by
   unfold fibScaleF'
   split_ifs with hu
   · exact one_pos
-  · haveI : NeZero u := ⟨hu⟩
+  · have : NeZero u := ⟨hu⟩
     exact fibScale_pos' p k fp.l u v (sE k fp) (ηE p fp) y
 
 lemma fibScaleF_inl' (u v : ℕ) (fp : SPX.FibPar) (ℓ : Line p k) (κ : Fin u) (t t' : ZMod p) :
@@ -73,7 +69,7 @@ lemma fibScaleF_inl' (u v : ℕ) (fp : SPX.FibPar) (ℓ : Line p k) (κ : Fin u)
   unfold fibScaleF'
   split_ifs with hu
   · rfl
-  · haveI : NeZero u := ⟨hu⟩
+  · have : NeZero u := ⟨hu⟩
     exact fibScale_inl' p k fp.l u v (sE k fp) (ηE p fp) ℓ κ t t'
 
 set_option maxHeartbeats 1000000 in
@@ -96,24 +92,24 @@ theorem lemma3F' : ∃ (p₀ : ℕ) (Cerr : ℝ), 0 ≤ Cerr ∧ ∀ (p k : ℕ)
   have hp3 : 3 ≤ p := le_trans (le_max_right _ _) hp
   obtain ⟨h4, hun, h5⟩ := hp₁ p hpp₁ k hk hkp
   have hu0 : u ≠ 0 := by omega
-  haveI : NeZero u := ⟨hu0⟩
+  have : NeZero u := ⟨hu0⟩
   have hQ : fibLatQF' p k u v fp = fibLatQ' p k fp.l u v (sE k fp) := by
-    unfold fibLatQF'; rw [dif_neg hu0]
+    unfold fibLatQF'; rw [dite_eq_right hu0]
   have hS : fibScaleF' p k u v fp = fibScale' p k fp.l u v (sE k fp) (ηE p fp) := by
-    unfold fibScaleF'; rw [dif_neg hu0]
+    unfold fibScaleF'; rw [dite_eq_right hu0]
   have hH : ∀ 𝓛 e, SPX.Hsec p k u v (SPX.scaled p k u v (fibLatQF' p k u v fp) (fibScaleF' p k u v fp)) 𝓛 e =
       HfibG p k u v (fibLatQ' p k fp.l u v (sE k fp)) (fibScale' p k fp.l u v (sE k fp) (ηE p fp)) 𝓛 e := by
     intro 𝓛 e; rw [hQ, hS]; rfl
   have hp1 : (1 : ℝ) < p := by exact_mod_cast (show 1 < p by omega)
   have hLp0 : 0 < Real.log p := Real.log_pos hp1
   have hk16 : (16 : ℝ) ≤ k := by exact_mod_cast hk
-  -- the conditions GoodL
+
   have hgood : GoodL p k fp.l u v (sE k fp) := by
     refine goodL_of hk hu hl (fun hl1 => ⟨(h1 hl1).1, by simp [sE, hl1]⟩) (fun hl2 => ?_)
-    obtain ⟨a, b, -, -, -, -, c, -, hβ1, d⟩ := h2 hl2
+    obtain ⟨a, b, -, -, -, -, -, -, hβ1, d⟩ := h2 hl2
     have hsE : sE k fp = fp.s := by simp [sE]; omega
     rw [hsE]
-    refine ⟨a, b, c, ?_⟩
+    refine ⟨a, b, ?_⟩
     have hc0 : (0 : ℝ) ≤ ⌈(v : ℝ) / (p : ℝ) ^ (k - fp.s)⌉₊ := Nat.cast_nonneg _
     have hu' : (1 : ℝ) ≤ u := by exact_mod_cast hu
     nlinarith
@@ -124,7 +120,7 @@ theorem lemma3F' : ∃ (p₀ : ℕ) (Cerr : ℝ), 0 ≤ Cerr ∧ ∀ (p k : ℕ)
   · obtain ⟨hvu, hδ, hz⟩ := h1 hl1
     have hb := bound_l1 (η := ηE p fp) h4 hgood hl1 fp.L fp.z hL0.le hLp hz 𝓛 e
     refine le_trans (le_of_eq ?_) hb
-    simp only [SPX.rhs9, if_pos hl1, hδ]
+    simp only [SPX.rhs9, ite_eq_left hl1, hδ]
   · have hl2 : 2 ≤ fp.l := by omega
     obtain ⟨hs2, h2s, hδ0, hδ8, hz, hδL, huv, hβ0, hβ1, hkc⟩ := h2 hl2
     have hsE : sE k fp = fp.s := by simp [sE, hl1]
@@ -143,8 +139,8 @@ theorem lemma3F' : ∃ (p₀ : ℕ) (Cerr : ℝ), 0 ≤ Cerr ∧ ∀ (p k : ℕ)
       simp only [ηE]; rw [div_le_iff₀ hLp0]; linarith
     have hcore := bound_core h5 hun hgood hl1 hkL hη0 hη1 𝓛 e
     have hcp_eq : (hcp p k fp.l v (sE k fp) : ℝ) = ⌈(v : ℝ) / (p : ℝ) ^ (k - fp.s)⌉₊ := by
-      simp only [hcp, if_neg hl1, hsE]
-    simp only [SPX.rhs9, if_neg hl1]
+      simp only [hcp, ite_eq_right hl1, hsE]
+    simp only [SPX.rhs9, ite_eq_right hl1]
     refine le_trans ?_ hcore
     set N : ℝ := (Fintype.card (Line p k) : ℝ) with hN
     set t : ℝ := (𝓛.card : ℝ) / N with ht

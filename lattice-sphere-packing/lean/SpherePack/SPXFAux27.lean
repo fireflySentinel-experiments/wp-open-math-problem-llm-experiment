@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux25
+module
 
-/-!
-# Proposition 5.3: the case `l ≥ 2` (summation)
--/
+public import SpherePack.SPXFAux25
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -29,9 +29,9 @@ lemma log_card_line_le (k : ℕ) (hk : 1 ≤ k) :
     nlinarith
   linarith
 
-/-- the trivial-copy term of a graph piece -/
 def phiG (p s : ℕ) (η ee x : ℝ) : ℝ := Real.log p * ((2 * s - η) * ee * (1 - x) + η * (1 - ee) * x)
 
+omit hp in
 lemma phiG_lip {s k : ℕ} (h2s : 2 * s ≤ k) {η : ℝ} (hη0 : 0 ≤ η) (hη1 : η ≤ 1 / 4) (hs1 : 1 ≤ s)
     {ee : ℝ} (hee : ee = 0 ∨ ee = 1) (hlog : 0 ≤ Real.log p)
     (x t : ℝ) : phiG p s η ee t - (k * Real.log p) * |x - t| ≤ phiG p s η ee x := by
@@ -83,7 +83,7 @@ theorem bound_core
       4 * k * (hcp p k l nt s : ℝ) * ((p : ℝ) ^ k - 1) * Real.log p *
         min ((𝓛.card : ℝ) / (Fintype.card (Line p k) : ℝ))
           (1 - (𝓛.card : ℝ) / (Fintype.card (Line p k) : ℝ)) ≤ HfibG p k u nt (fibLatQ' p k l u nt s) (fibScale' p k l u nt s η) 𝓛 e := by
-  obtain ⟨hu, hk2, ⟨hl1, _⟩ | ⟨_, hs2, h2s, hg1, hcpu⟩⟩ := id h
+  obtain ⟨hu, hk2, ⟨hl1, _⟩ | ⟨_, hs2, h2s, hcpu⟩⟩ := id h
   · exact absurd hl1 hl
   have hk1 : 1 ≤ k := by omega
   set N : ℝ := (Fintype.card (Line p k) : ℝ) with hN
@@ -115,7 +115,7 @@ theorem bound_core
       (Nat.cast_pos.mp (card_line_pos (p := p) k hk1)) (k * Real.log p) hkL (log_card_line_le k hk1)
     simpa [hX, hM, ht, hN] using this
   have hlogp : 0 ≤ Real.log p := Real.log_nonneg hp1.le
-  -- step 1: piece bounds
+
   let F : Fin u × PL p k s → ℝ := fun σ =>
     (if σ.2 = none then A' * X else 0) + (if isAtt p k l u nt s σ.1 σ.2 then φ (tfr h 𝓛 σ) else 0)
   have hstep1 : ∑ σ ∈ Pcs p k l u nt s, F σ ≤ ∑ σ ∈ Pcs p k l u nt s, Hp p k l u nt s η h.hsk 𝓛 e σ := by
@@ -123,9 +123,9 @@ theorem bound_core
     obtain ⟨κ, pc⟩ := σ
     by_cases hpc : pc = none
     · subst hpc
-      simp only [F, if_pos rfl, if_neg (not_isAtt_none hl κ), add_zero]
+      simp only [F, ite_eq_right (not_isAtt_none hl κ), add_zero]
       exact Hp_unsplit_ge h hl hun 𝓛 e κ
-    · simp only [F, if_neg hpc, zero_add]
+    · simp only [F, ite_eq_right hpc, zero_add]
       split_ifs with hA
       · obtain ⟨m, hm⟩ := hA
         have hform := attach_form (p := p) (k := k) (u := u) (nt := nt) (s := s) hl m
@@ -134,7 +134,7 @@ theorem bound_core
         obtain ⟨-, rfl⟩ := hform
         exact Hp_graph_ge h hl h5 hη0 hη1 𝓛 e κ _ ⟨m, by rw [hm]⟩
       · exact Hp_natt_nonneg h5 h 𝓛 e hA (vdim_two h hl hpc)
-  -- step 2: evaluate the sum of F
+
   have hcard_none : ((Pcs p k l u nt s).filter (fun σ => σ.2 = none)).card = u - hc := by
     have : (Pcs p k l u nt s).filter (fun σ => σ.2 = none) =
         (univ.filter (fun κ : Fin u => ¬ (κ : ℕ) < hc)).image (fun κ => (κ, (none : PL p k s))) := by
@@ -143,9 +143,9 @@ theorem bound_core
       constructor
       · rintro ⟨hv, rfl⟩
         refine ⟨κ, ?_, rfl, rfl⟩
-        intro hsp; rw [if_pos hsp] at hv; exact hv rfl
+        intro hsp; rw [ite_eq_left hsp] at hv; exact hv rfl
       · rintro ⟨κ', hκ', rfl, rfl⟩
-        exact ⟨by rw [if_neg hκ'], rfl⟩
+        exact ⟨by rw [ite_eq_right hκ'], rfl⟩
     rw [this, Finset.card_image_of_injective _ (fun a b hab => by simpa using hab)]
     have h1 := Finset.card_filter_add_card_filter_not (s := (univ : Finset (Fin u)))
       (p := fun κ : Fin u => (κ : ℕ) < hc)
@@ -164,12 +164,12 @@ theorem bound_core
     congr 1
     · rw [← Finset.sum_filter, Finset.sum_const, hcard_none, nsmul_eq_mul]
     · rw [← Finset.sum_filter, hatt_img, Finset.sum_image (fun a _ b _ hab => attach_injective h hab)]
-  -- step 3: Lipschitz bound for φ
+
   have hφ : ∀ x, φ t - (k * Real.log p) * |x - t| ≤ φ x := by
     intro x
     have hee01 : ee = 0 ∨ ee = 1 := by rw [hee]; split_ifs <;> simp
     exact phiG_lip h2s hη0 hη1 (by omega) hee01 hlogp x t
-  -- step 4: deviation of the attached pieces
+
   let q : Fin (nt) → Fin u × Fin (p ^ (k - s)) := fun m =>
     ((attach p k l u nt s m).1, ⟨(m : ℕ) % p ^ (k - s), Nat.mod_lt _ (pow_pos hp.out.pos _)⟩)
   have hq_att : ∀ m, attach p k l u nt s m = ((q m).1, some (some (q m).2)) := fun m => attach_form hl m
@@ -185,7 +185,7 @@ theorem bound_core
     simp only [valid] at hv
     simp only [mem_product, mem_filter, mem_univ, true_and, and_true, hhc]
     by_contra hns
-    rw [if_neg hns] at hv
+    rw [ite_eq_right hns] at hv
     exact absurd hv (by simp)
   have hstep4 : ∑ m : Fin (nt), |tfr h 𝓛 (attach p k l u nt s m) - t| ≤ hc * (3 * P * M) := by
     calc ∑ m : Fin (nt), |tfr h 𝓛 (attach p k l u nt s m) - t|
@@ -203,7 +203,7 @@ theorem bound_core
       _ ≤ ∑ κ ∈ univ.filter (fun κ : Fin u => (κ : ℕ) < hc), 3 * P * M :=
           Finset.sum_le_sum (fun κ hκ => graph_dev h hl (mem_filter.mp hκ).2 𝓛)
       _ = hc * (3 * P * M) := by rw [Finset.sum_const, card_split hcpu, nsmul_eq_mul]
-  -- step 5: assemble
+
   rw [Hfib_decomp h]
   refine le_trans ?_ hstep1
   rw [hstep2]

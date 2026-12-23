@@ -1,11 +1,8 @@
-import Mathlib
+module
 
-/-!
-# General covolume facts for the proof of Proposition 6.1
+public import Mathlib
 
-Lattices in `ι → ℝ`: projection formula for a lattice in `α ⊕ β → ℝ` whose intersection with the
-`β`-coordinates is known, sublattice comparisons, empty index sets.
--/
+@[expose] public section
 
 open Module MeasureTheory
 
@@ -13,8 +10,6 @@ noncomputable section
 namespace SpherePack
 namespace SPXBAux
 
-/-- projection formula: if `P` is the projection of `L` to the `α`-coordinates and `Q` the slice
-`L ∩ (0 × ℝ^β)`, then `covol L = covol P · covol Q`. -/
 theorem covol_proj {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
     (L : Submodule ℤ (α ⊕ β → ℝ)) [DiscreteTopology L] [IsZLattice ℝ L]
     (P : Submodule ℤ (α → ℝ)) [DiscreteTopology P] [IsZLattice ℝ P]
@@ -120,7 +115,6 @@ theorem covol_proj {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α] [D
     ext (i | j) (a | b) <;> simp [hbL, F, Matrix.fromBlocks]
   rw [hM, Matrix.det_fromBlocks_zero₂₁, abs_mul]
 
-/-- sublattice: `covol L₁ = covol L₂ · [L₂ : L₁]` -/
 theorem covol_eq_mul_relIndex {ι : Type*} [Fintype ι] (L₁ L₂ : Submodule ℤ (ι → ℝ))
     [DiscreteTopology L₁] [IsZLattice ℝ L₁] [DiscreteTopology L₂] [IsZLattice ℝ L₂] (h : L₁ ≤ L₂) :
     ZLattice.covolume L₁ = ZLattice.covolume L₂ * L₁.toAddSubgroup.relIndex L₂.toAddSubgroup := by
@@ -139,7 +133,6 @@ theorem relIndex_pos {ι : Type*} [Fintype ι] (L₁ L₂ : Submodule ℤ (ι �
     rw [← h1]; positivity
   exact_mod_cast this
 
-/-- a sublattice of full rank has larger covolume -/
 theorem covol_le_of_le {ι : Type*} [Fintype ι] (L₁ L₂ : Submodule ℤ (ι → ℝ))
     [DiscreteTopology L₁] [IsZLattice ℝ L₁] [DiscreteTopology L₂] [IsZLattice ℝ L₂] (h : L₁ ≤ L₂) :
     ZLattice.covolume L₂ ≤ ZLattice.covolume L₁ := by
@@ -149,7 +142,6 @@ theorem covol_le_of_le {ι : Type*} [Fintype ι] (L₁ L₂ : Submodule ℤ (ι 
   have h2 := ZLattice.covolume_pos L₂ volume
   nlinarith
 
-/-- covolume over an empty index set -/
 theorem covol_isEmpty {ι : Type*} [Fintype ι] [IsEmpty ι] (L : Submodule ℤ (ι → ℝ))
     [DiscreteTopology L] [IsZLattice ℝ L] : ZLattice.covolume L = 1 := by
   classical

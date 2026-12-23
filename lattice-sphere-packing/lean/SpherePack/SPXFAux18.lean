@@ -1,8 +1,8 @@
-import SpherePack.SPXFAux17
+module
 
-/-!
-# `H_fib` is the sum of the section quantities of the pieces
--/
+public import SpherePack.SPXFAux17
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -16,7 +16,7 @@ open SPReg
 variable {p k l u nt s : ℕ} [hp : Fact p.Prime] [NeZero u] {η : ℝ}
 
 open Classical in
-/-- the valid pieces -/
+
 def Pcs (p k l u nt s : ℕ) [Fact p.Prime] [NeZero u] : Finset (Fin u × PL p k s) :=
   univ.filter (fun σ => valid p k l u nt s σ.1 σ.2)
 
@@ -24,22 +24,18 @@ lemma mem_Pcs {σ : Fin u × PL p k s} : σ ∈ Pcs p k l u nt s ↔ valid p k l
   classical
   simp [Pcs]
 
-/-- index set of the chosen basis of a model section -/
 abbrev PIdx (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool) (σ : Pcs p k l u nt s) :=
   Module.Free.ChooseBasisIndex ℤ (ML (p := p) (secS p k l u nt s h.hsk 𝓛 e σ.1))
 
-/-- the chosen basis of a model section -/
 def pBasis (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool) (σ : Pcs p k l u nt s) :
     Basis (PIdx h 𝓛 e σ) ℤ (ML (p := p) (secS p k l u nt s h.hsk 𝓛 e σ.1)) :=
   Module.Free.chooseBasis ℤ _
 
-/-- the model basis vector as a function -/
 def pModel (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool) (σ : Pcs p k l u nt s)
     (i : PIdx h 𝓛 e σ) : RE p (vdim p k s σ.1.2) :=
   ((pBasis h 𝓛 e σ i : VS p (vdim p k s σ.1.2) (secS p k l u nt s h.hsk 𝓛 e σ.1)) :
     RE p (vdim p k s σ.1.2))
 
-/-- the embedded basis vectors -/
 def pVec (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool)
     (j : Σ σ : Pcs p k l u nt s, PIdx h 𝓛 e σ) : SPX.FibE p k u nt :=
   PhiL p k l u nt s η h.hsk j.1.1 (pModel h 𝓛 e j.1 j.2)
@@ -63,11 +59,10 @@ lemma isZL_piece (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool) 
   classical
   unfold secS; exact isZLattice_ML (p := p) (vdim_pos h (mem_Pcs.mp σ.2)) _ _
 
-/-- model functions of a piece lie in the real span of the basis -/
 lemma model_mem_spanR (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool) (σ : Pcs p k l u nt s)
     {G : RE p (vdim p k s σ.1.2)} (hG : G ∈ VS p _ (secS p k l u nt s h.hsk 𝓛 e σ.1)) :
     G ∈ span ℝ (Set.range (pModel h 𝓛 e σ)) := by
-  haveI := isZL_piece h 𝓛 e σ
+  have := isZL_piece h 𝓛 e σ
   let bR := (pBasis h 𝓛 e σ).ofZLatticeBasis ℝ (ML (p := p) (secS p k l u nt s h.hsk 𝓛 e σ.1))
   have h1 := Submodule.mem_map_of_mem (f := (VS p _ (secS p k l u nt s h.hsk 𝓛 e σ.1)).subtype)
     (bR.mem_span ⟨G, hG⟩)
@@ -75,7 +70,6 @@ lemma model_mem_spanR (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : B
   convert h1 using 3
   all_goals first | rfl | (ext i; simp [bR, pModel])
 
-/-- integer model functions lie in the integer span of the basis -/
 lemma model_mem_spanZ (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool) (σ : Pcs p k l u nt s)
     {G : RE p (vdim p k s σ.1.2)} (hG : G ∈ VS p _ (secS p k l u nt s h.hsk 𝓛 e σ.1))
     (hint : ⟨G, hG⟩ ∈ ML (p := p) (secS p k l u nt s h.hsk 𝓛 e σ.1)) :
@@ -85,7 +79,7 @@ lemma model_mem_spanZ (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : B
     (ML (p := p) (secS p k l u nt s h.hsk 𝓛 e σ.1)).subtype) h0
   rw [Submodule.map_span, ← Set.range_comp] at h1
   convert h1 using 3
-  all_goals first | rfl | (funext i; rfl)
+  all_goals rfl
 
 lemma decomp_spanR (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (e : Bool) {z : SPX.FibE p k u nt}
     (hz : z ∈ SPX.fibSec p k u nt 𝓛 e) : z ∈ span ℝ (Set.range (pVec (η := η) h 𝓛 e)) := by

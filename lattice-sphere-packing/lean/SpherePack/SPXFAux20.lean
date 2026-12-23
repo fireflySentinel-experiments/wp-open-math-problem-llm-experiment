@@ -1,10 +1,9 @@
-import SpherePack.SPXFAux19
-import SpherePack.SPLem2
-import SpherePack.SPAuxUnsplit
+module
 
-/-!
-# Proposition 5.3: facts about the pieces of a section
--/
+public import SpherePack.SPXFAux19
+public import SpherePack.SPAuxUnsplit
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -18,7 +17,7 @@ open SPReg
 variable {p k l u nt s : ℕ} [hp : Fact p.Prime] [NeZero u] {η : ℝ}
 
 open Classical in
-/-- lines of a piece inside `𝓛` -/
+
 abbrev secLs (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (σ : Fin u × PL p k s) :
     Finset (Line p (vdim p k s σ.2)) :=
   univ.filter (fun ℓ' => JL p k s h.hsk σ.2 ℓ' ∈ 𝓛)
@@ -32,12 +31,11 @@ lemma card_line_pos (v : ℕ) (hv : 1 ≤ v) : (0 : ℝ) < Fintype.card (Line p 
   have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
   have : (1 : ℝ) < (p : ℝ) ^ v := one_lt_pow₀ hp1 (by omega)
   by_contra hc
-  push_neg at hc
+  push Not at hc
   have : (Fintype.card (Line p v) : ℝ) * ((p : ℝ) - 1) ≤ 0 :=
     mul_nonpos_of_nonpos_of_nonneg hc (by linarith)
   linarith
 
-/-- the line fraction of a set of lines equals the character fraction -/
 lemma t_eq (v : ℕ) (hv : 1 ≤ v) (𝓛' : Finset (Line p v)) (e : Bool) :
     (((lineSet 𝓛' e).card : ℝ) - (if e then 1 else 0)) / ((p : ℝ) ^ v - 1) =
       𝓛'.card / Fintype.card (Line p v) := by
@@ -51,9 +49,11 @@ lemma t_eq (v : ℕ) (hv : 1 ≤ v) (𝓛' : Finset (Line p v)) (e : Bool) :
   have hp1' : 1 ≤ p := hp.out.one_lt.le
   cases e <;> simp [Nat.cast_sub hp1'] <;> ring
 
+omit [NeZero u] in
 lemma JL_none_bij (h : GoodL p k l u nt s) (ℓ : Line p k) :
     ∃ ℓ' : Line p (vdim p k s none), JL p k s h.hsk none ℓ' = ℓ := ⟨⟨ℓ.1, ℓ.2⟩, rfl⟩
 
+omit [NeZero u] in
 lemma card_secLs_none (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (κ : Fin u) :
     (secLs h 𝓛 (κ, none)).card = 𝓛.card := by
   classical
@@ -62,8 +62,7 @@ lemma card_secLs_none (h : GoodL p k l u nt s) (𝓛 : Finset (Line p k)) (κ : 
   obtain ⟨ℓ', hℓ'⟩ := JL_none_bij h ℓ
   exact ⟨ℓ', mem_filter.mpr ⟨mem_univ _, hℓ' ▸ hℓ⟩, hℓ'⟩
 
-lemma vdim_none : vdim p k s none = k := rfl
-
+omit [NeZero u] in
 lemma secLs_univ (h : GoodL p k l u nt s) (σ : Fin u × PL p k s) :
     secLs h (univ : Finset (Line p k)) σ = univ := by
   classical

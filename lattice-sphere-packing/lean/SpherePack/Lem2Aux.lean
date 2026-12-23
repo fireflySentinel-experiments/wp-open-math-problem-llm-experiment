@@ -1,11 +1,8 @@
-import SpherePack.SPReg
+module
 
-/-!
-# Auxiliary lemmas for Lemma 5.2
+public import SpherePack.SPReg
 
-Real inequalities (`ent_le`, `ent_le_add_one`, `ent_cmp`, `ent_le_sub`), the two numerical cores
-`core4`, `core5` for (5.4) and (5.2), and the combinatorial facts about line unions that feed them.
--/
+@[expose] public section
 
 open Real
 noncomputable section
@@ -13,9 +10,6 @@ namespace SpherePack.Lem2Aux
 
 open SPReg
 
-/-! ### Entropy inequalities -/
-
-/-- `a log(A/a) ≤ b log(B/b)` for `b = a + e`, `B = A + 1`, `e ∈ {0,1}`. -/
 lemma ent_le {a A e : ℝ} (ha : 0 ≤ a) (haA : a ≤ A) (he : e = 0 ∨ e = 1) :
     a * Real.log (A / a) ≤ (a + e) * Real.log ((A + 1) / (a + e)) := by
   rcases he with rfl | rfl
@@ -46,7 +40,6 @@ lemma ent_le {a A e : ℝ} (ha : 0 ≤ a) (haA : a ≤ A) (he : e = 0 ∨ e = 1)
       rw [k1] at h1
       linarith
 
-/-- `a log(A/a) ≤ a log((A+1)/(a+1)) + 1`. -/
 lemma ent_le_add_one {a A : ℝ} (ha : 0 ≤ a) (haA : a ≤ A) :
     a * Real.log (A / a) ≤ a * Real.log ((A + 1) / (a + 1)) + 1 := by
   rcases ha.eq_or_lt with rfl | ha'
@@ -65,7 +58,6 @@ lemma ent_le_add_one {a A : ℝ} (ha : 0 ≤ a) (haA : a ≤ A) :
     have k' : (A - a) / (A + 1) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
     linarith
 
-/-- `b log(B/b) ≤ r log(B/r)` for `0 < r ≤ b`, `B = r + b`. -/
 lemma ent_cmp {r b B : ℝ} (hr : 0 < r) (hrb : r ≤ b) (hB : B = r + b) :
     b * Real.log (B / b) ≤ r * Real.log (B / r) := by
   subst hB
@@ -86,16 +78,12 @@ lemma ent_cmp {r b B : ℝ} (hr : 0 < r) (hrb : r ≤ b) (hB : B = r + b) :
   rw [hl]
   nlinarith
 
-/-- `b log(B/b) ≤ B - b`. -/
 lemma ent_le_sub {b B : ℝ} (hb : 0 < b) (hB : 0 < B) : b * Real.log (B / b) ≤ B - b := by
   have h := Real.log_le_sub_one_of_pos (show 0 < B / b by positivity)
   have h2 := mul_le_mul_of_nonneg_left h hb.le
   have k : b * (B / b - 1) = B - b := by field_simp
   linarith
 
-/-! ### Numerical cores -/
-
-/-- Size facts for `p = u^6`, `u ≥ 576`, `0 ≤ k ≤ u^4`. -/
 lemma numerics {u P k : ℝ} (hu : 576 ≤ u) (hP : P = u ^ 6) (hku : k ≤ u ^ 4) :
     2 ≤ P ∧ 16 ≤ Real.log P ∧ 16 * (k * Real.log P) ≤ P ∧ k * Real.log P ≤ P / 96 ∧
       2 * k ≤ P - 1 ∧ k * Real.log P ≤ (P - 1) * Real.log 2 := by
@@ -125,8 +113,6 @@ lemma numerics {u P k : ℝ} (hu : 576 ≤ u) (hP : P = u ^ 6) (hku : k ≤ u ^ 
   · have := mul_le_mul_of_nonneg_left hlog2 (show 0 ≤ P - 1 by linarith)
     linarith
 
-/-- The two bounds behind (5.4) and the bound (5.3) for `Λ⁻(k)`: with `X = H_R(S) - A t log(1/t)`,
-`X ≥ k L t` if `e = 0` and `X ≥ (7/8) L (1 - t)` if `e = 1`. -/
 lemma core4main {P B b H e A t : ℝ} {k : ℕ} (hk : 2 ≤ k) (hP2 : 2 ≤ P)
     (N2 : (k:ℝ) * Real.log P ≤ P / 96)
     (N3 : 2 * (k:ℝ) ≤ P - 1) (N4 : 16 ≤ Real.log P)
@@ -258,7 +244,6 @@ lemma core4main {P B b H e A t : ℝ} {k : ℕ} (hk : 2 ≤ k) (hP2 : 2 ≤ P)
           have := mul_le_mul_of_nonneg_right N3 hL0
           linarith
 
-/-- The numerical core of (5.4). -/
 lemma core4 {P B b H e A t : ℝ} {k : ℕ} (hk : 2 ≤ k) (hP2 : 2 ≤ P)
     (N2 : (k:ℝ) * Real.log P ≤ P / 96)
     (N3 : 2 * (k:ℝ) ≤ P - 1) (N4 : 16 ≤ Real.log P)
@@ -286,7 +271,6 @@ lemma core4 {P B b H e A t : ℝ} {k : ℕ} (hk : 2 ≤ k) (hP2 : 2 ≤ P)
   · have := main.2 rfl
     linarith [mul_nonneg hL0 (sq_nonneg (1 - t))]
 
-/-- The numerical core of (5.2) (any `η`). -/
 lemma core5 {P B b H e A t η : ℝ} {w : ℕ} (hP2 : 2 ≤ P)
     (N5 : (w:ℝ) * Real.log P ≤ (P - 1) * Real.log 2)
     (hB : B = P ^ w) (hw : 1 ≤ w) (hA : A = B - 1) (ht : t = (b - e) / A)
@@ -353,8 +337,6 @@ lemma core5 {P B b H e A t η : ℝ} {w : ℕ} (hP2 : 2 ≤ P)
     · have := hHB (by linarith) hb
       have := mul_nonneg hwL ht0
       linarith
-
-/-! ### Line unions -/
 
 variable {p : ℕ} [Fact p.Prime] {v : ℕ}
 
@@ -463,8 +445,6 @@ lemma cases_compl (hp : 3 ≤ p) (S : Finset (Ag p v)) (hS : IsLineUnion p v S) 
     rw [Nat.cast_sub (by omega), hc] at this
     push_cast at this
     linarith
-
-/-! ### The inputs from Lemma 5.1 -/
 
 lemma F1 (S : Finset (Ag p v)) (hS : IsLineUnion p v S) :
     (S.card : ℝ) * Real.log ((p : ℝ) ^ v / S.card) ≤ HR p v S := by

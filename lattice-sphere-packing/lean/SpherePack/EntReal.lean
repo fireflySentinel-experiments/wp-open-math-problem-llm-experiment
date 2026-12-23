@@ -1,8 +1,8 @@
-import Mathlib
+module
 
-/-!
-# Real-number lemmas for the proof of Proposition 4.3
--/
+public import Mathlib
+
+@[expose] public section
 
 open Finset Real
 

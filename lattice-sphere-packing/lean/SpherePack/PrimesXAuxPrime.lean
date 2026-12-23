@@ -1,13 +1,8 @@
-import Mathlib
+module
 
-/-!
-# Many primes in `[X, 16X]` with logarithms in a window of width `w` (proof of
-Lemma 7.1)
+public import Mathlib
 
-From Chebyshev's bounds `θ(16X) ≥ 16X log 2 - O(√X log X)` and `θ(X) ≤ X log 4` the primes in
-`(X, 16X]` carry weight `∑ log p ≥ 9X`; sorting them by `⌊(log p - log X)/w⌋` gives a window of width
-`w` with weight at least `9X / (⌊log 16 / w⌋ + 1)`.
--/
+@[expose] public section
 
 open Finset Real
 noncomputable section
@@ -22,7 +17,6 @@ lemma log_le_four_sqrt_sqrt (z : ℝ) (hz : 0 < z) : Real.log z ≤ 4 * √(√z
   have := Real.log_le_sub_one_of_pos (show 0 < √(√z) by positivity)
   linarith
 
-/-- the weight of the primes in `(X, 16X]` -/
 lemma theta_window (X : ℝ) (hX : 10 ^ 12 ≤ X) :
     9 * X ≤ ∑ p ∈ (Ioc ⌊X⌋₊ ⌊16 * X⌋₊).filter Nat.Prime, Real.log p := by
   have hX0 : 0 < X := by linarith
@@ -33,7 +27,7 @@ lemma theta_window (X : ℝ) (hX : 10 ^ 12 ≤ X) :
       ∑ p ∈ (Ioc ⌊X⌋₊ ⌊16 * X⌋₊).filter Nat.Prime, Real.log p := by
     unfold Chebyshev.theta
     rw [sum_filter, sum_filter, sum_filter, ← sum_Ioc_consecutive _ (Nat.zero_le _) hfl]
-  -- numerics with `r = √√X`
+
   set r := √(√X) with hr
   have hr2 : √X = r ^ 2 := by rw [hr, Real.sq_sqrt (Real.sqrt_nonneg _)]
   have hr4 : X = r ^ 4 := by
@@ -84,7 +78,6 @@ lemma theta_window (X : ℝ) (hX : 10 ^ 12 ≤ X) :
   have hc : 0.7 * r ^ 4 = 0.7 * X := by rw [hr4]
   linarith
 
-/-- a window of width `w` carrying many primes -/
 theorem prime_window (X w : ℝ) (hX : 10 ^ 12 ≤ X) (hw0 : 0 < w) :
     ∃ (L : ℝ) (Q : Finset ℕ), Real.log X ≤ L ∧ L ≤ Real.log X + Real.log 16 ∧
       (∀ q ∈ Q, q.Prime ∧ X ≤ q ∧ (q : ℝ) ≤ 16 * X ∧ L ≤ Real.log q ∧ Real.log q ≤ L + w) ∧

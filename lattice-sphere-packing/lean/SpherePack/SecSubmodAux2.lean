@@ -1,15 +1,14 @@
-import Mathlib
+module
 
-/-!
-# Auxiliary lemmas for `SecSubmod.lean`: covolumes as Gram determinants, indices
--/
+public import Mathlib
+
+@[expose] public section
 
 open Module Real MeasureTheory
 noncomputable section
 namespace SpherePack
 namespace SecSubmodAux
 
-/-- The squared covolume of a lattice is the Gram determinant of any `ℤ`-basis. -/
 lemma covol_sq_eq_det_gram {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
     [FiniteDimensional ℝ W] [MeasurableSpace W] [BorelSpace W]
     (L : Submodule ℤ W) [DiscreteTopology L] [IsZLattice ℝ L]
@@ -29,7 +28,6 @@ lemma covol_sq_eq_det_gram {W : Type*} [NormedAddCommGroup W] [InnerProductSpace
   simp only [star_trivial, sq]
   congr 2
 
-/-- Gram determinant of the concatenation of two mutually orthogonal families. -/
 lemma det_gram_sum_elim {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     (u : ι → E) (w : κ → E) (h : ∀ i j, inner ℝ (u i) (w j) = 0) :
@@ -38,7 +36,6 @@ lemma det_gram_sum_elim {E : Type*} [NormedAddCommGroup E] [InnerProductSpace �
     ext (i | i) (j | j) <;> simp [Matrix.gram_apply, h, real_inner_comm]
   rw [this, Matrix.det_fromBlocks_zero₂₁]
 
-/-- The index inequality behind submodularity. -/
 lemma relIndex_mul_le {G : Type*} [AddCommGroup G] (D₁ M₁ D₂ M₂ D M₃ : AddSubgroup G)
     (hM1 : M₁ ≤ M₃) (hM2 : M₂ ≤ M₃) (hD1 : D₁ ≤ D) (hD2 : D₂ ≤ D)
     (hkey : ∀ x ∈ M₁, ∀ y ∈ M₂, x + y ∈ D → x ∈ D₁ ∧ y ∈ D₂) (hfin : D.relIndex M₃ ≠ 0) :
@@ -69,12 +66,11 @@ lemma relIndex_mul_le {G : Type*} [AddCommGroup G] (D₁ M₁ D₂ M₂ D M₃ :
 
 section Sub
 
-set_option linter.unusedSectionVars false
-
 universe u
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 lemma map_comap_inf (W : Submodule ℝ E) (Λ : Submodule ℤ E) :
     (Λ.comap (W.subtype.restrictScalars ℤ)).toAddSubgroup.map
       (W.subtype.restrictScalars ℤ).toAddMonoidHom = (Λ ⊓ W.restrictScalars ℤ).toAddSubgroup := by
@@ -86,8 +82,6 @@ lemma map_comap_inf (W : Submodule ℝ E) (Λ : Submodule ℤ E) :
   · rintro ⟨y, hy, rfl⟩; exact ⟨hy, y.2⟩
   · rintro ⟨hxΛ, hxW⟩; exact ⟨⟨x, hxW⟩, hxΛ, rfl⟩
 
-/-- Index formula: for a family `u` in `W ∩ Λ` that is an `ℝ`-basis of `W`,
-`(covol(Λ ∩ W) · [Λ ∩ W : span_ℤ u])² = det gram u`. -/
 lemma idx_lemma (W : Submodule ℝ E) (Λ : Submodule ℤ E) [DiscreteTopology Λ]
     (hfullW : Submodule.span ℝ ((Λ.comap (W.subtype.restrictScalars ℤ) : Set W)) = ⊤)
     {ι : Type*} [Fintype ι] [DecidableEq ι] (u : ι → E) (hu : ∀ i, u i ∈ W) (huΛ : ∀ i, u i ∈ Λ)
@@ -96,9 +90,9 @@ lemma idx_lemma (W : Submodule ℝ E) (Λ : Submodule ℤ E) [DiscreteTopology �
       ((Submodule.span ℤ (Set.range u)).toAddSubgroup.relIndex
         (Λ ⊓ W.restrictScalars ℤ).toAddSubgroup : ℝ)) ^ 2 = (Matrix.gram ℝ u).det := by
   set ΛW := Λ.comap (W.subtype.restrictScalars ℤ) with hΛW
-  haveI : DiscreteTopology ΛW := ZLattice.comap_discreteTopology (K := ℝ) (L := Λ)
+  have : DiscreteTopology ΛW := ZLattice.comap_discreteTopology (K := ℝ) (L := Λ)
     (e := W.subtype) continuous_subtype_val Subtype.val_injective
-  haveI : IsZLattice ℝ ΛW := ⟨hfullW⟩
+  have : IsZLattice ℝ ΛW := ⟨hfullW⟩
   let uW : ι → W := fun i => ⟨u i, hu i⟩
   have huW : W.subtype ∘ uW = u := rfl
   have hliW : LinearIndependent ℝ uW :=
@@ -143,7 +137,7 @@ lemma idx_lemma (W : Submodule ℝ E) (Λ : Submodule ℤ E) [DiscreteTopology �
   have hpos := ZLattice.covolume_pos ΛW volume
   rw [← hrel, ← hidx, mul_div_cancel₀ _ hpos.ne', hcov, hgram]
 
-/-- A `ℤ`-basis of the section lattice `Λ ∩ W`, as a family in `E`. -/
+omit [MeasurableSpace E] [BorelSpace E] in
 lemma family_of_lattice (W : Submodule ℝ E) (Λ : Submodule ℤ E) [DiscreteTopology Λ]
     (hfullW : Submodule.span ℝ ((Λ.comap (W.subtype.restrictScalars ℤ) : Set W)) = ⊤) :
     ∃ (κ : Type u) (_ : Fintype κ) (_ : DecidableEq κ) (b : κ → E), (∀ i, b i ∈ W) ∧
@@ -151,9 +145,9 @@ lemma family_of_lattice (W : Submodule ℝ E) (Λ : Submodule ℤ E) [DiscreteTo
       Submodule.span ℤ (Set.range b) = Λ ⊓ W.restrictScalars ℤ := by
   classical
   set ΛW := Λ.comap (W.subtype.restrictScalars ℤ) with hΛW
-  haveI : DiscreteTopology ΛW := ZLattice.comap_discreteTopology (K := ℝ) (L := Λ)
+  have : DiscreteTopology ΛW := ZLattice.comap_discreteTopology (K := ℝ) (L := Λ)
     (e := W.subtype) continuous_subtype_val Subtype.val_injective
-  haveI : IsZLattice ℝ ΛW := ⟨hfullW⟩
+  have : IsZLattice ℝ ΛW := ⟨hfullW⟩
   let B := Module.Free.chooseBasis ℤ ΛW
   let bR := B.ofZLatticeBasis ℝ ΛW
   have hbR : ∀ i, bR i = (B i : W) := fun i => Basis.ofZLatticeBasis_apply ℝ ΛW B i
@@ -181,11 +175,13 @@ lemma family_of_lattice (W : Submodule ℝ E) (Λ : Submodule ℤ E) [DiscreteTo
     rw [Submodule.map_toAddSubgroup]
     exact map_comap_inf W Λ
 
+omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 lemma span_sum_elim {ι κ : Type*} (f : ι → E) (g : κ → E) :
     Submodule.span ℤ (Set.range (Sum.elim f g)) =
       Submodule.span ℤ (Set.range f) ⊔ Submodule.span ℤ (Set.range g) := by
   rw [Set.Sum.elim_range, Submodule.span_union]
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 lemma orth_sum_zero {VA VB VC : Submodule ℝ E} (hAB : VA ⟂ VB) (hBC : VB ⟂ VC)
     {p q r : E} (hp : p ∈ VA) (hq : q ∈ VB) (hr : r ∈ VC) (h : p + q + r = 0) : q = 0 := by
   have h1 : inner ℝ q p = 0 := by rw [real_inner_comm]; exact hAB.inner_eq hp hq
@@ -194,7 +190,7 @@ lemma orth_sum_zero {VA VB VC : Submodule ℝ E} (hAB : VA ⟂ VB) (hBC : VB ⟂
   rw [inner_add_right, inner_add_right, h1, h2, zero_add, add_zero] at h3
   exact inner_self_eq_zero.1 h3
 
-/-- The decomposition step of submodularity. -/
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 lemma key_decomp {VA VB VC : Submodule ℝ E} (hAB : VA ⟂ VB) (hAC : VA ⟂ VC) (hBC : VB ⟂ VC)
     (Λ : Submodule ℤ E) {x y : E} (hxΛ : x ∈ Λ) (hx : x ∈ VA ⊔ VB) (hyΛ : y ∈ Λ)
     (hy : y ∈ VA ⊔ VC)

@@ -1,8 +1,8 @@
-import SpherePack.SPAux2
+module
 
-/-!
-# Fourier description of `SPReg.VS` for unions of lines
--/
+public import SpherePack.SPAux2
+
+@[expose] public section
 
 open Finset Complex Real
 noncomputable section
@@ -13,7 +13,6 @@ open SPReg
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- the additive character `a ↦ exp(2πi a/p)` -/
 def chi (a : ZMod p) : ℂ := Complex.exp (2 * π * I / p) ^ a.val
 
 lemma zeta_prim : IsPrimitiveRoot (Complex.exp (2 * π * I / p)) p :=
@@ -46,6 +45,7 @@ lemma sum_chi_mul (d : ZMod p) : ∑ μ : ZMod p, chi (μ * d) = if d = 0 then (
   · rw [← sum_chi (p := p)]
     exact Fintype.sum_bijective (fun μ => μ * d) (mulRight_bijective₀ d hd) _ _ (fun _ => rfl)
 
+omit hp in
 lemma chi_eq (a : ZMod p) :
     chi a = (Real.cos (2 * π * (a.val : ℝ) / p) : ℂ) + (Real.sin (2 * π * (a.val : ℝ) / p) : ℂ) * I := by
   simp only [chi, ← Complex.exp_nat_mul]
@@ -54,7 +54,6 @@ lemma chi_eq (a : ZMod p) :
   rw [Complex.exp_mul_I]
   push_cast; ring
 
-/-- Fourier uniqueness on `ZMod p` -/
 lemma eq_zero_of_fourier (h : ZMod p → ℝ)
     (hc : ∀ μ : ZMod p, ∑ t, h t * Real.cos (2 * π * ((μ * t).val : ℝ) / p) = 0)
     (hs : ∀ μ : ZMod p, ∑ t, h t * Real.sin (2 * π * ((μ * t).val : ℝ) / p) = 0) : h = 0 := by
@@ -98,7 +97,7 @@ lemma sum_cos_mul {μ : ZMod p} (hμ : μ ≠ 0) :
     ∑ t : ZMod p, Real.cos (2 * π * ((μ * t).val : ℝ) / p) = 0 ∧
     ∑ t : ZMod p, Real.sin (2 * π * ((μ * t).val : ℝ) / p) = 0 := by
   have h := sum_chi_mul (p := p) μ
-  simp only [hμ, if_false] at h
+  simp only [hμ, ite_false] at h
   simp_rw [mul_comm _ μ] at h
   simp only [chi_eq] at h
   have hre := congrArg Complex.re h
@@ -106,11 +105,8 @@ lemma sum_cos_mul {μ : ZMod p} (hμ : μ ≠ 0) :
   simp only [Complex.re_sum, Complex.im_sum, re_cs, im_cs, Complex.zero_re, Complex.zero_im] at hre him
   exact ⟨hre, him⟩
 
-/-! ### Unions of lines -/
-
 variable {v : ℕ}
 
-/-- the set of characters: nonzero multiples of the lines in `𝓛`, and `0` iff `e` -/
 def lineSet (𝓛 : Finset (Line p v)) (e : Bool) : Finset (Fin v → ZMod p) :=
   univ.filter (fun w => (w = 0 ∧ e = true) ∨ ∃ ℓ ∈ 𝓛, ∃ μ : ZMod p, μ ≠ 0 ∧ w = μ • ℓ.1)
 
@@ -198,7 +194,7 @@ lemma card_lineSet (𝓛 : Finset (Line p v)) (e : Bool) :
     intro w hw hw'
     cases e
     · simp at hw
-    · simp only [if_true, mem_singleton] at hw
+    · simp only [ite_true, mem_singleton] at hw
       exact (mem_filter.mp hw').2.1 hw
 
 end SPAux

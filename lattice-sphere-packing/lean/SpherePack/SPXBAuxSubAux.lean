@@ -1,12 +1,8 @@
-import SpherePack.SecSubmod
+module
 
-/-!
-# Auxiliary lemmas for `SPXBAuxSub.lean`: coordinate sections via `EuclideanSpace`
+public import SpherePack.SecSubmod
 
-The coordinate sections of a lattice `Λ ⊆ ι → ℝ` are transported to sections of the lattice
-`Λ_E ⊆ EuclideanSpace ℝ ι` by the coordinate subspaces `V_a = {x | x i = 0 for β i ≠ a}`, which are
-pairwise orthogonal; submodularity then follows from `SecSubmod.hsec_submodular`.
--/
+@[expose] public section
 
 open Module Real MeasureTheory
 noncomputable section
@@ -14,27 +10,23 @@ namespace SpherePack
 namespace SPXBAux
 namespace SubAux
 
-set_option linter.unusedSectionVars false
-
 variable {ι α : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq α] (β : ι → α)
 
-/-- extension by zero (the same formula as `SPXBAux.ext0`) -/
 def ext0' (S : Finset α) : ({i : ι // β i ∈ S} → ℝ) →ₗ[ℝ] (ι → ℝ) where
   toFun f i := if h : β i ∈ S then f ⟨i, h⟩ else 0
   map_add' f g := by funext i; simp only [Pi.add_apply]; split_ifs <;> simp
   map_smul' c f := by
     funext i; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; split_ifs <;> simp
 
-/-- the coordinate subspace over `S` -/
 def Wc (S : Finset α) : Submodule ℝ (EuclideanSpace ℝ ι) where
   carrier := {x | ∀ i, β i ∉ S → x i = 0}
   add_mem' {x y} hx hy i hi := by simp [hx i hi, hy i hi]
   zero_mem' i _ := by simp
   smul_mem' c x hx i hi := by simp [hx i hi]
 
-/-- the coordinate subspace over a single `a` -/
 def Vc (a : α) : Submodule ℝ (EuclideanSpace ℝ ι) := Wc β {a}
 
+omit [DecidableEq ι] in
 lemma vsec_eq (S : Finset α) : SecSubmod.VSec (Vc β) S = Wc β S := by
   apply le_antisymm
   · unfold SecSubmod.VSec
@@ -68,6 +60,7 @@ lemma vsec_eq (S : Finset α) : SecSubmod.VSec (Vc β) S = Wc β S := by
           simp [P, hia, hx i this]
       exact Submodule.mem_sup.2 ⟨P, hP, x - P, ih hQ, by abel⟩
 
+omit [DecidableEq ι] in
 lemma vc_orth : Pairwise (fun a b => Vc β a ⟂ Vc β b) := by
   intro a b hab
   rw [Submodule.isOrtho_iff_inner_eq]
@@ -82,6 +75,7 @@ lemma vc_orth : Pairwise (fun a b => Vc β a ⟂ Vc β b) := by
   · have : β i ∉ ({a} : Finset α) := by rw [Finset.mem_singleton]; exact hia
     simp [hu i this]
 
+omit [DecidableEq ι] in
 lemma sum_ext0 (S : Finset α) (g : {i : ι // β i ∈ S} → ℝ) :
     ∑ i, (if h : β i ∈ S then g ⟨i, h⟩ else 0) = ∑ j, g j := by
   rw [← Fintype.sum_subtype_add_sum_subtype (fun i => β i ∈ S)]
@@ -92,12 +86,12 @@ lemma sum_ext0 (S : Finset α) (g : {i : ι // β i ∈ S} → ℝ) :
   intro j _
   simp [j.2]
 
-/-- the linear map `EuclideanSpace ℝ {i // β i ∈ S} → Wc β S` -/
 def PhiL (S : Finset α) : EuclideanSpace ℝ {i : ι // β i ∈ S} →ₗ[ℝ] Wc β S where
   toFun x := ⟨WithLp.toLp 2 (ext0' β S (WithLp.ofLp x)), fun i hi => by simp [ext0', hi]⟩
   map_add' x y := by ext i; simp [ext0']; split_ifs <;> simp
   map_smul' c x := by ext i; simp [ext0']
 
+omit [Fintype ι] [DecidableEq ι] in
 lemma PhiL_bij (S : Finset α) : Function.Bijective (PhiL β S) := by
   constructor
   · intro x y hxy
@@ -113,6 +107,7 @@ lemma PhiL_bij (S : Finset α) : Function.Bijective (PhiL β S) := by
     · simp [hi]
     · simp [hi, y.2 i hi]
 
+omit [DecidableEq ι] in
 lemma PhiL_inner (S : Finset α) (x y : EuclideanSpace ℝ {i : ι // β i ∈ S}) :
     inner ℝ (PhiL β S x) (PhiL β S y) = inner ℝ x y := by
   rw [Submodule.coe_inner, EuclideanSpace.inner_eq_star_dotProduct,
@@ -123,23 +118,14 @@ lemma PhiL_inner (S : Finset α) (x y : EuclideanSpace ℝ {i : ι // β i ∈ S
   intro i _
   split_ifs <;> simp
 
-/-- the linear isometry `EuclideanSpace ℝ {i // β i ∈ S} ≃ VSec (Vc β) S` -/
 def Phi (S : Finset α) : EuclideanSpace ℝ {i : ι // β i ∈ S} ≃ₗᵢ[ℝ] SecSubmod.VSec (Vc β) S :=
   ((LinearEquiv.ofBijective (PhiL β S) (PhiL_bij β S)).isometryOfInner
     (PhiL_inner β S)).trans (LinearIsometryEquiv.ofEq _ _ (vsec_eq β S).symm)
 
-lemma Phi_coe (S : Finset α) (x : EuclideanSpace ℝ {i : ι // β i ∈ S}) :
-    ((Phi β S x : SecSubmod.VSec (Vc β) S) : EuclideanSpace ℝ ι) =
-      WithLp.toLp 2 (ext0' β S (WithLp.ofLp x)) := rfl
-
-/-- the continuous linear equivalence `({i // β i ∈ S} → ℝ) ≃ VSec (Vc β) S` -/
 def phi (S : Finset α) : ({i : ι // β i ∈ S} → ℝ) ≃L[ℝ] SecSubmod.VSec (Vc β) S :=
   (EuclideanSpace.equiv {i : ι // β i ∈ S} ℝ).symm.trans (Phi β S).toContinuousLinearEquiv
 
-lemma phi_coe (S : Finset α) (f : {i : ι // β i ∈ S} → ℝ) :
-    ((phi β S f : SecSubmod.VSec (Vc β) S) : EuclideanSpace ℝ ι) =
-      WithLp.toLp 2 (ext0' β S f) := rfl
-
+omit [DecidableEq ι] in
 lemma phi_mp (S : Finset α) : MeasurePreserving (phi β S) := by
   have h1 := (Phi β S).measurePreserving
   have h2 := PiLp.volume_preserving_toLp {i : ι // β i ∈ S}
@@ -147,16 +133,17 @@ lemma phi_mp (S : Finset α) : MeasurePreserving (phi β S) := by
 
 variable (Λ : Submodule ℤ (ι → ℝ))
 
-/-- the lattice `Λ` in `EuclideanSpace ℝ ι` -/
 abbrev ΛE : Submodule ℤ (EuclideanSpace ℝ ι) :=
   ZLattice.comap ℝ Λ (EuclideanSpace.equiv ι ℝ).toLinearMap
 
+omit [DecidableEq ι] in
 lemma comap_phi (S : Finset α) :
     ZLattice.comap ℝ ((ΛE Λ).comap ((SecSubmod.VSec (Vc β) S).subtype.restrictScalars ℤ))
       (phi β S).toLinearMap = Λ.comap ((ext0' β S).restrictScalars ℤ) := by
   ext f
   rfl
 
+omit [DecidableEq ι] in
 lemma comap_phi_symm (S : Finset α) :
     ZLattice.comap ℝ (Λ.comap ((ext0' β S).restrictScalars ℤ)) (phi β S).symm.toLinearMap =
       (ΛE Λ).comap ((SecSubmod.VSec (Vc β) S).subtype.restrictScalars ℤ) := by
@@ -164,6 +151,7 @@ lemma comap_phi_symm (S : Finset α) :
   ext x
   simp [ZLattice.comap]
 
+omit [DecidableEq ι] in
 theorem main_aux [DiscreteTopology Λ] [IsZLattice ℝ Λ]
     (hspan : ∀ S : Finset α,
       Submodule.span ℝ ((Λ.comap ((ext0' β S).restrictScalars ℤ) : Set ({i : ι // β i ∈ S} → ℝ))) = ⊤)
@@ -184,11 +172,11 @@ theorem main_aux [DiscreteTopology Λ] [IsZLattice ℝ Λ]
       SecSubmod.hsec (ΛE Λ) (Vc β) X =
         2 * Real.log (ZLattice.covolume (Λ.comap ((ext0' β X).restrictScalars ℤ))) := by
     intro X
-    haveI : DiscreteTopology ((ΛE Λ).comap
+    have : DiscreteTopology ((ΛE Λ).comap
         ((SecSubmod.VSec (Vc β) X).subtype.restrictScalars ℤ)) :=
       ZLattice.comap_discreteTopology (K := ℝ) (L := ΛE Λ)
         (e := (SecSubmod.VSec (Vc β) X).subtype) continuous_subtype_val Subtype.val_injective
-    haveI : IsZLattice ℝ ((ΛE Λ).comap
+    have : IsZLattice ℝ ((ΛE Λ).comap
         ((SecSubmod.VSec (Vc β) X).subtype.restrictScalars ℤ)) := ⟨hfull X⟩
     unfold SecSubmod.hsec
     rw [← comap_phi, ZLattice.covolume_comap _ volume volume (phi_mp β X)]
@@ -198,3 +186,6 @@ theorem main_aux [DiscreteTopology Λ] [IsZLattice ℝ Λ]
 end SubAux
 end SPXBAux
 end SpherePack
+
+
+

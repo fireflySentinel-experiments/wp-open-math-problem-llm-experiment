@@ -1,14 +1,9 @@
-import SpherePack.SPXBase
-import SpherePack.SPAux14
+module
 
-/-!
-# The glued lattice (6.1) of the proof of Proposition 6.1
+public import SpherePack.SPXBase
+public import SpherePack.SPAux14
 
-`u` copies of the regular representation of `(ZMod p)^k ≅ 𝔽_{p^k}` in line coordinates, `v` trivial
-coordinates. The copy function of copy `κ` is `G_κ(y) = ∑_ℓ x(ℓ, κ, ℓ·y)`. The lattice: every `G_κ` is
-integral, the first `k·nG` copies grouped by `k` lie in `J_*` (via an identification
-`(ZMod p)^k ≃ 𝔽_{p^k}`), and the trivial coordinates lie in `p^{-s} ℤ^v` with `p^s w ≡ ψ(b)`.
--/
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -16,7 +11,6 @@ namespace SpherePack
 namespace SPXBAux
 open SPX Digit
 
-/-- digit data for `(p, k, s)` (the conclusion of `Digit.digit_quotient` without the bounds) -/
 structure DQ (p k s : ℕ) [Fact p.Prime] where
   m : ℕ
   J : AddSubgroup (Fin k → Fld p k → ℤ)
@@ -37,7 +31,6 @@ lemma mem_Bk {p k : ℕ} [Fact p.Prime] (f : Fin k → Fld p k → ℤ) :
 namespace DQ
 variable {p k s : ℕ} [Fact p.Prime] (D : DQ p k s)
 
-/-- `ψ` as an additive map on `J` -/
 def ψJ : D.J →+ (Fin D.m → Fin k → ZMod (p ^ s)) where
   toFun f := D.ψ f.1
   map_zero' := by
@@ -54,7 +47,6 @@ lemma ψ_zsmul (n : ℤ) (f : Fin k → Fld p k → ℤ) (hf : f ∈ D.J) : D.ψ
 
 end DQ
 
-/-- back-segment data: digit data, the number of groups, and the fitting conditions -/
 structure BD (p k u v s : ℕ) [Fact p.Prime] where
   D : DQ p k s
   nG : ℕ
@@ -67,7 +59,6 @@ structure BD (p k u v s : ℕ) [Fact p.Prime] where
 
 variable {p k : ℕ} [Fact p.Prime]
 
-/-- the copy function `G_κ(y) = ∑_ℓ x(ℓ, κ, ℓ·y)` -/
 def Gc {u v : ℕ} (x : FibE p k u v) (κ : Fin u) (y : Fin k → ZMod p) : ℝ :=
   ∑ ℓ : Line p k, x (Sum.inl (ℓ, κ, SPReg.dot p k ℓ.1 y))
 
@@ -90,7 +81,6 @@ lemma Gc_eq_synth {u v : ℕ} (x : FibE p k u v) (κ : Fin u) :
     Gc x κ = SPAux.synth 0 (fun ℓ t => x (Sum.inl (ℓ, κ, t))) := by
   funext y; simp [Gc, SPAux.synth]
 
-/-- line coordinates are recovered from the copy function -/
 lemma coord_eq_coefL {u v : ℕ} (x : FibE p k u v) (κ : Fin u)
     (hx : ∀ ℓ, ∑ t, x (Sum.inl (ℓ, κ, t)) = 0) (ℓ : Line p k) (t : ZMod p) :
     x (Sum.inl (ℓ, κ, t)) = SPAux.coefL ℓ (Gc x κ) t := by
@@ -103,11 +93,9 @@ lemma dot_sub_right' (l y a : Fin k → ZMod p) :
 namespace BD
 variable {u v s : ℕ} (B : BD p k u v s)
 
-/-- an identification `(ZMod p)^k ≃ 𝔽_{p^k}` -/
 def e : (Fin k → ZMod p) ≃ₗ[ZMod p] Fld p k :=
   LinearEquiv.ofFinrankEq _ _ (by rw [Module.finrank_fin_fun, GaloisField.finrank p B.hk.ne'])
 
-/-- copy of position `i` in group `j` -/
 def cp (j : Fin B.nG) (i : Fin k) : Fin u :=
   ⟨j.1 * k + i.1, by
     have hj := j.2; have hi := i.2; have hu := B.hu
@@ -128,12 +116,10 @@ lemma oj_lt (m' : Fin v) : m'.1 / k / B.D.m < B.nG := by
   have h3 := B.hcap
   omega
 
-/-- output index `m' ↦ (group, slot, position)` -/
 def oj (m' : Fin v) : Fin B.nG := ⟨m'.1 / k / B.D.m, B.oj_lt m'⟩
 def og (m' : Fin v) : Fin B.D.m := ⟨m'.1 / k % B.D.m, Nat.mod_lt _ B.hm⟩
 def oi (m' : Fin v) : Fin k := ⟨m'.1 % k, Nat.mod_lt _ B.hk⟩
 
-/-- the total gluing map -/
 def ψt (b : Fin B.nG → Fin k → Fld p k → ℤ) (m' : Fin v) : ZMod (p ^ s) :=
   B.D.ψ (b (B.oj m')) (B.og m') (B.oi m')
 
@@ -157,7 +143,6 @@ lemma ψt_zero : B.ψt 0 = 0 := by
   rw [B.D.ψ_zero]
   rfl
 
-/-- membership in the glued lattice -/
 def Mem (x : FibE p k u v) : Prop :=
   (∀ ℓ κ, ∑ t, x (Sum.inl (ℓ, κ, t)) = 0) ∧ (∀ κ y, ∃ n : ℤ, Gc x κ y = n) ∧
     ∃ b : Fin B.nG → Fin k → Fld p k → ℤ, (∀ j, b j ∈ B.D.J) ∧
@@ -165,7 +150,6 @@ def Mem (x : FibE p k u v) : Prop :=
       ∃ w : Fin v → ℤ, (∀ m', (p : ℝ) ^ s * x (Sum.inr m') = w m') ∧
         ∀ m', (w m' : ZMod (p ^ s)) = B.ψt b m'
 
-/-- the glued lattice -/
 def Γ : Submodule ℤ (FibE p k u v) where
   carrier := {x | B.Mem x}
   add_mem' := by
@@ -197,10 +181,6 @@ def Γ : Submodule ℤ (FibE p k u v) where
       push_cast; ring
     · rw [B.ψt_zsmul n b hb]
       simp only [Pi.smul_apply, smul_eq_mul]; push_cast; rw [hwψ]; simp
-
-lemma mem_Γ (x : FibE p k u v) : x ∈ B.Γ ↔ B.Mem x := Iff.rfl
-
-/-! ### The sandwich -/
 
 lemma sandwich1 (x : FibE p k u v) (hx : x ∈ fibR p k u v) : ((p : ℝ) ^ k) • x ∈ B.Γ := by
   obtain ⟨hx1, hx2⟩ := hx
@@ -257,8 +237,6 @@ lemma sandwich2 (x : FibE p k u v) (hx : x ∈ B.Γ) : ((p : ℝ) ^ k) • x ∈
       have hks : (p : ℝ) ^ k = (p : ℝ) ^ (k - s) * (p : ℝ) ^ s := by
         rw [← pow_add]; congr 1; have := B.hs; omega
       rw [hks, mul_assoc, h]; push_cast; ring
-
-/-! ### Translations -/
 
 lemma Gc_transl (a : Fin k → ZMod p) (x : FibE p k u v) (κ : Fin u) (y : Fin k → ZMod p) :
     Gc (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (fibTransl p k u v a) x) κ y = Gc x κ (y - a) := by

@@ -1,8 +1,8 @@
-import SpherePack.SPAux7
+module
 
-/-!
-# Special values of `H_R` and the metric change on a model section
--/
+public import SpherePack.SPAux7
+
+@[expose] public section
 
 open Finset Module Submodule Real
 noncomputable section
@@ -18,7 +18,7 @@ lemma inner_RE (F G : RE p v) : inner ℝ F G = ∑ x, F x * G x := by
 
 lemma covol_pos_ML (hv : 1 ≤ v) (𝓛 : Finset (Line p v)) (e : Bool) :
     0 < ZLattice.covolume (ML (p := p) (lineSet 𝓛 e)) := by
-  haveI := isZLattice_ML (p := p) hv 𝓛 e
+  have := isZLattice_ML (p := p) hv 𝓛 e
   exact ZLattice.covolume_pos _ _
 
 lemma HR_eq_log_sq (S : Finset (Ag p v)) :
@@ -28,20 +28,20 @@ lemma HR_eq_log_sq (S : Finset (Ag p v)) :
 lemma HR_empty (hv : 1 ≤ v) : HR p v (lineSet (∅ : Finset (Line p v)) false) = 0 := by
   have hfr := finrank_VS (p := p) hv ∅ false
   rw [card_lineSet] at hfr
-  simp only [Bool.false_eq_true, if_false, card_empty, zero_mul, add_zero] at hfr
-  haveI : Subsingleton (VS p v (lineSet (∅ : Finset (Line p v)) false)) :=
+  simp only [Bool.false_eq_true, ite_false, card_empty, zero_mul, add_zero] at hfr
+  have : Subsingleton (VS p v (lineSet (∅ : Finset (Line p v)) false)) :=
     Module.finrank_zero_iff.mp hfr
   have hML : ML (p := p) (lineSet (∅ : Finset (Line p v)) false) =
       span ℤ (Set.range (ridgeBasis (p := p) hv ∅ false)) := Subsingleton.elim _ _
   rw [HR_eq_log_sq, hML, covol_span_sq]
-  haveI : IsEmpty (RIdx (∅ : Finset (Line p v)) false) := by
+  have : IsEmpty (RIdx (∅ : Finset (Line p v)) false) := by
     constructor; rintro (⟨_, h⟩ | ⟨⟨ℓ, hℓ⟩, _⟩)
     · exact absurd h (by simp)
     · simp at hℓ
   simp [Matrix.det_isEmpty]
 
 lemma HR_zero (hv : 1 ≤ v) : HR p v (lineSet (∅ : Finset (Line p v)) true) = v * Real.log p := by
-  letI : Unique (RIdx (∅ : Finset (Line p v)) true) :=
+  let : Unique (RIdx (∅ : Finset (Line p v)) true) :=
     { default := Sum.inl ⟨(), rfl⟩
       uniq := by
         rintro (⟨⟨⟩, h⟩ | ⟨⟨ℓ, hℓ⟩, _⟩)
@@ -63,9 +63,9 @@ lemma HR_zero (hv : 1 ≤ v) : HR p v (lineSet (∅ : Finset (Line p v)) true) =
       have : F = (m : ℤ) • ridgeBasis (p := p) hv ∅ true default := by
         apply Subtype.ext
         ext y
-        simp only [Submodule.coe_smul, ridgeBasis_apply, ridgeVec, ridgeFun]
+        simp only [ridgeBasis_apply, ridgeVec, ridgeFun]
         rw [hconst y, hm']
-        simp [show (default : RIdx (∅ : Finset (Line p v)) true) = Sum.inl ⟨(), rfl⟩ from rfl, ridgeFun]
+        simp [show (default : RIdx (∅ : Finset (Line p v)) true) = Sum.inl ⟨(), rfl⟩ from rfl]
       rw [this]
       exact Submodule.smul_mem _ _ (subset_span ⟨_, rfl⟩)
     · rw [span_le]
@@ -75,7 +75,7 @@ lemma HR_zero (hv : 1 ≤ v) : HR p v (lineSet (∅ : Finset (Line p v)) true) =
   rw [HR_eq_log_sq, hML, covol_span_sq, Matrix.det_unique]
   simp only [gram, Matrix.of_apply, ridgeBasis_apply, Submodule.coe_inner, inner_RE]
   rw [show (default : RIdx (∅ : Finset (Line p v)) true) = Sum.inl ⟨(), rfl⟩ from rfl]
-  simp [ridgeVec, ridgeFun, Fintype.card_fun, ZMod.card, Real.log_pow]
+  simp [ridgeVec, ridgeFun, ZMod.card, Real.log_pow]
 
 lemma HR_univ (hv : 1 ≤ v) : HR p v (univ : Finset (Ag p v)) = 0 := by
   have h := HR_compl p v (lineSet (∅ : Finset (Line p v)) false) (lineSet_isLineUnion _ _)
@@ -87,8 +87,7 @@ lemma HR_nonzero (hv : 1 ≤ v) : HR p v (lineSet (univ : Finset (Line p v)) fal
   rw [lineSet_compl, compl_empty, Bool.not_true] at h
   rw [h, HR_zero hv]
 
-
-lemma inner_VS (hv : 1 ≤ v) (𝓛 : Finset (Line p v)) (e : Bool) (F G : RE p v) :
+lemma inner_VS (hv : 1 ≤ v) (_𝓛 : Finset (Line p v)) (_e : Bool) (F G : RE p v) :
     inner ℝ F G = (p : ℝ) ^ v * meanF (fun x => F x) * meanF (fun x => G x) +
       (p : ℝ) ^ (v - 1) * ∑ ℓ, ∑ t, coefL ℓ (fun x => F x) t * coefL ℓ (fun x => G x) t := by
   rw [inner_RE]
@@ -98,7 +97,6 @@ lemma inner_VS (hv : 1 ≤ v) (𝓛 : Finset (Line p v)) (e : Bool) (F G : RE p 
   rw [synth_dec hv, synth_dec hv] at h
   exact h
 
-/-- the metric change on a model section: `log det` of the Gram matrix of the transported basis -/
 theorem logdet_transport (hv : 1 ≤ v) (𝓛 : Finset (Line p v)) (e : Bool)
     {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
     (Φ : RE p v → E') (A B : ℝ) (hA : 0 < A) (hB : 0 < B)
@@ -109,7 +107,7 @@ theorem logdet_transport (hv : 1 ≤ v) (𝓛 : Finset (Line p v)) (e : Bool)
     Real.log (gram (fun i => Φ ((b i : VS p v (lineSet 𝓛 e)) : RE p v))).det =
       HR p v (lineSet 𝓛 e) + (if e then Real.log (A / (p : ℝ) ^ v) else 0) +
         (((lineSet 𝓛 e).card : ℝ) - (if e then 1 else 0)) * Real.log (B / (p : ℝ) ^ (v - 1)) := by
-  haveI := isZLattice_ML (p := p) hv 𝓛 e
+  have := isZLattice_ML (p := p) hv 𝓛 e
   set w : ι → RE p v := fun i => ((b i : VS p v (lineSet 𝓛 e)) : RE p v) with hw
   have hwmem : ∀ i, w i ∈ VS p v (lineSet 𝓛 e) := fun i => (b i : VS p v (lineSet 𝓛 e)).2
   have hG : gram (fun i => (b i : VS p v (lineSet 𝓛 e))) = gram w := by
@@ -147,7 +145,7 @@ theorem logdet_transport (hv : 1 ≤ v) (𝓛 : Finset (Line p v)) (e : Bool)
       Real.log_mul (pow_ne_zero _ hβpos.ne') hdetpos.ne', Real.log_pow, hcard]
     simp; ring
   | true =>
-    -- the constant function lies in V_S
+
     set one : VS p v (lineSet 𝓛 true) := ridgeVec 𝓛 true (Sum.inl ⟨(), rfl⟩) with hone
     set bR := b.ofZLatticeBasis ℝ (ML (p := p) (lineSet 𝓛 true))
     set γ : ι → ℝ := fun i => bR.repr one i with hγ
@@ -173,7 +171,7 @@ theorem logdet_transport (hv : 1 ≤ v) (𝓛 : Finset (Line p v)) (e : Bool)
         intro i; rw [inner_smul_left, hinner_one]; simp; ring
       simp only [this]
       rw [← sum_inner, hsum', hinner_one]
-      simp [meanF, hone_val, Fintype.card_fun, ZMod.card]
+      simp [meanF, hone_val, ZMod.card]
     have hn : 1 ≤ Fintype.card ι := by
       rw [hcard]
       exact Finset.card_pos.mpr ⟨0, zero_mem_lineSet.mpr rfl⟩
@@ -183,7 +181,7 @@ theorem logdet_transport (hv : 1 ≤ v) (𝓛 : Finset (Line p v)) (e : Bool)
       rw [hβ, hc]; field_simp; rw [hpvv]; ring
     rw [hkey, Real.log_mul (mul_ne_zero (pow_ne_zero _ hβpos.ne') (div_pos hA hpv).ne') hdetpos.ne',
       Real.log_mul (pow_ne_zero _ hβpos.ne') (div_pos hA hpv).ne', Real.log_pow, hcard]
-    simp only [if_true]
+    simp only [ite_true]
     have : ((lineSet 𝓛 true).card - 1 : ℕ) = ((lineSet 𝓛 true).card : ℝ) - 1 := by
       rw [Nat.cast_sub (by rw [← hcard]; exact hn)]; simp
     rw [this]; ring

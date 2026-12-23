@@ -1,9 +1,8 @@
-import SpherePack.SPXBase
-import SpherePack.SPXFAux28
+module
 
-/-!
-# The fibre lattice for `l = 1` ((5.4)) and for `2 ≤ l ≤ b_*` (Proposition 5.3: graph subspaces, `Λ(s, s - δL/log p)`)
--/
+public import SpherePack.SPXFAux28
+
+@[expose] public section
 
 open Module Real
 noncomputable section
@@ -12,10 +11,8 @@ namespace SPX
 
 variable (p k : ℕ) [Fact p.Prime]
 
-/-- rational fibre lattice (layer 1 and front segment) -/
 def fibLatQF (u v : ℕ) (fp : FibPar) : Submodule ℤ (FibE p k u v) := SPXFAux.fibLatQF' p k u v fp
 
-/-- metric scaling (layer 1 and front segment) -/
 def fibScaleF (u v : ℕ) (fp : FibPar) : FibX p k u v → ℝ := SPXFAux.fibScaleF' p k u v fp
 
 lemma fibLatQF_sandwich (u v : ℕ) (fp : FibPar) :
