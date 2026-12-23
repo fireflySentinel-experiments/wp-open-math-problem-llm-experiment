@@ -1,0 +1,223 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218">
+<preamble>\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb}</preamble>
+<ipestyle name="drawing">
+<symbol name="mark/disk(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+</path>
+</symbol>
+<dashstyle name="dashed" value="[3 2] 0"/>
+<gridsize name="4 pt" value="4"/>
+<gridsize name="8 pt" value="8"/>
+<pen name="medium" value="0.55"/>
+<pen name="thick" value="1.05"/>
+<pen name="thin" value="0.4"/>
+<layout paper="454 181" origin="0 0" frame="454 181"/>
+</ipestyle>
+<page>
+<layer name="selection"/>
+<layer name="geometry"/>
+<layer name="emphasis"/>
+<layer name="labels"/>
+<layer name="headings"/>
+<view layers="selection geometry emphasis labels headings" active="geometry"/>
+<path layer="selection" fill="0.865">
+55 46 m
+100 46 l
+100 68 l
+55 68 l
+h
+</path>
+<use name="mark/disk(sx)" pos="96.3 64.3" size="1.83" stroke="black"/>
+<path fill="0.865">
+285 68 m
+330 68 l
+330 90 l
+285 90 l
+h
+</path>
+<use name="mark/disk(sx)" pos="326.3 86.3" size="1.83" stroke="black"/>
+<path fill="0.865">
+285 90 m
+330 90 l
+330 112 l
+285 112 l
+h
+</path>
+<use name="mark/disk(sx)" pos="326.3 108.3" size="1.83" stroke="black"/>
+<path fill="0.865">
+330 46 m
+375 46 l
+375 68 l
+330 68 l
+h
+</path>
+<use name="mark/disk(sx)" pos="371.3 64.3" size="1.83" stroke="black"/>
+<path fill="0.865">
+330 68 m
+375 68 l
+375 90 l
+330 90 l
+h
+</path>
+<use name="mark/disk(sx)" pos="371.3 86.3" size="1.83" stroke="black"/>
+<path fill="0.865">
+330 90 m
+375 90 l
+375 112 l
+330 112 l
+h
+</path>
+<use name="mark/disk(sx)" pos="371.3 108.3" size="1.83" stroke="black"/>
+<path fill="0.865">
+375 46 m
+420 46 l
+420 68 l
+375 68 l
+h
+</path>
+<use name="mark/disk(sx)" pos="416.3 64.3" size="1.83" stroke="black"/>
+<path fill="0.865">
+375 68 m
+420 68 l
+420 90 l
+375 90 l
+h
+</path>
+<use name="mark/disk(sx)" pos="416.3 86.3" size="1.83" stroke="black"/>
+<path fill="0.865">
+375 90 m
+420 90 l
+420 112 l
+375 112 l
+h
+</path>
+<use name="mark/disk(sx)" pos="416.3 108.3" size="1.83" stroke="black"/>
+<path layer="geometry" stroke="black" pen="0.58">
+55 46 m
+190 46 l
+190 112 l
+55 112 l
+h
+</path>
+<path stroke="0.2" pen="0.44">
+100 46 m
+100 112 l
+</path>
+<path stroke="0.2" pen="0.44">
+55 68 m
+190 68 l
+</path>
+<path stroke="0.2" pen="0.44">
+145 46 m
+145 112 l
+</path>
+<path stroke="0.2" pen="0.44">
+55 90 m
+190 90 l
+</path>
+<path layer="emphasis" stroke="black" pen="0.9">
+37 46 m
+32 46 l
+32 129 l
+37 129 l
+</path>
+<path stroke="black" pen="0.9">
+55 43 m
+55 38 l
+208 38 l
+208 43 l
+</path>
+<text layer="labels" transformations="translations" pos="77.5 57" stroke="black" type="label" halign="center" valign="center" size="10" style="math">m</text>
+<text transformations="translations" pos="77.5 79" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\{1\}}</text>
+<text transformations="translations" pos="77.5 101" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\{1\}}</text>
+<text transformations="translations" pos="122.5 57" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\{2\}}</text>
+<text transformations="translations" pos="122.5 79" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\varnothing}</text>
+<text transformations="translations" pos="122.5 101" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\varnothing}</text>
+<text transformations="translations" pos="167.5 57" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\{2\}}</text>
+<text transformations="translations" pos="167.5 79" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\varnothing}</text>
+<text transformations="translations" pos="167.5 101" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\varnothing}</text>
+<text transformations="translations" pos="77.5 140" stroke="black" type="label" halign="center" valign="center" size="10" style="math">0</text>
+<text transformations="translations" pos="43 57" stroke="black" type="label" halign="center" valign="center" size="10" style="math">0</text>
+<text transformations="translations" pos="77.5 122" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\vdots</text>
+<text transformations="translations" pos="202 57" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\cdots</text>
+<text transformations="translations" pos="122.5 140" stroke="black" type="label" halign="center" valign="center" size="10" style="math">\lambda</text>
+<text transformations="translations" pos="43 79" stroke="black" type="label" halign="center" valign="center" size="10" style="math">\mu</text>
+<text transformations="translations" pos="122.5 122" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\vdots</text>
+<text transformations="translations" pos="202 79" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\cdots</text>
+<text transformations="translations" pos="167.5 140" stroke="black" type="label" halign="center" valign="center" size="10" style="math">\lambda&apos;</text>
+<text transformations="translations" pos="43 101" stroke="black" type="label" halign="center" valign="center" size="10" style="math">\mu&apos;</text>
+<text transformations="translations" pos="167.5 122" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\vdots</text>
+<text transformations="translations" pos="202 101" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\cdots</text>
+<text transformations="translations" pos="43 140" stroke="black" type="label" halign="center" valign="center" size="9.5" style="math">i_2\backslash i_1</text>
+<text transformations="translations" pos="202 140" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\cdots</text>
+<text transformations="translations" pos="43 122" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\vdots</text>
+<text transformations="translations" pos="21 87.5" stroke="black" type="label" halign="center" valign="center" size="10" style="math">\mathfrak F_2</text>
+<text transformations="translations" pos="131.5 30" stroke="black" type="label" halign="center" valign="center" size="10" style="math">\mathfrak F_1</text>
+<text layer="headings" transformations="translations" pos="120 161" stroke="black" type="label" halign="center" valign="center" size="10" style="math">S_0=\{(0,0)\}\qquad(e,t)=(1,0)</text>
+<text transformations="translations" pos="350 161" stroke="black" type="label" halign="center" valign="center" size="10" style="math">S_0^c\qquad(e,t)=(0,1)</text>
+<path layer="geometry" matrix="1 0 0 1 230 0" stroke="black" pen="0.58">
+55 46 m
+190 46 l
+190 112 l
+55 112 l
+h
+</path>
+<path matrix="1 0 0 1 230 0" stroke="0.2" pen="0.44">
+100 46 m
+100 112 l
+</path>
+<path matrix="1 0 0 1 230 0" stroke="0.2" pen="0.44">
+55 68 m
+190 68 l
+</path>
+<path matrix="1 0 0 1 230 0" stroke="0.2" pen="0.44">
+145 46 m
+145 112 l
+</path>
+<path matrix="1 0 0 1 230 0" stroke="0.2" pen="0.44">
+55 90 m
+190 90 l
+</path>
+<path layer="emphasis" matrix="1 0 0 1 230 0" stroke="black" pen="0.9">
+37 46 m
+32 46 l
+32 129 l
+37 129 l
+</path>
+<path matrix="1 0 0 1 230 0" stroke="black" pen="0.9">
+55 43 m
+55 38 l
+208 38 l
+208 43 l
+</path>
+<text layer="labels" matrix="1 0 0 1 230 0" transformations="translations" pos="77.5 57" stroke="black" type="label" halign="center" valign="center" size="10" style="math">m</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="77.5 79" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\{1\}}</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="77.5 101" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\{1\}}</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="122.5 57" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\{2\}}</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="122.5 79" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\varnothing}</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="122.5 101" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\varnothing}</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="167.5 57" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\{2\}}</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="167.5 79" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\varnothing}</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="167.5 101" stroke="black" type="label" halign="center" valign="center" size="10" style="math">u_{\varnothing}</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="77.5 140" stroke="black" type="label" halign="center" valign="center" size="10" style="math">0</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="43 57" stroke="black" type="label" halign="center" valign="center" size="10" style="math">0</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="77.5 122" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\vdots</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="202 57" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\cdots</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="122.5 140" stroke="black" type="label" halign="center" valign="center" size="10" style="math">\lambda</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="43 79" stroke="black" type="label" halign="center" valign="center" size="10" style="math">\mu</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="122.5 122" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\vdots</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="202 79" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\cdots</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="167.5 140" stroke="black" type="label" halign="center" valign="center" size="10" style="math">\lambda&apos;</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="43 101" stroke="black" type="label" halign="center" valign="center" size="10" style="math">\mu&apos;</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="167.5 122" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\vdots</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="202 101" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\cdots</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="43 140" stroke="black" type="label" halign="center" valign="center" size="9.5" style="math">i_2\backslash i_1</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="202 140" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\cdots</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="43 122" stroke="black" type="label" halign="center" valign="center" size="9" style="math">\vdots</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="21 87.5" stroke="black" type="label" halign="center" valign="center" size="10" style="math">\mathfrak F_2</text>
+<text matrix="1 0 0 1 230 0" transformations="translations" pos="131.5 30" stroke="black" type="label" halign="center" valign="center" size="10" style="math">\mathfrak F_1</text>
+</page>
+</ipe>

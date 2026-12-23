@@ -1,0 +1,180 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218">
+<preamble>\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb}</preamble>
+<ipestyle name="drawing">
+<layout paper="374 199" origin="0 0" frame="374 199"/>
+<symbol name="mark/disk(sx)" transformations="translations">
+<path fill="sym-stroke">0.6 0 0 0.6 0 0 e</path></symbol>
+<pen name="thin" value="0.4"/>
+<pen name="medium" value="0.55"/>
+<pen name="thick" value="1.05"/>
+<dashstyle name="dashed" value="[3 2] 0"/>
+<gridsize name="4 pt" value="4"/>
+<gridsize name="8 pt" value="8"/>
+</ipestyle>
+<page>
+<layer name="geometry"/>
+<layer name="dimensions"/>
+<layer name="points"/>
+<layer name="emphasis"/>
+<layer name="labels"/>
+<view layers="geometry dimensions points emphasis labels" active="geometry"/>
+<path layer="geometry" fill="0.94">
+82 102 m
+110 102 l
+110 130 l
+82 130 l
+h
+</path>
+<path layer="geometry" stroke="0.25" pen="0.48" arrow="normal/3.5">
+12 102 m
+155.8 102 l
+</path>
+<path layer="geometry" stroke="0.25" pen="0.48" arrow="normal/3.5">
+82 32 m
+82 175.8 l
+</path>
+<path layer="geometry" stroke="black" pen="0.78">
+82 102 m
+110 102 l
+110 130 l
+82 130 l
+h
+</path>
+<path layer="geometry" fill="0.94">
+267 102 m
+292.04396135 114.52198067 l
+279.52198067 139.56594202 l
+254.47801933 127.04396135 l
+h
+</path>
+<path layer="geometry" stroke="0.25" pen="0.48" arrow="normal/3.5">
+197 102 m
+340.8 102 l
+</path>
+<path layer="geometry" stroke="0.25" pen="0.48" arrow="normal/3.5">
+267 32 m
+267 175.8 l
+</path>
+<path layer="geometry" stroke="black" pen="0.78">
+267 102 m
+292.04396135 114.52198067 l
+279.52198067 139.56594202 l
+254.47801933 127.04396135 l
+h
+</path>
+<path layer="dimensions" stroke="0.48" pen="0.37" dash="[2.2 2.1] 0">
+110 97 m
+110 27 l
+</path>
+<path layer="dimensions" stroke="black" pen="0.42">
+82 27 m
+82 18 l
+</path>
+<path layer="dimensions" stroke="black" pen="0.42">
+110 27 m
+110 18 l
+</path>
+<path layer="dimensions" stroke="black" pen="0.47" arrow="normal/3.6" rarrow="normal/3.6">
+82 22 m
+110 22 l
+</path>
+<path layer="dimensions" stroke="0.48" pen="0.37" dash="[2.2 2.1] 0">
+329.60990337 97 m
+329.60990337 27 l
+</path>
+<path layer="dimensions" stroke="black" pen="0.42">
+267 27 m
+267 18 l
+</path>
+<path layer="dimensions" stroke="black" pen="0.42">
+329.60990337 27 m
+329.60990337 18 l
+</path>
+<path layer="dimensions" stroke="black" pen="0.47" arrow="normal/3.6" rarrow="normal/3.6">
+267 22 m
+329.60990337 22 l
+</path>
+<use layer="points" name="mark/disk(sx)" pos="26 46" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="26 74" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="26 102" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="26 130" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="26 158" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="54 46" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="54 74" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="54 102" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="54 130" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="54 158" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="82 46" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="82 74" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="82 102" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="82 130" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="82 158" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="110 46" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="110 74" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="110 102" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="110 130" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="110 158" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="138 46" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="138 74" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="138 102" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="138 130" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="138 158" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="204.39009663 39.39009663" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="204.39009663 102" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="204.39009663 164.60990337" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="216.9120773 76.95603865" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="216.9120773 139.56594202" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="229.43405798 51.9120773" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="229.43405798 114.52198067" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="241.95603865 89.47801933" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="241.95603865 152.0879227" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="254.47801933 64.43405798" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="254.47801933 127.04396135" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="267 39.39009663" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="267 102" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="267 164.60990337" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="279.52198067 76.95603865" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="279.52198067 139.56594202" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="292.04396135 51.9120773" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="292.04396135 114.52198067" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="304.56594202 89.47801933" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="304.56594202 152.0879227" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="317.0879227 64.43405798" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="317.0879227 127.04396135" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="329.60990337 39.39009663" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="329.60990337 102" size="2.65" stroke="black"/>
+<use layer="points" name="mark/disk(sx)" pos="329.60990337 164.60990337" size="2.65" stroke="black"/>
+<path layer="emphasis" stroke="black" pen="0.83">
+3.65 0 0 3.65 110 102 e
+</path>
+<path layer="emphasis" stroke="black" pen="0.83">
+3.65 0 0 3.65 54 102 e
+</path>
+<path layer="emphasis" stroke="black" pen="0.83">
+3.65 0 0 3.65 82 130 e
+</path>
+<path layer="emphasis" stroke="black" pen="0.83">
+3.65 0 0 3.65 82 74 e
+</path>
+<path layer="emphasis" stroke="black" pen="0.83">
+3.65 0 0 3.65 329.60990337 102 e
+</path>
+<path layer="emphasis" stroke="black" pen="0.83">
+3.65 0 0 3.65 204.39009663 102 e
+</path>
+<path layer="emphasis" stroke="black" pen="0.83">
+3.65 0 0 3.65 267 164.60990337 e
+</path>
+<path layer="emphasis" stroke="black" pen="0.83">
+3.65 0 0 3.65 267 39.39009663 e
+</path>
+<text layer="labels" transformations="translations" pos="165.8 102" stroke="black" type="label" halign="center" valign="center" size="9.7" style="math">V_1</text>
+<text layer="labels" transformations="translations" pos="82 184.8" stroke="black" type="label" halign="center" valign="center" size="9.7" style="math">V_2</text>
+<text layer="labels" transformations="translations" pos="96 12" stroke="black" type="label" halign="center" valign="center" size="10" style="math">1</text>
+<text layer="labels" transformations="translations" pos="350.8 102" stroke="black" type="label" halign="center" valign="center" size="9.7" style="math">V_1</text>
+<text layer="labels" transformations="translations" pos="267 184.8" stroke="black" type="label" halign="center" valign="center" size="9.7" style="math">V_2</text>
+<text layer="labels" transformations="translations" pos="298.30495168 12" stroke="black" type="label" halign="center" valign="center" size="10" style="math">\sqrt{5}</text>
+</page>
+</ipe>

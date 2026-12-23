@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218">
+<preamble>\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb}</preamble>
+<ipestyle name="drawing">
+<layout paper="328 191" origin="0 0" frame="328 191"/>
+<symbol name="mark/disk(sx)" transformations="translations">
+<path fill="sym-stroke">0.6 0 0 0.6 0 0 e</path></symbol>
+<pen name="thin" value="0.4"/>
+<pen name="medium" value="0.55"/>
+<pen name="thick" value="1.05"/>
+<dashstyle name="dashed" value="[3 2] 0"/>
+<gridsize name="4 pt" value="4"/>
+<gridsize name="8 pt" value="8"/>
+</ipestyle>
+<page>
+<layer name="geometry"/>
+<layer name="guides"/>
+<layer name="emphasis"/>
+<layer name="labels"/>
+<view layers="geometry guides emphasis labels" active="geometry"/>
+<path layer="geometry" stroke="black" pen="0.5" arrow="normal/4.3">
+48 28 m
+298 28 l
+</path>
+<path layer="geometry" stroke="black" pen="0.5" arrow="normal/4.3">
+48 28 m
+48 164 l
+</path>
+<path layer="geometry" stroke="black" pen="0.5">
+48 28 m
+48 25.2 l
+</path>
+<path layer="geometry" stroke="black" pen="0.5">
+108 28 m
+108 25.2 l
+</path>
+<path layer="geometry" stroke="black" pen="0.5">
+160.5 28 m
+160.5 25.2 l
+</path>
+<path layer="geometry" stroke="black" pen="0.5">
+228 28 m
+228 25.2 l
+</path>
+<path layer="geometry" stroke="black" pen="0.5">
+288 28 m
+288 25.2 l
+</path>
+<path layer="geometry" stroke="black" pen="0.48">
+48 60 m
+45.5 60 l
+</path>
+<path layer="geometry" stroke="black" pen="0.48">
+48 92 m
+45.5 92 l
+</path>
+<path layer="geometry" stroke="black" pen="0.48">
+48 124 m
+45.5 124 l
+</path>
+<path layer="geometry" stroke="black" pen="0.48">
+48 156 m
+45.5 156 l
+</path>
+<path layer="geometry" stroke="black" pen="0.5">
+48 73.5 m
+45 73.5 l
+</path>
+<path layer="guides" stroke=".36" pen="0.44" dash="[2.65 2.2] 0">
+108 28 m
+108 49 l
+</path>
+<path layer="guides" stroke=".36" pen="0.44" dash="[2.65 2.2] 0">
+228 28 m
+228 105 l
+</path>
+<path layer="guides" stroke="black" pen="0.53" dash="[4 2.4] 0">
+48 73.5 m
+160.5 73.5 l
+</path>
+<path layer="guides" stroke="black" pen="0.53" dash="[4 2.4] 0">
+160.5 73.5 m
+160.5 28 l
+</path>
+<path layer="emphasis" stroke="black" pen="0.58">
+48 37 m
+108 49 l
+</path>
+<path layer="emphasis" stroke="black" pen="1.09">
+108 49 m
+228 105 l
+</path>
+<path layer="emphasis" stroke="black" pen="0.58">
+228 105 m
+288 149 l
+</path>
+<use layer="emphasis" name="mark/disk(sx)" pos="160.5 73.5" size="3.5" stroke="black"/>
+<text layer="labels" transformations="translations" pos="48 18" stroke="black" type="label" halign="center" valign="center" size="9.5" style="math">3</text>
+<text layer="labels" transformations="translations" pos="108 18" stroke="black" type="label" halign="center" valign="center" size="9.5" style="math">4</text>
+<text layer="labels" transformations="translations" pos="160.5 18" stroke="black" type="label" halign="center" valign="center" size="9.5" style="math">39/8</text>
+<text layer="labels" transformations="translations" pos="228 18" stroke="black" type="label" halign="center" valign="center" size="9.5" style="math">6</text>
+<text layer="labels" transformations="translations" pos="288 18" stroke="black" type="label" halign="center" valign="center" size="9.5" style="math">7</text>
+<text layer="labels" transformations="translations" pos="42 60" stroke="black" type="label" halign="right" valign="center" size="9" style="math">2</text>
+<text layer="labels" transformations="translations" pos="42 92" stroke="black" type="label" halign="right" valign="center" size="9" style="math">4</text>
+<text layer="labels" transformations="translations" pos="42 124" stroke="black" type="label" halign="right" valign="center" size="9" style="math">6</text>
+<text layer="labels" transformations="translations" pos="42 156" stroke="black" type="label" halign="right" valign="center" size="9" style="math">8</text>
+<text layer="labels" transformations="translations" pos="42 73.5" stroke="black" type="label" halign="right" valign="center" size="9.5" style="math">91/32</text>
+<text layer="labels" transformations="translations" pos="307 28" stroke="black" type="label" halign="center" valign="center" size="9.6" style="math">t</text>
+<text layer="labels" transformations="translations" pos="48 174" stroke="black" type="label" halign="center" valign="center" size="9.6" style="math">\Psi_\infty(t)</text>
+<text layer="labels" transformations="translations" pos="70 52" stroke="black" type="label" halign="center" valign="center" size="9.5" style="math">s=2</text>
+<text layer="labels" transformations="translations" pos="174 97" stroke="black" type="label" halign="center" valign="center" size="9.5" style="math">s=3</text>
+<text layer="labels" transformations="translations" pos="248 140" stroke="black" type="label" halign="center" valign="center" size="9.5" style="math">s=4</text>
+<text layer="labels" transformations="translations" pos="130 45" stroke="black" type="label" halign="center" valign="center" size="9.2" style="math">21/16</text>
+<text layer="labels" transformations="translations" pos="250 101" stroke="black" type="label" halign="center" valign="center" size="9.2" style="math">77/16</text>
+</page>
+</ipe>
