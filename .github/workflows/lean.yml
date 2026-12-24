@@ -22,6 +22,8 @@ jobs:
           - project: graham-pebbling
           - project: scholz-conjecture
           - project: reversible-cellular-automata
+            comparator: true
+            proofs: RevCA RevCA.lean Solution.lean
           - project: lander-conjecture
             comparator: true
             proofs: Lander Lander.lean Solution.lean
