@@ -23,9 +23,12 @@ jobs:
           - project: scholz-conjecture
           - project: reversible-cellular-automata
           - project: lander-conjecture
+            comparator: true
+            proofs: Lander Lander.lean Solution.lean
           - project: cfree-universality
           - project: lattice-sphere-packing
             comparator: true
+            proofs: SpherePack Solution.lean
     defaults:
       run:
         working-directory: ${{ matrix.project }}/lean
@@ -42,7 +45,7 @@ jobs:
       - name: Check the proofs for sorry
         if: matrix.comparator
         run: |
-          if grep -rnw sorry SpherePack Solution.lean; then echo "sorry found"; exit 1; fi
+          if grep -rnw sorry ${{ matrix.proofs }}; then echo "sorry found"; exit 1; fi
       - name: Install bubblewrap for lake comparator
         if: matrix.comparator
         run: |

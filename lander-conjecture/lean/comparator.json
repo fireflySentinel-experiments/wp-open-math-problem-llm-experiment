@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Lander.thm_main",
+    "Lander.cor_family",
+    "Lander.lem_sum",
+    "Lander.lem_identities",
+    "Lander.prop_partition",
+    "Lander.lem_planes",
+    "Lander.lem_slopes",
+    "Lander.lem_fibers",
+    "Lander.lem_interchange"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
