@@ -9,8 +9,6 @@ public import Mathlib.Tactic
 
 namespace RevCA
 
-/-! ## General 2D symbolic dynamics: shifts, sliding-block maps, conjugacies, and blocking -/
-
 abbrev Config2 (A : Type*) := (ℤ × ℤ) → A
 
 def shift2 {A : Type*} (v : ℤ × ℤ) (c : Config2 A) : Config2 A :=
@@ -49,7 +47,6 @@ lemma agreeOnBox2_mono {A : Type*} {r₁ r₂ : ℕ} (h : r₁ ≤ r₂) {p : �
     (ha : AgreeOnBox2 r₂ p c₁ c₂) : AgreeOnBox2 r₁ p c₁ c₂ :=
   fun dx dy hdx hdy => ha dx dy (le_trans hdx (by exact_mod_cast h)) (le_trans hdy (by exact_mod_cast h))
 
-/-- A 2D sliding-block map (local and shift-equivariant) from `S₁` to `S₂`. -/
 structure SlidingMap2 {A B : Type*} (S₁ : Set (Config2 A)) (S₂ : Set (Config2 B)) where
   toFun : Config2 A → Config2 B
   mapsTo : ∀ c ∈ S₁, toFun c ∈ S₂
@@ -57,7 +54,6 @@ structure SlidingMap2 {A B : Type*} (S₁ : Set (Config2 A)) (S₂ : Set (Config
   radius : ℕ
   local_eq : ∀ c₁ ∈ S₁, ∀ c₂ ∈ S₁, ∀ p, AgreeOnBox2 radius p c₁ c₂ → toFun c₁ p = toFun c₂ p
 
-/-- A 2D topological conjugacy (invertible sliding-block map with sliding-block inverse). -/
 structure Conj2 {A B : Type*} (S₁ : Set (Config2 A)) (S₂ : Set (Config2 B)) where
   toMap : SlidingMap2 S₁ S₂
   invMap : SlidingMap2 S₂ S₁
@@ -198,8 +194,6 @@ def prodFull (A B : Type*) :
   right_inv _ _ := rfl
 
 end Conj2
-
-/-! ### 2D spatial blocking `X^{[a, b]}` -/
 
 lemma ediv_mul_add_fin {a : ℕ} (ha : 0 < a) (x : ℤ) (i : Fin a) :
     ((a : ℤ) * x + (i : ℤ)) / (a : ℤ) = x := by

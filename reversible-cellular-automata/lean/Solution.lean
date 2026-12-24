@@ -4,50 +4,32 @@ public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Logic.Equiv.Defs
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Pi.Interval
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Data.Int.Interval
 public import RevCA
 
 @[expose] public section
 
-/-!
-# Proof of the statement in `Challenge.lean`
-
-The counterexample is `RevCA.counterexampleCA` over the finite nonempty alphabet `RevCA.AlphaT`
-constructed in `RevCA/CA3D.lean` from the two-dimensional subshifts of finite type `RevCA.ShiftX`
-and `RevCA.ShiftY` (`RevCA/Factors2D.lean`, `RevCA/Quat.lean`, `RevCA/Positivity.lean`).
-This file transports `RevCA.counterexampleCA` from `ℤ × ℤ × ℤ` to `Fin 3 → ℤ`, verifies that it is
-a reversible 3D cellular automaton in the neighbourhood/local-rule sense, and bridges arbitrary
-rectangular groupings and general fundamental-domain block permutations to
-`RevCA.isLocallyReversible_implies_blocked_elem` and
-`RevCA.counterexample_not_locally_reversible_blocked`.
--/
-
 namespace ReversibleCellularAutomata
 
-/-- A 3D cellular automaton on an alphabet `A`: a map on `A^{ℤ³}` given by a finite neighbourhood
-`N ⊂ ℤ³` and a local rule `f : (N → A) → A`. -/
-def IsCellularAutomaton {A : Type*} (F : ((Fin 3 → ℤ) → A) → ((Fin 3 → ℤ) → A)) : Prop :=
-  ∃ (N : Finset (Fin 3 → ℤ)) (f : (N → A) → A),
-    ∀ (c : (Fin 3 → ℤ) → A) (ξ : Fin 3 → ℤ),
-      F c ξ = f (fun ν => c (ξ + ν.1))
+def HasNeighbourhood {A : Type*} (F : ((Fin 3 → ℤ) → A) → ((Fin 3 → ℤ) → A))
+    (N : Finset (Fin 3 → ℤ)) : Prop :=
+  ∃ f : (N → A) → A, ∀ (c : (Fin 3 → ℤ) → A) (ξ : Fin 3 → ℤ), F c ξ = f (fun ν => c (ξ + ν.1))
 
-/-- A 3D cellular automaton is reversible if it has a two-sided inverse that is also a 3D cellular
-automaton. -/
+def IsCellularAutomaton {A : Type*} (F : ((Fin 3 → ℤ) → A) → ((Fin 3 → ℤ) → A)) : Prop :=
+  ∃ N : Finset (Fin 3 → ℤ), HasNeighbourhood F N
+
 def IsReversibleCA {A : Type*} (F : ((Fin 3 → ℤ) → A) → ((Fin 3 → ℤ) → A)) : Prop :=
   IsCellularAutomaton F ∧
   ∃ G : ((Fin 3 → ℤ) → A) → ((Fin 3 → ℤ) → A),
     IsCellularAutomaton G ∧ Function.LeftInverse G F ∧ Function.RightInverse G F
 
-/-- Grouping cells of `ℤ³` into rectangular blocks of size `n 0 × n 1 × n 2`:
-`groupConfig n c ζ ρ = c (i ↦ n i * ζ i + ρ i)`. -/
 def groupConfig {A : Type*} (n : Fin 3 → ℕ) (c : (Fin 3 → ℤ) → A) :
     (Fin 3 → ℤ) → ((∀ i : Fin 3, Fin (n i)) → A) :=
   fun ζ ρ => c (fun i => (n i : ℤ) * ζ i + (ρ i : ℤ))
 
-/-- A block permutation of `B^{ℤ³}`: given positive periods `m : Fin 3 → ℕ`, a finite set
-`D ⊂ ℤ³` whose translates `D + m ⊙ κ` (`κ ∈ ℤ³`) partition `ℤ³`, and a permutation `π` of `B^D`,
-`G` applies `π` independently to every block `D + m ⊙ κ`. -/
 def IsBlockPermutation {B : Type*}
     (G : ((Fin 3 → ℤ) → B) → ((Fin 3 → ℤ) → B)) : Prop :=
   ∃ (m : Fin 3 → ℕ) (_ : ∀ i, 0 < m i) (D : Finset (Fin 3 → ℤ))
@@ -58,18 +40,12 @@ def IsBlockPermutation {B : Type*}
       G c (fun i => (m i : ℤ) * κ i + ρ.1 i) =
         π (fun ρ' => c (fun i => (m i : ℤ) * κ i + ρ'.1 i)) ρ
 
-/-- A partial shift of `B^{ℤ³}`: given a finite track index `ι`, track alphabets `T : ι → Type`,
-a bijection `χ : B ≃ ∀ i, T i`, and shift vectors `v : ι → ℤ³`, `G` shifts each track `i`
-independently by `v i`. -/
 def IsPartialShift {B : Type}
     (G : ((Fin 3 → ℤ) → B) → ((Fin 3 → ℤ) → B)) : Prop :=
   ∃ (ι : Type) (_ : Fintype ι) (T : ι → Type) (χ : B ≃ ∀ i, T i) (v : ι → Fin 3 → ℤ),
     ∀ (c : (Fin 3 → ℤ) → B) (ξ : Fin 3 → ℤ) (i : ι),
       χ (G c ξ) i = χ (c (ξ + v i)) i
 
-/-- A map `F` on `A^{ℤ³}` is locally reversible if, after grouping cells into rectangular blocks
-of some size `n 0 × n 1 × n 2` (`n i ≥ 1`), the grouped map `F^{[n]}` is a finite composition of
-block permutations and partial shifts. -/
 def IsLocallyReversible {A : Type}
     (F : ((Fin 3 → ℤ) → A) → ((Fin 3 → ℤ) → A)) : Prop :=
   ∃ (n : Fin 3 → ℕ) (_ : ∀ i, 0 < n i)
@@ -77,8 +53,6 @@ def IsLocallyReversible {A : Type}
                 ((Fin 3 → ℤ) → (∀ i : Fin 3, Fin (n i)) → A))),
     (∀ G ∈ Gs, IsBlockPermutation G ∨ IsPartialShift G) ∧
     ∀ c, groupConfig n (F c) = Gs.foldr (fun G acc => G ∘ acc) id (groupConfig n c)
-
-/-! ### Bridge between `Fin 3 → ℤ` and `ℤ × ℤ × ℤ` -/
 
 private def e3 : (Fin 3 → ℤ) ≃ (ℤ × ℤ × ℤ) where
   toFun ξ := (ξ 0, ξ 1, ξ 2)
@@ -116,47 +90,52 @@ private def conjToProd3 {A : Type*} (G : ((Fin 3 → ℤ) → A) → ((Fin 3 →
     RevCA.Config3 A → RevCA.Config3 A :=
   fun c => cfgEquiv (G (cfgEquiv.symm c))
 
-private lemma ca3_to_isCellularAutomaton {A : Type*} [Nonempty A] (F : RevCA.CA3 A) :
-    IsCellularAutomaton (conjToFin3 F.toFun) := by
+private lemma ca3_hasNeighbourhood {A : Type*} [Nonempty A] (F : RevCA.CA3 A)
+    (N : Finset (Fin 3 → ℤ))
+    (hN : ∀ w₁ w₂ : RevCA.Config3 A, (∀ ν ∈ N, w₁ (e3 ν) = w₂ (e3 ν)) →
+      F.toFun w₁ (0, 0, 0) = F.toFun w₂ (0, 0, 0)) :
+    HasNeighbourhood (conjToFin3 F.toFun) N := by
   classical
   obtain ⟨a₀⟩ := ‹Nonempty A›
-  let rxy : ℤ := F.xyRadius
-  let rz : ℤ := F.zRadius
-  let box : Finset (ℤ × ℤ × ℤ) :=
-    Finset.Icc (-rxy) rxy ×ˢ (Finset.Icc (-rxy) rxy ×ˢ Finset.Icc (-rz) rz)
-  let N : Finset (Fin 3 → ℤ) := box.map e3.symm.toEmbedding
   let f : (N → A) → A := fun u =>
     F.toFun (fun p => if h : e3.symm p ∈ N then u ⟨e3.symm p, h⟩ else a₀) (0, 0, 0)
-  refine ⟨N, f, fun c ξ => ?_⟩
+  refine ⟨f, fun c ξ => ?_⟩
   change F.toFun (cfgEquiv c) (e3 ξ) = f (fun ν => c (ξ + ν.1))
   have hsh : F.toFun (cfgEquiv c) (e3 ξ) =
       F.toFun (RevCA.shift3 (e3 ξ) (cfgEquiv c)) (0, 0, 0) := by
     have := congr_fun (F.shift_eq (e3 ξ) (cfgEquiv c)) (0, 0, 0)
     simpa [RevCA.shift3_apply] using this.symm
   rw [hsh]
-  apply F.local_eq
-  intro dx dy dz hdx hdy hdz
-  have hmem : e3.symm (0 + dx, 0 + dy, 0 + dz) ∈ N := by
-    simp only [N, box, Finset.mem_map, Equiv.coe_toEmbedding, Finset.mem_product, Finset.mem_Icc]
-    refine ⟨(dx, dy, dz), ?_, by simp⟩
-    exact ⟨abs_le.mp hdx, abs_le.mp hdy, abs_le.mp hdz⟩
-  dsimp only [f]
-  rw [dite_eq_left_of_eq_true (eq_true hmem)]
-  simp only [RevCA.shift3_apply, cfgEquiv, Equiv.coe_fn_mk, zero_add]
+  refine hN _ _ fun ν hν => ?_
+  have hmem : e3.symm (e3 ν) ∈ N := by simpa using hν
+  rw [dite_eq_left hmem]
+  simp only [RevCA.shift3_apply, cfgEquiv, Equiv.coe_fn_mk]
   congr 1
   apply e3.injective
   simp [e3_add, add_comm]
 
-private lemma revCA3_to_isReversibleCA {A : Type*} [Nonempty A] (F : RevCA.RevCA3 A) :
-    IsReversibleCA (conjToFin3 F.toCA.toFun) := by
-  refine ⟨ca3_to_isCellularAutomaton F.toCA, conjToFin3 F.invCA.toFun,
-    ca3_to_isCellularAutomaton F.invCA, ?_, ?_⟩
-  · intro c
-    simp only [conjToFin3, Equiv.apply_symm_apply, F.left_inv, Equiv.symm_apply_apply]
-  · intro c
-    simp only [conjToFin3, Equiv.apply_symm_apply, F.right_inv, Equiv.symm_apply_apply]
+private lemma mem_box {a b c d e f i j k : ℤ} (h1 : a ≤ i) (h2 : i ≤ d) (h3 : b ≤ j) (h4 : j ≤ e)
+    (h5 : c ≤ k) (h6 : k ≤ f) : e3.symm (i, j, k) ∈ Finset.Icc ![a, b, c] ![d, e, f] := by
+  rw [Finset.mem_Icc]
+  constructor <;> intro n <;> fin_cases n <;> assumption
 
-/-! ### Bridging general block permutations and partial shifts to `RevCA` -/
+private lemma counterexample_hasNeighbourhood :
+    HasNeighbourhood (conjToFin3 RevCA.counterexampleCA.toCA.toFun)
+      (Finset.Icc ![-1, -2, 0] ![2, 3, 1]) := by
+  refine ca3_hasNeighbourhood _ _ fun w₁ w₂ h =>
+    RevCA.counterexampleCA_window w₁ w₂ 0 0 0 fun i j k h1 h2 h3 h4 h5 h6 => ?_
+  have hmem : e3.symm (i, j, k) ∈ Finset.Icc ![-1, -2, 0] ![2, 3, 1] :=
+    mem_box (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+  simpa using h _ hmem
+
+private lemma counterexample_inv_hasNeighbourhood :
+    HasNeighbourhood (conjToFin3 RevCA.counterexampleCA.invCA.toFun)
+      (Finset.Icc ![-1, -2, -1] ![2, 3, 0]) := by
+  refine ca3_hasNeighbourhood _ _ fun w₁ w₂ h =>
+    RevCA.counterexampleCA_inv_window w₁ w₂ 0 0 0 fun i j k h1 h2 h3 h4 h5 h6 => ?_
+  have hmem : e3.symm (i, j, k) ∈ Finset.Icc ![-1, -2, -1] ![2, 3, 0] :=
+    mem_box (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+  simpa using h _ hmem
 
 private lemma blockPerm_to_periodicBlockPerm {B : Type}
     {G : ((Fin 3 → ℤ) → B) → ((Fin 3 → ℤ) → B)} (hG : IsBlockPermutation G) :
@@ -397,8 +376,6 @@ private lemma partialShift_to_revCAPartialShift {B : Type} [Fintype B] [Nonempty
   rw [hGeq (fun ξ => c (e3 ξ)) (e3.symm (x, y, z)) i, Equiv.apply_symm_apply]
   rfl
 
-/-! ### Conjugation by a cellwise alphabet equivalence and nested blocking -/
-
 private def mapCfg {A B : Type*} (e : A ≃ B) : RevCA.Config3 A ≃ RevCA.Config3 B where
   toFun c p := e (c p)
   invFun c p := e.symm (c p)
@@ -510,8 +487,6 @@ private lemma nested_block3_eq {A : Type*} (n₀ n₁ n₂ m₀ m₁ m₂ : ℕ)
     push_cast; linarith
   rw [h1 x i, h1 y j, h1 z k]
 
-/-! ### Main theorem -/
-
 private lemma not_locallyReversible_of_not_blocked {A : Type} [Fintype A] [Nonempty A]
     (F : RevCA.RevCA3 A)
     (hnot : ∀ (a b c₀ : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c₀),
@@ -605,13 +580,242 @@ private lemma not_locallyReversible_of_not_blocked {A : Type} [Fintype A] [Nonem
     (Nat.mul_pos hn₀ hm₀) (Nat.mul_pos hn₁ hm₁) (Nat.mul_pos hn₂ hm₂) hElem'
 
 theorem exists_non_locally_reversible_3d_ca :
-    ∃ (A : Type) (_ : Fintype A) (_ : Nonempty A)
-      (F : ((Fin 3 → ℤ) → A) → ((Fin 3 → ℤ) → A)),
-      IsReversibleCA F ∧ ¬ IsLocallyReversible F :=
-  ⟨RevCA.AlphaT, inferInstance, inferInstance,
+    ∃ (T : Type) (_ : Fintype T) (_ : Nonempty T)
+      (F Finv : ((Fin 3 → ℤ) → T) → ((Fin 3 → ℤ) → T)),
+      IsReversibleCA F ∧ Function.LeftInverse Finv F ∧ Function.RightInverse Finv F ∧
+      ¬ IsLocallyReversible F ∧
+      HasNeighbourhood F (Finset.Icc ![-1, -2, 0] ![2, 3, 1]) ∧
+      HasNeighbourhood Finv (Finset.Icc ![-1, -2, -1] ![2, 3, 0]) := by
+  have hl : Function.LeftInverse (conjToFin3 RevCA.counterexampleCA.invCA.toFun)
+      (conjToFin3 RevCA.counterexampleCA.toCA.toFun) := fun c => by
+    simp only [conjToFin3, Equiv.apply_symm_apply, RevCA.counterexampleCA.left_inv,
+      Equiv.symm_apply_apply]
+  have hr : Function.RightInverse (conjToFin3 RevCA.counterexampleCA.invCA.toFun)
+      (conjToFin3 RevCA.counterexampleCA.toCA.toFun) := fun c => by
+    simp only [conjToFin3, Equiv.apply_symm_apply, RevCA.counterexampleCA.right_inv,
+      Equiv.symm_apply_apply]
+  exact ⟨RevCA.AlphaT, inferInstance, inferInstance,
     conjToFin3 RevCA.counterexampleCA.toCA.toFun,
-    revCA3_to_isReversibleCA RevCA.counterexampleCA,
+    conjToFin3 RevCA.counterexampleCA.invCA.toFun,
+    ⟨⟨_, counterexample_hasNeighbourhood⟩, _,
+      ⟨_, counterexample_inv_hasNeighbourhood⟩, hl, hr⟩,
+    hl, hr,
     not_locallyReversible_of_not_blocked RevCA.counterexampleCA
-      RevCA.counterexample_not_locally_reversible_blocked⟩
+      RevCA.counterexample_not_locally_reversible_blocked,
+    counterexample_hasNeighbourhood, counterexample_inv_hasNeighbourhood⟩
+
+def translatePlane {A : Type*} (v : ℤ × ℤ) (c : ℤ × ℤ → A) : ℤ × ℤ → A :=
+  fun p => c (p + v)
+
+def IsShiftOfFiniteType {A : Type*} (X : Set (ℤ × ℤ → A)) : Prop :=
+  ∃ (W : Finset (ℤ × ℤ)) (P : Set (W → A)),
+    X = {c | ∀ v : ℤ × ℤ, (fun w : W => c (v + w.1)) ∉ P}
+
+def IsLocalMap {A B : Type*} {X : Set (ℤ × ℤ → A)} (φ : X → ℤ × ℤ → B) : Prop :=
+  ∃ (N : Finset (ℤ × ℤ)) (f : (N → A) → B),
+    ∀ (x : X) (p : ℤ × ℤ), φ x p = f (fun ν => x.1 (p + ν.1))
+
+def IsConjugate {A B : Type*} (X : Set (ℤ × ℤ → A)) (Y : Set (ℤ × ℤ → B)) : Prop :=
+  ∃ e : X ≃ Y, IsLocalMap (fun x => (e x).1) ∧ IsLocalMap (fun y => (e.symm y).1)
+
+def productShift {A B : Type*} (X : Set (ℤ × ℤ → A)) (Y : Set (ℤ × ℤ → B)) :
+    Set (ℤ × ℤ → A × B) :=
+  {c | (fun p => (c p).1) ∈ X ∧ (fun p => (c p).2) ∈ Y}
+
+def groupPlane {A : Type*} (a b : ℕ) (c : ℤ × ℤ → A) : ℤ × ℤ → Fin a × Fin b → A :=
+  fun u v => c ((a : ℤ) * u.1 + (v.1 : ℤ), (b : ℤ) * u.2 + (v.2 : ℤ))
+
+def torusPoints {A : Type*} (X : Set (ℤ × ℤ → A)) (m n : ℕ) : Set (ℤ × ℤ → A) :=
+  {c | c ∈ X ∧ translatePlane ((m : ℤ), 0) c = c ∧ translatePlane (0, (n : ℤ)) c = c}
+
+open RevCA
+
+lemma isLocalMap_of_slidingMap {A B : Type*} [Nonempty B] {S : Set (Config2 A)}
+    {T : Set (Config2 B)} (f : SlidingMap2 S T) (hS : ShiftInv2 S) :
+    IsLocalMap (fun x : S => f.toFun x.1) := by
+  classical
+  let N : Finset (ℤ × ℤ) :=
+    Finset.Icc (-(f.radius : ℤ)) f.radius ×ˢ Finset.Icc (-(f.radius : ℤ)) f.radius
+  refine ⟨N, fun w => if h : ∃ c ∈ S, ∀ ν : N, c ν.1 = w ν then f.toFun h.choose (0, 0)
+    else Classical.arbitrary B, fun x p => ?_⟩
+  have hy : shift2 p x.1 ∈ S := hS p x.1 x.2
+  have hw : ∃ c ∈ S, ∀ ν : N, c ν.1 = x.1 (p + ν.1) :=
+    ⟨shift2 p x.1, hy, fun ν => by rw [add_comm p]; rfl⟩
+  dsimp only
+  rw [dite_eq_left hw]
+  have h1 : f.toFun (shift2 p x.1) (0, 0) = f.toFun x.1 p := by
+    rw [f.shift_eq p x.1 x.2]
+    simp
+  rw [← h1]
+  refine f.local_eq _ hy _ hw.choose_spec.1 (0, 0) fun dx dy hdx hdy => ?_
+  have hmem : (dx, dy) ∈ N :=
+    Finset.mem_product.mpr
+      ⟨Finset.mem_Icc.mpr (abs_le.mp hdx), Finset.mem_Icc.mpr (abs_le.mp hdy)⟩
+  have h2 := hw.choose_spec.2 ⟨(dx, dy), hmem⟩
+  simp only [zero_add]
+  rw [h2, add_comm p]
+  rfl
+
+lemma isConjugate_of_conj2 {A B : Type*} [Nonempty A] [Nonempty B] {S : Set (Config2 A)}
+    {T : Set (Config2 B)} (e : Conj2 S T) (hS : ShiftInv2 S) (hT : ShiftInv2 T) :
+    IsConjugate S T :=
+  ⟨{ toFun := fun x => ⟨e.toMap.toFun x.1, e.toMap.mapsTo _ x.2⟩
+     invFun := fun y => ⟨e.invMap.toFun y.1, e.invMap.mapsTo _ y.2⟩
+     left_inv := fun x => Subtype.ext (e.left_inv _ x.2)
+     right_inv := fun y => Subtype.ext (e.right_inv _ y.2) },
+    isLocalMap_of_slidingMap e.toMap hS, isLocalMap_of_slidingMap e.invMap hT⟩
+
+lemma exists_slidingMap {A B : Type*} {S : Set (Config2 A)} {T : Set (Config2 B)}
+    (φ : S → T) (h : IsLocalMap (fun x => (φ x).1)) :
+    ∃ g : SlidingMap2 S T, ∀ x : S, g.toFun x.1 = (φ x).1 := by
+  obtain ⟨N, f, hf⟩ := h
+  have hφ : ∀ x : S, (fun p => f (fun ν : N => x.1 (p + ν.1))) = (φ x).1 :=
+    fun x => funext fun p => (hf x p).symm
+  refine ⟨{ toFun := fun c p => f (fun ν : N => c (p + ν.1))
+            mapsTo := fun c hc => by
+              rw [hφ ⟨c, hc⟩]
+              exact (φ ⟨c, hc⟩).2
+            shift_eq := fun v c _ => by
+              funext p
+              exact congrArg f (funext fun ν => congrArg c (add_right_comm p ν.1 v))
+            radius := N.sup fun ν => max ν.1.natAbs ν.2.natAbs
+            local_eq := fun c₁ _ c₂ _ p hag => by
+              refine congrArg f (funext fun ν => ?_)
+              have hν : max ν.1.1.natAbs ν.1.2.natAbs ≤
+                  N.sup fun ν => max ν.1.natAbs ν.2.natAbs :=
+                Finset.le_sup (f := fun ν : ℤ × ℤ => max ν.1.natAbs ν.2.natAbs) ν.2
+              refine hag ν.1.1 ν.1.2 ?_ ?_
+              · rw [Int.abs_eq_natAbs]
+                exact_mod_cast le_trans (le_max_left _ _) hν
+              · rw [Int.abs_eq_natAbs]
+                exact_mod_cast le_trans (le_max_right _ _) hν }, hφ⟩
+
+lemma nonempty_conj2_of_isConjugate {A B : Type*} {S : Set (Config2 A)} {T : Set (Config2 B)}
+    (h : IsConjugate S T) : Nonempty (Conj2 S T) := by
+  obtain ⟨e, h1, h2⟩ := h
+  obtain ⟨g, hg⟩ := exists_slidingMap e h1
+  obtain ⟨g', hg'⟩ := exists_slidingMap e.symm h2
+  refine ⟨⟨g, g', fun c hc => ?_, fun c hc => ?_⟩⟩
+  · rw [hg ⟨c, hc⟩, hg' (e ⟨c, hc⟩), e.symm_apply_apply]
+  · rw [hg' ⟨c, hc⟩, hg (e.symm ⟨c, hc⟩), e.apply_symm_apply]
+
+lemma shiftInv2_blockShift {A : Type*} (a b : ℕ) (ha : 0 < a) (hb : 0 < b)
+    {S : Set (Config2 A)} (hS : ShiftInv2 S) : ShiftInv2 (BlockShift2 a b ha hb S) := by
+  intro v C hC
+  change (block2 a b ha hb).symm (shift2 v C) ∈ S
+  rw [block2_symm_shift]
+  exact hS _ _ hC
+
+lemma groupPlane_image {A : Type*} (a b : ℕ) (ha : 0 < a) (hb : 0 < b)
+    (S : Set (Config2 A)) : groupPlane a b '' S = BlockShift2 a b ha hb S := by
+  ext C
+  constructor
+  · rintro ⟨c, hc, rfl⟩
+    change (block2 a b ha hb).symm (block2 a b ha hb c) ∈ S
+    rwa [Equiv.symm_apply_apply]
+  · intro hC
+    exact ⟨(block2 a b ha hb).symm C, hC, (block2 a b ha hb).apply_symm_apply C⟩
+
+def torusFixCongr {A B : Type*} {S : Set (Config2 A)} {T : Set (Config2 B)} (e : Conj2 S T)
+    (m n : ℕ) : torusFix S m n ≃ torusFix T m n where
+  toFun c := ⟨e.toMap.toFun c.1, e.toMap.mapsTo _ c.2.1,
+    by rw [← e.toMap.shift_eq _ _ c.2.1, c.2.2.1],
+    by rw [← e.toMap.shift_eq _ _ c.2.1, c.2.2.2]⟩
+  invFun c := ⟨e.invMap.toFun c.1, e.invMap.mapsTo _ c.2.1,
+    by rw [← e.invMap.shift_eq _ _ c.2.1, c.2.2.1],
+    by rw [← e.invMap.shift_eq _ _ c.2.1, c.2.2.2]⟩
+  left_inv c := Subtype.ext (e.left_inv _ c.2.1)
+  right_inv c := Subtype.ext (e.right_inv _ c.2.1)
+
+def torusFixProd {A B : Type*} (S : Set (Config2 A)) (T : Set (Config2 B)) (m n : ℕ) :
+    torusFix (ProdShift2 S T) m n ≃ torusFix S m n × torusFix T m n where
+  toFun c :=
+    (⟨fun p => (c.1 p).1, c.2.1.1,
+      funext fun p => congrArg Prod.fst (congrFun c.2.2.1 p),
+      funext fun p => congrArg Prod.fst (congrFun c.2.2.2 p)⟩,
+     ⟨fun p => (c.1 p).2, c.2.1.2,
+      funext fun p => congrArg Prod.snd (congrFun c.2.2.1 p),
+      funext fun p => congrArg Prod.snd (congrFun c.2.2.2 p)⟩)
+  invFun d :=
+    ⟨fun p => (d.1.1 p, d.2.1 p), ⟨d.1.2.1, d.2.2.1⟩,
+      funext fun p => Prod.ext (congrFun d.1.2.2.1 p) (congrFun d.2.2.2.1 p),
+      funext fun p => Prod.ext (congrFun d.1.2.2.2 p) (congrFun d.2.2.2.2 p)⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+def torusFixFull (T : Type*) : torusFix (FullShift2 T) 1 1 ≃ T where
+  toFun c := c.1 (0, 0)
+  invFun t := ⟨fun _ => t, trivial, rfl, rfl⟩
+  left_inv c := by
+    refine Subtype.ext (funext fun q => ?_)
+    obtain ⟨x, y⟩ := q
+    have h := torusFix_reduce c.2 one_pos one_pos x y
+    rw [Fin.val_eq_zero, Fin.val_eq_zero] at h
+    exact h.symm
+  right_inv _ := rfl
+
+lemma card_alphaT : Fintype.card AlphaT = lambdaVal ^ 2 := by
+  have h : Nat.card AlphaT = lambdaVal ^ 2 := by
+    rw [← Nat.card_congr (torusFixFull AlphaT), ← Nat.card_congr (torusFixCongr PhiConj 1 1),
+      Nat.card_congr (torusFixProd ShiftX ShiftY 1 1), Nat.card_prod, Nat.card_coe_set_eq,
+      Nat.card_coe_set_eq, ncard_torusFix_X one_pos one_pos, ncard_torusFix_Y one_pos one_pos,
+      sq, mul_one, pow_one]
+  rwa [Nat.card_eq_fintype_card] at h
+
+lemma isShiftOfFiniteType_shiftX : IsShiftOfFiniteType ShiftX := by
+  let W : Finset (ℤ × ℤ) := {(0, 0), (1, 0), (0, 1)}
+  have h00 : ((0, 0) : ℤ × ℤ) ∈ W := by simp [W]
+  have h10 : ((1, 0) : ℤ × ℤ) ∈ W := by simp [W]
+  have h01 : ((0, 1) : ℤ × ℤ) ∈ W := by simp [W]
+  refine ⟨W, {w | ¬ (w ⟨_, h00⟩).2.2.val <
+    MMat (w ⟨_, h00⟩).1 (w ⟨_, h10⟩).1 (w ⟨_, h00⟩).2.1 (w ⟨_, h01⟩).2.1}, ?_⟩
+  ext c
+  have key : ∀ v : ℤ × ℤ, v + (0, 0) = (v.1, v.2) ∧ v + (1, 0) = (v.1 + 1, v.2) ∧
+      v + (0, 1) = (v.1, v.2 + 1) := fun v =>
+    ⟨Prod.ext (add_zero _) (add_zero _), Prod.ext rfl (add_zero _),
+      Prod.ext (add_zero _) rfl⟩
+  simp only [ShiftX, Set.mem_ofPred_eq, not_not, key]
+  exact ⟨fun h v => h v.1 v.2, fun h x y => h (x, y)⟩
+
+lemma isShiftOfFiniteType_shiftY : IsShiftOfFiniteType ShiftY := by
+  let W : Finset (ℤ × ℤ) := {(0, 0), (1, 0), (0, 1)}
+  have h00 : ((0, 0) : ℤ × ℤ) ∈ W := by simp [W]
+  have h10 : ((1, 0) : ℤ × ℤ) ∈ W := by simp [W]
+  have h01 : ((0, 1) : ℤ × ℤ) ∈ W := by simp [W]
+  refine ⟨W, {w | ¬ (w ⟨_, h00⟩).2.2.val <
+    MMat (w ⟨_, h10⟩).1 (w ⟨_, h00⟩).1 (w ⟨_, h00⟩).2.1 (w ⟨_, h01⟩).2.1}, ?_⟩
+  ext c
+  have key : ∀ v : ℤ × ℤ, v + (0, 0) = (v.1, v.2) ∧ v + (1, 0) = (v.1 + 1, v.2) ∧
+      v + (0, 1) = (v.1, v.2 + 1) := fun v =>
+    ⟨Prod.ext (add_zero _) (add_zero _), Prod.ext rfl (add_zero _),
+      Prod.ext (add_zero _) rfl⟩
+  simp only [ShiftY, Set.mem_ofPred_eq, not_not, key]
+  exact ⟨fun h v => h v.1 v.2, fun h x y => h (x, y)⟩
+
+theorem exists_planar_factors_of_full_shift :
+    ∃ (A B : Type) (_ : Fintype A) (_ : Nonempty A) (_ : Fintype B) (_ : Nonempty B)
+      (X : Set (ℤ × ℤ → A)) (Y : Set (ℤ × ℤ → B)) (lam : ℕ),
+      IsShiftOfFiniteType X ∧ IsShiftOfFiniteType Y ∧ 1 < lam ∧
+      IsConjugate (productShift X Y) (Set.univ : Set (ℤ × ℤ → Fin (lam ^ 2))) ∧
+      (∀ m n : ℕ, 1 ≤ m → 1 ≤ n →
+        (torusPoints X m n).ncard = lam ^ (m * n) ∧
+        (torusPoints Y m n).ncard = lam ^ (m * n)) ∧
+      ∀ a b : ℕ, 1 ≤ a → 1 ≤ b →
+        ∀ (C : Type) [Fintype C] [Nonempty C] (D : Type) [Fintype D] [Nonempty D],
+          ¬ IsConjugate (productShift (groupPlane a b '' X) (Set.univ : Set (ℤ × ℤ → C)))
+              (Set.univ : Set (ℤ × ℤ → D)) := by
+  have : Nonempty SymX := ⟨defaultSymX⟩
+  have : Nonempty (Fin (lambdaVal ^ 2)) := ⟨⟨0, pow_pos lambdaVal_pos 2⟩⟩
+  refine ⟨SymX, SymX, inferInstance, inferInstance, inferInstance, inferInstance, ShiftX,
+    ShiftY, lambdaVal, isShiftOfFiniteType_shiftX, isShiftOfFiniteType_shiftY,
+    one_lt_lambdaVal, ?_, fun m n hm hn => ⟨ncard_torusFix_X hm hn, ncard_torusFix_Y hm hn⟩,
+    ?_⟩
+  · exact isConjugate_of_conj2
+      (PhiConj.trans (Conj2.ofEquiv (Fintype.equivFinOfCardEq card_alphaT)))
+      (shiftInv2_prod shiftInv2_X shiftInv2_Y) (shiftInv2_full _)
+  · intro a b ha hb C _ _ D _ _ h
+    rw [groupPlane_image a b ha hb] at h
+    obtain ⟨Ψ⟩ := nonempty_conj2_of_isConjugate h
+    exact no_conj_fullShift a b ha hb C D Ψ
 
 end ReversibleCellularAutomata

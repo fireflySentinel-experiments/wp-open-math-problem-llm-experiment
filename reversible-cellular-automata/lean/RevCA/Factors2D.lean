@@ -8,8 +8,6 @@ public import RevCA.Shifts2D
 namespace RevCA
 open Quat
 
-/-! ## Section 3: The 2D subshifts `X`, `Y` and explicit conjugacy `Φ : X × Y ≃ ℱ_T` -/
-
 lemma exists_MMax :
     ∃ M : ℕ, 0 < M ∧ ∀ s t p q : Fin 4, MMat s t p q ≤ M := by
   let S : Finset ℕ := Finset.univ.image (fun x : Fin 4 × Fin 4 × Fin 4 × Fin 4 =>
@@ -27,7 +25,6 @@ lemma MMax_pos : 0 < MMax := exists_MMax.choose_spec.1
 lemma MMat_le_MMax (s t p q : Fin 4) : MMat s t p q ≤ MMax :=
   exists_MMax.choose_spec.2 s t p q
 
-/-- Safe projection `ℕ → Fin n` using a fallback `0` when out of bounds. -/
 def mkFin (k n : ℕ) (hn : 0 < n) : Fin n :=
   if h : k < n then ⟨k, h⟩ else ⟨0, hn⟩
 
@@ -37,18 +34,14 @@ lemma mkFin_of_lt {k n : ℕ} {hn : 0 < n} (h : k < n) : mkFin k n hn = ⟨k, h�
 lemma mkFin_val_self {n : ℕ} (x : Fin n) (hn : 0 < n) : mkFin x.val n hn = x := by
   rw [mkFin_of_lt x.isLt]
 
-/-- Symbol alphabet of `X` and `Y`: `(label, state, parallel edge index)`. -/
 abbrev SymX := Fin 4 × Fin 4 × Fin MMax
 
-/-- Default symbol `(0, 0, 0)` used in exterior boundary conditions. -/
 noncomputable def defaultSymX : SymX := (0, 0, ⟨0, MMax_pos⟩)
 
-/-- The 2D subshift of finite type `X`. -/
 def ShiftX : Set (Config2 SymX) :=
   { c | ∀ x y : ℤ,
       (c (x, y)).2.2.val < MMat (c (x, y)).1 (c (x + 1, y)).1 (c (x, y)).2.1 (c (x, y + 1)).2.1 }
 
-/-- The 2D subshift of finite type `Y` (horizontal reflection of `X`). -/
 def ShiftY : Set (Config2 SymX) :=
   { c | ∀ x y : ℤ,
       (c (x, y)).2.2.val < MMat (c (x + 1, y)).1 (c (x, y)).1 (c (x, y)).2.1 (c (x, y + 1)).2.1 }
@@ -73,13 +66,10 @@ lemma const_defaultSymX_mem_X : (fun _ : ℤ × ℤ => defaultSymX) ∈ ShiftX :
 lemma const_defaultSymX_mem_Y : (fun _ : ℤ × ℤ => defaultSymX) ∈ ShiftY := by
   intro x y; simpa [defaultSymX] using MMat_pos 0 0 0 0
 
-/-- Full-shift alphabet `T = {(p, l, t) : p ∈ Fin 4 × Fin 4, l < o_p, t < r_p}`. -/
 abbrev AlphaT := Σ p : Fin 4 × Fin 4, Fin (outDeg p) × Fin (inDeg p)
 
 noncomputable instance : Nonempty AlphaT :=
   ⟨⟨(0, 0), ⟨0, outDeg_pos (0, 0)⟩, ⟨0, inDeg_pos (0, 0)⟩⟩⟩
-
-/-! ### Abstract four-stage conjugacy builder (prevents unfolding concrete matrices) -/
 
 section AbstractConjugacy
 
@@ -577,9 +567,225 @@ def buildPhiConj :
     (aConj2 N U V hNpos hUpos hVpos e2)).trans
       ((aConj3 N o rDeg hNpos hoPos hrPos e3).trans (aConj4 o rDeg hoPos hrPos))
 
-end AbstractConjugacy
+lemma aStage2FwdLocal_congr (c00 c10 c10' c0m : ACell1) (hs : c10.s = c10'.s) (hu : c10.u = c10'.u) :
+    aStage2FwdLocal N U V hUpos hVpos e2 c00 c10 c0m =
+      aStage2FwdLocal N U V hUpos hVpos e2 c00 c10' c0m := by
+  obtain ⟨s, u, _, _, _, _⟩ := c10
+  obtain ⟨s', u', _, _, _, _⟩ := c10'
+  obtain rfl : s = s' := hs
+  obtain rfl : u = u' := hu
+  rfl
 
-/-! ### Instantiation on the concrete positive integer matrices of Section 2 -/
+lemma aStage3FwdLocal_congr (c00 cm0 c0m c0m' cmm cmm' : ACell2) (h1 : c0m.q = c0m'.q)
+    (h2 : cmm.q = cmm'.q) :
+    aStage3FwdLocal N o rDeg hNpos e3 c00 cm0 c0m cmm =
+      aStage3FwdLocal N o rDeg hNpos e3 c00 cm0 c0m' cmm' := by
+  obtain ⟨_, _, q1, _, _⟩ := c0m
+  obtain ⟨_, _, q1', _, _⟩ := c0m'
+  obtain ⟨_, _, q2, _, _⟩ := cmm
+  obtain ⟨_, _, q2', _, _⟩ := cmm'
+  obtain rfl : q1 = q1' := h1
+  obtain rfl : q2 = q2' := h2
+  rfl
+
+lemma aStage3InvLocal_congr_s_u (c00 c0m c0m' c10 c10' c1m c1m' : ACell3) (h : c0m.P = c0m'.P) :
+    (aStage3InvLocal N o rDeg hoPos hrPos e3 c00 c0m c10 c1m).s =
+        (aStage3InvLocal N o rDeg hoPos hrPos e3 c00 c0m' c10' c1m').s ∧
+      (aStage3InvLocal N o rDeg hoPos hrPos e3 c00 c0m c10 c1m).u =
+        (aStage3InvLocal N o rDeg hoPos hrPos e3 c00 c0m' c10' c1m').u := by
+  obtain ⟨P, _, _⟩ := c0m
+  obtain ⟨P', _, _⟩ := c0m'
+  obtain rfl : P = P' := h
+  exact ⟨rfl, rfl⟩
+
+lemma aStage3InvLocal_congr (c00 c0m c0m' c10 c1m c1m' : ACell3) (h1 : c0m.P = c0m'.P)
+    (h2 : c1m.P = c1m'.P) :
+    aStage3InvLocal N o rDeg hoPos hrPos e3 c00 c0m c10 c1m =
+      aStage3InvLocal N o rDeg hoPos hrPos e3 c00 c0m' c10 c1m' := by
+  obtain ⟨P1, _, _⟩ := c0m
+  obtain ⟨P1', _, _⟩ := c0m'
+  obtain ⟨P2, _, _⟩ := c1m
+  obtain ⟨P2', _, _⟩ := c1m'
+  obtain rfl : P1 = P1' := h1
+  obtain rfl : P2 = P2' := h2
+  rfl
+
+lemma aStage2InvLocal_congr (c00 c10 c10' c0m c0m' c01 c11 c11' : ACell2)
+    (hs : c10.s = c10'.s) (hu : c10.u = c10'.u) (hq : c0m.q = c0m'.q)
+    (hs' : c11.s = c11'.s) (hu' : c11.u = c11'.u) :
+    aStage2InvLocal N U V hNpos e2 c00 c10 c0m c01 c11 =
+      aStage2InvLocal N U V hNpos e2 c00 c10' c0m' c01 c11' := by
+  obtain ⟨s1, u1, _, _, _⟩ := c10
+  obtain ⟨s1', u1', _, _, _⟩ := c10'
+  obtain ⟨_, _, q, _, _⟩ := c0m
+  obtain ⟨_, _, q', _, _⟩ := c0m'
+  obtain ⟨s2, u2, _, _, _⟩ := c11
+  obtain ⟨s2', u2', _, _, _⟩ := c11'
+  obtain rfl : s1 = s1' := hs
+  obtain rfl : u1 = u1' := hu
+  obtain rfl : q = q' := hq
+  obtain rfl : s2 = s2' := hs'
+  obtain rfl : u2 = u2' := hu'
+  rfl
+
+lemma aStage2InvLocal_congr_p (c00 c10 c10' c0m c01 c01' c11 c11' : ACell2)
+    (hs : c10.s = c10'.s) (hu : c10.u = c10'.u) :
+    (aStage2InvLocal N U V hNpos e2 c00 c10 c0m c01 c11).p =
+      (aStage2InvLocal N U V hNpos e2 c00 c10' c0m c01' c11').p := by
+  obtain ⟨s1, u1, _, _, _⟩ := c10
+  obtain ⟨s1', u1', _, _, _⟩ := c10'
+  obtain rfl : s1 = s1' := hs
+  obtain rfl : u1 = u1' := hu
+  rfl
+
+lemma aStage1InvLocal_congr (c00 c10 c10' c01 c01' : ACell1) (hs : c10.s = c10'.s)
+    (hu : c10.u = c10'.u) (hp : c01.p = c01'.p) :
+    aStage1InvLocal M U V BMax hMle hUpos hVpos e1 c00 c10 c01 =
+      aStage1InvLocal M U V BMax hMle hUpos hVpos e1 c00 c10' c01' := by
+  obtain ⟨s1, u1, _, _, _, _⟩ := c10
+  obtain ⟨s1', u1', _, _, _, _⟩ := c10'
+  obtain ⟨_, _, p, _, _, _⟩ := c01
+  obtain ⟨_, _, p', _, _, _⟩ := c01'
+  obtain rfl : s1 = s1' := hs
+  obtain rfl : u1 = u1' := hu
+  obtain rfl : p = p' := hp
+  rfl
+
+lemma buildPhiConj_toMap_window (c₁ c₂ : Config2 ((Fin 4 × Fin 4 × Fin BMax) × (Fin 4 × Fin 4 × Fin BMax)))
+    (x y : ℤ)
+    (h : ∀ i j : ℤ, x - 1 ≤ i → i ≤ x + 1 → y - 1 ≤ j → j ≤ y + 2 → c₁ (i, j) = c₂ (i, j)) :
+    (buildPhiConj M N U V o rDeg BMax hMpos hMle hNpos hUpos hVpos hoPos hrPos e1 e2 e3).toMap.toFun
+        c₁ (x, y) =
+      (buildPhiConj M N U V o rDeg BMax hMpos hMle hNpos hUpos hVpos hoPos hrPos e1 e2 e3).toMap.toFun
+        c₂ (x, y) := by
+  let A1 := (aConj1 M U V BMax hMpos hMle hUpos hVpos e1).toMap.toFun
+  let A2 := (aConj2 N U V hNpos hUpos hVpos e2).toMap.toFun
+  let A3 := (aConj3 N o rDeg hNpos hoPos hrPos e3).toMap.toFun
+  have h1 : ∀ i j : ℤ, x - 1 ≤ i → i ≤ x → y - 1 ≤ j → j ≤ y + 1 → A1 c₁ (i, j) = A1 c₂ (i, j) := by
+    intro i j hi hi' hj hj'
+    change aStage1FwdLocal M U V BMax hMpos e1 (c₁ (i, j)) (c₁ (i + 1, j)) (c₁ (i, j + 1)) =
+      aStage1FwdLocal M U V BMax hMpos e1 (c₂ (i, j)) (c₂ (i + 1, j)) (c₂ (i, j + 1))
+    rw [h i j (by omega) (by omega) (by omega) (by omega),
+      h (i + 1) j (by omega) (by omega) (by omega) (by omega),
+      h i (j + 1) (by omega) (by omega) (by omega) (by omega)]
+  have h1s : ∀ i j : ℤ, x - 1 ≤ i → i ≤ x + 1 → y - 1 ≤ j → j ≤ y + 2 →
+      (A1 c₁ (i, j)).s = (A1 c₂ (i, j)).s ∧ (A1 c₁ (i, j)).u = (A1 c₂ (i, j)).u := by
+    intro i j hi hi' hj hj'
+    change (c₁ (i, j)).1.1 = (c₂ (i, j)).1.1 ∧ (c₁ (i, j)).2.1 = (c₂ (i, j)).2.1
+    rw [h i j hi hi' hj hj']
+    exact ⟨rfl, rfl⟩
+  have h2 : ∀ i j : ℤ, x - 1 ≤ i → i ≤ x → y ≤ j → j ≤ y + 1 →
+      A2 (A1 c₁) (i, j) = A2 (A1 c₂) (i, j) := by
+    intro i j hi hi' hj hj'
+    change aStage2FwdLocal N U V hUpos hVpos e2 (A1 c₁ (i, j)) (A1 c₁ (i + 1, j)) (A1 c₁ (i, j - 1)) =
+      aStage2FwdLocal N U V hUpos hVpos e2 (A1 c₂ (i, j)) (A1 c₂ (i + 1, j)) (A1 c₂ (i, j - 1))
+    rw [h1 i j hi hi' (by omega) hj', h1 i (j - 1) hi hi' (by omega) (by omega)]
+    have hs := h1s (i + 1) j (by omega) (by omega) (by omega) (by omega)
+    exact aStage2FwdLocal_congr N U V hUpos hVpos e2 _ _ _ _ hs.1 hs.2
+  have h2q : ∀ i : ℤ, x - 1 ≤ i → i ≤ x → (A2 (A1 c₁) (i, y - 1)).q = (A2 (A1 c₂) (i, y - 1)).q := by
+    intro i hi hi'
+    change (A1 c₁ (i, y - 1)).q = (A1 c₂ (i, y - 1)).q
+    rw [h1 i (y - 1) hi hi' (by omega) (by omega)]
+  have h3 : A3 (A2 (A1 c₁)) (x, y) = A3 (A2 (A1 c₂)) (x, y) := by
+    change aStage3FwdLocal N o rDeg hNpos e3 (A2 (A1 c₁) (x, y)) (A2 (A1 c₁) (x - 1, y))
+        (A2 (A1 c₁) (x, y - 1)) (A2 (A1 c₁) (x - 1, y - 1)) =
+      aStage3FwdLocal N o rDeg hNpos e3 (A2 (A1 c₂) (x, y)) (A2 (A1 c₂) (x - 1, y))
+        (A2 (A1 c₂) (x, y - 1)) (A2 (A1 c₂) (x - 1, y - 1))
+    rw [h2 x y (by omega) (by omega) (by omega) (by omega),
+      h2 (x - 1) y (by omega) (by omega) (by omega) (by omega)]
+    exact aStage3FwdLocal_congr N o rDeg hNpos e3 _ _ _ _ _ _
+      (h2q x (by omega) (by omega)) (h2q (x - 1) (by omega) (by omega))
+  have h3' : A3 (A2 (A1 c₁)) (x, y + 1) = A3 (A2 (A1 c₂)) (x, y + 1) := by
+    change aStage3FwdLocal N o rDeg hNpos e3 (A2 (A1 c₁) (x, y + 1)) (A2 (A1 c₁) (x - 1, y + 1))
+        (A2 (A1 c₁) (x, y + 1 - 1)) (A2 (A1 c₁) (x - 1, y + 1 - 1)) =
+      aStage3FwdLocal N o rDeg hNpos e3 (A2 (A1 c₂) (x, y + 1)) (A2 (A1 c₂) (x - 1, y + 1))
+        (A2 (A1 c₂) (x, y + 1 - 1)) (A2 (A1 c₂) (x - 1, y + 1 - 1))
+    rw [add_sub_cancel_right, h2 x (y + 1) (by omega) (by omega) (by omega) (by omega),
+      h2 (x - 1) (y + 1) (by omega) (by omega) (by omega) (by omega),
+      h2 x y (by omega) (by omega) (by omega) (by omega),
+      h2 (x - 1) y (by omega) (by omega) (by omega) (by omega)]
+  change aStage4FwdLocal o rDeg hoPos hrPos (A3 (A2 (A1 c₁)) (x, y)) (A3 (A2 (A1 c₁)) (x, y + 1)) =
+    aStage4FwdLocal o rDeg hoPos hrPos (A3 (A2 (A1 c₂)) (x, y)) (A3 (A2 (A1 c₂)) (x, y + 1))
+  rw [h3, h3']
+
+lemma buildPhiConj_invMap_window
+    (w₁ w₂ : Config2 (Σ p : Fin 4 × Fin 4, Fin (o p) × Fin (rDeg p))) (x y : ℤ)
+    (h : ∀ i j : ℤ, x ≤ i → i ≤ x + 1 → y - 1 ≤ j → j ≤ y + 1 → w₁ (i, j) = w₂ (i, j)) :
+    (buildPhiConj M N U V o rDeg BMax hMpos hMle hNpos hUpos hVpos hoPos hrPos e1 e2 e3).invMap.toFun
+        w₁ (x, y) =
+      (buildPhiConj M N U V o rDeg BMax hMpos hMle hNpos hUpos hVpos hoPos hrPos e1 e2 e3).invMap.toFun
+        w₂ (x, y) := by
+  let D4 := (aConj4 o rDeg hoPos hrPos).invMap.toFun
+  let D3 := (aConj3 N o rDeg hNpos hoPos hrPos e3).invMap.toFun
+  let D2 := (aConj2 N U V hNpos hUpos hVpos e2).invMap.toFun
+  have h4P : ∀ i j : ℤ, x ≤ i → i ≤ x + 1 → y - 1 ≤ j → j ≤ y + 1 →
+      (D4 w₁ (i, j)).P = (D4 w₂ (i, j)).P := by
+    intro i j hi hi' hj hj'
+    change (w₁ (i, j)).1 = (w₂ (i, j)).1
+    rw [h i j hi hi' hj hj']
+  have h4 : ∀ i j : ℤ, x ≤ i → i ≤ x + 1 → y ≤ j → j ≤ y + 1 → D4 w₁ (i, j) = D4 w₂ (i, j) := by
+    intro i j hi hi' hj hj'
+    change aStage4InvLocal o rDeg (w₁ (i, j)) (w₁ (i, j - 1)) =
+      aStage4InvLocal o rDeg (w₂ (i, j)) (w₂ (i, j - 1))
+    rw [h i j hi hi' (by omega) hj', h i (j - 1) hi hi' (by omega) (by omega)]
+  have h3 : ∀ j : ℤ, y ≤ j → j ≤ y + 1 → D3 (D4 w₁) (x, j) = D3 (D4 w₂) (x, j) := by
+    intro j hj hj'
+    change aStage3InvLocal N o rDeg hoPos hrPos e3 (D4 w₁ (x, j)) (D4 w₁ (x, j - 1))
+        (D4 w₁ (x + 1, j)) (D4 w₁ (x + 1, j - 1)) =
+      aStage3InvLocal N o rDeg hoPos hrPos e3 (D4 w₂ (x, j)) (D4 w₂ (x, j - 1))
+        (D4 w₂ (x + 1, j)) (D4 w₂ (x + 1, j - 1))
+    rw [h4 x j (by omega) (by omega) hj hj', h4 (x + 1) j (by omega) (by omega) hj hj']
+    exact aStage3InvLocal_congr N o rDeg hoPos hrPos e3 _ _ _ _ _ _
+      (h4P x (j - 1) (by omega) (by omega) (by omega) (by omega))
+      (h4P (x + 1) (j - 1) (by omega) (by omega) (by omega) (by omega))
+  have h3s : ∀ j : ℤ, y ≤ j → j ≤ y + 1 →
+      (D3 (D4 w₁) (x + 1, j)).s = (D3 (D4 w₂) (x + 1, j)).s ∧
+        (D3 (D4 w₁) (x + 1, j)).u = (D3 (D4 w₂) (x + 1, j)).u := by
+    intro j hj hj'
+    change (aStage3InvLocal N o rDeg hoPos hrPos e3 (D4 w₁ (x + 1, j)) (D4 w₁ (x + 1, j - 1))
+          (D4 w₁ (x + 1 + 1, j)) (D4 w₁ (x + 1 + 1, j - 1))).s =
+        (aStage3InvLocal N o rDeg hoPos hrPos e3 (D4 w₂ (x + 1, j)) (D4 w₂ (x + 1, j - 1))
+          (D4 w₂ (x + 1 + 1, j)) (D4 w₂ (x + 1 + 1, j - 1))).s ∧
+      (aStage3InvLocal N o rDeg hoPos hrPos e3 (D4 w₁ (x + 1, j)) (D4 w₁ (x + 1, j - 1))
+          (D4 w₁ (x + 1 + 1, j)) (D4 w₁ (x + 1 + 1, j - 1))).u =
+        (aStage3InvLocal N o rDeg hoPos hrPos e3 (D4 w₂ (x + 1, j)) (D4 w₂ (x + 1, j - 1))
+          (D4 w₂ (x + 1 + 1, j)) (D4 w₂ (x + 1 + 1, j - 1))).u
+    rw [h4 (x + 1) j (by omega) (by omega) hj hj']
+    exact aStage3InvLocal_congr_s_u N o rDeg hoPos hrPos e3 _ _ _ _ _ _ _
+      (h4P (x + 1) (j - 1) (by omega) (by omega) (by omega) (by omega))
+  have h3q : (D3 (D4 w₁) (x, y - 1)).q = (D3 (D4 w₂) (x, y - 1)).q := by
+    change ((D4 w₁ (x, y - 1)).P.1, (D4 w₁ (x + 1, y - 1)).P.2) =
+      ((D4 w₂ (x, y - 1)).P.1, (D4 w₂ (x + 1, y - 1)).P.2)
+    rw [h4P x (y - 1) (by omega) (by omega) (by omega) (by omega),
+      h4P (x + 1) (y - 1) (by omega) (by omega) (by omega) (by omega)]
+  have h2 : D2 (D3 (D4 w₁)) (x, y) = D2 (D3 (D4 w₂)) (x, y) := by
+    change aStage2InvLocal N U V hNpos e2 (D3 (D4 w₁) (x, y)) (D3 (D4 w₁) (x + 1, y))
+        (D3 (D4 w₁) (x, y - 1)) (D3 (D4 w₁) (x, y + 1)) (D3 (D4 w₁) (x + 1, y + 1)) =
+      aStage2InvLocal N U V hNpos e2 (D3 (D4 w₂) (x, y)) (D3 (D4 w₂) (x + 1, y))
+        (D3 (D4 w₂) (x, y - 1)) (D3 (D4 w₂) (x, y + 1)) (D3 (D4 w₂) (x + 1, y + 1))
+    rw [h3 y (by omega) (by omega), h3 (y + 1) (by omega) (by omega)]
+    have hs := h3s y (by omega) (by omega)
+    have hs' := h3s (y + 1) (by omega) (by omega)
+    exact aStage2InvLocal_congr N U V hNpos e2 _ _ _ _ _ _ _ _ hs.1 hs.2 h3q hs'.1 hs'.2
+  have h2p : (D2 (D3 (D4 w₁)) (x, y + 1)).p = (D2 (D3 (D4 w₂)) (x, y + 1)).p := by
+    change (aStage2InvLocal N U V hNpos e2 (D3 (D4 w₁) (x, y + 1)) (D3 (D4 w₁) (x + 1, y + 1))
+        (D3 (D4 w₁) (x, y + 1 - 1)) (D3 (D4 w₁) (x, y + 1 + 1)) (D3 (D4 w₁) (x + 1, y + 1 + 1))).p =
+      (aStage2InvLocal N U V hNpos e2 (D3 (D4 w₂) (x, y + 1)) (D3 (D4 w₂) (x + 1, y + 1))
+        (D3 (D4 w₂) (x, y + 1 - 1)) (D3 (D4 w₂) (x, y + 1 + 1)) (D3 (D4 w₂) (x + 1, y + 1 + 1))).p
+    rw [add_sub_cancel_right, h3 (y + 1) (by omega) (by omega), h3 y (by omega) (by omega)]
+    have hs := h3s (y + 1) (by omega) (by omega)
+    exact aStage2InvLocal_congr_p N U V hNpos e2 _ _ _ _ _ _ _ _ hs.1 hs.2
+  have h2s : (D2 (D3 (D4 w₁)) (x + 1, y)).s = (D2 (D3 (D4 w₂)) (x + 1, y)).s ∧
+      (D2 (D3 (D4 w₁)) (x + 1, y)).u = (D2 (D3 (D4 w₂)) (x + 1, y)).u :=
+    h3s y (by omega) (by omega)
+  change aStage1InvLocal M U V BMax hMle hUpos hVpos e1 (D2 (D3 (D4 w₁)) (x, y))
+      (D2 (D3 (D4 w₁)) (x + 1, y)) (D2 (D3 (D4 w₁)) (x, y + 1)) =
+    aStage1InvLocal M U V BMax hMle hUpos hVpos e1 (D2 (D3 (D4 w₂)) (x, y))
+      (D2 (D3 (D4 w₂)) (x + 1, y)) (D2 (D3 (D4 w₂)) (x, y + 1))
+  rw [h2]
+  exact aStage1InvLocal_congr M U V BMax hMle hUpos hVpos e1 _ _ _ _ _ h2s.1 h2s.2 h2p
+
+end AbstractConjugacy
 
 noncomputable def step1Equiv (s t u v : Fin 4) (p p' : Fin 4 × Fin 4) :
     Fin (MMat s t p.1 p'.1) × Fin (MMat v u p.2 p'.2) ≃
@@ -607,10 +813,23 @@ noncomputable def colEquiv (p q : Fin 4 × Fin 4) :
     unfold WMat
     simp only [Matrix.sum_apply, kron, Fintype.sum_prod_type]
 
-/-- The full 2D topological conjugacy `Φ : X × Y ≃ ℱ_T` of Equation (11). -/
 noncomputable def PhiConj : Conj2 (ProdShift2 ShiftX ShiftY) (FullShift2 AlphaT) :=
   buildPhiConj MMat NMat UMat VMat outDeg inDeg MMax
     MMat_pos MMat_le_MMax NMat_pos UMat_pos VMat_pos outDeg_pos inDeg_pos
     step1Equiv step2Equiv colEquiv
+
+lemma PhiConj_toMap_window (c₁ c₂ : Config2 (SymX × SymX)) (x y : ℤ)
+    (h : ∀ i j : ℤ, x - 1 ≤ i → i ≤ x + 1 → y - 1 ≤ j → j ≤ y + 2 → c₁ (i, j) = c₂ (i, j)) :
+    PhiConj.toMap.toFun c₁ (x, y) = PhiConj.toMap.toFun c₂ (x, y) :=
+  buildPhiConj_toMap_window MMat NMat UMat VMat outDeg inDeg MMax
+    MMat_pos MMat_le_MMax NMat_pos UMat_pos VMat_pos outDeg_pos inDeg_pos
+    step1Equiv step2Equiv colEquiv c₁ c₂ x y h
+
+lemma PhiConj_invMap_window (w₁ w₂ : Config2 AlphaT) (x y : ℤ)
+    (h : ∀ i j : ℤ, x ≤ i → i ≤ x + 1 → y - 1 ≤ j → j ≤ y + 1 → w₁ (i, j) = w₂ (i, j)) :
+    PhiConj.invMap.toFun w₁ (x, y) = PhiConj.invMap.toFun w₂ (x, y) :=
+  buildPhiConj_invMap_window MMat NMat UMat VMat outDeg inDeg MMax
+    MMat_pos MMat_le_MMax NMat_pos UMat_pos VMat_pos outDeg_pos inDeg_pos
+    step1Equiv step2Equiv colEquiv w₁ w₂ x y h
 
 end RevCA

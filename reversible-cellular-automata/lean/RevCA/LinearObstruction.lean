@@ -19,10 +19,6 @@ public import Mathlib.Algebra.Ring.Opposite
 namespace RevCA
 open Quat Polynomial
 
-/-! ## Section 4.3: Upper triangularization, Vandermonde eigenvalue lemma, and division-ring obstruction -/
-
-/-! ### Part A: Upper triangularization over `ℂ` and consequences -/
-
 private lemma isUpperTriangular_mul {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℂ}
     (hA : A.IsUpperTriangular) (hB : B.IsUpperTriangular) :
     (A * B).IsUpperTriangular := by
@@ -48,7 +44,7 @@ private lemma isUpperTriangular_mul_diag {n : ℕ} {A B : Matrix (Fin n) (Fin n)
 private lemma isUpperTriangular_one {n : ℕ} :
     (1 : Matrix (Fin n) (Fin n) ℂ).IsUpperTriangular := by
   intro i j hij
-  simp [Matrix.one_apply, ne_of_gt (show j < i from hij)]
+  simp [ne_of_gt (show j < i from hij)]
 
 private lemma isUpperTriangular_pow {n : ℕ} {B : Matrix (Fin n) (Fin n) ℂ}
     (hB : B.IsUpperTriangular) (k : ℕ) :
@@ -73,11 +69,10 @@ private lemma isUpperTriangular_aeval {n : ℕ} {B : Matrix (Fin n) (Fin n) ℂ}
     have hpow := isUpperTriangular_pow hB k
     refine ⟨?_, ?_⟩
     · intro i j hij
-      simp [Matrix.smul_mul, Matrix.one_mul, hpow.1 hij]
+      simp [hpow.1 hij]
     · intro i
-      simp [eval_monomial, Matrix.smul_mul, Matrix.one_mul, hpow.2 i]
+      simp [eval_monomial, hpow.2 i]
 
-/-- Every complex square matrix is similar to an upper-triangular matrix. -/
 theorem exists_upperTriangular_conj :
     ∀ {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ),
       ∃ (U B : Matrix (Fin n) (Fin n) ℂ),
@@ -90,7 +85,7 @@ theorem exists_upperTriangular_conj :
     ext i; exact Fin.elim0 i
   | succ n ih =>
     intro M
-    haveI : Nontrivial (Fin (n + 1) → ℂ) := Function.nontrivial
+    have : Nontrivial (Fin (n + 1) → ℂ) := Function.nontrivial
     obtain ⟨μ, hμ⟩ := Module.End.exists_eigenvalue M.mulVecLin
     obtain ⟨v₀, hv₀_mem, hv₀_ne⟩ := hμ.exists_hasEigenvector
     have hv₀_eq : M.mulVec v₀ = μ • v₀ := by
@@ -135,9 +130,9 @@ theorem exists_upperTriangular_conj :
     let P : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := stdB.toMatrix b
     let Pinv : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := b.toMatrix stdB
     have hPPinv : P * Pinv = 1 := by
-      simp [P, Pinv, Module.Basis.toMatrix_mul_toMatrix_flip]
+      simp [P, Pinv]
     have hPinvP : Pinv * P = 1 := by
-      simp [P, Pinv, Module.Basis.toMatrix_mul_toMatrix_flip]
+      simp [P, Pinv]
     have hPunit : IsUnit P.det :=
       isUnit_iff_exists_inv.mpr ⟨Pinv.det, by rw [← Matrix.det_mul, hPPinv, Matrix.det_one]⟩
     have hPinv_eq : P⁻¹ = Pinv := by
@@ -182,8 +177,8 @@ theorem exists_upperTriangular_conj :
       rw [Matrix.mul_apply, Fin.sum_univ_succ]
       refine Fin.cases ?_ (fun i' => ?_) i <;> refine Fin.cases ?_ (fun j' => ?_) j
       · simp [hQ00, hQi00, hQ0s, hQis0]
-      · simp [hQ00, hQi0s, hQ0s, hQiss, Matrix.one_apply, (Fin.succ_ne_zero j').symm]
-      · simp [hQs0, hQi00, hQss, hQis0, Matrix.one_apply, Fin.succ_ne_zero i']
+      · simp [hQ00, hQi0s, hQ0s, hQiss, (Fin.succ_ne_zero j').symm]
+      · simp [hQs0, hQi00, hQss, hQis0, Fin.succ_ne_zero i']
       · simp only [hQs0, hQi0s, hQss, hQiss, mul_zero, zero_add]
         have h := congr_fun (congr_fun (Matrix.mul_nonsing_inv U' hU'unit) i') j'
         simpa [Matrix.mul_apply, Matrix.one_apply, Fin.succ_inj] using h
@@ -192,8 +187,8 @@ theorem exists_upperTriangular_conj :
       rw [Matrix.mul_apply, Fin.sum_univ_succ]
       refine Fin.cases ?_ (fun i' => ?_) i <;> refine Fin.cases ?_ (fun j' => ?_) j
       · simp [hQ00, hQi00, hQi0s, hQs0]
-      · simp [hQi00, hQ0s, hQi0s, hQss, Matrix.one_apply, (Fin.succ_ne_zero j').symm]
-      · simp [hQis0, hQ00, hQiss, hQs0, Matrix.one_apply, Fin.succ_ne_zero i']
+      · simp [hQi00, hQ0s, hQi0s, hQss, (Fin.succ_ne_zero j').symm]
+      · simp [hQis0, hQ00, hQiss, hQs0, Fin.succ_ne_zero i']
       · simp only [hQis0, hQ0s, hQiss, hQss, mul_zero, zero_add]
         have h := congr_fun (congr_fun (Matrix.nonsing_inv_mul U' hU'unit) i') j'
         simpa [Matrix.mul_apply, Matrix.one_apply, Fin.succ_inj] using h
@@ -251,8 +246,6 @@ theorem exists_upperTriangular_conj :
       _ = P * M₁ * Pinv := by simp [M₁, Matrix.mul_assoc]
       _ = P * ((Q * Qinv) * M₁ * (Q * Qinv)) * Pinv := by rw [hQQinv, Matrix.one_mul, Matrix.mul_one]
       _ = U * B * (Qinv * Pinv) := by simp [U, B, Matrix.mul_assoc]
-
-/-! ### Part B: Vandermonde eigenvalue lemma -/
 
 lemma trace_pow_of_upperTriangular_conj {n : ℕ} {M U B : Matrix (Fin n) (Fin n) ℂ}
     (hU : IsUnit U.det) (hB : B.IsUpperTriangular) (hM : M = U * B * U⁻¹) (k : ℕ) :
@@ -313,8 +306,6 @@ lemma det_of_upperTriangular_conj {n : ℕ} {M U B : Matrix (Fin n) (Fin n) ℂ}
       _ = B.det := by simp
   rw [hcancel, Matrix.det_of_isUpperTriangular hB]
 
-/-- Vandermonde lemma: if a multiset `S` of nonzero complex numbers satisfies
-`∑_{λ ∈ S} λ^k = q` for all `k ≥ 1`, then `S = Multiset.replicate q 1`. -/
 theorem multiset_eq_replicate_one_of_sum_pow_eq (S : Multiset ℂ) (h0 : (0 : ℂ) ∉ S) (q : ℕ)
     (hsum : ∀ k : ℕ, 1 ≤ k → (S.map (· ^ k)).sum = (q : ℂ)) :
     S = Multiset.replicate q 1 := by
@@ -356,7 +347,7 @@ theorem multiset_eq_replicate_one_of_sum_pow_eq (S : Multiset ℂ) (h0 : (0 : �
               rw [hrest, Multiset.count_cons_self]
               push_cast; ring
             · have htf : (a ::ₘ s).toFinset = insert a s.toFinset := by
-                ext x; simp [Multiset.mem_toFinset, Multiset.mem_cons]
+                ext x; simp [Multiset.mem_toFinset]
               rw [htf, Finset.sum_insert (by simpa [Multiset.mem_toFinset] using ha)]
               have hrest : ∑ x ∈ s.toFinset, ((a ::ₘ s).count x : ℂ) * g x =
                   ∑ x ∈ s.toFinset, (s.count x : ℂ) * g x := by
@@ -416,9 +407,6 @@ theorem multiset_eq_replicate_one_of_sum_pow_eq (S : Multiset ℂ) (h0 : (0 : �
     have hx1 : x ≠ 1 := fun h => hxF (h ▸ Finset.mem_insert_self 1 S.toFinset)
     simp [Multiset.count_eq_zero.mpr hxS, Multiset.count_replicate, Ne.symm hx1]
 
-/-! ### Part C: Polynomial spectral projection and `r ≥ 4` for division-ring trace representations -/
-
-/-- Matrix `M` mapped from `ℚ` to `ℂ`. -/
 noncomputable abbrev matQtoC {n : ℕ} (M : Matrix (Fin n) (Fin n) ℚ) : Matrix (Fin n) (Fin n) ℂ :=
   M.map (algebraMap ℚ ℂ)
 
@@ -454,9 +442,6 @@ lemma matQtoC_aeval {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (p : ℚ[X]) :
     congr 1
     simpa [matQtoC] using congr_fun (congr_fun (matQtoC_pow A k) i) j
 
-/-- Core division-ring dimension bound: if `D` is a 4-dimensional division algebra over `ℚ`,
-`P : D →ₗ[ℚ] M_d(ℚ)` has `P 1` with nonzero complex eigenvalues equal to `r` copies of `1` (`r ≥ 1`),
-and `Tr (P x₁ ⋯ P x_m) = r` whenever `x₁ ⋯ x_m = 1` (`m ≥ 1`), then `4 ≤ r`. -/
 theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D]
     (hfinD : Module.finrank ℚ D = 4) {d r : ℕ} (hr : 1 ≤ r)
     (P : D →ₗ[ℚ] Matrix (Fin d) (Fin d) ℚ)
@@ -464,7 +449,7 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
     (hP_prod : ∀ xs : List D, xs ≠ [] → xs.prod = 1 → Matrix.trace (xs.map P).prod = (r : ℚ)) :
     4 ≤ r := by
   classical
-  -- Step 1: Upper-triangularize P 1 over ℂ and apply Vandermonde
+
   obtain ⟨U, B, hU, hB, hP1_eq⟩ := exists_upperTriangular_conj (matQtoC (P 1))
   let diagM : Multiset ℂ := (Finset.univ : Finset (Fin d)).val.map (fun i => B i i)
   let nzM : Multiset ℂ := diagM.filter (· ≠ 0)
@@ -503,9 +488,9 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
     have h1 : nzM.card ≤ diagM.card := Multiset.card_le_card (Multiset.filter_le _ _)
     simpa [hnz_eq, diagM] using h1
   have hd_pos : 1 ≤ d := le_trans hr hr_le_d
-  -- Step 2: Characteristic polynomial of P 1 over ℚ divides X^d * (X - 1)^d, so (P 1)^d * (P 1 - 1)^d = 0
+
   have hchar_dvd : (P 1).charpoly ∣ X ^ d * (X - 1) ^ d := by
-    -- Show equality over ℂ first, then pull back via injective map
+
     let n0 : ℕ := (Finset.univ.filter (fun i : Fin d => B i i = 0)).card
     let n1 : ℕ := (Finset.univ.filter (fun i : Fin d => B i i = 1)).card
     have hn0_le : n0 ≤ d := by
@@ -546,7 +531,7 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
   have hnil : Polynomial.aeval (P 1) (X ^ d * (X - 1) ^ d : ℚ[X]) = 0 := by
     obtain ⟨q, hq⟩ := hchar_dvd
     rw [hq, map_mul, Matrix.aeval_self_charpoly, zero_mul]
-  -- Step 3: Polynomial spectral projection E = aeval (P 1) f
+
   have hcop : IsCoprime (X ^ d : ℚ[X]) ((X - 1) ^ d) := by
     have h1 : IsCoprime (X : ℚ[X]) (X - 1) := ⟨1, -1, by ring⟩
     exact h1.pow
@@ -605,7 +590,7 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
         rfl
       rw [h1, hnz_eq, Multiset.card_replicate]
     rw [hcard]; simp
-  -- Step 4: Inserting E into trace products does not change trace
+
   have hinsert : ∀ n : ℕ, ∀ l : List (Option D),
       l.count none = n →
       (l.filterMap id) ≠ [] →
@@ -635,7 +620,7 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
       have hcnt12 : (l₁ ++ l₂).count none = n := by
         simp only [List.count_append, List.count_cons_self] at hcnt ⊢
         omega
-      -- Expand E = ∑ k ∈ f.support, (f.coeff k) • (P 1)^k
+
       have hE_sum : E = ∑ k ∈ f.support, f.coeff k • (P 1) ^ k := by
         dsimp [E]
         conv_lhs => rw [Polynomial.as_sum_support_C_mul_X_pow f]
@@ -664,13 +649,13 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
           simpa [List.count_append] using hcnt12
         · intro hemp
           apply hne
-          simp only [List.filterMap_append, List.filterMap_cons_none, List.append_eq_nil_iff] at hemp ⊢
+          simp only [List.filterMap_append, List.append_eq_nil_iff] at hemp ⊢
           exact ⟨hemp.1.1, hemp.2⟩
-        · simp only [List.filterMap_append, List.filterMap_cons_none, List.prod_append] at hprod ⊢
+        · simp only [List.filterMap_append, List.prod_append] at hprod ⊢
           have hrep : (List.replicate k (some (1 : D))).filterMap id = List.replicate k (1 : D) := by
             induction k with
             | zero => rfl
-            | succ m ihm => simp [List.replicate_succ, ihm]
+            | succ m ihm => simp [List.replicate_succ]
           rw [hrep, List.prod_replicate, one_pow, mul_one]
           exact hprod
       rw [Finset.sum_congr rfl hterm, ← Finset.sum_mul]
@@ -678,7 +663,7 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
         rw [← hf1, Polynomial.eval_eq_sum, Polynomial.sum_def]
         simp
       rw [hsum_f, one_mul]
-  -- Step 5: Restrict E * P x * E to W = range E.mulVecLin
+
   let W : Submodule ℚ (Fin d → ℚ) := LinearMap.range E.mulVecLin
   let K : Submodule ℚ (Fin d → ℚ) := LinearMap.ker E.mulVecLin
   have hcompl : IsCompl W K := by
@@ -738,12 +723,12 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
         change LinearMap.toMatrix b b (T₁ + T₂).mulVecLin (Sum.inl i) (Sum.inl j) =
           LinearMap.toMatrix b b T₁.mulVecLin (Sum.inl i) (Sum.inl j) +
           LinearMap.toMatrix b b T₂.mulVecLin (Sum.inl i) (Sum.inl j)
-        simp [LinearMap.toMatrix_apply, Matrix.add_mulVec]
+        simp [LinearMap.toMatrix_apply]
       map_smul' := fun q T => by
         ext i j
         change LinearMap.toMatrix b b (q • T).mulVecLin (Sum.inl i) (Sum.inl j) =
           q * LinearMap.toMatrix b b T.mulVecLin (Sum.inl i) (Sum.inl j)
-        simp [LinearMap.toMatrix_apply, Matrix.smul_mulVec] }
+        simp [LinearMap.toMatrix_apply] }
   have hblock_zero_col : ∀ T : Matrix (Fin d) (Fin d) ℚ, T * E = T →
       ∀ k : Fin r' ⊕ Fin s', ∀ j : Fin s',
         LinearMap.toMatrix b b T.mulVecLin k (Sum.inr j) = 0 := by
@@ -783,7 +768,7 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
     have htr : Matrix.trace (LinearMap.toMatrix b b T.mulVecLin) = Matrix.trace T := by
       let stdQ := Pi.basisFun ℚ (Fin d)
       have hstd : LinearMap.toMatrix stdQ stdQ T.mulVecLin = T := by
-        ext i j; simp [stdQ, LinearMap.toMatrix_apply, Matrix.mulVec_single]
+        ext i j; simp [stdQ, Matrix.mulVec_single]
       rw [← LinearMap.trace_eq_matrix_trace ℚ b, LinearMap.trace_eq_matrix_trace ℚ stdQ, hstd]
     rw [← htr]
     simp only [Matrix.trace, Matrix.diag, Fintype.sum_sum_type]
@@ -803,13 +788,13 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
     have h1 : Matrix.trace (blockTL E) = Matrix.trace E := hblock_trace E hE_idem
     rw [hblock_E, Matrix.trace_one, Fintype.card_fin, hE_trace] at h1
     exact_mod_cast h1
-  -- Step 6: Define P_E(x) = blockTL (E * P x * E) and prove P_E(x) is invertible for x ≠ 0
+
   let PE : D →ₗ[ℚ] Matrix (Fin r') (Fin r') ℚ :=
     { toFun := fun x => blockTL (E * P x * E)
       map_add' := fun x y => by
         rw [map_add, Matrix.mul_add, Matrix.add_mul, map_add]
       map_smul' := fun q x => by
-        simp [map_smul, Matrix.mul_smul, Matrix.smul_mul] }
+        simp [map_smul] }
   have hE_sand_L : ∀ x : D, E * (E * P x * E) = E * P x * E := fun x => by
     simp [← Matrix.mul_assoc, hE_idem]
   have hE_sand_R : ∀ x : D, (E * P x * E) * E = E * P x * E := fun x => by
@@ -839,7 +824,7 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
             · rw [pow_succ A (m' + 1), Matrix.mul_assoc, hAE]
       obtain ⟨hb, hL, _⟩ := hpow_block k hk
       rw [← hb, hblock_trace _ hL, hr'_eq]
-      -- Express A^k as list product with none's and some's
+
       let pairL : List (Option D) := [none, some x, none, some x⁻¹, none]
       let fullL : List (Option D) := (List.replicate k pairL).flatten
       have hfull_prod : (fullL.map (Option.elim' E P)).prod = A ^ k := by
@@ -868,10 +853,10 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
           induction k with
           | zero => rfl
           | succ m ihm =>
-            simp [List.replicate_succ, pairL, ihm]
+            simp [List.replicate_succ, pairL]
         rw [hflt, List.prod_flatten, List.map_replicate, List.prod_replicate]
         simp [mul_inv_cancel₀ hx]
-    -- Apply Vandermonde to (PE x * PE x⁻¹) over ℂ: all r' eigenvalues are 1, so det = 1
+
     obtain ⟨U2, B2, hU2, hB2, hM2⟩ := exists_upperTriangular_conj (matQtoC (PE x * PE x⁻¹))
     let d2 : Multiset ℂ := (Finset.univ : Finset (Fin r')).val.map (fun i => B2 i i)
     let nz2 : Multiset ℂ := d2.filter (· ≠ 0)
@@ -915,7 +900,7 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
     intro h0
     rw [h0, zero_mul] at hdetQ
     exact zero_ne_one hdetQ
-  -- Step 7: Linear injection D →ₗ[ℚ] (Fin r' → ℚ) via w₀ ≠ 0
+
   have hr'_pos : 0 < r' := by omega
   let w₀ : Fin r' → ℚ := Pi.single ⟨0, hr'_pos⟩ 1
   have hw₀_ne : w₀ ≠ 0 := by
@@ -942,10 +927,6 @@ theorem four_le_of_divRing_trace_rep {D : Type*} [DivisionRing D] [Algebra ℚ D
   rw [hfinD, Module.finrank_fin_fun, hr'_eq] at hle
   exact hle
 
-/-! ### Part D: Main contradiction from Equation (15) -/
-
-/-- Section 4.3 contradiction: there do NOT exist rational linear maps `P, Q` from `Quat`
-satisfying Equation (15) for all `n ≥ 1`. -/
 theorem no_trace_splitting {d₁ d₂ : ℕ}
     (P : Quat →ₗ[ℚ] Matrix (Fin d₁) (Fin d₁) ℚ)
     (Q : Quat →ₗ[ℚ] Matrix (Fin d₂) (Fin d₂) ℚ)
@@ -954,7 +935,7 @@ theorem no_trace_splitting {d₁ d₂ : ℕ}
         trd xs.prod * trd ys.reverse.prod) :
     False := by
   classical
-  -- Step 1: Upper-triangularize P 1 and Q 1 over ℂ
+
   obtain ⟨U₁, B₁, hU₁, hB₁, hP1⟩ := exists_upperTriangular_conj (matQtoC (P 1))
   obtain ⟨U₂, B₂, hU₂, hB₂, hQ1⟩ := exists_upperTriangular_conj (matQtoC (Q 1))
   let D₁ : Multiset ℂ := (Finset.univ : Finset (Fin d₁)).val.map (fun i => B₁ i i)
@@ -1028,7 +1009,7 @@ theorem no_trace_splitting {d₁ d₂ : ℕ}
     rw [h4]; norm_num
   have hS₁₂_eq : S₁₂ = Multiset.replicate 4 1 :=
     multiset_eq_replicate_one_of_sum_pow_eq S₁₂ hS₁₂_0 4 hS₁₂_sum
-  -- Step 2: Deduce S₁ = replicate r₁ α, S₂ = replicate r₂ α⁻¹, r₁ * r₂ = 4, α ∈ ℚ
+
   let r₁ : ℕ := S₁.card
   let r₂ : ℕ := S₂.card
   have hr₁₂ : r₁ * r₂ = 4 := by
@@ -1066,7 +1047,7 @@ theorem no_trace_splitting {d₁ d₂ : ℕ}
     rw [hS₁₂_eq] at hmem
     have h1 : α * y = 1 := Multiset.eq_of_mem_replicate hmem
     exact eq_inv_of_mul_eq_one_right h1
-  -- α is rational: α = Tr(P 1) / r₁
+
   let αQ : ℚ := Matrix.trace (P 1) / (r₁ : ℚ)
   have hαQ_cast : (algebraMap ℚ ℂ) αQ = α := by
     have h1 := htr_S₁ 1 le_rfl
@@ -1077,7 +1058,7 @@ theorem no_trace_splitting {d₁ d₂ : ℕ}
     rw [map_div₀, map_natCast, ← h1, mul_div_cancel_left₀ _ hr₁_ne]
   have hαQ_ne : αQ ≠ 0 := by
     intro h0; rw [h0, map_zero] at hαQ_cast; exact hα_ne hαQ_cast.symm
-  -- Step 3: Normalize P' = αQ⁻¹ • P and Q' = αQ • Q
+
   let P' : Quat →ₗ[ℚ] Matrix (Fin d₁) (Fin d₁) ℚ := αQ⁻¹ • P
   let Q' : Quat →ₗ[ℚ] Matrix (Fin d₂) (Fin d₂) ℚ := αQ • Q
   have hP'_pow : ∀ k : ℕ, 1 ≤ k → Matrix.trace ((P' 1) ^ k) = (r₁ : ℚ) := by
@@ -1134,7 +1115,7 @@ theorem no_trace_splitting {d₁ d₂ : ℕ}
     calc (αQ⁻¹) ^ ys.length * Matrix.trace (xs.map P).prod * (αQ ^ ys.length * Matrix.trace (ys.map Q).prod)
         = ((αQ⁻¹) ^ ys.length * αQ ^ ys.length) * (Matrix.trace (xs.map P).prod * Matrix.trace (ys.map Q).prod) := by ring
       _ = trd xs.prod * trd ys.reverse.prod := by rw [hcancel, one_mul, hsplit xs ys hne hlen]
-  -- Step 4: Apply four_le_of_divRing_trace_rep to P' on Quat -> 4 ≤ r₁
+
   have h4_le_r1 : 4 ≤ r₁ := by
     apply four_le_of_divRing_trace_rep finrank_quat hr₁_pos P' hP'_pow
     intro xs hne hprod
@@ -1148,7 +1129,7 @@ theorem no_trace_splitting {d₁ d₂ : ℕ}
     have h2 : Matrix.trace (xs.map P').prod * (r₂ : ℚ) = (r₁ : ℚ) * (r₂ : ℚ) := by
       linarith [h, hr₁₂_q]
     exact mul_right_cancel₀ hr₂_ne h2
-  -- Step 5: Apply four_le_of_divRing_trace_rep to Q' on Quatᵐᵒᵖ -> 4 ≤ r₂
+
   let Qop : Quatᵐᵒᵖ →ₗ[ℚ] Matrix (Fin d₂) (Fin d₂) ℚ :=
     { toFun := fun y => Q' (MulOpposite.unop y)
       map_add' := fun x y => by simp [map_add]
@@ -1179,7 +1160,7 @@ theorem no_trace_splitting {d₁ d₂ : ℕ}
       have hmap : ys.map Qop = ys'.map Q' := by simp [ys', Qop, List.map_map]
       rw [hmap]
       exact mul_left_cancel₀ hr₁_ne h2
-  -- Contradiction: 4 ≤ r₁, 4 ≤ r₂, yet r₁ * r₂ = 4!
+
   nlinarith
 
 end RevCA

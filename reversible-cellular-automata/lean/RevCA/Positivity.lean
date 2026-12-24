@@ -10,8 +10,6 @@ public import Mathlib.Algebra.GCDMonoid.Nat
 namespace RevCA
 open Quat
 
-/-! ## Section 2: `L¹`-norm positivity bounds and positive integer matrices `M, N, U, V, W` -/
-
 def qNorm1 (x : Quat) : ℚ := |x.c0| + |x.c1| + |x.c2| + |x.c3|
 
 lemma qNorm1_nonneg (x : Quat) : 0 ≤ qNorm1 x := by
@@ -89,8 +87,6 @@ lemma qNorm1_mul_le (x y : Quat) : qNorm1 (x * y) ≤ qNorm1 x * qNorm1 y := by
     linarith
   unfold qNorm1
   linarith
-
-/-! ### `L¹` norm on `D ⊗ D` (`Fin 4 × Fin 4 → ℚ`) and operator norm of `S` -/
 
 def tNorm1 (v : Fin 4 × Fin 4 → ℚ) : ℚ := ∑ p : Fin 4 × Fin 4, |v p|
 
@@ -202,7 +198,6 @@ lemma tNorm1_SMat_mulVec_le (v : Fin 4 × Fin 4 → ℚ) :
         exact mul_le_mul_of_nonneg_right (le_trans (hcol q) h201) (abs_nonneg _)
     _ = (201 / 100 : ℚ) * tNorm1 v := (Finset.mul_sum _ _ _).symm
 
-/-- `‖S(e ⊗ e) - e ⊗ e‖₁ ≤ 12 δ` (in fact `= δ + δ/d < 3 δ`). -/
 lemma tNorm1_SMat_qe_sub :
     tNorm1 (SMat.mulVec (pureTensor qe qe) - pureTensor qe qe) ≤ 12 * deltaVal := by
   rw [SMat_mulVec_pureTensor]
@@ -216,7 +211,7 @@ lemma tNorm1_SMat_qe_sub :
   have h1d : dVal = 1 - deltaVal := rfl
   unfold tNorm1
   rw [Fintype.sum_prod_type]
-  simp only [Pi.sub_apply, Finset.sum_apply, Fin.sum_univ_four, Pi.add_apply, Pi.smul_apply,
+  simp only [Pi.sub_apply, Fin.sum_univ_four, Pi.add_apply, Pi.smul_apply,
     smul_eq_mul, omegaCoeff_0, omegaCoeff_1, omegaCoeff_2, omegaCoeff_3,
     h0, h1, h2, h3, pureTensor, toVec_0, toVec_1, toVec_2, toVec_3]
   simp only [qe, mul_zero, zero_mul, add_zero, zero_add, sub_zero, abs_zero]
@@ -244,8 +239,6 @@ lemma tNorm1_SMat_qe_sub :
     rw [div_le_iff₀ (by linarith : 0 < 2 * dVal)]
     nlinarith
   linarith
-
-/-! ### Bounds on `J_t⁻¹` and Inequality (8) -/
 
 def cConst (t : ℚ) : ℚ := (1 + 1 / t) / 4
 
@@ -302,8 +295,6 @@ lemma kron_JInvMat_pureTensor_qe (t : ℚ) (p : Fin 4 × Fin 4) :
           refine Finset.sum_congr rfl fun q2 _ => by ring
     _ = 1 / 16 := by rw [h1, h2]; norm_num
 
-/-- Equation (8): if `‖x - e‖₁, ‖y - e‖₁ ≤ w`, every entry of `(J_t⁻¹ ⊗ J_t⁻¹) S (x ⊗ y)`
-is within `c_t² (2.01 (4w + w²) + 12 δ)` of `1/16`. -/
 lemma ineq8 {t w : ℚ} (ht : 0 < t) (hw : 0 ≤ w) {x y : Quat}
     (hx : qNorm1 (x - qe) ≤ w) (hy : qNorm1 (y - qe) ≤ w) (p : Fin 4 × Fin 4) :
     |((kron (JInvMat t) (JInvMat t) * SMat).mulVec (pureTensor x y)) p - 1 / 16| ≤
@@ -344,7 +335,6 @@ lemma ineq8 {t w : ℚ} (ht : 0 < t) (hw : 0 ≤ w) {x y : Quat}
   refine le_trans (abs_kron_JInvMat_mulVec_le ht _ p) ?_
   exact mul_le_mul_of_nonneg_left hSdiff (sq_nonneg _)
 
-/-- Strict positivity of `RMat`. -/
 lemma RMat_pos (p q : Fin 4 × Fin 4) : 0 < RMat p q := by
   have hcol : RMat p q =
       ((kron (JInvMat 1) (JInvMat 1) * SMat).mulVec (pureTensor (zVec etaVal q.1) (zVec etaVal q.2))) p := by
@@ -359,8 +349,6 @@ lemma RMat_pos (p q : Fin 4 × Fin 4) : 0 < RMat p q := by
     unfold cConst etaVal deltaVal hVal; norm_num
   have hlt := lt_of_le_of_lt hb hnum
   linarith [(abs_lt.mp hlt).1]
-
-/-! ### Inequality (9) and strict positivity of `KMat`, `N0Mat`, and `(K ⊗ K) R⁻¹` -/
 
 lemma qNorm1_aElem_sub_qe (s : Fin 4) : qNorm1 (aElem s - qe) ≤ 3 * hVal := by
   fin_cases s <;> simp [qNorm1, aElem, zVec, qe, hVal] <;> norm_num
@@ -403,7 +391,6 @@ lemma qNorm1_eze_sub {ρ : ℚ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (c : Fin 4) 
     simp [abs_of_nonneg hdel, ha1, ha2, hb1, hb2, hr] <;>
     nlinarith
 
-/-- Equation (9): `‖a_s z_c(ρ) b_t / m - e‖₁ ≤ 10⁻⁶` for `0 ≤ ρ ≤ 1`, `m = 4 + 2 ρ ε_c ≥ 2`. -/
 lemma ineq9 {ρ : ℚ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (s t c : Fin 4) :
     let m := 4 + 2 * ρ * signEps c
     2 ≤ m ∧ qNorm1 ((1 / m) • (aElem s * zVec ρ c * bElem t) - qe) ≤ 1 / 1000000 := by
@@ -553,8 +540,6 @@ lemma KMat_kron_RInvMat_pos (s t u v : Fin 4) (p q : Fin 4 × Fin 4) :
     linarith [(abs_lt.mp hlt).1]
   exact mul_pos (mul_pos hm1_pos hm2_pos) hpos
 
-/-! ### Clearing denominators to positive integer matrices `M, N, U, V, W` -/
-
 lemma exists_nat_of_den_dvd {L : ℕ} {q : ℚ} (hL : 0 < L) (hdvd : q.den ∣ L) (hq : 0 < q) :
     ∃ n : ℕ, 0 < n ∧ (n : ℚ) = (L : ℚ) * q := by
   obtain ⟨k, hk⟩ := hdvd
@@ -608,7 +593,6 @@ lemma exists_LVal :
   · intro p q
     exact dvd_trans (hd4 (p, q)) ⟨L1 * L2 * L3, by ring⟩
 
-/-- Common positive integer denominator `L` clearing all denominators of `K`, `N⁰`, `R`, `R⁻¹`. -/
 noncomputable def LVal : ℕ := exists_LVal.choose
 
 lemma LVal_pos : 0 < LVal := exists_LVal.choose_spec.1
@@ -703,7 +687,6 @@ lemma VMat_cast (s t u v : Fin 4) (p q : Fin 4 × Fin 4) :
     ((VMat s t u v p q : ℕ) : ℚ) = (LVal : ℚ) ^ 3 * (kron (KMat s t) (KMat v u) * RInvMat) p q :=
   (VMat_entry_exists s t u v p q).choose_spec.2
 
-/-- Equation (7a): `V_{stuv} U = M_{st} ⊗ M_{vu}` in `ℕ`. -/
 lemma VMat_mul_UMat (s t u v : Fin 4) :
     VMat s t u v * UMat = kron (MMat s t) (MMat v u) := by
   ext p q
@@ -719,7 +702,6 @@ lemma VMat_mul_UMat (s t u v : Fin 4) :
   rw [h1, Matrix.mul_assoc, RInvMat_mul_RMat, Matrix.mul_one]
   simp only [kron]; ring
 
-/-- Equation (7b): `U V_{stuv} = N_{su} ⊗ N_{vt}` in `ℕ`. -/
 lemma UMat_mul_VMat (s t u v : Fin 4) :
     UMat * VMat s t u v = kron (NMat s u) (NMat v t) := by
   ext p q
@@ -734,8 +716,6 @@ lemma UMat_mul_VMat (s t u v : Fin 4) :
     refine Finset.sum_congr rfl fun k _ => by ring
   rw [h1, ← Matrix.mul_assoc, RMat_conj_KMat]
   simp only [kron]; ring
-
-/-! ### Diagonal sum `H`, trace `λ`, and column matrix `W = o ⊗ r` -/
 
 noncomputable def HMat : Matrix (Fin 4) (Fin 4) ℕ := ∑ s : Fin 4, MMat s s
 noncomputable def lambdaVal : ℕ := Matrix.trace HMat
@@ -819,8 +799,6 @@ lemma WMat_rank_one (p₁ q₁ p₂ q₂ : Fin 4 × Fin 4) :
   have := W0Mat_rank_one p₁ q₁ p₂ q₂
   linear_combination (LVal : ℚ) ^ 8 * this
 
-/-! ### Rank-1 positive integer factorization `W[p, q] = o_p * r_q` -/
-
 noncomputable def wRowGcd0 : ℕ := Finset.univ.gcd (fun q : Fin 4 × Fin 4 => WMat (0, 0) q)
 
 lemma wRowGcd0_pos : 0 < wRowGcd0 := by
@@ -881,7 +859,6 @@ lemma outDeg_pos (p : Fin 4 × Fin 4) : 0 < outDeg p := by
   rw [hz, mul_zero] at h
   omega
 
-/-- Equation (11) matrix factorization: `W[p, q] = o_p * r_q`. -/
 lemma WMat_eq_outDeg_mul_inDeg (p q : Fin 4 × Fin 4) :
     WMat p q = outDeg p * inDeg q := by
   have h1 : WMat p q * WMat (0, 0) (0, 0) = WMat p (0, 0) * WMat (0, 0) q :=

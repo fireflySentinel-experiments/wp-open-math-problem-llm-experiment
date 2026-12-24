@@ -13,7 +13,9 @@ project:
     constructs an explicit finite nonempty alphabet and a bijective 3D cellular
     automaton whose inverse is a cellular automaton, such that under no
     rectangular grouping of cells is the grouped automaton a finite composition
-    of periodic block permutations and partial shifts. The construction builds
+    of periodic block permutations and partial shifts, with neighbourhoods
+    [-1,2]x[-2,3]x{0,1} for the automaton and [-1,2]x[-2,3]x{-1,0} for its
+    inverse. The construction builds
     two 2D subshifts of finite type X and Y over positive integer matrices
     coming from a quaternion division algebra over ℚ, proves that X × Y is
     conjugate to a full shift, and uses vertically periodic strip counts and an
@@ -35,9 +37,9 @@ sources:
       - "Qiyuan (Alex) Gu"
     id: "doi:10.5281/zenodo.25150493"
     type: "paper"
-    location: "Zenodo (2026), Theorem 1.2"
+    location: "Zenodo (2026), Theorems 1.2 and 1.3"
     relationship: "formalizes"
-    note: "The construction of the 3D reversible cellular automaton, the 2D subshifts X and Y, the conjugacy X × Y ≃ F_T, the division-algebra obstruction, and the proof of the existence assertion in Theorem 1.2 are formalized."
+    note: "The construction of the 3D reversible cellular automaton, the 2D subshifts X and Y, the conjugacy X × Y ≃ F_T, the division-algebra obstruction, and Theorem 1.2 including both neighbourhoods are formalized."
     author_endorsement: "participated"
   - title: "Invertible cellular automata: a review"
     authors:
@@ -68,16 +70,8 @@ sources:
 automation:
   methods:
     - method: "agent"
-      models: ["GPT-6.3 Astra", "Gemini 4 Neon"]
-      framework: "internal agent harness"
-      tool_setup: "Obtained with an internal agent harness using GPT-6.3 Astra and Gemini 4 Neon."
-      cost:
-        wall_time: "not tracked"
-        spend_usd: "not tracked"
-        hardware: "not tracked"
-      prompting_notes: "n/a"
-  spend_usd: "not tracked"
-  notes: "The result and the Lean development were obtained with an internal agent harness using GPT-6.3 Astra and Gemini 4 Neon."
+      tool_setup: "With LLM assistance."
+  notes: "The result and the Lean development were obtained with LLM assistance."
 
 status:
   scope: >-
@@ -85,11 +79,25 @@ status:
     cellular automaton F on A^{ℤ³} that is not locally reversible
     (ReversibleCellularAutomata.exists_non_locally_reversible_3d_ca), meaning
     that under no rectangular grouping n 0 × n 1 × n 2 is F^{[n]} a finite
-    composition of periodic block permutations and partial shifts.
+    composition of periodic block permutations and partial shifts; the
+    neighbourhoods of F and its inverse are [-1,2]×[-2,3]×{0,1} and
+    [-1,2]×[-2,3]×{-1,0} (Theorem 1.2). Formalized: there are planar shifts of
+    finite type X, Y and an integer λ > 1 such that X × Y is conjugate to the
+    full shift on λ² symbols, |Fix_{m,n}(X)| = |Fix_{m,n}(Y)| = λ^{mn} for all
+    m, n ≥ 1, and X^{[a,b]} × F_C is not conjugate to any full shift for all
+    a, b ≥ 1 and every finite nonempty alphabet C
+    (ReversibleCellularAutomata.exists_planar_factors_of_full_shift,
+    Theorem 1.3).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
+    - declaration: "ReversibleCellularAutomata.exists_planar_factors_of_full_shift"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
     - declaration: "ReversibleCellularAutomata.exists_non_locally_reversible_3d_ca"
       file: "Solution.lean"
       sorry_count: 0
@@ -107,30 +115,47 @@ fidelity:
     periods m : Fin 3 → ℕ, any finite fundamental domain D ⊂ ℤ³ whose translates
     by m ⊙ ℤ³ partition ℤ³, and any permutation of B^D. A partial shift allows
     any finite track index type ι, any bijection χ : B ≃ ∀ i, T i, and any
-    displacement vectors v : ι → ℤ³. This matches the definition in Section 5 and the
-    existence assertion in Theorem 1.2 of the paper.
+    displacement vectors v : ι → ℤ³. The neighbourhoods are the boxes
+    Finset.Icc ![-1,-2,0] ![2,3,1] and Finset.Icc ![-1,-2,-1] ![2,3,0]. This matches
+    the definitions in Section 5 and Theorem 1.2 of the paper.
+
+    For Theorem 1.3, a planar subshift of finite type is the set of
+    configurations in A^{ℤ²} none of whose translates shows a forbidden pattern
+    on a finite window; a conjugacy is a bijection given in both directions by
+    local rules; the full shift on λ² symbols is Fin (λ²)^{ℤ²}; and |Fix_{m,n}|
+    is the number of points fixed by the translations (m,0) and (0,n).
 
 review:
   status: "agent-reviewed"
-  reviewers:
-    - "Gemini 4 Neon"
   notes: >-
-    Challenge.lean was compared with the paper’s definition of local reversibility
-    and the existence assertion in Theorem 1.2,
-    Toffoli–Margolus (1990, Conjecture 8.1), and Kari (1996, Conjecture 5.3;
-    2018, Problem 3). Lake comparator accepts Solution.lean against
-    Challenge.lean using only propext, Quot.sound and Classical.choice.
+    Challenge.lean was compared with Theorems 1.2 and 1.3 of the paper and the
+    definitions in Sections 2 and 5, with Toffoli–Margolus (1990, Conjecture
+    8.1), and with Kari (1996, Conjecture 5.3; 2018, Problem 3). lake
+    comparator accepts Solution.lean against Challenge.lean under Lean
+    v4.35.0-rc4 and Mathlib v4.35.0-rc4 using only propext, Quot.sound and
+    Classical.choice.
 
 alignment:
   namespace: "ReversibleCellularAutomata"
   statements:
+    - source: "Theorem 1.3 of the paper"
+      lean: "ReversibleCellularAutomata.exists_planar_factors_of_full_shift"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean from RevCA.ShiftX, RevCA.ShiftY, RevCA.PhiConj
+        (RevCA/Factors2D.lean), RevCA.ncard_torusFix_X and RevCA.ncard_torusFix_Y
+        (RevCA/PeriodicCounts.lean) and RevCA.no_conj_fullShift
+        (RevCA/StripCount.lean).
     - source: "Toffoli–Margolus Conjecture 8.1 / Kari Conjecture 5.3 & Problem 3; Theorem 1.2 of the paper"
       lean: "ReversibleCellularAutomata.exists_non_locally_reversible_3d_ca"
       module: "Challenge"
       status: "proved"
       note: >-
         Proved in Solution.lean from RevCA.counterexampleCA,
-        RevCA.isLocallyReversible_implies_blocked_elem and
-        RevCA.counterexample_not_locally_reversible_blocked in RevCA/CA3D.lean.
+        RevCA.isLocallyReversible_implies_blocked_elem,
+        RevCA.counterexample_not_locally_reversible_blocked,
+        RevCA.counterexampleCA_window and RevCA.counterexampleCA_inv_window in
+        RevCA/CA3D.lean.
 
 acknowledgements: "Built on Mathlib."

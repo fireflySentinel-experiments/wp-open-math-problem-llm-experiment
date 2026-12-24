@@ -10,11 +10,6 @@ public import RevCA.LinearObstruction
 namespace RevCA
 open Quat
 
-/-! ## Section 4.1 & 4.2: Strip counting, vertical transfer matrices, and obstruction to full-shift conjugacy -/
-
-/-! ### Part 1: Matrix product trace as closed walks -/
-
-/-- Matrix product of a `Fin n`-indexed family of matrices. -/
 def matProdFin {V : Type*} [Fintype V] [DecidableEq V] {R : Type*} [Semiring R] :
     ∀ {n : ℕ}, (Fin n → Matrix V V R) → Matrix V V R
   | 0, _ => 1
@@ -53,7 +48,7 @@ lemma matProdFin_open_walks {V : Type*} [Fintype V] [DecidableEq V] :
     intro _ Ms u w
     cases n with
     | zero =>
-      simp [matProdFin, Fin.prod_univ_one]
+      simp [matProdFin]
     | succ k =>
       have hk : 0 < k + 1 := Nat.succ_pos k
       rw [matProdFin, Matrix.mul_apply]
@@ -158,9 +153,6 @@ lemma trace_matProdFin_eq_closed_walks {V : Type*} [Fintype V] [DecidableEq V]
           ext; simp [Nat.mod_eq_of_lt hlt]
         rw [hmod]; simp only [e, Equiv.coe_fn_mk, Fin.cons_succ]
 
-/-! ### Part 2: General periodic vertical-strip transfer matrix theorem -/
-
-/-- Canonical reduction `ℤ → Fin n` modulo `n > 0`. -/
 def modFin (n : ℕ) (hn : 0 < n) (z : ℤ) : Fin n :=
   ⟨(z % (n : ℤ)).toNat, by
     have hn0 : (0 : ℤ) < n := by exact_mod_cast hn
@@ -191,7 +183,7 @@ lemma modFin_add_modFin (n : ℕ) (hn : 0 < n) (a b : ℤ) :
   rw [h2]
 
 open Classical in
-/-- Transfer matrix for a vertical strip of radius `r` (window length `2r + 1`). -/
+
 noncomputable def stripTransferMat {Row Λ : Type*} [Fintype Row] (r : ℕ)
     (Good : (Fin (2 * r + 1) → Row) → Λ → Prop) (α : Λ) :
     Matrix (Fin (2 * r) → Row) (Fin (2 * r) → Row) ℕ :=
@@ -202,7 +194,7 @@ noncomputable def stripTransferMat {Row Λ : Type*} [Fintype Row] (r : ℕ)
         Good w α }
 
 open Classical in
-/-- Exact trace identity for a periodic vertical strip of ANY period `n ≥ 1` (even `n < 2r`). -/
+
 theorem trace_stripTransferMat_eq_card {Row Λ : Type*} [Fintype Row] (r : ℕ)
     (Good : (Fin (2 * r + 1) → Row) → Λ → Prop)
     {n : ℕ} (hn : 0 < n) (α : Fin n → Λ) :
@@ -210,7 +202,7 @@ theorem trace_stripTransferMat_eq_card {Row Λ : Type*} [Fintype Row] (r : ℕ)
       Fintype.card
         { σ : Fin n → Row // ∀ j : Fin n,
             Good (fun k : Fin (2 * r + 1) => σ (modFin n hn ((j.val : ℤ) + (k.val : ℤ) - (r : ℤ)))) (α j) } := by
-  -- Step A: Shift σ by r to replace centered window (j + k - r) with unshifted window (j + k)
+
   let eShift :
       { σ : Fin n → Row // ∀ j : Fin n,
           Good (fun k : Fin (2 * r + 1) => σ (modFin n hn ((j.val : ℤ) + (k.val : ℤ) - (r : ℤ)))) (α j) } ≃
@@ -249,7 +241,7 @@ theorem trace_stripTransferMat_eq_card {Row Λ : Type*} [Fintype Row] (r : ℕ)
             modFin_nat n hn i.val]
         congr 1; ext; exact Nat.mod_eq_of_lt i.isLt }
   rw [Fintype.card_congr eShift]
-  -- Step B: Express trace as closed-walk sigma type and biject with unshifted periodic σ
+
   rw [trace_matProdFin_eq_closed_walks hn]
   let WalkType :=
     Σ u : Fin n → (Fin (2 * r) → Row),
@@ -350,13 +342,9 @@ theorem trace_stripTransferMat_eq_card {Row Λ : Type*} [Fintype Row] (r : ℕ)
         exact congr_arg σ h0 }
   exact Fintype.card_congr eWalk
 
-/-! ### Part 3: Fine-grid strip counting `Z_l` and Equations (12)–(13) -/
-
-/-- Number of vertical `l`-periodic paths between two adjacent columns with label words `u, v`. -/
 noncomputable def ZCount (l : ℕ) (u v : Fin l → Fin 4) : ℕ :=
   Matrix.trace (matProdFin (fun j : Fin l => MMat (u j) (v j)))
 
-/-- Equation (12): `Z_l(u, v) = L^{2l} τ(a_{u_0} ⋯ a_{u_{l-1}}) τ(b_{v_{l-1}} ⋯ b_{v_0})`. -/
 lemma ZCount_cast {l : ℕ} (hl : 0 < l) (u v : Fin l → Fin 4) :
     (ZCount l u v : ℚ) =
       (LVal : ℚ) ^ (2 * l) *
@@ -439,7 +427,7 @@ lemma sum_ZCount_chain {l : ℕ} (hl : 0 < l) :
     intro _ s t
     cases m with
     | zero =>
-      simp [Fin.prod_univ_one]
+      simp
     | succ k =>
       have hk : 0 < k + 1 := Nat.succ_pos k
       let e : ((Fin l → Fin 4) × (Fin k → (Fin l → Fin 4))) ≃ (Fin (k + 1) → (Fin l → Fin 4)) :=
@@ -485,7 +473,7 @@ lemma sum_ZCount_chain {l : ℕ} (hl : 0 < l) :
           · refine Finset.prod_congr rfl fun c _ => ?_
             have hcl : ¬ (c.castSucc.val + 1 = k + 2) := by
               have := c.isLt; simp only [Fin.val_castSucc]; omega
-            rw [dif_neg hcl]
+            rw [dite_eq_right hcl]
             congr 1
             · by_cases hc0 : c.val = 0
               · have hc0' : c.castSucc.val = 0 := hc0
@@ -528,9 +516,6 @@ lemma sum_ZCount_chain {l : ℕ} (hl : 0 < l) :
         _ = lambdaVal ^ (l * (k + 1)) * ZCount l s t := by
               rw [mul_add, mul_one, pow_add]; ring
 
-/-! ### Part 4: Fixed-exterior strip configurations and proof of `no_conj_fullShift` -/
-
-/-- Flatten a coarse label sequence `α : Fin n → (Fin b → Fin 4)` to a fine word `Fin (b * n) → Fin 4`. -/
 def flatWord {b n : ℕ} (hb : 0 < b) (α : Fin n → (Fin b → Fin 4)) (j : Fin (b * n)) : Fin 4 :=
   α ⟨j.val / b, by
       have := j.isLt
@@ -574,7 +559,6 @@ lemma flatWord_block {b n : ℕ} (hb : 0 < b) (hn : 0 < n) (α : Fin n → (Fin 
     dsimp only
     rw [hval, Nat.mul_add_mod, Nat.mod_eq_of_lt k.isLt]
 
-/-- The list product of `aElem` over `flatWord α` equals the product of block words. -/
 lemma listProd_aElem_flatWord {b n : ℕ} (hb : 0 < b) (α : Fin n → (Fin b → Fin 4)) :
     (List.ofFn (fun j : Fin (b * n) => aElem (flatWord hb α j))).prod =
       (List.ofFn (fun i : Fin n => (List.ofFn (fun k : Fin b => aElem (α i k))).prod)).prod := by
@@ -645,7 +629,6 @@ lemma listProd_bElem_flatWord_rev {b n : ℕ} (hb : 0 < b) (β : Fin n → (Fin 
         List.ofFn_succ', List.concat_eq_append, List.reverse_append, List.reverse_singleton,
         List.prod_append, List.prod_singleton]
 
-
 private lemma periodic_int_mul {α : Type*} (f : ℤ → α) (p : ℕ)
     (hstep : ∀ y : ℤ, f (y + (p : ℤ)) = f y) (y d : ℤ) :
     f (y + (p : ℤ) * d) = f y := by
@@ -680,7 +663,7 @@ private lemma block2_symm_apply {A : Type*} (a b : ℕ) (ha : 0 < a) (hb : 0 < b
             omega⟩,
          ⟨(q.2 % (b : ℤ)).toNat, by
             have hb0 : (0 : ℤ) < b := by exact_mod_cast hb
-            have h1 := Int.emod_nonneg q.2 (ne_of_gt hb0)
+            have := Int.emod_nonneg q.2 (ne_of_gt hb0)
             have h2 := Int.emod_lt_of_pos q.2 hb0
             omega⟩) := rfl
 
@@ -785,8 +768,8 @@ private def fineToC {Nstar n : ℕ} (hn : 0 < n) {C : Type*} (c₀ : C)
 private lemma card_stripType_eq_fine
     {a b Nstar n : ℕ} (ha : 0 < a) (hb : 0 < b) (hNstar : 0 < Nstar) (hn : 0 < n)
     {C : Type*} [Fintype C] (c₀ : C) (α β : Fin n → (Fin b → Fin 4)) :
-    ∃ e : StripType (Nstar := Nstar) ha hb hn c₀ α β ≃
-      FineDataTy (m := a * Nstar) (Nat.mul_pos hb hn) Nstar n C (flatWord hb α) (flatWord hb β),
+    Nonempty (StripType (Nstar := Nstar) ha hb hn c₀ α β ≃
+      FineDataTy (m := a * Nstar) (Nat.mul_pos hb hn) Nstar n C (flatWord hb α) (flatWord hb β)) ∧
       Fintype.card (FineDataTy (m := a * Nstar) (Nat.mul_pos hb hn) Nstar n C (flatWord hb α) (flatWord hb β)) =
         Fintype.card C ^ (Nstar * n) * lambdaVal ^ (b * n * (a * Nstar - 1)) *
           ZCount (b * n) (flatWord hb α) (flatWord hb β) := by
@@ -896,7 +879,7 @@ private lemma card_stripType_eq_fine
               rw [fineToX_of_mem hl mid colData h0]
               dsimp only; rw [hnext_j]
             rw [hval_here, hlblR, hstU]
-            simpa [Fin.val_castLE] using ((colData cf).2 jf).isLt
+            simp only [Fin.val_castLE]; exact ((colData cf).2 jf).isLt
           · dsimp only [xF]
             by_cases him : i = (m : ℤ)
             · rw [him, fineToX_of_eq_m hl mid colData j]; exact MMat_pos _ _ _ _
@@ -914,7 +897,7 @@ private lemma card_stripType_eq_fine
           · funext ⟨ik, jk⟩
             simp only [z, shift2, block2, Equiv.coe_fn_mk]
             have hadd : (b : ℤ) * (J + (n : ℤ)) + (jk : ℤ) =
-                ((b : ℤ) * J + (jk : ℤ)) + (l : ℤ) := by dsimp [l]; push_cast; ring
+                ((b : ℤ) * J + (jk : ℤ)) + (l : ℤ) := by dsimp [l]; ring
             rw [add_zero, hadd]
             exact fineToX_periodic hl mid colData _ _
           · dsimp only [z, shift2, cCfg, fineToC]
@@ -1057,7 +1040,7 @@ private lemma card_stripType_eq_fine
             have hc' : (⟨(c.val : ℤ).toNat, by omega⟩ : Fin m) = c := by ext; simp
             dsimp only; rw [Fin.val_castLE, hj]
             exact congr_arg (fun c' : Fin m => ((colData c').2 j).val) hc' }
-  exact ⟨eStripFine, hcardFine⟩
+  exact ⟨⟨eStripFine⟩, hcardFine⟩
 
 private def padL {B : Type*} (r : ℕ) (b₀ : B) (wL : Fin (2 * r + 1) → (Fin (2 * r + 1) → B)) : Config2 B :=
   fun ⟨X, Y⟩ =>
@@ -1293,10 +1276,10 @@ private noncomputable def strip_equiv_bands
                 (congr_fun (congr_fun (Equiv.apply_symm_apply (block2 a b ha hb) (fun p => (z p).1)) ((Nstar : ℤ), (j.val : ℤ))) (i, k)).symm
               rw [hbl]
               by_cases hi0 : i.val = 0
-              · rw [if_pos hi0, hi0]
+              · rw [ite_eq_left hi0, hi0]
                 have hm_eq : (a : ℤ) * (Nstar : ℤ) + (0 : ℕ) = ((a * Nstar : ℕ) : ℤ) := by push_cast; ring
                 rw [hm_eq, hxm, flatWord_block hb hn β (j.val : ℤ) k, hjmod]
-              · rw [if_neg hi0]
+              · rw [ite_eq_right hi0]
                 have hgt : (a : ℤ) * (Nstar : ℤ) + (i.val : ℤ) > ((a * Nstar : ℕ) : ℤ) := by push_cast; omega
                 exact hxhi _ hgt _
             · intro X hXlo hXhi
@@ -1428,7 +1411,7 @@ private noncomputable def strip_equiv_bands
                rw [hm_eq] at hi
                have hrem_gt : 0 < i % (a : ℤ) := by linarith
                omega
-             rw [hcolR_X _ _ _, if_neg hrem_pos]
+             rw [hcolR_X _ _ _, ite_eq_right hrem_pos]
            · exact congr_fun (congr_arg Prod.fst (hallR _ (lt_of_le_of_ne hdiv_ge (Ne.symm hEq)) _)) _,
          fun j => by
            rw [block2_symm_apply]
@@ -1440,7 +1423,7 @@ private noncomputable def strip_equiv_bands
              push_cast; rw [Int.mul_emod_right]
            rw [hdiv]
            have h0 : (((a * Nstar : ℕ) : ℤ) % (a : ℤ)).toNat = 0 := by rw [hmod]; rfl
-           rw [hcolR_X _ _ _, if_pos h0]
+           rw [hcolR_X _ _ _, ite_eq_left h0]
            have hj_eq : j = (b : ℤ) * (j / (b : ℤ)) + ((j % (b : ℤ)).toNat : ℤ) := by
              rw [Int.toNat_of_nonneg (Int.emod_nonneg j (ne_of_gt hb0))]
              exact (Int.mul_ediv_add_emod j b).symm
@@ -1506,7 +1489,7 @@ private lemma no_trace_splitting_from_block_count
     {b : ℕ} (hb : 0 < b) {V : Type*} [Fintype V] [DecidableEq V]
     (PL QR : (Fin b → Fin 4) → Matrix V V ℕ)
     (cBase : ℚ) (hcBase_pos : 0 < cBase)
-    (hcountQ : ∀ {n : ℕ} (hn : 0 < n) (α β : Fin n → (Fin b → Fin 4)),
+    (hcountQ : ∀ {n : ℕ}, 0 < n → ∀ (α β : Fin n → (Fin b → Fin 4)),
       cBase ^ n * (ZCount (b * n) (flatWord hb α) (flatWord hb β) : ℚ) =
         ((Matrix.trace (matProdFin (fun j : Fin n => PL (α j))) : ℕ) : ℚ) *
         ((Matrix.trace (matProdFin (fun j : Fin n => QR (β j))) : ℕ) : ℚ)) :
@@ -1815,7 +1798,6 @@ private lemma no_trace_splitting_from_block_count
           ((∏ j, bCoords (uB⁻¹ * yf j) (ts j)) * trd (List.ofFn fun j => uB * bElem (ts j)).reverse.prod) := by ring
   exact no_trace_splitting P_lin Q_lin hmultilin
 
-/-- Main theorem of Section 4: `X^{[a,b]} × ℱ_C` is not conjugate to any full shift `ℱ_B`. -/
 theorem no_conj_fullShift
     (a b : ℕ) (ha : 0 < a) (hb : 0 < b)
     (C B : Type*) [Fintype C] [Nonempty C] [Fintype B] [Nonempty B]
@@ -1836,7 +1818,7 @@ theorem no_conj_fullShift
     dsimp [cBase]; positivity
   refine no_trace_splitting_from_block_count hb PL QR cBase hcBase_pos ?_
   intro n hn α β
-  obtain ⟨eFine, hcardFine⟩ := card_stripType_eq_fine ha hb hNstar hn c₀ α β
+  obtain ⟨⟨eFine⟩, hcardFine⟩ := card_stripType_eq_fine ha hb hNstar hn c₀ α β
   let eBands := strip_equiv_bands ha hb hn c₀ Ψ α β
   have hnat : Fintype.card C ^ (Nstar * n) * lambdaVal ^ (b * n * (a * Nstar - 1)) *
         ZCount (b * n) (flatWord hb α) (flatWord hb β) =

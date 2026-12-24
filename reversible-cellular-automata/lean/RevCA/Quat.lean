@@ -13,8 +13,6 @@ public import Mathlib.Tactic
 
 namespace RevCA
 
-/-! ## Section 1: Parameters and the quaternion division ring `D` -/
-
 def hVal : ℚ := 1 / (2 ^ 25 : ℚ)
 def deltaVal : ℚ := hVal ^ 2
 def dVal : ℚ := 1 - deltaVal
@@ -29,8 +27,6 @@ lemma etaVal_pos : (0 : ℚ) < etaVal := by unfold etaVal; norm_num
 lemma hVal_ne_zero : hVal ≠ 0 := ne_of_gt hVal_pos
 lemma etaVal_ne_zero : etaVal ≠ 0 := ne_of_gt etaVal_pos
 
-/-- Elements of the quaternion algebra `D = ℚ⟨i, j⟩ / (i² - d, j² + 1, ij + ji)`
-in the basis `1, i, j, k = ij`. -/
 @[ext]
 structure Quat where
   c0 : ℚ
@@ -157,8 +153,6 @@ lemma mul_conj (x : Quat) : x * conj x = algebraMap ℚ Quat (qnorm x) := by
 lemma conj_mul (x : Quat) : conj x * x = algebraMap ℚ Quat (qnorm x) := by
   ext <;> simp only [conj, qnorm, mul_c0, mul_c1, mul_c2, mul_c3,
     algebraMap_c0, algebraMap_c1, algebraMap_c2, algebraMap_c3] <;> ring
-
-/-! ### Division ring proof via mod-3 infinite descent -/
 
 private lemma dvd_three_of_sum_sq {a b : ℤ} (h : (3 : ℤ) ∣ a ^ 2 + b ^ 2) :
     (3 : ℤ) ∣ a ∧ (3 : ℤ) ∣ b := by
@@ -298,8 +292,6 @@ noncomputable instance : DivisionRing Quat where
   nnqsmul := _
   qsmul := _
 
-/-! ### Vector space structure and reduced trace -/
-
 def toVec : Quat ≃ₗ[ℚ] (Fin 4 → ℚ) where
   toFun x := ![x.c0, x.c1, x.c2, x.c3]
   invFun v := ⟨v 0, v 1, v 2, v 3⟩
@@ -338,8 +330,6 @@ lemma eq_sum_stdBasis (x : Quat) :
 
 lemma qk_eq : qk = qi * qj := by ext <;> simp [qi, qj, qk]
 
-/-! ### Left-right operators `[a, b]` and trace formula (2) -/
-
 def lrMat (a b : Quat) : Matrix (Fin 4) (Fin 4) ℚ :=
   fun r c => toVec (a * stdBasisElem c * b) r
 
@@ -357,7 +347,7 @@ lemma lrMat_mul (a₁ b₁ a₂ b₂ : Quat) :
   have h1 : ((lrMat a₁ b₁ * lrMat a₂ b₂).mulVec (toVec (stdBasisElem c))) r =
       (lrMat (a₁ * a₂) (b₂ * b₁)).mulVec (toVec (stdBasisElem c)) r := by
     rw [← Matrix.mulVec_mulVec, ← toVec_mul_eq, ← toVec_mul_eq, ← toVec_mul_eq]
-    congr 1; simp [mul_assoc]
+    simp [mul_assoc]
   have hvec : ∀ (M : Matrix (Fin 4) (Fin 4) ℚ),
       M.mulVec (toVec (stdBasisElem c)) r = M r c := fun M => by
     simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_four,
@@ -368,15 +358,12 @@ lemma lrMat_mul (a₁ b₁ a₂ b₂ : Quat) :
 lemma lrMat_one : lrMat 1 1 = 1 := by
   ext r c; fin_cases r <;> fin_cases c <;> simp [lrMat, qi, qj, qk]
 
-/-- Equation (2): `Tr [a, b] = τ(a) τ(b)`. -/
 lemma trace_lrMat (a b : Quat) : Matrix.trace (lrMat a b) = trd a * trd b := by
   simp only [Matrix.trace, Matrix.diag, lrMat, Fin.sum_univ_four,
     toVec_0, toVec_1, toVec_2, toVec_3,
     stdBasisElem_0, stdBasisElem_1, stdBasisElem_2, stdBasisElem_3,
     qi, qj, qk, trd, mul_c0, mul_c1, mul_c2, mul_c3, one_c0, one_c1, one_c2, one_c3]
   ring
-
-/-! ### Basis families `z_s(t)`, `a_s`, `b_s`, change-of-basis `J_t`, and identity (5) -/
 
 def signEps : Fin 4 → ℚ := ![-1, -1, 1, 1]
 def signNu : Fin 4 → ℚ := ![-1, 1, -1, 1]
@@ -429,16 +416,16 @@ lemma JInvMat_mul_JMat {t : ℚ} (ht : t ≠ 0) : JInvMat t * JMat t = 1 := by
     toVec_0, toVec_1, toVec_2, toVec_3,
     stdBasisElem_0, stdBasisElem_1, stdBasisElem_2, stdBasisElem_3, zVec]
   fin_cases r <;> fin_cases c <;>
-    simp [qi, qj, qk, Matrix.one_apply] <;>
+    simp [qi, qj, qk] <;>
     field_simp [ht] <;> ring
 
 lemma JMat_mul_JInvMat {t : ℚ} (ht : t ≠ 0) : JMat t * JInvMat t = 1 := by
   ext r c
   simp only [Matrix.mul_apply, JInvMat, JMat, Fin.sum_univ_four, coords,
-    toVec_0, toVec_1, toVec_2, toVec_3,
-    stdBasisElem_0, stdBasisElem_1, stdBasisElem_2, stdBasisElem_3, zVec]
+
+    zVec]
   fin_cases r <;> fin_cases c <;>
-    simp [qi, qj, qk, Matrix.one_apply] <;>
+    simp [qi, qj, qk] <;>
     field_simp [ht] <;> ring
 
 lemma sum_coords_smul_zVec {t : ℚ} (ht : t ≠ 0) (x : Quat) :
@@ -457,7 +444,6 @@ lemma coords_zVec {t : ℚ} (ht : t ≠ 0) (s s' : Fin 4) :
   have := congr_fun (congr_fun (JInvMat_mul_JMat ht) s') s
   simpa [Matrix.mul_apply, JMat, Matrix.one_apply, coords_eq_mulVec, Matrix.mulVec, dotProduct] using this
 
-/-- Equation (5): `∑ s, a_s * x * b_s = 4 e τ(e x)`. -/
 lemma sum_aElem_mul_bElem (x : Quat) :
     ∑ s : Fin 4, aElem s * x * bElem s = (4 * trd (qe * x)) • qe := by
   have hd : dVal = 1 - hVal ^ 2 := rfl
@@ -482,12 +468,10 @@ lemma bElem_ne_zero (s : Fin 4) : bElem s ≠ 0 := by
   fin_cases s <;>
     simp [bElem, deltaVal, hVal] at this <;> norm_num at this
 
-/-- Explicit rational coordinates showing `{aElem s}` spans `Quat` (it's a basis). -/
 lemma eq_sum_aElem (x : Quat) :
     x = ∑ s : Fin 4, coords hVal x s • aElem s :=
   (sum_coords_smul_zVec hVal_ne_zero x).symm
 
-/-- Explicit rational coordinates showing `{bElem s}` spans `Quat` (it's a basis). -/
 def bCoords (x : Quat) (s : Fin 4) : ℚ :=
   let v0 := (x.c0 - dVal * x.c1) / (deltaVal / 2)
   let v1 := (x.c1 - v0) * (2 * dVal / hVal)
@@ -510,8 +494,6 @@ lemma eq_sum_bElem (x : Quat) :
     field_simp [hne_d, hne_h, hne_del]
     rw [hd, hdel]
     ring
-
-/-! ### Operator matrices `opMat`, `KMat`, `N0Mat`, Kronecker products, and Swap `RMat` -/
 
 def opMat (t : ℚ) (a b : Quat) : Matrix (Fin 4) (Fin 4) ℚ :=
   fun r c => coords t (a * zVec t c * b) r
@@ -548,7 +530,6 @@ lemma trace_opMat {t : ℚ} (ht : t ≠ 0) (a b : Quat) :
 def KMat (s t : Fin 4) : Matrix (Fin 4) (Fin 4) ℚ := opMat etaVal (aElem s) (bElem t)
 def N0Mat (s t : Fin 4) : Matrix (Fin 4) (Fin 4) ℚ := opMat 1 (aElem s) (bElem t)
 
-/-- Kronecker product of `4 × 4` matrices indexed by `Fin 4 × Fin 4`. -/
 def kron {α : Type*} [Mul α] (A B : Matrix (Fin 4) (Fin 4) α) :
     Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) α :=
   fun p q => A p.1 q.1 * B p.2 q.2
@@ -588,7 +569,6 @@ def omegaCoeff : Fin 4 → ℚ := ![1 / 2, 1 / (2 * dVal), -(1 / 2), 1 / (2 * dV
 @[simp] lemma omegaCoeff_2 : omegaCoeff 2 = -(1 / 2) := rfl
 @[simp] lemma omegaCoeff_3 : omegaCoeff 3 = 1 / (2 * dVal) := rfl
 
-/-- Swap operator `S` (right multiplication by `Ω` in `D ⊗ D`), in the standard basis. -/
 def SMat : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℚ :=
   ∑ m : Fin 4, omegaCoeff m • kron (lrMat 1 (stdBasisElem m)) (lrMat 1 (stdBasisElem m))
 
@@ -645,7 +625,7 @@ private lemma SMat_swap_qi_left :
     ← lrMat_one, kron_mul, lrMat_mul, one_mul, mul_one,
     qi_mul_qi, qi_mul_qj, qj_mul_qi, qi_mul_qk, qk_mul_qi,
     lrMat_right_smul, lrMat_right_neg, kron_smul_left, kron_smul_right,
-    hnegR, smul_smul, smul_neg, h1, h2, neg_smul, neg_neg, Matrix.neg_mul, Matrix.mul_neg]
+    hnegR, smul_smul, smul_neg, h1, neg_smul, neg_neg, Matrix.neg_mul, Matrix.mul_neg]
   abel
 
 private lemma SMat_swap_qj_left :
@@ -710,7 +690,6 @@ lemma SMat_swap_right_both (b c : Quat) :
   rw [h1, h2, ← Matrix.mul_assoc, SMat_swap_left, Matrix.mul_assoc, SMat_swap_right,
       ← Matrix.mul_assoc]
 
-/-- Main intertwining identity for `S` and `[a, b] ⊗ [c, d']`. -/
 lemma SMat_intertwine (a b c d' : Quat) :
     SMat * kron (lrMat a b) (lrMat c d') = kron (lrMat a d') (lrMat c b) * SMat := by
   have hL : kron (lrMat a b) (lrMat c d') =
@@ -722,7 +701,6 @@ lemma SMat_intertwine (a b c d' : Quat) :
   rw [hL, hR, ← Matrix.mul_assoc, SMat_comm_left, Matrix.mul_assoc, SMat_swap_right_both,
       ← Matrix.mul_assoc]
 
-/-- Equation (3a): `Ω² = 1`, i.e., `S² = I`. -/
 lemma SMat_sq : SMat * SMat = 1 := by
   have hne : dVal ≠ 0 := dVal_ne_zero
   have hneg2 : ∀ A : Matrix (Fin 4) (Fin 4) ℚ, kron (-A) (-A) = kron A A := by
@@ -741,8 +719,6 @@ lemma SMat_sq : SMat * SMat = 1 := by
   simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
   field_simp [hne]
   ring
-
-/-! ### `RMat`, `RInvMat`, and Equation (6) -/
 
 def RMat : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℚ :=
   kron (JInvMat 1) (JInvMat 1) * SMat * kron (JMat etaVal) (JMat etaVal)
@@ -780,7 +756,6 @@ lemma RInvMat_mul_RMat : RInvMat * RMat = 1 := by
     _ = 1 := by
         rw [kron_mul, JInvMat_mul_JMat etaVal_ne_zero, kron_one]
 
-/-- Equation (6): `R (K_{st} ⊗ K_{vu}) R⁻¹ = N⁰_{su} ⊗ N⁰_{vt}`. -/
 lemma RMat_conj_KMat (s t u v : Fin 4) :
     RMat * kron (KMat s t) (KMat v u) * RInvMat = kron (N0Mat s u) (N0Mat v t) := by
   unfold RMat RInvMat KMat N0Mat
@@ -823,7 +798,6 @@ lemma RMat_conj_KMat (s t u v : Fin 4) :
         kron (JMat 1) (JMat 1) := by
         rw [SMat_sq, Matrix.mul_one]
 
-/-- Key formula for `(K_{st} ⊗ K_{vu}) R⁻¹` used in Section 2 positivity. -/
 lemma KMat_kron_mul_RInvMat (s t u v : Fin 4) :
     kron (KMat s t) (KMat v u) * RInvMat =
       kron (JInvMat etaVal) (JInvMat etaVal) * SMat *
@@ -850,8 +824,6 @@ lemma KMat_kron_mul_RInvMat (s t u v : Fin 4) :
     _ = kron (JInvMat etaVal) (JInvMat etaVal) * SMat *
         kron (lrMat (aElem s) (bElem u) * JMat 1) (lrMat (aElem v) (bElem t) * JMat 1) := by
         rw [kron_mul, JMat_mul_JInvMat one_ne_zero, kron_one, Matrix.mul_one]
-
-/-! ### Rank-1 diagonal sums `H0` and `H0'` -/
 
 def H0Mat : Matrix (Fin 4) (Fin 4) ℚ := ∑ s : Fin 4, KMat s s
 def H0'Mat : Matrix (Fin 4) (Fin 4) ℚ := ∑ s : Fin 4, N0Mat s s
@@ -881,7 +853,6 @@ lemma H0Mat_rank_one (r₁ c₁ r₂ c₂ : Fin 4) :
     H0Mat r₁ c₁ * H0Mat r₂ c₂ = H0Mat r₁ c₂ * H0Mat r₂ c₁ := by
   simp [H0Mat_entry]; ring
 
-/-- Column matrix `W0 = ∑_{s,u} N0_{su} ⊗ N0_{us} = R (H0 ⊗ H0) R⁻¹`. -/
 def W0Mat : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℚ :=
   ∑ s : Fin 4, ∑ u : Fin 4, kron (N0Mat s u) (N0Mat u s)
 

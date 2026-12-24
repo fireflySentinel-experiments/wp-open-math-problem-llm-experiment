@@ -2,7 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "ReversibleCellularAutomata.exists_non_locally_reversible_3d_ca"
+    "ReversibleCellularAutomata.exists_non_locally_reversible_3d_ca",
+    "ReversibleCellularAutomata.exists_planar_factors_of_full_shift"
   ],
   "definition_names": [],
   "permitted_axioms": [

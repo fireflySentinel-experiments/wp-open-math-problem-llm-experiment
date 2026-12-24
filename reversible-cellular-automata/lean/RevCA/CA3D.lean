@@ -8,10 +8,6 @@ public import RevCA.StripCount
 
 namespace RevCA
 
-/-! ## Section 5: The 3D reversible cellular automaton and non-local-reversibility -/
-
-/-! ### Part 1: 3D configurations, shifts, reversible CAs, and 3D blocking -/
-
 abbrev Config3 (A : Type*) := (ℤ × ℤ × ℤ) → A
 
 def shift3 {A : Type*} (v : ℤ × ℤ × ℤ) (c : Config3 A) : Config3 A :=
@@ -36,7 +32,6 @@ lemma agreeOnBox3_mono {A : Type*} {rxy₁ rxy₂ rz₁ rz₂ : ℕ}
       (le_trans hdy (by exact_mod_cast hxy))
       (le_trans hdz (by exact_mod_cast hz))
 
-/-- A 3D cellular automaton (shift-equivariant local map on `A^{ℤ³}`). -/
 structure CA3 (A : Type*) where
   toFun : Config3 A → Config3 A
   shift_eq : ∀ v c, toFun (shift3 v c) = shift3 v (toFun c)
@@ -44,7 +39,6 @@ structure CA3 (A : Type*) where
   zRadius : ℕ
   local_eq : ∀ c₁ c₂ p, AgreeOnBox3 xyRadius zRadius p c₁ c₂ → toFun c₁ p = toFun c₂ p
 
-/-- A 3D reversible cellular automaton (bijective 3D CA whose inverse is also a 3D CA). -/
 structure RevCA3 (A : Type*) where
   toCA : CA3 A
   invCA : CA3 A
@@ -105,8 +99,6 @@ def listComp {A : Type*} : List (RevCA3 A) → RevCA3 A
   | G :: Gs => G.comp (listComp Gs)
 
 end RevCA3
-
-/-! ### 3D spatial blocking `block3` -/
 
 lemma ediv_diff_bound3 {a r : ℕ} (ha : 0 < a) (x dx : ℤ) (i : Fin a) (hdx : |dx| ≤ r) :
     |((a : ℤ) * x + (i : ℤ) + dx) / (a : ℤ) - x| ≤ (r + 1 : ℕ) := by
@@ -226,9 +218,6 @@ def RevCA3.block {A : Type*} (a b c₀ : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 
   right_inv C := by
     simp only [CA3.block, Equiv.symm_apply_apply, G.right_inv, Equiv.apply_symm_apply]
 
-/-! ### Part 2: Elementary reversible layers (cell permutations and partial shifts) -/
-
-/-- A cell permutation CA applying a bijection `π : A ≃ A` independently at every cell. -/
 def cellPermCA {A : Type*} (π : A ≃ A) : RevCA3 A where
   toCA :=
     { toFun := fun c p => π (c p)
@@ -278,8 +267,6 @@ lemma abs_snd2_le_maxZRad {ι : Type} [Fintype ι] (v : ι → ℤ × ℤ × ℤ
   have h3 : ((v i).2.2.natAbs : ℤ) ≤ (maxZRad v : ℤ) := by exact_mod_cast h2
   rwa [Int.natCast_natAbs] at h3
 
-/-- A generalized partial shift CA shifting each track `i ∈ ι` of a product decomposition `A ≃ ∀ i, B i`
-    by an arbitrary displacement `v i ∈ ℤ³`. -/
 def partialShiftCA {A : Type*} {ι : Type} [Fintype ι] {B : ι → Type}
     (e : A ≃ ∀ i, B i) (v : ι → ℤ × ℤ × ℤ) : RevCA3 A where
   toCA :=
@@ -287,7 +274,7 @@ def partialShiftCA {A : Type*} {ι : Type} [Fintype ι] {B : ι → Type}
       shift_eq := fun w c => by
         funext ⟨x, y, z⟩
         dsimp only [shift3]
-        congr 1; funext i; congr 1
+        congr 1; funext i
         have h1 : x + (v i).1 + w.1 = x + w.1 + (v i).1 := by ring
         have h2 : y + (v i).2.1 + w.2.1 = y + w.2.1 + (v i).2.1 := by ring
         have h3 : z + (v i).2.2 + w.2.2 = z + w.2.2 + (v i).2.2 := by ring
@@ -303,7 +290,7 @@ def partialShiftCA {A : Type*} {ι : Type} [Fintype ι] {B : ι → Type}
       shift_eq := fun w c => by
         funext ⟨x, y, z⟩
         dsimp only [shift3]
-        congr 1; funext i; congr 1
+        congr 1; funext i
         have h1 : x - (v i).1 + w.1 = x + w.1 - (v i).1 := by ring
         have h2 : y - (v i).2.1 + w.2.1 = y + w.2.1 - (v i).2.1 := by ring
         have h3 : z - (v i).2.2 + w.2.2 = z + w.2.2 - (v i).2.2 := by ring
@@ -335,29 +322,22 @@ def partialShiftCA {A : Type*} {ι : Type} [Fintype ι] {B : ι → Type}
       funext i; simp only [add_sub_cancel_right]
     rw [this, Equiv.symm_apply_apply]
 
-/-- Predicate: a map on `Config3 A` is a cell permutation. -/
 def IsCellPerm {A : Type*} (f : Config3 A → Config3 A) : Prop :=
   ∃ π : A ≃ A, f = (cellPermCA π).toCA.toFun
 
-/-- Predicate: a map on `Config3 A` is a generalized partial shift (arbitrary track decomposition). -/
 def IsPartialShift {A : Type*} (f : Config3 A → Config3 A) : Prop :=
   ∃ (ι : Type) (_ : Fintype ι) (B : ι → Type) (_ : ∀ i, Fintype (B i))
     (e : A ≃ ∀ i, B i) (v : ι → ℤ × ℤ × ℤ),
     f = (partialShiftCA e v).toCA.toFun
 
-/-- Predicate: a map on `Config3 A` is an elementary reversible layer (cell permutation or partial shift). -/
 def IsElemLayer {A : Type*} (f : Config3 A → Config3 A) : Prop :=
   IsCellPerm f ∨ IsPartialShift f
 
-/-- Predicate: a map on `Config3 A` is a finite composition of cell permutations and partial shifts. -/
 def IsCompOfElemLayers {A : Type*} (F : Config3 A → Config3 A) : Prop :=
   ∃ fs : List (Config3 A → Config3 A),
     (∀ f ∈ fs, IsElemLayer f) ∧
     fs.foldr (fun f acc => f ∘ acc) id = F
 
-/-! ### Part 3: Slice space `ℛ_r(G)`, elementary layers, and composition theorem (17) -/
-
-/-- The 2D horizontal slice space `ℛ_r(G) = {(w_{[0, 2r)}, (Gw)_{[-r, r)}) : w ∈ A^{ℤ³}}`. -/
 def SliceSpace {A : Type*} (r : ℕ) (G : RevCA3 A) :
     Set (Config2 ((Fin (2 * r) → A) × (Fin (2 * r) → A))) :=
   { c | ∃ w : Config3 A, ∀ x y : ℤ,
@@ -366,9 +346,8 @@ def SliceSpace {A : Type*} (r : ℕ) (G : RevCA3 A) :
 
 lemma sliceSpace_congr {A : Type*} (r : ℕ) {G₁ G₂ : RevCA3 A}
     (h : G₁.toCA.toFun = G₂.toCA.toFun) : SliceSpace r G₁ = SliceSpace r G₂ := by
-  ext c; simp only [SliceSpace, Set.mem_setOf_eq, h]
+  ext c; simp only [SliceSpace, Set.mem_ofPred_eq, h]
 
-/-- For a cell permutation `π`, `ℛ_r(π)` is conjugate to the full 2D shift on `Fin (3r) → A`. -/
 def sliceSpace_cellPerm {A : Type*} [Nonempty A] (r : ℕ) (π : A ≃ A) :
     Conj2 (SliceSpace r (cellPermCA π)) (FullShift2 (Fin (3 * r) → A)) where
   toMap :=
@@ -396,12 +375,12 @@ def sliceSpace_cellPerm {A : Type*} [Nonempty A] (r : ℕ) (π : A ≃ A) :
         · have hi : -(r : ℤ) ≤ (i.val : ℤ) ∧ (i.val : ℤ) < 2 * (r : ℤ) := by
             have := i.isLt; constructor <;> omega
           dsimp only
-          rw [dif_pos hi]
+          rw [dite_eq_left hi]
           exact congr_arg (f (x, y)) (Fin.ext (by dsimp only; omega))
         · have hj : -(r : ℤ) ≤ (j.val : ℤ) - (r : ℤ) ∧ (j.val : ℤ) - (r : ℤ) < 2 * (r : ℤ) := by
             have := j.isLt; constructor <;> omega
           dsimp only [cellPermCA]
-          rw [dif_pos hj]
+          rw [dite_eq_left hj]
           exact congr_arg π (congr_arg (f (x, y)) (Fin.ext (by dsimp only; simp only [sub_add_cancel, Int.toNat_natCast])))
       shift_eq := fun _ _ _ => rfl
       radius := 0
@@ -413,11 +392,11 @@ def sliceSpace_cellPerm {A : Type*} [Nonempty A] (r : ℕ) (π : A ≃ A) :
     dsimp only
     apply Prod.ext <;> funext k <;> dsimp only
     · have h1 : ¬ (k.val + r < r) := by omega
-      rw [dif_neg h1]
+      rw [dite_eq_right h1]
       exact congr_arg (c (x, y)).1 (Fin.ext (by dsimp only; omega))
     · by_cases hk : k.val < r
-      · rw [dif_pos hk, Equiv.apply_symm_apply]
-      · rw [dif_neg hk]
+      · rw [dite_eq_left hk, Equiv.apply_symm_apply]
+      · rw [dite_eq_right hk]
         have h1 := (hw x y).1 ⟨k.val - r, by omega⟩
         have h2 := (hw x y).2 k
         dsimp only [cellPermCA] at h2
@@ -430,7 +409,6 @@ def sliceSpace_cellPerm {A : Type*} [Nonempty A] (r : ℕ) (π : A ≃ A) :
     · rw [Equiv.symm_apply_apply]
     · exact congr_arg (f (x, y)) (Fin.ext (by dsimp only; omega))
 
-/-- Index set of z-layers visible on track `i` in `ℛ_r(partialShiftCA e v)`. -/
 abbrev TrackDom (r : ℕ) (dz : ℤ) : Type :=
   { z : ℤ // (0 ≤ z ∧ z < 2 * (r : ℤ)) ∨ (-(r : ℤ) + dz ≤ z ∧ z < (r : ℤ) + dz) }
 
@@ -443,7 +421,6 @@ lemma finite_trackDom (r : ℕ) (dz : ℤ) : Finite (TrackDom r dz) := by
     · exact ⟨le_trans (min_le_right _ _) h1, lt_of_lt_of_le h2 (le_max_right _ _)⟩
   · intro x y h; dsimp only at h; exact Subtype.ext (Subtype.mk.inj h)
 
-/-- For a generalized partial shift `partialShiftCA e v`, `ℛ_r` is conjugate to a full 2D shift. -/
 noncomputable def sliceSpace_partialShift {A : Type*} [Nonempty A]
     {ι : Type} [Fintype ι] {B : ι → Type} (e : A ≃ ∀ i, B i) (v : ι → ℤ × ℤ × ℤ) (r : ℕ) :
     Conj2 (SliceSpace r (partialShiftCA e v))
@@ -497,14 +474,14 @@ noncomputable def sliceSpace_partialShift {A : Type*} [Nonempty A]
           have hz : (0 ≤ (k.val : ℤ) ∧ (k.val : ℤ) < 2 * (r : ℤ)) ∨
               (-(r : ℤ) + (v i).2.2 ≤ (k.val : ℤ) ∧ (k.val : ℤ) < (r : ℤ) + (v i).2.2) :=
             Or.inl ⟨by positivity, by have := k.isLt; omega⟩
-          rw [dif_pos hz]
+          rw [dite_eq_left hz]
         · dsimp only [partialShiftCA, w]
           congr 1; funext i
           simp only [Equiv.apply_symm_apply]
           have hz : (0 ≤ (k.val : ℤ) - (r : ℤ) + (v i).2.2 ∧ (k.val : ℤ) - (r : ℤ) + (v i).2.2 < 2 * (r : ℤ)) ∨
               (-(r : ℤ) + (v i).2.2 ≤ (k.val : ℤ) - (r : ℤ) + (v i).2.2 ∧ (k.val : ℤ) - (r : ℤ) + (v i).2.2 < (r : ℤ) + (v i).2.2) :=
             Or.inr ⟨by have := k.isLt; omega, by have := k.isLt; omega⟩
-          rw [dif_pos hz]
+          rw [dite_eq_left hz]
       shift_eq := fun ⟨vx, vy⟩ f _ => by
         funext ⟨x, y⟩
         dsimp only [shift2]
@@ -528,7 +505,7 @@ noncomputable def sliceSpace_partialShift {A : Type*} [Nonempty A]
     · trans e.symm (e ((c (x, y)).1 k))
       · congr 1; funext i
         have h0 : 0 ≤ (k.val : ℤ) ∧ (k.val : ℤ) < 2 * (r : ℤ) := ⟨by positivity, by have := k.isLt; omega⟩
-        rw [dif_pos h0]
+        rw [dite_eq_left h0]
         have hk : (⟨(k.val : ℤ).toNat, by omega⟩ : Fin (2 * r)) = k := by apply Fin.ext; dsimp only; simp
         rw [hk]
       · exact Equiv.symm_apply_apply _ _
@@ -562,8 +539,6 @@ noncomputable def sliceSpace_partialShift {A : Type*} [Nonempty A]
         Int.toNat_of_nonneg (by omega)
       rw [hnat]; ring
 
-/-- Composition theorem (Equation 17): if `G₁, G₂` have forward/inverse z-radius ≤ `r, s`, then
-    `ℛ_{r+s}(G₂ ∘ G₁) ≃ ℛ_r(G₁) × ℛ_s(G₂)`. -/
 noncomputable def sliceSpace_comp {A : Type*} [Nonempty A]
     (G₁ G₂ : RevCA3 A) (r s : ℕ) (h₁ : G₁.zBound r) (h₂ : G₂.zBound s) :
     Conj2 (SliceSpace (r + s) (G₂.comp G₁))
@@ -628,7 +603,7 @@ noncomputable def sliceSpace_comp {A : Type*} [Nonempty A]
       have hz_in : -((r + s : ℕ) : ℤ) ≤ z + dz ∧ z + dz < ((r + s : ℕ) : ℤ) := by
         have := abs_le.mp hdz'; push_cast; constructor <;> omega
       dsimp only [vPad]
-      rw [dif_pos hz_in, (hw (x + dx) (y + dy)).2]
+      rw [dite_eq_left hz_in, (hw (x + dx) (y + dy)).2]
       have hz : ((z + dz + ((r + s : ℕ) : ℤ)).toNat : ℤ) - ((r + s : ℕ) : ℤ) = z + dz := by
         rw [Int.toNat_of_nonneg (by omega)]; ring
       rw [hz]
@@ -638,7 +613,7 @@ noncomputable def sliceSpace_comp {A : Type*} [Nonempty A]
       have hz_in : 0 ≤ z + dz ∧ z + dz < 2 * ((r + s : ℕ) : ℤ) := by
         have := abs_le.mp hdz'; push_cast; constructor <;> omega
       dsimp only [wPad]
-      rw [dif_pos hz_in, (hw (x + dx) (y + dy)).1]
+      rw [dite_eq_left hz_in, (hw (x + dx) (y + dy)).1]
       have hz : ((z + dz).toNat : ℤ) = z + dz := Int.toNat_of_nonneg hz_in.1
       rw [hz]
   let uGlue (d : Config2 (((Fin (2 * r) → A) × (Fin (2 * r) → A)) × ((Fin (2 * s) → A) × (Fin (2 * s) → A)))) : Config3 A :=
@@ -742,13 +717,13 @@ noncomputable def sliceSpace_comp {A : Type*} [Nonempty A]
               · intro i
                 dsimp only [uStar]
                 have hlt : (i.val : ℤ) - (r : ℤ) < 2 * (s : ℤ) - (r : ℤ) := by have := i.isLt; omega
-                rw [if_pos hlt]
+                rw [ite_eq_left hlt]
                 dsimp only [u₂', shift3]; rw [add_zero, add_zero, sub_add_cancel]
                 exact (hu₂ x y).1 i
               · intro j
                 dsimp only [uStar]
                 have hge : ¬ ((j.val : ℤ) + 2 * (s : ℤ) - (r : ℤ) < 2 * (s : ℤ) - (r : ℤ)) := by omega
-                rw [if_neg hge]
+                rw [ite_eq_right hge]
                 dsimp only [u₁, shift3]; rw [add_zero, add_zero]
                 have hz : (j.val : ℤ) + 2 * (s : ℤ) - (r : ℤ) + -2 * (s : ℤ) = (j.val : ℤ) - (r : ℤ) := by ring
                 rw [hz]; exact (hw₁ x y).2 j
@@ -772,7 +747,7 @@ noncomputable def sliceSpace_comp {A : Type*} [Nonempty A]
                   have hdz' : |dz| ≤ (r : ℤ) := le_trans hdz (by exact_mod_cast h₁.2)
                   have := abs_le.mp hdz'
                   dsimp only [uStar]
-                  rw [if_neg (by omega)]
+                  rw [ite_eq_right (by omega)]
                 rw [heq, hw1_inv, (hw₁ x y).1]
                 have hz : ((i.val - 2 * s : ℕ) : ℤ) = (i.val : ℤ) - 2 * (s : ℤ) := by omega
                 rw [hz]
@@ -794,7 +769,7 @@ noncomputable def sliceSpace_comp {A : Type*} [Nonempty A]
                   have hdz' : |dz| ≤ (s : ℤ) := le_trans hdz (by exact_mod_cast h₂.1)
                   have := abs_le.mp hdz'
                   dsimp only [uStar]
-                  rw [if_pos (by push_cast; omega)]
+                  rw [ite_eq_left (by push_cast; omega)]
                 rw [heq, hv2, (hu₂ x y).2 ⟨j.val, hj⟩]
               · apply G₂.toCA.local_eq
                 intro dx dy dz _ _ hdz
@@ -878,14 +853,13 @@ noncomputable def sliceSpace_comp {A : Type*} [Nonempty A]
           intro x y
           constructor
           · intro i; dsimp only [uStar]
-            rw [if_pos (by have := i.isLt; omega)]
+            rw [ite_eq_left (by have := i.isLt; omega)]
             dsimp only [u₂', shift3]; rw [add_zero, add_zero, sub_add_cancel]; exact (hu₂ x y).1 i
           · intro j; dsimp only [uStar]
-            rw [if_neg (by omega)]
+            rw [ite_eq_right (by omega)]
             dsimp only [u₁, shift3]; rw [add_zero, add_zero]
             have hz : (j.val : ℤ) + 2 * (s : ℤ) - (r : ℤ) + -2 * (s : ℤ) = (j.val : ℤ) - (r : ℤ) := by ring
             rw [hz]; exact (hw₁ x y).2 j
-        -- cInv is the image of d under invMap, witnessed by wStar
         let cInv : Config2 ((Fin (2 * (r + s)) → A) × (Fin (2 * (r + s)) → A)) :=
           fun ⟨x, y⟩ =>
             (fun i : Fin (2 * (r + s)) =>
@@ -916,7 +890,7 @@ noncomputable def sliceSpace_comp {A : Type*} [Nonempty A]
                 intro dx dy dz _ _ hdz
                 have hdz' : |dz| ≤ (r : ℤ) := le_trans hdz (by exact_mod_cast h₁.2)
                 have := abs_le.mp hdz'
-                dsimp only [uStar]; rw [if_neg (by omega)]
+                dsimp only [uStar]; rw [ite_eq_right (by omega)]
               rw [heq, hw1_inv, (hw₁ x y).1]
               have hz : ((i.val - 2 * s : ℕ) : ℤ) = (i.val : ℤ) - 2 * (s : ℤ) := by omega
               rw [hz]
@@ -937,7 +911,7 @@ noncomputable def sliceSpace_comp {A : Type*} [Nonempty A]
                 intro dx dy dz _ _ hdz
                 have hdz' : |dz| ≤ (s : ℤ) := le_trans hdz (by exact_mod_cast h₂.1)
                 have := abs_le.mp hdz'
-                dsimp only [uStar]; rw [if_pos (by push_cast; omega)]
+                dsimp only [uStar]; rw [ite_eq_left (by push_cast; omega)]
               rw [heq, hv2, (hu₂ x y).2 ⟨j.val, hj⟩]
             · apply G₂.toCA.local_eq
               intro dx dy dz _ _ hdz
@@ -949,7 +923,7 @@ noncomputable def sliceSpace_comp {A : Type*} [Nonempty A]
         dsimp only
         apply Prod.ext <;> apply Prod.ext <;> (funext k; dsimp only)
         · have hnot : ¬ (2 * s + k.val < 2 * s) := by omega
-          rw [dif_neg hnot]
+          rw [dite_eq_right hnot]
           exact congr_arg (d (x, y)).1.1 (Fin.ext (by dsimp only; omega))
         · change uFull cInv (x, y, 2 * (s : ℤ) - (r : ℤ) + (k.val : ℤ)) = (d (x, y)).1.2 k
           rw [huFull_eq cInv wStar hcInv_wit x y _ (by omega) (by have := k.isLt; omega)]
@@ -963,10 +937,8 @@ noncomputable def sliceSpace_comp {A : Type*} [Nonempty A]
           rw [this, (huStar_eq x y).1 k]
           have hz : -(r : ℤ) + (k.val : ℤ) = (k.val : ℤ) - (r : ℤ) := by ring
           rw [hz]
-        · rw [dif_pos k.isLt] }
+        · rw [dite_eq_left k.isLt] }
 
-/-- Every finite composition of cell permutations and generalized partial shifts has a slice space
-    `ℛ_r` (for some `r ≥ 1`) conjugate to a 2D full shift over a finite nonempty alphabet. -/
 theorem sliceSpace_of_compOfElemLayers {A : Type*} [Fintype A] [Nonempty A]
     (G : RevCA3 A) (hG : IsCompOfElemLayers G.toCA.toFun) :
     ∃ (r : ℕ) (_ : 0 < r) (B : Type) (_ : Fintype B) (_ : Nonempty B),
@@ -1000,7 +972,6 @@ theorem sliceSpace_of_compOfElemLayers {A : Type*} [Fintype A] [Nonempty A]
     have hf : IsElemLayer f := hmem f List.mem_cons_self
     have hrest : ∀ g ∈ rest, IsElemLayer g := fun g hg => hmem g (List.mem_cons_of_mem f hg)
     rcases ih hrest with ⟨H₁, r₁, hr₁, hH₁fun, hH₁z, B₁, hB₁fin, hB₁ne, ⟨e₁⟩⟩
-    -- Build canonical RevCA3 H₂ for f with zBound r₂ and Conj2 to a full shift FullShift2 B₂
     have hlayer : ∃ (H₂ : RevCA3 A) (r₂ : ℕ) (_ : 0 < r₂),
         H₂.toCA.toFun = f ∧ H₂.zBound r₂ ∧
         ∃ (B₂ : Type) (_ : Fintype B₂) (_ : Nonempty B₂),
@@ -1016,8 +987,8 @@ theorem sliceSpace_of_compOfElemLayers {A : Type*} [Fintype A] [Nonempty A]
         have hr₂ : 0 < r₂ := lt_of_lt_of_le Nat.one_pos (le_max_left _ _)
         have hz₂ : (partialShiftCA e v).zBound r₂ :=
           ⟨le_max_right _ _, le_max_right _ _⟩
-        haveI : ∀ i : ι, Finite (TrackDom r₂ (v i).2.2) := fun i => finite_trackDom r₂ (v i).2.2
-        letI : ∀ i : ι, Fintype (TrackDom r₂ (v i).2.2) := fun i => Fintype.ofFinite _
+        have : ∀ i : ι, Finite (TrackDom r₂ (v i).2.2) := fun i => finite_trackDom r₂ (v i).2.2
+        let : ∀ i : ι, Fintype (TrackDom r₂ (v i).2.2) := fun i => Fintype.ofFinite _
         obtain ⟨a₀⟩ := ‹Nonempty A›
         refine ⟨partialShiftCA e v, r₂, hr₂, rfl, hz₂,
           ∀ i : ι, TrackDom r₂ (v i).2.2 → B i, inferInstance, ⟨fun i _ => e a₀ i⟩,
@@ -1031,9 +1002,6 @@ theorem sliceSpace_of_compOfElemLayers {A : Type*} [Fintype A] [Nonempty A]
     · exact ⟨(sliceSpace_comp H₁ H₂ r₁ r₂ hH₁z hH₂z).trans
         ((e₁.prod e₂).trans (Conj2.prodFull B₁ B₂))⟩
 
-/-! ### Part 4: The 3D counterexample CA (Equation 16) and its slice space -/
-
-/-- Layerwise 2D slice of a 3D configuration at height `z`. -/
 abbrev layer2 {A : Type*} (w : Config3 A) (z : ℤ) : Config2 A :=
   fun p => w (p.1, p.2, z)
 
@@ -1042,12 +1010,9 @@ section AbstractLayerCA
 variable {SymX' SymY' T' : Type*} {SX : Set (Config2 SymX')} {SY : Set (Config2 SymY')}
   (Φ : Conj2 (ProdShift2 SX SY) (FullShift2 T'))
 
-/-- Apply `Φ⁻¹` to horizontal layer `z` of `w`, returning the `(X, Y)` pair at `(x, y)`. -/
 def invLayer (w : Config3 T') (z : ℤ) : Config2 (SymX' × SymY') :=
   Φ.invMap.toFun (layer2 w z)
 
-/-- Abstract layer-shift 3D reversible CA built from a 2D conjugacy `Φ : SX × SY ≃ FullShift2 T'`:
-    `(Fw)_z = Φ(X_z, Y_{z+1})` where `(X_z, Y_z) = Φ⁻¹(w_z)`. -/
 def layerShiftCA : RevCA3 T' where
   toCA :=
     { toFun := fun w ⟨x, y, z⟩ =>
@@ -1200,7 +1165,6 @@ def layerShiftCA : RevCA3 T' where
     rw [hpair]
     exact congr_fun (Φ.right_inv (layer2 w z) trivial) (x, y)
 
-/-- Helper: `invLayer Φ ((layerShiftCA Φ).toCA.toFun w) z` splits into `(X_z, Y_{z+1})`. -/
 lemma invLayer_layerShift (w : Config3 T') (z : ℤ) :
     invLayer Φ ((layerShiftCA Φ).toCA.toFun w) z =
       fun p => ((invLayer Φ w z p).1, (invLayer Φ w (z + 1) p).2) := by
@@ -1209,8 +1173,6 @@ lemma invLayer_layerShift (w : Config3 T') (z : ℤ) :
      (Φ.invMap.mapsTo (layer2 w (z + 1)) trivial).2⟩
   exact Φ.left_inv _ hmem
 
-/-- Fine-grid slice space of `layerShiftCA Φ`:
-    `ℛ_p(F) ≃ SX × ℱ_{T'^{3p - 1}}` for every `p ≥ 1`. -/
 def sliceSpace_layerShift_fine (defX : SymX') (defY : SymY')
     (hdefY : (fun _ : ℤ × ℤ => defY) ∈ SY) (p : ℕ) (hp : 0 < p) :
     Conj2 (SliceSpace p (layerShiftCA Φ))
@@ -1326,7 +1288,7 @@ def sliceSpace_layerShift_fine (defX : SymX') (defY : SymY')
         · dsimp only [w]
           have h1 : 1 - (p : ℤ) ≤ (i.val : ℤ) ∧ (i.val : ℤ) < 2 * (p : ℤ) := by
             have := i.isLt; constructor <;> omega
-          rw [dif_pos h1]
+          rw [dite_eq_left h1]
           exact congr_arg (d (x, y)).2 (Fin.ext (by dsimp only; omega))
         · dsimp only [layerShiftCA]
           congr 1; funext q
@@ -1336,20 +1298,20 @@ def sliceSpace_layerShift_fine (defX : SymX') (defY : SymY')
               have hlay : layer2 w ((j.val : ℤ) - (p : ℤ)) = t0 := by
                 funext r; dsimp only [layer2, w]; rw [hzm]
                 have hnot : ¬ (1 - (p : ℤ) ≤ -(p : ℤ) ∧ -(p : ℤ) < 2 * (p : ℤ)) := by omega
-                rw [dif_neg hnot, if_pos rfl]
+                rw [dite_eq_right hnot, ite_eq_left rfl]
               dsimp only [invLayer]; rw [hlay, ht0_inv]
             · have h1 : 1 - (p : ℤ) ≤ (j.val : ℤ) - (p : ℤ) ∧ (j.val : ℤ) - (p : ℤ) < 2 * (p : ℤ) := by
                 have := j.isLt; constructor <;> omega
               have hlay : layer2 w ((j.val : ℤ) - (p : ℤ)) = fun r => (d r).2 ⟨j.val - 1, by omega⟩ := by
                 funext r; dsimp only [layer2, w]
-                rw [dif_pos h1]
+                rw [dite_eq_left h1]
                 exact congr_arg (d r).2 (Fin.ext (by dsimp only; omega))
               dsimp only [invLayer]; rw [hlay]
           · have h1 : 1 - (p : ℤ) ≤ (j.val : ℤ) - (p : ℤ) + 1 ∧ (j.val : ℤ) - (p : ℤ) + 1 < 2 * (p : ℤ) := by
               have := j.isLt; constructor <;> omega
             have hlay : layer2 w ((j.val : ℤ) - (p : ℤ) + 1) = fun r => (d r).2 ⟨j.val, by omega⟩ := by
               funext r; dsimp only [layer2, w]
-              rw [dif_pos h1]
+              rw [dite_eq_left h1]
               exact congr_arg (d r).2 (Fin.ext (by dsimp only; omega))
             dsimp only [invLayer]; rw [hlay]
       shift_eq := fun v d ⟨hdX, _⟩ => by
@@ -1471,7 +1433,7 @@ def sliceSpace_layerShift_fine (defX : SymX') (defY : SymY')
     dsimp only
     apply Prod.ext <;> funext k <;> dsimp only
     · have hnot : ¬ (k.val + (p - 1) < p - 1) := by omega
-      rw [dif_neg hnot]
+      rw [dite_eq_right hnot]
       exact congr_arg (c (x, y)).1 (Fin.ext (by dsimp only; omega))
     · trans Φ.toMap.toFun (Φ.invMap.toFun (fun r => (c r).2 k)) (x, y)
       · congr 1; funext q
@@ -1479,8 +1441,8 @@ def sliceSpace_layerShift_fine (defX : SymX') (defY : SymY')
         apply Prod.ext
         · dsimp only
           by_cases hk0 : k.val = 0
-          · rw [dif_pos hk0, hinv_c2 ⟨0, by omega⟩]; dsimp only; rw [hk0]
-          · rw [dif_neg hk0, hT (k.val - 1) (by omega)]
+          · rw [dite_eq_left hk0, hinv_c2 ⟨0, by omega⟩]; dsimp only; rw [hk0]
+          · rw [dite_eq_right hk0, hT (k.val - 1) (by omega)]
             dsimp only [invLayer]
             have hz : ((k.val - 1 : ℕ) : ℤ) + 1 - (p : ℤ) = (k.val : ℤ) - (p : ℤ) := by omega
             rw [hz]
@@ -1513,7 +1475,7 @@ def sliceSpace_layerShift_fine (defX : SymX') (defY : SymY')
       rw [hinv_img 0 (by omega)]; simp
     · funext k; dsimp only
       by_cases hk : k.val < p - 1
-      · rw [dif_pos hk, hinv_img (k.val + 1) (by omega), hinv_img k.val (by omega)]
+      · rw [dite_eq_left hk, hinv_img (k.val + 1) (by omega), hinv_img k.val (by omega)]
         dsimp only
         have hne : k.val + 1 ≠ 0 := Nat.succ_ne_zero _
         simp only [hne, ↓reduceDIte, Nat.add_sub_cancel]
@@ -1522,25 +1484,53 @@ def sliceSpace_layerShift_fine (defX : SymX') (defY : SymY')
             Φ.invMap.toFun (fun r => (d r).2 k) := rfl
         rw [hpair]
         exact congr_fun (Φ.right_inv (fun r => (d r).2 k) trivial) (x, y)
-      · rw [dif_neg hk]
+      · rw [dite_eq_right hk]
         exact congr_arg (d (x, y)).2 (Fin.ext (by dsimp only; omega))
 
 end AbstractLayerCA
 
-/-- The 3D reversible cellular automaton `F` of Equation (16):
-    `(Fw)_z = Φ(X_z, Y_{z+1})` where `(X_z, Y_z) = Φ⁻¹(w_z)`. -/
 noncomputable def counterexampleCA : RevCA3 AlphaT :=
   layerShiftCA PhiConj
 
-/-- Fine-grid slice space of `counterexampleCA`:
-    `ℛ_p(F) ≃ X × ℱ_{T^{3p - 1}}` for every `p ≥ 1`. -/
+lemma counterexampleCA_window (w₁ w₂ : Config3 AlphaT) (x y z : ℤ)
+    (h : ∀ i j k : ℤ, x - 1 ≤ i → i ≤ x + 2 → y - 2 ≤ j → j ≤ y + 3 → z ≤ k → k ≤ z + 1 →
+      w₁ (i, j, k) = w₂ (i, j, k)) :
+    counterexampleCA.toCA.toFun w₁ (x, y, z) = counterexampleCA.toCA.toFun w₂ (x, y, z) := by
+  have hinv : ∀ i j k : ℤ, x - 1 ≤ i → i ≤ x + 1 → y - 1 ≤ j → j ≤ y + 2 → z ≤ k → k ≤ z + 1 →
+      invLayer PhiConj w₁ k (i, j) = invLayer PhiConj w₂ k (i, j) := by
+    intro i j k hi hi' hj hj' hk hk'
+    refine PhiConj_invMap_window _ _ i j (fun i' j' h1 h2 h3 h4 => ?_)
+    exact h i' j' k (by omega) (by omega) (by omega) (by omega) hk hk'
+  change PhiConj.toMap.toFun
+      (fun p => ((invLayer PhiConj w₁ z p).1, (invLayer PhiConj w₁ (z + 1) p).2)) (x, y) =
+    PhiConj.toMap.toFun
+      (fun p => ((invLayer PhiConj w₂ z p).1, (invLayer PhiConj w₂ (z + 1) p).2)) (x, y)
+  refine PhiConj_toMap_window _ _ x y (fun i j hi hi' hj hj' => ?_)
+  rw [hinv i j z hi hi' hj hj' (by omega) (by omega),
+    hinv i j (z + 1) hi hi' hj hj' (by omega) (by omega)]
+
+lemma counterexampleCA_inv_window (w₁ w₂ : Config3 AlphaT) (x y z : ℤ)
+    (h : ∀ i j k : ℤ, x - 1 ≤ i → i ≤ x + 2 → y - 2 ≤ j → j ≤ y + 3 → z - 1 ≤ k → k ≤ z →
+      w₁ (i, j, k) = w₂ (i, j, k)) :
+    counterexampleCA.invCA.toFun w₁ (x, y, z) = counterexampleCA.invCA.toFun w₂ (x, y, z) := by
+  have hinv : ∀ i j k : ℤ, x - 1 ≤ i → i ≤ x + 1 → y - 1 ≤ j → j ≤ y + 2 → z - 1 ≤ k → k ≤ z →
+      invLayer PhiConj w₁ k (i, j) = invLayer PhiConj w₂ k (i, j) := by
+    intro i j k hi hi' hj hj' hk hk'
+    refine PhiConj_invMap_window _ _ i j (fun i' j' h1 h2 h3 h4 => ?_)
+    exact h i' j' k (by omega) (by omega) (by omega) (by omega) hk hk'
+  change PhiConj.toMap.toFun
+      (fun p => ((invLayer PhiConj w₁ z p).1, (invLayer PhiConj w₁ (z - 1) p).2)) (x, y) =
+    PhiConj.toMap.toFun
+      (fun p => ((invLayer PhiConj w₂ z p).1, (invLayer PhiConj w₂ (z - 1) p).2)) (x, y)
+  refine PhiConj_toMap_window _ _ x y (fun i j hi hi' hj hj' => ?_)
+  rw [hinv i j z hi hi' hj hj' (by omega) (by omega),
+    hinv i j (z - 1) hi hi' hj hj' (by omega) (by omega)]
+
 noncomputable def sliceSpace_counterexample_fine (p : ℕ) (hp : 0 < p) :
     Conj2 (SliceSpace p counterexampleCA)
           (ProdShift2 ShiftX (FullShift2 (Fin (3 * p - 1) → AlphaT))) :=
   sliceSpace_layerShift_fine PhiConj defaultSymX defaultSymX const_defaultSymX_mem_Y p hp
 
-/-- Blocking commutes with taking slice spaces:
-    `ℛ_r(G^{[a, b, c₀]}) ≃ (ℛ_{r * c₀}(G))^{[a, b]}`. -/
 def sliceSpace_block_conj {A : Type*} (a b c₀ r : ℕ)
     (ha : 0 < a) (hb : 0 < b) (hc : 0 < c₀) (G : RevCA3 A) :
     Conj2 (SliceSpace r (G.block a b c₀ ha hb hc))
@@ -1652,8 +1642,6 @@ def sliceSpace_block_conj {A : Type*} (a b c₀ r : ℕ)
       have hs : ∀ h, (⟨s.val / c₀ * c₀ + s.val % c₀, h⟩ : Fin (2 * (r * c₀))) = s := fun _ => Fin.ext hdm
       rw [hs]
 
-/-- Slice space of any blocked version `counterexampleCA.block a b c₀`:
-    `ℛ_r(F^{[a, b, c₀]}) ≃ X^{[a, b]} × ℱ_C` with finite nonempty `C`. -/
 noncomputable def sliceSpace_counterexample_block (a b c₀ r : ℕ)
     (ha : 0 < a) (hb : 0 < b) (hc : 0 < c₀) (hr : 0 < r) :
     Conj2 (SliceSpace r (counterexampleCA.block a b c₀ ha hb hc))
@@ -1664,11 +1652,6 @@ noncomputable def sliceSpace_counterexample_block (a b c₀ r : ℕ)
   let e3 := Conj2.blockProd a b ha hb ShiftX (FullShift2 (Fin (3 * (r * c₀) - 1) → AlphaT))
   (e1.trans e2).trans e3
 
-/-! ### Part 5: Main Theorem (blocked local reversibility is impossible) -/
-
-/-- **Main Theorem (Blocked Local Reversibility)**:
-    Under ANY periodic blocking `a × b × c₀` (`a, b, c₀ ≥ 1`), the 3D reversible CA `counterexampleCA`
-    cannot be expressed as a finite composition of cell permutations and generalized partial shifts. -/
 theorem counterexample_not_locally_reversible_blocked
     (a b c₀ : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c₀) :
     ¬ IsCompOfElemLayers (counterexampleCA.block a b c₀ ha hb hc).toCA.toFun := by
@@ -1679,25 +1662,17 @@ theorem counterexample_not_locally_reversible_blocked
   let Ψ := eBlock.symm.trans eFull
   exact no_conj_fullShift a b ha hb (Fin a × Fin b → Fin (3 * (r * c₀) - 1) → AlphaT) B Ψ
 
-/-! ### Part 6: Reduction from arbitrary periodic block permutations and partial shifts -/
-
-/-- Standard periodic block permutation of period `(p₁, p₂, p₃)`. -/
 def stdBlockPerm {A : Type*} (p₁ p₂ p₃ : ℕ) (hp₁ : 0 < p₁) (hp₂ : 0 < p₂) (hp₃ : 0 < p₃)
     (π : (Fin p₁ × Fin p₂ × Fin p₃ → A) ≃ (Fin p₁ × Fin p₂ × Fin p₃ → A)) :
     Config3 A → Config3 A :=
   fun c => (block3 p₁ p₂ p₃ hp₁ hp₂ hp₃).symm (fun p => π (block3 p₁ p₂ p₃ hp₁ hp₂ hp₃ c p))
 
-/-- Periodic residue-class shift: each residue class `(i, j, k) ∈ Fin p₁ × Fin p₂ × Fin p₃`
-    is shifted by `(p₁ * dx, p₂ * dy, p₃ * dz)` (preserving residue classes mod `(p₁, p₂, p₃)`). -/
 def gatherShift {A : Type*} (p₁ p₂ p₃ : ℕ) (hp₁ : 0 < p₁) (hp₂ : 0 < p₂) (hp₃ : 0 < p₃)
     (disp : Fin p₁ × Fin p₂ × Fin p₃ → ℤ × ℤ × ℤ) : Config3 A → Config3 A :=
   fun c ⟨x, y, z⟩ =>
     let d := disp (modFin p₁ hp₁ x, modFin p₂ hp₂ y, modFin p₃ hp₃ z)
     c (x + (p₁ : ℤ) * d.1, y + (p₂ : ℤ) * d.2.1, z + (p₃ : ℤ) * d.2.2)
 
-/-- General periodic block permutation: allows arbitrary period `(p₁, p₂, p₃)`, arbitrary grid
-    offset `o ∈ ℤ³` (covering shifted Margolus partitions), arbitrary residue-class block offsets
-    `disp`, and arbitrary block permutation `π`. -/
 def IsPeriodicBlockPerm {A : Type*} (f : Config3 A → Config3 A) : Prop :=
   ∃ (p₁ p₂ p₃ : ℕ) (hp₁ : 0 < p₁) (hp₂ : 0 < p₂) (hp₃ : 0 < p₃)
     (o : ℤ × ℤ × ℤ)
@@ -1710,13 +1685,9 @@ def IsPeriodicBlockPerm {A : Type*} (f : Config3 A → Config3 A) : Prop :=
       gatherShift p₁ p₂ p₃ hp₁ hp₂ hp₃ disp ∘
       shift3 o
 
-/-- A general locally reversible layer on `ℤ³`: either a periodic block permutation or a
-    generalized partial shift. -/
 def IsGeneralLocalLayer {A : Type*} (f : Config3 A → Config3 A) : Prop :=
   IsPeriodicBlockPerm f ∨ IsPartialShift f
 
-/-- A map on `Config3 A` is locally reversible if it is a finite composition of periodic block
-    permutations and generalized partial shifts. -/
 def IsLocallyReversible {A : Type*} (F : Config3 A → Config3 A) : Prop :=
   ∃ fs : List (Config3 A → Config3 A),
     (∀ f ∈ fs, IsGeneralLocalLayer f) ∧
@@ -1756,7 +1727,6 @@ private lemma blockConj_comp {A : Type*} (a b c₀ : ℕ) (ha : 0 < a) (hb : 0 <
       blockConj a b c₀ ha hb hc f ∘ blockConj a b c₀ ha hb hc g := by
   funext C; simp only [blockConj, Function.comp_apply, Equiv.symm_apply_apply]
 
-/-- Modular translation on `Fin a` by `d : ℤ` is a bijection. -/
 private def modAddEquiv (a : ℕ) (ha : 0 < a) (d : ℤ) : Fin a ≃ Fin a where
   toFun i := modFin a ha ((i.val : ℤ) + d)
   invFun i := modFin a ha ((i.val : ℤ) - d)
@@ -1769,8 +1739,6 @@ private def modAddEquiv (a : ℕ) (ha : 0 < a) (d : ℤ) : Fin a ≃ Fin a where
     rw [modFin_add_modFin, sub_add_cancel, modFin_nat]
     ext; exact Nat.mod_eq_of_lt i.isLt
 
-/-- Any generalized partial shift on `A` becomes a composition of a cell permutation and a
-    generalized partial shift after any `(a, b, c₀)` blocking. -/
 private lemma blockConj_partialShift {A : Type*} (a b c₀ : ℕ)
     (ha : 0 < a) (hb : 0 < b) (hc : 0 < c₀)
     {ι : Type} [Fintype ι] {B : ι → Type} [∀ t, Fintype (B t)]
@@ -1867,8 +1835,6 @@ private lemma blockConj_partialShift {A : Type*} (a b c₀ : ℕ)
     (isCompOfElemLayers_single (Or.inl ⟨π, rfl⟩))
     (isCompOfElemLayers_single (Or.inr ⟨Idx, inferInstance, fun idx => B idx.2, inferInstance, eBlk, W, rfl⟩))
 
-/-- A uniform shift `shift3 o` is a single-track partial shift, hence becomes elementary layers
-    under any `(a, b, c₀)` blocking. -/
 private lemma blockConj_shift3 {A : Type} [Fintype A] (a b c₀ : ℕ)
     (ha : 0 < a) (hb : 0 < b) (hc : 0 < c₀) (o : ℤ × ℤ × ℤ) :
     IsCompOfElemLayers (blockConj a b c₀ ha hb hc (shift3 o : Config3 A → Config3 A)) := by
@@ -1882,8 +1848,6 @@ private lemma blockConj_shift3 {A : Type} [Fintype A] (a b c₀ : ℕ)
   rw [hshift]
   exact blockConj_partialShift a b c₀ ha hb hc eUnit (fun _ => o)
 
-/-- Any `gatherShift` of period `(p₁, p₂, p₃)` becomes `cellPermCA ∘ partialShiftCA` under any
-    multiple blocking `(a, b, c₀)` with `p₁ ∣ a`, `p₂ ∣ b`, `p₃ ∣ c₀`. -/
 private lemma blockConj_gatherShift {A : Type} [Fintype A]
     (a b c₀ p₁ p₂ p₃ : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c₀)
     (hp₁ : 0 < p₁) (hp₂ : 0 < p₂) (hp₃ : 0 < p₃)
@@ -2032,8 +1996,6 @@ private lemma blockConj_gatherShift {A : Type} [Fintype A]
       ⟨Fin a × Fin b × Fin c₀, inferInstance, fun _ => A, inferInstance,
        Equiv.refl _, W, rfl⟩))
 
-/-- Any `stdBlockPerm` of period `(p₁, p₂, p₃)` becomes a single cell permutation under any
-    multiple blocking `(a, b, c₀)` with `p₁ ∣ a`, `p₂ ∣ b`, `p₃ ∣ c₀`. -/
 private lemma blockConj_stdBlockPerm {A : Type*}
     (a b c₀ p₁ p₂ p₃ : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c₀)
     (hp₁ : 0 < p₁) (hp₂ : 0 < p₂) (hp₃ : 0 < p₃)
@@ -2149,9 +2111,6 @@ private lemma blockConj_stdBlockPerm {A : Type*}
     · apply Fin.ext; simp only [s₂, splitFin, Equiv.coe_fn_mk]; exact hyM
     · apply Fin.ext; simp only [s₃, splitFin, Equiv.coe_fn_mk]; exact hzM
 
-/-- Any finite composition of periodic block permutations and generalized partial shifts on
-    `Config3 A` (for a finite alphabet `A`) becomes a finite composition of cell permutations and
-    generalized partial shifts after blocking by a common multiple of the block-permutation periods. -/
 theorem isLocallyReversible_implies_blocked_elem {A : Type} [Fintype A]
     {F : Config3 A → Config3 A} (hF : IsLocallyReversible F) :
     ∃ (a b c₀ : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c₀),
@@ -2205,23 +2164,12 @@ theorem isLocallyReversible_implies_blocked_elem {A : Type} [Fintype A]
   rw [← hcomp]
   exact hblk a b c₀ ha hb hc dvd_rfl dvd_rfl dvd_rfl ha hb hc
 
-/-- **Main Theorem (General Local Reversibility on `ℤ³`)**:
-    `counterexampleCA` cannot be written as a finite composition of arbitrary periodic block
-    permutations (with arbitrary periods, arbitrary Margolus offsets, and arbitrary residue-class
-    tiling offsets) and generalized partial shifts. -/
 theorem counterexample_not_locally_reversible :
     ¬ IsLocallyReversible counterexampleCA.toCA.toFun := by
   intro hloc
   rcases isLocallyReversible_implies_blocked_elem hloc with ⟨a, b, c₀, ha, hb, hc, hElem⟩
   exact counterexample_not_locally_reversible_blocked a b c₀ ha hb hc hElem
 
-/-- **Summary Theorem (Negative Answer to Toffoli–Margolus 1990 Conjecture 8.1 / Kari 2018 Problem 3)**:
-    There exists a finite nonempty alphabet `A` and a 3D reversible cellular automaton `F : RevCA3 A`
-    which is NOT locally reversible:
-    1. Under ANY periodic blocking `a × b × c₀` (`a, b, c₀ ≥ 1`), `F^{[a, b, c₀]}` cannot be written
-       as a finite composition of cell permutations and generalized partial shifts.
-    2. On `ℤ³`, `F` cannot be written as a finite composition of arbitrary periodic block permutations
-       and generalized partial shifts. -/
 theorem exists_non_locally_reversible_3D_CA :
     ∃ (A : Type) (_ : Fintype A) (_ : Nonempty A) (F : RevCA3 A),
       (∀ (a b c₀ : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c₀),
