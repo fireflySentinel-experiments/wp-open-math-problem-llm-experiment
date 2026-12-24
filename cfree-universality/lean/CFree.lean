@@ -1,21 +1,16 @@
-import CFree.Defs
-import CFree.TreeLemmas
-import CFree.Theorem1.Transversal
-import CFree.Theorem1.Stability
-import CFree.Theorem1.ProfileTree
-import CFree.Theorem1.Criterion
-import CFree.Theorem1.TreeComb
-import CFree.Theorem1.TreeTables
-import CFree.Theorem1.CriterionTree
-import CFree.Theorem1.TreePrimrecA
-import CFree.Theorem1.TreePrimrecB
-import CFree.Theorem1.TreePrimrecC
-import CFree.Theorem2.CounterMachine
-import CFree.Theorem2.CounterMachineLemma
-import CFree.Theorem2.TM2ToCounter
-import CFree.Theorem2.KleenePi11
-import CFree.Theorem2.RecordSystem
-import CFree.Theorem2.CliqueEncoding
-import CFree.Theorem2
-import CFree.Theorem3
-import CFree.Section7
+module
+
+public import CFree.Defs
+public import CFree.TreeLemmas
+public import CFree.Theorem1.Transversal
+public import CFree.Theorem1.Stability
+public import CFree.Theorem1.ProfileTree
+public import CFree.Theorem1.TreeComb
+public import CFree.Theorem1.TreePrimrecA
+public import CFree.Theorem2.CounterMachine
+public import CFree.Theorem2.CounterMachineLemma
+public import CFree.Theorem2.TM2ToCounter
+public import CFree.Theorem2.KleenePi11
+public import CFree.Theorem2.RecordSystem
+public import CFree.Theorem2.CliqueEncoding
+public import CFree.Theorem3

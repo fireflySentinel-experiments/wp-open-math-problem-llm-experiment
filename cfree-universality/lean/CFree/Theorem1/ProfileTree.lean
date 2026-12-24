@@ -1,36 +1,18 @@
-import CFree.TreeLemmas
-import CFree.Theorem1.Stability
+module
 
-/-!
-# Section 2.3: Depth-`d` Profiles, Profile Trees `T_n(C)`, and Lemma 2.3
+public import CFree.TreeLemmas
+public import CFree.Theorem1.Stability
 
-This module formalizes:
-- `deltaStep C G X` (`Δ_G(X)`) and `iterDelta C G X₀ i` (`X_i`), plus `Xinf` (`X_∞ = ⋃_i X_i`).
-- Explicit bounds `xBound C n i` and `MBound C n d` matching Section 2.3 of `PROOF.md`.
-- Concrete finite profiles `RawProfile C n d` (with `DecidableEq`, `Fintype`, `Primcodable`),
-  root-fixing profile isomorphism `ProfileIso`, validity `IsValidProfile` (arising from a `C`-free
-  graph on `Fin M` with `M ≤ MBound C n d` whose recorded rows satisfy `RowStableBounded`),
-  canonical representatives `ProfileNode C n d`, and the leveled tree `profileTree C n`.
-- **Lemma 2.3**:
-  - `profileNode_iff_countable_stable`: valid nodes at level `d` are precisely the depth-`d`
-    profiles of countable stable `C`-free graphs with an injective `n`-tuple root.
-  - `branch_realized`: every branch of `profileTree C n` is realized by a countable stable
-    `C`-free rooted graph.
-  - `same_branch_iff_iso_Xinf`: two stable `C`-free rooted graphs realize the same branch iff
-    there is a root-fixing graph isomorphism on `X_∞` preserving all row tables along `X_∞`.
--/
+@[expose] public section
 
 namespace CFree
 
 open SimpleGraph
 
-/-! ### Section 1: `deltaStep`, `iterDelta`, and Explicit Bounds -/
-
 section DeltaAndBounds
 
 variable {C : List FinGraph}
 
-/-- The vertex set of an injective `n`-tuple root `a : Fin n ↪ V`. -/
 def rootFinset {V : Type*} [DecidableEq V] {n : ℕ} (a : Fin n ↪ V) : Finset V :=
   Finset.univ.image a
 
@@ -42,8 +24,6 @@ lemma mem_rootFinset {V : Type*} [DecidableEq V] {n : ℕ} (a : Fin n ↪ V) (k 
     a k ∈ rootFinset a :=
   Finset.mem_image.mpr ⟨k, Finset.mem_univ _, rfl⟩
 
-/-- `Δ_G(X)`: `X` together with all vertices appearing in any minimal transversal of any valid
-row `(σ, r)` whose root image lies in `X`. -/
 noncomputable def deltaStep (C : List FinGraph) {V : Type*} [DecidableEq V]
     (G : SimpleGraph V) (X : Finset V) : Finset V :=
   X ∪ (Finset.univ : Finset (Split C)).biUnion fun σ =>
@@ -85,7 +65,6 @@ lemma subset_deltaStep_of_rowTable {V : Type*} [DecidableEq V] {G : SimpleGraph 
     A ⊆ deltaStep C G X :=
   fun v hv => (mem_deltaStep_iff G X v).mpr (Or.inr ⟨σ, r, hrm, hrX, A, hA, hv⟩)
 
-/-- Iterated `Δ_G` closure: `X_0 = X₀`, `X_{i+1} = Δ_G(X_i)`. -/
 noncomputable def iterDelta (C : List FinGraph) {V : Type*} [DecidableEq V]
     (G : SimpleGraph V) (X₀ : Finset V) : ℕ → Finset V
   | 0 => X₀
@@ -103,7 +82,6 @@ lemma mem_iterDelta_root {V : Type*} [DecidableEq V] (G : SimpleGraph V)
     a k ∈ iterDelta C G (rootFinset a) i :=
   iterDelta_mono G (rootFinset a) (Nat.zero_le i) (mem_rootFinset a k)
 
-/-- `X_∞ = ⋃_i X_i` for a rooted graph `(G, a)`. -/
 def Xinf (C : List FinGraph) {V : Type*} [DecidableEq V]
     (G : SimpleGraph V) {n : ℕ} (a : Fin n ↪ V) : Set V :=
   ⋃ i : ℕ, (iterDelta C G (rootFinset a) i : Set V)
@@ -144,13 +122,11 @@ lemma Xinf_closed_rowTable {V : Type*} [DecidableEq V] {G : SimpleGraph V}
   intro v hv
   exact (mem_Xinf_iff G a v).mpr ⟨d + 1, subset_deltaStep_of_rowTable hrm hrd hA hv⟩
 
-/-- Explicit size bound `x_i` for `|X_i|` from Section 2.3. -/
 def xBound (C : List FinGraph) (n : ℕ) : ℕ → ℕ
   | 0 => n
   | i + 1 =>
     xBound C n i + Split.numSplits C * (xBound C n i + 1) ^ maxVerts C * hBound C * maxVerts C
 
-/-- Explicit witness size bound `M(n, d)` from Section 2.3. -/
 def MBound (C : List FinGraph) (n d : ℕ) : ℕ :=
   xBound C n d + Split.numSplits C * (xBound C n d + 1) ^ maxVerts C * bBound C
 
@@ -226,8 +202,6 @@ lemma iterDelta_card_le {V : Type*} [DecidableEq V] (G : SimpleGraph V)
         Split.numSplits C * (xBound C n i + 1) ^ maxVerts C * hBound C * maxVerts C := by
       gcongr
     exact le_trans hstep (Nat.add_le_add ih hmul)
-
-/-! ### Graph Isomorphism & Stability Pushforward Lemmas -/
 
 lemma isRootMap_iff_embedding {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
     (κ : G ↪g H) {σ : Split C} {r : σ.S → V} :
@@ -416,7 +390,6 @@ lemma iterDelta_map_iso {V W : Type*} [DecidableEq V] [DecidableEq W]
   | succ i ih =>
     simp only [iterDelta, ih, deltaStep_map_iso]
 
-/-- Every valid row `(σ, r)` with root image in `X_i` (`i < d`) satisfies `RowStableBounded`. -/
 def RecordedRowsStable (C : List FinGraph) {V : Type*} [DecidableEq V]
     (G : SimpleGraph V) {n : ℕ} (a : Fin n ↪ V) (d : ℕ) : Prop :=
   ∀ (i : Fin d) (σ : Split C) (r : σ.S → V),
@@ -463,9 +436,6 @@ lemma recordedRowsStable_iff_iso {V W : Type*} [DecidableEq V] [DecidableEq W]
     exact (rowStableBounded_iff_iso φ σ r).mpr
       (h i σ (φ ∘ r) ((isRootMap_iff_embedding φ.toEmbedding).mpr hrm) hr')
 
-/-- Key pushforward lemma: if all recorded rows up to depth `d` of `(G, a)` are `RowStableBounded`,
-then along ANY strong embedding `κ : G ↪g H` into a `C`-free graph `H`, all sets `X_0..X_d`
-and all recorded row tables push forward via `κ` and remain `RowStableBounded`. -/
 theorem iterDelta_map_of_recordedRowsStable {V W : Type*} [DecidableEq V] [DecidableEq W]
     {G : SimpleGraph V} {H : SimpleGraph W} (κ : G ↪g H) (hH : AvoidsFin C H)
     {n : ℕ} {a : Fin n ↪ V} {d : ℕ} (hStab : RecordedRowsStable C G a d) :
@@ -539,10 +509,6 @@ theorem iterDelta_map_of_recordedRowsStable {V W : Type*} [DecidableEq V] [Decid
     rw [hr_comp]
     exact (rowTable_eq_of_rowStableBounded κ hH (hStab i σ r hrm hrX)).2
 
-/-- Using Lemma 2.2, in any stable `C`-free graph `H` with root `a : Fin n ↪ V`, there is a
-finite set `U` of size `≤ MBound C n d` containing `X_d` such that EVERY induced subgraph `W`
-containing `U` preserves `X_0..X_d`, all recorded row tables up to depth `d`, and satisfies
-`RecordedRowsStable C W aW d`. -/
 theorem exists_pinning_finset {V : Type*} [DecidableEq V]
     {H : SimpleGraph V} (hAv : AvoidsFin C H) (hStab : IsStable C H)
     {n : ℕ} (a : Fin n ↪ V) (d : ℕ) :
@@ -576,8 +542,7 @@ theorem exists_pinning_finset {V : Type*} [DecidableEq V]
         have hj0 : j = 0 := Nat.eq_zero_of_le_zero hj
         subst hj0
         ext v
-        simp only [iterDelta, rootFinset, aW, Finset.mem_image, Finset.mem_univ, true_and,
-          Function.Embedding.coeFn_mk]
+        simp only [iterDelta, rootFinset, Finset.mem_image, Finset.mem_univ, true_and]
         constructor
         · rintro ⟨_, ⟨k, rfl⟩, rfl⟩; exact ⟨k, rfl⟩
         · rintro ⟨k, rfl⟩; exact ⟨⟨a k, hsub (Finset.mem_coe.mpr (mem_rootFinset a k))⟩, ⟨k, rfl⟩, rfl⟩
@@ -657,8 +622,7 @@ theorem exists_pinning_finset {V : Type*} [DecidableEq V]
       induction j with
       | zero =>
         ext v
-        simp only [iterDelta, rootFinset, aW, Finset.mem_image, Finset.mem_univ, true_and,
-          Function.Embedding.coeFn_mk]
+        simp only [iterDelta, rootFinset, aW, Finset.mem_image, Finset.mem_univ, true_and]
         constructor
         · rintro ⟨_, ⟨k, rfl⟩, rfl⟩; exact ⟨k, rfl⟩
         · rintro ⟨k, rfl⟩; exact ⟨⟨a k, _⟩, ⟨k, rfl⟩, rfl⟩
@@ -729,14 +693,11 @@ theorem exists_pinning_finset {V : Type*} [DecidableEq V]
 
 end DeltaAndBounds
 
-/-! ### Section 2: Concrete Finite Profiles `RawProfile`, `ProfileIso`, `ProfileNode`, `profileTree` -/
-
 section ProfileDefs
 
-/-- Helper: every predicate on a finite `Primcodable` type is `PrimrecPred`. -/
 lemma primrecPred_of_finite {α : Type*} [Fintype α] [DecidableEq α] [Primcodable α]
     (P : α → Prop) : PrimrecPred P := by
-  letI : DecidablePred P := Classical.decPred P
+  let : DecidablePred P := Classical.decPred P
   let L : List α := (Finset.univ.filter P).toList
   have h : ∀ x : α, (∃ a ∈ L, a = id x) ↔ P x := fun x => by
     simp [L]
@@ -745,7 +706,6 @@ lemma primrecPred_of_finite {α : Type*} [Fintype α] [DecidableEq α] [Primcoda
       (Primrec.const L) Primrec.id)
     h
 
-/-- Concrete finite representation of a depth-`d` profile of an `n`-rooted graph for `C`. -/
 structure RawProfile (C : List FinGraph) (n d : ℕ) where
   root : Fin n → Fin (xBound C n d)
   sets : Fin (d + 1) → Finset (Fin (xBound C n d))
@@ -756,7 +716,6 @@ namespace RawProfile
 
 variable {C : List FinGraph} {n d : ℕ}
 
-/-- Product-type equivalence for `RawProfile C n d`. -/
 def toProdEquiv (C : List FinGraph) (n d : ℕ) :
     RawProfile C n d ≃
       (Fin n → Fin (xBound C n d)) ×
@@ -792,15 +751,12 @@ instance : Fintype (RawProfile C n d) :=
 noncomputable instance : Primcodable (RawProfile C n d) :=
   Primcodable.ofEquiv (Fin (Fintype.card (RawProfile C n d))) (Fintype.equivFin (RawProfile C n d))
 
-/-- Root-map predicate evaluated inside a `RawProfile`. -/
 def IsRawRootMap (p : RawProfile C n d) (σ : Split C) (r : σ.S → p.sets (Fin.last d)) : Prop :=
   Function.Injective r ∧
   ∀ u v : σ.S, σ.graph.toSimpleGraph.Adj u.1 v.1 → p.adj (r u).1 (r v).1 = true
 
 end RawProfile
 
-/-- Root-fixing profile isomorphism between two depth-`d` raw profiles, preserving nested sets
-`X_0..X_d`, the induced graph `G[X_d]`, and all recorded row tables (for `i < d`). -/
 def ProfileIso {C : List FinGraph} {n d : ℕ} (p₁ p₂ : RawProfile C n d) : Prop :=
   ∃ e : (p₁.sets (Fin.last d)) ≃ (p₂.sets (Fin.last d)),
     (∀ k : Fin n,
@@ -895,8 +851,6 @@ lemma ProfileIso.trans {C : List FinGraph} {n d : ℕ} {p₁ p₂ p₃ : RawProf
     rw [hcomp] at h2
     exact h1.trans h2
 
-/-- Extract the depth-`d` `RawProfile` of a rooted graph `(V, G, a)` using an injection
-`ι : X_d ↪ Fin (xBound C n d)`. -/
 noncomputable def rawProfileOfGraph (C : List FinGraph) {V : Type*} [DecidableEq V]
     (G : SimpleGraph V) {n : ℕ} (a : Fin n ↪ V) (d : ℕ)
     (ι : iterDelta C G (rootFinset a) d ↪ Fin (xBound C n d)) : RawProfile C n d :=
@@ -919,7 +873,6 @@ noncomputable def rawProfileOfGraph (C : List FinGraph) {V : Type*} [DecidableEq
             (A.filter (· ∈ Xd)).attach.image fun x => ι ⟨x.1, (Finset.mem_filter.mp x.2).2⟩)
         (fun _ => ∅) }
 
-/-- Existence of a default injection `X_d ↪ Fin (xBound C n d)` for any rooted graph `(G, a)`. -/
 noncomputable def defaultXdInj (C : List FinGraph) {V : Type*} [DecidableEq V]
     (G : SimpleGraph V) {n : ℕ} (a : Fin n ↪ V) (d : ℕ) :
     iterDelta C G (rootFinset a) d ↪ Fin (xBound C n d) :=
@@ -955,7 +908,6 @@ lemma rawProfileOfGraph_sets_last_mem {V : Type*} [DecidableEq V]
   · rintro ⟨x, _, h⟩; exact ⟨x, h⟩
   · rintro ⟨x, h⟩; exact ⟨x, x.2, h⟩
 
-/-- The canonical bijection between `X_d` and the top set of `rawProfileOfGraph`. -/
 noncomputable def rawProfileOfGraphEquiv {V : Type*} [DecidableEq V]
     (G : SimpleGraph V) {n : ℕ} (a : Fin n ↪ V) (d : ℕ)
     (ι : iterDelta C G (rootFinset a) d ↪ Fin (xBound C n d)) :
@@ -1055,8 +1007,6 @@ lemma rawProfileOfGraph_tables_mem {V : Type*} [DecidableEq V]
     · rintro ⟨v, hv, hxA, rfl⟩
       exact ⟨v, ⟨⟨v, hv, hxA, rfl⟩, hv⟩, rfl⟩
 
-/-- Any two graphs whose `X_0..X_d`, `G[X_d]`, and recorded row tables correspond via a bijection
-`X_d(G₁) ≃ X_d(G₂)` have `ProfileIso` depth-`d` raw profiles. -/
 lemma rawProfileOfGraph_iso_of_bijection {V₁ V₂ : Type*} [DecidableEq V₁] [DecidableEq V₂]
     {G₁ : SimpleGraph V₁} {G₂ : SimpleGraph V₂}
     {n : ℕ} {a₁ : Fin n ↪ V₁} {a₂ : Fin n ↪ V₂} {d : ℕ}
@@ -1169,7 +1119,6 @@ lemma rawProfileOfGraph_iso_of_bijection {V₁ V₂ : Type*} [DecidableEq V₁] 
         rawProfileOfGraph_tables_mem G₂ a₂ d ι₂ i σ (φ ∘ r₀) hrm₂ hr₂ (A₀.image φ)]
     exact htabs i σ r₀ hrm₀ hr₀ A₀
 
-/-- Independence of `rawProfileOfGraph` from the choice of injection `ι`. -/
 lemma rawProfileOfGraph_iso_of_inj {V : Type*} [DecidableEq V]
     (G : SimpleGraph V) {n : ℕ} (a : Fin n ↪ V) (d : ℕ)
     (ι₁ ι₂ : iterDelta C G (rootFinset a) d ↪ Fin (xBound C n d)) :
@@ -1178,7 +1127,6 @@ lemma rawProfileOfGraph_iso_of_inj {V : Type*} [DecidableEq V]
     (fun _ => rfl) (fun _ _ => Iff.rfl) (fun _ _ => Iff.rfl)
     (fun _ _ _ _ _ A => by simp)
 
-/-- Equal roots give `ProfileIso` raw profiles without dependent-rewrite issues. -/
 lemma rawProfileOfGraph_iso_of_eq_root {V : Type*} [DecidableEq V]
     (G : SimpleGraph V) {n : ℕ} {a₁ a₂ : Fin n ↪ V} (ha : a₁ = a₂) (d : ℕ)
     (ι₁ : iterDelta C G (rootFinset a₁) d ↪ Fin (xBound C n d))
@@ -1187,7 +1135,6 @@ lemma rawProfileOfGraph_iso_of_eq_root {V : Type*} [DecidableEq V]
   subst ha
   exact rawProfileOfGraph_iso_of_inj G a₁ d ι₁ ι₂
 
-/-- Graph isomorphisms induce `ProfileIso` on depth-`d` raw profiles. -/
 lemma rawProfileOfGraph_iso_of_graphIso {V₁ V₂ : Type*} [DecidableEq V₁] [DecidableEq V₂]
     {G₁ : SimpleGraph V₁} {G₂ : SimpleGraph V₂} (φ : G₁ ≃g G₂)
     {n : ℕ} (a : Fin n ↪ V₁) (d : ℕ)
@@ -1228,7 +1175,6 @@ lemma rawProfileOfGraph_iso_of_graphIso {V₁ V₂ : Type*} [DecidableEq V₁] [
         exact this.symm
       rwa [hAB]
 
-/-- Strong embedding of a `RecordedRowsStable` graph into a `C`-free graph induces `ProfileIso`. -/
 lemma rawProfileOfGraph_iso_of_recordedRowsStable {V₁ V₂ : Type*} [DecidableEq V₁] [DecidableEq V₂]
     {G₁ : SimpleGraph V₁} {G₂ : SimpleGraph V₂} (κ : G₁ ↪g G₂) (hG₂ : AvoidsFin C G₂)
     {n : ℕ} {a : Fin n ↪ V₁} {d : ℕ} (hStab : RecordedRowsStable C G₁ a d)
@@ -1270,9 +1216,6 @@ lemma rawProfileOfGraph_iso_of_recordedRowsStable {V₁ V₂ : Type*} [Decidable
         exact this.symm
       rwa [hAB]
 
-/-- Conversely, a `ProfileIso` between `rawProfileOfGraph` of two rooted graphs pulls back to
-a root-fixing bijection between `X_d(G₁)` and `X_d(G₂)` preserving `X_0..X_d`, `G[X_d]`, and
-all recorded row tables. -/
 lemma bijection_of_rawProfileOfGraph_iso {V₁ V₂ : Type*} [DecidableEq V₁] [DecidableEq V₂]
     {G₁ : SimpleGraph V₁} {G₂ : SimpleGraph V₂}
     {n : ℕ} {a₁ : Fin n ↪ V₁} {a₂ : Fin n ↪ V₂} {d : ℕ}
@@ -1369,11 +1312,6 @@ lemma bijection_of_rawProfileOfGraph_iso {V₁ V₂ : Type*} [DecidableEq V₁] 
 
 end RawProfileOfGraphLemmas
 
-/-! ### Validity, Canonical Profile Representatives, and `profileTree` -/
-
-/-- A raw depth-`d` profile is valid if it arises (up to `ProfileIso`) in some `C`-free finite graph
-`W` on `Fin M` (`M ≤ MBound C n d`) with an injective `n`-tuple root whose recorded rows up to
-depth `d` satisfy `RowStableBounded`. -/
 def IsValidProfile (C : List FinGraph) (n d : ℕ) (p : RawProfile C n d) : Prop :=
   ∃ (M : ℕ) (_ : M ≤ MBound C n d) (W : SimpleGraph (Fin M)) (a : Fin n ↪ Fin M),
     AvoidsFin C W ∧
@@ -1387,7 +1325,6 @@ lemma isValidProfile_of_profileIso {C : List FinGraph} {n d : ℕ}
   rcases h₂ with ⟨M, hM, W, a, hAv, hStab, ι, hW⟩
   exact ⟨M, hM, W, a, hAv, hStab, ι, hiso.trans hW⟩
 
-/-- If `C` contains a zero-vertex forbidden graph, no graph is `C`-free, so no profile is valid. -/
 lemma not_avoidsFin_of_zero_vert {C : List FinGraph} {V : Type*} (G : SimpleGraph V)
     (h0 : ∃ F ∈ C, F.n = 0) : ¬ AvoidsFin C G := by
   intro hAv
@@ -1401,7 +1338,6 @@ lemma not_isValidProfile_of_zero_vert {C : List FinGraph} {n d : ℕ}
   rintro ⟨_, _, W, _, hAv, _⟩
   exact not_avoidsFin_of_zero_vert W h0 hAv
 
-/-- Every valid profile can be witnessed by a `FinGraph` whose root is canonically `0, 1, ..., n-1`. -/
 lemma isValidProfile_iff_canonicalRoot {C : List FinGraph} {n d : ℕ} (p : RawProfile C n d) :
     IsValidProfile C n d p ↔
       ∃ (W : FinGraph) (hn : n ≤ W.n),
@@ -1460,7 +1396,7 @@ lemma isValidProfile_iff_canonicalRoot {C : List FinGraph} {n d : ℕ} (p : RawP
     let π : Fin M ≃ Fin M := Equiv.ofBijective πFun (Finite.injective_iff_bijective.mp hπ_inj)
     have hπ_root : ∀ k : Fin n, π (Fin.castLE hn k) = a k := fun k => by
       simp [π, πFun, k.2]
-    letI : DecidableRel (W.comap π).Adj := fun x y => Classical.propDecidable _
+    let : DecidableRel (W.comap π).Adj := fun x y => Classical.propDecidable _
     let W' : FinGraph := FinGraph.ofSimpleGraph (W.comap π)
     have hW'_eq : W'.toSimpleGraph = W.comap π := FinGraph.toSimpleGraph_ofSimpleGraph _
     let φ : W'.toSimpleGraph ≃g W :=
@@ -1483,13 +1419,10 @@ lemma isValidProfile_iff_canonicalRoot {C : List FinGraph} {n d : ℕ} (p : RawP
   · rintro ⟨W, hn, hM, hAv, hStab, ι, hIso⟩
     exact ⟨W.n, hM, W.toSimpleGraph, Fin.castLEEmb hn, hAv, hStab, ι, hIso⟩
 
-/-- Canonical representative predicate: valid and minimizing `Encodable.encode` in its
-`ProfileIso` equivalence class. -/
 def IsCanonicalProfile (C : List FinGraph) (n d : ℕ) (p : RawProfile C n d) : Prop :=
   IsValidProfile C n d p ∧
   ∀ q : RawProfile C n d, ProfileIso p q → Encodable.encode p ≤ Encodable.encode q
 
-/-- Nodes at depth `d` of `T_n(C)`: canonical valid depth-`d` profiles. -/
 def ProfileNode (C : List FinGraph) (n d : ℕ) : Type :=
   { p : RawProfile C n d // IsCanonicalProfile C n d p }
 
@@ -1517,7 +1450,6 @@ lemma isEmpty_of_zero_vert (h0 : ∃ F ∈ C, F.n = 0) : IsEmpty (ProfileNode C 
 
 end ProfileNode
 
-/-- Canonicalize any valid raw profile to its unique `ProfileNode` representative. -/
 noncomputable def canonProfile (C : List FinGraph) (n d : ℕ) (p : RawProfile C n d)
     (hp : IsValidProfile C n d p) : ProfileNode C n d := by
   classical
@@ -1554,9 +1486,6 @@ lemma canonProfile_eq_iff {C : List FinGraph} {n d : ℕ}
     exact ProfileNode.eq_of_profileIso
       ((canonProfile_iso p₁ hp₁).symm.trans (hiso.trans (canonProfile_iso p₂ hp₂)))
 
-/-! ### Validity of Profiles of Stable Graphs & Parent Map -/
-
-/-- Every stable `C`-free graph (in any universe) produces a valid depth-`d` raw profile. -/
 theorem isValidProfile_of_stable {C : List FinGraph} {V : Type*} [DecidableEq V]
     {G : SimpleGraph V} (hAv : AvoidsFin C G) (hStab : IsStable C G)
     {n : ℕ} (a : Fin n ↪ V) (d : ℕ)
@@ -1590,8 +1519,6 @@ theorem isValidProfile_of_stable {C : List FinGraph} {V : Type*} [DecidableEq V]
       (rawProfileOfGraph_iso_of_eq_root W hcomp_a d _ ιW)
   exact ⟨U.card, hUcard, Wfin, afin, hAvFin, hRecFin, ιFin, hIso1.symm.trans hIso2.symm⟩
 
-/-- Every countable `C`-free graph with `RecordedRowsStable C G a d` produces a valid depth-`d`
-raw profile (even if its size exceeds `MBound C n d`). -/
 theorem isValidProfile_of_countable_recordedRowsStable {C : List FinGraph}
     {V : Type*} [DecidableEq V] [Countable V]
     {G : SimpleGraph V} (hAv : AvoidsFin C G)
@@ -1601,7 +1528,7 @@ theorem isValidProfile_of_countable_recordedRowsStable {C : List FinGraph}
   obtain ⟨eNat, heNat⟩ := Countable.exists_injective_nat V
   let S : Type := Set.range eNat
   have : Countable S := inferInstance
-  letI : DecidableEq S := Classical.decEq S
+  let : DecidableEq S := Classical.decEq S
   let eS : V ≃ S := Equiv.ofInjective eNat heNat
   let GS : SimpleGraph S := G.map eS.toEmbedding
   let φS : G ≃g GS := SimpleGraph.Iso.map eS G
@@ -1609,7 +1536,7 @@ theorem isValidProfile_of_countable_recordedRowsStable {C : List FinGraph}
   let aS : Fin n ↪ S := a.trans φS.toEquiv.toEmbedding
   have hRecS : RecordedRowsStable C GS aS d := (recordedRowsStable_iff_iso φS a d).mp hStab
   obtain ⟨W, _, H, hAvH, hStabH, ⟨κ⟩⟩ := exists_countable_stable_extension GS hAvS
-  letI := Classical.decEq W
+  let := Classical.decEq W
   let aH : Fin n ↪ W := aS.trans κ.toEmbedding
   let ιS := defaultXdInj C GS aS d
   let ιH := defaultXdInj C H aH d
@@ -1620,7 +1547,6 @@ theorem isValidProfile_of_countable_recordedRowsStable {C : List FinGraph}
   exact isValidProfile_of_profileIso (hIso1.trans hIso2)
     (isValidProfile_of_stable hAvH hStabH aH d ιH)
 
-/-- Any valid depth-`d` raw profile is realized by a countable stable `C`-free graph. -/
 theorem exists_countable_stable_of_isValidProfile {C : List FinGraph} {n d : ℕ}
     {p : RawProfile C n d} (hp : IsValidProfile C n d p) :
     ∃ (V : Type) (_ : Countable V) (G : SimpleGraph V) (a : Fin n ↪ V),
@@ -1630,14 +1556,13 @@ theorem exists_countable_stable_of_isValidProfile {C : List FinGraph} {n d : ℕ
         ProfileIso p (rawProfileOfGraph C G a d ι) := by
   rcases hp with ⟨M, _, W, aW, hAvW, hRecW, ιW, hIsoW⟩
   obtain ⟨V, hcnt, G, hAvG, hStabG, ⟨κ⟩⟩ := exists_countable_stable_extension W hAvW
-  letI := Classical.decEq V
+  let := Classical.decEq V
   let aG : Fin n ↪ V := aW.trans κ.toEmbedding
   let ιG := defaultXdInj C G aG d
   have hIsoWG : ProfileIso (rawProfileOfGraph C W aW d ιW) (rawProfileOfGraph C G aG d ιG) :=
     rawProfileOfGraph_iso_of_recordedRowsStable κ hAvG hRecW ιW ιG
   exact ⟨V, hcnt, G, aG, hAvG, hStabG, ιG, hIsoW.trans hIsoWG⟩
 
-/-- The canonical depth-`d` `ProfileNode` of a stable `C`-free rooted graph (in any universe). -/
 noncomputable def profileNodeOfStable (C : List FinGraph) {V : Type*} [DecidableEq V]
     (G : SimpleGraph V) {n : ℕ} (a : Fin n ↪ V)
     (hAv : AvoidsFin C G) (hStab : IsStable C G) (d : ℕ) : ProfileNode C n d :=
@@ -1645,7 +1570,6 @@ noncomputable def profileNodeOfStable (C : List FinGraph) {V : Type*} [Decidable
     (rawProfileOfGraph C G a d (defaultXdInj C G a d))
     (isValidProfile_of_stable hAv hStab a d (defaultXdInj C G a d))
 
-/-- The canonical depth-`d` `ProfileNode` of a countable `RecordedRowsStable` `C`-free graph. -/
 noncomputable def profileNodeOfRecordedStable (C : List FinGraph) {V : Type*}
     [DecidableEq V] [Countable V]
     (G : SimpleGraph V) {n : ℕ} (a : Fin n ↪ V)
@@ -1680,8 +1604,6 @@ lemma profileNodeOfStable_eq_recordedStable (C : List FinGraph) {V : Type*}
     ((profileNodeOfStable_iso C G a hAv hStab d (defaultXdInj C G a d)).symm.trans
       (profileNodeOfRecordedStable_iso C G a hAv _ (defaultXdInj C G a d)))
 
-/-- Truncating a valid `RawProfile C n (d + 1)` to depth `d` produces a valid `RawProfile C n d`
-matching the depth-`d` profile of any realization. -/
 noncomputable def truncateValidProfile {C : List FinGraph} {n d : ℕ}
     (p : RawProfile C n (d + 1)) (hp : IsValidProfile C n (d + 1) p) :
     ProfileNode C n d := by
@@ -1695,7 +1617,6 @@ noncomputable def truncateValidProfile {C : List FinGraph} {n d : ℕ}
   letI := Classical.decEq V
   exact profileNodeOfStable C G a hspec.1 hspec.2.1 d
 
-/-- Truncating a depth-`(d+1)` `ProfileIso` gives a depth-`d` `ProfileIso` on graphs. -/
 lemma rawProfileOfGraph_iso_pred {C : List FinGraph} {V₁ V₂ : Type*}
     [DecidableEq V₁] [DecidableEq V₂]
     {G₁ : SimpleGraph V₁} {G₂ : SimpleGraph V₂}
@@ -1756,10 +1677,9 @@ lemma rawProfileOfGraph_iso_pred {C : List FinGraph} {V₁ V₂ : Type*}
     have ht := htabs i.castSucc σ rBig hrm hr (A.image lift₁)
     rwa [hABig, hAφBig, hrφ] at ht
 
-/-- The leveled tree `T_n(C)` of valid depth-`d` profiles (`ProfileNode C n d`). -/
 noncomputable def profileTree (C : List FinGraph) (n : ℕ) : LeveledTree where
   Node d := ProfileNode C n d
-  parent {d} x := truncateValidProfile x.1 x.2.1
+  parent x := truncateValidProfile x.1 x.2.1
 
 instance (C : List FinGraph) (n d : ℕ) : DecidableEq ((profileTree C n).Node d) :=
   inferInstanceAs (DecidableEq (ProfileNode C n d))
@@ -1784,7 +1704,7 @@ lemma profileTree_parent_eq_of_iso {C : List FinGraph} {V : Type*} [DecidableEq 
   let G₀ := hex.choose_spec.choose_spec.choose
   let a₀ := hex.choose_spec.choose_spec.choose_spec.choose
   have hspec := hex.choose_spec.choose_spec.choose_spec.choose_spec
-  letI := Classical.decEq V₀
+  let := Classical.decEq V₀
   obtain ⟨ι₀, hIso₀⟩ := hspec.2.2
   have hIsoBoth : ProfileIso (rawProfileOfGraph C G₀ a₀ (d + 1) ι₀)
       (rawProfileOfGraph C G a (d + 1) (defaultXdInj C G a (d + 1))) :=
@@ -1812,7 +1732,7 @@ lemma profileTree_parent_ofRecordedStable {C : List FinGraph} {V : Type*}
   obtain ⟨eNat, heNat⟩ := Countable.exists_injective_nat V
   let S : Type := Set.range eNat
   have : Countable S := inferInstance
-  letI : DecidableEq S := Classical.decEq S
+  let : DecidableEq S := Classical.decEq S
   let eS : V ≃ S := Equiv.ofInjective eNat heNat
   let GS : SimpleGraph S := G.map eS.toEmbedding
   let φS : G ≃g GS := SimpleGraph.Iso.map eS G
@@ -1820,7 +1740,7 @@ lemma profileTree_parent_ofRecordedStable {C : List FinGraph} {V : Type*}
   let aS : Fin n ↪ S := a.trans φS.toEquiv.toEmbedding
   have hRecS : RecordedRowsStable C GS aS (d + 1) := (recordedRowsStable_iff_iso φS a (d + 1)).mp hStab
   obtain ⟨W, _, H, hAvH, hStabH, ⟨κ⟩⟩ := exists_countable_stable_extension GS hAvS
-  letI := Classical.decEq W
+  let := Classical.decEq W
   let aH : Fin n ↪ W := aS.trans κ.toEmbedding
   have hIso1 : ProfileIso (profileNodeOfRecordedStable C G a hAv hStab).1
       (rawProfileOfGraph C H aH (d + 1) (defaultXdInj C H aH (d + 1))) :=
@@ -1856,7 +1776,6 @@ lemma profileTree_restrict_ofRecordedStable {C : List FinGraph} {V : Type*}
       subst heq
       exact (profileTree C n).restrict_refl _
 
-/-- The infinite branch in `profileTree C n` realized by a stable `C`-free rooted graph. -/
 noncomputable def branchOfGraph (C : List FinGraph) {V : Type*} [DecidableEq V]
     (G : SimpleGraph V) {n : ℕ} (a : Fin n ↪ V)
     (hAv : AvoidsFin C G) (hStab : IsStable C G) : (profileTree C n).Branch :=
@@ -1865,12 +1784,8 @@ noncomputable def branchOfGraph (C : List FinGraph) {V : Type*} [DecidableEq V]
 
 end ProfileDefs
 
-/-! ### Section 3: Lemma 2.3 (`profileNode_iff_countable_stable`, `branch_realized`, `same_branch_iff_iso_Xinf`) -/
-
 section Lemma2_3
 
-/-- **Lemma 2.3 (Part 1)**: Valid nodes at level `d` of `profileTree C n` are precisely the
-depth-`d` profiles of countable stable `C`-free graphs with an injective `n`-tuple root. -/
 theorem profileNode_iff_countable_stable (C : List FinGraph) (n d : ℕ) (p : RawProfile C n d) :
     IsValidProfile C n d p ↔
       ∃ (V : Type) (_ : Countable V) (G : SimpleGraph V) (a : Fin n ↪ V),
@@ -1881,24 +1796,20 @@ theorem profileNode_iff_countable_stable (C : List FinGraph) (n d : ℕ) (p : Ra
   constructor
   · exact exists_countable_stable_of_isValidProfile
   · rintro ⟨V, _, G, a, hAv, hStab, ι, hIso⟩
-    letI := Classical.decEq V
+    let := Classical.decEq V
     exact isValidProfile_of_profileIso hIso (isValidProfile_of_stable hAv hStab a d ι)
 
-/-- Every node `x : (profileTree C n).Node d` is realized by a countable stable `C`-free graph. -/
 theorem profileNode_realized (C : List FinGraph) (n d : ℕ) (x : (profileTree C n).Node d) :
     ∃ (V : Type) (_ : Countable V) (G : SimpleGraph V) (a : Fin n ↪ V)
       (hAv : AvoidsFin C G) (hStab : @IsStable C V (Classical.decEq _) G),
       letI := Classical.decEq V
       profileNodeOfStable C G a hAv hStab d = x := by
   obtain ⟨V, hcnt, G, a, hAv, hStab, ι, hIso⟩ := exists_countable_stable_of_isValidProfile x.2.1
-  letI := Classical.decEq V
+  let := Classical.decEq V
   refine ⟨V, hcnt, G, a, hAv, hStab, ?_⟩
   exact ProfileNode.eq_of_profileIso
     ((profileNodeOfStable_iso C G a hAv hStab d ι).symm.trans hIso.symm)
 
-/-! #### Part 2 of Lemma 2.3: Realizing Any Infinite Branch (`branch_realized`) -/
-
-/-- Cumulative witness size bound `∑_{ℓ ≤ i} M(n, ℓ)` from Section 2.3. -/
 def cumBound (C : List FinGraph) (n i : ℕ) : ℕ :=
   ∑ ℓ ∈ Finset.range (i + 1), MBound C n ℓ
 
@@ -1906,10 +1817,6 @@ lemma cumBound_mono (C : List FinGraph) (n : ℕ) {i j : ℕ} (h : i ≤ j) :
     cumBound C n i ≤ cumBound C n j :=
   Finset.sum_le_sum_of_subset (Finset.range_mono (Nat.succ_le_succ h))
 
-/-- A cumulative witness sequence of depth `j` for a branch `β` of `profileTree C n`:
-nested graphs `W_0 ⊆ W_1 ⊆ ... ⊆ W_j` on initial segments `Fin (sizes 0) ⊆ ... ⊆ Fin (sizes j)`
-with canonical root `0, ..., n-1`, such that `W_i` is `C`-free, has `RecordedRowsStable` up to `i`,
-and realizes `β.1 i` at depth `i`. -/
 private structure CumWitness (C : List FinGraph) (n : ℕ) (β : (profileTree C n).Branch) (j : ℕ) where
   sizes : Fin (j + 1) → ℕ
   root_le : n ≤ sizes 0
@@ -2055,9 +1962,6 @@ private lemma CumWitness.finite (C : List FinGraph) (n : ℕ)
     rfl
   exact Finite.of_injective φ hinj
 
-/-- Helper: linearly order a nested chain of finite sets `S 0 ⊆ S 1 ⊆ ... ⊆ S j` (with
-`rootFinset a ⊆ S 0`) into `Fin (S j).card` so that `a` occupies `0..n-1` and each `S i`
-occupies the initial segment `0..(S i).card - 1`. -/
 private lemma exists_nested_enum {V : Type*} [DecidableEq V] {n j : ℕ}
     (a : Fin n ↪ V) (S : Fin (j + 1) → Finset V)
     (hroot : rootFinset a ⊆ S 0)
@@ -2106,7 +2010,7 @@ private lemma exists_nested_enum {V : Type*} [DecidableEq V] {n j : ℕ}
     · simp [e, f, k.2]
     · have hi0 : i = 0 := Fin.eq_zero i
       subst hi0
-      simp [u.2, (e u).2]
+      simp [(e u).2]
   | succ j ih =>
     let S' : Fin (j + 1) → Finset V := fun i => S i.castSucc
     obtain ⟨ePrev, hrootPrev, hsetsPrev⟩ :=
@@ -2190,7 +2094,7 @@ private lemma CumWitness.nonempty (C : List FinGraph) (n : ℕ)
     (β : (profileTree C n).Branch) (j : ℕ) :
     Nonempty (CumWitness C n β j) := by
   obtain ⟨V, _, H, a, hAv, hStab, hnode⟩ := profileNode_realized C n j (β.1 j)
-  letI := Classical.decEq V
+  let := Classical.decEq V
   have hbranch_le : ∀ i : Fin (j + 1), profileNodeOfStable C H a hAv hStab i.1 = β.1 i.1 := by
     intro i
     have h1 := (branchOfGraph C H a hAv hStab).restrict_eq (Nat.le_of_lt_succ i.2)
@@ -2285,7 +2189,7 @@ private lemma CumWitness.nonempty (C : List FinGraph) (n : ℕ)
                Finset.biUnion_subset_biUnion_of_subset_left U
                  (Finset.range_mono (Nat.succ_le_succ (Nat.le_of_lt_succ i.2))) y.2
              let u := e.symm ⟨y.1, hyJ⟩
-             have hu_lt : u.1 < (S i).card := (heSets i u).mpr (by simpa [u] using y.2)
+             have hu_lt : u.1 < (S i).card := (heSets i u).mpr (by simp [u])
              refine ⟨⟨u.1, hu_lt⟩, Subtype.ext ?_⟩
              dsimp only
              have hcast : Fin.castLE hle ⟨u.1, hu_lt⟩ = u := Fin.ext rfl
@@ -2326,8 +2230,6 @@ private lemma CumWitness.nonempty (C : List FinGraph) (n : ℕ)
       exact (profileNodeOfRecordedStable_iso C Wi _ hAvI hRecI _).symm.trans
         (hIso1.trans (hIso2.trans (profileNodeOfStable_iso C H a hAv hStab i.1 _))) }⟩
 
-/-- **Lemma 2.3 (Part 2)**: Every infinite branch of `profileTree C n` is realized by some
-countable stable `C`-free rooted graph `(V, G, a)`. -/
 theorem branch_realized (C : List FinGraph) (n : ℕ) (β : (profileTree C n).Branch) :
     ∃ (V : Type) (_ : Countable V) (G : SimpleGraph V) (a : Fin n ↪ V)
       (hAv : AvoidsFin C G) (hStab : @IsStable C V (Classical.decEq _) G),
@@ -2339,7 +2241,6 @@ theorem branch_realized (C : List FinGraph) (n : ℕ) (β : (profileTree C n).Br
   have : ∀ j, Finite (T.Node j) := fun j => CumWitness.finite C n β j
   have hne : ∀ j, Nonempty (T.Node j) := fun j => CumWitness.nonempty C n β j
   obtain ⟨γ⟩ := LeveledTree.konig_inverse_limit T hne
-  -- Build the `GraphChain` of cumulative witnesses `γ.1 j`.
   have hsz_eq : ∀ j, (γ.1 (j + 1)).sizes (Fin.last j).castSucc = (γ.1 j).sizes (Fin.last j) := by
     intro j
     have hp := γ.2 j
@@ -2378,7 +2279,7 @@ theorem branch_realized (C : List FinGraph) (n : ℕ) (β : (profileTree C n).Br
   have : ∀ j, Countable (ch.V j) := fun j => inferInstance
   have hAvLim : AvoidsFin C ch.limitGraph := ch.avoidsFin_limit fun j => (γ.1 j).av
   obtain ⟨V, hcnt, G, hAvG, hStabG, ⟨κ⟩⟩ := exists_countable_stable_extension ch.limitGraph hAvLim
-  letI := Classical.decEq V
+  let := Classical.decEq V
   have hn_j : ∀ j, n ≤ (γ.1 j).sizes (Fin.last j) := fun j =>
     le_trans (γ.1 j).root_le ((γ.1 j).sizes_monotone (Fin.zero_le _))
   let a_j : ∀ j, Fin n ↪ ch.V j := fun j => Fin.castLEEmb (hn_j j)
@@ -2437,10 +2338,6 @@ theorem branch_realized (C : List FinGraph) (n : ℕ) (β : (profileTree C n).Br
     ((profileNodeOfStable_iso C G aG hAvG hStabG d _).symm.trans
       (hIsoPush.symm.trans (profileNodeOfRecordedStable_iso C (ch.G d) (a_j d) (γ.1 d).av hRecD' _)))
 
-/-! #### Part 3 of Lemma 2.3: Same Branch iff `X_∞`-Isomorphism (`same_branch_iff_iso_Xinf`) -/
-
-/-- A root-fixing graph isomorphism between `G₁[X_∞]` and `G₂[X_∞]` preserving all row tables
-along `X_∞`. -/
 structure XinfIso (C : List FinGraph) {V₁ V₂ : Type*} [DecidableEq V₁] [DecidableEq V₂]
     (G₁ : SimpleGraph V₁) {n : ℕ} (a₁ : Fin n ↪ V₁)
     (G₂ : SimpleGraph V₂) (a₂ : Fin n ↪ V₂) where
@@ -2531,8 +2428,6 @@ lemma XinfIso.preserves_iterDelta {C : List FinGraph} {V₁ V₂ : Type*}
         refine Finset.mem_image.mpr ⟨e.iso x, ?_, by simp⟩
         exact Finset.mem_image.mpr ⟨⟨(e.iso x).1, hxA₂⟩, Finset.mem_attach _ _, Subtype.ext rfl⟩
 
-/-- Depth-`d` root-fixing profile isomorphism between `X_d(G₁)` and `X_d(G₂)` (used in König's
-lemma for `same_branch_iff_iso_Xinf`). -/
 private structure DepthIso (C : List FinGraph) {V₁ V₂ : Type*} [DecidableEq V₁] [DecidableEq V₂]
     (G₁ : SimpleGraph V₁) {n : ℕ} (a₁ : Fin n ↪ V₁)
     (G₂ : SimpleGraph V₂) (a₂ : Fin n ↪ V₂) (d : ℕ) where
@@ -2598,9 +2493,6 @@ private lemma DepthIso.finite (C : List FinGraph) {V₁ V₂ : Type*} [Decidable
   intro ψ₁ ψ₂ h
   cases ψ₁; cases ψ₂; simp only at h; subst h; rfl
 
-/-- **Lemma 2.3 (Part 3)**: Two stable `C`-free rooted graphs realize the same branch in
-`profileTree C n` if and only if there is a root-fixing graph isomorphism between their induced
-subgraphs on `X_∞ = ⋃_i X_i` preserving all row tables along `X_∞`. -/
 theorem same_branch_iff_iso_Xinf {C : List FinGraph} {V₁ V₂ : Type*}
     [DecidableEq V₁] [DecidableEq V₂]
     {G₁ : SimpleGraph V₁} {n : ℕ} {a₁ : Fin n ↪ V₁}

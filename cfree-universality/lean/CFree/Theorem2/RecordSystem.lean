@@ -1,41 +1,25 @@
-import CFree.Theorem2.CounterMachine
-import Mathlib.Logic.Equiv.List
-import Mathlib.Tactic
+module
 
-/-!
-# Section 4: Compatible Record Systems, Universal Record System (Lemma 4.1), and Obstruction (4.3)
+public import CFree.Theorem2.CounterMachine
+public import Mathlib.Logic.Equiv.List
+public import Mathlib.Tactic
 
-This module formalizes Section 4 of the proof:
-- Record arities `recArity`, field roles (`fieldKind`, `timeIdx`, `timeRegIdx`, `succIndices`,
-  `zeroIndex`), record systems `RecordSystem`, compatibility `Compatible`, and record-preserving
-  injections `RecordEmb`.
-- **Lemma 4.1** (`exists_universal_recordSystem`): when `InfRun M` is countable, there is a
-  countable compatible record system embedding every countable compatible record system.
-- **Section 4.3 obstruction** (`infRunRecordSystem`, `no_universal_recordSystem_of_runs`):
-  when `2^{ℵ₀}` infinite runs have pairwise distinct arrow streams, no countable compatible
-  record system embeds all of them.
--/
+@[expose] public section
 
 namespace CFree
 
-/-! ### Record Arities and Field Indexing -/
-
-/-- Whether a register operation modifies a register and therefore requires an extra target-value
-field in its record tuple. -/
 def RegOp.hasDstVal {R : ℕ} : RegOp R → Bool
   | .inc _ => true
   | .dec _ => true
   | .isZero _ => false
   | .noop => false
 
-/-- The modified register of an `inc` or `dec` operation, if any. -/
 def RegOp.modReg {R : ℕ} : RegOp R → Option (Fin R)
   | .inc r => some r
   | .dec r => some r
   | .isZero _ => none
   | .noop => none
 
-/-- Arity of a record with label `j`: `numRegs + 3` for `inc`/`dec`, `numRegs + 2` otherwise. -/
 def recArity (M : CounterMachine) (j : Fin M.arrows.length) : ℕ :=
   if (M.arrows[j.1]).op.hasDstVal then M.numRegs + 3 else M.numRegs + 2
 
@@ -64,28 +48,22 @@ lemma hasDstVal_of_ge {M : CounterMachine} {j : Fin M.arrows.length} {k : Fin (r
   · simp [hb] at hk; omega
   · rfl
 
-/-- Source time field index (`0`). -/
 def srcTimeIdx (M : CounterMachine) (j : Fin M.arrows.length) : Fin (recArity M j) :=
   ⟨0, by have := two_le_recArity M j; omega⟩
 
-/-- Target time field index (`1`). -/
 def dstTimeIdx (M : CounterMachine) (j : Fin M.arrows.length) : Fin (recArity M j) :=
   ⟨1, by have := two_le_recArity M j; omega⟩
 
-/-- Time field index: `false` for source time (`0`), `true` for target time (`1`). -/
 def timeIdx (M : CounterMachine) (j : Fin M.arrows.length) (isDst : Bool) : Fin (recArity M j) :=
   if isDst then dstTimeIdx M j else srcTimeIdx M j
 
-/-- Control state declared at the source (`false`) or target (`true`) time of arrow `j`. -/
 def timeState (M : CounterMachine) (j : Fin M.arrows.length) (isDst : Bool) : Fin M.numStates :=
   if isDst then (M.arrows[j.1]).dst else (M.arrows[j.1]).src
 
-/-- Source register value field index (`2 + r`). -/
 def srcRegIdx (M : CounterMachine) (j : Fin M.arrows.length) (r : Fin M.numRegs) :
     Fin (recArity M j) :=
   ⟨2 + r.1, by unfold recArity; split <;> omega⟩
 
-/-- Target register value field index: `M.numRegs + 2` if arrow `j` modifies `r`, else `2 + r`. -/
 def dstRegIdx (M : CounterMachine) (j : Fin M.arrows.length) (r : Fin M.numRegs) :
     Fin (recArity M j) :=
   if h : (M.arrows[j.1]).op.modReg = some r then
@@ -96,12 +74,10 @@ def dstRegIdx (M : CounterMachine) (j : Fin M.arrows.length) (r : Fin M.numRegs)
   else
     srcRegIdx M j r
 
-/-- Register value field index at source (`false`) or target (`true`) time of arrow `j`. -/
 def timeRegIdx (M : CounterMachine) (j : Fin M.arrows.length) (isDst : Bool)
     (r : Fin M.numRegs) : Fin (recArity M j) :=
   if isDst then dstRegIdx M j r else srcRegIdx M j r
 
-/-- Kind of field `k` in a record for arrow `j`: `none` for time, `some r` for register `r`. -/
 def fieldKind (M : CounterMachine) (j : Fin M.arrows.length) (k : Fin (recArity M j)) :
     Option (Fin M.numRegs) :=
   if h0 : k.1 < 2 then
@@ -161,8 +137,6 @@ lemma fieldKind_eq_none_iff {M : CounterMachine} {j : Fin M.arrows.length}
   · rintro ⟨b, rfl⟩
     exact fieldKind_timeIdx M j b
 
-/-- Pair of field indices `(fromIdx, toIdx)` declaring a successor edge on register `r`
-(`inc r` declares `src → dst`, `dec r` declares `dst → src`). -/
 def succIndices (M : CounterMachine) (j : Fin M.arrows.length) (r : Fin M.numRegs) :
     Option (Fin (recArity M j) × Fin (recArity M j)) :=
   match (M.arrows[j.1]).op with
@@ -170,7 +144,6 @@ def succIndices (M : CounterMachine) (j : Fin M.arrows.length) (r : Fin M.numReg
   | .dec r' => if r' = r then some (dstRegIdx M j r, srcRegIdx M j r) else none
   | _ => none
 
-/-- Field index declaring register `r` to be zero (`isZero r`). -/
 def zeroIndex (M : CounterMachine) (j : Fin M.arrows.length) (r : Fin M.numRegs) :
     Option (Fin (recArity M j)) :=
   match (M.arrows[j.1]).op with
@@ -210,23 +183,17 @@ lemma zeroIndex_fieldKind {M : CounterMachine} {j : Fin M.arrows.length} {r : Fi
   rcases h with ⟨_, rfl⟩
   exact fieldKind_srcRegIdx M j r
 
-/-! ### Record Systems, Compatibility, and Embeddings -/
-
-/-- A record system for counter machine `M` on vertex set `V`: a family of labeled tuples of
-pairwise distinct vertices. -/
 structure RecordSystem (M : CounterMachine) (V : Type*) where
   hasRec : ∀ j : Fin M.arrows.length, (Fin (recArity M j) → V) → Prop
   inj : ∀ j tup, hasRec j tup → Function.Injective tup
 
 namespace RecordSystem
 
-/-- Successor declaration `x → y` on register `r` in record system `S`. -/
 def RegSucc {M : CounterMachine} {V : Type*} (S : RecordSystem M V) (r : Fin M.numRegs)
     (x y : V) : Prop :=
   ∃ (j : Fin M.arrows.length) (tup : Fin (recArity M j) → V) (a b : Fin (recArity M j)),
     S.hasRec j tup ∧ succIndices M j r = some (a, b) ∧ tup a = x ∧ tup b = y
 
-/-- Zero declaration on register `r` in record system `S`. -/
 def RegZero {M : CounterMachine} {V : Type*} (S : RecordSystem M V) (r : Fin M.numRegs)
     (x : V) : Prop :=
   ∃ (j : Fin M.arrows.length) (tup : Fin (recArity M j) → V) (a : Fin (recArity M j)),
@@ -239,35 +206,28 @@ lemma regSucc_ne {M : CounterMachine} {V : Type*} {S : RecordSystem M V} {r : Fi
 
 end RecordSystem
 
-/-- Compatibility of a record system `S` with counter machine `M` (Section 4.1, conditions 1–3). -/
 def Compatible (M : CounterMachine) {V : Type*} (S : RecordSystem M V) : Prop :=
-  -- Condition 1: A point cannot be both a time and a register value, nor belong to two registers.
   (∀ (j₁ j₂ : Fin M.arrows.length) (tup₁ : Fin (recArity M j₁) → V)
       (tup₂ : Fin (recArity M j₂) → V) (k₁ : Fin (recArity M j₁)) (k₂ : Fin (recArity M j₂)),
       S.hasRec j₁ tup₁ → S.hasRec j₂ tup₂ → tup₁ k₁ = tup₂ k₂ →
       fieldKind M j₁ k₁ = fieldKind M j₂ k₂) ∧
-  -- Condition 2a: Any time appearing in two records declares the same state and register values.
   (∀ (j₁ j₂ : Fin M.arrows.length) (tup₁ : Fin (recArity M j₁) → V)
       (tup₂ : Fin (recArity M j₂) → V) (b₁ b₂ : Bool),
       S.hasRec j₁ tup₁ → S.hasRec j₂ tup₂ →
       tup₁ (timeIdx M j₁ b₁) = tup₂ (timeIdx M j₂ b₂) →
       timeState M j₁ b₁ = timeState M j₂ b₂ ∧
       ∀ r : Fin M.numRegs, tup₁ (timeRegIdx M j₁ b₁ r) = tup₂ (timeRegIdx M j₂ b₂ r)) ∧
-  -- Condition 2b: Two records with the same source time have the same label and entire tuple.
   (∀ (j₁ j₂ : Fin M.arrows.length) (tup₁ : Fin (recArity M j₁) → V)
       (tup₂ : Fin (recArity M j₂) → V),
       S.hasRec j₁ tup₁ → S.hasRec j₂ tup₂ →
       tup₁ (srcTimeIdx M j₁) = tup₂ (srcTimeIdx M j₂) →
       ∃ h : j₁ = j₂, ∀ k : Fin (recArity M j₁),
         tup₁ k = tup₂ (k.cast (congrArg (recArity M) h))) ∧
-  -- Condition 3: For each register, declared successor pairs form a partial injection and zeros
-  -- have no declared predecessor.
   (∀ r : Fin M.numRegs,
       (∀ x y₁ y₂, S.RegSucc r x y₁ → S.RegSucc r x y₂ → y₁ = y₂) ∧
       (∀ x₁ x₂ y, S.RegSucc r x₁ y → S.RegSucc r x₂ y → x₁ = x₂) ∧
       (∀ x y, S.RegZero r y → ¬ S.RegSucc r x y))
 
-/-- A record-preserving injection between record systems. -/
 structure RecordEmb (M : CounterMachine) {V W : Type*}
     (S₁ : RecordSystem M V) (S₂ : RecordSystem M W) where
   toEmbedding : V ↪ W
@@ -287,7 +247,6 @@ def comp {M : CounterMachine} {U V W : Type*}
 
 end RecordEmb
 
-/-- Compatibility pulls back along any record-preserving injection. -/
 theorem compatible_of_recordEmb {M : CounterMachine} {V W : Type*}
     {S₁ : RecordSystem M V} {S₂ : RecordSystem M W}
     (e : RecordEmb M S₁ S₂) (h₂ : Compatible M S₂) : Compatible M S₁ := by
@@ -319,9 +278,6 @@ theorem compatible_of_recordEmb {M : CounterMachine} {V W : Type*}
     · intro x y hz hs
       exact (h3 r).2.2 _ _ (mapZero _ hz) (mapSucc _ _ hs)
 
-/-! ### Helper: Iterating Partial Functions -/
-
-/-- `n`-fold iteration of a partial function `f : A → Option A`. -/
 private def iterOpt {A : Type*} (f : A → Option A) : ℕ → A → Option A
   | 0, x => some x
   | n + 1, x => (iterOpt f n x).bind f
@@ -358,13 +314,8 @@ private lemma iterOpt_mod {A : Type*} {f : A → Option A} {x₀ : A} {L : ℕ}
   have hdiv : L * (m / L) + m % L = m := Nat.div_add_mod m L
   conv_lhs => rw [← hdiv, iterOpt_add, hmul (m / L), Option.bind_some]
 
-/-! ### Section 4.2: Register Component Embedding into `RegVal` -/
-
 section PartialInjToRegVal
 
-/-- A countable domain equipped with a loopless partial injection `succRel` and a zero predicate
-`isZero` having no predecessors embeds into `RegVal`, sending `succRel` to `RegVal.succ` and
-`isZero` to ray origins (`pred = none`). -/
 private theorem embed_partialInj_regVal
     {A : Type*} [Countable A]
     (succRel : A → A → Prop)
@@ -429,7 +380,6 @@ private theorem embed_partialInj_regVal
     intro n x₁ x₂ y h₁ h₂
     rw [← iterF_iff_iterP] at h₁ h₂
     exact Option.some.inj (h₁.symm.trans h₂)
-  -- Equivalence relation for weak connected components
   let Reach (x y : A) : Prop := (∃ n, iterOpt f n x = some y) ∨ (∃ n, iterOpt p n x = some y)
   have reach_refl : ∀ x, Reach x x := fun x => Or.inl ⟨0, rfl⟩
   have reach_symm : ∀ {x y}, Reach x y → Reach y x := by
@@ -835,16 +785,8 @@ private theorem embed_partialInj_regVal
 
 end PartialInjToRegVal
 
-/-! ### Section 4.2: Universal Record System Construction (Lemma 4.1) -/
-
 section UniversalSystem
 
-/-- Time nodes of the universal record system, indexed by their configuration `Config M`:
-- `term`: terminal time points (no outgoing arrow), countably many copies per configuration.
-- `cyc`: points on directed cycles (`CycleRun M`), countably many copies.
-- `inf`: points on infinite forward runs (`InfRun M`), countably many copies.
-- `pred`: predecessor trees built in countably many rounds, adding countably many predecessors for
-  each valid incoming arrow and configuration. -/
 inductive UTime (M : CounterMachine) : Config M → Type where
   | term (copy : ℕ) (c : Config M) : UTime M c
   | cyc (copy : ℕ) (r : CycleRun M) (i : Fin (r.len + 2)) : UTime M (r.cfg i)
@@ -852,10 +794,8 @@ inductive UTime (M : CounterMachine) : Config M → Type where
   | pred {c' : Config M} (target : UTime M c') (j : Fin M.arrows.length)
       (c : Config M) (hvalid : (M.arrows[j.1]).ValidStep c c') (copy : ℕ) : UTime M c
 
-/-- Sigma type of all universal time nodes together with their configurations. -/
 abbrev UTimeNode (M : CounterMachine) : Type := Σ c : Config M, UTime M c
 
-/-- Distance of a universal time node to the base layer (`term`/`cyc`/`inf`). -/
 def UTime.depth {M : CounterMachine} : ∀ {c : Config M}, UTime M c → ℕ
   | _, .term _ _ => 0
   | _, .cyc _ _ _ => 0
@@ -917,7 +857,6 @@ private lemma countable_UTimeNode (M : CounterMachine) (hCnt : Countable (InfRun
     exact congrArg getNode h
   exact Function.Injective.countable hinj
 
-/-- Unique outgoing labeled edge from a universal time node, if any. -/
 def UTimeNode.outEdge {M : CounterMachine} :
     UTimeNode M → Option (Fin M.arrows.length × UTimeNode M)
   | ⟨_, .term _ _⟩ => none
@@ -976,7 +915,6 @@ lemma UTimeNode.outEdge_ne {M : CounterMachine} {t u : UTimeNode M}
     have hd := congrArg (fun x : UTimeNode M => x.2.depth) h.2
     simp [UTime.depth] at hd
 
-/-- Vertex type of the universal record system `U`: time nodes, register values, and spare points. -/
 inductive UV (M : CounterMachine) where
   | time (t : UTimeNode M)
   | reg (r : Fin M.numRegs) (v : RegVal)
@@ -997,7 +935,6 @@ private lemma countable_UV (M : CounterMachine) (hCnt : Countable (InfRun M)) :
     · rw [h]
   exact Function.Injective.countable hinj
 
-/-- Standard record tuple in `UV M` generated by a transition `t → u` along arrow `j`. -/
 def mkUTup (M : CounterMachine) (j : Fin M.arrows.length) (t u : UTimeNode M) :
     Fin (recArity M j) → UV M := fun k =>
   if h0 : k.1 = 0 then UV.time t
@@ -1128,7 +1065,6 @@ lemma mkUTup_injective {M : CounterMachine} {j : Fin M.arrows.length} {t u : UTi
         have hle := recArity_le M j
         omega
 
-/-- The universal record system on `UV M`. -/
 def universalRecordSystem (M : CounterMachine) : RecordSystem M (UV M) where
   hasRec j tup :=
     ∃ t u : UTimeNode M, t.outEdge = some (j, u) ∧ tup = mkUTup M j t u
@@ -1171,7 +1107,7 @@ private lemma universalRecordSystem_compatible (M : CounterMachine) :
       exact ⟨u, mkUTup_dstTime M j t u, hvalid.2.1.symm,
         fun r => mkUTup_dstReg M j t u hvalid r⟩
   refine ⟨?_, ?_, ?_, ?_⟩
-  · -- Condition 1
+  ·
     rintro j₁ j₂ tup₁ tup₂ k₁ k₂ ⟨t₁, u₁, he₁, rfl⟩ ⟨t₂, u₂, he₂, rfl⟩ heq
     have hk₁ := hkind j₁ t₁ u₁ k₁ he₁
     have hk₂ := hkind j₂ t₂ u₂ k₂ he₂
@@ -1179,7 +1115,7 @@ private lemma universalRecordSystem_compatible (M : CounterMachine) :
     cases hval : mkUTup M j₂ t₂ u₂ k₂ <;> simp [hval] at hk₁ hk₂
     · exact hk₁.trans hk₂.symm
     · exact hk₁.trans hk₂.symm
-  · -- Condition 2a
+  ·
     rintro j₁ j₂ tup₁ tup₂ b₁ b₂ ⟨t₁, u₁, he₁, rfl⟩ ⟨t₂, u₂, he₂, rfl⟩ heq
     rcases htimeVal j₁ t₁ u₁ b₁ he₁ with ⟨w₁, hw₁, hs₁, hr₁⟩
     rcases htimeVal j₂ t₂ u₂ b₂ he₂ with ⟨w₂, hw₂, hs₂, hr₂⟩
@@ -1187,7 +1123,7 @@ private lemma universalRecordSystem_compatible (M : CounterMachine) :
     have hw : w₁ = w₂ := UV.time.inj heq
     subst hw
     exact ⟨hs₁.trans hs₂.symm, fun r => (hr₁ r).trans (hr₂ r).symm⟩
-  · -- Condition 2b
+  ·
     rintro j₁ j₂ tup₁ tup₂ ⟨t₁, u₁, he₁, rfl⟩ ⟨t₂, u₂, he₂, rfl⟩ heq
     rw [mkUTup_srcTime, mkUTup_srcTime] at heq
     have ht : t₁ = t₂ := UV.time.inj heq
@@ -1196,7 +1132,7 @@ private lemma universalRecordSystem_compatible (M : CounterMachine) :
     simp only [Option.some.injEq, Prod.mk.injEq] at he₂
     rcases he₂ with ⟨rfl, rfl⟩
     exact ⟨rfl, fun _ => rfl⟩
-  · -- Condition 3
+  ·
     intro r
     have hsucc_form : ∀ x y, (universalRecordSystem M).RegSucc r x y →
         ∃ v : RegVal, x = UV.reg r v ∧ y = UV.reg r v.succ := by
@@ -1245,8 +1181,6 @@ private lemma universalRecordSystem_compatible (M : CounterMachine) :
       rw [hv, RegVal.pred_succ] at hpred
       cases hpred
 
-/-- **Lemma 4.1**: If `InfRun M` is countable, there exists a countable compatible record system
-into which every countable compatible record system embeds. -/
 theorem exists_universal_recordSystem (M : CounterMachine)
     (hCnt : Countable (InfRun M)) :
     ∃ (U_V : Type) (_ : Countable U_V) (U : RecordSystem M U_V),
@@ -1258,7 +1192,6 @@ theorem exists_universal_recordSystem (M : CounterMachine)
     universalRecordSystem_compatible M, ?_⟩
   intro V _ S hcompat
   rcases hcompat with ⟨hkind, htime2a, htime2b, hreg3⟩
-  -- Step 1: Embed each register's active domain into `RegVal`.
   let isReg (r : Fin M.numRegs) (v : V) : Prop :=
     ∃ j tup k, S.hasRec j tup ∧ fieldKind M j k = some r ∧ tup k = v
   let RegDom (r : Fin M.numRegs) := { v : V // isReg r v }
@@ -1275,7 +1208,6 @@ theorem exists_universal_recordSystem (M : CounterMachine)
       (fun x₁ x₂ y h₁ h₂ => Subtype.ext ((hreg3 r).2.1 x₁.1 x₂.1 y.1 h₁ h₂))
       (fun x y hz hs => (hreg3 r).2.2 x.1 y.1 hz hs)
   choose embReg hembReg_succ hembReg_zero using hRegEmb
-  -- Step 2: Time domain, configurations, and partial next-step function.
   let isTime (v : V) : Prop :=
     ∃ j tup b, S.hasRec j tup ∧ tup (timeIdx M j b) = v
   let TimeDom := { v : V // isTime v }
@@ -1429,7 +1361,6 @@ theorem exists_universal_recordSystem (M : CounterMachine)
     have hidx := S.inj _ _ hspec.1 hval
     have h01 := congrArg Fin.val hidx
     simp [srcTimeIdx, dstTimeIdx] at h01
-  -- Step 3: Weakly connected components of `(TimeDom, stepT)` and embedding into `UTimeNode M`.
   let stepT (t : TimeDom) : Option TimeDom := (nextT t).map Prod.snd
   let SameComp (s t : TimeDom) : Prop :=
     ∃ m n : ℕ, ∃ w : TimeDom, iterOpt stepT m s = some w ∧ iterOpt stepT n t = some w
@@ -1808,7 +1739,6 @@ theorem exists_universal_recordSystem (M : CounterMachine)
         have hmin_t := dist_min t (distToCore u + 1) ⟨w', hreach_t, hqt ▸ hw'2⟩
         omega
       omega
-  -- Recursively define `embTAux` by `Nat.rec` on distance to core
   let embTAux : ∀ (d : ℕ) (t : TimeDom), distToCore t = d → UTime M (cfgOf t) :=
     Nat.rec
       (fun t hd => coreMap (Quotient.mk TSetoid t) t ((dist_zero_iff t).mp hd))
@@ -1921,7 +1851,6 @@ theorem exists_universal_recordSystem (M : CounterMachine)
           ⟨cfgOf u₀, embTAux (distToCore u₀) u₀ rfl⟩ := by
         rw [embTAux_eq_of_eq hspec.2 u₀ rfl]
       exact hstep_eq.trans (congrArg (fun x => (⟨cfgOf x, embT x⟩ : UTimeNode M)) hu_eq)
-  -- Step 4: Assemble global embedding `V ↪ UV M`
   obtain ⟨idxV, hidxV_inj⟩ := Countable.exists_injective_nat V
   let f : V → UV M := fun v =>
     if ht : isTime v then
@@ -2003,11 +1932,8 @@ theorem exists_universal_recordSystem (M : CounterMachine)
 
 end UniversalSystem
 
-/-! ### Section 4.3: Obstruction from Uncountably Many Infinite Runs -/
-
 section Obstruction
 
-/-- Record tuple at step `t` of an infinite run `r : InfRun M`. -/
 def runTup (M : CounterMachine) (r : InfRun M) (t : ℕ) :
     Fin (recArity M (r.arr t)) → ℕ ⊕ (Fin M.numRegs × RegVal) := fun k =>
   if h0 : k.1 = 0 then Sum.inl t
@@ -2080,7 +2006,6 @@ lemma runTup_injective (M : CounterMachine) (r : InfRun M) (t : ℕ) :
       (r.valid t)
   exact Function.Injective.of_comp hcomp
 
-/-- Record system encoding a single infinite run `r : InfRun M` on `ℕ ⊕ (Fin M.numRegs × RegVal)`. -/
 def infRunRecordSystem (M : CounterMachine) (r : InfRun M) :
     RecordSystem M (ℕ ⊕ (Fin M.numRegs × RegVal)) where
   hasRec j tup :=
@@ -2090,7 +2015,6 @@ def infRunRecordSystem (M : CounterMachine) (r : InfRun M) :
     rintro j tup ⟨t, rfl, rfl⟩
     exact runTup_injective M r t
 
-/-- Every `infRunRecordSystem M r` is compatible with `M`. -/
 theorem compatible_infRunRecordSystem (M : CounterMachine) (r : InfRun M) :
     Compatible M (infRunRecordSystem M r) := by
   let emb : RecordEmb M (infRunRecordSystem M r) (universalRecordSystem M) :=
@@ -2101,7 +2025,6 @@ theorem compatible_infRunRecordSystem (M : CounterMachine) (r : InfRun M) :
           runEmbV_comp_runTup M r t⟩ }
   exact compatible_of_recordEmb emb (universalRecordSystem_compatible M)
 
-/-- Cantor's theorem: `ℕ → Bool` is uncountable. -/
 private lemma not_countable_nat_bool : ¬ Countable (ℕ → Bool) := by
   intro h
   obtain ⟨e, he⟩ := Countable.exists_injective_nat (ℕ → Bool)
@@ -2116,8 +2039,6 @@ private lemma not_countable_nat_bool : ¬ Countable (ℕ → Bool) := by
     simp only [hex, ↓reduceDIte, hchoose]
   cases h : diag n₀ <;> simp [h] at hval
 
-/-- **Section 4.3 Obstruction**: If there are `2^{ℵ₀}` infinite runs with pairwise distinct
-instruction streams, no countable compatible record system can embed all of their record systems. -/
 theorem no_universal_recordSystem_of_runs (M : CounterMachine)
     (runs : (ℕ → Bool) → InfRun M)
     (hinj : Function.Injective (fun β => (runs β).arr)) :

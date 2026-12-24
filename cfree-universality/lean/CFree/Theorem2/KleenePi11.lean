@@ -1,28 +1,15 @@
-import CFree.Defs
-import Mathlib.Computability.PartrecCode
-import Mathlib.Data.Nat.ChineseRemainder
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Tactic
+module
 
-/-!
-# Section 5.3: Analytical Hierarchy `Π¹₁` and Kleene Normal Form
+public import CFree.Defs
+public import Mathlib.Computability.PartrecCode
+public import Mathlib.Data.Nat.ChineseRemainder
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Tactic
 
-This module defines first-order Peano arithmetic with a function oracle `f : ℕ → ℕ`
-(`ArithTerm`, `ArithFormula`), defines the class `IsPi11 : (ℕ → Prop) → Prop` of `Π¹₁`
-index sets, and proves Kleene's normal form theorem:
-
-`IsPi11 A ↔ ∃ T : ℕ → List ℕ → Bool, Computable (fun p : ℕ × List ℕ => T p.1 p.2) ∧`
-`  (∀ e, IsNatTree fun s => T e s = true) ∧ (∀ e, A e ↔ IsWellFoundedTree fun s => T e s = true)`
-
-(with the forward direction even producing a primitive recursive tree `T`).
--/
+@[expose] public section
 
 namespace CFree
 
-/-! ### First-Order Arithmetic with a Function Oracle -/
-
-/-- Terms in first-order Peano arithmetic with a unary function oracle `f : ℕ → ℕ`
-and `k` free number variables. -/
 inductive ArithTerm (k : ℕ) : Type
   | var (i : Fin k) : ArithTerm k
   | zero : ArithTerm k
@@ -31,7 +18,6 @@ inductive ArithTerm (k : ℕ) : Type
   | mul (t₁ t₂ : ArithTerm k) : ArithTerm k
   | oracle (t : ArithTerm k) : ArithTerm k
 
-/-- Evaluate an `ArithTerm k` given oracle `f : ℕ → ℕ` and variable assignment `env : Fin k → ℕ`. -/
 def ArithTerm.eval {k : ℕ} (f : ℕ → ℕ) (env : Fin k → ℕ) : ArithTerm k → ℕ
   | .var i => env i
   | .zero => 0
@@ -40,8 +26,6 @@ def ArithTerm.eval {k : ℕ} (f : ℕ → ℕ) (env : Fin k → ℕ) : ArithTerm
   | .mul t₁ t₂ => t₁.eval f env * t₂.eval f env
   | .oracle t => f (t.eval f env)
 
-/-- First-order arithmetic formulas with a unary function oracle `f : ℕ → ℕ`
-and `k` free number variables. -/
 inductive ArithFormula : ℕ → Type
   | eq {k : ℕ} (t₁ t₂ : ArithTerm k) : ArithFormula k
   | lt {k : ℕ} (t₁ t₂ : ArithTerm k) : ArithFormula k
@@ -51,7 +35,6 @@ inductive ArithFormula : ℕ → Type
   | all {k : ℕ} (φ : ArithFormula (k + 1)) : ArithFormula k
   | ex {k : ℕ} (φ : ArithFormula (k + 1)) : ArithFormula k
 
-/-- Evaluate an `ArithFormula k` in `(ℕ, 0, 1, +, *, f)`. -/
 def ArithFormula.eval (f : ℕ → ℕ) : ∀ {k : ℕ}, (Fin k → ℕ) → ArithFormula k → Prop
   | _, env, .eq t₁ t₂ => t₁.eval f env = t₂.eval f env
   | _, env, .lt t₁ t₂ => t₁.eval f env < t₂.eval f env
@@ -61,14 +44,9 @@ def ArithFormula.eval (f : ℕ → ℕ) : ∀ {k : ℕ}, (Fin k → ℕ) → Ari
   | _, env, .all φ => ∀ x : ℕ, φ.eval f (Fin.cons x env)
   | _, env, .ex φ => ∃ x : ℕ, φ.eval f (Fin.cons x env)
 
-/-- An index set `A : ℕ → Prop` belongs to `Π¹₁` if it is definable by a universal function
-quantifier followed by an arithmetic formula. -/
 def IsPi11 (A : ℕ → Prop) : Prop :=
   ∃ φ : ArithFormula 1, ∀ e : ℕ, A e ↔ ∀ f : ℕ → ℕ, φ.eval f ![e]
 
-/-! ### Direction 1: Every `Π¹₁` Set Reduces to a Primitive Recursive Tree -/
-
-/-- Negation normal form for `ArithFormula`. -/
 inductive NNFFormula : ℕ → Type
   | eq {k : ℕ} (t₁ t₂ : ArithTerm k) : NNFFormula k
   | ne {k : ℕ} (t₁ t₂ : ArithTerm k) : NNFFormula k
@@ -89,7 +67,6 @@ def NNFFormula.eval (f : ℕ → ℕ) : ∀ {k : ℕ}, (Fin k → ℕ) → NNFFo
   | _, env, .all φ => ∀ x : ℕ, φ.eval f (Fin.cons x env)
   | _, env, .ex φ => ∃ x : ℕ, φ.eval f (Fin.cons x env)
 
-/-- Convert an `ArithFormula k` (with sign `neg : Bool`) into NNF. -/
 def ArithFormula.toNNF : ∀ {k : ℕ}, Bool → ArithFormula k → NNFFormula k
   | _, false, .eq t₁ t₂ => .eq t₁ t₂
   | _, true, .eq t₁ t₂ => .ne t₁ t₂
@@ -118,11 +95,13 @@ lemma ArithFormula.eval_toNNF (f : ℕ → ℕ) :
   | and φ ψ ih₁ ih₂ =>
     intro env
     cases b <;> simp only [toNNF, NNFFormula.eval, ArithFormula.eval, ih₁, ih₂, Bool.false_eq_true,
-      ↓reduceIte] <;> tauto
+      ↓reduceIte]
+    tauto
   | or φ ψ ih₁ ih₂ =>
     intro env
     cases b <;> simp only [toNNF, NNFFormula.eval, ArithFormula.eval, ih₁, ih₂, Bool.false_eq_true,
-      ↓reduceIte] <;> tauto
+      ↓reduceIte]
+    tauto
   | all φ ih =>
     intro env
     cases b <;> simp [toNNF, NNFFormula.eval, ArithFormula.eval, ih]
@@ -130,9 +109,6 @@ lemma ArithFormula.eval_toNNF (f : ℕ → ℕ) :
     intro env
     cases b <;> simp [toNNF, NNFFormula.eval, ArithFormula.eval, ih]
 
-/-! #### Prefix Slicing Combinators (Primitive Recursive) -/
-
-/-- Prefix of length `d` of `g : ℕ → ℕ`. -/
 def pref (g : ℕ → ℕ) (d : ℕ) : List ℕ :=
   List.ofFn fun i : Fin d => g i.1
 
@@ -143,9 +119,9 @@ lemma pref_length (g : ℕ → ℕ) (d : ℕ) : (pref g d).length = d := by
 lemma pref_getElem? (g : ℕ → ℕ) (d n : ℕ) :
     (pref g d)[n]? = if n < d then some (g n) else none := by
   by_cases h : n < d
-  · rw [if_pos h, List.getElem?_eq_getElem (by simp [h])]
+  · rw [ite_eq_left h, List.getElem?_eq_getElem (by simp [h])]
     simp [pref]
-  · rw [if_neg h, List.getElem?_eq_none (by simp; omega)]
+  · rw [ite_eq_right h, List.getElem?_eq_none (by simp; omega)]
 
 lemma pref_prefix_mono (g : ℕ → ℕ) {d₁ d₂ : ℕ} (h : d₁ ≤ d₂) : pref g d₁ <+: pref g d₂ := by
   refine ⟨List.ofFn fun i : Fin (d₂ - d₁) => g (d₁ + i.1), ?_⟩
@@ -159,15 +135,12 @@ lemma pref_prefix_mono (g : ℕ → ℕ) {d₁ d₂ : ℕ} (h : d₁ ≤ d₂) :
       simp only [List.length_ofFn, List.getElem_ofFn]
       congr 1; omega
 
-/-- Even-indexed elements of `l`. -/
 def listEvens (l : List ℕ) : List ℕ :=
   (List.range ((l.length + 1) / 2)).map fun j => l.getD (2 * j) 0
 
-/-- Odd-indexed elements of `l`. -/
 def listOdds (l : List ℕ) : List ℕ :=
   (List.range (l.length / 2)).map fun j => l.getD (2 * j + 1) 0
 
-/-- Elements of `l` at indices `Nat.pair x 0, Nat.pair x 1, ...` strictly below `l.length`. -/
 def listSlicePair (x : ℕ) (l : List ℕ) : List ℕ :=
   ((List.range l.length).flatMap fun j => if Nat.pair x j < l.length then [j] else []).map
     fun j => l.getD (Nat.pair x j) 0
@@ -193,7 +166,7 @@ lemma listEvens_pref (g : ℕ → ℕ) (d : ℕ) :
   · intro i h1 h2
     have hlt : 2 * i < d := by simp [listEvens] at h1; omega
     simp only [listEvens, List.getElem_map, List.getElem_range, pref_length]
-    rw [List.getD_eq_getElem?_getD, pref_getElem?, if_pos hlt]
+    rw [List.getD_eq_getElem?_getD, pref_getElem?, ite_eq_left hlt]
     simp [pref]
 
 lemma listOdds_pref (g : ℕ → ℕ) (d : ℕ) :
@@ -203,7 +176,7 @@ lemma listOdds_pref (g : ℕ → ℕ) (d : ℕ) :
   · intro i h1 h2
     have hlt : 2 * i + 1 < d := by simp [listOdds] at h1; omega
     simp only [listOdds, List.getElem_map, List.getElem_range, pref_length]
-    rw [List.getD_eq_getElem?_getD, pref_getElem?, if_pos hlt]
+    rw [List.getD_eq_getElem?_getD, pref_getElem?, ite_eq_left hlt]
     simp [pref]
 
 lemma flatMap_filter_eq_filter {α : Type*} (l : List α) (p : α → Bool) :
@@ -243,7 +216,7 @@ lemma filter_range_pair_eq_range (x d : ℕ) :
         refine ⟨k + 1, le_refl _, ?_, fun j hj => ?_⟩
         · rw [List.range_succ]; simp [hpn]
         · by_cases hjk : j < k
-          · simp [hjk, hp j k hjk hpn, show j < k + 1 by omega]
+          · simp [hp j k hjk hpn, show j < k + 1 by omega]
           · have hjeq : j = k := by omega
             subst hjeq; simp [hpn]
       · refine ⟨k, by omega, ?_, fun j hj => ?_⟩
@@ -275,7 +248,7 @@ lemma listSlicePair_pref (x : ℕ) (g : ℕ → ℕ) (d : ℕ) :
   · intro i h1 h2
     have hlt : Nat.pair x i < d := (hiff i).mp (by simpa [pref] using h2)
     simp only [List.getElem_map, List.getElem_range]
-    rw [List.getD_eq_getElem?_getD, pref_getElem?, if_pos hlt]
+    rw [List.getD_eq_getElem?_getD, pref_getElem?, ite_eq_left hlt]
     simp [pref]
 
 lemma listEvens_prefix_mono {l₁ l₂ : List ℕ} (h : l₁ <+: l₂) :
@@ -349,9 +322,6 @@ lemma listSlicePair_prefix_mono (x : ℕ) {l₁ l₂ : List ℕ} (h : l₁ <+: l
       have h1' : m₁ + (i - m₁) = i := by omega
       rw [h1']
 
-/-! #### Bounded-Query Oracle Prefix Checks -/
-
-/-- Partial evaluation of `ArithTerm k` against a finite oracle prefix `σf`. -/
 def ArithTerm.evalPrefix {k : ℕ} (σf : List ℕ) (env : List ℕ) : ArithTerm k → Option ℕ
   | .var i => some (env.getD i.1 0)
   | .zero => some 0
@@ -443,9 +413,8 @@ lemma ArithTerm.evalPrefix_complete {k : ℕ} (t : ArithTerm k) (f : ℕ → ℕ
     refine ⟨D, ?_⟩
     simp only [evalPrefix, Option.bind_eq_some_iff, eval]
     refine ⟨t.eval f env, t.evalPrefix_mono (pref_prefix_mono f (le_max_left _ _)) _ hd, ?_⟩
-    rw [pref_getElem?, if_pos (lt_of_lt_of_le (Nat.lt_succ_self _) (le_max_right _ _))]
+    rw [pref_getElem?, ite_eq_left (lt_of_lt_of_le (Nat.lt_succ_self _) (le_max_right _ _))]
 
-/-- Comparison kind for atomic checks. -/
 inductive CmpKind where
   | eq | ne | lt | ge
 
@@ -455,7 +424,6 @@ def CmpKind.eval : CmpKind → ℕ → ℕ → Bool
   | .lt, a, b => decide (a < b)
   | .ge, a, b => decide (b ≤ a)
 
-/-- Structured Skolemized oracle check produced from an `NNFFormula`. -/
 inductive OracleCheck : ℕ → Type
   | atom {k : ℕ} (cmp : CmpKind) (t₁ t₂ : ArithTerm k) : OracleCheck k
   | conj {k : ℕ} (c₁ c₂ : OracleCheck k) : OracleCheck k
@@ -463,7 +431,6 @@ inductive OracleCheck : ℕ → Type
   | ex {k : ℕ} (c : OracleCheck (k + 1)) : OracleCheck k
   | all {k : ℕ} (c : OracleCheck (k + 1)) : OracleCheck k
 
-/-- Total evaluation of an `OracleCheck` given full oracles `(f, h)`. -/
 def OracleCheck.evalTotal (f : ℕ → ℕ) :
     ∀ {k : ℕ}, (ℕ → ℕ) → (Fin k → ℕ) → ℕ → OracleCheck k → Bool
   | _, _, env, _, .atom cmp t₁ t₂ => cmp.eval (t₁.eval f env) (t₂.eval f env)
@@ -479,7 +446,6 @@ def OracleCheck.evalTotal (f : ℕ → ℕ) :
       let p := Nat.unpair i
       c.evalTotal f (fun j => h (Nat.pair p.1 j)) (Fin.cons p.1 env) p.2
 
-/-- Partial-prefix evaluation of an `OracleCheck` given finite prefixes `(σf, σh)`. -/
 def OracleCheck.evalPrefix :
     ∀ {k : ℕ}, List ℕ → List ℕ → List ℕ → ℕ → OracleCheck k → Option Bool
   | _, σf, _, env, _, .atom cmp t₁ t₂ =>
@@ -615,13 +581,13 @@ lemma OracleCheck.evalPrefix_complete {k : ℕ} (c : OracleCheck k) :
     · obtain ⟨df, dh, hd⟩ := ih₁ f (fun j => h (2 * j)) env (i / 2)
       refine ⟨df, 2 * dh, ?_⟩
       dsimp only [evalPrefix]
-      rw [if_pos heven, listEvens_pref]
+      rw [ite_eq_left heven, listEvens_pref]
       have hlen : (2 * dh + 1) / 2 = dh := by omega
       rwa [hlen]
     · obtain ⟨df, dh, hd⟩ := ih₂ f (fun j => h (2 * j + 1)) env (i / 2)
       refine ⟨df, 2 * dh, ?_⟩
       dsimp only [evalPrefix]
-      rw [if_neg heven, listOdds_pref]
+      rw [ite_eq_right heven, listOdds_pref]
       have hlen : 2 * dh / 2 = dh := by omega
       rwa [hlen]
   | disj c₁ c₂ ih₁ ih₂ =>
@@ -632,12 +598,12 @@ lemma OracleCheck.evalPrefix_complete {k : ℕ} (c : OracleCheck k) :
       refine ⟨df, dh + 1, ?_⟩
       have hp : pref h (dh + 1) = h 0 :: pref (fun j => h (j + 1)) dh := by
         simp [pref, List.ofFn_succ]
-      rw [hp]; dsimp only [evalPrefix]; rw [if_pos h0]; exact hd
+      rw [hp]; dsimp only [evalPrefix]; rw [ite_eq_left h0]; exact hd
     · obtain ⟨df, dh, hd⟩ := ih₂ f (fun j => h (j + 1)) env i
       refine ⟨df, dh + 1, ?_⟩
       have hp : pref h (dh + 1) = h 0 :: pref (fun j => h (j + 1)) dh := by
         simp [pref, List.ofFn_succ]
-      rw [hp]; dsimp only [evalPrefix]; rw [if_neg h0]; exact hd
+      rw [hp]; dsimp only [evalPrefix]; rw [ite_eq_right h0]; exact hd
   | ex c ih =>
     intro f h env i
     obtain ⟨df, dh, hd⟩ := ih f (fun j => h (j + 1)) (Fin.cons (h 0) env) i
@@ -662,7 +628,6 @@ lemma OracleCheck.evalPrefix_complete {k : ℕ} (c : OracleCheck k) :
     exact c.evalPrefix_mono (List.ofFn (Fin.cons p.1 env)) p.2 (List.prefix_refl _)
       (pref_prefix_mono _ hle) hd
 
-/-- Structural Skolemization from `NNFFormula k` to `OracleCheck k`. -/
 def NNFFormula.skolemize : ∀ {k : ℕ}, NNFFormula k → OracleCheck k
   | _, .eq t₁ t₂ => .atom .eq t₁ t₂
   | _, .ne t₁ t₂ => .atom .ne t₁ t₂
@@ -704,7 +669,7 @@ theorem NNFFormula.eval_iff_skolemize (f : ℕ → ℕ) :
       · have h2 : (fun j => h (2 * j + 1)) = h₂ := funext fun j => by
           have hodd : (2 * j + 1) % 2 ≠ 0 := by omega
           have hdiv : (2 * j + 1) / 2 = j := by omega
-          simp [h, hodd, hdiv]
+          simp [h, hdiv]
         rw [h2]; exact hh₂ (i / 2)
     · rintro ⟨h, hh⟩
       refine ⟨⟨fun j => h (2 * j), fun i => ?_⟩, ⟨fun j => h (2 * j + 1), fun i => ?_⟩⟩
@@ -759,8 +724,6 @@ theorem NNFFormula.eval_iff_skolemize (f : ℕ → ℕ) :
       refine ⟨fun j => h (Nat.pair x j), fun j => ?_⟩
       have := hh (Nat.pair x j)
       simpa [skolemize, OracleCheck.evalTotal] using this
-
-/-! #### Primitivity of `OracleCheck.evalPrefix` and the Kleene Tree -/
 
 lemma primrec_listEvens : Primrec listEvens := by
   unfold listEvens
@@ -927,9 +890,6 @@ lemma primrec_oracleCheck_evalPrefix {k : ℕ} (c : OracleCheck k) :
         (Primrec.pair (Primrec.list_cons.comp pairFst
           (Primrec.fst.comp (Primrec.snd.comp Primrec.snd))) pairSnd)))
 
-/-- **Kleene Normal Form (Forward Direction)**:
-Every `Π¹₁` set `A : ℕ → Prop` is the well-foundedness locus of a uniform primitive recursive
-tree `T : ℕ → List ℕ → Bool`. -/
 theorem isPi11_to_primrecTree {A : ℕ → Prop} (hA : IsPi11 A) :
     ∃ T : ℕ → List ℕ → Bool,
       Primrec (fun p : ℕ × List ℕ => T p.1 p.2) ∧
@@ -984,7 +944,7 @@ theorem isPi11_to_primrecTree {A : ℕ → Prop} (hA : IsPi11 A) :
       have hgo : (fun n => g (2 * n + 1)) = h := funext fun n => by
         have hodd : (2 * n + 1) % 2 ≠ 0 := by omega
         have hdiv : (2 * n + 1) / 2 = n := by omega
-        simp [g, hodd, hdiv]
+        simp [g, hdiv]
       refine ⟨g, fun d => ?_⟩
       simp only [T, List.all_eq_true, List.mem_range, bne_iff_ne, ne_eq]
       intro i _ hfalse
@@ -1015,12 +975,8 @@ theorem isPi11_to_primrecTree {A : ℕ → Prop} (hA : IsPi11 A) :
       | true => rfl
       | false => exact False.elim (hne (by rw [hval]))
 
-/-! ### Direction 2: Gödel's `β`-Function and Arithmetic Definability of Computable Trees -/
-
-/-- Gödel's `β`-function: `beta a b i = a % (1 + (i + 1) * b)`. -/
 def godelBeta (a b i : ℕ) : ℕ := a % (1 + (i + 1) * b)
 
-/-- Key lemma: every finite list `l : List ℕ` is represented by `godelBeta a b` for some `a, b`. -/
 theorem exists_godelBeta (l : List ℕ) :
     ∃ a b : ℕ, ∀ (i : ℕ) (hi : i < l.length), godelBeta a b i = l[i]'hi := by
   let M : ℕ := max l.length (l.foldr max 0) + 1
@@ -1084,13 +1040,9 @@ theorem exists_godelBeta (l : List ℕ) :
   rw [Nat.ModEq] at hmod
   rw [hmod, Nat.mod_eq_of_lt (hmem_le i hi)]
 
-/-! #### Arithmetic Definability Combinators -/
-
-/-- A `k`-ary relation on `ℕ` is arithmetically definable (independent of oracle `f`). -/
 def ArithDef (k : ℕ) (R : (Fin k → ℕ) → Prop) : Prop :=
   ∃ φ : ArithFormula k, ∀ (f : ℕ → ℕ) (env : Fin k → ℕ), φ.eval f env ↔ R env
 
-/-- Reindex free variables of an `ArithTerm`. -/
 def ArithTerm.mapVar {k m : ℕ} (ρ : Fin k → Fin m) : ArithTerm k → ArithTerm m
   | .var i => .var (ρ i)
   | .zero => .zero
@@ -1110,7 +1062,6 @@ lemma ArithTerm.eval_mapVar (f : ℕ → ℕ) {k m : ℕ} (ρ : Fin k → Fin m)
   | mul t₁ t₂ ih₁ ih₂ => simp [mapVar, eval, ih₁, ih₂]
   | oracle t ih => simp [mapVar, eval, ih]
 
-/-- Lift a variable renaming under one quantifier binder (`0 ↦ 0`, `i+1 ↦ (ρ i)+1`). -/
 def liftRen {k m : ℕ} (ρ : Fin k → Fin m) : Fin (k + 1) → Fin (m + 1) :=
   Fin.cases 0 fun i => (ρ i).succ
 
@@ -1121,7 +1072,6 @@ lemma comp_liftRen {k m : ℕ} (ρ : Fin k → Fin m) (x : ℕ) (env : Fin m →
   · rfl
   · intro j; rfl
 
-/-- Reindex free variables of an `ArithFormula`. -/
 def ArithFormula.mapVar {k m : ℕ} (ρ : Fin k → Fin m) : ArithFormula k → ArithFormula m
   | .eq t₁ t₂ => .eq (t₁.mapVar ρ) (t₂.mapVar ρ)
   | .lt t₁ t₂ => .lt (t₁.mapVar ρ) (t₂.mapVar ρ)
@@ -1215,7 +1165,6 @@ private lemma vc1 {α : Type*} {n : ℕ} (a b : α) (f : Fin n → α) : Matrix.
 private lemma vc2 {α : Type*} {n : ℕ} (a b c : α) (f : Fin n → α) : Matrix.vecCons a (Matrix.vecCons b (Matrix.vecCons c f)) 2 = c := rfl
 private lemma vc3 {α : Type*} {n : ℕ} (a b c d : α) (f : Fin n → α) : Matrix.vecCons a (Matrix.vecCons b (Matrix.vecCons c (Matrix.vecCons d f))) 3 = d := rfl
 
-/-- Helper: `godelBeta a b i = y` is arithmetically definable (`env = ![a, b, i, y]`). -/
 lemma arithDef_godelBeta : ArithDef 4 (fun env => godelBeta (env 0) (env 1) (env 2) = env 3) := by
   let mTerm : ArithTerm 5 := .add .one (.mul (.add (.var 3) .one) (.var 2))
   let eqF : ArithFormula 5 := .eq (.var 1) (.add (.mul (.var 0) mTerm) (.var 4))
@@ -1231,7 +1180,6 @@ lemma arithDef_godelBeta : ArithDef 4 (fun env => godelBeta (env 0) (env 1) (env
     · rw [← hmod]; unfold godelBeta; rw [Nat.mul_comm]; exact (Nat.div_add_mod _ _).symm
     · rw [← hmod]; exact Nat.mod_lt _ (by omega)
 
-/-- `Nat.pair a b = p` is arithmetically definable (`env = ![a, b, p]`). -/
 lemma arithDef_pair : ArithDef 3 (fun env => Nat.pair (env 0) (env 1) = env 2) := by
   let φ₁ : ArithFormula 3 := .and (.lt (.var 0) (.var 1))
     (.eq (.var 2) (.add (.mul (.var 1) (.var 1)) (.var 0)))
@@ -1253,8 +1201,6 @@ private lemma part_mem_pair_seq_iff (a b : Part ℕ) (z : ℕ) :
   · rintro ⟨u, hu, v, hv, rfl⟩
     exact ⟨Nat.pair u, ⟨u, hu, rfl⟩, v, hv, rfl⟩
 
-/-- Every `Nat.Partrec` partial function has an arithmetically definable graph:
-`ArithDef 2 (fun env => env 1 ∈ g (env 0))`. -/
 theorem partrec_arithDef_graph {g : ℕ →. ℕ} (hg : Nat.Partrec g) :
     ArithDef 2 (fun env => env 1 ∈ g (env 0)) := by
   induction hg with
@@ -1464,8 +1410,6 @@ theorem partrec_arithDef_graph {g : ℕ →. ℕ} (hg : Nat.Partrec g) :
       obtain ⟨u, hu, hu0⟩ := (hmap _ false).mp (hpr hm)
       exact ⟨u, of_decide_eq_false hu0, hu⟩
 
-/-- **Kleene Normal Form (Backward Direction)**:
-If `T : ℕ → List ℕ → Bool` is computable, then `{e | IsWellFoundedTree (T e)}` is `Π¹₁`. -/
 theorem computableTree_to_isPi11 {T : ℕ → List ℕ → Bool}
     (hT : Computable (fun p : ℕ × List ℕ => T p.1 p.2)) :
     IsPi11 (fun e : ℕ => IsWellFoundedTree fun s => T e s = true) := by
@@ -1624,8 +1568,6 @@ theorem computableTree_to_isPi11 {T : ℕ → List ℕ → Bool}
     rw [htrue] at hd
     exact Bool.noConfusion hd
 
-/-- **Kleene Normal Form Theorem**: an index set `A : ℕ → Prop` is `Π¹₁` if and only if it is
-the well-foundedness locus of a uniform computable tree `T : ℕ → List ℕ → Bool`. -/
 theorem isPi11_iff_computableTree {A : ℕ → Prop} :
     IsPi11 A ↔
       ∃ T : ℕ → List ℕ → Bool,

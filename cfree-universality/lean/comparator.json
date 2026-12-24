@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CherlinShelah.mainResult",
+    "CherlinShelah.reduction",
+    "CherlinShelah.obstructions",
+    "CherlinShelah.transfer",
+    "CherlinShelah.levels",
+    "CherlinShelah.ordinal"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

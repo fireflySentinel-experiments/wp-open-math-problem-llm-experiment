@@ -1,39 +1,20 @@
-import CFree.Theorem2.RecordSystem
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Tactic
+module
 
-/-!
-# Section 5.1–5.2: Clique Out-Edge Encoding and Finite Connected Forbidden Graphs
+public import CFree.Theorem2.RecordSystem
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Tactic
 
-This module formalizes Sections 5.1–5.2 of the proof:
-- Parameters `outEdgeBound` (`N`), `cliqueSize` (`m = N + 2`), and strictly increasing weight
-  sequences `weight M j` summing to `N` whose unordered multisets uniquely determine `j`.
-- General positive diagrams `PosDiagram` and finite graph family generation `PosDiagram.toFinGraphs`,
-  showing `AvoidsFin D.toFinGraphs G ↔ ¬ D.Realized G` and preservation of connectedness/edges.
-- Primitive recursive encoding `encodeRawMachine` (with `Primrec encodeRawMachine`) and
-  `encodeMachine M`, producing finite lists of finite connected graphs with edges.
-- **Lemma 5.1**: `AvoidsFin (encodeMachine M) G ↔ SatisfiesRules M G`, compatible `readRecordSystem`,
-  and `recordEmbOfCopy` from any `SimpleGraph.Copy`.
-- **Section 5.2 main theorems**:
-  - `hasStrongUniversal_encodeMachine`: countable `InfRun M` implies `HasStrongUniversal (encodeMachine M)`.
-  - `not_hasWeakUniversal_encodeMachine`: `2^{ℵ₀}` runs with distinct arrow streams implies
-    `¬ HasWeakUniversal (encodeMachine M)`.
--/
+@[expose] public section
 
 namespace CFree
 
 open SimpleGraph
 
-/-! ### Section 5.1.1: Parameters and Weights -/
-
-/-- Upper bound `p = M.numRegs + 3 ≥ max_j recArity M j`. -/
 def weightBound (M : CounterMachine) : ℕ := M.numRegs + 3
 
-/-- Raw out-edge bound `N = 10 * (R + 3 + L + 1)^2` written with multiplication for `Primrec`. -/
 def rawOutEdgeBound (R L : ℕ) : ℕ :=
   10 * (R + 3 + L + 1) * (R + 3 + L + 1)
 
-/-- Out-edge bound `N = 10 * (p + L + 1)^2`. -/
 def outEdgeBound (M : CounterMachine) : ℕ :=
   10 * (weightBound M + M.arrows.length + 1) ^ 2
 
@@ -42,10 +23,8 @@ lemma rawOutEdgeBound_eq (M : CounterMachine) :
   unfold rawOutEdgeBound outEdgeBound weightBound
   ring
 
-/-- Raw clique size `m = N + 2`. -/
 def rawCliqueSize (R L : ℕ) : ℕ := rawOutEdgeBound R L + 2
 
-/-- Clique size `m = N + 2`. -/
 def cliqueSize (M : CounterMachine) : ℕ := outEdgeBound M + 2
 
 lemma rawCliqueSize_eq (M : CounterMachine) :
@@ -65,19 +44,16 @@ lemma cliqueSize_ge (M : CounterMachine) : 162 ≤ cliqueSize M := by
   have := outEdgeBound_ge M
   omega
 
-/-- Raw weight of position `k` in an arity-`r` record with label index `jv`. -/
 def rawWeight (R L r jv k : ℕ) : ℕ :=
   if k < r - 2 then k + 1
   else if k = r - 2 then r + jv
   else rawOutEdgeBound R L - ((r - 2) * (r - 1) / 2 + (r + jv))
 
-/-- Closed-form prefix sum of `rawWeight R L r jv i` for `i < k`. -/
 def rawWeightPrefix (R L r jv k : ℕ) : ℕ :=
   if k ≤ r - 2 then k * (k + 1) / 2
   else if k = r - 1 then (r - 2) * (r - 1) / 2 + (r + jv)
   else rawOutEdgeBound R L
 
-/-- Weight sequence `weight M j : Fin (recArity M j) → ℕ` for arrow `j`. -/
 def weight (M : CounterMachine) (j : Fin M.arrows.length) (k : Fin (recArity M j)) : ℕ :=
   rawWeight M.numRegs M.arrows.length (recArity M j) j.1 k.1
 
@@ -216,8 +192,6 @@ lemma strictMono_eq_of_comp_equiv {n₁ n₂ : ℕ} {f : Fin n₁ → ℕ} {g : 
   have := hg.monotone (le_of_not_gt hnot)
   exact not_lt_of_ge this hlt
 
-/-- If two weight sequences are related by a bijection, they have the same arrow label `j` and the
-bijection is the identity on indices. -/
 lemma weight_equiv_unique {M : CounterMachine} {j₁ j₂ : Fin M.arrows.length}
     (e : Fin (recArity M j₁) ≃ Fin (recArity M j₂))
     (h : ∀ k, weight M j₁ k = weight M j₂ (e k)) :
@@ -234,7 +208,6 @@ lemma weight_equiv_unique {M : CounterMachine} {j₁ j₂ : Fin M.arrows.length}
   have hj : j₁ = j₂ := Fin.ext (by omega)
   exact ⟨hj, fun i => by simp [he_id i]⟩
 
-/-- The unordered multiset of weights uniquely determines the arrow label `j`. -/
 theorem weight_multiset_unique {M : CounterMachine} {j₁ j₂ : Fin M.arrows.length}
     (h : (Finset.univ.val.map (weight M j₁) : Multiset ℕ) =
          Finset.univ.val.map (weight M j₂)) : j₁ = j₂ := by
@@ -261,12 +234,8 @@ theorem weight_multiset_unique {M : CounterMachine} {j₁ j₂ : Fin M.arrows.le
     exact (Fintype.bijective_iff_injective_and_card f).mpr ⟨hfinj, hc⟩ |>.2
   exact (weight_equiv_unique (Equiv.ofBijective f hfbij) hf).1
 
-/-! ### Section 5.1.2: Positive Diagrams and Primitive Recursive Graph Family Generation -/
-
-/-- Raw representation of a positive diagram: `(nv, edges, neqs)` using natural-number vertex IDs. -/
 abbrev RawDiagram : Type := ℕ × List (ℕ × ℕ) × List (ℕ × ℕ)
 
-/-- A concrete positive diagram on `Fin nv` specifying required edges and required non-equalities. -/
 structure PosDiagram where
   nv : ℕ
   edges : List (Fin nv × Fin nv)
@@ -274,29 +243,23 @@ structure PosDiagram where
 
 namespace PosDiagram
 
-/-- Underlying simple graph on `Fin D.nv` formed by the required edges of `D`. -/
 def baseGraph (D : PosDiagram) : SimpleGraph (Fin D.nv) where
   Adj u v := u ≠ v ∧ ((u, v) ∈ D.edges ∨ (v, u) ∈ D.edges)
   symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩
   loopless := ⟨fun _ h => h.1 rfl⟩
 
-/-- `D` is realized in `G` if there is a map `φ : Fin D.nv → V` sending all required edges to edges
-of `G` and all required non-equalities to distinct vertices. -/
 def Realized (D : PosDiagram) {V : Type*} (G : SimpleGraph V) : Prop :=
   ∃ φ : Fin D.nv → V,
     (∀ e ∈ D.edges, G.Adj (φ e.1) (φ e.2)) ∧
     (∀ p ∈ D.neqs, φ p.1 ≠ φ p.2)
 
-/-- Convert a `PosDiagram` to its raw natural-number tuple `(nv, edges, neqs)`. -/
 def toRaw (D : PosDiagram) : RawDiagram :=
   (D.nv, D.edges.map fun e => (e.1.1, e.2.1), D.neqs.map fun p => (p.1.1, p.2.1))
 
-/-- Validity predicate for a `RawDiagram`: all vertex indices are `< nv`. -/
 def RawValid (D : RawDiagram) : Prop :=
   (∀ e ∈ D.2.1, e.1 < D.1 ∧ e.2 < D.1) ∧
   (∀ p ∈ D.2.2, p.1 < D.1 ∧ p.2 < D.1)
 
-/-- Convert a valid `RawDiagram` into a `PosDiagram`. -/
 def ofRaw (D : RawDiagram) (h : RawValid D) : PosDiagram where
   nv := D.1
   edges := D.2.1.attach.map fun ⟨e, he⟩ => (⟨e.1, (h.1 e he).1⟩, ⟨e.2, (h.1 e he).2⟩)
@@ -341,13 +304,9 @@ lemma mem_neqs_ofRaw {D : RawDiagram} (h : RawValid D) (u v : Fin (ofRaw D h).nv
 
 end PosDiagram
 
-/-! #### Primitive Recursive Combinators for Lists -/
-
-/-- `listAll f l`: `true` iff `f x = true` for all `x ∈ l` (written via `foldl` for `Primrec`). -/
 def listAll {α : Type*} (f : α → Bool) (l : List α) : Bool :=
   l.foldl (fun acc x => acc && f x) true
 
-/-- `listAny f l`: `true` iff `f x = true` for some `x ∈ l` (written via `foldl` for `Primrec`). -/
 def listAny {α : Type*} (f : α → Bool) (l : List α) : Bool :=
   l.foldl (fun acc x => acc || f x) false
 
@@ -399,7 +358,6 @@ lemma primrec_listAny {α β : Type*} [Primcodable α] [Primcodable β]
     ((Primrec.or.comp (Primrec.fst.comp Primrec.snd)
       (hf.comp Primrec.fst (Primrec.snd.comp Primrec.snd))).to₂)
 
-/-- `listGetDNat l i`: `i`-th element of `l : List ℕ` or `0` if out of bounds. -/
 def listGetDNat (l : List ℕ) (i : ℕ) : ℕ :=
   (l[i]?).getD 0
 
@@ -408,7 +366,6 @@ lemma primrec_listGetDNat : Primrec₂ listGetDNat := by
   exact (Primrec.option_getD.comp
     (Primrec.list_getElem?.comp Primrec.fst Primrec.snd) (Primrec.const 0)).to₂
 
-/-- All lists of length `n` with entries `< k`. -/
 def allLists (k : ℕ) : ℕ → List (List ℕ)
   | 0 => [[]]
   | n + 1 => (allLists k n).flatMap fun l => (List.range k).map fun x => x :: l
@@ -460,40 +417,30 @@ lemma primrec_allLists : Primrec₂ allLists := by
   exact Primrec.nat_rec' (Primrec.snd (α := ℕ) (β := ℕ))
     (Primrec.const (α := ℕ × ℕ) ([[]] : List (List ℕ))) hstep.to₂
 
-/-- Check whether `f : List ℕ` represents a valid surjective quotient of a raw diagram onto `Fin k`:
-surjective onto `0 .. k - 1`, no edge becomes a self-loop, no `neq` is identified. -/
 def validQuotient (edges neqs : List (ℕ × ℕ)) (k : ℕ) (f : List ℕ) : Bool :=
   listAll (fun c => listAny (fun x => x == c) f) (List.range k) &&
   listAll (fun e => !(listGetDNat f e.1 == listGetDNat f e.2)) edges &&
   listAll (fun p => !(listGetDNat f p.1 == listGetDNat f p.2)) neqs
 
-/-- Build the raw adjacency matrix `(k, bs) : ℕ × List Bool` of the quotient graph determined by
-`edges` and vertex assignment `f : List ℕ`. -/
 def buildRawGraph (edges : List (ℕ × ℕ)) (k : ℕ) (f : List ℕ) : ℕ × List Bool :=
   (k, (List.range k).flatMap fun i => (List.range k).map fun j =>
     listAny (fun e =>
       (listGetDNat f e.1 == i && listGetDNat f e.2 == j) ||
       (listGetDNat f e.1 == j && listGetDNat f e.2 == i)) edges)
 
-/-- Generate all raw graphs `(k, bs)` from a `RawDiagram`. -/
 def rawDiagramToRawGraphs (D : RawDiagram) : List (ℕ × List Bool) :=
   (List.range (D.1 + 1)).flatMap fun k =>
     (allLists k D.1).flatMap fun f =>
       bif validQuotient D.2.1 D.2.2 k f then [buildRawGraph D.2.1 k f] else []
 
-/-- Convert a valid raw graph to a singleton `List FinGraph` (empty if invalid). -/
 def rawGraphToFinGraphList (p : ℕ × List Bool) : List FinGraph :=
   if h : FinGraph.validRaw p = true then [FinGraph.ofRaw ⟨p, h⟩] else []
 
-/-- Generate the finite list of `FinGraph`s from a `RawDiagram`. -/
 def rawDiagramToFinGraphs (D : RawDiagram) : List FinGraph :=
   (rawDiagramToRawGraphs D).flatMap rawGraphToFinGraphList
 
-/-- The finite family of forbidden `FinGraph`s realizing a `PosDiagram`. -/
 def PosDiagram.toFinGraphs (D : PosDiagram) : List FinGraph :=
   rawDiagramToFinGraphs D.toRaw
-
-/-! #### Primitive Recursiveness of `rawDiagramToFinGraphs` -/
 
 lemma primrec_validQuotient :
     Primrec fun q : (List (ℕ × ℕ) × List (ℕ × ℕ)) × (ℕ × List ℕ) =>
@@ -626,8 +573,6 @@ theorem primrec_rawDiagramToFinGraphs : Primrec rawDiagramToFinGraphs := by
   exact Primrec.list_flatMap primrec_rawDiagramToRawGraphs
     (primrec_rawGraphToFinGraphList.comp Primrec.snd).to₂
 
-/-! #### Semantics and Connectedness of `PosDiagram.toFinGraphs` -/
-
 private lemma list_flatMap_eq_flatten_map {α β : Type*} (l : List α) (f : α → List β) :
     l.flatMap f = (l.map f).flatten := by
   induction l with
@@ -668,7 +613,7 @@ private lemma buildRawGraph_getD (edges : List (ℕ × ℕ)) (k : ℕ) (f : List
       _ ≤ k * k := Nat.mul_le_mul_right k hi
   rw [hflat, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hlt]
   have hstep := FinGraph.getElem_flatten_uniform
-    ((List.range k).map fun a => (List.range k).map fun b => g a b) k (by omega)
+    ((List.range k).map fun a => (List.range k).map fun b => g a b) k
     hlen_row i j (by simp [hi]) hj hlt
   simpa using hstep
 
@@ -690,7 +635,7 @@ private lemma buildRawGraph_length (edges : List (ℕ × ℕ)) (k : ℕ) (f : Li
     · intro idx h1 h2; simp
   rw [hmap, List.sum_replicate, smul_eq_mul]
 
-private lemma validRaw_buildRawGraph {edges neqs : List (ℕ × ℕ)} {k : ℕ} {f : List ℕ}
+lemma validRaw_buildRawGraph {edges neqs : List (ℕ × ℕ)} {k : ℕ} {f : List ℕ}
     (hv : validQuotient edges neqs k f = true) :
     FinGraph.validRaw (buildRawGraph edges k f) = true := by
   unfold validQuotient at hv
@@ -750,14 +695,11 @@ lemma mem_toFinGraphs_iff (D : PosDiagram) (F : FinGraph) :
     · unfold rawGraphToFinGraphList
       simp [validRaw_buildRawGraph hv]
 
-/-- **Main property of positive diagrams**: a graph `G` avoids `D.toFinGraphs` iff `D` is not
-realized in `G`. -/
 theorem PosDiagram.avoidsFin_toFinGraphs_iff (D : PosDiagram) {V : Type*} (G : SimpleGraph V) :
     AvoidsFin D.toFinGraphs G ↔ ¬ D.Realized G := by
   classical
   constructor
   · intro hav ⟨φ, hedges, hneqs⟩
-    -- Quotient `Fin D.nv` by the fibers of `φ`
     let img : Finset V := Finset.univ.image φ
     let k : ℕ := img.card
     let e : img ≃ Fin k := img.equivFin
@@ -810,7 +752,6 @@ theorem PosDiagram.avoidsFin_toFinGraphs_iff (D : PosDiagram) {V : Type*} (G : S
     have hFmem : F ∈ D.toFinGraphs :=
       (mem_toFinGraphs_iff D F).mpr ⟨k, f, hv, hk_le, hf_len, hf_lt, rfl⟩
     apply hav F hFmem
-    -- Construct a Copy F.toSimpleGraph G via `c ↦ (e.symm c).1`
     refine ⟨{
       toHom := {
         toFun := fun c => (e.symm c).1
@@ -870,8 +811,6 @@ theorem PosDiagram.avoidsFin_toFinGraphs_iff (D : PosDiagram) {V : Type*} (G : S
         exact ⟨p, hp, rfl⟩
       exact hneq_ok (p.1.1, p.2.1) hpmem hval
 
-/-- If the base graph of a positive diagram `D` is connected and has an edge, then every graph
-in `D.toFinGraphs` is connected and has an edge. -/
 theorem PosDiagram.connected_of_mem_toFinGraphs (D : PosDiagram)
     (hconn : D.baseGraph.Connected) (hedge : ∃ e ∈ D.edges, e.1 ≠ e.2) :
     ∀ F ∈ D.toFinGraphs, F.Connected ∧ F.HasEdge := by
@@ -909,7 +848,7 @@ theorem PosDiagram.connected_of_mem_toFinGraphs (D : PosDiagram)
     refine ⟨⟨idx, by omega⟩, Fin.ext ?_⟩
     simp [π, listGetDNat, hidx, hval]
   refine ⟨?_, ?_⟩
-  · -- Connected
+  ·
     refine { preconnected := ?_, nonempty := ?_ }
     · intro a b
       rcases hπ_surj a with ⟨u, rfl⟩
@@ -920,46 +859,36 @@ theorem PosDiagram.connected_of_mem_toFinGraphs (D : PosDiagram)
       | cons hstep _ ih => exact SimpleGraph.Reachable.trans (SimpleGraph.Adj.reachable (hπ_adj _ _ hstep)) ih
     · rcases hconn.nonempty with ⟨u₀⟩
       exact ⟨π u₀⟩
-  · -- HasEdge
+  ·
     rcases hedge with ⟨e, he, hne⟩
     exact ⟨π e.1, π e.2, hπ_adj e.1 e.2 ⟨hne, Or.inl he⟩⟩
 
-/-! ### Section 5.1.3: Raw Machine Encoding and Primitive Recursiveness -/
-
-/-- Operation tag for raw machine representation: `inc = 0, dec = 1, isZero = 2, noop = 3`. -/
 def opTag {R : ℕ} : RegOp R → ℕ
   | .inc _    => 0
   | .dec _    => 1
   | .isZero _ => 2
   | .noop     => 3
 
-/-- Operation register index for raw machine representation (`0` for `noop`). -/
 def opReg {R : ℕ} : RegOp R → ℕ
   | .inc r    => r.1
   | .dec r    => r.1
   | .isZero r => r.1
   | .noop     => 0
 
-/-- Raw machine type: `(numStates, numRegs, list of (src, dst, opTag, opReg))`. -/
 abbrev RawMachine : Type := ℕ × ℕ × List (ℕ × ℕ × ℕ × ℕ)
 
-/-- Convert a `CounterMachine` to its `RawMachine` representation. -/
 def rawOfCounterMachine (M : CounterMachine) : RawMachine :=
   (M.numStates, M.numRegs, M.arrows.map fun a => (a.src.1, a.dst.1, opTag a.op, opReg a.op))
 
-/-- All directed pairs `(start + i, start + j)` with `i < j < len` (edges of a clique `K_len`). -/
 def rawCliqueEdges (start len : ℕ) : List (ℕ × ℕ) :=
   (List.range len).flatMap fun i =>
     (List.range len).flatMap fun j =>
       bif i < j then [(start + i, start + j)] else []
 
-/-- All pairs `(a + i, b + j)` with `i < la, j < lb`. -/
 def rawCrossPairs (a la b lb : ℕ) : List (ℕ × ℕ) :=
   (List.range la).flatMap fun i =>
     (List.range lb).map fun j => (a + i, b + j)
 
-/-- Diagram 1a: Two distinct intersecting `K_m` cliques (vertices `0..m-1` and `{0} ∪ {m..2m-2}`,
-with vertex `1` distinct from `m..2m-2`). -/
 def rawDiag1a (m : ℕ) : RawDiagram :=
   let nv := 2 * m - 1
   let c1 := rawCliqueEdges 0 m
@@ -967,12 +896,9 @@ def rawDiag1a (m : ℕ) : RawDiagram :=
   let neqs := (List.range (m - 1)).map fun i => (1, m + i)
   (nv, c1 ++ c2, neqs)
 
-/-- Diagram 1b: Two disjoint `K_m` cliques connected by an edge `(0, m)`. -/
 def rawDiag1b (m : ℕ) : RawDiagram :=
   (2 * m, rawCliqueEdges 0 m ++ rawCliqueEdges m m ++ [(0, m)], rawCrossPairs 0 m m m)
 
-/-- Diagram 2a: One `K_m` clique with one internal vertex `0` having two distinct external neighbors
-`m` and `m + 1`. -/
 def rawDiag2a (m : ℕ) : RawDiagram :=
   (m + 2,
    rawCliqueEdges 0 m ++ [(0, m), (0, m + 1)],
@@ -980,15 +906,11 @@ def rawDiag2a (m : ℕ) : RawDiagram :=
    ((List.range m).map fun c => (m + 1, c)) ++
    [(m, m + 1)])
 
-/-- Diagram 2b: One `K_m` clique with `N + 1` distinct internal vertices `0..N` each having an
-external neighbor `m + i` (external neighbors need not be distinct from each other). -/
 def rawDiag2b (m N : ℕ) : RawDiagram :=
   (m + (N + 1),
    rawCliqueEdges 0 m ++ (List.range (N + 1)).map (fun i => (i, m + i)),
    rawCrossPairs m (N + 1) 0 m)
 
-/-- Diagram 3a: Two adjacent endpoints `2*m` and `2*m + 1`, each witnessed by a `K_m` clique
-(the two cliques may overlap or coincide). -/
 def rawDiag3a (m : ℕ) : RawDiagram :=
   (2 * m + 2,
    rawCliqueEdges 0 m ++ rawCliqueEdges m m ++ [(0, 2 * m), (m, 2 * m + 1), (2 * m, 2 * m + 1)],
@@ -996,7 +918,6 @@ def rawDiag3a (m : ℕ) : RawDiagram :=
    ((List.range m).map fun c => (2 * m + 1, m + c)) ++
    [(2 * m, 2 * m + 1)])
 
-/-- Diagram 3b: Two distinct endpoints `2*m` and `2*m + 1` with a common neighbor `2*m + 2`. -/
 def rawDiag3b (m : ℕ) : RawDiagram :=
   (2 * m + 3,
    rawCliqueEdges 0 m ++ rawCliqueEdges m m ++
@@ -1005,23 +926,17 @@ def rawDiag3b (m : ℕ) : RawDiagram :=
    ((List.range m).map fun c => (2 * m + 1, m + c)) ++
    [(2 * m, 2 * m + 1)])
 
-/-- Second-record external vertex index in `rawPairRecordDiag` when field `a₂` of record 2 is
-merged with field `a₁` of record 1. -/
 def pairExt2 (m r₁ a₁ a₂ k : ℕ) : ℕ :=
   if k = a₂ then m + a₁
   else if k < a₂ then 2 * m + r₁ + k
   else 2 * m + r₁ + k - 1
 
-/-- Out-edges from a clique starting at `cStart` to external vertices given by `extFn k` (`k < r`)
-according to weight sequence `(R, L, r, jv)`. -/
 def rawRecOutEdges (R L r jv cStart : ℕ) (extFn : ℕ → ℕ) : List (ℕ × ℕ) :=
   (List.range r).flatMap fun k =>
     let lo := rawWeightPrefix R L r jv k
     let hi := rawWeightPrefix R L r jv (k + 1)
     (List.range (hi - lo)).map fun d => (cStart + lo + d, extFn k)
 
-/-- Unified positive diagram for two records `(j₁, r₁)` and `(j₂, r₂)` sharing external vertex
-`a₁ = a₂`, with an optional extra inequality `b₁ ≠ b₂` when `hasNeq = true`. -/
 def rawPairRecordDiag (R L j₁ r₁ j₂ r₂ a₁ a₂ : ℕ) (hasNeq : Bool) (b₁ b₂ : ℕ) : RawDiagram :=
   let m := rawCliqueSize R L
   let nv := 2 * m + r₁ + r₂ - 1
@@ -1036,33 +951,26 @@ def rawPairRecordDiag (R L j₁ r₁ j₂ r₂ a₁ a₂ : ℕ) (hasNeq : Bool) 
   let extra := bif hasNeq then [(m + b₁, pairExt2 m r₁ a₁ a₂ b₂)] else []
   (nv, e1 ++ e2, neq1 ++ neq2 ++ extra)
 
-/-- Raw arrow fields helpers on `(src, dst, tag, reg) : ℕ × ℕ × ℕ × ℕ`. -/
 def rawArrowArity (R : ℕ) (a : ℕ × ℕ × ℕ × ℕ) : ℕ :=
   if a.2.2.1 == 0 || a.2.2.1 == 1 then R + 3 else R + 2
 
-/-- Raw `fieldKind`: `0` for time, `r + 1` for register `r`. -/
 def rawFieldKindCode (R : ℕ) (a : ℕ × ℕ × ℕ × ℕ) (k : ℕ) : ℕ :=
   if k < 2 then 0
   else if k < R + 2 then (k - 2) + 1
   else a.2.2.2 + 1
 
-/-- Raw `dstRegIdx` for register `r`. -/
 def rawDstRegIdx (R : ℕ) (a : ℕ × ℕ × ℕ × ℕ) (r : ℕ) : ℕ :=
   if (a.2.2.1 == 0 || a.2.2.1 == 1) && (a.2.2.2 == r) then R + 2 else 2 + r
 
-/-- Raw `timeRegIdx` for `b : ℕ` (`0 = src`, `1 = dst`) and register `r`. -/
 def rawTimeRegIdx (R : ℕ) (a : ℕ × ℕ × ℕ × ℕ) (b r : ℕ) : ℕ :=
   if b == 0 then 2 + r else rawDstRegIdx R a r
 
-/-- Raw `timeState` for `b : ℕ` (`0 = src`, `1 = dst`). -/
 def rawTimeState (a : ℕ × ℕ × ℕ × ℕ) (b : ℕ) : ℕ :=
   if b == 0 then a.1 else a.2.1
 
-/-- Get the `j`-th raw arrow from `arrs`, with default `(0, 0, 3, 0)`. -/
 def getRawArrow (arrs : List (ℕ × ℕ × ℕ × ℕ)) (j : ℕ) : ℕ × ℕ × ℕ × ℕ :=
   (arrs[j]?).getD (0, 0, 3, 0)
 
-/-- Packed version of `rawPairRecordDiag` for fast `Primrec` composition. -/
 abbrev PairDiagArgs : Type :=
   ((ℕ × ℕ) × (ℕ × ℕ) × (ℕ × ℕ)) × ((ℕ × ℕ) × Bool × (ℕ × ℕ))
 
@@ -1070,7 +978,6 @@ def rawPairRecordDiagPack (q : PairDiagArgs) : RawDiagram :=
   rawPairRecordDiag q.1.1.1 q.1.1.2 q.1.2.1.1 q.1.2.1.2 q.1.2.2.1 q.1.2.2.2
     q.2.1.1 q.2.1.2 q.2.2.1 q.2.2.2.1 q.2.2.2.2
 
-/-- Parameters for a pair of arrows `(j₁, a₁)` and `(j₂, a₂)` in a raw machine. -/
 abbrev ArrowPairCtx : Type := (ℕ × ℕ) × (ℕ × (ℕ × ℕ × ℕ × ℕ)) × (ℕ × (ℕ × ℕ × ℕ × ℕ))
 
 def rawRule4_d41 (c : ArrowPairCtx) : List RawDiagram :=
@@ -1142,7 +1049,6 @@ def rawRule4_d43 (c : ArrowPairCtx) : List RawDiagram :=
       [rawPairRecordDiagPack (((R, L), (j₁, r₁), (j₂, r₂)), ((2 + r, t2), false, (0, 0)))]
     else [])
 
-/-- All Rule 4 conflict diagrams generated from a `RawMachine`. -/
 def rawRule4Diagrams (raw : RawMachine) : List RawDiagram :=
   let R := raw.2.1
   let arrs := raw.2.2
@@ -1153,7 +1059,6 @@ def rawRule4Diagrams (raw : RawMachine) : List RawDiagram :=
       rawRule4_d41 c ++ rawRule4_d42aS c ++ rawRule4_d42aR c ++
         rawRule4_d42bL c ++ rawRule4_d42bT c ++ rawRule4_d43 c
 
-/-- All positive diagrams for Rules 1–4 generated from a `RawMachine`. -/
 def rawMachineDiagrams (raw : RawMachine) : List RawDiagram :=
   let R := raw.2.1
   let L := raw.2.2.length
@@ -1162,18 +1067,14 @@ def rawMachineDiagrams (raw : RawMachine) : List RawDiagram :=
   [rawDiag1a m, rawDiag1b m, rawDiag2a m, rawDiag2b m N, rawDiag3a m, rawDiag3b m] ++
     rawRule4Diagrams raw
 
-/-- Primitive recursive encoding of a raw counter machine into a finite list of `FinGraph`s. -/
 def encodeRawMachine (raw : RawMachine) : List FinGraph :=
   (rawMachineDiagrams raw).flatMap rawDiagramToFinGraphs
 
-/-- Finite list of forbidden connected graphs encoding a `CounterMachine`. -/
 def encodeMachine (M : CounterMachine) : List FinGraph :=
   encodeRawMachine (rawOfCounterMachine M)
 
 lemma encodeRawMachine_rawOfCounterMachine (M : CounterMachine) :
     encodeRawMachine (rawOfCounterMachine M) = encodeMachine M := rfl
-
-/-! #### Primitive Recursiveness of `encodeRawMachine` -/
 
 private lemma primrec_nat_lt_bool : Primrec₂ (fun a b : ℕ => decide (a < b)) := by
   have h : (fun p : ℕ × ℕ => decide (p.1 < p.2)) = fun p => if p.1 < p.2 then true else false := by
@@ -1870,7 +1771,6 @@ private lemma primrec_rawDiag3b : Primrec rawDiag3b := by
       (Primrec.list_cons.comp (Primrec.pair h2m h2m1) (Primrec.const []))
   exact Primrec.pair hnv (Primrec.pair he hneq)
 
-/-- `encodeRawMachine` is primitive recursive. -/
 theorem primrec_encodeRawMachine : Primrec encodeRawMachine := by
   unfold encodeRawMachine rawMachineDiagrams
   have hR : Primrec fun raw : RawMachine => raw.2.1 := Primrec.fst.comp Primrec.snd
@@ -1897,11 +1797,8 @@ theorem primrec_encodeRawMachine : Primrec encodeRawMachine := by
     Primrec.list_append.comp hbase primrec_rawRule4Diagrams
   exact Primrec.list_flatMap hdiags (primrec_rawDiagramToFinGraphs.comp Primrec.snd).to₂
 
-/-- `encodeRawMachine` is computable. -/
 theorem computable_encodeRawMachine : Computable encodeRawMachine :=
   primrec_encodeRawMachine.to_comp
-
-/-! #### Validity and Connectedness of Every Diagram in `rawMachineDiagrams` -/
 
 lemma mem_rawCliqueEdges {start len : ℕ} {e : ℕ × ℕ} :
     e ∈ rawCliqueEdges start len ↔
@@ -2042,7 +1939,7 @@ private lemma rawPairRecordDiag_valid_connected {R L j₁ r₁ j₂ r₂ a₁ a�
           rcases hb rfl with ⟨hb1, hb2⟩
           exact ⟨by omega, pairExt2_lt ha1 ha2 hb2⟩
   refine ⟨hval, ?_, ?_⟩
-  · -- Connectedness of `PosDiagram.ofRaw D hval`
+  ·
     let PD := PosDiagram.ofRaw D hval
     have hPDnv : PD.nv = 2 * m + r₁ + r₂ - 1 := rfl
     have htoRaw : PD.toRaw = D := PosDiagram.toRaw_ofRaw D hval
@@ -2158,7 +2055,7 @@ private lemma rawPairRecordDiag_valid_connected {R L j₁ r₁ j₂ r₂ a₁ a�
                 apply Fin.ext; simp only [pairExt2]; split_ifs <;> omega
               rw [hu_eq]; exact hv0_vC2.trans (hRec2Reach (d + 1) (by omega))
     exact { preconnected := fun u v => (hall u).symm.trans (hall v), nonempty := ⟨v0⟩ }
-  · -- HasEdge: `(0, 1)` is in clique 1
+  ·
     have hPDnv : (PosDiagram.ofRaw D hval).nv = 2 * m + r₁ + r₂ - 1 := rfl
     refine ⟨(⟨0, by omega⟩, ⟨1, by omega⟩), ?_, by intro h; simp [Fin.ext_iff] at h⟩
     rw [PosDiagram.mem_edges_ofRaw hval]
@@ -2466,8 +2363,6 @@ private lemma mem_cond_nil {α : Type*} {c : Bool} {l : List α} {x : α} :
     x ∈ (bif c then l else []) ↔ c = true ∧ x ∈ l := by
   cases c <;> simp
 
-/-- Every raw diagram in `rawMachineDiagrams (rawOfCounterMachine M)` is valid, connected, and
-has at least one edge. -/
 lemma rawMachineDiagrams_valid_connected (M : CounterMachine) :
     ∀ D ∈ rawMachineDiagrams (rawOfCounterMachine M),
       ∃ hval : PosDiagram.RawValid D,
@@ -2491,7 +2386,7 @@ lemma rawMachineDiagrams_valid_connected (M : CounterMachine) :
   · exact rawDiag2b_valid_connected (by omega) (by omega)
   · exact rawDiag3a_valid_connected (by omega)
   · exact rawDiag3b_valid_connected (by omega)
-  · -- rawRule4Diagrams
+  ·
     unfold rawRule4Diagrams at h4
     simp only [hR, hlen, List.mem_flatMap, List.mem_range] at h4
     rcases h4 with ⟨j₁, hj₁, j₂, hj₂, hmem⟩
@@ -2561,7 +2456,6 @@ lemma rawMachineDiagrams_valid_connected (M : CounterMachine) :
         exact rawPairRecordDiag_valid_connected hr1_2 hr1_le hj₁ hr2_2 hr2_le hj₂
           (by omega) (by split_ifs <;> omega) (by simp)
 
-/-- Every forbidden graph in `encodeMachine M` is finite, connected, and has at least one edge. -/
 theorem encodeMachine_connected (M : CounterMachine) :
     ∀ F ∈ encodeMachine M, F.Connected ∧ F.HasEdge := by
   intro F hF
@@ -2573,18 +2467,11 @@ theorem encodeMachine_connected (M : CounterMachine) :
     rwa [PosDiagram.toRaw_ofRaw D hval]
   exact PosDiagram.connected_of_mem_toFinGraphs _ hconn hedge F hFD'
 
-/-! ### Section 5.1.4: Lemma 5.1 — Rules 1–4, Read-Out Record System, and Copy Functoriality -/
-
 section Lemma51
 
-/-- An endpoint vertex in `G`: a vertex outside some `m`-clique that is adjacent to a vertex of
-that clique. -/
 def IsEndpoint (M : CounterMachine) {V : Type*} (G : SimpleGraph V) (z : V) : Prop :=
   ∃ C : Finset V, G.IsNClique (cliqueSize M) C ∧ z ∉ C ∧ ∃ c ∈ C, G.Adj c z
 
-/-- Clique `C` reads record `(j, tup)` in `G`: `C` is an `m`-clique, `tup` is an injective tuple
-of vertices outside `C`, and `N` distinct vertices of `C` send edges to `tup 0, ..., tup (r_j - 1)`
-in blocks of sizes `weight M j 0, ..., weight M j (r_j - 1)`. -/
 def CliqueReads (M : CounterMachine) {V : Type*} (G : SimpleGraph V)
     (C : Finset V) (j : Fin M.arrows.length) (tup : Fin (recArity M j) → V) : Prop :=
   G.IsNClique (cliqueSize M) C ∧
@@ -2597,35 +2484,24 @@ def CliqueReads (M : CounterMachine) {V : Type*} (G : SimpleGraph V)
       t.1 < rawWeightPrefix M.numRegs M.arrows.length (recArity M j) j.1 (k.1 + 1) →
       G.Adj (emb t) (tup k)
 
-/-- The record system read out from a graph `G` by reading all `m`-cliques. -/
 def readRecordSystem (M : CounterMachine) {V : Type*} (G : SimpleGraph V) : RecordSystem M V where
   hasRec j tup := ∃ C : Finset V, CliqueReads M G C j tup
   inj := by
     rintro j tup ⟨C, _, hinj, _, _⟩
     exact hinj
 
-/-- Rules 1–4 of Section 5.1 for a graph `G` relative to counter machine `M`. -/
 def SatisfiesRules (M : CounterMachine) {V : Type*} (G : SimpleGraph V) : Prop :=
-  -- Rule 1a: Distinct `m`-cliques are vertex-disjoint
   (∀ C₁ C₂ : Finset V, G.IsNClique (cliqueSize M) C₁ → G.IsNClique (cliqueSize M) C₂ →
       C₁ ≠ C₂ → Disjoint C₁ C₂) ∧
-  -- Rule 1b: No edge between two disjoint `m`-cliques
   (∀ C₁ C₂ : Finset V, G.IsNClique (cliqueSize M) C₁ → G.IsNClique (cliqueSize M) C₂ →
       Disjoint C₁ C₂ → ∀ x ∈ C₁, ∀ y ∈ C₂, ¬ G.Adj x y) ∧
-  -- Rule 2a: Each vertex of an `m`-clique has at most one external neighbor
   (∀ C : Finset V, G.IsNClique (cliqueSize M) C →
       ∀ c ∈ C, ∀ z₁ z₂, z₁ ∉ C → z₂ ∉ C → G.Adj c z₁ → G.Adj c z₂ → z₁ = z₂) ∧
-  -- Rule 2b: At most `N` vertices of an `m`-clique have an external neighbor
   (∀ C : Finset V, G.IsNClique (cliqueSize M) C →
       ∀ S : Finset V, S ⊆ C → (∀ c ∈ S, ∃ z ∉ C, G.Adj c z) → S.card ≤ outEdgeBound M) ∧
-  -- Rule 3a: Endpoints form an independent set
   (∀ z₁ z₂, IsEndpoint M G z₁ → IsEndpoint M G z₂ → ¬ G.Adj z₁ z₂) ∧
-  -- Rule 3b: Every vertex is adjacent to at most one endpoint
   (∀ w z₁ z₂, IsEndpoint M G z₁ → IsEndpoint M G z₂ → G.Adj w z₁ → G.Adj w z₂ → z₁ = z₂) ∧
-  -- Rule 4: The read-out record system is compatible with `M`
   Compatible M (readRecordSystem M G)
-
-/-! #### Finite-Set Enumeration Helpers -/
 
 private lemma exists_equiv_fin_of_mem {V : Type*} {C : Finset V} {m : ℕ}
     (hm : 0 < m) (hcard : C.card = m) {x : V} (hx : x ∈ C) :
@@ -2718,8 +2594,6 @@ private lemma isNClique_of_cliqueEdges {V : Type*} [DecidableEq V] {G : SimpleGr
     · exact hadj a.1 b.1 a.2 b.2 hlt
     · exact (hadj b.1 a.1 b.2 a.2 hgt).symm
   · rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin]
-
-/-! #### Raw-to-Semantic Correspondence for `rawOfCounterMachine M` -/
 
 private lemma getRawArrow_rawOfCounterMachine (M : CounterMachine) (j : Fin M.arrows.length) :
     getRawArrow (rawOfCounterMachine M).2.2 j.1 =
@@ -2873,8 +2747,6 @@ private lemma rawZero_iff_zeroIndex (M : CounterMachine) (j : Fin M.arrows.lengt
         subst hz; rfl
       · simp [hr] at hz
   | noop => simp [opTag]
-
-/-! #### Realization Equivalences for Rules 1–4 Diagrams -/
 
 private lemma realized_rawDiag1a_iff {V : Type*} (G : SimpleGraph V) {m : ℕ} (hm : 2 ≤ m)
     (hval : PosDiagram.RawValid (rawDiag1a m)) :
@@ -3888,8 +3760,6 @@ private lemma realized_rawPairRecordDiag_iff (M : CounterMachine) {V : Type*} (G
         rw [hp1, hp2, hφ_t1 b₁ hb'.1, hφ_t2 b₂ hb'.2]
         exact hb_ne hne
 
-/-! #### Main Characterization: Lemma 5.1 -/
-
 private lemma avoidsFin_encodeMachine_iff_not_realized (M : CounterMachine) {V : Type*}
     (G : SimpleGraph V) :
     AvoidsFin (encodeMachine M) G ↔
@@ -3930,7 +3800,6 @@ private lemma realized_rawPairRecordDiag_nat_iff (M : CounterMachine) {V : Type*
         (∀ h : hasNeq = true, tup₁ ⟨b₁, (hb h).1⟩ ≠ tup₂ ⟨b₂, (hb h).2⟩) :=
   realized_rawPairRecordDiag_iff M G j₁ j₂ ⟨a₁, ha1⟩ ⟨a₂, ha2⟩ hasNeq b₁ b₂ hb hval
 
-/-- Helper: avoiding all Rule 4 diagrams is equivalent to `Compatible M (readRecordSystem M G)`. -/
 private lemma avoidsRule4_iff_compatible (M : CounterMachine) {V : Type*} (G : SimpleGraph V) :
     (∀ D ∈ rawRule4Diagrams (rawOfCounterMachine M),
       ∀ hval : PosDiagram.RawValid D, ¬ (PosDiagram.ofRaw D hval).Realized G) ↔
@@ -3977,7 +3846,7 @@ private lemma avoidsRule4_iff_compatible (M : CounterMachine) {V : Type*} (G : S
       exact hA _ hD hval ((realized_rawPairRecordDiag_iff M G j₁ j₂ a₁ a₂ hasNeq b₁ b₂ hb hval).mpr
         ⟨C₁, C₂, tup₁, tup₂, hr1, hr2, ha, hne⟩)
     refine ⟨?_, ?_, ?_, ?_⟩
-    · -- Condition 1
+    ·
       intro j₁ j₂ tup₁ tup₂ k₁ k₂ h1 h2 heq
       by_contra hfk
       have hcode : rawFieldKindCode M.numRegs (getRawArrow (rawOfCounterMachine M).2.2 j₁.1) k₁.1 ≠
@@ -3993,7 +3862,7 @@ private lemma avoidsRule4_iff_compatible (M : CounterMachine) {V : Type*} (G : S
         refine ⟨k₁.1, k₁.2, k₂.1, k₂.2, ?_, rfl⟩
         simp [hcode]
       exact hnoPair j₁ j₂ k₁ k₂ false 0 0 (by simp) hD tup₁ tup₂ h1 h2 heq (by simp)
-    · -- Condition 2a
+    ·
       intro j₁ j₂ tup₁ tup₂ b₁ b₂ h1 h2 heq
       let bi₁ : ℕ := if b₁ then 1 else 0
       let bi₂ : ℕ := if b₂ then 1 else 0
@@ -4033,7 +3902,7 @@ private lemma avoidsRule4_iff_compatible (M : CounterMachine) {V : Type*} (G : S
           (timeRegIdx M j₁ b₁ r).1 (timeRegIdx M j₂ b₂ r).1
           (fun _ => ⟨(timeRegIdx M j₁ b₁ r).2, (timeRegIdx M j₂ b₂ r).2⟩) hD tup₁ tup₂ h1 h2 heq
           (fun _ => by simpa using hreg)
-    · -- Condition 2b
+    ·
       intro j₁ j₂ tup₁ tup₂ h1 h2 heq
       have hj : j₁ = j₂ := by
         by_contra hne
@@ -4063,7 +3932,7 @@ private lemma avoidsRule4_iff_compatible (M : CounterMachine) {V : Type*} (G : S
           exact ⟨k.1, k.2, by simp [hk0], rfl⟩
         exact hnoPair j₁ j₁ (srcTimeIdx M j₁) (srcTimeIdx M j₁) true k.1 k.1
           (fun _ => ⟨k.2, k.2⟩) hD tup₁ tup₂ h1 h2 heq (fun _ => by simpa using hne)
-    · -- Condition 3
+    ·
       intro r
       refine ⟨?_, ?_, ?_⟩
       · rintro x y₁ y₂ ⟨j₁, tup₁, s₁, t₁, h1, hs1, rfl, rfl⟩ ⟨j₂, tup₂, s₂, t₂, h2, hs2, hxeq, rfl⟩
@@ -4302,8 +4171,6 @@ private lemma avoidsRule4_iff_compatible (M : CounterMachine) {V : Type*} (G : S
           ⟨j₁, tup₁, z₁, ⟨C₁, hr1⟩, hz1, rfl⟩
           ⟨j₂, tup₂, s₂, t₂, ⟨C₂, hr2⟩, hs2, rfl, heq.symm⟩
 
-/-- **Lemma 5.1 (Part 1)**: A graph `G` avoids the finite connected forbidden set `encodeMachine M`
-if and only if `G` satisfies Rules 1–4. -/
 theorem avoidsFin_encodeMachine_iff (M : CounterMachine) {V : Type*} (G : SimpleGraph V) :
     AvoidsFin (encodeMachine M) G ↔ SatisfiesRules M G := by
   rw [avoidsFin_encodeMachine_iff_not_realized]
@@ -4394,14 +4261,10 @@ theorem avoidsFin_encodeMachine_iff (M : CounterMachine) {V : Type*} (G : Simple
       rcases (realized_rawDiag3b_iff M G hval).mp hreal with ⟨w, z₁, z₂, hz1, hz2, hw1, hw2, hne⟩
       exact hne (h w z₁ z₂ hz1 hz2 hw1 hw2)
 
-/-- **Lemma 5.1 (Part 2)**: Whenever `G` satisfies Rules 1–4, its read-out record system is
-compatible with `M`. -/
 theorem compatible_readRecordSystem (M : CounterMachine) {V : Type*} {G : SimpleGraph V}
     (h : SatisfiesRules M G) : Compatible M (readRecordSystem M G) :=
   h.2.2.2.2.2.2
 
-/-- **Lemma 5.1 (Part 3)**: Any injective graph homomorphism (`SimpleGraph.Copy G H`) induces a
-record-preserving injection between the read-out record systems. -/
 def recordEmbOfCopy (M : CounterMachine) {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
     (f : G.Copy H) : RecordEmb M (readRecordSystem M G) (readRecordSystem M H) where
   toEmbedding := ⟨f.toHom, f.injective'⟩
@@ -4422,7 +4285,6 @@ def recordEmbOfCopy (M : CounterMachine) {V W : Type*} {G : SimpleGraph V} {H : 
     · intro k t hlo hhi
       exact f.toHom.map_rel' (hemb_adj k t hlo hhi)
 
-/-- Under Rules 1a and 1b, no endpoint vertex lies in any `m`-clique. -/
 lemma isEndpoint_not_mem_clique {M : CounterMachine} {V : Type*} {G : SimpleGraph V}
     (h : SatisfiesRules M G) {C : Finset V} (hC : G.IsNClique (cliqueSize M) C)
     {z : V} (hz : IsEndpoint M G z) : z ∉ C := by
@@ -4432,9 +4294,6 @@ lemma isEndpoint_not_mem_clique {M : CounterMachine} {V : Type*} {G : SimpleGrap
   have hdisj : Disjoint C C' := h.1 C C' hC hC' hne
   exact h.2.1 C C' hC hC' hdisj z hzC c' hc' hadj.symm
 
-/-- Constructive criterion for `CliqueReads`: under Rule 2a, if `C` is an `m`-clique and an
-injective tuple `tup` outside `C` has at least `weight M j k` neighbors in `C` at each position `k`,
-then `CliqueReads M G C j tup`. -/
 lemma cliqueReads_of_card {M : CounterMachine} {V : Type*} [DecidableEq V] {G : SimpleGraph V}
     {C : Finset V}
     (h2a : ∀ c ∈ C, ∀ z₁ z₂, z₁ ∉ C → z₂ ∉ C → G.Adj c z₁ → G.Adj c z₂ → z₁ = z₂)
@@ -4547,16 +4406,12 @@ lemma cliqueReads_of_card {M : CounterMachine} {V : Type*} [DecidableEq V] {G : 
 
 end Lemma51
 
-/-! ### Section 5.2.1: Universal Colored Graph `W` (No `K_m`, No Monochromatic `some z` `K_{m-1}`) -/
-
 section UniversalColoredW
 
-/-- Stratified pool of all `W`-vertices of stage `< n`, defined by plain structural recursion. -/
 def WPool (Z : Type) : ℕ → Type
   | 0 => PEmpty
   | n + 1 => WPool Z n ⊕ (List (WPool Z n) × Option Z)
 
-/-- Raw vertices of `W`, stratified by natural-number stage `n` with neighbors in `WPool Z n`. -/
 abbrev RawW (Z : Type) : Type := Σ n : ℕ, List (WPool Z n) × Option Z
 
 private lemma countable_WPool (Z : Type) [Countable Z] : ∀ n : ℕ, Countable (WPool Z n) := by
@@ -4573,7 +4428,6 @@ instance instCountableRawW (Z : Type) [Countable Z] : Countable (RawW Z) := by
   have : ∀ n : ℕ, Countable (WPool Z n) := countable_WPool Z
   infer_instance
 
-/-- Forget the stage bound on a pooled vertex to recover its `RawW Z` representation. -/
 def WPool.toRaw {Z : Type} : ∀ {n : ℕ}, WPool Z n → RawW Z
   | 0, e => PEmpty.elim e
   | _ + 1, Sum.inl p => p.toRaw
@@ -4584,7 +4438,6 @@ private lemma WPool.toRaw_stage_lt {Z : Type} : ∀ {n : ℕ} (p : WPool Z n), p
   | _ + 1, Sum.inl p => Nat.lt_succ_of_lt p.toRaw_stage_lt
   | n + 1, Sum.inr _ => Nat.lt_succ_self n
 
-/-- Embed any `RawW Z` vertex of stage `< m` into `WPool Z m`. -/
 def RawW.toPool {Z : Type} (x : RawW Z) : ∀ (m : ℕ), x.1 < m → WPool Z m
   | 0, h => absurd h (Nat.not_lt_zero _)
   | m + 1, h =>
@@ -4604,40 +4457,30 @@ private lemma RawW.toRaw_toPool {Z : Type} (x : RawW Z) :
     · simp only [RawW.toPool, heq, ↓reduceDIte]
       exact x.toRaw_toPool m (by omega)
 
-/-- Lower-stage neighbors stored in a raw `W`-vertex. -/
 def RawW.adjList {Z : Type} (x : RawW Z) : List (RawW Z) :=
   x.2.1.map WPool.toRaw
 
-/-- Color `Option Z` of a raw `W`-vertex. -/
 def RawW.col {Z : Type} (x : RawW Z) : Option Z :=
   x.2.2
 
-/-- Symmetric loopless graph on `RawW Z`: two vertices are adjacent iff the smaller-stage one
-appears in the larger-stage one's neighbor list. -/
 def rawWGraph (Z : Type) : SimpleGraph (RawW Z) where
   Adj u v := (u.1 < v.1 ∧ u ∈ v.adjList) ∨ (v.1 < u.1 ∧ v ∈ u.adjList)
   symm := ⟨fun _ _ h => h.symm⟩
   loopless := ⟨fun u h => by rcases h with ⟨h, _⟩ | ⟨h, _⟩ <;> exact Nat.lt_irrefl _ h⟩
 
-/-- Local validity condition on a raw `W`-vertex: its lower-stage neighborhood contains neither a
-`K_{m-1}` nor (when colored `some z`) a monochromatic `some z` `K_{m-2}`. -/
 def rawWGood (m : ℕ) {Z : Type} (x : RawW Z) : Prop :=
   (¬ ∃ K : Finset (RawW Z), (∀ u ∈ K, u ∈ x.adjList) ∧ (rawWGraph Z).IsNClique (m - 1) K) ∧
   (∀ z : Z, x.col = some z →
     ¬ ∃ K : Finset (RawW Z), (∀ u ∈ K, u ∈ x.adjList) ∧
       (rawWGraph Z).IsNClique (m - 2) K ∧ ∀ u ∈ K, u.col = some z)
 
-/-- Vertex type of the universal colored graph `W(m, Z)`. -/
 abbrev WVert (m : ℕ) (Z : Type) : Type := { x : RawW Z // rawWGood m x }
 
-/-- The universal colored graph `W(m, Z)`. -/
 def WGraph (m : ℕ) (Z : Type) : SimpleGraph (WVert m Z) :=
   (rawWGraph Z).induce { x : RawW Z | rawWGood m x }
 
-/-- Color `Option Z` of a vertex of `W(m, Z)`. -/
 def WCol {m : ℕ} {Z : Type} (x : WVert m Z) : Option Z := x.1.col
 
-/-- `W(m, Z)` has no `m`-clique (for `m ≥ 3`). -/
 lemma WGraph_no_clique {m : ℕ} (hm : 3 ≤ m) (Z : Type) (K : Finset (WVert m Z)) :
     ¬ (WGraph m Z).IsNClique m K := by
   classical
@@ -4665,7 +4508,6 @@ lemma WGraph_no_clique {m : ℕ} (hm : 3 ≤ m) (Z : Type) (K : Finset (WVert m 
     exact hK.1 (Finset.mem_of_mem_erase hx) (Finset.mem_of_mem_erase hy) (fun h => huv (congrArg Subtype.val h))
   exact xmax.2.1 ⟨K', hK'adj, hK'clq⟩
 
-/-- `W(m, Z)` has no monochromatic `some z` `(m - 1)`-clique (for `m ≥ 3`). -/
 lemma WGraph_no_mono_clique {m : ℕ} (hm : 3 ≤ m) (Z : Type) (z : Z)
     (K : Finset (WVert m Z)) (hK : (WGraph m Z).IsNClique (m - 1) K) :
     ¬ (∀ x ∈ K, WCol x = some z) := by
@@ -4699,9 +4541,6 @@ lemma WGraph_no_mono_clique {m : ℕ} (hm : 3 ≤ m) (Z : Type) (z : Z)
     exact hcol x (Finset.mem_of_mem_erase hx)
   exact xmax.2.2 z (hcol xmax hxmax_mem) ⟨K', hK'adj, hK'clq, hK'col⟩
 
-/-- One-point extension property of `W(m, Z)`: given any finite `S` and `A ⊆ S` with color `c`
-whose neighborhood avoids `K_{m-1}` (and monochromatic `some z` `K_{m-2}` when `c = some z`),
-there is a fresh vertex `w ∉ S` of color `c` adjacent to `S` precisely on `A`. -/
 private lemma WGraph_one_point_ext {m : ℕ} (Z : Type)
     (S A : Finset (WVert m Z)) (hAS : A ⊆ S) (c : Option Z)
     (hno1 : ¬ ∃ K : Finset (WVert m Z), K ⊆ A ∧ (WGraph m Z).IsNClique (m - 1) K)
@@ -4798,7 +4637,6 @@ private lemma WGraph_one_point_ext {m : ℕ} (Z : Type)
     · intro hxA
       exact Or.inl ⟨hlt, (hmem_adj x.1).mpr ⟨x, hxA, rfl⟩⟩
 
-/-- Default stage-0 vertex of `W(m, Z)` (when `3 ≤ m`). -/
 private def defaultWVert {m : ℕ} (hm : 3 ≤ m) (Z : Type) : WVert m Z :=
   ⟨⟨0, ([], none)⟩, by
     refine ⟨?_, ?_⟩
@@ -4810,8 +4648,6 @@ private def defaultWVert {m : ℕ} (hm : 3 ≤ m) (Z : Type) : WVert m Z :=
     · intro z hz
       simp [RawW.col] at hz⟩
 
-/-- Every countable colored graph `(H, col)` avoiding `K_m` and monochromatic `some z` `K_{m-1}`
-admits a color-preserving induced embedding into `W(m, Z)`. -/
 lemma embed_validColored_into_W {m : ℕ} (hm : 3 ≤ m) {Z V : Type} [Countable V]
     (H : SimpleGraph V) (col : V → Option Z)
     (hnoK : ∀ K : Finset V, ¬ H.IsNClique m K)
@@ -5060,13 +4896,8 @@ lemma embed_validColored_into_W {m : ℕ} (hm : 3 ≤ m) {Z V : Type} [Countable
 
 end UniversalColoredW
 
-/-! ### Section 5.2.2: Universal Graph `J`, `minEncodeGraph`, and Main Theorems -/
-
 section UniversalGraphJ
 
-/-- A list of endpoints `ds : List Z` is an available out-edge distribution for record system `S`
-if `ds.length ≤ N` and every record `(j, tup)` whose weights are dominated by multiplicities in `ds`
-belongs to `S`. -/
 def AvailDist (M : CounterMachine) {Z : Type*} [DecidableEq Z]
     (S : RecordSystem M Z) (ds : List Z) : Prop :=
   ds.length ≤ outEdgeBound M ∧
@@ -5093,8 +4924,6 @@ lemma availDist_singleton (M : CounterMachine) {Z : Type*} [DecidableEq Z]
   have := hinj (heq0.trans heq1.symm)
   simp [Fin.ext_iff] at this
 
-/-- Vertices of the graph `J(M, S)`: independent endpoint set `Z`, countably infinitely many copies
-of `K_m` for each available distribution `ds`, and the universal colored graph `W(m, Z)`. -/
 inductive JV (M : CounterMachine) {Z : Type} [DecidableEq Z] (S : RecordSystem M Z) : Type where
   | pt (z : Z)
   | clq (ds : { ds : List Z // AvailDist M S ds }) (copy : ℕ) (idx : Fin (cliqueSize M))
@@ -5115,7 +4944,6 @@ instance instCountableJV (M : CounterMachine) {Z : Type} [Countable Z] [Decidabl
     · exact congrArg JV.w hab
   exact Function.Injective.countable hf
 
-/-- Adjacency relation of `J(M, S)`. -/
 def JAdj (M : CounterMachine) {Z : Type} [DecidableEq Z] (S : RecordSystem M Z) :
     JV M S → JV M S → Prop
   | .clq d₁ n₁ i₁, .clq d₂ n₂ i₂ => d₁ = d₂ ∧ n₁ = n₂ ∧ i₁ ≠ i₂
@@ -5126,7 +4954,6 @@ def JAdj (M : CounterMachine) {Z : Type} [DecidableEq Z] (S : RecordSystem M Z) 
   | .w x, .w y => (WGraph (cliqueSize M) Z).Adj x y
   | _, _ => False
 
-/-- The graph `J(M, S)` of Section 5.2. -/
 def JGraph (M : CounterMachine) {Z : Type} [DecidableEq Z] (S : RecordSystem M Z) :
     SimpleGraph (JV M S) where
   Adj := JAdj M S
@@ -5145,7 +4972,6 @@ def JGraph (M : CounterMachine) {Z : Type} [DecidableEq Z] (S : RecordSystem M Z
     · exact h.2.2 rfl
     · exact (WGraph (cliqueSize M) Z).loopless.irrefl _ h⟩
 
-/-- The explicit `m`-clique in `J(M, S)` indexed by distribution `d` and copy number `n`. -/
 def clqSet (M : CounterMachine) {Z : Type} [DecidableEq Z] (S : RecordSystem M Z)
     (d : { ds : List Z // AvailDist M S ds }) (n : ℕ) : Finset (JV M S) :=
   Finset.univ.map ⟨JV.clq d n, fun _ _ h => (JV.clq.inj h).2.2⟩
@@ -5165,7 +4991,6 @@ private lemma JGraph_isNClique_clqSet (M : CounterMachine) {Z : Type} [Decidable
     exact ⟨rfl, rfl, fun h => huv (congrArg (JV.clq d n) h)⟩
   · simp [clqSet]
 
-/-- Characterization of `m`-cliques in `J(M, S)`: every `m`-clique is an explicit `clqSet d n`. -/
 lemma JGraph_isNClique_iff (M : CounterMachine) {Z : Type} [DecidableEq Z]
     (S : RecordSystem M Z) (C : Finset (JV M S)) :
     (JGraph M S).IsNClique (cliqueSize M) C ↔ ∃ d n, C = clqSet M S d n := by
@@ -5327,7 +5152,6 @@ private lemma list_count_ge_of_finset_idx {α : Type*} [DecidableEq α] (l : Lis
   rw [← card_filter_fin_eq_count l a]
   exact Finset.card_le_card hsub
 
-/-- Every record read from a clique of `J(M, S)` comes from a record of `S` on `Z` via `JV.pt`. -/
 private lemma JGraph_cliqueReads_imp (M : CounterMachine) {Z : Type} [DecidableEq Z]
     (S : RecordSystem M Z) {C : Finset (JV M S)} {j : Fin M.arrows.length}
     {tup : Fin (recArity M j) → JV M S} (hr : CliqueReads M (JGraph M S) C j tup) :
@@ -5419,13 +5243,12 @@ private lemma JGraph_cliqueReads_imp (M : CounterMachine) {Z : Type} [DecidableE
     exact hidx_val u
   exact ⟨ztup, hztup_eq, d.2.2 j ztup hztup_inj hcnt⟩
 
-/-- `J(M, S)` satisfies Rules 1–4 whenever `S` is a compatible record system. -/
 lemma JGraph_satisfiesRules (M : CounterMachine) {Z : Type} [DecidableEq Z]
     (S : RecordSystem M Z) (hS : Compatible M S) :
     SatisfiesRules M (JGraph M S) := by
   classical
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · -- Rule 1a
+  ·
     intro C₁ C₂ hC1 hC2 hne
     rcases (JGraph_isNClique_iff M S C₁).mp hC1 with ⟨d₁, n₁, rfl⟩
     rcases (JGraph_isNClique_iff M S C₂).mp hC2 with ⟨d₂, n₂, rfl⟩
@@ -5435,7 +5258,7 @@ lemma JGraph_satisfiesRules (M : CounterMachine) {Z : Type} [DecidableEq Z]
     rcases mem_clqSet.mp hv2 with ⟨i₂, hi2⟩
     rcases JV.clq.inj hi2 with ⟨rfl, rfl, _⟩
     exact hne rfl
-  · -- Rule 1b
+  ·
     intro C₁ C₂ hC1 hC2 hdisj x hx y hy hadj
     rcases (JGraph_isNClique_iff M S C₁).mp hC1 with ⟨d₁, n₁, rfl⟩
     rcases (JGraph_isNClique_iff M S C₂).mp hC2 with ⟨d₂, n₂, rfl⟩
@@ -5445,7 +5268,7 @@ lemma JGraph_satisfiesRules (M : CounterMachine) {Z : Type} [DecidableEq Z]
     exact Finset.disjoint_left.mp hdisj
       (mem_clqSet.mpr ⟨i₁, rfl⟩)
       (mem_clqSet.mpr ⟨i₁, rfl⟩)
-  · -- Rule 2a
+  ·
     intro C hC c hc z₁ z₂ hz1 hz2 ha1 ha2
     rcases (JGraph_isNClique_iff M S C).mp hC with ⟨d, n, rfl⟩
     rcases mem_clqSet.mp hc with ⟨i, rfl⟩
@@ -5464,7 +5287,7 @@ lemma JGraph_satisfiesRules (M : CounterMachine) {Z : Type} [DecidableEq Z]
       rcases ha1 with ⟨rfl, rfl, _⟩
       exact absurd (mem_clqSet.mpr ⟨i₁, rfl⟩) hz1
     | w x => exact absurd ha1 (by simp [JGraph, JAdj])
-  · -- Rule 2b
+  ·
     intro C hC T hTC hText
     rcases (JGraph_isNClique_iff M S C).mp hC with ⟨d, n, rfl⟩
     have hTsub : T ⊆ (Finset.univ : Finset (Fin d.1.length)).image
@@ -5487,12 +5310,12 @@ lemma JGraph_satisfiesRules (M : CounterMachine) {Z : Type} [DecidableEq Z]
       _ ≤ (Finset.univ : Finset (Fin d.1.length)).card := Finset.card_image_le
       _ = d.1.length := by simp
       _ ≤ outEdgeBound M := d.2.1
-  · -- Rule 3a
+  ·
     intro z₁ z₂ hz1 hz2 hadj
     rcases (JGraph_isEndpoint_iff M S z₁).mp hz1 with ⟨w₁, rfl⟩
     rcases (JGraph_isEndpoint_iff M S z₂).mp hz2 with ⟨w₂, rfl⟩
     exact hadj
-  · -- Rule 3b
+  ·
     intro w z₁ z₂ hz1 hz2 hw1 hw2
     rcases (JGraph_isEndpoint_iff M S z₁).mp hz1 with ⟨u₁, rfl⟩
     rcases (JGraph_isEndpoint_iff M S z₂).mp hz2 with ⟨u₂, rfl⟩
@@ -5506,7 +5329,7 @@ lemma JGraph_satisfiesRules (M : CounterMachine) {Z : Type} [DecidableEq Z]
       have hw1' : WCol x = some u₁ := hw1
       have hw2' : WCol x = some u₂ := hw2
       exact congrArg JV.pt (Option.some.inj (hw1'.symm.trans hw2'))
-  · -- Rule 4
+  ·
     rcases hS with ⟨hc1, hc2a, hc2b, hc3⟩
     refine ⟨?_, ?_, ?_, ?_⟩
     · intro j₁ j₂ tup₁ tup₂ k₁ k₂ ⟨C₁, hr1⟩ ⟨C₂, hr2⟩ heq
@@ -5551,7 +5374,6 @@ lemma JGraph_satisfiesRules (M : CounterMachine) {Z : Type} [DecidableEq Z]
         rcases JV.pt.inj hy with rfl
         exact (hc3 r).2.2 x' y₁' hz' hs'
 
-/-- `J(M, S)` avoids `encodeMachine M` whenever `S` is compatible with `M`. -/
 lemma JGraph_avoidsFin (M : CounterMachine) {Z : Type} [DecidableEq Z]
     (S : RecordSystem M Z) (hS : Compatible M S) :
     AvoidsFin (encodeMachine M) (JGraph M S) :=
@@ -5584,8 +5406,6 @@ private lemma count_map_toList_eq_card_filter {α β : Type*} [DecidableEq β]
   ext a
   simp
 
-/-- Any countable graph `G` avoiding `encodeMachine M` embeds as an induced subgraph into `J(M, U)`
-whenever `U` embeds `readRecordSystem M G`. -/
 lemma embed_into_JGraph (M : CounterMachine) {Z V : Type} [Countable V] [DecidableEq Z]
     (U : RecordSystem M Z) (G : SimpleGraph V) (hR : SatisfiesRules M G)
     (eV : RecordEmb M (readRecordSystem M G) U) :
@@ -5594,7 +5414,6 @@ lemma embed_into_JGraph (M : CounterMachine) {Z V : Type} [Countable V] [Decidab
   have hm : 3 ≤ cliqueSize M := by have := cliqueSize_ge M; omega
   have : Countable (Finset V) := countable_finset_of_countable
   obtain ⟨copyOf, hcopy_inj⟩ := Countable.exists_injective_nat (Finset V)
-  -- For each `m`-clique `C`, extract its available distribution `ds C` and vertex ordering `fC C`.
   have hClqData : ∀ C : Finset V, G.IsNClique (cliqueSize M) C →
       ∃ (d : { ds : List Z // AvailDist M U ds }) (fC : Fin (cliqueSize M) ≃ C),
         ∀ (i : Fin (cliqueSize M)) (z : V), z ∉ C →
@@ -5689,7 +5508,6 @@ lemma embed_into_JGraph (M : CounterMachine) {Z V : Type} [Countable V] [Decidab
       have hzeq : zOf (fC i).1 = z := eV.toEmbedding.injective hget_eq
       rw [← hzeq]
       exact (hzOf_spec (fC i).1 hmemS).2
-  -- Partition `V` into endpoints, clique vertices, and `Rest`.
   let RestPred : V → Prop := fun v =>
     ¬ IsEndpoint M G v ∧ ¬ ∃ C : Finset V, G.IsNClique (cliqueSize M) C ∧ v ∈ C
   let Rest : Type := { v : V // RestPred v }
@@ -5754,7 +5572,6 @@ lemma embed_into_JGraph (M : CounterMachine) {Z V : Type} [Countable V] [Decidab
       exact isEndpoint_not_mem_clique hR hC hz_spec.1 (Finset.mem_insert_self _ _)
     · simp [hex0] at hx0_col
   obtain ⟨fW, hfW_col⟩ := embed_validColored_into_W hm GRest colRest hnoK_Rest hnoM_Rest
-  -- Extract canonical clique data for every `m`-clique via choice.
   let dOf : ∀ C : Finset V, G.IsNClique (cliqueSize M) C → { ds : List Z // AvailDist M U ds } :=
     fun C hC => Classical.choose (hClqData C hC)
   let fOf : ∀ C : Finset V, (hC : G.IsNClique (cliqueSize M) C) → Fin (cliqueSize M) ≃ C :=
@@ -5762,7 +5579,6 @@ lemma embed_into_JGraph (M : CounterMachine) {Z V : Type} [Countable V] [Decidab
   have hfOf_spec : ∀ C (hC : G.IsNClique (cliqueSize M) C) (i : Fin (cliqueSize M)) (z : V), z ∉ C →
       (G.Adj (fOf C hC i).1 z ↔ ∃ h : i.1 < (dOf C hC).1.length, (dOf C hC).1[i.1]'h = eV z) :=
     fun C hC => Classical.choose_spec (Classical.choose_spec (hClqData C hC))
-  -- Define the embedding `φ : V → JV M U`.
   let φ : V → JV M U := fun v =>
     if h1 : IsEndpoint M G v then JV.pt (eV v)
     else if h2 : ∃ C : Finset V, G.IsNClique (cliqueSize M) C ∧ v ∈ C then
@@ -5891,8 +5707,6 @@ lemma embed_into_JGraph (M : CounterMachine) {Z V : Type} [Countable V] [Decidab
             exact fW.map_rel_iff
   exact ⟨⟨⟨φ, hφ_inj⟩, fun {u v} => hφ_adj u v⟩⟩
 
-/-- **Section 5.2 (Main Theorem, Positive Direction)**: If `InfRun M` is countable, then the finite
-connected forbidden set `encodeMachine M` admits a countable strong universal graph. -/
 theorem hasStrongUniversal_encodeMachine (M : CounterMachine)
     (hCnt : Countable (InfRun M)) :
     HasStrongUniversal (encodeMachine M) := by
@@ -5904,10 +5718,6 @@ theorem hasStrongUniversal_encodeMachine (M : CounterMachine)
   obtain ⟨eV⟩ := hUuniv V (readRecordSystem M G) (compatible_readRecordSystem M hR)
   exact embed_into_JGraph M U G hR eV
 
-/-! #### Minimal Encoding Graph `minEncodeGraph` and Obstruction -/
-
-/-- Out-edge distribution list for a single record `(j, tup)`: repeats `tup k` exactly `weight M j k`
-times for each field `k`. -/
 def recDist (M : CounterMachine) {Z : Type} (j : Fin M.arrows.length)
     (tup : Fin (recArity M j) → Z) : List Z :=
   (List.finRange (recArity M j)).flatMap fun k => List.replicate (weight M j k) (tup k)
@@ -6058,14 +5868,10 @@ lemma availDist_recDist (M : CounterMachine) {Z : Type} [DecidableEq Z]
   have htup : tup' = tup := funext (fun k => by simpa using hall k)
   rwa [htup]
 
-/-- Vertex set of `minEncodeGraph M S`: the independent set `Z` together with one `K_m` clique per
-record in `S`. -/
 abbrev MinV (M : CounterMachine) {Z : Type} (S : RecordSystem M Z) : Type :=
   Z ⊕ ({ p : Σ j : Fin M.arrows.length, Fin (recArity M j) → Z // S.hasRec p.1 p.2 } ×
     Fin (cliqueSize M))
 
-/-- Adjacency of `minEncodeGraph M S`: each record clique is a `K_m` whose first `N` vertices
-connect to the record's fields with multiplicities `weight M j k`. -/
 def minEncodeAdj (M : CounterMachine) {Z : Type} (S : RecordSystem M Z) :
     MinV M S → MinV M S → Prop
   | .inr (p₁, i₁), .inr (p₂, i₂) => p₁ = p₂ ∧ i₁ ≠ i₂
@@ -6073,7 +5879,6 @@ def minEncodeAdj (M : CounterMachine) {Z : Type} (S : RecordSystem M Z) :
   | .inl z, .inr (p, i) => ∃ h : i.1 < (recDist M p.1.1 p.1.2).length, (recDist M p.1.1 p.1.2)[i.1]'h = z
   | .inl _, .inl _ => False
 
-/-- Minimal encoding graph for a record system `S`: `Z` plus one `K_m` clique per record of `S`. -/
 def minEncodeGraph (M : CounterMachine) {Z : Type} (S : RecordSystem M Z) :
     SimpleGraph (MinV M S) where
   Adj := minEncodeAdj M S
@@ -6088,7 +5893,6 @@ def minEncodeGraph (M : CounterMachine) {Z : Type} (S : RecordSystem M Z) :
     cases u <;> simp only [minEncodeAdj] at h
     exact h.2 rfl⟩
 
-/-- `minEncodeGraph M S` embeds as an induced subgraph into `JGraph M S`. -/
 private def minEncodeGraph_embed_JGraph (M : CounterMachine) {Z : Type} [DecidableEq Z]
     (S : RecordSystem M Z) : minEncodeGraph M S ↪g JGraph M S where
   toFun
@@ -6163,14 +5967,12 @@ private def minEncodeGraph_embed_JGraph (M : CounterMachine) {Z : Type} [Decidab
           cases hp
           exact ⟨rfl, rfl, hi⟩
 
-/-- `minEncodeGraph M S` avoids `encodeMachine M` whenever `S` is compatible with `M`. -/
 lemma minEncodeGraph_avoidsFin (M : CounterMachine) {Z : Type} (S : RecordSystem M Z)
     (hS : Compatible M S) :
     AvoidsFin (encodeMachine M) (minEncodeGraph M S) := by
   classical
   exact avoidsFin_of_embedding (minEncodeGraph_embed_JGraph M S) (JGraph_avoidsFin M S hS)
 
-/-- Every record of `S` is read back in `readRecordSystem M (minEncodeGraph M S)` via `Sum.inl`. -/
 def minEncodeGraph_recordEmb (M : CounterMachine) {Z : Type} (S : RecordSystem M Z) :
     RecordEmb M S (readRecordSystem M (minEncodeGraph M S)) where
   toEmbedding := ⟨Sum.inl, Sum.inl_injective⟩
@@ -6242,9 +6044,6 @@ def minEncodeGraph_recordEmb (M : CounterMachine) {Z : Type} (S : RecordSystem M
     exact ⟨C, cliqueReads_of_card h2a hC j (Sum.inl ∘ tup)
       (Sum.inl_injective.comp (S.inj j tup hrec)) hout hcard⟩
 
-/-- **Section 5.2 (Main Theorem, Negative Direction)**: If `M` admits `2^{ℵ₀}` infinite runs with
-pairwise distinct arrow streams, then `encodeMachine M` does not even admit a countable weak
-universal graph. -/
 theorem not_hasWeakUniversal_encodeMachine (M : CounterMachine)
     (runs : (ℕ → Bool) → InfRun M)
     (hinj : Function.Injective (fun β => (runs β).arr)) :

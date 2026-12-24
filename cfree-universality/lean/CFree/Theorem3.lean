@@ -1,28 +1,14 @@
-import CFree.Defs
-import CFree.TreeLemmas
-import CFree.Theorem1.Stability
-import Mathlib.Data.Nat.Pairing
-import Mathlib.SetTheory.Ordinal.Arithmetic
-import Mathlib.SetTheory.Ordinal.Rank
-import Mathlib.SetTheory.Cardinal.Ordinal
+module
 
-/-!
-# Section 6: Theorem 3 (Finite Lists Allowing Infinite Forbidden Graphs)
+public import CFree.Defs
+public import CFree.TreeLemmas
+public import CFree.Theorem1.Stability
+public import Mathlib.Data.Nat.Pairing
+public import Mathlib.SetTheory.Ordinal.Arithmetic
+public import Mathlib.SetTheory.Ordinal.Rank
+public import Mathlib.SetTheory.Cardinal.Ordinal
 
-This module formalizes Section 6 of `PROOF.md`:
-1. Elimination of uncountable forbidden graphs (`avoidsGen_discard_uncountable`,
-   `hasStrongUniversalGen_discard_uncountable`, `hasInfStrongUniversalGen_discard_uncountable`).
-2. Decomposition of any finite list of countable forbidden graphs into `(C_f, C_inf)` via
-   `finInfToGen`.
-3. Prefix subgraphs `prefixGraph`, countable ordinals `IsCountableOrd`, and well-founded rank
-   on countable leveled trees (`WellFounded.rank`).
-4. Finite `α`-labeled graphs `LabeledFinGraph`, restrictions, renamings, labeled strong
-   embeddings `LabeledEmb`, global `α`-labelings `GlobalLabeling`, and the failure tree
-   `FailureTree`.
-5. Section 6.2: equivalence between well-foundedness of all failure trees `FailureTree ... β`
-   (for nonzero countable `β`) and liftability of all `(C_f, C_inf)`-free graphs on `ℕ` to `𝒜`.
-6. Section 6.3: **Theorem 3** (`theorem3_infinite_forbidden` and `theorem3_general`).
--/
+@[expose] public section
 
 universe u v
 
@@ -30,11 +16,8 @@ namespace CFree
 
 open SimpleGraph
 
-/-! ### 1. Eliminating Uncountable Forbidden Graphs -/
-
 section UncountableElimination
 
-/-- Keep only the countable forbidden graphs in a finite list `C`. -/
 noncomputable def keepCountable (C : List (Σ W : Type u, SimpleGraph W)) :
     List (Σ W : Type u, SimpleGraph W) := by
   classical
@@ -47,8 +30,6 @@ lemma mem_keepCountable {C : List (Σ W : Type u, SimpleGraph W)}
   unfold keepCountable
   simp [List.mem_filter]
 
-/-- Uncountable forbidden graphs cannot embed into any countable graph, so removing them does
-not change `AvoidsGen` on countable graphs. -/
 theorem avoidsGen_discard_uncountable {V : Type v} [Countable V]
     (C : List (Σ W : Type u, SimpleGraph W)) (G : SimpleGraph V) :
     AvoidsGen C G ↔ AvoidsGen (keepCountable C) G := by
@@ -91,12 +72,8 @@ theorem hasInfStrongUniversalGen_discard_uncountable
 
 end UncountableElimination
 
-/-! ### 2. Decomposition into Finite and Countably Infinite Forbidden Graphs -/
-
 section Decomposition
 
-/-- Combine finite concrete forbidden graphs `C_f` and countably infinite forbidden graphs `C_inf`
-(on vertex set `ℕ`) into a single `List (Σ W : Type, SimpleGraph W)`. -/
 def finInfToGen (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ)) :
     List (Σ W : Type, SimpleGraph W) :=
   C_f.map (fun F => ⟨Fin F.n, F.toSimpleGraph⟩) ++ C_inf.map (fun F => ⟨ℕ, F⟩)
@@ -133,10 +110,6 @@ lemma free_iff_of_iso {V₁ : Type u} {V₂ : Type v} {W : Type*}
   · intro h ⟨c⟩
     exact h ⟨c.comp iso.symm.toEmbedding.toCopy⟩
 
-/-- Every finite list `C` of arbitrary forbidden graphs (after discarding uncountable entries)
-has the exact same `AvoidsGen` class on all countable graphs as `finInfToGen C_f C_inf` for some
-`C_f : List FinGraph` and `C_inf : List (SimpleGraph ℕ)`. Moreover `C_inf ≠ []` iff `C` contains at
-least one countably infinite graph. -/
 theorem exists_finInf_decomposition (C : List (Σ W : Type u, SimpleGraph W)) :
     ∃ (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ)),
       (∀ (V : Type v) [Countable V] (G : SimpleGraph V),
@@ -250,33 +223,26 @@ lemma hasInfStrongUniversalGen_congr {C₁ : List (Σ W : Type u, SimpleGraph W)
 
 end Decomposition
 
-/-! ### 3. Prefix Subgraphs and Countable Ordinals -/
-
 section PrefixAndOrdinals
 
-/-- The induced subgraph of `F : SimpleGraph ℕ` on the first `j` vertices `{0, ..., j - 1}`. -/
 def prefixGraph (F : SimpleGraph ℕ) (j : ℕ) : SimpleGraph (Fin j) :=
   F.comap Fin.val
 
-/-- Canonical strong embedding `prefixGraph F j₁ ↪g prefixGraph F j₂` for `j₁ ≤ j₂`. -/
 def prefixEmb (F : SimpleGraph ℕ) {j₁ j₂ : ℕ} (h : j₁ ≤ j₂) :
     prefixGraph F j₁ ↪g prefixGraph F j₂ where
   toFun := Fin.castLE h
   inj' _ _ heq := Fin.castLE_injective h heq
   map_rel_iff' := Iff.rfl
 
-/-- One-step prefix embedding `prefixGraph F j ↪g prefixGraph F (j + 1)`. -/
 def prefixStepEmb (F : SimpleGraph ℕ) (j : ℕ) :
     prefixGraph F j ↪g prefixGraph F (j + 1) :=
   prefixEmb F (Nat.le_succ j)
 
-/-- Canonical strong embedding `prefixGraph F j ↪g F`. -/
 def prefixToFull (F : SimpleGraph ℕ) (j : ℕ) : prefixGraph F j ↪g F where
   toFun := Fin.val
   inj' := Fin.val_injective
   map_rel_iff' := Iff.rfl
 
-/-- Predicate that an ordinal `α : Ordinal.{0}` is countable (`card ≤ ℵ₀`). -/
 def IsCountableOrd (α : Ordinal.{0}) : Prop :=
   α.card ≤ Cardinal.aleph0
 
@@ -329,7 +295,6 @@ lemma exists_strict_upper_bound_countable {ι : Type} [Countable ι]
   · exact lt_of_le_of_lt zero_le (Order.lt_succ _)
   · exact lt_of_le_of_lt (Ordinal.le_iSup f i) (Order.lt_succ _)
 
-/-- Key ordinal inequality from Section 6.3: if `ξ < η`, then `ω * ξ + n < ω * η` for any `n : ℕ`. -/
 lemma omega0_mul_add_nat_lt {ξ η : Ordinal.{0}} (h : ξ < η) (n : ℕ) :
     Ordinal.omega0 * ξ + (n : Ordinal.{0}) < Ordinal.omega0 * η := by
   have h1 : ξ + 1 ≤ η := Order.add_one_le_iff.mpr h
@@ -341,7 +306,6 @@ lemma omega0_mul_add_nat_lt {ξ η : Ordinal.{0}} (h : ξ < η) (n : ℕ) :
     mul_le_mul_right h1 Ordinal.omega0
   exact lt_of_lt_of_le (h3 ▸ h2) h4
 
-/-- Injectivity of the natural-number offset in `ω * ξ + n`. -/
 lemma omega0_mul_add_nat_eq_right {ξ η : Ordinal.{0}} {m n : ℕ}
     (heq : Ordinal.omega0 * ξ + (m : Ordinal.{0}) = Ordinal.omega0 * η + (n : Ordinal.{0})) :
     m = n := by
@@ -363,17 +327,11 @@ lemma omega0_mul_add_nat_eq_right {ξ η : Ordinal.{0}} {m n : ℕ}
 
 end PrefixAndOrdinals
 
-/-! ### 4. Countable Well-Founded Tree Ranks (Section 6.2) -/
-
 section TreeRank
 
-/-- One-step child-to-parent relation on `T.AnyNode`: `StepRel T y x` holds iff `x` is the
-immediate parent of `y`. -/
 def StepRel (T : LeveledTree) (y x : T.AnyNode) : Prop :=
   ∃ (d : ℕ) (y' : T.Node (d + 1)), y = ⟨d + 1, y'⟩ ∧ x = ⟨d, T.parent y'⟩
 
-/-- A leveled tree has no infinite branches iff its child-to-parent relation `StepRel` is
-well-founded. -/
 theorem wellFounded_stepRel_iff_isEmpty_branch (T : LeveledTree) :
     WellFounded (StepRel T) ↔ IsEmpty T.Branch := by
   rw [wellFounded_iff_isEmpty_descending_chain]
@@ -449,13 +407,10 @@ theorem wellFounded_stepRel_iff_isEmpty_branch (T : LeveledTree) :
             (seq (d - d₀)).2 = T.parent y' := eq_of_heq ((cast_heq _ _).trans hseq_d_heq)
         rw [hc1, hc0]
 
-/-- Well-founded rank of a node in a leveled tree with no infinite branches. -/
 noncomputable def treeRank (T : LeveledTree) (hEmpty : IsEmpty T.Branch) (x : T.AnyNode) :
     Ordinal.{0} :=
   @WellFounded.rank T.AnyNode (StepRel T) ((wellFounded_stepRel_iff_isEmpty_branch T).mpr hEmpty) x
 
-/-- On a leveled tree with countable levels and no infinite branches, `treeRank` takes countable
-ordinal values (`card ≤ ℵ₀`). -/
 theorem treeRank_countable (T : LeveledTree) [∀ d, Countable (T.Node d)]
     (hEmpty : IsEmpty T.Branch) (x : T.AnyNode) :
     IsCountableOrd (treeRank T hEmpty x) := by
@@ -468,14 +423,12 @@ theorem treeRank_countable (T : LeveledTree) [∀ d, Countable (T.Node d)]
     Order.succ (treeRank T hEmpty b.1)) (fun b => ?_)
   exact isCountableOrd_succ (ih b.1 b.2)
 
-/-- `treeRank` strictly decreases from parent to child. -/
 theorem treeRank_lt_parent (T : LeveledTree) (hEmpty : IsEmpty T.Branch)
     {d : ℕ} (y : T.Node (d + 1)) :
     treeRank T hEmpty ⟨d + 1, y⟩ < treeRank T hEmpty ⟨d, T.parent y⟩ := by
   have hwf : WellFounded (StepRel T) := (wellFounded_stepRel_iff_isEmpty_branch T).mpr hEmpty
   exact @WellFounded.rank_lt_of_rel T.AnyNode _ _ (StepRel T) hwf ⟨d, y, rfl, rfl⟩
 
-/-- `treeRank` strictly decreases along any strict descendant relation `T.StrictDesc`. -/
 theorem treeRank_lt_of_strictDesc (T : LeveledTree) (hEmpty : IsEmpty T.Branch)
     {x y : T.AnyNode} (h : T.StrictDesc x y) :
     treeRank T hEmpty y < treeRank T hEmpty x := by
@@ -496,7 +449,6 @@ theorem treeRank_lt_of_strictDesc (T : LeveledTree) (hEmpty : IsEmpty T.Branch)
       rw [T.restrict_parent hle'] at hres
       exact lt_trans (treeRank_lt_parent T hEmpty y) (ih (T.parent y) hlt' hle' hres)
 
-/-- Conversely, a strictly decreasing ordinal-valued function on nodes excludes infinite branches. -/
 theorem isEmpty_branch_of_decreasing_ord (T : LeveledTree) (f : T.AnyNode → Ordinal.{0})
     (hdec : ∀ (d : ℕ) (y : T.Node (d + 1)), f ⟨d + 1, y⟩ < f ⟨d, T.parent y⟩) :
     IsEmpty T.Branch := by
@@ -509,31 +461,25 @@ theorem isEmpty_branch_of_decreasing_ord (T : LeveledTree) (f : T.AnyNode → Or
 
 end TreeRank
 
-/-! ### 5. Finite `α`-Labeled Graphs and Global Labelings (Section 6.1) -/
-
 section LabeledGraphs
 
-/-- Casting a `Copy` along an equality of `FinGraph`s preserves `.val` of every image vertex. -/
 lemma FinGraph.cast_copy_apply {W : Type*} {F : SimpleGraph W}
     {G₁ G₂ : FinGraph} (hG : G₁ = G₂) (u : F.Copy G₁.toSimpleGraph) (x : W) :
     ((hG ▸ u : F.Copy G₂.toSimpleGraph) x).1 = (u x).1 := by
   cases hG; rfl
 
-/-- Restrict a `FinGraph` along any injection `f : Fin m ↪ Fin G.n`. -/
 def FinGraph.restrict (G : FinGraph) {m : ℕ} (f : Fin m ↪ Fin G.n) : FinGraph where
   n := m
   adj i j := G.adj (f i) (f j)
   symm i j := G.symm (f i) (f j)
   loopless i := G.loopless (f i)
 
-/-- Canonical strong embedding `(G.restrict f).toSimpleGraph ↪g G.toSimpleGraph`. -/
 def FinGraph.restrictEmb (G : FinGraph) {m : ℕ} (f : Fin m ↪ Fin G.n) :
     (G.restrict f).toSimpleGraph ↪g G.toSimpleGraph where
   toFun := f
   inj' := f.injective
   map_rel_iff' := Iff.rfl
 
-/-- Initial-segment restriction of a `FinGraph` to its first `j ≤ G.n` vertices. -/
 def FinGraph.prefixRestrict (G : FinGraph) {j : ℕ} (h : j ≤ G.n) : FinGraph :=
   G.restrict (Fin.castLEEmb h)
 
@@ -558,7 +504,6 @@ lemma FinGraph.prefixRestrict_eq_of_eq (G : FinGraph) {j : ℕ} (h : j ≤ G.n) 
   subst heq
   exact G.prefixRestrict_self
 
-/-- Induced `FinGraph` on `Fin n` pulled back from `G : SimpleGraph V` along `e : Fin n ↪ V`. -/
 noncomputable def restrictGraph {V : Type*} (G : SimpleGraph V) {n : ℕ} (e : Fin n ↪ V) :
     FinGraph := by
   classical
@@ -574,7 +519,6 @@ lemma restrictGraph_toSimpleGraph {V : Type*} (G : SimpleGraph V) {n : ℕ} (e :
   unfold restrictGraph
   exact FinGraph.toSimpleGraph_ofSimpleGraph (G.comap e)
 
-/-- Canonical strong embedding `(restrictGraph G e).toSimpleGraph ↪g G`. -/
 noncomputable def restrictGraphEmb {V : Type*} (G : SimpleGraph V) {n : ℕ} (e : Fin n ↪ V) :
     (restrictGraph G e).toSimpleGraph ↪g G where
   toFun := e
@@ -636,9 +580,6 @@ lemma restrictGraph_of_embedding {V : Type*} {G : SimpleGraph V} {H : FinGraph}
   rw [restrictGraph_toSimpleGraph]
   exact φ.map_adj_iff
 
-/-- A finite `α`-labeled graph (Section 6.1): a concrete `C_f`-free `FinGraph` together with
-strictly decreasing `< α` ordinal labels (represented in `α.ToType : Type 0`) on all finite
-prefix copies of every `F ∈ C_inf`. -/
 structure LabeledFinGraph (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ))
     (α : Ordinal.{0}) where
   graph : FinGraph
@@ -669,7 +610,6 @@ lemma ext {A B : LabeledFinGraph C_f C_inf α}
   subst hfun
   rfl
 
-/-- Cast-free extensionality for `LabeledFinGraph`: compare labels on copies with matching `.val`. -/
 lemma ext_val {A B : LabeledFinGraph C_f C_inf α}
     (hg : A.graph = B.graph)
     (hl : ∀ (i : Fin C_inf.length) (j : ℕ)
@@ -681,7 +621,6 @@ lemma ext_val {A B : LabeledFinGraph C_f C_inf α}
   intro i j u
   exact hl i j u (hg ▸ u) (fun k => (FinGraph.cast_copy_apply hg u k).symm)
 
-/-- Cast-free congruence for labels across equal `LabeledFinGraph`s. -/
 lemma label_congr {A B : LabeledFinGraph C_f C_inf α} (hAB : A = B)
     (i : Fin C_inf.length) (j : ℕ)
     (u : (prefixGraph C_inf[i] j).Copy A.graph.toSimpleGraph)
@@ -692,7 +631,6 @@ lemma label_congr {A B : LabeledFinGraph C_f C_inf α} (hAB : A = B)
   congr 1
   exact SimpleGraph.Copy.ext fun k => Fin.ext (huv k)
 
-/-- Restriction (and renaming) of a `LabeledFinGraph` along an injection `f : Fin m ↪ Fin A.graph.n`. -/
 def restrict (A : LabeledFinGraph C_f C_inf α) {m : ℕ} (f : Fin m ↪ Fin A.graph.n) :
     LabeledFinGraph C_f C_inf α where
   graph := A.graph.restrict f
@@ -700,12 +638,10 @@ def restrict (A : LabeledFinGraph C_f C_inf α) {m : ℕ} (f : Fin m ↪ Fin A.g
   label i j u := A.label i j ((A.graph.restrictEmb f).toCopy.comp u)
   dec i j v := A.dec i j ((A.graph.restrictEmb f).toCopy.comp v)
 
-/-- Initial-segment restriction of `A` to its first `j ≤ A.graph.n` vertices. -/
 def prefixRestrict (A : LabeledFinGraph C_f C_inf α) {j : ℕ} (h : j ≤ A.graph.n) :
     LabeledFinGraph C_f C_inf α :=
   A.restrict (Fin.castLEEmb h)
 
-/-- Renaming the vertices of `A` along a permutation `e : Fin A.graph.n ≃ Fin A.graph.n`. -/
 def rename (A : LabeledFinGraph C_f C_inf α) (e : Fin A.graph.n ≃ Fin A.graph.n) :
     LabeledFinGraph C_f C_inf α :=
   A.restrict e.toEmbedding
@@ -758,7 +694,6 @@ lemma restrict_congr {A B : LabeledFinGraph C_f C_inf α} (hAB : A = B)
 
 end LabeledFinGraph
 
-/-- A label-preserving strong embedding between finite `α`-labeled graphs. -/
 structure LabeledEmb {C_f : List FinGraph} {C_inf : List (SimpleGraph ℕ)} {α : Ordinal.{0}}
     (A B : LabeledFinGraph C_f C_inf α) where
   emb : A.graph.toSimpleGraph ↪g B.graph.toSimpleGraph
@@ -782,13 +717,11 @@ def comp {A B C : LabeledFinGraph C_f C_inf α} (g : LabeledEmb B C) (f : Labele
       SimpleGraph.Copy.ext fun _ => rfl
     rw [hcomp, g.map_label, f.map_label]
 
-/-- Canonical labeled strong embedding `A.restrict f → A`. -/
 def ofRestrict (A : LabeledFinGraph C_f C_inf α) {m : ℕ} (f : Fin m ↪ Fin A.graph.n) :
     LabeledEmb (A.restrict f) A where
   emb := A.graph.restrictEmb f
   map_label _ _ _ := rfl
 
-/-- Restricting `B` along a labeled strong embedding `f : LabeledEmb A B` recovers `A`. -/
 lemma restrict_eq_of_labeledEmb {A B : LabeledFinGraph C_f C_inf α} (f : LabeledEmb A B) :
     B.restrict f.emb.toEmbedding = A := by
   have hg : (B.restrict f.emb.toEmbedding).graph = A.graph := by
@@ -803,7 +736,6 @@ lemma restrict_eq_of_labeledEmb {A B : LabeledFinGraph C_f C_inf α} (f : Labele
   change B.label i j ((B.graph.restrictEmb f.emb.toEmbedding).toCopy.comp u) = A.label i j v
   rw [hu, f.map_label]
 
-/-- Construct a `LabeledEmb A B` from an injection `f` whose restriction of `B` equals `A`. -/
 def ofRestrictEq {A B : LabeledFinGraph C_f C_inf α} {f : Fin A.graph.n ↪ Fin B.graph.n}
     (h : B.restrict f = A) : LabeledEmb A B where
   emb :=
@@ -835,8 +767,6 @@ lemma ofRestrictEq_emb_apply {A B : LabeledFinGraph C_f C_inf α}
 
 end LabeledEmb
 
-/-- Closure of `𝒜` under both renaming and taking induced subgraphs (equivalently, under
-pullback along all injections `Fin m ↪ Fin A.graph.n`). -/
 def ClosedUnderRestrict {C_f : List FinGraph} {C_inf : List (SimpleGraph ℕ)} {α : Ordinal.{0}}
     (𝒜 : Set (LabeledFinGraph C_f C_inf α)) : Prop :=
   ∀ A ∈ 𝒜, ∀ {m : ℕ} (f : Fin m ↪ Fin A.graph.n), A.restrict f ∈ 𝒜
@@ -860,8 +790,6 @@ lemma ClosedUnderRestrict.of_labeledEmb {C_f : List FinGraph} {C_inf : List (Sim
   rw [← LabeledEmb.restrict_eq_of_labeledEmb f]
   exact h B hB f.emb.toEmbedding
 
-/-- For any fixed `H : FinGraph` and `C_inf`, there are only finitely many prefix copies of graphs
-in `C_inf` into `H`. -/
 lemma finite_prefixCopies (C_inf : List (SimpleGraph ℕ)) (H : FinGraph) :
     Finite (Σ (i : Fin C_inf.length) (j : ℕ), (prefixGraph C_inf[i] j).Copy H.toSimpleGraph) := by
   let enc : (Σ (i : Fin C_inf.length) (j : ℕ), (prefixGraph C_inf[i] j).Copy H.toSimpleGraph) →
@@ -889,7 +817,6 @@ lemma finite_prefixCopies (C_inf : List (SimpleGraph ℕ)) (H : FinGraph) :
     rfl
   exact Finite.of_injective enc hinj
 
-/-- When `α` is a countable ordinal, the type of all finite `α`-labeled graphs is countable. -/
 lemma countable_labeledFinGraph (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ))
     {α : Ordinal.{0}} (hα : IsCountableOrd α) :
     Countable (LabeledFinGraph C_f C_inf α) := by
@@ -916,7 +843,6 @@ lemma countable_labeledFinGraph (C_f : List FinGraph) (C_inf : List (SimpleGraph
     exact congrFun hf ⟨i, j, u⟩
   exact Function.Injective.countable hinj
 
-/-- A global `α`-labeling on a graph `G : SimpleGraph V`. -/
 structure GlobalLabeling (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ))
     (α : Ordinal.{0}) {V : Type*} (G : SimpleGraph V) where
   avoids : AvoidsFin C_f G
@@ -928,7 +854,6 @@ namespace GlobalLabeling
 
 variable {C_f : List FinGraph} {C_inf : List (SimpleGraph ℕ)} {α : Ordinal.{0}}
 
-/-- Any graph admitting a `GlobalLabeling` avoids both `C_f` and `C_inf`. -/
 theorem avoidsGen {V : Type*} {G : SimpleGraph V} (L : GlobalLabeling C_f C_inf α G) :
     AvoidsGen (finInfToGen C_f C_inf) G := by
   rw [avoidsGen_finInfToGen_iff]
@@ -946,7 +871,6 @@ theorem avoidsGen {V : Type*} {G : SimpleGraph V} (L : GlobalLabeling C_f C_inf 
   rw [← hstep]
   exact L.dec i j (copy'.comp (prefixToFull C_inf[i] (j + 1)).toCopy)
 
-/-- Restrict a `GlobalLabeling` on `G` along an injection `e : Fin n ↪ V` to a `LabeledFinGraph`. -/
 noncomputable def restrict {V : Type*} {G : SimpleGraph V} (L : GlobalLabeling C_f C_inf α G)
     {n : ℕ} (e : Fin n ↪ V) : LabeledFinGraph C_f C_inf α where
   graph := restrictGraph G e
@@ -954,12 +878,10 @@ noncomputable def restrict {V : Type*} {G : SimpleGraph V} (L : GlobalLabeling C
   label i j u := L.label i j ((restrictGraphEmb G e).toCopy.comp u)
   dec i j v := L.dec i j ((restrictGraphEmb G e).toCopy.comp v)
 
-/-- Initial-segment restriction of a `GlobalLabeling` on `ℕ` to `Fin n`. -/
 noncomputable def prefixRestrict {G : SimpleGraph ℕ} (L : GlobalLabeling C_f C_inf α G) (n : ℕ) :
     LabeledFinGraph C_f C_inf α :=
   L.restrict (⟨Fin.val, Fin.val_injective⟩ : Fin n ↪ ℕ)
 
-/-- Pull back a `GlobalLabeling` along a strong graph embedding `φ : G ↪g H`. -/
 def comap {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
     (L : GlobalLabeling C_f C_inf α H) (φ : G ↪g H) : GlobalLabeling C_f C_inf α G where
   avoids := avoidsFin_of_embedding φ L.avoids
@@ -1002,7 +924,6 @@ lemma comap_restrict {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
   congr 1
   exact SimpleGraph.Copy.ext fun k => congrArg φ (congrArg e (Fin.ext (huv k)))
 
-/-- Lift a `LabeledFinGraph` `A` directly to a `GlobalLabeling` on `A.graph.toSimpleGraph`. -/
 def ofLabeledFinGraph (A : LabeledFinGraph C_f C_inf α) :
     GlobalLabeling C_f C_inf α A.graph.toSimpleGraph where
   avoids := A.avoids
@@ -1020,8 +941,6 @@ lemma ofLabeledFinGraph_restrict (A : LabeledFinGraph C_f C_inf α)
 
 end GlobalLabeling
 
-/-- The prefix copy tree for `F : SimpleGraph ℕ` into `G : SimpleGraph V`:
-level `j` consists of copies `(prefixGraph F j).Copy G`, and `parent` restricts from `j + 1` to `j`. -/
 def PrefixCopyTree (F : SimpleGraph ℕ) {V : Type} (G : SimpleGraph V) : LeveledTree where
   Node j := (prefixGraph F j).Copy G
   parent v := v.comp (prefixStepEmb F _).toCopy
@@ -1033,7 +952,6 @@ lemma countable_prefixCopyTree_node (F : SimpleGraph ℕ) {V : Type} [Countable 
     SimpleGraph.Copy.ext fun k => congrFun h k
   exact Function.Injective.countable hinj
 
-/-- `F.Free G` iff `PrefixCopyTree F G` has no infinite branch. -/
 theorem free_iff_isEmpty_prefixCopyTree_branch (F : SimpleGraph ℕ) {V : Type} (G : SimpleGraph V) :
     F.Free G ↔ IsEmpty (PrefixCopyTree F G).Branch := by
   constructor
@@ -1076,8 +994,6 @@ theorem free_iff_isEmpty_prefixCopyTree_branch (F : SimpleGraph ℕ) {V : Type} 
     refine hEmpty.false ⟨fun j => copy.comp (prefixToFull F j).toCopy, fun j => ?_⟩
     exact SimpleGraph.Copy.ext fun _ => rfl
 
-/-- Every countable `(C_f, C_inf)`-free graph admits a global `α`-labeling for some nonzero
-countable ordinal `α`. -/
 theorem exists_globalLabeling_of_avoidsGen (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ))
     {V : Type} [Countable V] (G : SimpleGraph V) (hG : AvoidsGen (finInfToGen C_f C_inf) G) :
     ∃ (α : Ordinal.{0}), 0 < α ∧ IsCountableOrd α ∧ Nonempty (GlobalLabeling C_f C_inf α G) := by
@@ -1103,13 +1019,10 @@ theorem exists_globalLabeling_of_avoidsGen (C_f : List FinGraph) (C_inf : List (
 
 end LabeledGraphs
 
-/-! ### 6. Failure Tree and Section 6.2 Characterization -/
-
 section FailureTreeSection
 
 variable (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ)) {α : Ordinal.{0}}
 
-/-- Level-`n` node of the failure tree `FailureTree C_f C_inf 𝒜 enum β` (Section 6.1). -/
 structure FailureNode (𝒜 : Set (LabeledFinGraph C_f C_inf α)) (enum : 𝒜 ↪ ℕ)
     (β : Ordinal.{0}) (n : ℕ) where
   base : LabeledFinGraph C_f C_inf β
@@ -1124,7 +1037,6 @@ structure FailureNode (𝒜 : Set (LabeledFinGraph C_f C_inf α)) (enum : 𝒜 �
     A'.1.prefixRestrict (le_of_lt hlt) = A.1 →
     mu A' he' h' hg' < mu A he h hg
 
-/-- The failure tree `D(𝒜, β)` as a `LeveledTree` (Section 6.1). -/
 def FailureTree (𝒜 : Set (LabeledFinGraph C_f C_inf α)) (enum : 𝒜 ↪ ℕ)
     (β : Ordinal.{0}) : LeveledTree where
   Node := FailureNode C_f C_inf 𝒜 enum β
@@ -1170,7 +1082,6 @@ lemma FailureNode.mu_congr {𝒜 : Set (LabeledFinGraph C_f C_inf α)} {enum : �
     x.mu A he hx hgx = y.mu A he hy hgy := by
   subst hxy; rfl
 
-/-- Every level of `FailureTree` is countable whenever `β` is a countable ordinal. -/
 lemma countable_failureNode (𝒜 : Set (LabeledFinGraph C_f C_inf α)) (enum : 𝒜 ↪ ℕ)
     {β : Ordinal.{0}} (hβ : IsCountableOrd β) (n : ℕ) :
     Countable (FailureNode C_f C_inf 𝒜 enum β n) := by
@@ -1201,13 +1112,9 @@ lemma countable_failureNode (𝒜 : Set (LabeledFinGraph C_f C_inf α)) (enum : 
     exact Option.some.inj hf
   exact Function.Injective.countable hinj
 
-/-- A graph `G : SimpleGraph V` is liftable to `𝒜` if it admits a global `α`-labeling all of
-whose finite restrictions belong to `𝒜`. -/
 def LiftableTo (𝒜 : Set (LabeledFinGraph C_f C_inf α)) {V : Type*} (G : SimpleGraph V) : Prop :=
   ∃ L : GlobalLabeling C_f C_inf α G, ∀ (n : ℕ) (e : Fin n ↪ V), L.restrict e ∈ 𝒜
 
-/-- Under restriction closure, liftability of a graph on `ℕ` is equivalent to having a global
-labeling whose initial-segment restrictions all lie in `𝒜`. -/
 lemma liftableTo_nat_iff_prefix {𝒜 : Set (LabeledFinGraph C_f C_inf α)}
     (hres : ClosedUnderRestrict 𝒜) (G : SimpleGraph ℕ) :
     LiftableTo C_f C_inf 𝒜 G ↔
@@ -1231,8 +1138,6 @@ lemma liftableTo_nat_iff_prefix {𝒜 : Set (LabeledFinGraph C_f C_inf α)}
     rw [← heq]
     exact hres (L.prefixRestrict N) (hL N) e'
 
-/-- The lifting tree of `G : SimpleGraph ℕ` into `𝒜` (Section 6.2): level `n` consists of all
-`A ∈ 𝒜` whose underlying graph equals `restrictGraph G (Fin.val : Fin n ↪ ℕ)`. -/
 noncomputable def LiftTree (𝒜 : Set (LabeledFinGraph C_f C_inf α)) (hres : ClosedUnderRestrict 𝒜)
     (G : SimpleGraph ℕ) : LeveledTree where
   Node n := { A : LabeledFinGraph C_f C_inf α //
@@ -1256,8 +1161,6 @@ lemma countable_liftTree_node (hα : IsCountableOrd α)
   have : Countable (LabeledFinGraph C_f C_inf α) := countable_labeledFinGraph C_f C_inf hα
   exact inferInstanceAs (Countable { A : LabeledFinGraph C_f C_inf α // _ })
 
-/-- Compatibility of a one-step prefix-compatible family of `LabeledFinGraph`s over arbitrary
-`m ≤ n`. -/
 lemma prefixFamily_compat_le {γ : Ordinal.{0}}
     (fam : ℕ → LabeledFinGraph C_f C_inf γ)
     (hsize : ∀ n : ℕ, (fam n).graph.n = n)
@@ -1284,8 +1187,6 @@ lemma prefixFamily_compat_le {γ : Ordinal.{0}}
       subst heq
       exact (fam (n + 1)).prefixRestrict_eq_of_eq _ (hsize (n + 1)).symm
 
-/-- Helper: pull back a `Copy` into `G : SimpleGraph ℕ` whose range is bounded by `N` into a
-`FinGraph` equal to `restrictGraph G (Fin.val : Fin N ↪ ℕ)`. -/
 def pullCopyIntoPrefix {W : Type*} {F : SimpleGraph W} {G : SimpleGraph ℕ}
     {H : FinGraph} {N : ℕ}
     (hH : H = restrictGraph G (⟨Fin.val, Fin.val_injective⟩ : Fin N ↪ ℕ))
@@ -1306,8 +1207,6 @@ def pullCopyIntoPrefix {W : Type*} {F : SimpleGraph W} {G : SimpleGraph ℕ}
         exact h1 }
   injective' := fun a b h => u.injective (congrArg Fin.val h)
 
-/-- Helper: given a compatible family of labeled graphs on `Fin n` matching `G`'s initial
-segments, patch them together into a `GlobalLabeling` on `G`. -/
 noncomputable def globalLabelingOfPrefixFamily {γ : Ordinal.{0}} (G : SimpleGraph ℕ)
     (fam : ℕ → LabeledFinGraph C_f C_inf γ)
     (hgraph : ∀ n : ℕ, (fam n).graph = restrictGraph G (⟨Fin.val, Fin.val_injective⟩ : Fin n ↪ ℕ))
@@ -1404,9 +1303,6 @@ lemma globalLabelingOfPrefixFamily_prefixRestrict {γ : Ordinal.{0}} (G : Simple
   congr 1
   exact SimpleGraph.Copy.ext fun k => Fin.ext (huv k)
 
-/-- **Section 6.2 Theorem**: Under `IsCountableOrd α` and `ClosedUnderRestrict 𝒜`, the failure
-trees `FailureTree C_f C_inf 𝒜 enum β` are well-founded for all nonzero countable ordinals `β`
-if and only if every `(C_f, C_inf)`-free graph on `ℕ` is liftable to `𝒜`. -/
 theorem failureTree_wellFounded_iff_all_liftable
     (hα : IsCountableOrd α)
     (𝒜 : Set (LabeledFinGraph C_f C_inf α))
@@ -1645,8 +1541,6 @@ theorem failureTree_wellFounded_iff_all_liftable
       (hA_graph hs1) (hA_graph hs2) (Nat.lt_succ_self j)
       (L_alpha.prefixRestrict_prefixRestrict (Nat.le_succ j))
 
-/-- Corollary: well-foundedness of the failure trees is independent of the injective numbering
-`enum : 𝒜 ↪ ℕ`. -/
 theorem failureTree_wellFounded_independent_of_enum
     (hα : IsCountableOrd α)
     (𝒜 : Set (LabeledFinGraph C_f C_inf α))
@@ -1661,26 +1555,19 @@ theorem failureTree_wellFounded_independent_of_enum
 
 end FailureTreeSection
 
-/-! ### 7. Fraïssé-Like Labeled Direct Limit and Embedding Lemma (Section 6.3 & Section 7) -/
-
 section LabeledDirectLimit
 
 variable (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ)) {α : Ordinal.{0}}
 
-/-- Condition 1 (full version for Theorem 3): closure under renaming & restriction, unique empty
-labeled graph, and finite-graph covering. -/
 def Cond1 (𝒜 : Set (LabeledFinGraph C_f C_inf α)) : Prop :=
   ClosedUnderRestrict 𝒜 ∧
   (∃! A : LabeledFinGraph C_f C_inf α, A ∈ 𝒜 ∧ A.graph.n = 0) ∧
   (∀ H : FinGraph, AvoidsFin C_f H.toSimpleGraph → ∃ A ∈ 𝒜, A.graph = H)
 
-/-- Condition 1 (countably infinite convention, Section 7): drops finite-graph covering while
-retaining closure under renaming & restriction and the unique empty labeled graph. -/
 def Cond1Inf (𝒜 : Set (LabeledFinGraph C_f C_inf α)) : Prop :=
   ClosedUnderRestrict 𝒜 ∧
   (∃! A : LabeledFinGraph C_f C_inf α, A ∈ 𝒜 ∧ A.graph.n = 0)
 
-/-- Condition 2 (amalgamation property in `𝒜`). -/
 def Cond2 (𝒜 : Set (LabeledFinGraph C_f C_inf α)) : Prop :=
   ∀ A B₁ B₂ : LabeledFinGraph C_f C_inf α, A ∈ 𝒜 → B₁ ∈ 𝒜 → B₂ ∈ 𝒜 →
     ∀ (f₁ : LabeledEmb A B₁) (f₂ : LabeledEmb A B₂),
@@ -1688,20 +1575,15 @@ def Cond2 (𝒜 : Set (LabeledFinGraph C_f C_inf α)) : Prop :=
         (g₁ : LabeledEmb B₁ C) (g₂ : LabeledEmb B₂ C),
         ∀ x : Fin A.graph.n, g₁.emb (f₁.emb x) = g₂.emb (f₂.emb x)
 
-/-- Condition 3 (well-foundedness of failure trees for every numbering and every nonzero
-countable ordinal `β`). -/
 def Cond3 (𝒜 : Set (LabeledFinGraph C_f C_inf α)) : Prop :=
   ∀ (enum : 𝒜 ↪ ℕ) (β : Ordinal.{0}), 0 < β → IsCountableOrd β →
     IsEmpty (FailureTree C_f C_inf 𝒜 enum β).Branch
 
-/-- **Theorem 3 Criterion** (Section 6.1). -/
 def Theorem3Criterion : Prop :=
   ∃ (α : Ordinal.{0}), 0 < α ∧ IsCountableOrd α ∧
     ∃ (𝒜 : Set (LabeledFinGraph C_f C_inf α)),
       Cond1 C_f C_inf 𝒜 ∧ Cond2 C_f C_inf 𝒜 ∧ Cond3 C_f C_inf 𝒜
 
-/-- Under `IsCountableOrd α` and `ClosedUnderRestrict 𝒜`, `Cond3` is equivalent to every
-`(C_f, C_inf)`-free graph on `ℕ` being liftable to `𝒜`. -/
 lemma cond3_iff_all_liftable (hα : IsCountableOrd α)
     (𝒜 : Set (LabeledFinGraph C_f C_inf α)) (hres : ClosedUnderRestrict 𝒜) :
     Cond3 C_f C_inf 𝒜 ↔
@@ -1716,7 +1598,6 @@ lemma cond3_iff_all_liftable (hα : IsCountableOrd α)
   · intro hall enum
     exact (failureTree_wellFounded_iff_all_liftable C_f C_inf hα 𝒜 hres enum).mpr hall
 
-/-- A chain of finite `α`-labeled graphs connected by labeled strong embeddings. -/
 structure LabeledGraphChain (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ))
     (α : Ordinal.{0}) where
   obj : ℕ → LabeledFinGraph C_f C_inf α
@@ -1731,7 +1612,6 @@ abbrev toGraphChain (ch : LabeledGraphChain C_f C_inf α) : GraphChain where
   G k := (ch.obj k).graph.toSimpleGraph
   emb k := (ch.emb k).emb
 
-/-- Transition `LabeledEmb` from stage `m` to stage `n ≥ m`. -/
 def lift (ch : LabeledGraphChain C_f C_inf α) {m : ℕ} :
     ∀ {n : ℕ}, m ≤ n → LabeledEmb (ch.obj m) (ch.obj n)
   | 0, h =>
@@ -1760,7 +1640,6 @@ lemma lift_emb_apply (ch : LabeledGraphChain C_f C_inf α) {m n : ℕ} (h : m �
         (ch.toGraphChain.emb n) (ch.toGraphChain.lift (show m ≤ n by omega) x)
       rw [ih (by omega)]
 
-/-- Pull back a finite `Copy` into the direct limit to some stage `N`. -/
 lemma exists_stage_copy (ch : LabeledGraphChain C_f C_inf α)
     {W : Type*} [Fintype W] {F : SimpleGraph W}
     (u : F.Copy ch.toGraphChain.limitGraph) :
@@ -1780,7 +1659,6 @@ lemma exists_stage_copy (ch : LabeledGraphChain C_f C_inf α)
     injective' := fun a b hab => u.injective (by change u a = u b; rw [← hg a, ← hg b]; exact congrArg _ hab)
   }, SimpleGraph.Copy.ext hg⟩
 
-/-- The canonical `GlobalLabeling` on the direct limit of a `LabeledGraphChain`. -/
 noncomputable def limitLabeling (ch : LabeledGraphChain C_f C_inf α) :
     GlobalLabeling C_f C_inf α ch.toGraphChain.limitGraph := by
   have hindep : ∀ {i : Fin C_inf.length} {j : ℕ}
@@ -1832,7 +1710,6 @@ noncomputable def limitLabeling (ch : LabeledGraphChain C_f C_inf α) :
       exact (ch.obj N).dec i j vN
   }
 
-/-- Pulling `limitLabeling` back along `toLimit k` recovers `ch.obj k`. -/
 lemma limitLabeling_restrict_toLimit (ch : LabeledGraphChain C_f C_inf α) (k : ℕ) :
     ch.limitLabeling.restrict (ch.toGraphChain.toLimit k).toEmbedding = ch.obj k := by
   have hg : (ch.limitLabeling.restrict (ch.toGraphChain.toLimit k).toEmbedding).graph =
@@ -1866,8 +1743,6 @@ lemma limitLabeling_restrict_toLimit (ch : LabeledGraphChain C_f C_inf α) (k : 
 
 end LabeledGraphChain
 
-/-- Inductive snoc-list of finite `α`-labeled graphs in `𝒜` of length `k`, indexed by its last
-graph so the transition embedding requires zero casts. -/
 private inductive ChainPrefix (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ))
     {α : Ordinal.{0}} (𝒜 : Set (LabeledFinGraph C_f C_inf α)) :
     ℕ → LabeledFinGraph C_f C_inf α → Type
@@ -1966,7 +1841,6 @@ private lemma ChainPrefix.liftToLast_succ_gt {C_f : List FinGraph} {C_inf : List
     (by simp only [ChainPrefix.obj, dite_eq_right_of_eq_false (eq_false hnot)])
     (LabeledEmb.refl C) x y hxy
 
-/-- Parameter-free raw task for scheduling all one-point extensions. -/
 private abbrev RawTask (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ)) (α : Ordinal.{0}) :
     Type :=
   Σ (n m : ℕ), (Fin n ↪ Fin m) × LabeledFinGraph C_f C_inf α
@@ -1980,11 +1854,6 @@ private lemma countable_rawTask (C_f : List FinGraph) (C_inf : List (SimpleGraph
       (fun _ _ h => Function.Embedding.ext (congrFun h))
   infer_instance
 
-/-- **Fraïssé-like universal labeled graph construction** (used in both Theorem 3 and Section 7):
-given a countable `α` and `𝒜` satisfying `Cond1Inf` (restriction closure + unique empty labeled
-graph) and `Cond2` (amalgamation), there exists a countable graph `U` with a global `α`-labeling
-`L_U` whose finite restrictions all lie in `𝒜` and which satisfies the one-point extension
-property. -/
 theorem exists_universal_labeled_graph
     (hα_cnt : IsCountableOrd α)
     (𝒜 : Set (LabeledFinGraph C_f C_inf α))
@@ -2100,7 +1969,6 @@ theorem exists_universal_labeled_graph
           simp [LabeledGraphChain.lift]
           rfl
         rw [h_lhs, h_rhs]
-  -- Direct limit `(U_V, U, L_U)`.
   have : ∀ k : ℕ, Countable (ch.toGraphChain.V k) := fun k =>
     inferInstanceAs (Countable (Fin (ch.obj k).graph.n))
   let U_V := ch.toGraphChain.LimitV
@@ -2108,7 +1976,7 @@ theorem exists_universal_labeled_graph
   have : Countable U_V := GraphChain.countable_limitV ch.toGraphChain
   let L_U := ch.limitLabeling
   refine ⟨U_V, U, inferInstance, L_U, ?_, ?_⟩
-  · -- Every finite restriction of `L_U` lies in `𝒜`.
+  ·
     intro n e
     let S : Finset U_V := Finset.univ.image e
     obtain ⟨N, hN⟩ := ch.toGraphChain.exists_stage_of_finset S
@@ -2125,7 +1993,7 @@ theorem exists_universal_labeled_graph
         (fun _ => rfl)
     rw [hres_eq]
     exact hres (ch.obj N) (chainAt N).2.lastMem fEmb
-  · -- One-point extension property.
+  ·
     intro n e B hB hBn hBres
     let S : Finset U_V := Finset.univ.image e
     obtain ⟨s, hs⟩ := ch.toGraphChain.exists_stage_of_finset S
@@ -2234,9 +2102,6 @@ theorem exists_universal_labeled_graph
         change (castEquiv (u x)).1 = (v x).1
         rw [h1 hBn.symm (u x), huv x])
 
-/-- **Embedding Lemma**: if `(U, L_U)` satisfies the one-point extension property for `𝒜`
-and `𝒜` has a unique empty labeled graph, then every countable graph `G` liftable to `𝒜`
-strongly embeds into `U`. -/
 theorem embed_of_liftable
     {𝒜 : Set (LabeledFinGraph C_f C_inf α)}
     (h1 : Cond1Inf C_f C_inf 𝒜)
@@ -2359,17 +2224,10 @@ theorem embed_of_liftable
 
 end LabeledDirectLimit
 
-/-! ### 8. Section 6.3: Necessity Construction and Theorem 3 -/
-
 section Theorem3Proof
 
 variable (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ))
 
-/-- **Section 6.3 Necessity Core** (shared by Theorem 3 and Section 7):
-given `h_inf : C_inf ≠ []` and any countable `(C_f, C_inf)`-free graph `U`, there exist a nonzero
-countable ordinal `α` and a global `α`-labeling `L_U` on `U` whose finite restrictions `𝒜`
-automatically satisfy `Cond1Inf` (restriction closure + unique empty labeled graph) and `Cond2`
-(amalgamation, via single-vertex label injectivity). -/
 theorem exists_good_labeling_of_avoidsGen (h_inf : C_inf ≠ [])
     {U_V : Type} [Countable U_V] (U : SimpleGraph U_V)
     (hU : AvoidsGen (finInfToGen C_f C_inf) U) :
@@ -2438,7 +2296,7 @@ theorem exists_good_labeling_of_avoidsGen (h_inf : C_inf ≠ [])
   let 𝒜 : Set (LabeledFinGraph C_f C_inf α) :=
     { A | ∃ (n : ℕ) (e : Fin n ↪ U_V), L_U.restrict e = A }
   refine ⟨α, hα_pos, hα_cnt, L_U, ?_, ?_⟩
-  · -- `Cond1Inf`: restriction closure and unique empty labeled graph.
+  ·
     refine ⟨?_, ?_⟩
     · rintro A ⟨n, e, rfl⟩ m f
       exact ⟨m, f.trans e, (L_U.restrict_restrict e f).symm⟩
@@ -2450,7 +2308,7 @@ theorem exists_good_labeling_of_avoidsGen (h_inf : C_inf ≠ [])
       have he_eq : e = Function.Embedding.ofIsEmpty := by
         ext i; exact Fin.elim0 i
       rw [he_eq]
-  · -- `Cond2`: amalgamation in `𝒜`.
+  ·
     rintro A B₁ B₂ _ ⟨n₁, e₁, rfl⟩ ⟨n₂, e₂, rfl⟩ f₁ f₂
     have hagree : ∀ x : Fin A.graph.n, e₁ (f₁.emb x) = e₂ (f₂.emb x) := by
       intro x
@@ -2504,7 +2362,6 @@ theorem exists_good_labeling_of_avoidsGen (h_inf : C_inf ≠ [])
     rw [heC_j₁, heC_j₂]
     exact hagree x
 
-/-- **Theorem 3 (Section 6.3)** for `(C_f, C_inf)` with `C_inf ≠ []`. -/
 theorem theorem3_infinite_forbidden
     (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ)) (h_inf : C_inf ≠ []) :
     HasStrongUniversalGen (finInfToGen C_f C_inf) ↔ Theorem3Criterion C_f C_inf := by
@@ -2566,10 +2423,6 @@ theorem theorem3_infinite_forbidden
       rw [GlobalLabeling.comap_restrict]
       exact hL' m _
 
-/-- **General Theorem 3 Corollary**: for any finite list `C : List (Σ W : Type u, SimpleGraph W)`
-whose countable part contains at least one infinite graph, `HasStrongUniversalGen C` is
-equivalent to `Theorem3Criterion C_f C_inf` for a finite/countably-infinite decomposition
-`(C_f, C_inf)` of `keepCountable C`. -/
 theorem theorem3_general (C : List (Σ W : Type u, SimpleGraph W))
     (h_has_inf : ∃ F ∈ C, Countable F.1 ∧ Infinite F.1) :
     ∃ (C_f : List FinGraph) (C_inf : List (SimpleGraph ℕ)),

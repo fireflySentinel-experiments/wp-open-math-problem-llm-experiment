@@ -1,8 +1,8 @@
-import CFree.Theorem1.TreeComb
+module
 
-/-!
-# Primitive recursiveness of the helpers in `TreeComb`
--/
+public import CFree.Theorem1.TreeComb
+
+@[expose] public section
 
 namespace CFree
 
@@ -11,8 +11,6 @@ open SimpleGraph
 set_option maxHeartbeats 4000000
 
 section ComputableTree
-
-/-! #### 3.1 Primitive recursive combinators and concrete list helpers -/
 
 lemma primrec₂_of_uncurry {α β σ : Type*} [Primcodable α] [Primcodable β] [Primcodable σ]
     {f : α → β → σ} (h : Primrec (fun p : α × β => f p.1 p.2)) : Primrec₂ f := h
@@ -166,8 +164,6 @@ lemma primrec_evalTuple :
   (Primrec.list_getD 0).comp (Primrec.snd.comp Primrec.fst)
     (Primrec.list_idxOf.comp Primrec.snd (Primrec.fst.comp Primrec.fst))
 
-/-! #### 3.2 Concrete `FinGraph` enumeration, adjacency, and `avoidsFinB` -/
-
 lemma primrec_finGraph_toRaw : Primrec FinGraph.toRaw :=
   Primrec.subtype_val.comp Primrec.of_equiv
 
@@ -243,8 +239,6 @@ lemma primrec_avoidsFinB : Primrec₂ avoidsFinB :=
   (primrec_list_all Primrec.fst
     (Primrec.not.comp (primrec_hasCopyB.comp Primrec.snd (Primrec.snd.comp Primrec.fst))).to₂).to₂
 
-/-! #### 3.3 Concrete splits `allSplitsB` and `Primrec` of explicit bounds -/
-
 lemma primrec_isValidSplitColorB : Primrec₂ isValidSplitColorB := by
   have hF : Primrec (fun p : FinGraph × List ℕ => p.1) := Primrec.fst
   have hcol : Primrec (fun p : FinGraph × List ℕ => p.2) := Primrec.snd
@@ -299,7 +293,7 @@ lemma primrec_maxVerts : Primrec maxVerts := by
       (Primrec.snd.comp Primrec.snd)).to₂)
 
 lemma primrec_hBound : Primrec hBound :=
-  (primrec_geomSum.comp primrec_maxVerts primrec_maxVerts).of_eq fun C => rfl
+  (primrec_geomSum.comp primrec_maxVerts primrec_maxVerts).of_eq fun _ => rfl
 
 lemma primrec_bBound : Primrec bBound := by
   have hk := primrec_maxVerts

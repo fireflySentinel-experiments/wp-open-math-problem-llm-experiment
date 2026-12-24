@@ -1,25 +1,16 @@
-import CFree.Defs
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.Powerset
+module
 
-/-!
-# Section 2.1: Forbidden-Graph Splits and Transversal Tables (Lemma 2.1)
+public import CFree.Defs
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fintype.Powerset
 
-This module formalizes:
-- Ordered splits `Split C` of graphs `F ∈ C` into `V(F) = L ⊔ S ⊔ R` with `L, R ≠ ∅`
-  and no edges between `L` and `R`.
-- The hyperedge family `hyperedges G σ a` and minimal transversal table `table G σ a`.
-- Lemma 2.1: Every row has at most `h = ∑_{i=0}^k k^i` minimal transversals of size `≤ |R|`,
-  and there is a representative subfamily `E₀` of at most `h` hyperedges with the exact same
-  transversals of size `≤ |R|`.
--/
+@[expose] public section
 
 namespace CFree
 
 open SimpleGraph
 
-/-- Maximum vertex count of graphs in `C`, floored at `1`. -/
 def maxVerts (C : List FinGraph) : ℕ :=
   max 1 (C.foldr (fun F acc => max F.n acc) 0)
 
@@ -36,22 +27,17 @@ lemma le_maxVerts {C : List FinGraph} {F : FinGraph} (hF : F ∈ C) : F.n ≤ ma
     · exact le_max_left _ _
     · exact le_trans (ih hmem) (le_max_right _ _)
 
-/-- Table-size bound `h(C) = ∑_{i=0}^k k^i` from Lemma 2.1. -/
 def hBound (C : List FinGraph) : ℕ :=
   let k := maxVerts C
   ∑ i ∈ Finset.range (k + 1), k ^ i
-
-/-! ### Standalone Hypergraph Transversal Lemma (Lemma 2.1) -/
 
 section Hypergraph
 
 variable {V : Type*} [DecidableEq V]
 
-/-- `A` is a transversal of `E` avoiding `rootSet`. -/
 def IsTransversal (E : Set (Finset V)) (rootSet A : Finset V) : Prop :=
   Disjoint A rootSet ∧ ∀ e ∈ E, (A ∩ e).Nonempty
 
-/-- `A` is an inclusion-minimal transversal of `E` of size `≤ r` avoiding `rootSet`. -/
 def IsMinTransversal (E : Set (Finset V)) (rootSet : Finset V) (r : ℕ) (A : Finset V) : Prop :=
   A.card ≤ r ∧ IsTransversal E rootSet A ∧ ∀ B : Finset V, B ⊂ A → ¬ IsTransversal E rootSet B
 
@@ -65,7 +51,6 @@ private lemma geom_step (k fuel : ℕ) :
     congr 1
     ring
 
-/-- Recursive hitting-set search tree of depth `fuel`, returning `(rep, mins)`. -/
 private noncomputable def hitSearch (E : Set (Finset V)) (fuel : ℕ) (A : Finset V) :
     Finset (Finset V) × Finset (Finset V) :=
   @dite _ (∀ e ∈ E, (A ∩ e).Nonempty) (Classical.propDecidable _)
@@ -84,7 +69,7 @@ private noncomputable def hitSearch (E : Set (Finset V)) (fuel : ℕ) (A : Finse
         let sub := fun v : V => hitSearch E fuel' (insert v A)
         (insert e (e.biUnion fun v => (sub v).1), e.biUnion fun v => (sub v).2))
 
-private lemma hitSearch_props (E : Set (Finset V)) (rootSet : Finset V) (k : ℕ) (hk : 1 ≤ k)
+private lemma hitSearch_props (E : Set (Finset V)) (rootSet : Finset V) (k : ℕ)
     (hE : ∀ e ∈ E, Disjoint e rootSet ∧ e.card ≤ k) :
     ∀ (fuel : ℕ) (A : Finset V), Disjoint A rootSet →
       let res := hitSearch E fuel A
@@ -101,7 +86,7 @@ private lemma hitSearch_props (E : Set (Finset V)) (rootSet : Finset V) (k : ℕ
     intro A hAd
     unfold hitSearch
     by_cases h : ∀ e ∈ E, (A ∩ e).Nonempty
-    · rw [dite_cond_eq_true (eq_true h)]
+    · rw [dite_eq_left_of_eq_true (eq_true h)]
       refine ⟨by simp, by simp, by simp, ?_, ?_⟩
       · intro M hM
         rw [Finset.mem_singleton] at hM; subst hM
@@ -109,7 +94,7 @@ private lemma hitSearch_props (E : Set (Finset V)) (rootSet : Finset V) (k : ℕ
       · intro B hAB _ _
         refine ⟨⟨A, Finset.mem_singleton_self A, hAB⟩, fun e he => ?_⟩
         exact (h e he).mono (Finset.inter_subset_inter_right hAB)
-    · rw [dite_cond_eq_false (eq_false h)]
+    · rw [dite_eq_right_of_eq_false (eq_false h)]
       have hex : ∃ e ∈ E, ¬ (A ∩ e).Nonempty := by
         by_contra hno; apply h; intro e he; by_contra hne; exact hno ⟨e, he, hne⟩
       let e := hex.choose
@@ -126,7 +111,7 @@ private lemma hitSearch_props (E : Set (Finset V)) (rootSet : Finset V) (k : ℕ
     intro A hAd
     unfold hitSearch
     by_cases h : ∀ e ∈ E, (A ∩ e).Nonempty
-    · rw [dite_cond_eq_true (eq_true h)]
+    · rw [dite_eq_left_of_eq_true (eq_true h)]
       have hge1 : 1 ≤ ∑ i ∈ Finset.range (fuel' + 2), k ^ i := by
         rw [← geom_step k fuel']; omega
       refine ⟨by simp, by simp, by simpa using hge1, ?_, ?_⟩
@@ -136,7 +121,7 @@ private lemma hitSearch_props (E : Set (Finset V)) (rootSet : Finset V) (k : ℕ
       · intro B hAB _ _
         refine ⟨⟨A, Finset.mem_singleton_self A, hAB⟩, fun e he => ?_⟩
         exact (h e he).mono (Finset.inter_subset_inter_right hAB)
-    · rw [dite_cond_eq_false (eq_false h)]
+    · rw [dite_eq_right_of_eq_false (eq_false h)]
       have hex : ∃ e ∈ E, ¬ (A ∩ e).Nonempty := by
         by_contra hno; apply h; intro e he; by_contra hne; exact hno ⟨e, he, hne⟩
       let e := hex.choose
@@ -195,15 +180,8 @@ private lemma hitSearch_props (E : Set (Finset V)) (rootSet : Finset V) (k : ℕ
           (ih (insert v A) (hsub v hv.2)).2.2.2.2 B hvAB hvcard hvrep
         exact ⟨⟨M, Finset.mem_biUnion.mpr ⟨v, hv.2, hM⟩, hMB⟩, hBall⟩
 
-/-- **Lemma 2.1 (Abstract hypergraph form)**:
-Given a family `E` of finite sets of size `≤ k` disjoint from `rootSet`, and `r ≤ k`:
-1. There exists a representative finite subfamily `E₀ ⊆ E` with `|E₀| ≤ ∑_{i=0}^k k^i`
-   having the exact same transversals of size `≤ r` as `E`.
-2. There is a `Finset` `T` of size `≤ ∑_{i=0}^k k^i` consisting of exactly the inclusion-minimal
-   transversals of `E` of size `≤ r`.
-3. Every `A ∈ T` is contained in `E₀.biUnion id`. -/
 theorem lemma_2_1_abstract (E : Set (Finset V)) (rootSet : Finset V) (k r : ℕ)
-    (hk : 1 ≤ k) (hr : r ≤ k)
+    (hr : r ≤ k)
     (hE : ∀ e ∈ E, Disjoint e rootSet ∧ e.card ≤ k) :
     ∃ (E₀ : Finset (Finset V)) (T : Finset (Finset V)),
       (∀ e ∈ E₀, e ∈ E) ∧
@@ -216,7 +194,7 @@ theorem lemma_2_1_abstract (E : Set (Finset V)) (rootSet : Finset V) (k r : ℕ)
   classical
   have hsum : ∑ i ∈ Finset.range (r + 1), k ^ i ≤ ∑ i ∈ Finset.range (k + 1), k ^ i :=
     Finset.sum_le_sum_of_subset (Finset.range_mono (Nat.succ_le_succ hr))
-  have hprops := hitSearch_props E rootSet k hk hE r ∅ (Finset.disjoint_empty_left rootSet)
+  have hprops := hitSearch_props E rootSet k hE r ∅ (Finset.disjoint_empty_left rootSet)
   let E₀ := (hitSearch E r ∅).1
   let mins := (hitSearch E r ∅).2
   let T := mins.filter (fun A => IsMinTransversal E rootSet r A)
@@ -260,10 +238,6 @@ theorem lemma_2_1_abstract (E : Set (Finset V)) (rootSet : Finset V) (k r : ℕ)
 
 end Hypergraph
 
-/-! ### Ordered Splits and Row Tables for Finite Forbidden Graphs -/
-
-/-- An ordered split of a forbidden graph `F ∈ C` into `V(F) = L ⊔ S ⊔ R` with `L, R ≠ ∅`
-and no edges between `L` and `R`. -/
 structure Split (C : List FinGraph) where
   idx : Fin C.length
   L : Finset (Fin (C[idx]).n)
@@ -281,10 +255,8 @@ namespace Split
 
 variable {C : List FinGraph}
 
-/-- The forbidden graph `F ∈ C` underlying a split. -/
 abbrev graph (σ : Split C) : FinGraph := C[σ.idx]
 
-/-- Swapping `L` and `R` gives the dual split. -/
 def swap (σ : Split C) : Split C where
   idx := σ.idx
   L := σ.R
@@ -336,7 +308,6 @@ instance : DecidableEq (Split C) := fun σ₁ σ₂ =>
     else isFalse fun he => hL (ext_iff.mp he).2.1
   else isFalse fun he => h (ext_iff.mp he).1
 
-/-- Embedding `Split C` into a finite sigma type to obtain `Fintype (Split C)`. -/
 def toSigma (σ : Split C) :
     Σ i : Fin C.length, Finset (Fin (C[i]).n) × Finset (Fin (C[i]).n) × Finset (Fin (C[i]).n) :=
   ⟨σ.idx, σ.L, σ.S, σ.R⟩
@@ -352,7 +323,6 @@ lemma toSigma_injective : Function.Injective (toSigma (C := C)) := by
   rcases Prod.mk.inj h3 with ⟨rfl, rfl⟩
   rfl
 
-/-- Computable finite enumeration of all splits of `C`. -/
 def allSplits (C : List FinGraph) : Finset (Split C) :=
   (Finset.univ : Finset (Σ i : Fin C.length,
     Finset (Fin (C[i]).n) × Finset (Fin (C[i]).n) × Finset (Fin (C[i]).n))).biUnion fun x =>
@@ -379,7 +349,6 @@ instance : Fintype (Split C) where
       rw [dite_eq_left_of_eq_true (eq_true hcond)]
       exact Finset.mem_singleton_self _
 
-/-- Number of splits `s(C)`. -/
 def numSplits (C : List FinGraph) : ℕ := Fintype.card (Split C)
 
 lemma L_card_le (σ : Split C) : σ.L.card ≤ maxVerts C :=
@@ -397,27 +366,21 @@ section RowTables
 
 variable {C : List FinGraph} {V : Type*} [DecidableEq V]
 
-/-- A valid root map `a : σ.S → V` for a split `σ` in a graph `G`: an edge-preserving
-injection from `F[S]` into `G`. -/
 def IsRootMap (G : SimpleGraph V) (σ : Split C) (a : σ.S → V) : Prop :=
   Function.Injective a ∧
   ∀ u v : σ.S, σ.graph.toSimpleGraph.Adj u.1 v.1 → G.Adj (a u) (a v)
 
-/-- The finite image `a(S)` of a root map. -/
 def rootImg {σ : Split C} (a : σ.S → V) : Finset V :=
   Finset.univ.image a
 
-/-- A `P`-extension of `a`: an edge-preserving injection from `F[L ∪ S]` into `G` extending `a`. -/
 def IsPExt (G : SimpleGraph V) (σ : Split C) (a : σ.S → V) (f : ↑(σ.L ∪ σ.S) → V) : Prop :=
   Function.Injective f ∧
   (∀ u : σ.S, f ⟨u.1, Finset.mem_union_right σ.L u.2⟩ = a u) ∧
   (∀ u v : ↑(σ.L ∪ σ.S), σ.graph.toSimpleGraph.Adj u.1 v.1 → G.Adj (f u) (f v))
 
-/-- The hyperedge `f(L)` produced by a `P`-extension `f`. -/
 def pExtEdge {σ : Split C} (f : ↑(σ.L ∪ σ.S) → V) : Finset V :=
   Finset.univ.image fun u : σ.L => f ⟨u.1, Finset.mem_union_left σ.S u.2⟩
 
-/-- The hyperedge family `ℰ_G(P, a)`. -/
 def hyperedges (G : SimpleGraph V) (σ : Split C) (a : σ.S → V) : Set (Finset V) :=
   { e : Finset V | ∃ f : ↑(σ.L ∪ σ.S) → V, IsPExt G σ a f ∧ e = pExtEdge f }
 
@@ -437,28 +400,26 @@ lemma hyperedge_disjoint_and_card {G : SimpleGraph V} {σ : Split C} {a : σ.S �
   · refine le_trans Finset.card_image_le ?_
     simpa using σ.L_card_le
 
-/-- The minimal transversal table `τ_G(P, a; |R|)` as a `Finset (Finset V)`. -/
 noncomputable def rowTable (G : SimpleGraph V) (σ : Split C) (a : σ.S → V) : Finset (Finset V) :=
   (lemma_2_1_abstract (hyperedges G σ a) (rootImg a) (maxVerts C) σ.R.card
-    (one_le_maxVerts C) σ.R_card_le (fun _ he => hyperedge_disjoint_and_card he)).choose_spec.choose
+    σ.R_card_le (fun _ he => hyperedge_disjoint_and_card he)).choose_spec.choose
 
 lemma mem_rowTable_iff (G : SimpleGraph V) (σ : Split C) (a : σ.S → V) (A : Finset V) :
     A ∈ rowTable G σ a ↔ IsMinTransversal (hyperedges G σ a) (rootImg a) σ.R.card A := by
   have h := (lemma_2_1_abstract (hyperedges G σ a) (rootImg a) (maxVerts C) σ.R.card
-    (one_le_maxVerts C) σ.R_card_le (fun _ he => hyperedge_disjoint_and_card he)).choose_spec.choose_spec
+    σ.R_card_le (fun _ he => hyperedge_disjoint_and_card he)).choose_spec.choose_spec
   exact h.2.2.2.2.1 A
 
 lemma rowTable_card_le (G : SimpleGraph V) (σ : Split C) (a : σ.S → V) :
     (rowTable G σ a).card ≤ hBound C := by
   have h := (lemma_2_1_abstract (hyperedges G σ a) (rootImg a) (maxVerts C) σ.R.card
-    (one_le_maxVerts C) σ.R_card_le (fun _ he => hyperedge_disjoint_and_card he)).choose_spec.choose_spec
+    σ.R_card_le (fun _ he => hyperedge_disjoint_and_card he)).choose_spec.choose_spec
   exact h.2.2.1
 
-/-- Representative hyperedge subfamily `E₀` of size `≤ h(C)` from Lemma 2.1. -/
 noncomputable def rowRepHyperedges (G : SimpleGraph V) (σ : Split C) (a : σ.S → V) :
     Finset (Finset V) :=
   (lemma_2_1_abstract (hyperedges G σ a) (rootImg a) (maxVerts C) σ.R.card
-    (one_le_maxVerts C) σ.R_card_le (fun _ he => hyperedge_disjoint_and_card he)).choose
+    σ.R_card_le (fun _ he => hyperedge_disjoint_and_card he)).choose
 
 lemma rowRepHyperedges_spec (G : SimpleGraph V) (σ : Split C) (a : σ.S → V) :
     (∀ e ∈ rowRepHyperedges G σ a, e ∈ hyperedges G σ a) ∧
@@ -468,11 +429,9 @@ lemma rowRepHyperedges_spec (G : SimpleGraph V) (σ : Split C) (a : σ.S → V) 
        IsTransversal (hyperedges G σ a) (rootImg a) B)) ∧
     (∀ A ∈ rowTable G σ a, A ⊆ (rowRepHyperedges G σ a).biUnion id) := by
   have h := (lemma_2_1_abstract (hyperedges G σ a) (rootImg a) (maxVerts C) σ.R.card
-    (one_le_maxVerts C) σ.R_card_le (fun _ he => hyperedge_disjoint_and_card he)).choose_spec.choose_spec
+    σ.R_card_le (fun _ he => hyperedge_disjoint_and_card he)).choose_spec.choose_spec
   exact ⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2.2⟩
 
-/-- Key structural property: in a `C`-free graph `G`, any `Q`-extension (`σ.swap`) of `a`
-gives a transversal of `hyperedges G σ a` of size `|R|`. -/
 lemma qExt_isTransversal {G : SimpleGraph V} (hG : AvoidsFin C G)
     {σ : Split C} {a : σ.S → V} {g : ↑(σ.swap.L ∪ σ.swap.S) → V}
     (hg : IsPExt G σ.swap a g) :
@@ -482,7 +441,6 @@ lemma qExt_isTransversal {G : SimpleGraph V} (hG : AvoidsFin C G)
   · intro e he
     rcases he with ⟨f, hf, rfl⟩
     by_contra hdisj
-    -- Combine `f` on `L ∪ S` and `g` on `R ∪ S` to obtain a copy of `σ.graph` in `G`!
     have hdisj' : Disjoint (pExtEdge f) (pExtEdge g) := by
       rw [Finset.disjoint_iff_inter_eq_empty]
       by_contra hne
@@ -500,11 +458,11 @@ lemma qExt_isTransversal {G : SimpleGraph V} (hG : AvoidsFin C G)
         g ⟨x, Finset.mem_union_left σ.S hR⟩
     have hcomb_S : ∀ x (hx : x ∈ σ.S), comb x = a ⟨x, hx⟩ := by
       intro x hx
-      simp only [comb, dif_pos (Finset.mem_union_right σ.L hx)]
+      simp only [comb, dite_eq_left (Finset.mem_union_right σ.L hx)]
       exact hf.2.1 ⟨x, hx⟩
     have hcomb_L : ∀ x (hx : x ∈ σ.L), comb x = f ⟨x, Finset.mem_union_left σ.S hx⟩ := by
       intro x hx
-      simp only [comb, dif_pos (Finset.mem_union_left σ.S hx)]
+      simp only [comb, dite_eq_left (Finset.mem_union_left σ.S hx)]
     have hcomb_R : ∀ x (hx : x ∈ σ.R), comb x = g ⟨x, Finset.mem_union_left σ.S hx⟩ := by
       intro x hx
       have hnot : x ∉ σ.L ∪ σ.S := by
@@ -512,7 +470,7 @@ lemma qExt_isTransversal {G : SimpleGraph V} (hG : AvoidsFin C G)
         rcases Finset.mem_union.mp hmem with hL | hS
         · exact Finset.disjoint_left.mp σ.disj_LR hL hx
         · exact Finset.disjoint_left.mp σ.disj_SR hS hx
-      simp only [comb, dif_neg hnot]
+      simp only [comb, dite_eq_right hnot]
     have hcomb_RS : ∀ x (hx : x ∈ σ.R ∪ σ.S), comb x = g ⟨x, hx⟩ := by
       intro x hx
       rcases Finset.mem_union.mp hx with hR | hS
@@ -522,13 +480,13 @@ lemma qExt_isTransversal {G : SimpleGraph V} (hG : AvoidsFin C G)
     have hinj : Function.Injective comb := by
       intro x y hxy
       by_cases hxLS : x ∈ σ.L ∪ σ.S <;> by_cases hyLS : y ∈ σ.L ∪ σ.S
-      · simp only [comb, dif_pos hxLS, dif_pos hyLS] at hxy
+      · simp only [comb, dite_eq_left hxLS, dite_eq_left hyLS] at hxy
         exact congrArg Subtype.val (hf.1 hxy)
       · have hyR : y ∈ σ.R := by
           have hcov : y ∈ σ.L ∪ σ.S ∪ σ.R := by rw [σ.cover]; exact Finset.mem_univ y
           exact (Finset.mem_union.mp hcov).resolve_left hyLS
         rcases Finset.mem_union.mp hxLS with hxL | hxS
-        · -- `f x = g y` contradicts `Disjoint (pExtEdge f) (pExtEdge g)`
+        ·
           have hmemL : comb x ∈ pExtEdge f := by
             rw [hcomb_L x hxL]
             exact Finset.mem_image.mpr ⟨⟨x, hxL⟩, Finset.mem_univ _, rfl⟩
@@ -536,7 +494,7 @@ lemma qExt_isTransversal {G : SimpleGraph V} (hG : AvoidsFin C G)
             rw [hxy, hcomb_R y hyR]
             exact Finset.mem_image.mpr ⟨⟨y, hyR⟩, Finset.mem_univ _, rfl⟩
           exact False.elim (Finset.disjoint_left.mp hdisj' hmemL hmemR)
-        · -- `x ∈ S, y ∈ R`, both in `R ∪ S`, use `hg.1`
+        ·
           rw [hcomb_RS x (Finset.mem_union_right σ.R hxS),
               hcomb_RS y (Finset.mem_union_left σ.S hyR)] at hxy
           exact congrArg Subtype.val (hg.1 hxy)
@@ -565,7 +523,7 @@ lemma qExt_isTransversal {G : SimpleGraph V} (hG : AvoidsFin C G)
     have hhom : ∀ x y : Fin σ.graph.n, σ.graph.toSimpleGraph.Adj x y → G.Adj (comb x) (comb y) := by
       intro x y hadj
       by_cases hxLS : x ∈ σ.L ∪ σ.S <;> by_cases hyLS : y ∈ σ.L ∪ σ.S
-      · simp only [comb, dif_pos hxLS, dif_pos hyLS]
+      · simp only [comb, dite_eq_left hxLS, dite_eq_left hyLS]
         exact hf.2.2 ⟨x, hxLS⟩ ⟨y, hyLS⟩ hadj
       · have hyR : y ∈ σ.R := by
           have hcov : y ∈ σ.L ∪ σ.S ∪ σ.R := by rw [σ.cover]; exact Finset.mem_univ y
@@ -598,7 +556,6 @@ lemma qExt_isTransversal {G : SimpleGraph V} (hG : AvoidsFin C G)
   · refine le_trans Finset.card_image_le ?_
     rw [Finset.card_univ, Fintype.card_coe]; rfl
 
-/-- `∅ ∈ rowTable G σ a` if and only if `hyperedges G σ a` is empty. -/
 lemma empty_mem_rowTable_iff (G : SimpleGraph V) (σ : Split C) (a : σ.S → V) :
     ∅ ∈ rowTable G σ a ↔ hyperedges G σ a = ∅ := by
   rw [mem_rowTable_iff]

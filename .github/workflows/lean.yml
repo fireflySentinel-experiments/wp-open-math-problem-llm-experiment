@@ -28,6 +28,8 @@ jobs:
             comparator: true
             proofs: Lander Lander.lean Solution.lean
           - project: cfree-universality
+            comparator: true
+            proofs: CFree CFree.lean Solution.lean
           - project: lattice-sphere-packing
             comparator: true
             proofs: SpherePack Solution.lean

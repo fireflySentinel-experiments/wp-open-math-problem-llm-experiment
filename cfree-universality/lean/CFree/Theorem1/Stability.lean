@@ -1,28 +1,15 @@
-import CFree.Theorem1.Transversal
+module
 
-/-!
-# Section 2.2: Row Stability, Countable Stable Extensions, and Pinning (Lemma 2.2)
+public import CFree.Theorem1.Transversal
 
-This module formalizes:
-- Direct limits of countable chains of strong graph embeddings (`GraphChain`), preserving
-  countability, `C`-freeness, and stability.
-- `RowStable C G σ a` and its finite-extension characterization (adding at most `k` vertices).
-- Invariance of `rowTable` under `C`-free strong extensions when a row is stable.
-- `exists_countable_stable_extension`: every countable `C`-free graph strongly embeds into a
-  countable stable `C`-free graph.
-- **Lemma 2.2 (`lemma_2_2_pin_row`)**: in a stable graph, any row can be pinned by its root
-  together with at most `b(C) = k*h + h*(2k + k * ∑_{i=0}^k (k^2)^i)` additional vertices.
--/
+@[expose] public section
 
 namespace CFree
 
 open SimpleGraph
 
-/-! ### Direct Limit of a Chain of Strong Embeddings -/
-
 section DirectLimit
 
-/-- A chain of graphs `G n` connected by strong embeddings `emb n : G n ↪g G (n + 1)`. -/
 structure GraphChain where
   V : ℕ → Type
   G : ∀ n : ℕ, SimpleGraph (V n)
@@ -30,7 +17,6 @@ structure GraphChain where
 
 namespace GraphChain
 
-/-- Transition embedding from stage `m` to stage `n ≥ m`. -/
 def lift (ch : GraphChain) {m : ℕ} : ∀ {n : ℕ}, m ≤ n → ch.G m ↪g ch.G n
   | 0, h =>
     have hm : m = 0 := Nat.eq_zero_of_le_zero h
@@ -67,7 +53,6 @@ lemma lift_trans (ch : GraphChain) {m n k : ℕ} (h₁ : m ≤ n) (h₂ : n ≤ 
       subst heq
       rw [lift_refl]
 
-/-- Equivalence relation identifying vertices across stages of a chain. -/
 def equivRel (ch : GraphChain) (p q : Σ n : ℕ, ch.V n) : Prop :=
   ∃ (k : ℕ) (hp : p.1 ≤ k) (hq : q.1 ≤ k), ch.lift hp p.2 = ch.lift hq q.2
 
@@ -82,10 +67,8 @@ def setoid (ch : GraphChain) : Setoid (Σ n : ℕ, ch.V n) where
         rw [ch.lift_trans hp1 (le_max_left _ _), h1, ← ch.lift_trans hq1 (le_max_left _ _),
             ch.lift_trans hq2 (le_max_right _ _), h2, ← ch.lift_trans hr2 (le_max_right _ _)] }
 
-/-- Vertex type of the direct limit graph. -/
 def LimitV (ch : GraphChain) : Type := Quotient ch.setoid
 
-/-- Direct limit adjacency predicate on representatives. -/
 def limitAdjAux (ch : GraphChain) (p q : Σ n : ℕ, ch.V n) : Prop :=
   (ch.G (max p.1 q.1)).Adj (ch.lift (le_max_left p.1 q.1) p.2)
     (ch.lift (le_max_right p.1 q.1) q.2)
@@ -98,7 +81,6 @@ lemma limitAdjAux_iff (ch : GraphChain) (p q : Σ n : ℕ, ch.V n)
   rw [← (ch.lift hmk).map_adj_iff, ← ch.lift_trans (le_max_left p.1 q.1) hmk,
       ← ch.lift_trans (le_max_right p.1 q.1) hmk]
 
-/-- The direct limit `SimpleGraph`. -/
 def limitGraph (ch : GraphChain) : SimpleGraph ch.LimitV where
   Adj := Quotient.lift₂ ch.limitAdjAux fun p₁ q₁ p₂ q₂ hp hq => by
     rcases hp with ⟨k₁, hp1, hp2, hep⟩
@@ -123,7 +105,6 @@ def limitGraph (ch : GraphChain) : SimpleGraph ch.LimitV where
     change ch.limitAdjAux p p at h
     exact (ch.G (max p.1 p.1)).loopless.irrefl _ h⟩
 
-/-- Canonical strong embedding of stage `n` into the direct limit. -/
 def toLimit (ch : GraphChain) (n : ℕ) : ch.G n ↪g ch.limitGraph where
   toFun x := Quotient.mk ch.setoid ⟨n, x⟩
   inj' x y h := by
@@ -150,7 +131,6 @@ instance countable_limitV (ch : GraphChain) [∀ n, Countable (ch.V n)] :
   have : Countable (Σ n : ℕ, ch.V n) := inferInstance
   exact Quotient.countable
 
-/-- Every finite subset of `ch.LimitV` lies in the image of some stage `N`. -/
 lemma exists_stage_of_finset (ch : GraphChain) (S : Finset ch.LimitV) :
     ∃ N : ℕ, ∀ x ∈ S, ∃ v : ch.V N, ch.toLimit N v = x := by
   classical
@@ -187,25 +167,19 @@ end GraphChain
 
 end DirectLimit
 
-/-! ### Row Stability and Finite Extension Check -/
-
 section Stability
 
 variable {C : List FinGraph}
 
-/-- Adding `m` fresh vertices to `G : SimpleGraph V`: `H` is an induced extension on `V ⊕ Fin m`. -/
 def IsBoundedExt {V : Type*} (G : SimpleGraph V) (m : ℕ) (H : SimpleGraph (V ⊕ Fin m)) : Prop :=
   ∀ u v : V, H.Adj (Sum.inl u) (Sum.inl v) ↔ G.Adj u v
 
-/-- The canonical strong embedding `V ↪g V ⊕ Fin m` of a bounded extension. -/
 def IsBoundedExt.emb {V : Type*} {G : SimpleGraph V} {m : ℕ} {H : SimpleGraph (V ⊕ Fin m)}
     (h : IsBoundedExt G m H) : G ↪g H where
   toFun := Sum.inl
   inj' := Sum.inl_injective
   map_rel_iff' := @h
 
-/-- A row `(σ, a)` in `G` is stable if in every `C`-free strong extension `G ↪g H` (on any
-vertex type `W : Type`), every entry of `rowTable G σ a` remains a transversal. -/
 def RowStable (C : List FinGraph) {V : Type} [DecidableEq V] (G : SimpleGraph V)
     (σ : Split C) (a : σ.S → V) : Prop :=
   ∀ (W : Type) [DecidableEq W] (H : SimpleGraph W) (ι : G ↪g H),
@@ -213,7 +187,6 @@ def RowStable (C : List FinGraph) {V : Type} [DecidableEq V] (G : SimpleGraph V)
     ∀ A ∈ rowTable G σ a,
       IsTransversal (hyperedges H σ (ι ∘ a)) (rootImg (ι ∘ a)) (A.image ι)
 
-/-- Bounded-extension form of row stability (universe-polymorphic and decidable on finite graphs). -/
 def RowStableBounded (C : List FinGraph) {V : Type*} [DecidableEq V] (G : SimpleGraph V)
     (σ : Split C) (a : σ.S → V) : Prop :=
   ∀ (m : ℕ), m ≤ maxVerts C → ∀ (H : SimpleGraph (V ⊕ Fin m)),
@@ -221,7 +194,6 @@ def RowStableBounded (C : List FinGraph) {V : Type*} [DecidableEq V] (G : Simple
     ∀ A ∈ rowTable G σ a,
       IsTransversal (hyperedges H σ (Sum.inl ∘ a)) (rootImg (Sum.inl ∘ a)) (A.image Sum.inl)
 
-/-- Pushforward of a `P`-extension along a strong embedding. -/
 lemma hyperedge_map_embedding {V W : Type*} [DecidableEq V] [DecidableEq W]
     {G : SimpleGraph V} {H : SimpleGraph W} (ι : G ↪g H)
     {σ : Split C} {a : σ.S → V} {e : Finset V}
@@ -233,9 +205,6 @@ lemma hyperedge_map_embedding {V W : Type*} [DecidableEq V] [DecidableEq W]
   ext x
   simp [pExtEdge]
 
-/-- Core pullback lemma: if a `P`-extension avoiding `A.image κ` exists in any `C`-free strong
-extension `K`, then one already exists in a `C`-free bounded extension adding `≤ maxVerts C`
-vertices. -/
 lemma exists_bounded_ext_breaking {V U : Type*} [DecidableEq V] [DecidableEq U]
     {G : SimpleGraph V} {K : SimpleGraph U} (κ : G ↪g K) (hK : AvoidsFin C K)
     {σ : Split C} {a : σ.S → V} {A : Finset V}
@@ -299,8 +268,6 @@ lemma exists_bounded_ext_breaking {V U : Type*} [DecidableEq V] [DecidableEq U]
     exact Finset.disjoint_left.mp hdisj hm1 hm2
   exact ⟨m, hcard, H, hExt, hAv, f', hf'_ext, hf'_disj⟩
 
-/-- Pushing a transversal forward along any `C`-free strong embedding when a row is
-`RowStableBounded` (stated as a standalone universe-polymorphic lemma). -/
 lemma rowStableBounded_push_transversal {V U : Type*} [DecidableEq V] [DecidableEq U]
     {G : SimpleGraph V} {K : SimpleGraph U} (κ : G ↪g K) (hK : AvoidsFin C K)
     {σ : Split C} {a : σ.S → V} (hst : RowStableBounded C G σ a)
@@ -330,7 +297,6 @@ lemma rowStableBounded_push_transversal {V U : Type*} [DecidableEq V] [Decidable
     rw [Finset.mem_inter] at hy
     exact Finset.disjoint_left.mp hf'disj hy.2 hy.1
 
-/-- Row stability is equivalent to checking only extensions adding at most `maxVerts C` vertices. -/
 theorem rowStable_iff_bounded {V : Type} [DecidableEq V] (G : SimpleGraph V)
     (σ : Split C) (a : σ.S → V) :
     RowStable C G σ a ↔ RowStableBounded C G σ a := by
@@ -340,7 +306,6 @@ theorem rowStable_iff_bounded {V : Type} [DecidableEq V] (G : SimpleGraph V)
   · intro hbd W _ H ι hav A hA
     exact rowStableBounded_push_transversal ι hav hbd hA
 
-/-- Every `RowStableBounded` row remains unchanged in EVERY `C`-free strong extension (any universe). -/
 theorem rowTable_eq_of_rowStableBounded {V W : Type*} [DecidableEq V] [DecidableEq W]
     {G : SimpleGraph V} {H : SimpleGraph W} (ι : G ↪g H)
     (hav : AvoidsFin C H) {σ : Split C} {a : σ.S → V}
@@ -450,11 +415,9 @@ theorem rowTable_eq_of_rowStableBounded {V W : Type*} [DecidableEq V] [Decidable
   rw [hcomp]
   exact rowStableBounded_push_transversal (hK.emb.comp ι) hKav hst hA
 
-/-- A graph `G` is stable if every valid row is stable. -/
 def IsStable (C : List FinGraph) {V : Type*} [DecidableEq V] (G : SimpleGraph V) : Prop :=
   ∀ (σ : Split C) (a : σ.S → V), IsRootMap G σ a → RowStableBounded C G σ a
 
-/-- The direct limit of a chain of stable `C`-free graphs is stable. -/
 theorem GraphChain.isStable_limit (ch : GraphChain)
     (hav : ∀ n, AvoidsFin C (ch.G n))
     (hst : ∀ n, @IsStable C (ch.V n) (Classical.decEq _) (ch.G n)) :
@@ -474,9 +437,6 @@ theorem GraphChain.isStable_limit (ch : GraphChain)
   rw [ha_eq]
   exact (rowTable_eq_of_rowStableBounded (ch.toLimit N) havLim (hst N σ a₀ ha₀_root)).2
 
-/-! ### Countable Stable Extension (Section 2.2) -/
-
-/-- A bundled countable `C`-free graph in `Type`. -/
 structure CountableCFree (C : List FinGraph) where
   V : Type
   cnt : Countable V
@@ -502,7 +462,6 @@ private instance (C : List FinGraph) (V : Type) [Countable V] : Countable (StabT
     rfl
   exact Function.Injective.countable hinj
 
-/-- Predicate saying a task `(σ, a, A)` can be broken in some `C`-free bounded extension. -/
 private def CanBreak (C : List FinGraph) {V : Type} [DecidableEq V] (G : SimpleGraph V)
     (t : StabTask C V) : Prop :=
   ∃ (m : ℕ) (_ : m ≤ maxVerts C) (H : SimpleGraph (V ⊕ Fin m)),
@@ -510,7 +469,6 @@ private def CanBreak (C : List FinGraph) {V : Type} [DecidableEq V] (G : SimpleG
     ∃ f : ↑(t.σ.L ∪ t.σ.S) → V ⊕ Fin m,
       IsPExt H t.σ (Sum.inl ∘ t.a) f ∧ Disjoint (pExtEdge f) (t.A.image Sum.inl)
 
-/-- Process a single task `t` on `X`: if breakable, add a breaking witness; otherwise stay put. -/
 private noncomputable def processTask (X : CountableCFree C) (t : StabTask C X.V) :
     Σ Y : CountableCFree C, X.G ↪g Y.G :=
   letI := Classical.decEq X.V
@@ -560,10 +518,10 @@ private lemma processTask_spec (X : CountableCFree C) (t : StabTask C X.V) :
     have hcomp : (SimpleGraph.Embedding.refl : X.G ↪g X.G) ∘ t.a = t.a := rfl
     simpa [himg, hcomp] using h
 
+@[instance_reducible]
 private noncomputable def stabTaskEnc (X : CountableCFree C) : Encodable (StabTask C X.V) :=
   Encodable.ofCountable (StabTask C X.V)
 
-/-- One step of `stabRound`, bundled with its connecting embedding and commutativity proof. -/
 private noncomputable def stabRoundApply (X : CountableCFree C)
     (prev : Σ Y : CountableCFree C, X.G ↪g Y.G) (opt : Option (StabTask C X.V)) :
     Σ (nxt : Σ Y : CountableCFree C, X.G ↪g Y.G),
@@ -595,7 +553,6 @@ private lemma stabRoundChain_lift0 (X : CountableCFree C) (n : ℕ) (x : X.V) :
     rw [hstep, ih]
     exact (stabRoundApply X (stabRoundStage X n) ((stabTaskEnc X).decode n)).2.2 x
 
-/-- One full stabilization round processing all countably many tasks on `X`. -/
 private noncomputable def stabRound (X : CountableCFree C) :
     Σ Y : CountableCFree C, X.G ↪g Y.G :=
   let ch := stabRoundChain X
@@ -693,7 +650,6 @@ private noncomputable def stabRounds (X₀ : CountableCFree C) : ℕ → Countab
   | 0 => X₀
   | r + 1 => (stabRound (stabRounds X₀ r)).1
 
-/-- Every countable `C`-free graph strongly embeds into a countable stable `C`-free graph. -/
 theorem exists_countable_stable_extension {V : Type} [Countable V] (G : SimpleGraph V)
     (hG : AvoidsFin C G) :
     ∃ (W : Type) (_ : Countable W) (H : SimpleGraph W),
@@ -787,9 +743,6 @@ theorem exists_countable_stable_extension {V : Type} [Countable V] (G : SimpleGr
       rw [← hA_eq] at hdisj
       exact exists_bounded_ext_breaking κ hAv ⟨f, hf, hdisj⟩
 
-/-! ### Lemma 2.2: Pinning a Row in a Stable Graph -/
-
-/-- Explicit vertex bound `b(C) = k*h + h*(2k + k * ∑_{i=0}^k (k^2)^i)` from Lemma 2.2. -/
 def bBound (C : List FinGraph) : ℕ :=
   let k := maxVerts C
   let h := hBound C
@@ -811,8 +764,6 @@ private lemma geom_sq_step (k fuel : ℕ) :
       = k * (1 + k ^ 2 * ∑ i ∈ Finset.range (fuel + 1), (k ^ 2) ^ i) := by ring
     _ = k * ∑ i ∈ Finset.range (fuel + 2), (k ^ 2) ^ i := by rw [h1]
 
-/-- Minimal extension of `H` adding fresh vertices `σ.L \ L₀` with only the edges of `σ.graph`
-incident to `σ.L \ L₀` (using `φ` on `L₀ ∪ σ.S`). -/
 private def minPExtGraph {V : Type*} (H : SimpleGraph V) (σ : Split C)
     (L₀ : Finset (Fin σ.graph.n)) (φ : Fin σ.graph.n → V) :
     SimpleGraph (V ⊕ ↑(σ.L \ L₀)) where
@@ -844,7 +795,6 @@ private lemma exists_copy_of_not_avoidsFin {W : Type*} {G : SimpleGraph W}
   intro F hF hcopy
   exact hno ⟨F, hF, hcopy⟩
 
-/-- Recursive blocking set for a single transversal `A ∈ rowTable H σ a` in a stable graph `H`. -/
 private noncomputable def blockWitnessRec {V : Type*} [DecidableEq V]
     (H : SimpleGraph V) (σ : Split C) (a : σ.S → V) (A : Finset V) :
     ℕ → Finset (Fin σ.graph.n) → (Fin σ.graph.n → V) → Finset V
@@ -938,9 +888,6 @@ private lemma blockWitnessRec_card {V : Type*} [DecidableEq V]
             _ = k * ∑ i ∈ Finset.range (fuel' + 2), (k ^ 2) ^ i := geom_sq_step k fuel'
         · rw [dite_eq_right_of_eq_false (eq_false hfail)]; exact Nat.zero_le _
 
-/-- Blocking invariant of `blockWitnessRec`: in any `C`-free strong extension of any induced
-subgraph of `H` containing `rootImg a ∪ A ∪ L₀.image φ ∪ blockWitnessRec`, no `P`-extension
-can extend `a` and `φ|_{L₀}` while avoiding `A`. -/
 private lemma blockWitnessRec_blocks {V : Type*} [DecidableEq V]
     {H : SimpleGraph V} (hStab : IsStable C H)
     {σ : Split C} {a : σ.S → V} (ha : IsRootMap H σ a)
@@ -1270,7 +1217,7 @@ private lemma blockWitnessRec_blocks {V : Type*} [DecidableEq V]
           intro s
           have hne : s.1 ≠ u.1 := fun heq =>
             Finset.disjoint_left.mp σ.disj_LS (Finset.mem_sdiff.mp u.2).1 (heq ▸ s.2)
-          simp [φ', Function.update, hne, hφS s]
+          simp [φ', hne, hφS s]
         have hφ'inj : Set.InjOn φ' (L₀' ∪ σ.S : Finset _) := by
           intro x hx y hy hxy
           simp only [Finset.mem_coe, Finset.mem_union, L₀', Finset.mem_insert] at hx hy
@@ -1337,10 +1284,6 @@ private lemma blockWitnessRec_blocks {V : Type*} [DecidableEq V]
             exact hfL₀ x hxL₀
         exact ih L₀' φ' hL₀'sub hcard' hφ'S hφ'inj hφ'disj S_sub hsub' U K κ hKav f hf hfL₀' hfdisj
 
-/-- **Lemma 2.2**: In a stable graph `H`, every valid row `(σ, a)` can be pinned by its root
-plus a finite set `B` of at most `bBound C` vertices, so that in any induced subgraph `W` of `H`
-containing `rootImg a ∪ B`, the row `(σ, a)` already has the exact same table as in `H` and is
-row-stable. -/
 theorem lemma_2_2_pin_row {V : Type*} [DecidableEq V]
     {H : SimpleGraph V} (hAv : AvoidsFin C H) (hStab : IsStable C H)
     {σ : Split C} {a : σ.S → V} (ha : IsRootMap H σ a) :

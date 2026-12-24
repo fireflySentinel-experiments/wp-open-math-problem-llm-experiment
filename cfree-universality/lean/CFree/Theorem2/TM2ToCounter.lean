@@ -1,53 +1,34 @@
-import CFree.Theorem2.CounterMachineLemma
-import Mathlib.Computability.TuringMachine.ToPartrec
-import Mathlib.Computability.PartrecCode
+module
 
-/-!
-# Section 3.1: Universal Counter Machine from Mathlib's `Turing.PartrecToTM2`
+public import CFree.Theorem2.CounterMachineLemma
+public import Mathlib.Computability.TuringMachine.ToPartrec
+public import Mathlib.Computability.PartrecCode
 
-This module constructs:
-- `CounterMachine.toRaw`: raw primitive-recursive-friendly representation of a counter machine.
-- A fixed universal 8-register deterministic counter-machine core simulating `Turing.PartrecToTM2.tr`
-  on a fixed universal `Turing.ToPartrec.Code` evaluating `(Nat.Partrec.Code.ofNatCode e).eval a`.
-- `univTreeMachine (e : ℕ)`: the wrapped counter machine obtained by prepending an `e`-step
-  increment chain on `regE` to the fixed core.
-- `primrec_univTreeMachine_raw`: `Primrec (fun e : ℕ => (univTreeMachine e).toRaw)`.
-- `univTreeMachine_spec` and `exists_univTreeMachine_of_computable`: connecting `univTreeMachine e`
-  to `TreeSubroutine.wrap` for any computable tree `D : List ℕ → Bool`.
--/
+@[expose] public section
 
 namespace CFree
 
-/-! ### Raw Representation of a Counter Machine -/
-
-/-- Raw encoding of a `RegOp` as `(tag, regIndex)`. -/
 def RegOp.toRaw {R : ℕ} : RegOp R → ℕ × ℕ
   | .inc r => (0, r.1)
   | .dec r => (1, r.1)
   | .isZero r => (2, r.1)
   | .noop => (3, 0)
 
-/-- Raw representation of a `CounterMachine` as `(numStates, numRegs, rawArrows)`. -/
 def CounterMachine.toRaw (M : CounterMachine) : ℕ × ℕ × List (ℕ × ℕ × ℕ × ℕ) :=
   (M.numStates, M.numRegs,
     M.arrows.map fun a => (a.src.1, a.dst.1, a.op.toRaw.1, a.op.toRaw.2))
 
-/-! ### Abstract Deterministic Counter Machines (`DetCM`) and Ray-Lifting -/
-
 section DetCM
 
-/-- A deterministic instruction at a control state of a counter machine. -/
 inductive DetInstr (Q : Type) (R : ℕ) where
   | halt
   | noop (next : Q)
   | inc (r : Fin R) (next : Q)
   | branch (r : Fin R) (onDec : Q) (onZero : Q)
 
-/-- A deterministic counter machine with abstract state space `Q` and `R` registers. -/
 structure DetCM (Q : Type) (R : ℕ) where
   prog : Q → DetInstr Q R
 
-/-- Standard natural-number one-step transition function for a `DetCM`. -/
 def DetCM.step {Q : Type} {R : ℕ} (M : DetCM Q R) (c : Q × (Fin R → ℕ)) :
     Option (Q × (Fin R → ℕ)) :=
   match M.prog c.1 with
@@ -58,11 +39,9 @@ def DetCM.step {Q : Type} {R : ℕ} (M : DetCM Q R) (c : Q × (Fin R → ℕ)) :
     if c.2 r = 0 then some (qZero, c.2)
     else some (qDec, Function.update c.2 r (c.2 r - 1))
 
-/-- Lift natural-number register values into `RegVal` along fixed ray copy indices. -/
 def liftRegs {R : ℕ} (copies : Fin R → ℕ) (v : Fin R → ℕ) : Fin R → RegVal :=
   fun r => RegVal.ray (copies r) (v r)
 
-/-- Compile a single `DetInstr` at state `src : Fin N` to 0, 1, or 2 `Arrow`s. -/
 def DetInstr.toArrows {Q : Type} {N R : ℕ} (e : Q ≃ Fin N) (src : Fin N) :
     DetInstr Q R → List (Arrow N R)
   | .halt => []
@@ -70,7 +49,6 @@ def DetInstr.toArrows {Q : Type} {N R : ℕ} (e : Q ≃ Fin N) (src : Fin N) :
   | .inc r q' => [⟨src, e q', .inc r⟩]
   | .branch r qDec qZero => [⟨src, e qDec, .dec r⟩, ⟨src, e qZero, .isZero r⟩]
 
-/-- Compile a `DetCM Q R` to a concrete `List (Arrow N R)` via `e : Q ≃ Fin N`. -/
 def DetCM.compileArrows {Q : Type} {N R : ℕ} (M : DetCM Q R) (e : Q ≃ Fin N) :
     List (Arrow N R) :=
   (List.finRange N).flatMap fun src => (M.prog (e.symm src)).toArrows e src
@@ -293,7 +271,6 @@ lemma DetCM.compileArrows_step_bwd {Q : Type} {N R : ℕ} (M : DetCM Q R) (e : Q
         | succ m => simp [liftRegs, hvr, RegVal.pred] at hv
       exact ⟨qZero, v, by simp [DetCM.step, hp, hz], Prod.ext hv.2.1 hv.2.2.2⟩
 
-/-- Forward execution: `StateTransition.Reaches M.step` compiles to a concrete finite run. -/
 lemma DetCM.reaches_to_run {Q : Type} {N R : ℕ} (M : DetCM Q R) (e : Q ≃ Fin N)
     (copies : Fin R → ℕ) {c₀ c₁ : Q × (Fin R → ℕ)}
     (hreach : StateTransition.Reaches M.step c₀ c₁) :
@@ -333,8 +310,6 @@ lemma DetCM.reaches_to_run {Q : Type} {N R : ℕ} (M : DetCM Q R) (e : Q ≃ Fin
       simp only [Fin.val_last, hne, ↓reduceDIte, Nat.add_sub_cancel]
       exact hlast
 
-/-- Soundness / uniqueness: any concrete run from `(e c₀.1, liftRegs copies c₀.2)` ending at a halting
-    state `e q_target` must end at `(e c_end.1, liftRegs copies c_end.2)`. -/
 lemma DetCM.reaches_sound {Q : Type} {N R : ℕ} (M : DetCM Q R) (e : Q ≃ Fin N)
     (copies : Fin R → ℕ) {c₀ c_end : Q × (Fin R → ℕ)} {q_target : Q}
     (hreach : StateTransition.Reaches M.step c₀ c_end)
@@ -385,8 +360,6 @@ lemma DetCM.reaches_sound {Q : Type} {N R : ℕ} (M : DetCM Q R) (e : Q ≃ Fin 
 
 end DetCM
 
-/-! ### Universal `Turing.ToPartrec.Code` Evaluating `(Nat.Partrec.Code.ofNatCode e).eval a` -/
-
 section UnivCode
 
 open Turing Turing.PartrecToTM2
@@ -398,7 +371,7 @@ private lemma partrec_univEval :
     exact Computable.ofNat Nat.Partrec.Code
   exact Nat.Partrec.Code.eval_part.comp (h1.comp Computable.fst) Computable.snd
 
-private lemma exists_univToPartrecCode :
+lemma exists_univToPartrecCode :
     ∃ c : Turing.ToPartrec.Code, ∀ e a : ℕ,
       c.eval [e, a] = pure <$> (Nat.Partrec.Code.ofNatCode e).eval a := by
   have hp' : @Nat.Partrec' 2 (fun v => (Nat.Partrec.Code.ofNatCode v.head).eval v.tail.head) :=
@@ -408,7 +381,6 @@ private lemma exists_univToPartrecCode :
   have h := hc ⟨[e, a], rfl⟩
   simpa [List.Vector.head, List.Vector.tail] using h
 
-/-- Fixed universal `Turing.ToPartrec.Code` evaluating `(ofNatCode e).eval a` on input `[e, a]`. -/
 noncomputable def univCode : Turing.ToPartrec.Code :=
   Classical.choose exists_univToPartrecCode
 
@@ -416,20 +388,15 @@ lemma univCode_spec (e a : ℕ) :
     univCode.eval [e, a] = pure <$> (Nat.Partrec.Code.ofNatCode e).eval a :=
   Classical.choose_spec exists_univToPartrecCode e a
 
-/-- Transparent alias for the TM2 statement type. -/
 abbrev LocalStmt := Turing.TM2.Stmt (fun _ : K' => Γ') Λ' (Option Γ')
 
-/-- Transparent alias for the TM2 configuration type. -/
 abbrev LocalCfg := Turing.TM2.Cfg (fun _ : K' => Γ') Λ' (Option Γ')
 
-/-- Transparent alias for `PartrecToTM2.tr`. -/
 def localTr (q : Λ') : LocalStmt := PartrecToTM2.tr q
 
-/-- The finite set of accessible `TM2` labels for `univCode`. -/
 noncomputable def univLabelSet : Finset Λ' :=
   PartrecToTM2.codeSupp univCode Cont'.halt
 
-/-- The finite set of accessible `TM2` statements (and all sub-statements) for `univCode`. -/
 noncomputable def univStmtSet : Finset LocalStmt :=
   open scoped Classical in
   univLabelSet.biUnion fun q => Turing.TM2.stmts₁ (localTr q)
@@ -470,20 +437,16 @@ noncomputable def univInitStmt : UnivStmt :=
 
 end UnivCode
 
-/-! ### Base-5 Stack Encoding and Binary `trNat` Lemma -/
-
 section StackCoding
 
 open Turing Turing.PartrecToTM2
 
-/-- Map `Γ'` into `{1, 2, 3, 4}` for base-5 stack coding. -/
 def symCode : Γ' → ℕ
   | .consₗ => 1
   | .cons => 2
   | .bit0 => 3
   | .bit1 => 4
 
-/-- Inverse of `symCode` on `Fin 5` (`0` = empty stack `none`). -/
 def codeToOpt : Fin 5 → Option Γ'
   | ⟨0, _⟩ => none
   | ⟨1, _⟩ => some .consₗ
@@ -491,7 +454,6 @@ def codeToOpt : Fin 5 → Option Γ'
   | ⟨3, _⟩ => some .bit0
   | ⟨4, _⟩ => some .bit1
 
-/-- Base-5 encoding of a stack `List Γ'` (head is least significant digit, empty stack is `0`). -/
 def encStack : List Γ' → ℕ
   | [] => 0
   | x :: xs => 5 * encStack xs + symCode x
@@ -523,7 +485,6 @@ lemma encStack_mod_five (L : List Γ') :
         ⟨symCode x, hlt⟩ := Fin.ext hmod
     rw [hfin, codeToOpt_symCode]
 
-/-- Recursive binary characterization of `PartrecToTM2.trNat`. -/
 lemma trNat_eq_of_pos {n : ℕ} (hn : 0 < n) :
     trNat n = (if n % 2 = 0 then Γ'.bit0 else Γ'.bit1) :: trNat (n / 2) := by
   have hcast : ((n : Num) : ℕ) = n := by
@@ -556,13 +517,10 @@ lemma trNat_eq_of_pos {n : ℕ} (hn : 0 < n) :
 
 end StackCoding
 
-/-! ### The Fixed 8-Register Universal TM2 Simulator (`UnivQ`, `univDetCM`) -/
-
 section UnivSimulator
 
 open Turing Turing.PartrecToTM2
 
-/-- Number of registers of the universal subroutine (`3 ≤ 8`). -/
 abbrev univNumRegs : ℕ := 8
 
 def rA : Fin univNumRegs := ⟨0, by decide⟩
@@ -605,7 +563,6 @@ def rStack : Fin univNumRegs := ⟨7, by decide⟩
 @[simp] lemma rRev_ne_rA : rRev ≠ rA := by decide
 @[simp] lemma rA_ne_rRev : rA ≠ rRev := by decide
 
-/-- Register assigned to each TM2 stack `k : K'`. -/
 def stackReg : K' → Fin univNumRegs
   | .main => rMain
   | .rev => rRev
@@ -615,7 +572,6 @@ def stackReg : K' → Fin univNumRegs
 lemma stackReg_ne_rTmp (k : K') : stackReg k ≠ rTmp := by cases k <;> decide
 lemma stackReg_ne_rA (k : K') : stackReg k ≠ rA := by cases k <;> decide
 
-/-- Register holding the number being binary-encoded (`rCopyA` for `a`, `rE` for `e`). -/
 def encReg (isE : Bool) : Fin univNumRegs :=
   if isE then rE else rCopyA
 
@@ -624,7 +580,6 @@ lemma encReg_ne_rA (isE : Bool) : encReg isE ≠ rA := by cases isE <;> decide
 lemma encReg_ne_stackReg (isE : Bool) (k : K') : encReg isE ≠ stackReg k := by
   cases isE <;> cases k <;> decide
 
-/-- `Fintype` instance for `K'`. -/
 instance instFintypeK' : Fintype K' :=
   Fintype.ofEquiv (Fin 4)
     { toFun := fun i => match i with
@@ -635,7 +590,6 @@ instance instFintypeK' : Fintype K' :=
       left_inv := fun i => by fin_cases i <;> rfl
       right_inv := fun k => by cases k <;> rfl }
 
-/-- High-level control locations of the universal simulator. -/
 inductive MainQ where
   | start
   | pushConsA
@@ -647,14 +601,12 @@ inductive MainQ where
   | accept
   | reject
 
-/-- Continuation tag for `PopOp`. -/
 inductive PopCont where
   | revToMain (isE : Bool)
   | tmPop (s : UnivStmt) (var : Option Γ')
   | tmPeek (s : UnivStmt) (var : Option Γ')
   | checkResult
 
-/-- Full finite state space of the fixed universal simulator. -/
 inductive UnivQ where
   | main (q : MainQ)
   | copyDec
@@ -767,7 +719,6 @@ noncomputable instance instFintypeUnivQ : Fintype UnivQ := by
         all_goals rfl
       right_inv := fun q => by cases q <;> rfl }
 
-/-- Dispatch destination after popping `o : Option Γ'` for a given `PopCont`. -/
 noncomputable def dispatchPop (cont : PopCont) (o : Option Γ') : UnivQ :=
   match cont with
   | .revToMain isE =>
@@ -799,7 +750,6 @@ noncomputable def dispatchPop (cont : PopCont) (o : Option Γ') : UnivQ :=
     | some .bit1 => .main .accept
     | _ => .main .reject
 
-/-- Transition table of the fixed universal 8-register counter-machine simulator. -/
 noncomputable def univProg : UnivQ → DetInstr UnivQ univNumRegs
   | .main .start => .noop .copyDec
   | .main .pushConsA => .noop (.pushMul .main .cons (.encLoop false) ⟨0, by decide⟩)
@@ -833,7 +783,7 @@ noncomputable def univProg : UnivQ → DetInstr UnivQ univNumRegs
         exact Finset.mem_insert_of_mem (Finset.mem_union_right _ Turing.TM2.stmts₁_self))
       .noop (.main (.tmExec (if p var then ⟨q₁, hq₁⟩ else ⟨q₂, hq₂⟩) var))
     | .goto f =>
-      have hsup : Turing.TM2.SupportsStmt univLabelSet (.goto f) := by
+      have hsup : Turing.TM2.SupportsStmt univLabelSet (.goto f : LocalStmt) := by
         rw [← hs]; exact univStmtSet_supportsStmt s.2
       have hmem : localTr (f var) ∈ univStmtSet := tr_mem_univStmtSet (hsup var)
       .noop (.main (.tmExec ⟨localTr (f var), hmem⟩ var))
@@ -879,9 +829,7 @@ noncomputable def univProg : UnivQ → DetInstr UnivQ univNumRegs
 
 noncomputable def univDetCM : DetCM UnivQ univNumRegs := ⟨univProg⟩
 
-/-! ### Correctness Proofs for Each Gadget in `univDetCM` -/
-
-private abbrev UReaches (c₁ c₂ : UnivQ × (Fin univNumRegs → ℕ)) : Prop :=
+abbrev UReaches (c₁ c₂ : UnivQ × (Fin univNumRegs → ℕ)) : Prop :=
   StateTransition.Reaches univDetCM.step c₁ c₂
 
 private lemma ureaches_step {c₁ c₂ c₃ : UnivQ × (Fin univNumRegs → ℕ)}
@@ -892,7 +840,6 @@ private lemma ureaches_single {c₁ c₂ : UnivQ × (Fin univNumRegs → ℕ)}
     (h1 : univDetCM.step c₁ = some c₂) : UReaches c₁ c₂ :=
   Relation.ReflTransGen.single h1
 
-/-- Helper: transfer `n` units from `rSrc` to `rDst` in a 2-state loop. -/
 private lemma transfer_loop {q0 q1 qOut : UnivQ} {rSrc rDst : Fin univNumRegs}
     (hne : rSrc ≠ rDst)
     (h0 : univProg q0 = .branch rSrc q1 qOut)
@@ -928,7 +875,6 @@ private lemma transfer_loop {q0 q1 qOut : UnivQ} {rSrc rDst : Fin univNumRegs}
     rw [hEq] at htail
     exact ureaches_step hs1 (ureaches_step hs2 htail)
 
-/-- Correctness of `copyA`: copies `rA` to `rCopyA` while preserving `rA` and keeping `rTmp = 0`. -/
 private lemma copyA_reaches (v : Fin univNumRegs → ℕ)
     (hTmp : v rTmp = 0) (hCopy : v rCopyA = 0) :
     UReaches (.main .start, v) (.main .pushConsA, Function.update v rCopyA (v rA)) := by
@@ -996,8 +942,6 @@ private lemma copyA_reaches (v : Fin univNumRegs → ℕ)
   rw [hEnd] at h2
   exact ureaches_step hs0 (h1.trans h2)
 
-/-- Correctness of `PushOp`: pushes `x : Γ'` onto stack `k` (i.e. `r_k := 5 * r_k + symCode x`),
-    requiring and restoring `rTmp = 0`. -/
 private lemma push_reaches (k : K') (x : Γ') (ret : MainQ) (v : Fin univNumRegs → ℕ)
     (hTmp : v rTmp = 0) :
     UReaches (.pushMul k x ret ⟨0, by decide⟩, v)
@@ -1101,8 +1045,6 @@ private lemma push_reaches (k : K') (x : Γ') (ret : MainQ) (v : Fin univNumRegs
   rw [hEnd] at h3
   exact (h1.trans h2).trans h3
 
-/-- Correctness of `PopOp`: divides `stackReg k` by 5, restoring `rTmp = 0` and dispatching
-    on `codeToOpt (v (stackReg k) % 5)`. -/
 private lemma pop_reaches (k : K') (cont : PopCont) (v : Fin univNumRegs → ℕ)
     (hTmp : v rTmp = 0) :
     UReaches (.popDiv k cont ⟨0, by decide⟩, v)
@@ -1214,8 +1156,6 @@ private lemma pop_reaches (k : K') (cont : PopCont) (v : Fin univNumRegs → ℕ
   rw [hEnd] at h2
   exact h1.trans h2
 
-/-- Correctness of `encLoop`: pushes `(trNat (v (encReg isE))).reverse` onto `rRev`
-    and clears `encReg isE` to `0`, transitioning to `.main (.revToMain isE)`. -/
 private lemma encLoop_reaches (isE : Bool) (n : ℕ) (Lrev : List Γ') (v : Fin univNumRegs → ℕ)
     (hN : v (encReg isE) = n) (hRev : v rRev = encStack Lrev) (hTmp : v rTmp = 0) :
     UReaches (.main (.encLoop isE), v)
@@ -1353,7 +1293,6 @@ private lemma encLoop_reaches (isE : Bool) (n : ℕ) (Lrev : List Γ') (v : Fin 
       rw [hEnd] at h5
       exact ureaches_step hs0 (ureaches_step hs1 ((h2.trans h3).trans (h4.trans h5)))
 
-/-- Correctness of `revToMain`: moves all symbols from `rRev` to `rMain` in reversed order. -/
 private lemma revToMain_reaches (isE : Bool) (Lrev Lmain : List Γ') (v : Fin univNumRegs → ℕ)
     (hRev : v rRev = encStack Lrev) (hMain : v rMain = encStack Lmain) (hTmp : v rTmp = 0) :
     UReaches (.main (.revToMain isE), v)
@@ -1413,8 +1352,6 @@ private lemma revToMain_reaches (isE : Bool) (Lrev Lmain : List Γ') (v : Fin un
     rw [hEnd] at h3
     exact ureaches_step hs0 ((h1.trans h2).trans h3)
 
-/-- Register snapshot representing a TM2 stack configuration `stk : K' → List Γ'`
-    while keeping `rA = a` and all scratch registers `0`. -/
 def tmRegs (a : ℕ) (stk : K' → List Γ') : Fin univNumRegs → ℕ :=
   fun r =>
     if r = rA then a
@@ -1439,8 +1376,6 @@ lemma tmRegs_update_stack (a : ℕ) (stk : K' → List Γ') (k : K') (L : List �
   · rw [Function.update_of_ne hr]
     cases k <;> fin_cases r <;> first | exact absurd rfl hr | rfl
 
-/-- Initialization phase: from `(main .start, initRegs a e)` reaches
-    `(main (.tmExec univInitStmt none), tmRegs a (K'.elim (trList [e, a]) [] [] []))`. -/
 private lemma init_reaches (e a : ℕ) :
     let v0 : Fin univNumRegs → ℕ := fun r => if r = rA then a else if r = rE then e else 0
     UReaches (.main .start, v0)
@@ -1498,8 +1433,6 @@ private lemma init_reaches (e a : ℕ) :
   exact h1.trans (ureaches_step hs2 (h2.trans (h3.trans (h4.trans
     (ureaches_step hs5 (h5.trans (h6.trans h7)))))))
 
-/-- Map a TM2 configuration `c : LocalCfg` (whose label lies in `Finset.insertNone univLabelSet`)
-    to the corresponding `UnivQ` control state. -/
 noncomputable def simState (c : LocalCfg) (hc : c.l ∈ Finset.insertNone univLabelSet) : UnivQ :=
   match hl : c.l with
   | none => .main .checkResult
@@ -1507,7 +1440,6 @@ noncomputable def simState (c : LocalCfg) (hc : c.l ∈ Finset.insertNone univLa
     have hq : q ∈ univLabelSet := Finset.some_mem_insertNone.mp (hl ▸ hc)
     .main (.tmExec ⟨localTr q, tr_mem_univStmtSet hq⟩ c.var)
 
-/-- Statement-level simulation: executing `TM2.stepAux s var stk` matches `univDetCM`. -/
 private lemma stepAux_reaches (a : ℕ) (s : LocalStmt) (hs : s ∈ univStmtSet)
     (var : Option Γ') (stk : K' → List Γ') :
     let c' := Turing.TM2.stepAux s var stk
@@ -1645,7 +1577,6 @@ private lemma stepAux_reaches (a : ℕ) (s : LocalStmt) (hs : s ∈ univStmtSet)
     refine ⟨hc', ureaches_single ?_⟩
     simp [DetCM.step, univDetCM, univProg, simState, Turing.TM2.stepAux]
 
-/-- Multi-step TM2 simulation along `StateTransition.Reaches (TM2.step localTr)`. -/
 private lemma tm2_reaches_sim (a : ℕ) {c₁ c₂ : LocalCfg}
     (hreach : StateTransition.Reaches (Turing.TM2.step localTr) c₁ c₂)
     (hc₁ : c₁.l ∈ Finset.insertNone univLabelSet) :
@@ -1673,7 +1604,6 @@ private lemma tm2_reaches_sim (a : ℕ) {c₁ c₂ : LocalCfg}
       rw [hsimEq]
       exact ⟨hc₂, hstep.trans hrest⟩
 
-/-- Complete simulation of `univDetCM` on input `(e, a)` when `(ofNatCode e).eval a = some b`. -/
 lemma univDetCM_eval_reaches (e a : ℕ) (b : Bool)
     (hEval : (Nat.Partrec.Code.ofNatCode e).eval a = Part.some (if b then 1 else 0)) :
     let v0 : Fin univNumRegs → ℕ := fun r => if r = rA then a else if r = rE then e else 0
@@ -1724,16 +1654,12 @@ lemma univDetCM_eval_reaches (e a : ℕ) (b : Bool)
   rw [hDisp] at hPop
   exact ⟨vEnd, hvEndA, hInit.trans (hSim.trans (ureaches_step hsChk hPop))⟩
 
-/-! ### Fixed Compiled Core and `e`-Prefix Machine -/
-
-/-- Number of states of the fixed universal simulator core. -/
 noncomputable def fixedNumStates : ℕ := Fintype.card UnivQ
 
 lemma fixedNumStates_pos : 0 < fixedNumStates := by
   unfold fixedNumStates
   exact Fintype.card_pos_iff.mpr ⟨.main .start⟩
 
-/-- Equivalence `UnivQ ≃ Fin fixedNumStates` mapping `.main .start` to `0`. -/
 noncomputable def univStateEquiv : UnivQ ≃ Fin fixedNumStates :=
   let e0 : UnivQ ≃ Fin fixedNumStates := Fintype.equivFin UnivQ
   e0.trans (Equiv.swap (e0 (.main .start)) ⟨0, fixedNumStates_pos⟩)
@@ -1756,7 +1682,6 @@ lemma fixedAccept_ne_zero : fixedAccept ≠ ⟨0, fixedNumStates_pos⟩ := by
 noncomputable def fixedArrows : List (Arrow fixedNumStates univNumRegs) :=
   univDetCM.compileArrows univStateEquiv
 
-/-- Sub-arrows for parameter `e`: an `e`-step `inc rE` chain followed by shifted `fixedArrows`. -/
 noncomputable def univSubArrows (e : ℕ) : List (Arrow (e + fixedNumStates) univNumRegs) :=
   ((List.finRange e).map fun i =>
     ⟨⟨i.1, by omega⟩, ⟨i.1 + 1, by have := fixedNumStates_pos; omega⟩, .inc rE⟩) ++
@@ -1786,7 +1711,6 @@ lemma univSubArrows_getElem_ge (e i : ℕ) (hge : e ≤ i) (h : i < (univSubArro
   rw [List.getElem_append_right (by simp; exact hge)]
   simp
 
-/-- Pure data-only wrapper matching `TreeSubroutine.wrap` verbatim, independent of `D`. -/
 noncomputable def univTreeMachine (e : ℕ) : CounterMachine :=
   let numStates := e + fixedNumStates
   let Q := univNumRegs + 17 + numStates
@@ -1854,8 +1778,6 @@ noncomputable def univTreeMachine (e : ℕ) : CounterMachine :=
     numRegs := univNumRegs
     arrows := base ++ clr ++ lifted }
 
-/-! ### Prefix-Chain Lemmas for `univSubArrows e` -/
-
 private lemma univSubArrows_no_out_accept (e : ℕ) :
     ∀ a ∈ univSubArrows e, a.src ≠ ⟨e + fixedAccept.1, by omega⟩ := by
   intro a ha hsrc
@@ -1917,7 +1839,6 @@ private lemma univSubArrows_det (e : ℕ) :
     dsimp [mi, mj] at hval
     exact Fin.ext (by omega)
 
-/-- Forward execution of the `e`-step prefix chain followed by a run of `fixedArrows`. -/
 private lemma univSubArrows_complete (e a : ℕ) (D : List ℕ → Bool)
     (hEval : (Nat.Partrec.Code.ofNatCode e).eval a = Part.some (if D (decodeSeq a) then 1 else 0))
     (hD : D (decodeSeq a) = true) :
@@ -2045,7 +1966,6 @@ private lemma univSubArrows_complete (e a : ℕ) (D : List ℕ → Bool)
     change liftRegs (fun _ => 0) vEnd rA = RegVal.ray 0 a
     simp [liftRegs, hvEndA]
 
-/-- Soundness of `univSubArrows e` on arbitrary ray copies. -/
 private lemma univSubArrows_sound (e : ℕ) (D : List ℕ → Bool)
     (hEval : ∀ a : ℕ, (Nat.Partrec.Code.ofNatCode e).eval a =
       Part.some (if D (decodeSeq a) then 1 else 0)) :
@@ -2206,10 +2126,6 @@ private lemma univSubArrows_sound (e : ℕ) (D : List ℕ → Bool)
 
 end UnivSimulator
 
-/-! ### Main Theorems: `univTreeMachine_spec`, `primrec_univTreeMachine_raw`, and Corollary -/
-
-/-- **Main Specification**: If `e` is a `Nat.Partrec.Code` index deciding `D ∘ decodeSeq`,
-    then `univTreeMachine e = sub.wrap` for a `TreeSubroutine D`. -/
 theorem univTreeMachine_spec (e : ℕ) (D : List ℕ → Bool)
     (hEval : ∀ a : ℕ, (Nat.Partrec.Code.ofNatCode e).eval a =
       Part.some (if D (decodeSeq a) then 1 else 0)) :
@@ -2232,7 +2148,6 @@ theorem univTreeMachine_spec (e : ℕ) (D : List ℕ → Bool)
       complete := fun a hD => univSubArrows_complete e a D (hEval a) hD }
   exact ⟨sub, rfl⟩
 
-/-- `e ↦ (univTreeMachine e).toRaw` is primitive recursive. -/
 theorem primrec_univTreeMachine_raw :
     Primrec (fun e : ℕ => (univTreeMachine e).toRaw) := by
   let C : ℕ := univNumRegs + 17
@@ -2361,8 +2276,6 @@ theorem primrec_univTreeMachine_raw :
       hShift
   exact hStates.pair ((Primrec.const univNumRegs).pair hArrows)
 
-/-! ### Primitivity of `decodeSeq` and Corollary for Computable Trees -/
-
 lemma primrec_stripTwos : Primrec stripTwos := by
   let step : Unit → List (ℕ × ℕ) → Option (ℕ × ℕ) := fun _ ih =>
     let n := ih.length
@@ -2438,8 +2351,6 @@ lemma primrec_decodeSeq : Primrec decodeSeq := by
       conv_rhs => unfold decodeSeq
   exact hrec.comp (Primrec.const ()) Primrec.id
 
-/-- **Corollary**: Every computable tree `D : List ℕ → Bool` is realized by `univTreeMachine e`
-    for some index `e : ℕ`. -/
 theorem exists_univTreeMachine_of_computable (D : List ℕ → Bool) (hD : Computable D) :
     ∃ e : ℕ, ∃ sub : TreeSubroutine D, univTreeMachine e = sub.wrap := by
   let f : ℕ → ℕ := fun a => if D (decodeSeq a) then 1 else 0

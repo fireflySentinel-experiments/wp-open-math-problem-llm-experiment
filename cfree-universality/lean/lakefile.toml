@@ -1,5 +1,5 @@
 name = "CFree"
-defaultTargets = ["CFree", "Solution"]
+defaultTargets = ["CFree", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -14,6 +14,10 @@ rev = "v4.35.0-rc4"
 [[lean_lib]]
 name = "CFree"
 globs = ["CFree", "CFree.+"]
+
+[[lean_lib]]
+name = "Challenge"
+globs = ["Challenge", "Challenge.+"]
 
 [[lean_lib]]
 name = "Solution"

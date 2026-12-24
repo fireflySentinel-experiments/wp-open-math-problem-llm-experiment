@@ -1,13 +1,8 @@
-import CFree.Theorem2.CounterMachine
+module
 
-/-!
-# Section 3.2: Counter Machine Lemma (Lemma 3.1) and Infinite-Branch Runs
+public import CFree.Theorem2.CounterMachine
 
-This module proves:
-- `wrap_infRun_countable`: If `D` is a well-founded tree, then `InfRun sub.wrap` is countable.
-- `wrap_branch_runs`: If `D` has an infinite branch, there is a family `runs : (ℕ → Bool) → InfRun sub.wrap`
-  whose instruction-stream map `β ↦ (runs β).arr` is injective.
--/
+@[expose] public section
 
 namespace CFree
 
@@ -15,7 +10,6 @@ namespace TreeSubroutine
 
 variable {D : List ℕ → Bool}
 
-/-- The fixed 28-element prefix of `wrapArrows`. -/
 def wrapBase (sub : TreeSubroutine D) : List (Arrow sub.wrapNumStates sub.numRegs) :=
   [ ⟨sub.stSub sub.accept, sub.stE, .noop⟩,
     ⟨sub.stSub sub.accept, sub.stE, .noop⟩,
@@ -46,7 +40,6 @@ def wrapBase (sub : TreeSubroutine D) : List (Arrow sub.wrapNumStates sub.numReg
     ⟨sub.stAppBack2a, sub.stAppBack2, .inc sub.regA⟩,
     ⟨sub.stAppBack2, sub.stAppLoopV, .isZero sub.regT⟩ ]
 
-/-- The lifted subroutine arrows suffix of `wrapArrows`. -/
 def liftedSubArrows (sub : TreeSubroutine D) : List (Arrow sub.wrapNumStates sub.numRegs) :=
   sub.arrows.map fun a => ⟨sub.stSub a.src, sub.stSub a.dst, a.op⟩
 
@@ -55,7 +48,6 @@ lemma wrapBase_length (sub : TreeSubroutine D) : sub.wrapBase.length = 28 := rfl
 lemma wrapArrows_eq (sub : TreeSubroutine D) :
     sub.wrapArrows = sub.wrapBase ++ sub.clearArrows ++ sub.liftedSubArrows := rfl
 
-/-- Helper for the target state of `clear r` on zero. -/
 def clearNext (sub : TreeSubroutine D) (r : ℕ) : Fin sub.wrapNumStates :=
   if h : r + 1 < sub.numRegs then sub.stClear (r + 1) h else sub.stXferA1
 
@@ -197,7 +189,6 @@ lemma wrapArrows_getElem_sub (sub : TreeSubroutine D) (i : ℕ)
   simp only [liftedSubArrows, List.getElem_map]
   congr 2 <;> simp [hlen]
 
-/-- Classification of every arrow in `sub.wrapArrows` into base (0..27), clear, or lifted sub. -/
 lemma wrapArrow_cases (sub : TreeSubroutine D) (idx : Fin sub.wrapArrows.length) :
     (∃ h : idx.1 < 28, sub.wrapArrows[idx] = sub.wrapBase[idx.1]'(by rw [wrapBase_length]; exact h)) ∨
     (∃ (r : ℕ) (_ : 1 ≤ r) (hr2 : r < sub.numRegs),
@@ -237,9 +228,6 @@ lemma wrapArrow_cases (sub : TreeSubroutine D) (idx : Fin sub.wrapArrows.length)
       refine ⟨j, by dsimp [j]; omega, ?_⟩
       exact sub.wrapArrows_getElem_sub idx.1 (by omega) idx.2
 
-/-! ### Exact outgoing-arrow classification on `Fin sub.wrapNumStates × (Fin sub.numRegs → RegVal)` -/
-
-/-- Convenience abbreviation matching `Config sub.wrap` transparently. -/
 abbrev WrapCfg (sub : TreeSubroutine D) : Type :=
   Fin sub.wrapNumStates × (Fin sub.numRegs → RegVal)
 
@@ -391,7 +379,6 @@ lemma validStep_from_stChoice {sub : TreeSubroutine D} {idx : Fin sub.wrapArrows
   · exact Or.inl ⟨rfl, Prod.ext h.2.1 h.2.2⟩
   · exact Or.inr ⟨rfl, Prod.ext h.2.1 h.2.2⟩
 
-/-- Unified classification for every middle state `numRegs + k` (`k ∈ 0..16, k ≠ 4`). -/
 private lemma validStep_from_mid_exact {sub : TreeSubroutine D} {idx : Fin sub.wrapArrows.length}
     {c c' : sub.WrapCfg} (h : (sub.wrapArrows[idx]).ValidStep c c')
     (hlo : sub.numRegs ≤ c.1.1) (hhi : c.1.1 < sub.numRegs + 17)
@@ -477,7 +464,6 @@ private lemma dec_isZero_contra {R : ℕ} {r : Fin R} {x y₁ y₂ : Fin R → R
   rw [h2.1] at h1
   simp at h1
 
-/-- Determinism of `sub.wrapArrows` away from `stChoice` and `stSub sub.accept`. -/
 lemma wrap_det (sub : TreeSubroutine D) {i j : Fin sub.wrapArrows.length}
     {c c₁ c₂ : sub.WrapCfg}
     (h1 : (sub.wrapArrows[i]).ValidStep c c₁)
@@ -556,7 +542,6 @@ lemma wrap_det (sub : TreeSubroutine D) {i j : Fin sub.wrapArrows.length}
         have hjEq : j₁ = j₂ := sub.det j₁ j₂ (q, c.2) (q₁, c₁.2) (q₂, c₂.2) hs1 hs2
         exact Fin.ext (by rw [hi1, hj2, hjEq])
 
-/-- Staying in post-choice states (`numRegs + 5 ≤ q.1`) unless transitioning to `stE`. -/
 lemma post_closed {sub : TreeSubroutine D} {idx : Fin sub.wrapArrows.length}
     {c c' : sub.WrapCfg} (h : (sub.wrapArrows[idx]).ValidStep c c')
     (hpost : sub.numRegs + 5 ≤ c.1.1) (hne : c'.1 ≠ sub.stE) :
@@ -577,8 +562,6 @@ lemma post_closed {sub : TreeSubroutine D} {idx : Fin sub.wrapArrows.length}
   · rw [hEq] at h; have := congrArg Fin.val h.1; simp [stClear] at this; omega
   · rw [hEq] at h; have := congrArg Fin.val h.1; simp [stClear] at this; omega
   · rw [hEq] at h; have := congrArg Fin.val h.2.1; simp [stSub] at this; omega
-
-/-! ### Concise step extractors for the 16 deterministic middle states -/
 
 private lemma step_from_mid_spec {sub : TreeSubroutine D} {idx : Fin sub.wrapArrows.length}
     {c c' : sub.WrapCfg} (h : (sub.wrapArrows[idx]).ValidStep c c')
@@ -637,22 +620,18 @@ private lemma step_from_mid_spec {sub : TreeSubroutine D} {idx : Fin sub.wrapArr
       intro hkeq
       first | exact Or.inl ⟨hd, ho⟩ | exact Or.inr ⟨hd, ho⟩ | exact ⟨hd, ho⟩ | omega
 
-/-! ### Generic loop-analysis lemmas for one-round execution (`stE → stE`) -/
-
 private lemma ray_of_pred_ray {v : RegVal} {c n : ℕ} (h : v.pred = some (RegVal.ray c n)) :
     v = RegVal.ray c (n + 1) := by
   have := RegVal.succ_of_pred h
   rw [← this]; rfl
 
-/-- Helper to cast `run.cfg` and `run.valid` transparently into `WrapCfg` / `wrapArrows`. -/
-private def runCfg {sub : TreeSubroutine D} (run : InfRun sub.wrap) (t : ℕ) : sub.WrapCfg :=
+def runCfg {sub : TreeSubroutine D} (run : InfRun sub.wrap) (t : ℕ) : sub.WrapCfg :=
   run.cfg t
 
 private lemma runValid {sub : TreeSubroutine D} (run : InfRun sub.wrap) (t : ℕ) :
     (sub.wrapArrows[run.arr t]).ValidStep (runCfg run t) (runCfg run (t + 1)) :=
   run.valid t
 
-/-- Clearing register `r` starting at `stClear r` before reaching `stE` at `t₁`. -/
 private lemma run_clear_reg {sub : TreeSubroutine D} (run : InfRun sub.wrap)
     {r : ℕ} (hr1 : 1 ≤ r) (hr2 : r < sub.numRegs)
     {t t₁ : ℕ} (ht : t < t₁)
@@ -687,7 +666,6 @@ private lemma run_clear_reg {sub : TreeSubroutine D} (run : InfRun sub.wrap)
         split_ifs at this <;> simp [stClear, stXferA1] at this; omega
       exact ⟨t + 1, c, by omega, ht1, hq1, by rw [hop.2, hc], fun j _ => by rw [hop.2]⟩
 
-/-- Clearing all auxiliary registers `r .. numRegs - 1` reaches `stXferA1`. -/
 private lemma run_clear_from {sub : TreeSubroutine D} (run : InfRun sub.wrap)
     {r : ℕ} (hr1 : 1 ≤ r) (hr2 : r < sub.numRegs)
     {t t₁ : ℕ} (ht : t < t₁)
@@ -720,7 +698,6 @@ private lemma run_clear_from {sub : TreeSubroutine D} (run : InfRun sub.wrap)
       · have hjEq : j = ⟨r, hr2⟩ := Fin.ext (by dsimp; have := j.2; omega)
         exact ⟨c, by rw [hjEq, hrr]⟩
 
-/-- Generic single-increment transfer loop. -/
 private lemma run_xfer_loop {sub : TreeSubroutine D} (run : InfRun sub.wrap)
     {st stInc stOut : Fin sub.wrapNumStates} {rSrc rDst : Fin sub.numRegs}
     (hneReg : rSrc ≠ rDst)
@@ -779,7 +756,6 @@ private lemma run_xfer_loop {sub : TreeSubroutine D} (run : InfRun sub.wrap)
       refine ⟨0, cSrc, by omega, hcSrc, hq1, by rw [hop1.2, hcSrc], by rw [hop1.2, hDst]; rfl,
         fun j _ _ => by rw [hop1.2]⟩
 
-/-- Generic double-increment loop. -/
 private lemma run_dbl_loop {sub : TreeSubroutine D} (run : InfRun sub.wrap)
     {st stA stB stOut : Fin sub.wrapNumStates} {rSrc rDst : Fin sub.numRegs}
     (hneReg : rSrc ≠ rDst)
@@ -849,7 +825,6 @@ private lemma run_dbl_loop {sub : TreeSubroutine D} (run : InfRun sub.wrap)
       refine ⟨0, cSrc, by omega, hcSrc, hq1, by rw [hop1.2, hcSrc], by rw [hop1.2, hDst]; rfl,
         fun j _ _ => by rw [hop1.2]⟩
 
-/-- Stepping out of `stChoice` before `t₁` increments `regV` by some `v`. -/
 private lemma run_choice {sub : TreeSubroutine D} (run : InfRun sub.wrap)
     {t t₁ cV m : ℕ} (ht : t < t₁)
     (hStart : (runCfg run t).1 = sub.stChoice)
@@ -885,7 +860,6 @@ private lemma run_choice {sub : TreeSubroutine D} (run : InfRun sub.wrap)
         by rw [hidx, hVOut]; congr 1; omega,
         fun j hj => by rw [hidx, hother j hj, hc1]; dsimp; rw [Function.update_of_ne hj]⟩
 
-/-- Execute `stAppLoopV` for `v` iterations: multiplies `regA` by `2^v` and enters `stSub sub.start`. -/
 private lemma run_appLoopV {sub : TreeSubroutine D} (run : InfRun sub.wrap)
     (copies : Fin sub.numRegs → ℕ)
     {t t₁ x v : ℕ} (ht : t < t₁)
@@ -945,7 +919,6 @@ private lemma run_appLoopV {sub : TreeSubroutine D} (run : InfRun sub.wrap)
         have heq : t + 1 = t₁ := by omega
         rw [heq, hEnd] at hq1
         have := congrArg Fin.val hq1; simp [stE, stAppDbl2] at this
-      -- Double regA into regT
       obtain ⟨k1, cSrc1, hlt1, hsrcEq1, hq2, hA2, hT2, hoth1⟩ :=
         run_dbl_loop run
           (st := sub.stAppDbl2) (stA := sub.stAppDbl2a) (stB := sub.stAppDbl2b) (stOut := sub.stAppBack2)
@@ -964,7 +937,6 @@ private lemma run_appLoopV {sub : TreeSubroutine D} (run : InfRun sub.wrap)
       let t2 := t + 1 + 3 * x + 1
       have hT2' : (runCfg run t2).2 sub.regT = RegVal.ray (copies sub.regT) (2 * x) := by
         simpa [t2] using hT2
-      -- Transfer regT back to regA
       obtain ⟨k2, cSrc2, hlt2, hsrcEq2, hq3, hT3, hA3, hoth2⟩ :=
         run_xfer_loop run
           (st := sub.stAppBack2) (stInc := sub.stAppBack2a) (stOut := sub.stAppLoopV)
@@ -1003,7 +975,6 @@ private lemma run_appLoopV {sub : TreeSubroutine D} (run : InfRun sub.wrap)
     · dsimp [RegOp.ValidStep] at hop1
       rw [hV] at hop1; simp [RegVal.pred] at hop1
 
-/-- Project a segment from `stSub sub.start` to the first return to `stE` into `sub.sound`. -/
 private lemma run_subroutine_to_stE {sub : TreeSubroutine D} (run : InfRun sub.wrap)
     (copies : Fin sub.numRegs → ℕ) {a t t₁ : ℕ}
     (ht : t < t₁)
@@ -1085,8 +1056,6 @@ private lemma run_subroutine_to_stE {sub : TreeSubroutine D} (run : InfRun sub.w
   rw [hidx] at hA
   exact hA
 
-/-- **One-Round Lemma**: Between two consecutive visits `t₀ < t₁` to `stE`, `regA` starts on a ray
-    `ray c₀ a`, ends on `ray c₀ (seqApp a v)`, and `D (decodeSeq (seqApp a v)) = true`. -/
 lemma one_round_spec {sub : TreeSubroutine D} (run : InfRun sub.wrap)
     {t₀ t₁ : ℕ} (ht : t₀ < t₁)
     (hStart : (runCfg run t₀).1 = sub.stE)
@@ -1097,14 +1066,12 @@ lemma one_round_spec {sub : TreeSubroutine D} (run : InfRun sub.wrap)
       (runCfg run t₁).2 sub.regA = RegVal.ray c₀ (seqApp a v) ∧
       D (decodeSeq (seqApp a v)) = true := by
   have hRegs := sub.hRegs
-  -- Step 0: stE -> stClear 1
   have h0 := (sub.validStep_from_stE (runValid run t₀) hStart).2
   have ht01 : t₀ + 1 < t₁ := by
     by_contra hge
     have heq : t₀ + 1 = t₁ := by omega
     have := congrArg (fun x : sub.WrapCfg => x.1.1) h0
     rw [heq, hEnd] at this; simp [stE, stClear] at this
-  -- Step 1: clear 1 .. numRegs - 1 -> stXferA1
   obtain ⟨t_xa1, hlt_xa1_lo, hlt_xa1_hi, hq_xa1, hkeepA, hzeros⟩ :=
     run_clear_from run (r := 1) (by omega) (by omega) ht01 (by rw [h0]) hEnd
   have hA_xa1 : (runCfg run t_xa1).2 sub.regA = (runCfg run t₀).2 sub.regA := by
@@ -1114,7 +1081,6 @@ lemma one_round_spec {sub : TreeSubroutine D} (run : InfRun sub.wrap)
   choose copyAux hcopyAux using hcopy_aux
   have hV_xa1 : (runCfg run t_xa1).2 sub.regV = RegVal.ray (copyAux sub.regV (by simp [regV])) 0 :=
     hcopyAux sub.regV (by simp [regV])
-  -- Step 2: xferA1 -> xfer1A
   obtain ⟨a, c₀, hlt_x1a, hA_ray, hq_x1a, hA_x1a, hV_x1a, hoth_x1a⟩ :=
     run_xfer_loop run
       (st := sub.stXferA1) (stInc := sub.stXferA1Inc) (stOut := sub.stXfer1A)
@@ -1132,7 +1098,6 @@ lemma one_round_spec {sub : TreeSubroutine D} (run : InfRun sub.wrap)
   have hc₁ : copies sub.regV = copyAux sub.regV (by simp [regV]) := by simp [copies, regV]
   have hA0 : (runCfg run t₀).2 sub.regA = RegVal.ray c₀ a := hA_xa1.symm.trans hA_ray
   let t_x1a := t_xa1 + 2 * a + 1
-  -- Step 3: xfer1A -> choice
   obtain ⟨k_a, cSrc_v, hlt_ch, hV_eq, hq_ch, hV_ch, hA_ch, hoth_ch⟩ :=
     run_xfer_loop run
       (st := sub.stXfer1A) (stInc := sub.stXfer1AInc) (stOut := sub.stChoice)
@@ -1147,7 +1112,6 @@ lemma one_round_spec {sub : TreeSubroutine D} (run : InfRun sub.wrap)
   obtain ⟨hcv, hka⟩ := RegVal.ray.inj (hV_eq.symm.trans (by simpa [t_x1a] using hV_x1a))
   subst hcv; subst k_a
   let t_ch := t_x1a + 2 * a + 1
-  -- Step 4: choice -> appDbl1 (chooses `v`)
   obtain ⟨v, hlt_dbl1, hq_dbl1, hV_dbl1, hoth_dbl1⟩ :=
     run_choice run hlt_ch hq_ch hV_ch hEnd
   let t_dbl1 := t_ch + v + 1
@@ -1165,7 +1129,6 @@ lemma one_round_spec {sub : TreeSubroutine D} (run : InfRun sub.wrap)
     exact hcopyAux j hj1
   have hT_dbl1 : (runCfg run t_dbl1).2 sub.regT = RegVal.ray (copies sub.regT) 0 :=
     hAux_dbl1 sub.regT (by simp [regT])
-  -- Step 5: appDbl1 -> appAdd1
   obtain ⟨k_d1, cSrc_d1, hlt_add1, hA_d1_eq, hq_add1, hA_add1, hT_add1, hoth_add1⟩ :=
     run_dbl_loop run
       (st := sub.stAppDbl1) (stA := sub.stAppDbl1a) (stB := sub.stAppDbl1b) (stOut := sub.stAppAdd1)
@@ -1182,7 +1145,6 @@ lemma one_round_spec {sub : TreeSubroutine D} (run : InfRun sub.wrap)
   obtain ⟨hcd1, hkd1⟩ := RegVal.ray.inj (hA_d1_eq.symm.trans hA_dbl1)
   subst cSrc_d1; subst k_d1
   let t_add1 := t_dbl1 + 3 * a + 1
-  -- Step 6: appAdd1 -> appBack1
   obtain ⟨hq_bk1, hop_bk1⟩ :=
     (step_from_mid_spec (runValid run t_add1) (k := 8) (by omega) (by omega)
       (by simp [t_add1, t_dbl1, t_ch, t_x1a, hq_add1, stAppAdd1])).2.2.2.2.2.2.2.1 rfl
@@ -1201,7 +1163,6 @@ lemma one_round_spec {sub : TreeSubroutine D} (run : InfRun sub.wrap)
   have hA_bk1 : (runCfg run t_bk1).2 sub.regA = RegVal.ray c₀ 0 := by
     rw [hop_bk1, Function.update_of_ne (by intro h; have := congrArg Fin.val h; simp [regA, regT] at this)]
     exact hA_add1
-  -- Step 7: appBack1 -> appLoopV
   obtain ⟨k_b1, cSrc_b1, hlt_lv, hT_b1_eq, hq_lv, hT_lv, hA_lv, hoth_lv⟩ :=
     run_xfer_loop run
       (st := sub.stAppBack1) (stInc := sub.stAppBack1a) (stOut := sub.stAppLoopV)
@@ -1231,10 +1192,8 @@ lemma one_round_spec {sub : TreeSubroutine D} (run : InfRun sub.wrap)
     have hjT : j ≠ sub.regT := fun h => by have := congrArg Fin.val h; simp [regT] at this; omega
     rw [hoth_lv j hjT hjA, hop_bk1, Function.update_of_ne hjT, hoth_add1 j hjA hjT]
     exact hAux_dbl1 j (by omega)
-  -- Step 8: appLoopV -> stSub sub.start
   obtain ⟨t_sub, hlt_sub_lo, hlt_sub_hi, hq_sub, hregs_sub⟩ :=
     run_appLoopV run copies hlt_lv hq_lv hEnd hA_lv' hV_lv hT_lv hRest_lv
-  -- Step 9: subroutine -> stE
   have hNoE_sub : ∀ s, t_sub ≤ s → s < t₁ → (runCfg run s).1 ≠ sub.stE :=
     fun s hs1 hs2 => hNoE s (by omega) hs2
   obtain ⟨hD, hA_end⟩ :=
@@ -1243,7 +1202,6 @@ lemma one_round_spec {sub : TreeSubroutine D} (run : InfRun sub.wrap)
   rw [hc₀] at hA_end
   exact ⟨c₀, a, v, hA0, hA_end, hD⟩
 
-/-- When `D` is a well-founded tree, any infinite run of `sub.wrap` visits `stE` only finitely often. -/
 lemma visits_stE_finite {sub : TreeSubroutine D}
     (hTree : IsNatTree fun s => D s = true)
     (hWF : IsWellFoundedTree fun s => D s = true)
@@ -1321,7 +1279,6 @@ lemma visits_stE_finite {sub : TreeSubroutine D}
       simp only [List.length_ofFn, List.getElem_ofFn]
       congr 1; omega
 
-/-- Every infinite run uses arrows `0, 1, 2` only finitely many times. -/
 lemma nondet_steps_eventually_ge_three {sub : TreeSubroutine D}
     (hTree : IsNatTree fun s => D s = true)
     (hWF : IsWellFoundedTree fun s => D s = true)
@@ -1384,8 +1341,6 @@ lemma nondet_steps_eventually_ge_three {sub : TreeSubroutine D}
 
 end TreeSubroutine
 
-/-- **Lemma 3.1 (well-founded direction)**: If `D` is a well-founded tree, the set of infinite
-runs of `sub.wrap` over `RegVal` is countable. -/
 theorem wrap_infRun_countable {D : List ℕ → Bool}
     (hTree : IsNatTree fun s => D s = true)
     (hWF : IsWellFoundedTree fun s => D s = true)
@@ -1448,11 +1403,8 @@ theorem wrap_infRun_countable {D : List ℕ → Bool}
     · funext t; exact (hboth t).2
   exact Function.Injective.countable hinj
 
-/-! ### Infinite-branch direction (`wrap_branch_runs`) -/
-
 namespace TreeSubroutine
 
-/-- A finite valid run segment from `cStart` to `cEnd`. -/
 structure StepSeg (M : CounterMachine) (cStart cEnd : Config M) where
   len : ℕ
   cfg : Fin (len + 1) → Config M
@@ -1550,12 +1502,10 @@ private lemma base_validStep {D} (sub : TreeSubroutine D) (k : ℕ) (hk : k < 28
   change (sub.wrapArrows[k]'(by rw [sub.wrapArrows_length]; omega)).ValidStep c₁ c₂
   rw [sub.wrapArrows_getElem_base k hk]; exact h
 
-/-- Standard ray configuration from a register-value function `Fin sub.numRegs → ℕ`. -/
 private def stdReg {D} (sub : TreeSubroutine D) (v : Fin sub.numRegs → ℕ) :
     Fin sub.numRegs → RegVal :=
   fun r => RegVal.ray 0 (v r)
 
-/-- Build a `StepSeg` clearing register `r` from `n` down to `0`. -/
 private def segClearReg {D} (sub : TreeSubroutine D)
     (r : ℕ) (hr1 : 1 ≤ r) (hr2 : r < sub.numRegs)
     (v : Fin sub.numRegs → ℕ) :
@@ -1616,7 +1566,6 @@ private def segClearReg {D} (sub : TreeSubroutine D)
     rw [hupd] at htail
     exact (StepSeg.single idx hstep).trans htail
 
-/-- Build a `StepSeg` clearing registers `r .. numRegs - 1`. -/
 private def segClearFrom {D} (sub : TreeSubroutine D)
     (r : ℕ) (hr1 : 1 ≤ r) (hr2 : r < sub.numRegs)
     (v : Fin sub.numRegs → ℕ) :
@@ -1663,7 +1612,6 @@ private def segClearFrom {D} (sub : TreeSubroutine D)
       rw [hq, hEq] at s1
       exact s1
 
-/-- Generic forward single-increment transfer segment on standard rays. -/
 private def segXfer {D} (sub : TreeSubroutine D)
     {st stInc stOut : Fin sub.wrapNumStates} {rSrc rDst : Fin sub.numRegs}
     (hne : rSrc ≠ rDst)
@@ -1717,7 +1665,6 @@ private def segXfer {D} (sub : TreeSubroutine D)
     exact ((StepSeg.single (sub.baseIdx kDec hkDec) hs1).trans
       (StepSeg.single (sub.baseIdx kInc hkInc) hs2)).trans tail
 
-/-- Generic forward double-increment loop segment on standard rays. -/
 private def segDbl {D} (sub : TreeSubroutine D)
     {st stA stB stOut : Fin sub.wrapNumStates} {rSrc rDst : Fin sub.numRegs}
     (hne : rSrc ≠ rDst)
@@ -1783,7 +1730,6 @@ private def segDbl {D} (sub : TreeSubroutine D)
       (StepSeg.single (sub.baseIdx kInc1 hkInc1) hs2)).trans
       (StepSeg.single (sub.baseIdx kInc2 hkInc2) hs3)).trans tail
 
-/-- Build a `StepSeg` choosing `val` at `stChoice` and entering `stAppDbl1`. -/
 private def segChoice {D} (sub : TreeSubroutine D) (val : ℕ) (v : Fin sub.numRegs → ℕ) :
     StepSeg sub.wrap (sub.stChoice, sub.stdReg v)
       (sub.stAppDbl1, sub.stdReg (Function.update v sub.regV (v sub.regV + val))) := by
@@ -1812,11 +1758,9 @@ private def segChoice {D} (sub : TreeSubroutine D) (val : ℕ) (v : Fin sub.numR
     rw [hEq] at tail
     exact (StepSeg.single (sub.baseIdx 3 (by omega)) hs).trans tail
 
-/-- Standard register function with `regA = a`, `regV = v`, and all other registers `0`. -/
 private def regAV {D} (sub : TreeSubroutine D) (a v : ℕ) : Fin sub.numRegs → ℕ :=
   fun j => if j.1 = 0 then a else if j.1 = 1 then v else 0
 
-/-- Forward `appLoopV` segment multiplying `regA` by `2^v`. -/
 private def segAppLoopV {D} (sub : TreeSubroutine D) (v x : ℕ) :
     StepSeg sub.wrap (sub.stAppLoopV, sub.stdReg (sub.regAV x v))
       (sub.stSub sub.start, sub.stdReg (sub.regAV (2 ^ v * x) 0)) := by
@@ -1868,7 +1812,6 @@ private def segAppLoopV {D} (sub : TreeSubroutine D) (v x : ℕ) :
     rw [hPow] at sNext
     exact ((StepSeg.single (sub.baseIdx 19 (by omega)) hs1).trans sDbl).trans (sBk.trans sNext)
 
-/-- Bundled result of one complete round from `stE` to `stE` ending with arrow `0`. -/
 private structure OneRoundRes {D} (sub : TreeSubroutine D)
     (a v : ℕ) (regsIn : Fin sub.numRegs → ℕ) where
   regsOut : Fin sub.numRegs → ℕ
@@ -1877,8 +1820,6 @@ private structure OneRoundRes {D} (sub : TreeSubroutine D)
   hPos : 0 < seg.len
   hLastArr : seg.arr ⟨seg.len - 1, by omega⟩ = sub.baseIdx 0 (by omega)
 
-/-- One complete round from `(stE, stdReg regsIn)` to `(stE, stdReg regsOut)` choosing `v`,
-    ending with arrow `0`. -/
 private noncomputable def segOneRound {D} (sub : TreeSubroutine D)
     (a v : ℕ) (hD : D (decodeSeq (seqApp a v)) = true)
     (regsIn : Fin sub.numRegs → ℕ) (hA : regsIn sub.regA = a) :
@@ -2032,7 +1973,6 @@ private noncomputable def segOneRound {D} (sub : TreeSubroutine D)
   refine ⟨regsOut, sFull, hregsOut_A, by simp [sFull, StepSeg.trans, s10, StepSeg.single], ?_⟩
   exact StepSeg.trans_last_arr sPrefix s10 (by simp [s10, StepSeg.single])
 
-/-- Concatenate an infinite sequence of non-empty segments into an `InfRun`. -/
 private noncomputable def concatInfSegs {M : CounterMachine}
     (C : ℕ → Config M)
     (S : ∀ m, StepSeg M (C m) (C (m + 1)))
@@ -2138,8 +2078,6 @@ private noncomputable def concatInfSegs {M : CounterMachine}
 
 end TreeSubroutine
 
-/-- **Section 3.2 (infinite-branch direction)**: If `D` has an infinite branch, there are
-`2^{ℵ₀}` infinite runs of `sub.wrap` with pairwise distinct instruction streams. -/
 theorem wrap_branch_runs {D : List ℕ → Bool}
     (hBranch : HasBranch fun s => D s = true)
     (sub : TreeSubroutine D) :

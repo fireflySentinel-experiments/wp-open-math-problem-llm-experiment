@@ -1,30 +1,21 @@
-import Mathlib.Basic.Countable.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Basic.Finite.Prod
-import Mathlib.Logic.Equiv.List
-import Mathlib.Tactic
+module
 
-/-!
-# General Lemmas on Leveled Trees
+public import Mathlib.Basic.Countable.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Basic.Finite.Prod
+public import Mathlib.Logic.Equiv.List
+public import Mathlib.Tactic
 
-This module provides:
-- `LeveledTree`: a tree stratified by levels `d : ℕ` with a `parent : Node (d + 1) → Node d` map.
-- `konig_inverse_limit`: König's lemma / nonemptiness of inverse limits of nonempty finite sets.
-- `not_countable_branches_iff_hasBinarySubdivision`: for any leveled tree with countable levels,
-  having uncountably many infinite branches is equivalent to containing a binary subdivision
-  of `2^{<ω}`.
--/
+@[expose] public section
 
 namespace CFree
 
-/-- A leveled tree with vertex type `Node d` at depth `d : ℕ` and parent map `parent`. -/
 structure LeveledTree where
   Node : ℕ → Type
   parent : ∀ {d : ℕ}, Node (d + 1) → Node d
 
 namespace LeveledTree
 
-/-- Restriction from level `d₂` to level `d₁ ≤ d₂`, defined directly by recursion on `d₂`. -/
 def restrict (T : LeveledTree) {d₁ : ℕ} : ∀ {d₂ : ℕ}, d₁ ≤ d₂ → T.Node d₂ → T.Node d₁
   | 0, h, x => cast (by congr 1; exact (Nat.eq_zero_of_le_zero h).symm) x
   | d₂ + 1, h, x =>
@@ -60,7 +51,6 @@ lemma restrict_trans (T : LeveledTree) {d₁ d₂ d₃ : ℕ} (h₁₂ : d₁ �
       subst heq
       rw [restrict_refl]
 
-/-- An infinite branch through a leveled tree. -/
 def Branch (T : LeveledTree) : Type :=
   { b : ∀ d : ℕ, T.Node d // ∀ d : ℕ, T.parent (b (d + 1)) = b d }
 
@@ -78,7 +68,6 @@ lemma Branch.restrict_eq {T : LeveledTree} (b : T.Branch) {d₁ d₂ : ℕ} (h :
       subst heq
       exact T.restrict_refl (b.1 (d₂ + 1))
 
-/-- König's lemma for inverse limits of finite nonempty types. -/
 theorem konig_inverse_limit (T : LeveledTree) [∀ d, Finite (T.Node d)]
     (hne : ∀ d, Nonempty (T.Node d)) :
     Nonempty T.Branch := by
@@ -95,7 +84,7 @@ theorem konig_inverse_limit (T : LeveledTree) [∀ d, Finite (T.Node d)]
       obtain ⟨k, _, hk⟩ := hx
       exact ⟨k, hk⟩
     choose f hf using hbd
-    haveI : Fintype (T.Node 0) := Fintype.ofFinite (T.Node 0)
+    have : Fintype (T.Node 0) := Fintype.ofFinite (T.Node 0)
     let K : ℕ := Finset.univ.sup f
     obtain ⟨y⟩ := hne K
     let x0 := T.restrict (Nat.zero_le K) y
@@ -109,7 +98,7 @@ theorem konig_inverse_limit (T : LeveledTree) [∀ d, Finite (T.Node d)]
       ∃ y : T.Node (d + 1), T.parent y = x ∧ Good (d + 1) y := by
     intro d x hx
     by_contra hno
-    haveI : Fintype (T.Node (d + 1)) := Fintype.ofFinite (T.Node (d + 1))
+    have : Fintype (T.Node (d + 1)) := Fintype.ofFinite (T.Node (d + 1))
     let S : Finset (T.Node (d + 1)) := Finset.univ.filter (fun y => T.parent y = x)
     have hbd : ∀ y : T.Node (d + 1), T.parent y = x →
         ∃ k, ∃ h : d + 1 ≤ k, ∀ z : T.Node k, T.restrict h z ≠ y := by
@@ -134,7 +123,7 @@ theorem konig_inverse_limit (T : LeveledTree) [∀ d, Finite (T.Node d)]
     have hyS : y ∈ S := by simp [S, hpy]
     have hfy : f y ≤ K := le_trans (Finset.le_sup hyS) (le_max_right _ _)
     have hspec := (hbd y hpy).choose_spec
-    have hfy_eq : f y = (hbd y hpy).choose := dif_pos hpy
+    have hfy_eq : f y = (hbd y hpy).choose := dite_eq_left hpy
     rw [hfy_eq] at hfy
     let z' := T.restrict hfy z
     have hz' : T.restrict hspec.choose z' = y := by
@@ -148,18 +137,14 @@ theorem konig_inverse_limit (T : LeveledTree) [∀ d, Finite (T.Node d)]
   refine ⟨⟨fun d => (seq d).1, fun d => ?_⟩⟩
   exact (hstep d (seq d).1 (seq d).2).choose_spec.1
 
-/-- General node `Σ d, T.Node d`. -/
 abbrev AnyNode (T : LeveledTree) : Type := Σ d : ℕ, T.Node d
 
-/-- `x` is an ancestor of `y` (possibly equal). -/
 def Ancestor (T : LeveledTree) (x y : T.AnyNode) : Prop :=
   ∃ h : x.1 ≤ y.1, T.restrict h y.2 = x.2
 
-/-- `y` is a strict descendant of `x`. -/
 def StrictDesc (T : LeveledTree) (x y : T.AnyNode) : Prop :=
   x.1 < y.1 ∧ T.Ancestor x y
 
-/-- Two nodes are incomparable in the tree order. -/
 def Incomparable (T : LeveledTree) (x y : T.AnyNode) : Prop :=
   ¬ T.Ancestor x y ∧ ¬ T.Ancestor y x
 
@@ -177,7 +162,6 @@ lemma StrictDesc.trans (T : LeveledTree) {x y z : T.AnyNode}
     (h1 : T.StrictDesc x y) (h2 : T.StrictDesc y z) : T.StrictDesc x z :=
   ⟨lt_trans h1.1 h2.1, h1.2.trans T h2.2⟩
 
-/-- `T` contains a binary tree subdivision `2^{<ω}`. -/
 def HasBinarySubdivision (T : LeveledTree) : Prop :=
   ∃ p : List Bool → T.AnyNode,
     ∀ s : List Bool,
@@ -185,7 +169,6 @@ def HasBinarySubdivision (T : LeveledTree) : Prop :=
       T.StrictDesc (p s) (p (s ++ [true])) ∧
       T.Incomparable (p (s ++ [false])) (p (s ++ [true]))
 
-/-- Helper for recursively building a binary subdivision from a root and a splitter. -/
 private noncomputable def buildBinSub {α : Type*} (root : α) (split : α → α × α) :
     List Bool → α
   | [] => root
@@ -193,8 +176,6 @@ private noncomputable def buildBinSub {α : Type*} (root : α) (split : α → �
     let pair := split (buildBinSub root split s)
     if b then pair.2 else pair.1
 
-/-- A leveled tree with countable levels has uncountably many branches if and only if
-it contains a binary subdivision. -/
 theorem not_countable_branches_iff_hasBinarySubdivision
     (T : LeveledTree) [∀ d, Countable (T.Node d)] :
     ¬ Countable T.Branch ↔ T.HasBinarySubdivision := by
@@ -249,9 +230,9 @@ theorem not_countable_branches_iff_hasBinarySubdivision
         · have hle : d ≤ x.1 := by omega
           rw [← b₁.restrict_eq hle, ← b₂.restrict_eq hle, hb₁, hb₂]
       let LightPair : Type := { y : T.AnyNode // ¬ Heavy y }
-      haveI : Countable T.AnyNode := inferInstance
-      haveI : Countable LightPair := inferInstance
-      haveI : ∀ y : LightPair, Countable { b : T.Branch // b.1 y.1.1 = y.1.2 } := fun y =>
+      have : Countable T.AnyNode := inferInstance
+      have : Countable LightPair := inferInstance
+      have : ∀ y : LightPair, Countable { b : T.Branch // b.1 y.1.1 = y.1.2 } := fun y =>
         not_not.mp y.2
       classical
       let f : { b : T.Branch // b.1 x.1 = x.2 } →
@@ -272,7 +253,7 @@ theorem not_countable_branches_iff_hasBinarySubdivision
         · simp [f, h1, h2] at heq
         · simp [f, h1, h2] at heq
         · dsimp only [f] at heq
-          rw [dite_cond_eq_false (eq_false h1), dite_cond_eq_false (eq_false h2)] at heq
+          rw [dite_eq_right_of_eq_false (eq_false h1), dite_eq_right_of_eq_false (eq_false h2)] at heq
           have heq' := Option.some.inj heq
           exact Subtype.ext (congrArg
             (fun p : Σ y : LightPair, { b : T.Branch // b.1 y.1.1 = y.1.2 } => p.2.1) heq')

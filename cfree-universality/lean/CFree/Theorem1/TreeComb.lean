@@ -1,16 +1,14 @@
-import CFree.Theorem1.ProfileTree
+module
 
-/-!
-# Section 2.4 (effective form): list and FinGraph helpers, splits and explicit bounds
--/
+public import CFree.Theorem1.ProfileTree
+
+@[expose] public section
 
 namespace CFree
 
 open SimpleGraph
 
 section ComputableTree
-
-/-! #### 3.1 Primitive recursive combinators and concrete list helpers -/
 
 def geomSum (k m : ℕ) : ℕ :=
   ∑ i ∈ Finset.range (m + 1), k ^ i
@@ -215,7 +213,6 @@ lemma nodup_vals_iff_evalTuple_inj {dom vals : List ℕ} (hnd : dom.Nodup)
       hndInj hdomEq
     exact Fin.ext (congrArg (Fin.val : Fin dom.length → ℕ) hidxEq)
 
-/-- Canonical sorted list representation of a `Finset (Fin m)`. -/
 noncomputable def finsetToList (m : ℕ) (S : Finset (Fin m)) : List ℕ :=
   (List.range m).filter (fun i => @decide (∃ h : i < m, (⟨i, h⟩ : Fin m) ∈ S) (Classical.propDecidable _))
 
@@ -237,7 +234,6 @@ lemma finsetToList_length (m : ℕ) (S : Finset (Fin m)) :
     (fun x₁ _ x₂ _ h => congrArg Fin.val h)
     (fun u hu => ⟨u.1, List.mem_toFinset.mpr ((mem_finsetToList m S u.1).mpr ⟨u.2, hu⟩), Fin.ext rfl⟩)
 
-/-- Convert a list of naturals to a `Finset (Fin m)`. -/
 def listToFinset (m : ℕ) (A : List ℕ) : Finset (Fin m) :=
   Finset.univ.filter (fun u : Fin m => memNatB u.1 A = true)
 
@@ -260,8 +256,6 @@ lemma listToFinset_card_of_sublist {m : ℕ} {A : List ℕ}
     (fun x hx => (mem_listToFinset m A _).mpr (List.mem_toFinset.mp hx))
     (fun _ _ _ _ h => congrArg Fin.val h)
     (fun u hu => ⟨u.1, List.mem_toFinset.mpr ((mem_listToFinset m A u).mp hu), Fin.ext rfl⟩)
-
-/-! #### 3.2 Concrete `FinGraph` enumeration, adjacency, and `avoidsFinB` -/
 
 def emptyFinGraph : FinGraph where
   n := 0
@@ -397,8 +391,6 @@ lemma avoidsFinB_eq_true (C : List FinGraph) (G : FinGraph) :
     | false => rfl
     | true => exact False.elim (h F hF ((hasCopyB_eq_true F G).mp hb))
 
-/-! #### 3.3 Concrete splits `allSplitsB` and `Primrec` of explicit bounds -/
-
 def isValidSplitColorB (F : FinGraph) (col : List ℕ) : Bool :=
   (col.length == F.n) &&
   col.all (fun c => decide (c < 3)) &&
@@ -462,7 +454,7 @@ lemma splitToRaw_mem (C : List FinGraph) (σ : Split C) :
           by_contra h
           have hc1 := hcond.1
           simp only [h, ↓reduceIte] at hc1
-          split_ifs at hc1 <;> omega
+          split_ifs at hc1
         have hvR : (⟨v, hv⟩ : Fin σ.graph.n) ∈ σ.R := by
           have hvNotL : (⟨v, hv⟩ : Fin σ.graph.n) ∉ σ.L := by
             intro h; have hc2 := hcond.2; simp only [h, ↓reduceIte] at hc2; omega
@@ -559,7 +551,7 @@ def rawSplitEquiv (C : List FinGraph) : Split C ≃ { s : ℕ × List ℕ // s �
         subst haEq
         rw [hgetD a] at ha
         split_ifs at ha with h1 h2
-        all_goals first | assumption | omega
+        all_goals assumption
       · intro huL
         refine ⟨u, ?_, Fin.ext rfl⟩
         rw [hgetD u]

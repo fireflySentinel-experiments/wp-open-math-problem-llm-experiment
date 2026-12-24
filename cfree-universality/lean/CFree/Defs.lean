@@ -1,25 +1,15 @@
-import Mathlib.Combinatorics.SimpleGraph.Copy
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Computability.Primrec.List
-import Mathlib.Computability.Reduce
-import Mathlib.Basic.Countable.Small
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Logic.Encodable.Basic
-import Mathlib.Tactic
+module
 
-/-!
-# Core definitions for C-free graph universality
+public import Mathlib.Combinatorics.SimpleGraph.Copy
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Computability.Primrec.List
+public import Mathlib.Computability.Reduce
+public import Mathlib.Basic.Countable.Small
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Logic.Encodable.Basic
+public import Mathlib.Tactic
 
-This module defines:
-- Concrete finite simple graphs `FinGraph` with `DecidableEq` and `Primcodable` instances.
-- Forbidden-subgraph avoidance `AvoidsFin` (for finite lists of finite graphs) and
-  `AvoidsGen` (for finite lists of arbitrary graphs, possibly infinite).
-- Existence of countable strong and weak universal graphs, under both conventions for
-  "countable":
-  - `HasStrongUniversal` / `HasWeakUniversal`: countable includes finite (`Countable V`).
-  - `HasInfStrongUniversal` / `HasInfWeakUniversal`: countably infinite (`Countable V ∧ Infinite V`).
-- Natural-number trees (`IsNatTree`, `HasBranch`, `IsWellFoundedTree`).
--/
+@[expose] public section
 
 universe u v
 
@@ -27,8 +17,6 @@ namespace CFree
 
 open SimpleGraph
 
-/-- A concrete finite simple graph on `Fin n`, suitable for decidable computations
-and `Primcodable` encodings. -/
 structure FinGraph where
   n : ℕ
   adj : Fin n → Fin n → Bool
@@ -37,7 +25,6 @@ structure FinGraph where
 
 namespace FinGraph
 
-/-- The `SimpleGraph (Fin G.n)` associated to a concrete `FinGraph`. -/
 def toSimpleGraph (G : FinGraph) : SimpleGraph (Fin G.n) where
   Adj i j := G.adj i j = true
   symm := ⟨fun i j h => by rw [G.symm]; exact h⟩
@@ -46,7 +33,6 @@ def toSimpleGraph (G : FinGraph) : SimpleGraph (Fin G.n) where
 instance (G : FinGraph) : DecidableRel G.toSimpleGraph.Adj :=
   fun i j => inferInstanceAs (Decidable (G.adj i j = true))
 
-/-- Convert any decidable `SimpleGraph (Fin n)` to a `FinGraph`. -/
 def ofSimpleGraph {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : FinGraph where
   n := n
   adj i j := decide (G.Adj i j)
@@ -84,11 +70,9 @@ instance : DecidableEq FinGraph := fun G H =>
   else
     isFalse (fun h => hn (ext_iff.mp h).1)
 
-/-- Convert a `FinGraph` to a flat raw representation `(n, list of n*n booleans)`. -/
 def toRaw (G : FinGraph) : ℕ × List Bool :=
   (G.n, (List.ofFn fun i : Fin G.n => List.ofFn fun j : Fin G.n => G.adj i j).flatten)
 
-/-- Validity predicate for a raw representation `(n, bs)`. -/
 def validRaw (p : ℕ × List Bool) : Bool :=
   let n := p.1
   let bs := p.2
@@ -109,7 +93,7 @@ lemma flatten_ofFn_length {n : ℕ} (f : Fin n → Fin n → Bool) :
       simp
   rw [h1, List.sum_replicate, smul_eq_mul]
 
-lemma getElem_flatten_uniform (L : List (List Bool)) (k : ℕ) (hk : 0 < k)
+lemma getElem_flatten_uniform (L : List (List Bool)) (k : ℕ)
     (hL : ∀ x ∈ L, x.length = k) (p q : ℕ) (hp : p < L.length) (hq : q < k)
     (hpq : p * k + q < L.flatten.length) :
     L.flatten[p * k + q]'hpq = (L[p]'hp)[q]'(by rw [hL _ (List.getElem_mem hp)]; exact hq) := by
@@ -140,9 +124,8 @@ lemma getElem_flatten_ofFn {n : ℕ} (f : Fin n → Fin n → Bool)
     (hidx : i.1 * n + j.1 < (List.ofFn fun a : Fin n => List.ofFn fun b : Fin n => f a b).flatten.length) :
     (List.ofFn fun a : Fin n => List.ofFn fun b : Fin n => f a b).flatten[i.1 * n + j.1]'hidx =
       f i j := by
-  have hn : 0 < n := Nat.pos_of_ne_zero (by intro h; exact Fin.elim0 (h ▸ i))
   have step := getElem_flatten_uniform
-    (List.ofFn fun a : Fin n => List.ofFn fun b : Fin n => f a b) n hn
+    (List.ofFn fun a : Fin n => List.ofFn fun b : Fin n => f a b) n
     (by intro x hx; rw [List.mem_ofFn] at hx; rcases hx with ⟨a, rfl⟩; simp)
     i.1 j.1 (by simp) j.2 hidx
   simpa using step
@@ -172,7 +155,6 @@ lemma validRaw_toRaw (G : FinGraph) : validRaw G.toRaw = true := by
     simp only [toRaw] at h1 h2
     rw [h1, h2, G.symm]
 
-/-- Reconstruct a `FinGraph` from a valid raw representation. -/
 def ofRaw (p : {p : ℕ × List Bool // validRaw p = true}) : FinGraph where
   n := p.1.1
   adj i j := p.1.2.getD (i.1 * p.1.1 + j.1) false
@@ -193,7 +175,6 @@ def ofRaw (p : {p : ℕ × List Bool // validRaw p = true}) : FinGraph where
     rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hlt] at h0 ⊢
     exact h0
 
-/-- Equivalence between `FinGraph` and valid raw representations. -/
 def rawEquiv : FinGraph ≃ {p : ℕ × List Bool // validRaw p = true} where
   toFun G := ⟨G.toRaw, validRaw_toRaw G⟩
   invFun := ofRaw
@@ -316,23 +297,15 @@ instance : Primcodable {p : ℕ × List Bool // validRaw p = true} :=
 instance : Primcodable FinGraph :=
   Primcodable.ofEquiv {p : ℕ × List Bool // validRaw p = true} rawEquiv
 
-/-- A `FinGraph` is connected if its underlying `SimpleGraph` is connected (nonempty and
-preconnected). -/
 def Connected (G : FinGraph) : Prop := G.toSimpleGraph.Connected
 
-/-- A `FinGraph` has at least one edge. -/
 def HasEdge (G : FinGraph) : Prop := ∃ i j : Fin G.n, G.toSimpleGraph.Adj i j
 
 end FinGraph
 
-/-! ### Avoidance and Universal Graphs -/
-
-/-- A graph `G` avoids a finite list `C` of concrete finite forbidden graphs if no `F ∈ C`
-has an edge-preserving injection (`SimpleGraph.Copy`) into `G`. -/
 def AvoidsFin {V : Type*} (C : List FinGraph) (G : SimpleGraph V) : Prop :=
   ∀ F ∈ C, F.toSimpleGraph.Free G
 
-/-- A graph `G` avoids a finite list `C` of arbitrary (possibly infinite) forbidden graphs. -/
 def AvoidsGen {V : Type*} (C : List (Σ W : Type u, SimpleGraph W)) (G : SimpleGraph V) : Prop :=
   ∀ F ∈ C, F.2.Free G
 
@@ -354,58 +327,48 @@ lemma avoidsGen_of_embedding {V W : Type*} {C : List (Σ X : Type u, SimpleGraph
     (f : G ↪g H) (hH : AvoidsGen C H) : AvoidsGen C G :=
   avoidsGen_of_copy f.toCopy hH
 
-/-- `U` is a countable strong universal member for `C` (countable includes finite). -/
 def IsStrongUniversal (C : List FinGraph) (U_V : Type) (U : SimpleGraph U_V) : Prop :=
   Countable U_V ∧ AvoidsFin C U ∧
     ∀ (V : Type) [Countable V] (G : SimpleGraph V), AvoidsFin C G → Nonempty (G ↪g U)
 
-/-- Existence of a countable strong universal `C`-free graph (countable includes finite). -/
 def HasStrongUniversal (C : List FinGraph) : Prop :=
   ∃ (U_V : Type) (U : SimpleGraph U_V), IsStrongUniversal C U_V U
 
-/-- Existence of a countable weak universal `C`-free graph (countable includes finite). -/
 def HasWeakUniversal (C : List FinGraph) : Prop :=
   ∃ (U_V : Type) (U : SimpleGraph U_V),
     Countable U_V ∧ AvoidsFin C U ∧
       ∀ (V : Type) [Countable V] (G : SimpleGraph V), AvoidsFin C G → Nonempty (G.Copy U)
 
-/-- Existence of a countably infinite strong universal `C`-free graph (Section 7). -/
 def HasInfStrongUniversal (C : List FinGraph) : Prop :=
   ∃ (U_V : Type) (U : SimpleGraph U_V),
     Countable U_V ∧ Infinite U_V ∧ AvoidsFin C U ∧
       ∀ (V : Type) [Countable V] [Infinite V] (G : SimpleGraph V),
         AvoidsFin C G → Nonempty (G ↪g U)
 
-/-- Existence of a countably infinite weak universal `C`-free graph (Section 7). -/
 def HasInfWeakUniversal (C : List FinGraph) : Prop :=
   ∃ (U_V : Type) (U : SimpleGraph U_V),
     Countable U_V ∧ Infinite U_V ∧ AvoidsFin C U ∧
       ∀ (V : Type) [Countable V] [Infinite V] (G : SimpleGraph V),
         AvoidsFin C G → Nonempty (G.Copy U)
 
-/-- General version of strong universality for finite lists of arbitrary (possibly infinite)
-forbidden graphs (Theorem 3). -/
 def HasStrongUniversalGen (C : List (Σ W : Type u, SimpleGraph W)) : Prop :=
   ∃ (U_V : Type) (U : SimpleGraph U_V),
     Countable U_V ∧ AvoidsGen C U ∧
       ∀ (V : Type) [Countable V] (G : SimpleGraph V), AvoidsGen C G → Nonempty (G ↪g U)
 
-/-- General version of strong universality for countably infinite graphs (Section 7). -/
 def HasInfStrongUniversalGen (C : List (Σ W : Type u, SimpleGraph W)) : Prop :=
   ∃ (U_V : Type) (U : SimpleGraph U_V),
     Countable U_V ∧ Infinite U_V ∧ AvoidsGen C U ∧
       ∀ (V : Type) [Countable V] [Infinite V] (G : SimpleGraph V),
         AvoidsGen C G → Nonempty (G ↪g U)
 
-/-- Universe-invariance: every countable graph in any universe `Type v` is isomorphic to one
-in `Type 0`, so `IsStrongUniversal` embeds all countable `C`-free graphs in every universe. -/
 theorem IsStrongUniversal.embed_any_univ {C : List FinGraph} {U_V : Type} {U : SimpleGraph U_V}
     (hU : IsStrongUniversal C U_V U)
     {V : Type v} [Countable V] (G : SimpleGraph V) (hG : AvoidsFin C G) :
     Nonempty (G ↪g U) := by
   obtain ⟨e, he⟩ := Countable.exists_injective_nat V
   let S : Type := Set.range e
-  haveI : Countable S := inferInstance
+  have : Countable S := inferInstance
   let eEquiv : V ≃ S := Equiv.ofInjective e he
   let G' : SimpleGraph S := G.map eEquiv.toEmbedding
   have hIso : G ≃g G' := SimpleGraph.Iso.map eEquiv G
@@ -423,22 +386,15 @@ theorem hasInfStrongUniversal_imp_weak {C : List FinGraph} (h : HasInfStrongUniv
   rcases h with ⟨U_V, U, hcnt, hinf, hav, huniv⟩
   exact ⟨U_V, U, hcnt, hinf, hav, fun V _ _ G hG => let ⟨e⟩ := huniv V G hG; ⟨e.toCopy⟩⟩
 
-/-! ### Natural-number trees and well-foundedness -/
-
-/-- A subset `T` of `List ℕ` is a tree if it is closed under prefixes. -/
 def IsNatTree (T : List ℕ → Prop) : Prop :=
   ∀ s t, t <+: s → T s → T t
 
-/-- A tree `T ⊆ ℕ^{<ω}` has an infinite branch. -/
 def HasBranch (T : List ℕ → Prop) : Prop :=
   ∃ f : ℕ → ℕ, ∀ d : ℕ, T (List.ofFn fun i : Fin d => f i)
 
-/-- A tree `T ⊆ ℕ^{<ω}` is well-founded (has no infinite branch). -/
 def IsWellFoundedTree (T : List ℕ → Prop) : Prop :=
   ¬ HasBranch T
 
-/-- Equivalence between `IsWellFoundedTree` and order-theoretic `WellFounded` of the
-one-step extension relation on nodes of `T`. -/
 theorem isWellFoundedTree_iff_wellFounded {T : List ℕ → Prop} (hT : IsNatTree T) :
     IsWellFoundedTree T ↔
       WellFounded (fun s t : Subtype T => ∃ a : ℕ, s.1 = t.1 ++ [a]) := by
@@ -459,7 +415,7 @@ theorem isWellFoundedTree_iff_wellFounded {T : List ℕ → Prop} (hT : IsNatTre
         apply List.ext_getElem
         · simp
         · intro i h1 h2
-          simp [g, h1]
+          simp [g]
       | succ n ih =>
         rw [ha n, ih]
         apply List.ext_getElem
