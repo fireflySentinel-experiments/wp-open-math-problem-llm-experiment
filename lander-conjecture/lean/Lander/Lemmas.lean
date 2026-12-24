@@ -1,6 +1,6 @@
 module
 
-public import Challenge.Defs
+public import Lander.Defs
 
 @[expose] public section
 

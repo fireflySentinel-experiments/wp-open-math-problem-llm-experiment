@@ -1,6 +1,6 @@
 module
 
-public import Challenge.Defs
+public import Lander.Defs
 public import Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality
 
 @[expose] public section
