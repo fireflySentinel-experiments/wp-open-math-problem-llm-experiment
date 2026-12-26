@@ -1,0 +1,518 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite}
+\usepackage[hidelinks,pdfauthor={Qiyuan Gu},pdftitle={Failure of global piecewise smooth SYZ for varying Kaehler classes near a large complex structure limit}]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{section}{Section}{Sections}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\title{Failure of global piecewise smooth SYZ for varying\\ K\"ahler classes near a large complex structure limit}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a maximally unipotent projective degeneration of abelian threefolds and a real analytic family of flat K\"ahler metrics on its smooth fibres. For every sufficiently small nonzero parameter, no closed special Lagrangian integral current of any phase has support homeomorphic to a three-torus. In particular there is no global piecewise smooth special Lagrangian torus fibration. The difference from the product principal polarization metrics is \(o(|q|^N)\) in relative norm for every \(N>0\), where \(q\) is the base parameter. Each fibre with its specified metric and \(B\)-field has a mirror in the sense of Kapustin and Orlov. Along an explicit sequence tending to the limit both sides are abelian varieties and the same data satisfy the algebraic mirror criterion of Golyshev, Lunts and Orlov. We also give pairs approaching large complex structure limits on both sides with one fixed integral mirror isometry.
+\end{abstract}
+
+\section{Introduction}
+
+In the proposal of Strominger, Yau and Zaslow~\cite{SYZ}, a point on a mirror manifold corresponds to a special Lagrangian torus with a flat line bundle. The formulation of Gross~\cite[Conjecture~0.2]{Gross} asks for fibrations on the two members of a mirror pair, with special Lagrangian tori as general fibres. Joyce's work~\cite{Joyce} explains why one should allow piecewise smooth fibrations in dimension three. We construct mirror pairs arbitrarily close to a large complex structure limit for which one side contains no special Lagrangian torus of any phase.
+
+We take the Calabi--Yau data in~\cite[Introduction and Definition~0.1]{Gross} to include the Ricci-flat K\"ahler metric and a nowhere vanishing holomorphic volume form. For our abelian threefolds the metric is flat. Its K\"ahler class varies with the parameter and enters the mirror isomorphism.
+
+For \(q=e^{2\pi i\tau}\), \(\operatorname{Im}\tau>0\), write \(E_\tau=\C/(\Z+\tau\Z)\) and \(X_q=E_\tau^3\). Let \(g_q^0\) be the flat metric of the product principal polarization. We use \(dz_1\wedge dz_2\wedge dz_3\) for the holomorphic volume form, up to normalization.
+
+\begin{theorem}\label{thm:main}
+The family \(X_q\) admits a flat projective extension across \(q=0\) with maximally unipotent monodromy on \(H^3\). On \(0<|q|<e^{-6\pi}\) there are explicit real analytic families of flat K\"ahler metrics \(g_q\) and real \(B\)-fields \(B_q\) with the following properties.
+\begin{enumerate}
+\item For every \(N>0\),
+\[
+ \sup_{X_q}|g_q-g_q^0|_{g_q^0}=o(|q|^N).
+\]
+\item For every \(q\) in the punctured disc, \(X_q\) with metric \(g_q\) admits no nonzero closed special Lagrangian integral current of any phase supported in a topologically embedded three-torus.
+\item Each \((X_q,g_q,B_q)\) has a compact complex torus as a mirror in the sense of Kapustin and Orlov~\cite[Theorem~2.2]{KO}. At
+\begin{equation}\label{eq:sequence}
+ q_m=-\exp(-\pi\sqrt{4m-1}),\qquad m\in\Z,\quad m\geq10,
+\end{equation}
+one can take a projective mirror with polarization \(P_m\) of type \((1,1,4m-1)\) and complexified K\"ahler class
+\[
+ \check B_m+i\check\omega_m=\frac{-1+i/\sqrt{4m-1}}{2m}\,P_m .
+\]
+At these parameters the two sides are also mirror algebraic pairs in the sense of Golyshev, Lunts and Orlov~\cite[Definition~9.2]{GLO}.
+\end{enumerate}
+\end{theorem}
+
+Thus the global SYZ assertion with the given Calabi--Yau metrics fails even for piecewise smooth fibrations and with no condition on the discriminant. The obstruction applies to the current formulation of special Lagrangian fibres~\cite[Definition~3.1]{Joyce}.
+
+A calibrated torus determines a rational Lagrangian plane in first homology. Entov and Verbitsky~\cite[Remark~1.2]{EV} note that a choice of symplectic form can exclude homologically nontrivial Lagrangian tori. We exclude rational Lagrangian planes simultaneously at every point of a punctured disc. To obtain the mirror at these very forms, we use the direct sum of first homology and first cohomology. In the projective pairs the two isotropic summands of the doubled mirror lattice project to rank-five sublattices of first homology. The criterion for duality along three fibre directions in~\cite[(63)]{KOW} would require a rational Lagrangian three-plane.
+
+The two members can also tend to large complex structure limits simultaneously. The next construction uses a single integral isometry in the marked lattices and has zero \(B\)-field on the side where the tori are excluded.
+
+\begin{theorem}\label{thm:both}
+There are two flat projective maximally unipotent degenerations of abelian threefolds and sequences of smooth fibres tending to their respective central fibres which form mirror algebraic pairs. On the first side the \(B\)-field is zero and no nonzero closed special Lagrangian integral current of any phase is supported in a topologically embedded three-torus. The integral mirror isometry in the chosen markings is independent of the index.
+\end{theorem}
+
+We first prove the topological obstruction in \Cref{sec:currents} and construct the metrics in \Cref{sec:forms}. The two mirror constructions in \Cref{sec:mirror} use the same four-dimensional linear algebra. In \Cref{sec:joint} we identify a second degeneration by its period matrix. In \Cref{sec:surface} we apply the construction at fixed complex structure.
+
+\begin{theorem}\label{thm:conseq}
+On \(E_{(1+i\sqrt3)/2}^2\) every flat K\"ahler form of volume one with zero \(B\)-field has a mirror abelian surface. The locus admitting a special Lagrangian torus is a countable union of proper hyperplane sections of this volume locus. In every complex dimension \(n\geq2\) there are mirror abelian varieties with zero \(B\)-field on the first side and no special Lagrangian \(n\)-torus there. For \(n\geq4\) there are also self-mirror examples without such a torus.
+\end{theorem}
+
+\section{Calibrated tori and rational planes}\label{sec:currents}
+
+Let \(M=V/\Gamma\) be a flat complex torus of dimension \(n\geq2\), with invariant K\"ahler form \(\omega\) and invariant holomorphic volume form \(\Theta\). We call a real subspace of \(V\) rational if it is spanned by elements of \(\Gamma\).
+
+\begin{lemma}\label[lemma]{lem:torus}
+If a nonzero closed special Lagrangian integral \(n\)-current on \(M\) has support contained in the image of a topological embedding \(j:T^n\hookrightarrow M\), then \(\Gamma\) contains \(n\) independent vectors spanning a Lagrangian plane. Conversely, the translates of any rational Lagrangian plane give a special Lagrangian torus fibration for a suitable phase.
+\end{lemma}
+
+\begin{proof}
+Let \(C\) be the current. After a choice of phase and normalization, \(C(\operatorname{Re}(e^{-i\theta}\Theta))\) is its positive mass. Thus its homology class is nonzero. We claim that this class is a real multiple of \(j_*[T^n]\).
+
+Indeed, \(j^{-1}\) extends to a continuous map \(r:U\to T^n\) on a neighbourhood of the image. To see this, embed \(T^n\) as a product of unit circles, extend the real coordinate functions by the Tietze extension theorem and project radially in each factor after shrinking \(U\). Shrinking again, \(jr\) is homotopic in \(M\) to the inclusion of \(U\), by short geodesics. Since \(C\) is closed and compactly supported in \(U\), evaluation on closed forms factors through \(H^n(U,\R)\). Restriction from \(M\) to \(U\) factors as \(r^*j^*\), proving the claim since \(H^n(T^n,\R)\) is one-dimensional.
+
+For an oriented basis \(v_1,\ldots,v_n\) of \(H_1(T^n,\Z)\), put \(w_i=j_*v_i\). Pairing with products of integral one-classes gives
+\begin{equation}\label{eq:wedge}
+ j_*[T^n]=w_1\wedge\cdots\wedge w_n\in\bigwedge^n\Gamma.
+\end{equation}
+The vectors are independent. The approximate tangent planes of \(C\) are Lagrangian almost everywhere, so \(C(\omega\wedge\eta)=0\) for every constant \((n-2)\)-form \(\eta\). By~\eqref{eq:wedge}, taking exterior products of covectors dual to any \(n-2\) of the \(w_i\) gives \(\omega(w_i,w_j)=0\) for the remaining pair. Conversely, a rational Lagrangian plane descends to a compact subtorus. Its phase is constant and all its translates have that phase.
+\end{proof}
+
+
+\section{A family without rational Lagrangian three-planes}\label{sec:forms}
+
+Put \(\tau=u+iT\) and \(z_j=x_j+\tau y_j\), where \(x_j,y_j\) are real coordinates modulo one. We take \(T>3\). The standard Weierstrass uniformization identifies the family \(E_\tau\) with
+\[
+ y^2z=x^3-3E_4(q)xz^2-2E_6(q)z^3
+\]
+in the projective plane, with the normalized Eisenstein series \(E_4,E_6\). Their constant terms are one and \(E_4^3-E_6^2\) has a simple zero at the origin. Thus we have a flat projective family of cubics with nodal central fibre. Its triple fibre product gives the claimed extension.
+
+Under a circuit about zero the marking changes by \(\tau\mapsto\tau+1\). With a choice of orientation of the circuit, the logarithm \(N\) of monodromy sends each \(dx_j\) to \(dy_j\) and each \(dy_j\) to zero on \(H^1\). On \(H^3\) it acts as a derivation. Hence \(N^4=0\) and
+\[
+ N^3(dx_1\wedge dx_2\wedge dx_3)=6\,dy_1\wedge dy_2\wedge dy_3.
+\]
+It follows that \((\exp N-\id)^4=0\ne(\exp N-\id)^3\), the large complex structure limit condition of~\cite[Section~5, p.~20]{Gross}.
+
+For a real symmetric \(3\times3\) matrix \(S\) and a real alternating \(3\times3\) matrix \(A\), set
+\[
+ L(S)=\sum_{i,j}S_{ij}\,dx_i\wedge dy_j,\qquad
+ R_\tau(A)=\sum_{i<j}A_{ij}\operatorname{Re}(dz_i\wedge d\bar z_j).
+\]
+Both are real \((1,1)\)-forms. In fact, in the coframe
+\[
+ X_j=(dx_j+u\,dy_j)/\sqrt T,\qquad Y_j=\sqrt T\,dy_j
+\]
+they are \(\sum S_{ij} X_i\wedge Y_j\) and \(T\sum_{i<j}A_{ij}(X_i\wedge X_j+Y_i\wedge Y_j)\), respectively. This coframe is single-valued since changing \(\tau\) to \(\tau+1\) changes \(x_j\) to \(x_j-y_j\). It is orthonormal for \(g_q^0\), with K\"ahler form \(\rho=L(\id)\).
+
+The matrices \(A\) and \(D=D^t\) are specified by
+\begin{equation}\label{eq:coeff}
+ (A_{12},A_{13},A_{23})=(\sqrt2,\sqrt3,\sqrt5),\qquad
+ D=\begin{pmatrix}
+ \sqrt7&\sqrt{11}&\sqrt{13}\\
+ \sqrt{11}&\sqrt{17}&\sqrt{19}\\
+ \sqrt{13}&\sqrt{19}&\sqrt{23}
+ \end{pmatrix}.
+\end{equation}
+Write \(V\) for the tangent space of the first two elliptic factors. The forms used in the proof are
+\begin{equation}\label{eq:metric}
+ \epsilon=e^{-T^2},\qquad
+ W_q=\rho+\epsilon\big(L(D)+R_\tau(A)\big),\qquad
+ \omega_q=\frac{W_q}{\big(\int_{E_\tau^2}(W_q|_V)^2/2\big)^{1/2}} .
+\end{equation}
+In the orthonormal coframe the operator norm of the perturbation is bounded by \((15+6T)e^{-T^2}<1\), by the absolute row sums. Thus \(W_q\) is positive. The normalization makes the volume on the first two factors equal to one. It changes the form by a factor \(1+O(Te^{-T^2})\). As \(|q|=e^{-2\pi T}\), the flat metric \(g_q\) of \(\omega_q\) satisfies the estimate in \Cref{thm:main}. The restriction to the plane spanned by \(\partial_{x_1},\partial_{x_2}\) is nonzero, so \(\omega_q\) is never proportional to \(\rho\).
+
+\begin{proposition}\label[proposition]{prop:no}
+For every \(T>3\) and every \(u\in\R\), no rational three-plane is isotropic for \(W_q\).
+\end{proposition}
+\begin{proof}
+Suppose \(U\subset\R^3_x\oplus\R^3_y\) were such a plane. We first show that the map
+\begin{equation}\label{eq:restriction}
+ \operatorname{Sym}_3(\Q)\longrightarrow \bigwedge^2 U_\Q^*,
+ \qquad S\longmapsto L(S)|_{U_\Q}
+\end{equation}
+is onto, where \(U_\Q=U\cap\Q^6\). Otherwise a nonzero rational bivector annihilates its image. Every bivector in dimension three is decomposable, so there is a rational two-plane \(M\subset U\) on which every \(L(S)\) vanishes.
+
+The diagonal entries of \(S\) show that every coordinate projection \((x_i,y_i):M\to\R^2\) has rank at most one. Write the nonzero projections as \(l_i c_i\), with \(l_i\) a rational linear form on \(M\) and \(c_i\in\Q^2\). The off-diagonal entries give
+\[
+ \det(c_i,c_j)\,l_i\wedge l_j=0 .
+\]
+Two of the \(l_i\) must be independent since the projections together are injective. It follows first for their two vectors, and then for every \(c_i\), that all the vectors are proportional. Consequently \(M\) has a basis \((sv,tv),(sw,tw)\), with \(s,t\in\Q\) not both zero and \(v,w\in\Q^3\) independent. On this basis \(W_q\) takes the value
+\[
+ \epsilon\,|s+t\tau|^2\,v^t A w .
+\]
+This is nonzero by the rational independence of the three upper entries of \(A\). This proves surjectivity.
+
+Expand \(R_\tau(A)=R_0+uR_1+(u^2+T^2)R_2\) by taking real parts, so that
+\[
+ (R_0,R_1,R_2)=\sum_{i<j}A_{ij}
+ \big(dx_i\wedge dx_j,\ dx_i\wedge dy_j+dy_i\wedge dx_j,\ dy_i\wedge dy_j\big).
+\]
+On \(U\) the equation \(W_q=0\) reads
+\begin{equation}\label{eq:three}
+ e^{T^2}\rho|_U+uR_1|_U+(u^2+T^2)R_2|_U=-(R_0+L(D))|_U .
+\end{equation}
+In a rational basis the three columns on the left have entries in \(k=\Q(\sqrt2,\sqrt3,\sqrt5)\). If they were dependent, a nonzero functional over \(k\) would kill all three and hence also the right side. The six entries of \(D\) on and above the diagonal, together with 1, are linearly independent over \(k\), by the independent square classes of the nine primes in~\eqref{eq:coeff}. The functional would therefore vanish on every \(L(S)|_U\), contrary to~\eqref{eq:restriction}.
+
+The three columns thus form a basis. Solving~\eqref{eq:three} shows that \(e^{T^2},u,u^2+T^2\) are algebraic. This contradicts the Hermite--Lindemann theorem, since \(T^2\) is nonzero and algebraic.
+\end{proof}
+
+The scalar normalization in~\eqref{eq:metric} does not affect isotropy. \Cref{lem:torus} and \Cref{prop:no} prove the nonexistence assertion of \Cref{thm:main}.
+
+
+\section{Integral mirrors}\label{sec:mirror}
+
+We use the convention that a form \(L\) sends \(v\) to \(L(v,\cdot)\). For a flat complex torus with tangent space \(W\), lattice \(\Gamma\), complex structure \(I\), metric \(g\), K\"ahler form \(\omega=gI\) and real two-form \(B\), the doubled lattice \(\Gamma\oplus\Gamma^\vee\) has pairing
+\[
+ Q((v,\xi),(w,\eta))=\xi(w)+\eta(v).
+\]
+The two operators of Kapustin and Orlov~\cite[(3)--(4)]{KO} on \(W\oplus W^*\) are
+\begin{equation}\label{eq:operators}
+ \cI_{I,B}=\begin{pmatrix}I&0\\BI+I^tB&-I^t\end{pmatrix},
+ \qquad
+ \cJ_{\omega,B}=\begin{pmatrix}
+ \omega^{-1}B&-\omega^{-1}\\
+ \omega+B\omega^{-1}B&-B\omega^{-1}
+ \end{pmatrix}.
+\end{equation}
+They are the conjugates of the operators at \(B=0\) by \((v,\xi)\mapsto(v,\xi+Bv)\). In particular an integral change of the real lift of \(B\) is an integral isometry of the data. An integral isometry interchanging the two operators gives a mirror isomorphism of the associated \(N=2\) superconformal vertex algebras~\cite[Theorem~2.2]{KO}.
+
+\begin{lemma}\label[lemma]{lem:geom}
+Let \(h\) be an integral isometry from a second doubled lattice to the given one. If \(h^{-1}\cJ_{\omega,B}h\) preserves the second cotangent space, then \(h\) exhibits a mirror complex torus. If it also preserves the second tangent space, the mirror \(B\)-field is of type \((1,1)\).
+\end{lemma}
+\begin{proof}
+Write \(J=h^{-1}\cJ_{\omega,B}h\) and \(I'=h^{-1}\cI_{I,B}h\). These are commuting \(Q\)-orthogonal complex structures. The involution \(-JI'\) has positive and negative eigenspaces for \(Q\), since before conjugation they are the graphs of \(B+g\) and \(B-g\). In the second splitting the two spaces are again graphs, since neither meets the cotangent space. Orthogonality between them writes the graphs uniquely as those of \(\check B+\check g\) and \(\check B-\check g\) with \(\check B\) alternating and \(\check g\) symmetric positive definite.
+
+The action of \(J\) on the quotient by the cotangent space defines a complex structure \(K\). On each graph, projection to the tangent space identifies \(J\) with \(K\). As the restrictions of \(Q\) are \(\pm2\check g\), \(K\) is orthogonal for \(\check g\). The action on the two graphs now gives \(J=\cI_{K,\check B}\) and \(I'=J(-JI')=\cJ_{\check gK,\check B}\), by~\eqref{eq:operators}. Preservation of the tangent space means \(\check B K+K^t\check B=0\).
+\end{proof}
+
+For a subspace \(U\subset W\) and a two-form \(L\) on \(U\) put
+\[
+ \mathcal L(U,L)=\{(v,\xi):v\in U,\ \xi|_U=L(v,\cdot)\}.
+\]
+This is a maximal isotropic subspace for \(Q\).
+
+\begin{lemma}\label[lemma]{lem:graph}
+Suppose that \(U\) is a hyperplane and that \(\pi:U\to V\) is surjective with one-dimensional kernel. If
+\[
+ \omega|_U=\pi^*\alpha,\qquad L-B|_U=\pi^*F,\qquad F\alpha^{-1}F=-\alpha
+\]
+for a symplectic form \(\alpha\) and a two-form \(F\) on \(V\), then \(\mathcal L(U,L)\) is invariant under \(\cJ_{\omega,B}\).
+\end{lemma}
+\begin{proof}
+After subtracting \(B\) it suffices to take \(B=0\) and \(L=\pi^*F\). For \((v,\xi)\) in the subspace, \(\xi\) annihilates the characteristic line \(\ker\pi=U^{\perp_\omega}\). Thus \(w=-\omega^{-1}\xi\) belongs to \(U\) and \(\pi w=-\alpha^{-1}F\pi v\). It follows that \(F\pi w=\alpha\pi v\), so \((w,\omega v)\) belongs to the same subspace.
+\end{proof}
+
+In real dimension four we use the volume form \(\nu=dx_1\wedge dy_1\wedge dx_2\wedge dy_2\) and write \(L\wedge M=(L\cdot M)\nu\). If \(\alpha^2=F^2=2\nu\) and \(\alpha\cdot F=0\), then
+\begin{equation}\label{eq:graph}
+ F\alpha^{-1}F=-\alpha .
+\end{equation}
+Indeed \((\alpha+iF)^2=0\) and \((\alpha+iF)\wedge(\alpha-iF)=4\nu\). The kernels of the two decomposable forms are complementary and \(\alpha^{-1}F\) acts on them by \(i\) and \(-i\).
+
+\medskip
+\noindent\textit{The mirror at every parameter.}
+Write \(W=V\oplus\R a\oplus\R b\) for the tangent space of \(X_q\), where \(a=\partial_{x_3}\) and \(b=\partial_{y_3}\). Put
+\begin{equation}\label{eq:p}
+ \alpha=\omega_q|_V,\qquad p=\alpha^{-1}\big(\omega_q(a,\cdot)|_V\big),\qquad
+ F=-T^{-1}\operatorname{Im}(dz_1\wedge dz_2).
+\end{equation}
+We extend forms on \(V\) by zero on the last factor. Then \(\alpha^2=F^2=2\nu\), and \(\alpha\cdot F=0\) by type. As \(b=ua+TIa\) and \(\omega_q\) is of type \((1,1)\), one has
+\begin{equation}\label{eq:cross}
+ \omega_q(b,v)=\alpha((u+TI)p,v)\qquad(v\in V).
+\end{equation}
+Define the real alternating form \(\beta\) by
+\begin{equation}\label{eq:B}
+ \beta(a,v)=-F(p,v),\qquad
+ \beta(b,v)=-F((u-TI)p,v),\qquad
+ \beta|_V=0,\qquad\beta(a,b)=0 .
+\end{equation}
+Here and below scalars added to endomorphisms denote scalar multiples of the identity. Since \(I^tF=FI\), these equations give \(\beta(Ia,v)=-\beta(a,Iv)\), and \(\beta\) has type \((1,1)\). Under the change \(\tau\mapsto\tau+1\), \(a\) is unchanged and \(b\) becomes \(b+a\). The formulas for \(F,p,\beta\) are therefore single-valued as tensors on the fibres. We take
+\[
+ B_q=\beta-F .
+\]
+
+On \(U_a=V\oplus\R a\) the map \(\pi_a(v+sa)=v+sp\) pulls \(\alpha\) back to \(\omega_q|_{U_a}\) and \(F\) back to \(-B_q|_{U_a}\). By~\eqref{eq:graph} and \Cref{lem:graph}, \(\mathcal L(U_a,0)=U_a\oplus U_a^0\) is invariant under \(\cJ_{\omega_q,B_q}\), where \(U_a^0\) is its conormal line. The integral isometry exchanging the first five coordinate vectors with their duals and fixing \(b,b^*\) takes the cotangent space to this subspace. \Cref{lem:geom} gives a mirror at every parameter.
+
+\medskip
+\noindent\textit{Projective mirrors.}
+At~\eqref{eq:sequence} choose \(\tau=(1+id)/2\), where \(d=\sqrt{4m-1}\). Thus \(u=1/2\), \(T=d/2\) and \(\tau^2=\tau-m\). Write \(e^1,e^2,e^3,e^4=dx_1,dy_1,dx_2,dy_2\), respectively, and use \(e^{ij}=e^i\wedge e^j\). Then
+\begin{equation}\label{eq:period}
+ F=-e^{14}-e^{23}-e^{24},\qquad A_m=e^{13}-m e^{24},\qquad
+ dz_1\wedge dz_2=A_m-\tau F.
+\end{equation}
+Now \(F\) is integral, so we take the lift \(B=\beta\). The second alternating form \(G\) and the choice of basis in the third factor are coupled. We use
+\begin{equation}\label{eq:second}
+ H=2A_m-F,\qquad D_0=\frac{A_m-F}{m},\qquad G=F+D_0,\qquad
+ b'=b+(2m-1)a .
+\end{equation}
+The two identities \(A_m^2=2m\nu\), \(A_m\cdot F=1\) give \(G^2=2\nu\). Both \(A_m\) and \(F\) are orthogonal to \(\alpha\), so~\eqref{eq:graph} holds for \(G\) as well. From~\eqref{eq:period} and multiplication by \(i\) in the first slot one obtains
+\begin{equation}\label{eq:Dinv}
+ H=-dFI,\qquad D_0^{-1}=\tfrac12(dI-\id)F^{-1}.
+\end{equation}
+In fact \(D_0=-F(\id+dI)/(2m)\). Although \(D_0\) is rational, its inverse is integral because \(F\) is unimodular and the blocks of \(dI\) are \(\left(\begin{smallmatrix}-1&-2m\\2&1\end{smallmatrix}\right)\).
+
+On the surface summand of the doubled lattice define
+\begin{equation}\label{eq:h}
+ h_A(x,\xi)=(x+D_0^{-1}\xi,\ Fx+GD_0^{-1}\xi).
+\end{equation}
+It is a composition of the integral shears \((x,\xi)\mapsto(x+D_0^{-1}\xi,\xi)\) and \((x,\xi)\mapsto(x,\xi+Fx)\), which preserve \(Q\) by skew-symmetry. In the basis \(a,b'\) of the last factor let \(h_E\) exchange \(b'\) with its dual covector and fix \(a\) and its dual. Set \(h=h_A\oplus h_E\).
+
+The images of the tangent and cotangent spaces are \(\mathcal L(U_a,F)\) and \(\mathcal L(U_{b'},G)\), respectively, where \(U_{b'}=V\oplus\R b'\). The first is invariant under \(\cJ_{\omega_q,\beta}\) by~\eqref{eq:B} and \Cref{lem:graph}. For the second put \(u'=u+2m-1=d^2/2\). The key identity is
+\begin{equation}\label{eq:matching}
+ D_0(u'+TI)=H=-2TFI,\qquad G(u'+TI)=F(u'-TI).
+\end{equation}
+This follows by multiplying out \(D_0=-F(\id+dI)/(2m)\). Thus the map
+\[
+ \pi_{b'}(v+sb')=v+s(u'+TI)p
+\]
+pulls \(\alpha\) back to \(\omega_q|_{U_{b'}}\) by~\eqref{eq:cross}, and \(G\) back to \(G-\beta|_{U_{b'}}\) by~\eqref{eq:B} and~\eqref{eq:matching}. The second subspace is invariant as well. \Cref{lem:geom} gives a mirror with \(B\)-field of type \((1,1)\).
+
+We compute its complexified K\"ahler form. As \(\beta\) is of type \((1,1)\), \(\cI_{I,\beta}=\cI_{I,0}\). On the surface the first block column of \(h_A^{-1}\cI_{I,0}h_A\) is
+\[
+ \binom{I+2D_0^{-1}FI}{-2FI}=\binom{-d\,\id}{2H/d}
+\]
+by~\eqref{eq:Dinv}. On the last factor \(I\) has matrix
+\[
+ T^{-1}\begin{pmatrix}-u'&-(u'^2+T^2)\\1&u'\end{pmatrix}.
+\]
+Exchanging \(b'\) with its dual gives the same first block column with \(H\) replaced by the unit area form \(\eta\) in the mirror basis. Set \(P_m=H+\eta\), using pullbacks from the two real summands. Since \(P_m\) is invertible, squaring to \(-\id\) determines the remaining blocks and gives
+\begin{equation}\label{eq:exchange}
+ h^{-1}\cI_{I,\beta}h=
+ \begin{pmatrix}
+ -d\,\id&-2md\,P_m^{-1}\\
+ 2P_m/d&d\,\id
+ \end{pmatrix}
+ =\cJ_{P_m/(2md),-P_m/(2m)} .
+\end{equation}
+In particular \(P_m\) is a positive integral \((1,1)\)-form on the mirror, including when \(p\ne0\). It is a polarization of type \((1,1,d^2)\), as \(H\) is primitive and \(H^2=2d^2\nu\).
+
+Finally \(H^{1,1}(X_{q_m},\R)\) is spanned by rational forms. Indeed the six symmetric coordinate forms in \(L\) and the three real parts in \(R_\tau\) form a basis, and \(u=1/2,\ |\tau|^2=m\) are rational. Hence \(\beta\) belongs to the real N\'eron--Severi space, and \(\omega_q\) belongs to the real ample cone by openness of positivity and density of rational classes. On the mirror both forms are multiples of \(P_m\). In these circumstances~\eqref{eq:operators} is exactly the criterion in~\cite[(14), Definition~9.2]{GLO}, as also explained in~\cite[Section~2.2]{KO}. This completes the proof of \Cref{thm:main}.
+
+
+\medskip
+\noindent\textit{The point class.}
+The dimension of the projection of \(\mathcal L(U_{b'},G)\) has a direct cohomological interpretation. With the Clifford action \(c(v,\xi)=\iota_v-\xi\wedge\), the annihilator of the mirror point class is the cotangent space. Its image under \(h\) annihilates the primitive integral form
+\begin{equation}\label{eq:charge}
+ m e^G\wedge\ell=(m+mG+m\nu)\wedge\ell,\qquad
+ \ell=dx_3-(2m-1)dy_3 .
+\end{equation}
+Indeed \(U_{b'}=\ker\ell\), and conjugation by \(e^{G\wedge}\) takes the annihilator of \(\ell\) to \(\mathcal L(U_{b'},G)\). Before conjugation, annihilation by wedge with \(\ell\) and by all contractions along its kernel determines the line \(\C\ell\). Primitivity follows from the coefficient 1 of \(e^{13}\) in \(mG\). Thus the point line corresponds to a class with components in degrees one, three and five. This is the coisotropic phenomenon of Kapustin and Orlov~\cite{KOA}. The exclusion of every possible torus, independently of this mirror identification, is the content of \Cref{prop:no} and \Cref{lem:torus}.
+
+
+\section{Simultaneous large complex structure limits}\label{sec:joint}
+
+We now fix both graphs on the surface and let the K\"ahler form determine the period of the second degeneration. The cup product on a three-dimensional rational space will decide whether the first surface contains a special Lagrangian torus.
+
+Retain \(A_m,F,\nu\) from~\eqref{eq:period}, with \(m\) a sufficiently large integer congruent to 2 modulo 3. Put
+\begin{equation}\label{eq:fixed}
+ C=A_3+e^{12}-e^{34}+e^{23}-e^{14},\qquad G_*=F-C .
+\end{equation}
+Then \(F^2=C^2=G_*^2=2\nu\) and \(F\cdot C=1\). In particular \(C\) is unimodular. Define
+\begin{align}
+ r&=\sqrt2,\qquad \sigma=\sqrt3,\qquad c=3r^2-3r\sigma+\sigma^2,\qquad
+ s_m=\sqrt{1+(m-2)r+2\sigma-c},\label{eq:sm}\\
+ W_m'&=(1+r)e^{12}+\big(1+(m-3)r+2\sigma\big)e^{34}
+       +r(e^{13}+e^{14}+m e^{24})+\sigma(e^{23}-e^{14}).\label{eq:form2}
+\end{align}
+We have
+\[
+ W_m'\cdot F=W_m'\cdot A_m=W_m'\cdot C=0,\qquad
+ (W_m')^2=2s_m^2\nu .
+\]
+Orthogonality to \(F\) and \(A_m\) gives type \((1,1)\) on \(E_\tau^2\) for \(\tau=(1+i\sqrt{4m-1})/2\). Positivity of the square and of the restriction to the first factor makes \(\alpha_m=W_m'/s_m\) a K\"ahler form of volume one.
+
+\begin{lemma}\label[lemma]{lem:ternary}
+There is no rational \(\alpha_m\)-Lagrangian plane.
+\end{lemma}
+\begin{proof}
+In~\eqref{eq:form2} the coefficient forms of \(1,r,\sigma\) are independent, as is seen from their \(12,13,23\) entries. They span \(\langle F,A_m,C\rangle^\perp\). By independence of \(1,r,\sigma\) over \(\Q\), the dual of a rational bivector annihilated by \(\alpha_m\) must belong to \(\langle F,A_m,C\rangle_\Q\). In the basis
+\[
+ F,\quad A_m-C,\quad 2C-F
+\]
+half the cup square on this space is
+\begin{equation}\label{eq:ternary}
+ x^2-2y^2+2(m+1)yz+3z^2 .
+\end{equation}
+A nonzero rational zero would yield a primitive integral zero. Reduction modulo 3 gives \(x^2+y^2=0\), so \(3\mid x,y\). Reduction modulo 9 then gives \(3\mid z\), a contradiction. A decomposable bivector has square-zero dual, proving the lemma.
+\end{proof}
+
+On \(X_{q_m}\) take zero \(B\)-field and K\"ahler form
+\[
+ \omega_m'=\alpha_m+s_m\,dx_3\wedge dy_3 .
+\]
+A rational Lagrangian three-plane would give a rational Lagrangian plane in the surface by symplectic reduction along a rational line in the elliptic factor. Indeed, the intersection with the sum of the surface and that line has dimension at least two. Since the elliptic summand is symplectic, the three-plane meets it in at most a line. Choosing a rational line avoiding that intersection makes the projection to the surface injective. \Cref{lem:ternary,lem:torus} exclude the tori in \Cref{thm:both}.
+
+On the surface use~\eqref{eq:h} with \(G_*\) in place of \(G\) and \(-C\) in place of \(D_0\). The two graphs are invariant by~\eqref{eq:graph}. The mirror complex structure is \(K_m=-\alpha_m^{-1}F\), with holomorphic two-form \(\alpha_m+iF\) since
+\((\alpha_m+iF)K_m=i(\alpha_m+iF)\). On the elliptic factor exchange \(a\) and its dual and fix \(b\) and its dual. Formula~\eqref{eq:operators} gives the mirror elliptic curve \(E_{i s_m}\), with complexified K\"ahler form \(\tau\,dx\wedge dy\) in its real coordinates. This specifies a fixed integral isometry \(h_*\) on the threefolds.
+
+Invariance of the two summands gives a mirror \(B\)-field of type \((1,1)\) by \Cref{lem:geom}. More precisely \(d\,h_*^{-1}\cI_{I,0}h_*\) is integral for \(d=\sqrt{4m-1}\). Its upper right block is \(-d\check\omega^{-1}\), and its upper left block is \(d\check\omega^{-1}\check B\). Thus \(\check\omega/d\) and \(\check B\) are rational. A positive integral multiple of the first polarizes the mirror. The first side has the rational basis of \((1,1)\)-forms used at the end of \Cref{sec:mirror}, so both sides are algebraic pairs.
+
+To identify the mirror family, take the integral coframe
+\[
+ \xi_1=e^1+e^4,\quad \xi_2=e^2,\quad
+ \upsilon_1=e^2+e^3+e^4,\quad \upsilon_2=-e^4 ,
+\]
+and define the real matrices
+\[
+ R=\begin{pmatrix}-\sigma&3r-3\sigma\\r&\sigma\end{pmatrix},\qquad
+ S=\begin{pmatrix}2&3\\3&6\end{pmatrix}.
+\]
+For \(\operatorname{Im}\zeta>0\) let \((\lambda_1,\lambda_2)^t=\xi+(R+\zeta\id)\upsilon\). Expanding in the coframe gives
+\begin{equation}\label{eq:jointperiod}
+ (\lambda_1\wedge\lambda_2)\big|_{\zeta=i s_m}=W_m'+i s_m F .
+\end{equation}
+For example the \(24\) coefficient is \(s_m^2+c-1+2r-2\sigma-i s_m=mr-i s_m\). The annihilator of the two-form determines the complex structure. Thus the mirror threefold has period matrix
+\[
+ \Pi(\zeta)=R_3+\zeta\id_3,\qquad R_3=\operatorname{diag}(R,0),\qquad
+ \zeta=i s_m ,
+\]
+where the period lattice is \(\Z^3+\Pi(\zeta)\Z^3\). The matrix \(S_3=\operatorname{diag}(S,1)\) is integral positive definite and \(S_3R_3\) is symmetric. The Riemann bilinear relations give a polarization on the whole family.
+
+\medskip
+\noindent\textit{Projective extension.}
+We give the extension argument because the real entries of \(R_3\) need not be rational. Use the parameter \(t'=\exp(2\pi i\zeta/18)\). The theta basis for the cube of the polarization consists of
+\begin{equation}\label{eq:theta}
+ \theta_\gamma(z,\zeta)=
+ \sum_{v\in\Z^3+\gamma}
+ \exp\!\left(3\pi i\,v^t S_3\Pi(\zeta)v+6\pi i\,v^t S_3 z\right),
+ \qquad
+ \gamma\in(3S_3)^{-1}\Z^3/\Z^3 .
+\end{equation}
+Indeed, translation by \(\Z^3\) preserves these functions and translation by \(\Pi k\), \(k\in\Z^3\), gives the common multiplier
+\(\exp(-3\pi i k^t S_3\Pi k-6\pi i k^t S_3 z)\), by shifting the summation variable. The Fourier coefficients of a section are consequently determined by one coefficient in each frequency class modulo \(3S_3\Z^3\). The series in~\eqref{eq:theta} have disjoint such classes and are nonzero. They embed the fibres by the Lefschetz theorem on the third power of an ample line bundle on an abelian variety.
+
+Each summand contains the power \((t')^{27v^t S_3 v}\). Its exponent is a nonnegative integer, since \(27v^t S_3v=3k^t S_3^{-1}k\) for \(k=3S_3v\in\Z^3\), and \(\det S_3=3\). The series converge normally near \(t'=0\) on compact sets in \(z\).
+
+The same Fourier basis for each positive tensor power gives the common Hilbert polynomial \((3j)^3\det S_3\) in degree \(j\). Take \(j\) sufficiently large that the degree-\(j\) ideal subspace gives the Grassmannian embedding of the projective Hilbert scheme~\cite[Section~3]{Hilb}. This subspace is the kernel of the evaluation of degree-\(j\) monomials in the theta functions. To compute that kernel one need only retain one Fourier coefficient in each frequency class modulo \(3jS_3\Z^3\), by the translation law above raised to power \(j\). The entries of the resulting finite matrix are holomorphic at zero. Its rank on the punctured disc is constant by the choice of \(j\). Its kernel therefore extends as a Grassmannian point. In Pl\"ucker coordinates one uses a generically independent set of rows and divides their maximal minors by the common power of \(t'\). The limit lies on the closed Hilbert scheme. Pulling back the universal family gives the desired flat projective extension.
+
+Finally \(\zeta\mapsto\zeta+18\) adds 18 times the identity to the period matrix, so the third power of the monodromy logarithm on \(H^3\) is nonzero and the fourth power vanishes, as in \Cref{sec:forms}. In particular the central fibre is singular, since a smooth proper extension would have trivial monodromy. Since \(s_m\to\infty\), the second parameter \(t'_m=e^{-2\pi s_m/18}\) tends to zero together with \(q_m\). This proves \Cref{thm:both}.
+
+\section{The surface and its products}\label{sec:surface}
+
+The two graphs in~\eqref{eq:h} already give a mirror on \(E_\tau^2\) at the parameters~\eqref{eq:period}. The scale is relevant. For a form \(\alpha\) of volume one, \(F(s\alpha)^{-1}F=-\alpha/s\), so the same graph works at a positive scale \(s\) only for \(s=1\). The hypothesis in~\cite[Theorem~10.5]{GLO} asks for mirrors at every nonzero real multiple of a complexified class.
+
+\begin{proof}[Proof of \Cref{thm:conseq}]
+Take \(m=1\) and denote the surface by \(A_*\). For any positive \((1,1)\)-form \(\alpha\) of volume one the calculations of~\eqref{eq:graph}--\eqref{eq:exchange} on the surface alone give a mirror \(Y_\alpha\) with complex structure \(K=-\alpha^{-1}F\), K\"ahler form \(H/(2\sqrt3)\) and \(B\)-field \(-H/2\). Indeed, both graphs are invariant by~\eqref{eq:graph}, and the action on the first graph is \(K\). The metric on the mirror is half the original one, since \(IK=-KI\) and \((-\alpha I)K=-FI=H/\sqrt3\).
+
+By \Cref{lem:torus}, the locus admitting a special Lagrangian torus consists exactly of the sections
+\[
+ \{\alpha:\alpha(v,w)=0\},\qquad v,w\in\Z^4,\quad v\wedge w\ne0,
+\]
+of the positive volume-one locus. Each section is proper. Indeed, the Poincar\'e dual \(\iota_w\iota_v\nu\) is nonzero of square zero. If it were orthogonal to the entire volume locus, scaling and linearity would make it orthogonal to all real \((1,1)\)-forms. It would then lie in the positive definite plane spanned by \(A_1,F\), a contradiction.
+
+To give an explicit point outside all the sections, consider the four forms
+\[
+ Z_0=e^{12},\quad Z_1=e^{34},\quad Z_2=e^{13}+e^{14}+e^{24},
+ \quad Z_3=e^{23}-e^{14}.
+\]
+They form a basis of \(\langle A_1,F\rangle^\perp\). With \(t=2^{-1/6}\) put
+\begin{equation}\label{eq:point}
+ \Psi_t=\sum_{j=0}^3t^jZ_j,\quad
+ \Delta=t-t^4+t^5-t^6,\quad \alpha_t=\Psi_t/\sqrt\Delta .
+\end{equation}
+Expansion gives \(\Psi_t^2=2\Delta\nu\), with \(\Delta=t(1-t^3)+t^5(1-t)>0\). Positivity on the first elliptic factor and positivity of the determinant give positive definiteness. As \(t^{-1}\) has minimal polynomial \(X^6-2\), a rational pair annihilated by \(\Psi_t\) is annihilated by all four forms. The preceding square-zero argument forces the pair to be dependent.
+
+For products, suppose \(V_1,V_2\) are symplectic vector spaces with rational structures and \(V_2\) has a rational Lagrangian plane \(P\). Any rational Lagrangian plane \(U\) for the product form induces one in \(V_1\), namely the projection of
+\[
+ U\cap(V_1\oplus P).
+\]
+This projection is isotropic. If \(k=\dim(U\cap(0\oplus P))\), pairing with \(0\oplus P\) has rank \(\dim P-k\) on \(U\), since \(U^\perp=U\). The projected dimension is therefore \(\dim U-(\dim P-k)-k=\dim V_1/2\). Rationality follows directly from the intersection and projection.
+
+Let \(E_i\) carry the unit square metric and zero \(B\)-field. It is self-mirror by exchanging one coordinate vector with its dual in~\eqref{eq:operators}. The direct sum of mirror isometries now gives the pair
+\[
+ A_*\times E_i^{\,n-2},\qquad Y_{\alpha_t}\times E_i^{\,n-2},
+\]
+with \(\alpha_t\) on the first surface. For \(n\geq4\) we take
+\[
+ A_*\times Y_{\alpha_t}\times E_i^{\,n-4}.
+\]
+This product is self-mirror by exchanging the doubled surface lattices via \(h_A\) and \(h_A^{-1}\) and using the elliptic isometries. The mirror surface form is proportional to the rational form \(H\), hence admits a rational Lagrangian plane. In each product the factors after \(A_*\) thus have a rational Lagrangian plane together. The projection argument and \Cref{lem:torus} rule out a special Lagrangian torus on the indicated side.
+\end{proof}
+
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\begingroup
+\small
+\begin{thebibliography}{KOW25}
+
+\bibitem[EV23]{EV}
+M.~Entov and M.~Verbitsky.
+Rigidity of Lagrangian embeddings into symplectic tori and K3 surfaces.
+\emph{Int. Math. Res. Not. IMRN} \textbf{2023} (2023), no.~10, 8964--9000.
+\arx{2105.05971v2}.
+
+\bibitem[GLO01]{GLO}
+V.~Golyshev, V.~Lunts and D.~Orlov.
+Mirror symmetry for abelian varieties.
+\emph{J. Algebraic Geom.} \textbf{10} (2001), 433--496.
+\arx{math/9812003v2}.
+
+\bibitem[Gro13]{Gross}
+M.~Gross.
+Mirror symmetry and the Strominger--Yau--Zaslow conjecture.
+\emph{Current Developments in Mathematics 2012}, 133--191.
+International Press, Somerville, MA, 2013.
+\arx{1212.4220v2}.
+
+\bibitem[Gro61]{Hilb}
+A.~Grothendieck.
+Techniques de construction et théorèmes d'existence en géométrie algébrique IV. Les schémas de Hilbert.
+\emph{Séminaire Bourbaki} \textbf{6} (1960--1961), \href{https://www.numdam.org/item/SB_1960-1961__6__249_0/}{Exp.~221}, 249--276.
+
+\bibitem[Joy03]{Joyce}
+D.~Joyce.
+Singularities of special Lagrangian fibrations and the SYZ conjecture.
+\emph{Comm. Anal. Geom.} \textbf{11} (2003), 859--907.
+\arx{math/0011179v3}.
+
+\bibitem[KO03a]{KOA}
+A.~Kapustin and D.~Orlov.
+Remarks on A-branes, mirror symmetry, and the Fukaya category.
+\emph{J. Geom. Phys.} \textbf{48} (2003), 84--99.
+\arx{hep-th/0109098}.
+
+\bibitem[KO03b]{KO}
+A.~Kapustin and D.~Orlov.
+Vertex algebras, mirror symmetry, and D-branes: the case of complex tori.
+\emph{Comm. Math. Phys.} \textbf{233} (2003), 79--136.
+\arx{hep-th/0010293v2}.
+
+\bibitem[KOW25]{KOW}
+A.~Kidambi, M.~Okada and T.~Watari.
+Notes on characterizations of 2d rational SCFTs: algebraicity, mirror symmetry, and complex multiplication.
+\emph{Fortschr. Phys.} \textbf{73} (2025), no.~1--2, 2400161.
+\arx{2408.00861}.
+
+\bibitem[SYZ96]{SYZ}
+A.~Strominger, S.-T.~Yau and E.~Zaslow.
+Mirror symmetry is T-duality.
+\emph{Nuclear Phys. B} \textbf{479} (1996), 243--259.
+\arx{hep-th/9606040v2}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
