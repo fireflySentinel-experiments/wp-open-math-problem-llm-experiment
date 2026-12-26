@@ -1,6 +1,6 @@
 module
 
-public import Challenge.Defs
+public import CFree.Statement.Defs
 
 @[expose] public section
 

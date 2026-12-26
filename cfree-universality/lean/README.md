@@ -8,7 +8,7 @@ For a family C of graphs, K(C) is the class of countable graphs containing no me
 
 ## Statement
 
-[`Challenge.lean`](Challenge.lean) states the six theorems. It imports Mathlib and the definition files in [`Challenge/`](Challenge), which import only Mathlib.
+[`Challenge.lean`](Challenge.lean) imports only Mathlib. It contains the definitions used in the statements and the six theorems.
 
 | Paper | Declaration | Statement |
 |---|---|---|
@@ -19,9 +19,9 @@ For a family C of graphs, K(C) is the class of countable graphs containing no me
 | Theorem 6.4 | `CherlinShelah.levels` | truncation makes the levels T_n of depth-d closures a tree in which every node lies on a branch, its branches are in bijection with the rooted ages 𝒯_n of n-tuples in countable existentially closed C-free graphs, and K(C) has a strongly universal member iff T_0 has exactly one node on each level and no T_n contains a binary subdivision |
 | Theorem 7.2 | `CherlinShelah.ordinal` | for a finite family C of graphs with a countably infinite member, K(C) has a strongly universal member iff for some 0 < α < ω₁ there is a class of finite α-labelled graphs that is closed under embeddings, has one empty member, labels every finite C_fin-free graph, has amalgamation, and whose trees D(𝒜, β) are well founded for all 0 < β < ω₁ |
 
-Finite graphs are given by a number of vertices and a list of edges (`FinGraph`), finite relational structures likewise (`FinStructure`), finite families by lists, and programs by `Nat.Partrec.Code`. Π¹₁ sets are defined by formulas ∀ f ∈ ℕ^ℕ φ(e, f) with φ an arithmetical formula with the function symbol f (`IsPi11`), and completeness and hardness refer to computable many-one reductions on codes of finite families (`IsPi11Complete`, `IsPi11Hard`). The definitions of Section 6 (separations, transversal families τ, closures of depth d, fixed families, the bounds h, b, x_i, M(n, d), the nodes and branches of T_n) are in [`Challenge/Closure.lean`](Challenge/Closure.lean), those of Section 7 (α-labellings, the trees D(𝒜, β)) in [`Challenge/Labelled.lean`](Challenge/Labelled.lean).
+Finite graphs are given by a number of vertices and a list of edges (`FinGraph`), finite relational structures likewise (`FinStructure`), finite families by lists, and programs by `Nat.Partrec.Code`. Π¹₁ sets are defined by formulas ∀ f ∈ ℕ^ℕ φ(e, f) with φ an arithmetical formula with the function symbol f (`IsPi11`), and completeness and hardness refer to computable many-one reductions on codes of finite families (`IsPi11Complete`, `IsPi11Hard`). The definitions of Section 6 (separations, transversal families τ, closures of depth d, fixed families, the bounds h, b, x_i, M(n, d), the nodes and branches of T_n) and of Section 7 (α-labellings, the trees D(𝒜, β)) are also in `Challenge.lean`.
 
-[`Solution.lean`](Solution.lean) proves the six statements from the development in [`CFree/`](CFree). [`comparator.json`](comparator.json) lists them for [Comparator](https://github.com/leanprover/comparator) with the axioms `propext`, `Quot.sound` and `Classical.choice`.
+[`Solution.lean`](Solution.lean) proves the six statements from the development in [`CFree/`](CFree). [`CFree/Statement/`](CFree/Statement) repeats the definitions of `Challenge.lean`. [`comparator.json`](comparator.json) lists them for [Comparator](https://github.com/leanprover/comparator) with the axioms `propext`, `Quot.sound` and `Classical.choice`.
 
 ## Proof outline
 

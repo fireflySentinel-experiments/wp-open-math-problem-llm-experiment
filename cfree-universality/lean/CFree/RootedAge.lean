@@ -3,7 +3,7 @@ module
 public import CFree.Amalgam
 public import CFree.TreeLemmas
 public import CFree.Theorem1.Stability
-public import Challenge.Closure
+public import CFree.Statement.Closure
 
 @[expose] public section
 

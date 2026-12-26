@@ -1,6 +1,6 @@
 module
 
-public import Challenge.Labelled
+public import CFree.Statement.Labelled
 public import CFree.Theorem3
 
 @[expose] public noncomputable section

@@ -1,6 +1,10 @@
 module
 
 public import CFree.Defs
+public import CFree.Statement.Defs
+public import CFree.Statement.Relational
+public import CFree.Statement.Closure
+public import CFree.Statement.Labelled
 public import CFree.TreeLemmas
 public import CFree.Theorem1.Transversal
 public import CFree.Theorem1.Stability

@@ -1,8 +1,8 @@
 module
 
 public import CFree.Theorem2.CliqueEncoding
-public import Challenge.Defs
-public import Challenge.Relational
+public import CFree.Statement.Defs
+public import CFree.Statement.Relational
 
 @[expose] public section
 

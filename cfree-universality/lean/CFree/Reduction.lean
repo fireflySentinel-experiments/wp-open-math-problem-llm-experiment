@@ -1,7 +1,7 @@
 module
 
 public import CFree.Words
-public import Challenge.Closure
+public import CFree.Statement.Closure
 
 @[expose] public section
 
