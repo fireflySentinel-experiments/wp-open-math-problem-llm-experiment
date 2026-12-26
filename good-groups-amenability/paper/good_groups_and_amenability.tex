@@ -1,0 +1,504 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdfauthor={Qiyuan Gu},pdftitle={Good groups and amenability in dimension four}]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{section}{Section}{Sections}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathbb K}
+\newcommand{\g}{\mathfrak{sl}_2}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\mt}{\mathfrak t}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\G}{\Gamma}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Eo}{E_{\circ}}
+\newcommand{\Uo}{U_{\circ}}
+\newcommand{\ro}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\subsetsix}[1]{\binom{#1}{6}}
+\newcommand{\sml}{\smallsetminus}
+\setlength{\emergencystretch}{1em}
+\setlist{topsep=4pt,itemsep=2pt}
+\title{Good groups and amenability in dimension four}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every good group, defined by the $\pi_1$-null disc property for capped gropes of height $1.5$, is amenable. Together with Krushkal's theorem this characterizes good groups among all discrete groups. For a nonamenable group we fix a finite alphabet and a four-dimensional manifold carrying a family of marked capped gropes. If the group is good, the resulting immersed discs determine a finite list of words. A finite graph cover separates the prescribed lifts of these discs over a subgraph of large average degree. The boundary relations available after cutting concern only edges meeting at a vertex. We prove a form of the marked tensor obstruction in which the two families of relations can be different, and use the incidence count in the subgraph to obtain a contradiction.
+\end{abstract}
+
+\section{Introduction}
+
+For four-manifolds with good fundamental group, the topological disc embedding theorem replaces immersed discs with suitable algebraic duals by disjoint locally flat embedded discs \cite[Theorem~A]{PRT}. It supplies the geometric step in four-dimensional topological surgery and the five-dimensional $s$-cobordism theorem. The fundamental group enters through an operation on a neighbourhood of a capped grope. A disc spanning its attaching curve is required to have all its double point loops trivial in a specified group. This local formulation makes sense for groups of arbitrary cardinality, independently of their realization as fundamental groups of compact manifolds.
+
+We use the following definition \cite[Definition~3.2]{PRT}. A group $\G$ is \emph{good} if, for every based disc-like capped grope $G$ of height $1.5$ and every homomorphism $\phi\colon\pi_1(G)\to\G$, there is an immersed disc in $G$ with framed boundary the attaching region of $G$, all of whose double point loops map to $1$ under $\phi$. Here $G$ denotes the four-dimensional thickening. A double point loop runs from the basepoint to the disc, goes to a double point along one sheet, and returns along the other sheet and the basing path. Changing the basing conjugates the element, and reversing the order of the sheets inverts it. A discrete group is \emph{amenable} if $\ell^\infty(\G;\mathbb R)$ admits a positive left-invariant linear functional taking the value $1$ on the constant function $1$.
+
+\begin{theorem}\label{thm:main}
+A discrete group is good if and only if it is amenable.
+\end{theorem}
+
+After the elementary amenable case, Freedman and Teichner and subsequently Krushkal and Quinn established goodness for groups of subexponential growth \cite{FT,KQ}. In these arguments one finds coincidences among products of the labels of cap intersections. Krushkal \cite[Theorem~1.1]{Kr} proved that every amenable group is good, using a finite set with large overlaps with its translates. He conjectured the equality in \Cref{thm:main}. In the other direction, the obstruction to unrestricted disc embedding in \cite[Corollary~1.2]{BO} excludes groups containing a nonabelian free subgroup. The implication from goodness to amenability proved here applies also to groups without such a subgroup.
+
+For a homomorphism from a free group into $\G$, even one short relation in its kernel can obstruct the separation of lifts of an immersed disc. We only need separation over selected vertices of a finite graph. The order of the choices is essential. We fix a finite alphabet labelled in the nonamenable group, obtain all the discs from goodness, and only then choose the graph. The discs determine the length up to which products have to be controlled. A strict contraction on $\ell^2(\G)$ controls every nonempty reduced path up to that length between selected vertices while keeping many edges between them (\Cref{sec:graphs}).
+
+To obtain the discs simultaneously we use six terminal curves for each boundary relation. Pairing them first gives three capped surfaces. Contraction and push-off separate these surfaces into immersed discs, which serve as the three caps on a grope of height $1.5$. This allows the single-grope definition of goodness to be used independently in disjoint neighbourhoods (\Cref{sec:grope}). We then cut a finite cover along hypersurfaces missing the selected lifts (\Cref{sec:cuts}).
+
+The remaining issue is the distribution of the relations among vertices. In the marked tensor obstruction of \cite{MT} every edge joins the same pair of vertices. In our graph a test on the left involves six edges having a common left endpoint, whereas a test on the right involves six edges having a common right endpoint. There need not be a single set of six edges supporting both tests. We show that the tensor calculation requires only that every partition of the distinguished edges into two classes contain a left test in the first class or a right test in the second. The choice of test can depend on a pure tensor in a decomposition of the right graph class. We establish the two families of ideal memberships in \Cref{sec:vertex} and prove the tensor obstruction in \Cref{sec:tensor}.
+
+\section{Labelled graphs for a nonamenable group}\label{sec:graphs}
+
+Let $\ro_A$ be the rose with oriented loops indexed by a finite set $A$, and let $F_A$ be its fundamental group. We read words in the order of traversal. A graph over $\ro_A$ is an immersion if at any vertex each letter of $A^{\pm1}$ occurs at most once as a departing direction. A path is reduced if it never immediately reverses an edge.
+
+\begin{lemma}\label[lemma]{lem:cover}
+For every nonamenable discrete group $\G$ there is a finite set $A$ and a homomorphism $\psi\colon F_A\to\G$ with the following property. For each integer $r\ge 1$ there is a connected finite bipartite covering graph $\Lambda\to\ro_A$ containing a subgraph with vertex set $\Uo$ and edge set $\Eo$ such that
+\begin{equation}\label{eq:density}
+|\Eo|>10|\Uo|.
+\end{equation}
+Every nonempty reduced path in $\Lambda$ of length at most $r$ with both endpoints in $\Uo$ reads a word $w$ with $\psi(w)\ne1$. The two endpoints are allowed to coincide.
+\end{lemma}
+
+\begin{proof}
+For $s\in\G$ let $(R_s f)(x)=f(xs)$ on $\ell^2(\G)$. The finite averaging criterion for nonamenability \cite[Lemma~3.1]{UA} supplies a finitely supported probability measure for which the average of the $R_s$ has norm strictly less than one. A fixed convolution power gives a probability measure $\mu$ with
+\[
+ \rho=\Big\|\sum_s\mu(s)R_s\Big\|<1/48.
+\]
+We take $A=\{1,\ldots,12\}\times\supp\mu$ and $\psi(j,s)=s$. Neither choice involves $r$.
+
+There is a finite $24$-regular graph of girth greater than $\max(r,2)$ with each edge oriented and coloured in $\{1,\ldots,12\}$, with one incoming and one outgoing edge of each colour at each vertex. Indeed, on the ball of radius $\max(r,2)$ in a free group of rank $12$, right multiplication by each positive generator defines a partial bijection. Extend each to a permutation of the ball. In the resulting right action each nonempty reduced word of length at most the radius moves the identity, since all its prefixes stay in the ball. The Cayley graph of the finite permutation group generated by these permutations has the claimed properties.
+
+On each positively oriented edge of colour $j$ choose the letter $(j,s)$ independently with $s$ of law $\mu$. A reduced path of length $\ell\le r$ uses distinct edges. The probability that its product in $\G$ is $1$ is the matrix coefficient at the identity of a product of $\ell$ operators, each the above average or its adjoint according to the direction of traversal. It is at most $\rho^\ell$. With $n$ vertices, the expected number of such paths with product $1$, counted with a starting point and direction, is at most
+\[
+ n\sum_{\ell=1}^r(24\rho)^\ell<n.
+\]
+For some labelling, deletion of one edge from each such path therefore leaves more than $11n$ of the original $12n$ edges. Some connected component $H$ has $|E(H)|>10|V(H)|$. The colouring makes the map to $\ro_A$ an immersion even when different colours carry the same group element.
+
+At each missing direction of $H$ attach a fresh edge and continue as a tree, filling all missing directions at every new vertex of distance at most $r$ from $H$. Each tree meets $H$ in just its root. For each letter the remaining missing outgoing and incoming directions have equal cardinalities, both equal to the number of vertices minus the number of edges bearing that letter. Pairing them completes the immersion to a finite cover. A reduced path of length at most $r$ between vertices of $H$ cannot reach a new pairing edge or make a nonempty excursion into a tree and return.
+
+Finally take a connected component of the bipartite double cover, retaining in it the full inverse image of $H$. The covering degree over the completed graph is constant, so the same ratio of edges to vertices holds on this inverse image. Reduced paths project to reduced paths, proving the assertion.
+\end{proof}
+
+\section{A family of capped gropes}\label{sec:grope}
+
+We use the Hopf link model of \cite[\S2, Lemma~2.1]{BO}. We describe the markings in detail, since the family must be fixed before we know either the graph or the paths to be separated in it.
+
+\subsection{The manifold and the markings}
+
+Write $\mathcal P=A\times\{0,1\}$ for the ends of the oriented loops of $\ro_A$, with $0$ the initial end. Let $V$ be a four-dimensional oriented one-handlebody with one handle for each $p\in\mathcal P$ and eight more handles indexed by
+\[
+ \mathcal H=\{0,1,2\}^2\sml\{(0,0)\}.
+\]
+Denote their generators by $z_p$ and $h_{ab}$, respectively. Set $h_{00}=1$. In the $S^1\times S^2$ summand of $\partial V$ corresponding to $p$, take $N_p=S^1\times D^2$ away from the connected sum balls. Put
+\[
+ Q=\overline{\partial V\sml\bigcup_p\operatorname{int}N_p}.
+\]
+On $\partial N_p$ the product longitude represents $z_p$ and the meridian bounds a disc in $Q$. In fact $Q$ is a connected sum of solid tori and eight copies of $S^1\times S^2$. Fix a basepoint on each marked torus and paths from a common point of $Q$ to these basepoints and to the extra generators. The group $\pi_1 Q$ is free on the $z_p$ and $h_{ab}$ for $(a,b)\in\mathcal H$. We use paths from the connected sum region that avoid the transverse discs in the solid tori and the transverse spheres in the other summands. On a boundary torus the transverse disc meets the torus in a meridian.
+
+For each $j\in A$ glue a four-ball $P_j$ to $V$ along $N_{j,0}$ and $N_{j,1}$, identifying them with product neighbourhoods of the two components of the Hopf link. Use the zero framings from the two coordinate discs in $D^2\times D^2$ and orientation signs giving an oriented manifold $X$. The exposed part of $\partial P_j$ is a collar $C_j=T^2\times[0,1]$. Choose the product identifications to match the two torus basepoints. The two product longitudes at its ends give the two coordinate circles, up to signs. Each is a meridian at the other end. The two families of parallel core discs in $P_j$ have the form
+\[
+ D^2\times\{u\},\qquad \{v\}\times D^2.
+\]
+Within each family the discs are disjoint, and any two in opposite families meet transversely once.
+
+There is a map $q\colon X\to\ro_A$ constant on $V$ and given on $C_j$ by the interval coordinate on edge $j$. This coordinate extends over $P_j$, with the prescribed endpoint values on the attaching solid tori and product values on a collar of the boundary. For any connected cover $\Lambda\to\ro_A$, let $X_\Lambda$ be the pullback. It has the homotopy type of $\Lambda$ with eight circles added at each vertex. Indeed, in the homotopy pushout for these collared gluings, replace each copy of $V$ by its bouquet, each attaching solid torus by its generator circle, and each four-ball by a point. Each end circle is coned to its edge point, and the cone disc retracts onto an arc joining the bouquet point to the edge point. Only the extra circles remain at the vertices. In particular, the paths crossing the collars between the indicated boundary basepoints may be used as the edge paths in this graph description. Changing such a path at either end by a loop in $Q$ merely multiplies it at that end by a word in the extra circles. In $X_\Lambda$ all the end circles are null-homotopic.
+
+\subsection{The relations}
+
+For each ordered list of six distinct $p_1,\ldots,p_6$ in $\mathcal P$ choose independently
+\[
+ c_k\in\{h_{ab}:0\le a,b\le 2\},\qquad u_k=c_k z_{p_k}c_k^{-1}.
+\]
+Use all such choices. We will construct one boundary curve for each entry of this finite list. Up to conjugation and orientation, its word in $\pi_1 Q$ is $R(u_1,\ldots,u_6)$, where the two properties of $R$ we shall use are
+\begin{align}
+ R|_{u_k=1}&=1\quad (1\le k\le 6),\label{eq:deletion}\\
+ \log R(\exp Z_1,\ldots,\exp Z_6)&=
+ \pm L(Z_1,\ldots,Z_6)+\text{terms of degree at least seven},\label{eq:leading}\\
+ L(Z_1,\ldots,Z_6)&=[[Z_1,Z_2],[[Z_3,Z_4],[Z_5,Z_6]]].\notag
+\end{align}
+Here the logarithm is formal, and every monomial contains every slot by \eqref{eq:deletion}. In particular, inversion of any of the input orientations only changes a sign in the displayed leading term. The word $R$ may depend on the entry.
+
+\begin{lemma}\label[lemma]{lem:gropes}
+There are pairwise disjoint four-dimensional disc-like capped gropes of height $1.5$ in $X$, one for every entry, with attaching regions in $\operatorname{int}Q$ and attaching curves as in \eqref{eq:deletion}--\eqref{eq:leading}.
+\end{lemma}
+
+\begin{proof}
+We describe the construction by adding outward collars to $\partial X$, using only their portions over $\operatorname{int}Q$. As usual we identify the enlarged pair with $(X,\partial X)$ by a collar reparametrization. The map $q$ extends constantly along the added collar fibres.
+
+First consider the operation of joining two framed knots in $\operatorname{int}Q$ to make the boundary of a punctured torus. We use the product model for the thickening \cite[pp.~512--514]{FT}, with the marked annuli as in \cite[Lemma~2.3]{MT}. For a once-punctured torus $S$ take $H=S\times[-1,1]$. Mark the root annulus on $\partial S\times[-1,1]$ and two narrow annuli about the two basis curves on opposite faces of $H$. The latter two annuli exhibit $H$ as a boundary connected sum of two solid tori with longitudinal annuli. To see this, puncture the square torus about $(1/2,1/2)$, take the basis circles $x=0$ and $y=0$, and cut along the arcs $y=1/2$ and $x=1/2$ ending at the puncture. Their products with the interval cut $H$ to a ball. Each marked input annulus becomes a rectangle joining the two faces of its own cutting disc. The two rectangles together with their respective pairs of faces have disjoint disc neighbourhoods in the boundary sphere. Standardizing these discs and the strips in them, then regluing, gives the asserted description with the input annuli marked.
+
+Embed $H$ in a middle level of a fresh collar. Take the two solid tori in thin framed charts of the given knots, with longitudinal annuli the given ribbons. In each normal disc one can use a small subdisc with a straight boundary segment through the origin, along the first framing vector. Join the solid tori by a thin handle along an arc in the desired relative path class. The feet are off the marked annuli. For a finite family of pairs all the arcs can be made disjoint and avoid the other knots by general position in $Q$, before choosing the thicknesses. This also permits other knots to continue across the level by product annuli.
+
+Thicken $H$ by a small interval in the level direction. The two input annuli and the root annulus have disjoint product neighbourhoods on its side. Extend the inputs to the inner level of the collar and the root to the outer level. More explicitly, at each annulus take a product with the plane of the outward normal of $\partial H$ in $Q$ and the collar coordinate. In this plane extend the side of the thickening along a narrow strip initially pointing outward, bending towards the chosen level and returning over the original annulus after clearing the thickness of $H$. These bends are constant along the annulus. The resulting attaching solid tori therefore carry the product framings, up to constant changes of frame. In particular the two input framings agree with the prescribed ones, and the root inherits a framing. Inside $H$ the collars of the basis curves go from $S\times\{0\}$ to the two opposite faces. Over the intersection of the basis curves they occupy opposite half-intervals, with just their initial point in common. The further interval thickening is a product throughout. It follows that gluing a framed cap or the root of another such thickening at an input gives precisely the untwisted attachment in the three-dimensional model crossed with an interval \cite[\S\S2.1, 2.4]{FQ}.
+
+With a whisker to the first input fixed, the path through the connecting handle to the second input can have any desired relative class in $Q$. Indeed, the short paths from the knots to the feet can be fixed first and their contributions removed from the prescribed class. More explicitly, if $\lambda_1,\lambda_2$ are the two prescribed whiskers from the common point of $Q$, the path between their endpoints through the join is chosen in the class $\lambda_1^{-1}\lambda_2$. With $\lambda_1$ as whisker the two generators of the boundary connected sum are then precisely the based input words. Transporting this whisker inside $H$ gives a whisker to the root, available for the next join. The boundary of $S$ is a commutator of its two basis curves, with convention $[u,v]=uvu^{-1}v^{-1}$. Relative to the chosen generators each curve is conjugate inside $H$ to its own input or its inverse. Hence the output becomes trivial on deleting either input, and its logarithm begins with the bracket of the two logarithms up to sign. This holds for any internal changes of paths, since conjugation by a word in the inputs leaves their linear terms unchanged. The output with this basing may in turn be used as one of the two framed inputs at another level.
+
+Give every leaf occurrence in the list a separate parallel core disc of its end type. Extend its boundary to a parallel longitude in $\operatorname{int}Q$ by a narrow annular strip. In product coordinates on $N_p$, choose the parallel points near $\partial D^2$ at distinct angles and continue on disjoint radial segments across $\partial N_p$ into $Q$, pushing the interiors of the strips inside $V$. Use the resulting boundary framings. This is the parallel-disc construction of \cite[Lemma~2.3]{BO}. The only intersections so far are the opposite-family core intersections. The basing of each longitude can be chosen to represent the prescribed $u_k$.
+
+In the first collar join the pairs $(1,2)$, $(3,4)$ and $(5,6)$ for every entry. We now have a disjoint family of punctured-torus bodies with framed caps, with intersections allowed only among the caps. Replace the members of this family successively by immersed discs, keeping the output collars fixed. For the current capped torus use symmetric contraction and push all the caps of the other unprocessed tori off the contraction \cite[\S2.3, pp.~33--35]{FQ}. More precisely, an intersection with a cap gives two points on the contraction. An arc in the cap to its dual gives the ribbon Whitney disc running between the two parallel copies to the central square. The arcs avoid all other intersection points. The push-offs on dual caps may introduce intersections among the sheets being pushed, which here are all unprocessed caps. The operations are regular homotopies of those sheets relative to the attaching collars, so the cap framings extend. They are supported away from all other bodies and all previously finished discs. The contraction itself has the boundary framing from the product model, since in that model it is isotopic relative to the boundary to the starting disc \cite[\S1.2]{KQ}. This proves inductively that all the resulting immersed discs are pairwise disjoint. Self-intersections within a disc are allowed.
+
+In a second collar join the outputs for $(3,4)$ and $(5,6)$, carrying the output for $(1,2)$ straight through. In a third collar join the latter to the new output. This leaves a bottom punctured torus, a disc on its first branch and a punctured torus with two discs on its second branch. The three discs are exactly the separated immersed discs just constructed, extended by their attaching collars. The product framings give the untwisted thickening, with ordinary plumbings at transverse self-intersections of caps. Thus small regular neighbourhoods are disjoint capped gropes of height $1.5$. The iterated commutator calculation gives \eqref{eq:deletion} and \eqref{eq:leading}. In fact at each join every term involves both children, so the term of least possible degree is the bracket of their leading terms.
+\end{proof}
+
+Suppose from now on, towards a contradiction, that $\G$ is good and nonamenable. Use $A$ and $\psi$ from \Cref{lem:cover}. For each of the disjoint gropes $G$ of \Cref{lem:gropes} apply goodness with
+\[
+ \pi_1 G\longrightarrow\pi_1 X\xrightarrow{q_*} F_A
+                   \xrightarrow{\psi}\G .
+\]
+The attaching regions have product collars, so this gives a finite family of proper immersed discs $D_\nu$ in $X$ with the stated boundary words and disjoint images for distinct $\nu$. All their double point loops have trivial image in $\G$. In particular we have used goodness only for maps from the individual grope neighbourhoods.
+
+\section{Cutting a finite cover}\label{sec:cuts}
+
+\subsection{Selecting the lifts}
+
+Let $\T$ be the Cayley tree of $F_A$ with edges from $g$ to $gj$ for $j\in A$, and write $\widetilde X=X_{\T}$. The deck action is on the left. Choose the lift $\widetilde D_\nu$ of each disc whose boundary lies in $Q_1$, the copy of $Q$ at the identity. Define
+\[
+ W=\bigcup_\nu\{w\in F_A:
+       \widetilde D_\nu\cap w\widetilde D_\nu\ne\varnothing\}.
+\]
+Here and below intersections refer to images. This set is finite by compactness and proper discontinuity. Also $W\subseteq\ker\psi$. Indeed for $w\ne1$ an intersection projects to a double point of $D_\nu$, and paths in the two sheets from the boundary basepoint give the corresponding double point loop. In fact, following the first sheet from its boundary and the translated sheet back to its boundary gives a path from $Q_1$ to $Q_w$. Thus its projection under $q$ represents $w$ up to inversion and the choice of basing. Triviality under $\psi$ is unaffected by either choice.
+
+Take $r=\max(\{1\}\cup\{|w|_A:w\in W\})$ and apply \Cref{lem:cover}. Write $\Lambda=B\backslash\T$ for the subgroup $B\le F_A$ belonging to this cover. In $\widetilde X$ select all the images
+\begin{equation}\label{eq:selected}
+ g\widetilde D_\nu\qquad (Bg\in\Uo).
+\end{equation}
+Two images with different indices $\nu$ are disjoint. If images with the same index at $g,g'$ meet, then $g^{-1}g'\in W$. For $g\ne g'$ the geodesic between these vertices would project to a nonempty reduced path of length at most $r$ with both endpoints in $\Uo$ and product trivial in $\G$. Thus $g=g'$. No assertion about discs at the other vertices is needed.
+
+\begin{lemma}\label[lemma]{lem:walls}
+In $X_\Lambda$ there are disjoint connected oriented smooth three-manifolds $Y_i$, one for each edge $i$ of $\Lambda$, meeting the exterior boundary precisely in the respective middle tori of the $C_i$. Cutting along them has dual graph $\Lambda$, with the copy $Q_v$ in the piece of vertex $v$. For $v\in\Uo$ all the words of \Cref{lem:gropes} at $v$ are trivial in the fundamental group of that piece.
+\end{lemma}
+
+\begin{proof}
+The projection $\widetilde q\colon\widetilde X\to\T$ can be changed $B$-equivariantly, relative to the boundary, to be constant equal to $g$ on a neighbourhood of each of the images \eqref{eq:selected} at $g$. In fact these compact sets form a locally finite family, disjoint at distinct vertices, with finitely many $B$-orbits. Take disjoint open neighbourhoods for distinct vertices, equivariantly, meeting the boundary only where $\widetilde q=g$. Such choices follow also by using a lifted metric and shrinking about orbit representatives. The discs are proper, with boundary in the interior of $Q_g$. In each neighbourhood interpolate from $\widetilde q$ to $g$ along the unique tree segment using a cutoff equal to one near the images and zero off the neighbourhood. This gives the required continuous map, still with the prescribed product behaviour near the middle tori.
+
+Descend to $X_\Lambda$. Near the inverse images of small closed middle intervals of the edges, smooth the real interval coordinates relatively to the exterior collars, leaving the map unchanged near the selected images. This uses ordinary relative smooth approximation in the open edges. Choose an interior regular value in each small interval. It can be moved to the midpoint in the boundary collar by a product isotopy supported away from the discs. Of the level components for each edge keep just the component containing its boundary torus, and call it $Y_i$. These are compact two-sided hypersurfaces with the stated boundary. The given paths in the exterior faces extend to their boundary tori along the fixed product basepoint segments.
+
+Let $D$ be the dual graph of the retained cuts. It is connected, with the same edges as $\Lambda$. Each complementary piece is incident to some cut. Each side of that cut is connected along its collar and runs to the corresponding end of the exterior torus collar. Thus each piece contains some $Q_v$, and the resulting map $V(\Lambda)\to V(D)$ is onto and respects the ends of every edge. Collapsing the pieces and traversing the cut collars induces a surjection $H_1(X_\Lambda;\mathbb Q)\to H_1(D;\mathbb Q)$, since a path in $D$ can be joined up in the connected pieces. It kills the eight independent extra circles at every vertex of $\Lambda$. The graph description of $X_\Lambda$ gives $b_1(D)\le b_1(\Lambda)$. Equality of edge counts now gives $|V(D)|\ge|V(\Lambda)|$, so no two vertices have been identified. Finally, every selected disc misses the cuts and hence stays in its boundary piece. It kills the required word there.
+\end{proof}
+
+\subsection{The two sides}
+
+On each side of the bipartition join the pieces by four-dimensional one-handles along small three-balls in the interiors of their $Q_v$, following a tree on that side. Avoid all marked curves, basing paths and transverse strips. Denote the resulting manifold by $Z$, its two connected parts by $P_L,P_R$ and the exterior boundary faces by $Q_L,Q_R$. The latter are connected sums of the corresponding $Q_v$. Transport all markings to one basepoint on each side along the joining trees. All relations at the original vertices in $\Uo$ are preserved. The cuts $Y_i$ are unchanged.
+
+Let $E=E(\Lambda)$ and $n=|E|$. By the graph description, adding the joining trees and collapsing each of them gives a homotopy model of $Z$ with two vertices joined by $n$ edges, and with all $8|V(\Lambda)|$ extra circles still independent. In particular the fundamental groupoid on the two basepoints has free generators given by the extra letters and the $n$ paths through the torus collars, with the indicated paths on $Q_L,Q_R$ to their ends. Indeed contracting the joining trees only changes the basepoints in the original graph description. Any changes of the paths in the exterior faces multiply the edge paths by words in the extra letters at their two ends, an invertible change of generators. The end loops $z_p$ still die in $Z$.
+
+We give the linear consequences, using complex coefficients. The difference of the two restrictions
+\begin{equation}\label{eq:mv}
+ H^k(P_L)\oplus H^k(P_R)\longrightarrow
+              \bigoplus_{i\in E}H^k(Y_i)
+\end{equation}
+is an isomorphism for $k=2$ and is surjective for $k=1$, by Mayer--Vietoris and $H^2(Z)=H^3(Z)=0$. For $k=1$ the kernel is the image of $H^1(Z)$, with the $n-1$ graph classes from the preceding connecting map divided out. These classes vanish on the extra letters. By the free graph description the remaining kernel maps isomorphically by evaluation to one copy of $\C$ per extra letter. Thus \eqref{eq:mv} in degree one becomes an isomorphism on imposing zero extra evaluations.
+
+For each $i$, the restriction $H^1(Y_i)\to H^1(\partial Y_i)$ has rank one by duality for a connected oriented three-manifold with one torus boundary. Its kernel identifies with $H^1(Y_i,\partial Y_i)$. The two sides restrict to the two respective coordinate axes on this torus, since each has a disc in its exterior face bounding the opposite coordinate. Surjectivity in \eqref{eq:mv} shows that the image line is one of the axes. Write $\alpha_i$ for the coordinate surviving in $H_1(Y_i)$ and $\beta_i$ for the other. Call the end where $z_p$ is $\alpha_i$ the plus end, and the end where $z_p$ is $\beta_i$ the minus end. Orient the coordinates by these markings. At the plus end $\beta_i$ bounds in the exterior face, and at the minus end $\alpha_i$ bounds there.
+
+After fixing the extras, evaluation on $\alpha_i$ on the edge side of \eqref{eq:mv} is, up to sign, evaluation at the plus end alone. Each surviving coordinate can be evaluated independently in the direct sum, so the evaluations on all the extra letters and all the plus $\alpha_i$ are independent. On the kernel of all these evaluations the degree-one map is an isomorphism onto
+\begin{equation}\label{eq:internal}
+ \bigoplus_{i\in E}H^1(Y_i,\partial Y_i).
+\end{equation}
+This argument works with any numbers of plus ends on the two sides.
+
+\subsection{Incidence of the relations}
+
+Interchange the sides if necessary so that the set
+\[
+ I=\{i\in\Eo:\text{the plus end of }i\text{ is on the left}\}
+\]
+has cardinality at least $|\Eo|/2$. Call these the active edges. By \eqref{eq:density},
+\begin{equation}\label{eq:active}
+ |I|>5|\Uo|.
+\end{equation}
+For each $v\in\Uo$ let $I(v)$ be the set of active edges at $v$ in $\Lambda$, before joining vertices on the same side. Define
+\[
+ \cL=\bigcup_{v\in\Uo\ {\rm on\ the\ left}}\subsetsix{I(v)},
+ \qquad
+ \cR=\bigcup_{v\in\Uo\ {\rm on\ the\ right}}\subsetsix{I(v)}.
+\]
+Here $\binom{J}{6}$ denotes the family of six-element subsets of $J$. The families satisfy
+\begin{equation}\label{eq:partition}
+ \text{for every }M\subseteq I,\quad
+ \exists J\in\cL,\ J\subseteq M
+ \quad\text{or}\quad
+ \exists J\in\cR,\ J\subseteq I\sml M .
+\end{equation}
+Otherwise at most five edges of $M$ issue from each original left vertex of $\Uo$ and at most five of $I\sml M$ end at each original right vertex of $\Uo$, contradicting \eqref{eq:active}.
+
+At any one vertex of $\Lambda$ the incident ends have distinct markings $p$, since $\Lambda$ covers the rose. By \Cref{lem:walls}, in $P_L$ we have the six-input relations on the $\alpha_i$ for every $J\in\cL$, with all independent choices of the conjugators at that vertex. In $P_R$ we have the corresponding relations on the $\beta_i$ for every $J\in\cR$. The other edges, including those outside $\Eo$, will still occur in \eqref{eq:mv} and \eqref{eq:internal} and in all sums of edge potentials.
+
+\section{From the two sides to formal graphs}\label{sec:vertex}
+
+We give the version of the vertex calculation in \cite[\S6]{MT} needed here. At each original vertex eight extra letters and the empty word supply the nine conjugators. We prescribe parameters only on a subset of the plus ends on the left. The restriction to six-input laws at individual vertices will enter in \Cref{lem:six}.
+
+Write $\K=\C((\sigma))$, $\mathfrak g=\g(\C)$, and put
+\[
+ T=\K[t_i:i\in I]/(t_i^2:i\in I),\qquad \mt=(t_i:i\in I).
+\]
+For a subset $J\subseteq I$ write $t_J=\prod_{j\in J}t_j$, and similarly for products of functions. For a series $S$ in internal coordinates $w$, write $\partial_w S$ for the list of its internal derivatives. In particular, $(\partial_w S)(H)$ means differentiation before restriction to a parametrization $H$.
+
+\begin{proposition}\label[proposition]{prop:graphs}
+For each $i\in E$ there is a block $w_i$ of $3(b_1(Y_i)-1)$ coordinates and an algebraic power series $F_i(w_i)$ over $\K$. For each $i\in I$ there is also an algebraic power series $b_i(w_i)$. All these series vanish at zero. Put
+\[
+ w=(w_i)_{i\in E},\qquad
+ S_0=\sum_{i\in E} F_i,\qquad S_t=S_0+\sum_{i\in I}t_i b_i .
+\]
+There are formal parametrizations $H_L(x,t)$ over $T$ and $H_R(y)$ over $\K$ into the $w$-space, centered at $x=t=0$ and $y=0$ respectively. Their central tangent maps in $x,y$ are injective with complementary images. They satisfy
+\begin{align}
+ S_t(H_L)&=0,\qquad S_0(H_R)=0,\label{eq:exact}\\
+ t_J&\in\big((\partial_w S_t)(H_L)\big)\subset T[[x]]
+                                  &&(J\in\cL),\label{eq:left}\\
+ b_J(H_R)&\in\big((\partial_w S_0)(H_R)\big)\subset \K[[y]]
+                                  &&(J\in\cR).\label{eq:right}
+\end{align}
+\end{proposition}
+
+\subsection{The edge potentials}
+
+Orient $Y_i$ as a face of $P_L$. On its oriented boundary torus take closed strip forms $\zeta_i,\xi_i$ of periods dual respectively to $\alpha_i,\beta_i$, supported over small intervals in those circle coordinates. Take the basepoint off both strips and set $\eps_i=\int_{\partial Y_i}\zeta_i\wedge\xi_i$. These choices can be made using the two transverse discs in the two exterior faces, one on each side. Choose a nonzero $T_i\in\mathfrak g$ for each $i\in I$.
+
+We recall the precise inputs from the single-edge results of \cite[Proposition~4.5 and Theorem~5.1]{MT}. They apply because $Y_i$ is connected with one torus boundary and has peripheral cohomology line dual to $\alpha_i$. At the trivial system the internal tangent space is $H^1(Y_i,\partial Y_i)\otimes\mathfrak g$. In formal coordinates on this space there is a central potential $f_i$ of order at least three. For $u_i=t_iT_i$, $t_i^2=0$, there is a slice of connections with boundary value $u_i\zeta_i+v_i\xi_i$ and potential
+\begin{equation}\label{eq:adjust}
+ f_i+t_i b_i^{\mathrm{form}}
+ =\mathcal C_{Y_i}(s_i)+\frac{\eps_i}{2}\tr(u_i v_i).
+\end{equation}
+Here $s_i$ is the slice connection, $\mathcal C_Y(a)=\int_Y\tr(\tfrac12 a\wedge\dd a+\tfrac13 a\wedge a\wedge a)$, and the central slice has $u_i=0$. The internal gradient ideal is the curvature ideal, so the relative critical scheme represents based flat systems with $\alpha_i$ holonomy $\exp(-u_i)$. A flat restriction with the normalized trace can be put in this slice by a gauge equal to the identity on the torus. On the whole central critical scheme the marked $\beta_i$ holonomy $G_i$ satisfies
+\begin{equation}\label{eq:log}
+ b_i^{\mathrm{form}}\equiv -\eps_i\tr(T_i\log G_i)\pmod{\Jac(f_i)}.
+\end{equation}
+There are separate invertible formal changes of the internal coordinates making each $f_i$ algebraic and giving algebraic lifts of all entries of $G_i$ on that scheme. We use the central slice on every edge on the right and on the edges outside $I$ on the left.
+
+\subsection{Flat restrictions and their lifts}
+
+Use the usual basis $e,h,f$ of $\mathfrak g$ with $[e,f]=h$, $[h,e]=2e$ and $[h,f]=-2f$. At each original vertex prescribe on the extra letters the matrices
+\begin{equation}\label{eq:adjoint}
+ g_{ab}=\exp(a\sigma e)\exp(b\sigma f),\qquad 0\le a,b\le2,
+\end{equation}
+where $g_{00}=1$ is supplied by the empty word. Their adjoint operators span $\End_\K(\mathfrak g\otimes\K)$ by \cite[Lemma~6.5]{MT}. Repeating the list at the different vertices and assigning identity transports on the free edge paths of the groupoid described in \Cref{sec:cuts} defines a flat background on $Z$. The two frames at each torus therefore agree when based using the indicated paths. All peripheral holonomies are trivial in this background.
+
+We work first at the joint origin over $\C$, without inverting $\sigma$. For either side $P=P_L,P_R$ we use the based formal connection slice of \cite[\S6.2]{MT}. In subscripts referring to the side, we use $L,R$ for $P_L,P_R$ respectively. For clarity, take the de Rham complex with degree-zero functions vanishing at the basepoint and with unrestricted forms in positive degrees, tensored with $\mathfrak g$. For a contraction $(\iota,\pi,K_P)$ onto cohomology with homotopy $K_P$, and a variable $y_{\rm full}$ in degree-one cohomology, put
+\[
+ a=\iota y_{\rm full}-\tfrac12 K_P[a,a],\qquad
+ \mathcal F(a)=\dd a+\tfrac12[a,a],\qquad r_P=\pi\mathcal F(a).
+\]
+The curvature satisfies $\mathcal F(a)=(1+K_P[a,-])^{-1}\iota r_P$. The residual list $r_P$ has one entry per coordinate of $H^2(P)\otimes\mathfrak g$. It starts in degree two. Modulo this list the slice represents the based flat systems.
+
+Prescribe the logarithmic holonomies of the extra letters as in \eqref{eq:adjoint}. At every plus end prescribe the logarithmic holonomy of $\alpha_i$ to be $-t_iT_i$ if $i\in I$, and zero otherwise. In particular, on the left some plus ends can also have value zero. These are independent formal constraints by the evaluation statement following \eqref{eq:mv}, since the linearized logarithmic holonomies are negative periods. The formal implicit function theorem leaves free variables $x$ on the left and $y$ on the right. Use the resulting rings
+\[
+ R_L=\C[[\sigma,x]][t_i:i\in I]/(t_i^2:i\in I),
+ \qquad R_R=\C[[\sigma,y]]
+\]
+and keep the substituted residual lists fixed, with ideals $\cI_P=(r_P)$ in the respective rings. In both cases $\cI_P\subseteq\m_P^2$ for the joint maximal ideal $\m_P$. On the flat quotient at an active edge the left holonomies are $G_{\alpha_i}=\exp(-t_iT_i)$ and $G_{\beta_i}=1$, while on the right $G_{\alpha_i}=1$. At an inactive edge $G_{\alpha_i}=1$ on both sides.
+
+Let $\Phi_L=\sum_{i\in E}f_i+\sum_{i\in I} t_i b_i^{\mathrm{form}}$ and $\Phi_R=-\sum_{i\in E} f_i$. Use $w$ also for the internal coordinates before the algebraic changes. We detail why the restriction calculation of \cite[\S\S6.3--6.4, Lemma~6.3]{MT} gives formal lifts $H_P$ of the edge coordinates of the flat systems with
+\begin{equation}\label{eq:residual}
+ \Phi_P(H_P)\in\cI_P^2,\qquad
+ (\partial_w\Phi_P)(H_P)=M_P r_P
+\end{equation}
+where $M_P$ has a unit full-column minor. The tangent maps with the parameters fixed are the two restrictions into \eqref{eq:internal} tensored with $\mathfrak g$, so they are injective with complementary images.
+
+On each exterior face $Q_L,Q_R$ the transverse discs and the spheres dual to the extra letters have mutually disjoint strip neighbourhoods. The joining trees preserve them and the basing paths avoiding the strips. Use the sum of their closed Thom one-forms multiplied by the signed logarithms of the corresponding holonomies. This is a flat representative for any assignment to the free generators, and its Chern--Simons integrand vanishes. Its trace on a plus torus is $u_i\zeta_i$, with $u_i=0$ at a frozen plus end, and on a minus torus it is a multiple of $\xi_i$. Over $R_P/\cI_P$, first gauge the exterior restriction to this representative, then put the edge restrictions in their slices by gauges fixed on the tori. The first gauge extends to the faces by collar extension of its logarithm. The second gauges preserve the markings.
+
+Lift the coordinates and gauge logarithms to $R_P$, and correct the exterior restriction by a $\cI_P$-valued one-form in a collar so it is exactly the strip representative. This gives a trial connection with curvature in $\cI_P$ whose restriction on each edge agrees with the chosen slice modulo $\cI_P$. The lifts and expressions in the fixed list can be made coefficientwise by continuous linear splitting and division as in \cite[\S6.3]{MT}. In particular a change of form by $\sum_a r_{P,a}\gamma_a$ changes the curvature by $\sum_a r_{P,a}\dd\gamma_a$ modulo $\m_P\cI_P$. Thus in the resulting expressions the leading coefficient forms of the residual list in the curvature change only by exact forms. The gauges have identity constant term.
+
+By Stokes' formula the total boundary action of the trial connection is $\tfrac12\int_P\tr(\mathcal F\wedge\mathcal F)\in\cI_P^2$. The exterior action is zero. On an edge, interpolate linearly to the chosen slice. The interior variation pairs a difference in $\cI_P$ with a curvature in $\cI_P$. The boundary variation is zero for two traces in the $\xi_i$ direction. At an active plus end it is $-\eps_i\tr(u_i v_i)/2$, exactly cancelled by \eqref{eq:adjust}. This proves the value assertion of \eqref{eq:residual} with the indicated orientation signs.
+
+At fixed $u_i$ each internal derivative is the integral of the trace pairing of a slice derivative with slice curvature. In the resulting coefficient matrix against the list $r_P$, the entries at the joint origin are, up to the side sign,
+\[
+ \int_{Y_i}\tr(\theta_{i,j}\wedge\omega_{P,a}|_{Y_i}),
+\]
+where $\theta_{i,j}$ represents the relative edge tangent and $\omega_{P,a}$ the cohomology basis for the residuals. Exact changes in the two-forms make zero contribution because the one-forms are closed with zero boundary pullback. By \eqref{eq:mv} in degree two and the perfect relative pairing on the $Y_i$, this matrix has full column rank. This proves \eqref{eq:residual}, using an expression against the actual list without any independence assumption on the functions $r_{P,a}$.
+
+The internal Hessian vanishes at the joint origin since the central terms start in degree three and every perturbation carries $t_i$. We may therefore apply \cite[Lemma~6.4]{MT} to \eqref{eq:residual}. It changes $H_P$ by $\cI_P$-multiples so that $\Phi_P(H_P)=0$ exactly, retaining the unit gradient minor, the tangent maps and all the restrictions modulo $\cI_P$.
+
+\subsection{Algebraic coordinates and the common background}
+
+Apply the marked algebraicity theorem \cite[Theorem~5.1]{MT} on each edge, writing $F_i$ for the central function in the new coordinates and $G_i$ for the algebraic lift of the marked matrix. By \eqref{eq:log} the difference between the transformed perturbation and
+\[
+ \ell_i(G_i)=-\eps_i\tr(T_i\log G_i)
+\]
+is a sum $\sum_j c_{ij}\partial_{w_{ij}}F_i$. A change $w_i\mapsto w_i+t_i c_i(w_i)$ absorbs this difference exactly since $t_i^2=0$. Transform the left parametrization accordingly. The coordinate changes preserve the restricted gradient ideals and the unit minors, and the parameter-dependent part is the identity on block $i$ when $t_i=0$.
+
+At $t=0$ the common background \eqref{eq:adjoint} gives points in the two vertex slices and the same point on each edge. Indeed the chosen torus frames agree and all the corrections vanished on the flat quotients. The coordinates of these points have positive $\sigma$ order. We translate the vertex variables and each edge block to these points first over $\C[[\sigma]]$, then extend the coefficients to $\K$ and complete in the translated variables, retaining all the $t_i$. Each coefficient of a translation is defined by $\sigma$-adic convergence. This order avoids translating a general Laurent-coefficient series by a nonzero constant. The translated $F_i,G_i$ are still algebraic over $\K$, by translation in their algebraic equations. In these coordinates $G_i(0)=1$ by triviality of the peripheral holonomies. Also $F_i(0)=0$ because the background curve lies in the central critical scheme, so the derivative of its $F_i$-value in $\sigma$ is zero and the initial value is zero. The tangent determinant and the chosen minors remain units since they were units at the joint origin. We keep the same letters for all the translated data. The ideals $\cI_P$ are now in the respective maximal ideals over $\K$ and may have linear terms.
+
+\begin{lemma}\label[lemma]{lem:six}
+For $J\in\cL$ we have $t_J\in\cI_L$. For $J\in\cR$ every product of one entry of $G_i(H_R)-1$ for each $i\in J$ belongs to $\cI_R$.
+\end{lemma}
+
+\begin{proof}
+Work on the appropriate parametrizing ring over $\K$. For the six slots take logarithms $X_i$ of the based end holonomies modulo the residual ideal and lift them to the maximal ideal $\m$. On the left take $X_i=-t_iT_i$, and on the right take the $\beta_i$ logarithms. Let $D_J$ be the ideal generated by all products of one coordinate of each $X_i$, using the basis of $\mathfrak g$. For each independent choice of the six conjugators evaluate the word of \Cref{sec:grope} on the conjugates of $\exp X_i$ by the corresponding matrices \eqref{eq:adjoint}. Take the ideal $Q_J$ of all entries of these words minus the identity. Overall conjugations of the words can be discarded. Then
+\[
+ Q_J\subseteq \cI_P\cap D_J .
+\]
+The first inclusion follows from the relations in the vertex group on the full flat quotient. The second follows from \eqref{eq:deletion} applied with six independent formal matrix variables before substitution.
+
+Modulo $\m D_J$ only the multilinear term \eqref{eq:leading} contributes, since every higher monomial involves all six slots with at least one repetition. This gives the entries of
+\[
+ \pm L(\Ad(g_{a_1 b_1})X_{i_1},\ldots,\Ad(g_{a_6 b_6})X_{i_6}).
+\]
+With the opposite convention for composing transports one uses the inverses of the conjugating matrices, with the same spanning property by adjunction for the trace pairing. The bracket tensor is nonzero, since $L(e,f,h,e,e,f)=-8e$. By \eqref{eq:adjoint} and multilinearity we can apply arbitrary rank-one endomorphisms to its six inputs independently. Taking the six output vectors of those endomorphisms to be $e,f,h,e,e,f$ and their functionals to be any desired six coordinates shows that the scalar entries span all the generating products modulo $\m D_J$. Consequently $D_J=Q_J+\m D_J$, so Nakayama's lemma gives $D_J=Q_J\subseteq\cI_P$.
+
+Each $T_i$ has a nonzero coordinate, giving the left assertion. On the right $G_i(H_R)=\exp X_i$ modulo $\cI_R$. Each entry of $\exp X_i-1$ lies in the ideal of the coordinates of $X_i$, giving the right assertion.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{prop:graphs}]
+The last change is to make the perturbations algebraic. Set
+\begin{equation}\label{eq:weights}
+ b_i=-\eps_i\tr\left(T_i\left((G_i-1)-\tfrac12(G_i-1)^2\right)\right).
+\end{equation}
+By \Cref{lem:six} the products required on the right lie in $\cI_R$, which is the restricted gradient ideal of $S_0$. The right parametrization is unchanged.
+
+On the left, putting $t_i=0$ on the flat quotient gives a central critical system on block $i$ with both peripheral holonomies trivial. The $\alpha_i$ holonomy is prescribed and $\beta_i$ bounds in $Q_L$. Hence every entry of $G_i(H_L)-1$ lies in $(\cI_L,t_i)$, even with the other parameters present. The error $\ell_i(G_i)-b_i$ is cubic in the ideal of the entries of $G_i-1$, and its internal derivatives are in the square of that ideal. Multiplying by $t_i$ and restricting therefore gives errors in $t_i\cI_L^3$ and $t_i\cI_L^2$, respectively. Thus $S_t(H_L)\in\mt\cI_L^2$, and the gradient still has a coefficient matrix against $r_L$ with a unit full-column minor.
+
+Apply \cite[Lemma~6.7]{MT} with the entire parameter ideal $\mt$. In detail, an error in $\mt^q\cI_L^2$ can be cancelled to first order by a displacement in $\mt^q\cI_L$ using the inverse gradient minor. The Taylor remainder is in $\mt^{2q}\cI_L^2$ and the coefficient matrix changes only by $\mt^q$-multiples. Starting with $q=1$ this process terminates because $\mt$ is nilpotent. It does not change the central parametrization or the ideal generated by the restricted gradient. This proves \eqref{eq:exact} and preserves \eqref{eq:left} by \Cref{lem:six}. We have used only $t_i^2=0$ separately for each $i$, so every square-free monomial $t_J$ is retained in $T$.
+\end{proof}
+
+\section{The tensor obstruction for two families}\label{sec:tensor}
+
+The obstruction will use \eqref{eq:partition} once, after decomposing a class for the right graph. In particular a single choice of a set of left parameters need not work for all terms of this class.
+
+\begin{proposition}\label[proposition]{prop:tensor}
+Let $E$ be finite, $I\subseteq E$, and let $\cL,\cR$ be families of nonempty subsets of $I$ satisfying \eqref{eq:partition}. Over a characteristic-zero field there are no separate algebraic germs and formal parametrizations satisfying the conclusions of \Cref{prop:graphs}, with any finite block dimensions.
+\end{proposition}
+
+\begin{proof}
+We use the finite specialization and graph forms of \cite[\S3]{MT}. We specify where the lists of required identities enter that construction.
+
+\smallskip\noindent
+\emph{Specialization.}
+The proof of \cite[Lemma~3.2]{MT} applies to \eqref{eq:exact}--\eqref{eq:right}. Indeed, a linear projection invertible on the central tangent of each parametrization puts it in graph form by formal inversion over its coefficient ring. Expand the left graph coordinates and the witnesses for \eqref{eq:left} in the basis of square-free monomials $t_M$, $M\subseteq I$. Use pointed \'etale presentations for the fixed $F_i,b_i$ and their internal derivatives. The resulting equations for the left graph, including one membership equation for each $J\in\cL$, are polynomial equations in series in $x$ alone. The equations on the right, with one membership for each $J\in\cR$, are in series in $y$ alone. There are no derivatives of unknown series. As in that lemma, Artin approximation on each side preserves the centers and the central first jets. Spreading the finite presentations and these identities out with the \'etale Jacobians and the transverse tangent determinant inverted gives a specialization over a field $k$ of characteristic $p>2$. This retains the separate blocks of the given functions, their derivatives and all the indicated membership witnesses. Write $T_p=k[t_i:i\in I]/(t_i^2:i\in I)$.
+
+\smallskip\noindent
+\emph{Graph forms.}
+List the internal coordinates as $z_1,\ldots,z_N$ and let
+\[
+ \Omega=k[z_1,\ldots,z_N]/(z_1^p,\ldots,z_N^p)
+            \otimes_k\bigwedge\nolimits_k\langle\dd z_1,\ldots,\dd z_N\rangle .
+\]
+The differential $\dd$ acts only on internal coordinates. Write $\int$ for the coefficient of $z_1^{p-1}\cdots z_N^{p-1}\dd z_1\wedge\cdots\wedge\dd z_N$, extended linearly over $T_p$. It vanishes on exact forms. Define differentials
+\[
+ D_t=\dd S_t\wedge(-),\qquad D=\dd S_0\wedge(-).
+\]
+For graph equations $c_1,\ldots,c_s$ use the form $\bigwedge_{j=1}^s(c_j^{p-1}\dd c_j)$. Denote the two resulting forms by $U_t\in\Omega\otimes T_p$ and $V\in\Omega$, and the specialization of the first at $t=0$ by $U_0$. By \cite[Lemmas~3.4--3.5]{MT} and \eqref{eq:exact},
+\begin{equation}\label{eq:cycles}
+ \dd U_t=\dd V=0,\qquad D_t U_t=DV=0,\qquad \int U_0\wedge V\ne0.
+\end{equation}
+In fact the last pairing is, up to sign, the $p$-th power of the determinant of the combined linear graph equations. Nilpotent constant terms in the left graph cause no problem since their $p$-th powers vanish.
+
+The passage from a membership to a boundary in \cite[Lemma~3.6]{MT} is linear in the membership identity. For each of our specified sets we obtain actual forms with
+\begin{equation}\label{eq:boundaries}
+ t_J U_t=D_t A_J\quad(J\in\cL),\qquad
+ b_J V=D C_J\quad(J\in\cR).
+\end{equation}
+Indeed, the graph ideal annihilates the graph form, and contraction $\iota_\nu$ with the $\nu$th coordinate vector satisfies $\iota_\nu D_t+D_t\iota_\nu=\partial_{z_\nu}S_t$, and likewise for $D$. Thus lifting the witnesses in \eqref{eq:left} and \eqref{eq:right} gives the identities over the indicated rings.
+
+\smallskip\noindent
+\emph{The two families.}
+With $\Omega_i$ the forms in block $i$, set $D_i=\dd F_i\wedge(-)$ and $\mathcal A_i=H(\Omega_i,D_i)$. By separation of the blocks and the K\"unneth formula over $k$,
+\[
+ H(\Omega,D)=\bigotimes_{i\in E}\mathcal A_i .
+\]
+Write $\delta_i$ for the differential induced by $\dd$ on $\mathcal A_i$ and $\delta$ for the tensor differential. The anticommutation of $\dd$ with $D_i$ ensures this is defined. On an active factor write $B_i$ for multiplication by $b_i$ on $\mathcal A_i$ and $K_i=\ker B_i$. By \eqref{eq:cycles} and \eqref{eq:boundaries} the class $v=[V]$ satisfies
+\[
+ \delta v=0,\qquad
+ \Big(\prod_{i\in J}B_i\Big)v=0\quad(J\in\cR).
+\]
+
+Choose a graded complement $C_i'$ to $K_i$ on each active factor. Expand the tensor product as the direct sum indexed by $M\subseteq I$ in which the factors in $M$ are $K_i$, those in $I\sml M$ are $C_i'$, and all other factors are unrestricted. For a fixed $J\in\cR$, the product operator vanishes on every summand with $M\cap J\ne\varnothing$ and is injective on the \emph{direct sum} of the others. On that entire sum it is the tensor product of the injections $B_i|_{C_i'}$ for $i\in J$ with identities on the remaining factors. Thus each nonzero component of $v$ has $M$ meeting every member of $\cR$. By \eqref{eq:partition}, this $M$ contains a member of $\cL$.
+
+The subspaces $K_i$ need not be subcomplexes for $\delta_i$. Apply \cite[Lemma~3.8]{MT} to obtain on each active factor a chain projection homotopic to the identity, with image in $\ker\delta_i$, taking $K_i$ into $K_i\cap\ker\delta_i$. Take an ordinary projection to homology representatives on the other factors. The tensor projection $\Pi$ is homotopic to the identity for $\delta$. Applying these projections to the above direct summands expresses $\Pi v$ as a sum of homogeneous pure tensors $\bigotimes_i v_i$ with all $\delta_i v_i=0$, each admitting some $J\in\cL$ for which $B_i v_i=0$ for every $i\in J$.
+
+Choose $D_i$-cycle representatives $a_i$ of the factors, and let $V'$ be the corresponding sum of tensor products of forms. Since $\delta v=0$, the homotopy gives $[V']-[V]=\delta[Z']$ for some $D$-cycle $Z'$. Hence $V'-V=\dd Z'+D E'$ for a form $E'$. By integration by parts and \eqref{eq:cycles},
+\begin{equation}\label{eq:preserved}
+ \int U_0\wedge V'=\int U_0\wedge V.
+\end{equation}
+
+\smallskip\noindent
+\emph{Lifting the selected factors.}
+For one term choose its set $J\in\cL$ as above. On every $i\in J$ the commutator $[\delta_i,B_i]$ is induced by $\dd b_i\wedge(-)$, so its value on $v_i$ is zero. There is a form $a_i'$ of the same degree as $a_i$ with
+\[
+ D_i a_i'=-\dd b_i\wedge a_i.
+\]
+It follows that $a_i+t_i a_i'$ is a cycle for $D_i+t_i\dd b_i\wedge(-)$ over $k[t_i]/(t_i^2)$. Set all parameters outside $J$ to zero and tensor these lifts with the unchanged $a_i$ in the other blocks. This gives an actual $D_t$-cycle $W_t$ over $k[t_i:i\in J]/(t_i^2:i\in J)$, since each perturbation acts in its own block.
+
+The left identity in \eqref{eq:boundaries} for this $J$ specializes as an identity of forms. A $D_t$-boundary wedges to zero with a $D_t$-cycle. We obtain
+\[
+ t_J\int U_t\wedge W_t=0.
+\]
+The coefficient of $t_J$ on the left is just $\int U_0\wedge\bigotimes_i a_i$, since the square-free monomials are a basis. This pairing is zero for each term, with its own choice of $J$. Summing contradicts \eqref{eq:preserved} and \eqref{eq:cycles}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+A nonamenable good group would give the discs of \Cref{sec:grope}, hence the cut manifolds and the families satisfying \eqref{eq:partition} in \Cref{sec:cuts}. \Cref{prop:graphs} would then yield exactly the data excluded by \Cref{prop:tensor}. Thus every good group is amenable. The converse is Krushkal's theorem \cite[Theorem~1.1]{Kr}, whose null-disc argument \cite[Theorem~2.1]{Kr} applies to a prescribed homomorphism into the amenable group.
+\end{proof}
+
+\subsection*{AI Declaration}
+The proof was discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\clearpage
+\begin{thebibliography}{9}
+
+\bibitem{FQ}
+M.~H. Freedman and F.~Quinn,
+\href{https://doi.org/10.1515/9781400861064}{\emph{Topology of 4-Manifolds}},
+Princeton Mathematical Series \textbf{39}, Princeton University Press, Princeton, NJ, 1990.
+
+\bibitem{FT}
+M.~H. Freedman and P.~Teichner,
+\href{https://doi.org/10.1007/BF01231454}{4-manifold topology I: Subexponential groups},
+\emph{Invent. Math.} \textbf{122} (1995), 509--529.
+
+\bibitem{Kr}
+V.~Krushkal,
+4-manifold topology: amenable groups,
+\href{https://arxiv.org/abs/2612.25285v1}{arXiv:2612.25285v1} (2026).
+
+\bibitem{KQ}
+V.~S. Krushkal and F.~Quinn,
+\href{https://doi.org/10.2140/gt.2000.4.407}{Subexponential groups in 4-manifold topology},
+\emph{Geom. Topol.} \textbf{4} (2000), 407--430.
+
+\bibitem{BO}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/A-boundary-only-obstruction-to-four-dimensional-disk-embedding-September-24-2026/paper.pdf}{A boundary-only obstruction to four-dimensional disk embedding},
+OpenAI Math Release preprint, September 24, 2026.
+
+\bibitem{MT}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/A-marked-tensor-obstruction-to-four-dimensional-disk-embedding-September-24-2026/paper.pdf}{A marked tensor obstruction to four-dimensional disk embedding},
+OpenAI Math Release preprint, September 24, 2026.
+
+\bibitem{UA}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Unitarizability-Implies-Amenability-for-Countable-Groups-September-23-2026/paper.pdf}{Unitarizability implies amenability for discrete groups},
+OpenAI Math Release preprint, September 23, 2026.
+
+\bibitem{PRT}
+M.~Powell, A.~Ray and P.~Teichner,
+\href{https://doi.org/10.1007/s00029-025-01069-y}{The 4-dimensional disc embedding theorem and dual spheres},
+\emph{Selecta Math. (N.S.)} \textbf{31} (2025), no.~4, Paper No.~80,
+\href{https://arxiv.org/abs/2006.05209v3}{arXiv:2006.05209v3}.
+
+\end{thebibliography}
+\end{document}
