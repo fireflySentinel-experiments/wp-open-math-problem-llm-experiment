@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{cite,xcolor}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{enumitem}
+\usepackage{thm-restate}
+\usepackage{url}
+\urlstyle{same}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{section}{Section}{Sections}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bq}{\mathbf q}
+\newcommand{\clU}{\overline U}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\supp}{supp}
+
+\title{Symplectic isotopy of smooth plane curves}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every smooth closed symplectic surface in the complex projective plane is symplectically isotopic to a nonsingular algebraic curve. We count pseudoholomorphic curves through points of the given surface, keeping track of their symplectic isotopy classes. We follow the full intersection divisor on the surface as the other curves in its symplectic isotopy class vary. We construct a bounded lift of its Abel--Jacobi image to the universal cover of the Jacobian. Translating this lift to the origin gives a cobordism which pairs off the other solutions modulo two.
+\end{abstract}
+
+\section{Introduction}
+
+Let $X=\CP^2$ with its Fubini--Study form $\omega$, normalized to have integral one on the line class $H$. All nonsingular plane curves of degree $d$ are symplectically isotopic. Indeed, the pencil joining any two distinct such curves has only finitely many singular members, which a path in the pencil can avoid. For a smooth symplectic surface of degree $d$, adjunction already determines the genus. The symplectic isotopy problem asks whether the degree also determines the embedding up to isotopy through symplectic surfaces.
+
+\begin{theorem}\label{thm:main}
+For every integer $d\geq 1$, every smooth embedded closed symplectic surface $C\subset (X,\omega)$ representing $dH$ is isotopic through smooth embedded symplectic surfaces to a nonsingular complex algebraic curve of degree $d$.
+\end{theorem}
+
+By the isotopy extension theorem of Siebert and Tian~\cite[Proposition~0.3]{ST}, the Hamiltonian diffeomorphism group of $X$ therefore acts transitively on the symplectic surfaces of each degree. By Starkston's characterization~\cite[Theorem~1.2]{Sta}, there are $d(d-1)/2$ disjoint embedded Lagrangian disks with boundaries on $C$ and interiors disjoint from $C$. Cutting $C$ along these circles gives $d$ genus-zero pieces with one circle of attachment for each pair of pieces.
+
+The use of pseudoholomorphic curves for this problem goes back to Gromov's treatment of lines and conics. In particular, Gromov considered the deformation of a conic through five points and discussed the analogous count through $d(d+3)/2$ points~\cite[p.~338]{Gro}. Sikorav treated cubics~\cite[Theorem~3]{Sik}, Shevchishin obtained the result up to degree six~\cite{She}, and Siebert and Tian proved it up to degree seventeen~\cite[Theorem~C]{ST}. Their lectures~\cite{STLect} describe how the degeneration of a family of curves affects the isotopy problem. A different approach uses braid monodromy. Datta announced an all-degree result in his work on cubics~\cite[p.~6]{Dat}, where the proof is assigned to a sequel listed as in preparation.
+
+The smoothness assumption matters. For curves with nodes and cusps, even the degree and the numbers of singularities of each type can be the same for infinitely many distinct smooth isotopy classes, as in Moishezon's examples~\cite[Theorem~1.1]{ADK}. In higher dimensions Auroux proved an isotopy theorem for zero sets of uniformly transverse asymptotically holomorphic sections of bundles twisted by sufficiently high powers of a prequantum line bundle~\cite[Corollary~2]{Aur}. Here the input is an arbitrary symplectic embedding of a surface in $X$.
+
+\medskip
+
+The proof uses two cobordisms. Throughout, we write
+\begin{equation}\label{eq:indices}
+ g=\frac{(d-1)(d-2)}2,\qquad m=d^2,\qquad
+ n=\frac{d(d+3)}2=3d+g-1=m+1-g .
+\end{equation}
+The first cobordism preserves the parity of the number of embedded pseudoholomorphic curves of degree $d$ through $n$ points in \emph{each} symplectic isotopy class. The standard complex structure gives just one curve through suitably chosen points. The difficulty is to show that the class of a given surface $C$ contributes an odd number for some choice of the data. Making $C$ holomorphic and choosing points on it gives one solution, but there could be other solutions in the same class.
+
+For the second cobordism we make a neighborhood of $C$ into a neighborhood of the zero section in a holomorphic line bundle $N$. The points on $C$ form a divisor $P$ such that no nonzero section of $N$ vanishes on $P$. Every other degree-$d$ pseudoholomorphic curve through the points cuts out on $C$ a divisor of degree $m$ containing $P$. For $g\geq 1$ the remaining $g-1$ points, counted with multiplicity, can vary. We keep the entire divisor, obtaining a map to $\Sym^m C$ from a space of curves of real dimension $2n$. The divisors containing $P$ form a submanifold of real codimension $2n$.
+
+The key observation is that the Abel--Jacobi image of this map has a \emph{bounded real lift}. The lift comes from integrating forms on the curves and uses $H^3(X;\R)=0$. It allows us to move all the intersection divisors into the complete linear system $|N|$, which is disjoint from the incidence condition. Boundedness controls this motion along degenerating sequences. The limiting divisors of sequences escaping compact subsets lie in smooth images of dimension at most $2n-2$, so the motion can be made transverse while keeping all these limits away from the incidence condition. This proves the required parity without choosing smoothings of the limiting cycles.
+
+\section{Counting curves in a symplectic isotopy class}\label{sec:count}
+
+All almost complex structures below are smooth and $\omega$-compatible. Every component of a closed symplectic surface in $X$ has positive degree, so two distinct components would have positive intersection number. Thus an embedded such surface is connected. Adjunction gives the genus $g$ in~\eqref{eq:indices}.
+
+For $e\geq 1$ and $h\geq 0$, let $\cS_{e,h}(J)$ denote the moduli space of unparametrized simple $J$-holomorphic maps of degree $e$ from closed connected smooth domains of genus $h$, with the complex structure of the domain allowed to vary. We use a superscript $(r)$ for the addition of $r$ distinct ordered marked points on the domain. Simple maps have trivial automorphism groups. As $c_1(TX)(eH)=3e$, the real Fredholm index with $r$ marks is
+\[
+ 2k(e,h)+2r,\qquad k(e,h)=3e+h-1.
+\]
+The adjunction inequality for a simple map~\cite[Proposition~2.5]{McD} gives
+\begin{equation}\label{eq:adj}
+ h\leq g_e=\frac{(e-1)(e-2)}2,\qquad
+ k(e,h)\leq n_e=\frac{e(e+3)}2 ,
+\end{equation}
+with equality precisely for embeddings. In particular $g_d=g$ and $n_d=n$. Regularity means surjectivity of the Fredholm linearization. For an embedding its kernel modulo reparametrization and its cokernel are the kernel and cokernel of the normal Cauchy--Riemann operator~\cite[Theorem~3]{WenN}.
+
+A degree-$d$ cycle will mean a sum
+\begin{equation}\label{eq:cycle}
+ Z=\sum_{i=1}^{s}\nu_i B_i,\qquad \nu_i\in\Z_{>0},\qquad
+ \sum_i\nu_i e_i=d ,
+\end{equation}
+where the $B_i$ are distinct images of simple $J$-holomorphic maps of degree $e_i$ and domain genus $h_i$. A simple parametrization is determined by the image up to isomorphism. Indeed, away from finitely many points two such parametrizations differ by a biholomorphism, which extends over the punctures. A cycle passes through a tuple of points if its support contains them. Unless $Z$ is one embedded curve of multiplicity one, we have
+\begin{equation}\label{eq:bound}
+ \sum_i k(e_i,h_i)\leq n-1 .
+\end{equation}
+Indeed, $n_{a+b}=n_a+n_b+ab$ for positive integers $a,b$. This gives strict inequality when there is more than one image, and $n_e<n_d$ for $e<d$ takes care of a single multiply covered image. For one simple image of degree $d$ the assertion follows from~\eqref{eq:adj}.
+
+We recall the compactness consequences used below. For $J_j\to J$ smoothly, a sequence of embedded $J_j$-holomorphic curves of degree $d$ has a Gromov convergent subsequence, with unmarked connected stable limit of arithmetic genus $g$. The areas are uniformly bounded since the compatible metrics converge and the symplectic areas equal $d$. We use the convergence in \cite[Definition~1.6 and Theorem~1.1]{IS}. Factoring the nonconstant components through simple maps~\cite[Theorem~2.120]{Wen} gives a cycle as in~\eqref{eq:cycle}. The constant components map into its support by connectedness.
+
+Two consequences will be useful. First, the images converge in Hausdorff distance, and in any open neighborhood $W$ of the limiting support, the curves eventually represent the class of $Z$ in $H_2(W;\Z)$. Indeed, on a common smooth domain the maps converge uniformly to the limit map composed with the collapse of the vanishing circles. The pushforward of the fundamental class under the collapse is the sum of the fundamental classes of the components. Uniformly close maps are homotopic in $W$ by short geodesics. Second, if $Z$ is one embedded curve of multiplicity one, this component already has genus $g$. Any additional components would form trees of constant spheres, impossible by stability at a leaf. Thus the limit has no nodes, and convergence is smooth up to reparametrization by elliptic regularity. Working with unmarked curves here loses no incidence condition, since membership of each limiting point in the support follows from Hausdorff convergence.
+
+\begin{proposition}\label{prop:count}
+Consider a pair $(J,\bp)$, where $\bp$ is an ordered tuple of $n$ distinct points of $X$. Suppose that every degree-$d$ cycle through $\bp$ is an embedded curve of multiplicity one, that these curves are regular, and that
+\[
+  \ev:\cS_{d,g}^{(n)}(J)\longrightarrow X^n
+\]
+is transverse to $\bp$ at their markings. Then the set of such curves is finite. In any fixed symplectic isotopy class its cardinality modulo two is the same for every pair satisfying these hypotheses.
+\end{proposition}
+
+\begin{proof}
+Each unparametrized embedding through $\bp$ has unique markings over the specified points. The constrained dimension is $2n+2n-4n=0$. Compactness as above gives finiteness, since smooth convergence to an embedding also gives convergence of the unique markings.
+
+We may first move the almost complex structure at either endpoint to a nearby generic one, keeping the points fixed. In fact, at each solution the constrained linearization on a local slice is an isomorphism by regularity, transversality and index zero. The implicit function theorem with the almost complex structure as parameter gives a unique nearby solution for every sufficiently small perturbation. These local continuations exhaust the solutions for all sufficiently close structures. Otherwise a sequence of additional embeddings would converge, by the hypotheses on the original pair and compactness, to one of the original solutions in its local slice. The continued embeddings stay in their symplectic isotopy classes. Two sufficiently $C^1$-close embedded symplectic surfaces are symplectically isotopic by interpolation of small normal graphs, since symplecticity is open.
+
+Given an open set $V\subset X$, one may vary $J$ only on $V$ and achieve regularity for all simple curves meeting $V$, together with transversality of their marked evaluations to any finite collection of fixed tuples. These are the local transversality theorems of Wendl~\cite[Theorems~4.8, 4.48 and 4.60]{Wen}. A simple curve meeting $V$ has an injective point in $V$, and the marks need not map to $V$. For a prescribed subtuple of $r$ distinct points the constrained dimension is $2(k(e,h)-r)$. In particular, applying the theorems to all subtuples ensures that no such simple curve contains more than $k(e,h)$ of the points. When choosing the two nearby generic endpoints we use $V=X$ and impose these conditions as well as regularity for all simple curves. By~\eqref{eq:bound} no cycle other than a multiplicity-one embedding can contain all $n$ points at either new endpoint.
+
+The space of compatible structures is path connected, for example by interpolating the associated metrics and applying polar decomposition. We join the nearby generic endpoints by a generic smooth path $J_t$, $0\leq t\leq 1$. The parametrized simple moduli spaces with $r$ marks are smooth of dimension $2k(e,h)+2r+1$, with boundary the endpoint spaces~\cite[Theorem~4.12]{Wen}. Here the path parameter is a variable in the Cauchy--Riemann equation, so evaluation and projection to the parameter are smooth in the local slices. We choose a smooth path $\bp(t)$ in the ordered configuration space between the prescribed tuples, which is possible since the configuration space is connected. For each subtuple of length $r$, with index set $S$, we impose
+\[
+  \ev(u)=\bp_S(t)
+\]
+on the parametrized space. These equations can be made transverse simultaneously on the interior by perturbing the path of points. Indeed, take finitely many vector fields spanning $TX$ everywhere and compose their flows independently for each point, with small time parameters multiplied by $t(1-t)$. At every interior time the parameter derivatives span the full tangent space of the tuple for all sufficiently small parameters, by compactness of $X$. Distinctness persists by compactness of the path. Parametric transversality applies to each choice of $S$, $e\leq d$ and $h\leq g_e$. At the endpoints transversality already holds.
+
+The dimension $2(k(e,h)-r)+1$ is negative if $r>k(e,h)$. Thus at each $t$ every simple component of a cycle through $\bp(t)$ can account for at most $k(e,h)$ points. Inequality~\eqref{eq:bound} again leaves only multiplicity-one embeddings. Compactness therefore makes the parametrized space for degree $d$, genus $g$ and all $n$ constraints a compact one-manifold with boundary the two endpoint sets. The symplectic isotopy class is locally constant on this manifold by the normal graph argument above. The union belonging to any given class is open and closed and has an even number of boundary points. This proves the proposition.
+\end{proof}
+
+\section{A curve and its intersection divisors}\label{sec:div}
+
+Fix a surface $C$ as in \Cref{thm:main}. We describe the two endpoints for \Cref{prop:count}. At both of them we will use the following choice of points. For a holomorphic line bundle $\mathcal L$ of degree $m$ on a compact Riemann surface of genus $g$, we have
+\[
+  m-(2g-2)=3d>0,\qquad H^1(\mathcal L)=0,\qquad h^0(\mathcal L)=n
+\]
+by Serre duality and Riemann--Roch. There are $n$ distinct points $p_i$ such that, writing $P=\sum_i p_i$, we have
+\begin{equation}\label{eq:evaluation}
+ H^0(\mathcal L(-P))=0,\qquad
+ H^0(\mathcal L)\xrightarrow{\ \sim\ }\bigoplus_{i=1}^n \mathcal L_{p_i}
+\end{equation}
+by evaluation. At each step one can choose a new point away from the zeros of a nonzero section in the remaining space, reducing its dimension by one.
+
+For a curve with an integrable ambient structure near it, the normal operator is the Dolbeault operator of its holomorphic normal bundle. Thus when $\mathcal L$ is this bundle, $H^1(\mathcal L)=0$ gives regularity. Moving the marks spans the tangent lines to the curve in the evaluation target, while the differential modulo these lines is the evaluation in~\eqref{eq:evaluation}. This gives transversality at the marked curve.
+
+For the standard complex structure $J_{\rm st}$, take any nonsingular plane curve $D$ of degree $d$ and choose a tuple $\bq$ as in~\eqref{eq:evaluation} for $\mathcal L=\mathcal O_D(d)$, its normal bundle. Every degree-$d$ holomorphic cycle in $X$ is the divisor of a homogeneous polynomial of degree $d$ by Chow's theorem. If the cycle contains $\bq$, the restriction of its polynomial to $D$ vanishes identically by~\eqref{eq:evaluation}. It follows that $D$ itself is the entire cycle, with multiplicity one.
+
+For the other endpoint, give $C$ a complex structure compatible with $\omega|_C$ and give its symplectic normal bundle the structure of a holomorphic line bundle $N$. Its degree is $C^2=m$. Such a choice is possible since a complex line bundle on a Riemann surface admits a Dolbeault operator. We use the holomorphic model on a tube around the zero section. Indeed, if $\pi:N\to C$ is the projection and $w$ a fiber vector, then
+\[
+  \pi^*(\omega|_C)+\mathrm i\,\partial\bar\partial\|w\|^2
+\]
+is K\"ahler close to the zero section. The Hermitian metric can be scaled fiberwise so that the vertical form at the zero section is the prescribed normal symplectic form. With a tubular identification using the symplectic orthogonal complement of $TC$, the two forms then agree as bilinear forms along $C$. The relative Moser theorem~\cite[Theorem~7.4]{CdS} identifies their germs by a diffeomorphism fixing $C$.
+
+Fix an open disk bundle $U$ with closure inside the model. The compatible structure on a neighborhood of $\clU$ extends to $X$, for instance by extending its metric and using the polar decomposition with $\omega$. Choose $\bp=(p_1,\ldots,p_n)$ on $C$ by~\eqref{eq:evaluation} for $\mathcal L=N$. We now take a generic compatible $J$ equal to the model on $\clU$, applying the local transversality theorems in the proof of \Cref{prop:count} with $V=X\setminus\clU$ and all subtuples of $\bp$.
+
+\begin{lemma}\label{lem:tube}
+Every nonconstant $J$-holomorphic map of degree at most $d$ from a smooth closed connected domain whose image is contained in $\clU$ parametrizes the graph of a holomorphic section of $N$ with multiplicity one. The pair $(J,\bp)$ satisfies the hypotheses of \Cref{prop:count}, and the only solution contained in $\clU$ is $C$.
+\end{lemma}
+
+\begin{proof}
+For such a map $u$ the projection $\pi u$ is holomorphic, including at points mapping to the boundary of the tube, because the two almost complex structures agree there. The retraction onto $C$ gives $[u]=\deg(\pi u)dH$. Thus $\deg(\pi u)=1$ and the projection is biholomorphic. The graph passes through $\bp$ only for the zero section by~\eqref{eq:evaluation}.
+
+If a degree-$d$ cycle has a component contained in $\clU$, this component already accounts for its whole degree. Otherwise each simple image $B_i$ meets $V$ and contains at most $k(e_i,h_i)$ of the points. By~\eqref{eq:bound}, the only cycles through $\bp$ are multiplicity-one embeddings. Regularity and transversality hold by our choice of $J$ for curves meeting $V$ and by~\eqref{eq:evaluation} at $C$.
+\end{proof}
+
+For the rest of the proof $J$ is this fixed structure. Let $\M$ consist of the embedded $J$-holomorphic curves of degree $d$ which meet $V$ and are symplectically isotopic to $C$. Both conditions are open among embeddings, so $\M$ is a smooth manifold without boundary of real dimension $2n$. All solutions in the class of $C$ other than $C$ itself lie in $\M$.
+
+A simple curve $B$ of degree $e$ distinct from $C$ cuts out an effective divisor $I(B)$ on $C$. On the smooth domain of $B$ each preimage of $C$ contributes the order of vanishing of a local holomorphic defining function for $C$ pulled back to that domain. These zeros are isolated, since any common open branch would force the entire image into $C$ by continuation. The local orders are the oriented intersection multiplicities, so $\deg I(B)=ed$. We extend $I$ additively to cycles without $C$ as a component.
+
+When $g=0$ we have $m<n$, so no other degree-$d$ curve can pass through $\bp$. Henceforth suppose $g\geq 1$. We consider
+\begin{equation}\label{eq:IA}
+ I:\M\longrightarrow Y=\Sym^m C,\qquad
+ A=P+\Sym^{g-1}C\ \subset Y .
+\end{equation}
+The symmetric product has complex coordinates given by the coefficients of the monic polynomials recording the points in disjoint coordinate disks, with multiplicities~\cite[\S3]{DS}. In these coordinates addition of a fixed divisor is multiplication by fixed monic polynomials. Thus $A$ is a closed complex submanifold of codimension $m-g+1=n$, including at repeated points. We take $\Sym^0 C$ to be a point.
+
+\begin{lemma}\label{lem:transverse}
+On the part of $\cS_{e,h}(J)$ meeting $V$, the map $B\mapsto I(B)\in\Sym^{ed}C$ is smooth. The map in~\eqref{eq:IA} is transverse to $A$, and $I^{-1}(A)$ consists exactly of the curves in $\M$ through $\bp$.
+\end{lemma}
+
+\begin{proof}
+Work with smooth local representatives $u_s$ of the simple curves on a fixed differentiable domain, as supplied by the regular moduli space charts~\cite[\S4.3]{Wen}. Around each preimage of $C$ for $u_0$ take a small closed disk $\Delta$ in the domain whose image lies in holomorphic coordinates $(z,w)$ with $C=\{w=0\}$. The disks may be taken disjoint with boundaries avoiding $C$. For nearby parameters all intersections occur inside them. Writing $z_s=z\circ u_s$ and $w_s=w\circ u_s$, the power sums of the $z$-coordinates contributed by this disk are
+\[
+  \frac{1}{2\pi\mathrm i}\int_{\partial\Delta} z_s^{\,j}\frac{d w_s}{w_s},
+  \qquad j=1,2,\ldots .
+\]
+The residue theorem applies in the varying domain complex structure, and the integrals on the fixed boundary are smooth in $s$. Adding the sums for disks over the same coordinate neighborhood and using Newton's identities gives smooth polynomial coefficients. This also covers critical points and self-intersections of the parametrized image.
+
+At an embedding $B$ through $\bp$, choose disjoint coordinate neighborhoods centered at the $p_i$. Locally the nearby embedded curves $B_s$ have holomorphic defining functions $G_{i,s}(z,w)$, smooth in $s$ with nonvanishing spatial differential, obtained by writing them as graphs over a complex direction on which the tangent of $B$ projects isomorphically. Let $Q_{i,s}(z)$ be the monic polynomial of the intersection points near $p_i$. On a smaller disk,
+\[
+ G_{i,s}(z,0)=b_{i,s}(z)Q_{i,s}(z)
+\]
+with $b_{i,s}$ holomorphic and nowhere zero. The quotient varies smoothly by the Cauchy formula applied on a circle avoiding the zeros. The equations for $A$ are $Q_{i,s}(0)=0$ in the respective coefficient coordinates. Their differentials at $B$ thus agree up to nonzero factors with those of $G_{i,s}(0,0)$.
+
+Differentiating $G_{i,s}(u_s(x_i))=0$ at a marked preimage $x_i$ identifies the latter differentials, up to sign, with normal evaluation in the trivializations $dG_{i,0}$. The marked evaluation is transverse to $\bp$ by the choice of $J$. After quotienting the target by the tangent lines to $B$, the mark variations disappear and normal evaluation from $T_B\M$ is onto. This proves transversality even when the contact with $C$ at $p_i$ has order greater than one. The inverse image assertion follows from the definition of $I$.
+\end{proof}
+
+\section{Limits of divisors and the Abel--Jacobi map}\label{sec:lift}
+
+For the cobordism in $Y$ we will need to control both $I(B)$ and a lift of its Abel--Jacobi image as $B$ leaves compact subsets of $\M$. An angular form on the normal bundle relates the multiplicities of the limiting divisor to the periods that determine the lift.
+
+Choose a real connection form $\theta$ on the unit circle bundle of $N$, normalized to have integral one on a positively oriented fiber, and pull it back by radial projection. Let $\lambda=\chi\theta$ on $U\setminus C$, where $\chi$ is a smooth radial cutoff equal to one close to $C$ and zero near $\partial U$. Extend $\lambda$ by zero to $X\setminus C$. The form
+\[
+ \eta=-d\lambda\quad\text{on } X\setminus C
+\]
+extends to a smooth closed two-form on $X$, since close to $C$ the curvature $d\theta$ is pulled back from the base. A hat denotes pullback by $\pi$ on the tube. Products with $\lambda$ or $\eta$ are extended by zero outside the tube.
+
+Let $Z$ be any cycle without component $C$. Integrals over $Z$ mean the sum of integrals on the smooth domains with the weights in~\eqref{eq:cycle}. For a function $\rho$ on $C$ and a divisor $E=\sum_j a_j x_j$ we write $\langle\rho,E\rangle=\sum_j a_j\rho(x_j)$. If $\rho$ is smooth and locally constant near $\supp I(Z)$, the form
+\begin{equation}\label{eq:rho}
+ \Xi_\rho=-d(\widehat\rho\,\lambda)
+          =\widehat\rho\,\eta-d\widehat\rho\wedge\lambda
+\end{equation}
+extends smoothly as a closed form to a neighborhood of $\supp Z$, and
+\begin{equation}\label{eq:residue}
+                 \int_Z\Xi_\rho=\langle\rho,I(Z)\rangle .
+\end{equation}
+Indeed the term involving $d\widehat\rho$ vanishes near the intersections. On each domain remove small disks about the preimages of $C$ and apply Stokes' theorem. The boundary orientation at a deleted disk is negative, canceling the minus sign in~\eqref{eq:rho}. In a local unitary frame $\theta$ is $d\arg(w)/(2\pi)$ plus a smooth form from the base. Its integral on a positively oriented shrinking circle tends to the order of the zero of the normal coordinate. This proves~\eqref{eq:residue}.
+
+\begin{proposition}\label{prop:limit}
+For any sequence $B_j\in\M$ with Gromov limit of image cycle $Z$, the cycle $Z$ has no component $C$ and $I(B_j)\to I(Z)$. Moreover, there is a countable collection of smooth maps
+\[
+     f_\ell:S_\ell\longrightarrow Y,\qquad \dim_{\R}S_\ell\leq 2n-2,
+\]
+whose images miss $A$, such that every sequence in $\M$ has a subsequence either converging in $\M$ or having intersection divisors converging to a point of $\bigcup_\ell f_\ell(S_\ell)$.
+\end{proposition}
+
+\begin{proof}
+A component $C$ would use the entire degree. Hausdorff convergence would then force $B_j\subset U$ for large $j$, contradicting $B_j\cap V\neq\varnothing$. Thus $I(Z)$ is defined. Take small disjoint disks around its support on $C$. All intersections of $B_j$ with $C$ eventually lie in arbitrarily small subdisks about the same points by Hausdorff convergence. For each disk choose $\rho$ equal to one near its center and zero outside the disk. The equality of homology classes in a neighborhood of $\supp Z$ from \Cref{sec:count}, applied where $\Xi_\rho$ extends, gives
+\[
+   \langle\rho,I(B_j)\rangle=\int_{B_j}\Xi_\rho
+        =\int_Z\Xi_\rho=\langle\rho,I(Z)\rangle
+\]
+for large $j$. This fixes the total multiplicity in each disk and proves convergence.
+
+If $Z$ is a single multiplicity-one embedding meeting $V$, the smooth convergence from \Cref{sec:count} preserves the isotopy class, so the limit belongs to $\M$. If an image lies in $\clU$, \Cref{lem:tube} gives a graph of a nonzero holomorphic section of $N$. Its divisor belongs to the image of
+\[
+               \mathbb P H^0(C,N)\longrightarrow Y,\qquad
+                      [s]\longmapsto \operatorname{div}(s).
+\]
+This map is smooth by the same local power sum formula as in \Cref{lem:transverse}. Its domain has real dimension $2n-2$, and its image $|N|$ misses $A$ by~\eqref{eq:evaluation}.
+
+In all remaining cases every simple component meets $V$ and~\eqref{eq:bound} holds. Write $\cS_{e,h}^{V}(J)$ for the open subset of $\cS_{e,h}(J)$ meeting $V$. For each possible list of numerical data in~\eqref{eq:cycle} satisfying~\eqref{eq:bound}, use the map
+\[
+ \prod_{i=1}^{s}\cS_{e_i,h_i}^{V}(J)\longrightarrow Y,\qquad
+ (B_1,\ldots,B_s)\longmapsto\sum_i \nu_i I(B_i).
+\]
+It is smooth by \Cref{lem:transverse} and polynomial multiplication. The dimension of its domain is $2\sum_i k(e_i,h_i)\leq 2n-2$. Its image misses $A$ since each $B_i$ contains at most $k(e_i,h_i)$ of the distinct points. Only the simple images enter the product. Branch points of a covering map and the positions of nodes do not affect the divisor of the cycle. These maps and the map from $\mathbb P H^0(C,N)$ give the assertion by compactness.
+\end{proof}
+
+We identify $\Jac(C)$ with $T=\R^{2g}/\Z^{2g}$ by choosing harmonic one-forms $\alpha_1,\ldots,\alpha_{2g}$ representing an integral basis of $H^1(C;\Z)$. Let
+\[
+ a:Y\longrightarrow T,\qquad E\longmapsto [\mathcal O_C(E)\otimes N^{-1}]
+\]
+be the Abel--Jacobi map based at $N$. Equivalently, for any $E_0\in|N|$, the coordinates of $a(E)$ are the integrals of the $\alpha_i$ over a chain with boundary $E-E_0$, modulo $\Z$. This is the classical description of the Abel--Jacobi map~\cite[\S3]{DS}, and $a^{-1}(0)=|N|$. At $E$ its differential is the connecting map
+\[
+   T_E Y=H^0(E,\mathcal O_E(E))
+        \longrightarrow H^1(C,\mathcal O_C)=T_{a(E)}\Jac(C)
+\]
+for $0\to\mathcal O_C\to\mathcal O_C(E)\to\mathcal O_E(E)\to0$. In local polynomial coordinates, a variation $\dot Q$ of $Q$ gives the principal part of $-\dot Q/Q$, the logarithmic variation of the frame $1/Q$. This description includes repeated roots. Since $H^1(C,\mathcal O_C(E))=0$ for $m>2g-2$, the map $a$ is a submersion everywhere.
+
+\begin{proposition}\label{prop:lift}
+There is a smooth bounded map $L:\M\to\R^{2g}$ with $[L(B)]=a(I(B))$ for every $B\in\M$.
+\end{proposition}
+
+\begin{proof}
+Fix one of the forms $\alpha_i$ and denote it by $\alpha$. The three-form $\widehat\alpha\wedge\eta$ is smooth and closed on $X$. Since $H^3(X;\R)=0$, we can choose a smooth two-form $\beta$ on $X$ with
+\[
+                       d\beta=\widehat\alpha\wedge\eta .
+\]
+Then $\beta-\widehat\alpha\wedge\lambda$ is closed on $X\setminus C$. For $B\in\M$, choose a smooth real function $f$ on $C$ satisfying $df=\alpha$ on a neighborhood of $\supp I(B)$. Such a function exists by taking primitives in disjoint disks and extending with cutoffs. On $X\setminus C$ put
+\begin{align}
+ \psi_f
+ &=\beta-\widehat\alpha\wedge\lambda+d(\widehat f\,\lambda) \notag\\
+ &=\beta-(\widehat\alpha-d\widehat f)\wedge\lambda-\widehat f\,\eta .
+ \label{eq:psi}
+\end{align}
+The second line extends smoothly across $C$ near the intersections of $B$ with $C$. Thus $\psi_f$ is smooth and closed in a neighborhood of $B$. Define
+\begin{equation}\label{eq:F}
+                F_\alpha(B)=\int_B\psi_f+\langle f,I(B)\rangle .
+\end{equation}
+For another choice $f'$, the function $\rho=f'-f$ is locally constant near the intersection points. The difference $\psi_{f'}-\psi_f=-\Xi_\rho$ has integral $-\langle\rho,I(B)\rangle$ by~\eqref{eq:residue}. Consequently~\eqref{eq:F} is independent of $f$.
+
+One choice of $f$ works for all nearby curves. Their integrals of $\psi_f$ agree since the curves deform in a neighborhood on which $\psi_f$ is closed. The change in the second term of~\eqref{eq:F} is exactly the change in a local real lift of the $\alpha$-coordinate of $a\circ I$. Indeed, in each disk the nearby divisor has the same total multiplicity, and one can join the two divisors by chains within the disks, where $\alpha=df$. In particular $F_\alpha$ is continuous and agrees locally with a smooth lift up to a constant. This gives smoothness even at a collision of points of the divisor.
+
+To see boundedness, take any sequence in $\M$ and pass to a Gromov convergent subsequence with cycle $Z$. By \Cref{prop:limit}, $\supp I(Z)$ is finite and $I(B_j)\to I(Z)$. We can now choose $f$ with $df=\alpha$ near this finite set. This one $f$ works for the whole tail of the subsequence and $\psi_f$ is smooth and closed on a neighborhood of $\supp Z$. The homology assertion of \Cref{sec:count} gives
+\[
+    F_\alpha(B_j)=\int_Z\psi_f+\langle f,I(B_j)\rangle
+       \longrightarrow \int_Z\psi_f+\langle f,I(Z)\rangle .
+\]
+Thus no sequence can have $|F_\alpha(B_j)|\to\infty$.
+
+Finally let $F=(F_{\alpha_1},\ldots,F_{\alpha_{2g}})$. On each connected component of $\M$ the difference $[F]-a\circ I$ is constant in $T$. Subtracting from $F$ the representative of this constant in $[0,1)^{2g}$ on that component gives $L$. These corrections are uniformly bounded, independently of the number of components.
+\end{proof}
+
+\section{Parity of the remaining curves}\label{sec:parity}
+
+The complete linear system $|N|$ has two roles. It contains the limiting divisors forced by the boundary of the tube, and it is a single Abel--Jacobi fiber disjoint from $A$. We use the lift to move the intersection divisors into this fiber.
+
+\begin{proposition}\label{prop:parity}
+For $g\geq 1$ the number of curves in $\M$ through $\bp$ is even.
+\end{proposition}
+
+\begin{proof}
+Consider the covering
+\[
+ q:\widetilde Y=\{(y,v)\in Y\times\R^{2g}:a(y)=[v]\}\longrightarrow Y,\qquad
+ (y,v)\longmapsto y .
+\]
+By \Cref{prop:lift} the map $\widetilde I=(I,L):\M\to\widetilde Y$ has relatively compact image. For each $f_\ell:S_\ell\to Y$ in \Cref{prop:limit}, pull back $q$ to obtain
+\[
+ \widetilde S_\ell=S_\ell\times_Y\widetilde Y,\qquad
+ \widetilde f_\ell:\widetilde S_\ell\longrightarrow\widetilde Y .
+\]
+The domain is a covering of $S_\ell$ and has the same dimension. It follows that every sequence in $\M$ with no convergent subsequence in $\M$ has a subsequence whose $\widetilde I$-images converge to a point in some $\widetilde f_\ell(\widetilde S_\ell)$. Indeed \Cref{prop:limit} supplies the limiting divisor and boundedness supplies a convergent subsequence of the lift coordinates. The pullbacks include every lift of each limiting divisor.
+
+Choose a smooth horizontal complement to $\ker da$ on $Y$. For fixed $v\in\R^{2g}$ let $W_v$ be the horizontal lift to $Y$ of the constant vector field $-v$ on $T$. Compactness of $Y$ makes $W_v$ complete, and its flow $\varphi_v^t$ depends smoothly on $v$. Define
+\[
+      K(t,y,v)=\varphi_v^t(y),\qquad (y,v)\in\widetilde Y,\quad 0\leq t\leq1 .
+\]
+Then $K(0,\cdot)=q$ and $a(K(t,y,v))=[(1-t)v]$. In particular $K(1,\widetilde Y)\subset |N|$.
+
+We perturb this homotopy relative to its endpoints. Let $\Phi_\sigma$ be the composition of the flows of finitely many smooth vector fields spanning $TY$ everywhere, with their times given by the entries of $\sigma$. For $\sigma$ small set
+\[
+     K_\sigma(t,\widetilde y)=
+       \Phi_{t(1-t)\sigma}\bigl(K(t,\widetilde y)\bigr).
+\]
+The derivative with respect to $\sigma$ is onto for every $0<t<1$. In fact the parameter derivative of $\Phi$ at zero is onto everywhere and stays onto for all sufficiently small parameters by compactness of $Y$. By parametric transversality, intersecting countably many full-measure sets of parameters, we obtain a single $\sigma$ for which the maps
+\[
+ (t,B)\longmapsto K_\sigma(t,\widetilde I(B)),\qquad
+ (t,x)\longmapsto K_\sigma(t,\widetilde f_\ell(x))
+\]
+are all transverse to $A$ on the open time interval. The latter maps have domain dimension at most $2n-1$, strictly less than the real codimension $2n$ of $A$. They miss $A$ there, and also at $t=0$ by \Cref{prop:limit} and at $t=1$ by~\eqref{eq:evaluation}.
+
+Now
+\[
+   \mathcal W=\{(t,B)\in[0,1]\times\M:K_\sigma(t,\widetilde I(B))\in A\}
+\]
+is a one-manifold with boundary $\{0\}\times I^{-1}(A)$, by \Cref{lem:transverse} at time zero and disjointness from $A$ at time one. It is compact. Otherwise there would be a sequence in $\mathcal W$ with $t_j\to t$ and no subsequence of $B_j$ converging in $\M$. Along a further subsequence $\widetilde I(B_j)$ converges to some $\widetilde f_\ell(x)$. Closedness of $A$ would give $K_\sigma(t,\widetilde f_\ell(x))\in A$, a contradiction. Thus $I^{-1}(A)$ has even cardinality, proving the proposition.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+For the adapted pair $(J,\bp)$, \Cref{lem:tube} gives exactly one solution contained in $\clU$, namely $C$. The other solutions in its symplectic isotopy class form an even set by \Cref{prop:parity} when $g\geq1$, and there are none when $g=0$ since $m<n$. Hence the count in this class is odd. By \Cref{prop:count} it is odd for $(J_{\rm st},\bq)$ as well. The only solution for that pair is the nonsingular algebraic curve $D$ of degree $d$ constructed in \Cref{sec:div}. It follows that $C$ and $D$ are symplectically isotopic.
+\end{proof}
+
+\subsection*{AI Declaration}
+The proof was discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\begingroup
+\small
+\bibliographystyle{alpha}
+\bibliography{symplectic_isotopy}
+\endgroup
+
+\end{document}

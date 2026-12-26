@@ -16,4 +16,5 @@ Each folder has the paper (PDF and LaTeX source) and, where linked, a Lean 4 for
 | Lander's conjecture | False: a Hadamard difference set in C₉ × C₈³ × C₂⁵ | [paper](lander-conjecture/paper/lander_counterexample.pdf) · [Lean](lander-conjecture/lean) |
 | Universal C-free graphs | Existence is Π¹₁-complete, hence undecidable | [paper](cfree-universality/paper/cfree-universal.pdf) · [Lean](cfree-universality/lean) |
 | Shelah's conjecture on the local Hanf number below the continuum | Independent of ZFC even when $\aleph_{\omega_1} < 2^{\aleph_0}$ | [paper](shelah-hanf-number/paper/shelah.pdf) |
+| Symplectic isotopy conjecture for smooth plane curves | True: every smooth symplectic surface in ℂP² is symplectically isotopic to a nonsingular algebraic curve | [paper](symplectic-isotopy/paper/symplectic_isotopy.pdf) |
 
