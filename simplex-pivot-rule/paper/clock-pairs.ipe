@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe">
+<info/>
+<preamble>\usepackage{lmodern,amsmath,amssymb}</preamble>
+<ipestyle name="pairs">
+<layout paper="490 201" origin="0 0" frame="490 201" crop="yes"/>
+<pen name="heavier" value="0.75"/>
+<arrowsize name="small" value="5"/>
+<dashstyle name="dashed" value="[3 2] 0"/>
+</ipestyle>
+<page>
+<layer name="pairs"/><view layers="pairs" active="pairs"/>
+<path layer="pairs" fill="0.91">32 28 m 180 28 l 32 176 l h</path>
+<path fill="0.79">279 176 m 427 28 l 405 28 l 279 154 l h</path>
+<path stroke="black" pen="heavier">32 176 m 180 28 l 279 176 m 427 28 l</path>
+<path stroke="black" dash="dashed">32 28 m 106 102 l 279 154 m 405 28 l</path>
+<path stroke="black" arrow="normal/small">25 28 m 240 28 l</path>
+<path stroke="black" arrow="normal/small">32 21 m 32 194 l</path>
+<path stroke="black" arrow="normal/small">272 28 m 487 28 l</path>
+<path stroke="black" arrow="normal/small">279 21 m 279 194 l</path>
+<path stroke="black" pen="heavier">180 24 m 180 32 l 427 24 m 427 32 l 28 176 m 36 176 l 275 176 m 283 176 l</path>
+<path stroke="black" pen="heavier" arrow="normal/small" rarrow="normal/small">407 28 m 425 28 l</path>
+<path fill="black">2.4 0 0 2.4 416 28 e</path>
+<path stroke="black">416 35 m 416 63 l 427 75 l</path>
+<text type="label" pos="38 185" stroke="black" valign="baseline" size="normal">$C_i-t$</text>
+<text type="label" pos="285 185" stroke="black" valign="baseline" size="normal">$C_i-t$</text>
+<text type="label" pos="238 11" stroke="black" valign="baseline" halign="right" size="normal">$A_i-s$</text>
+<text type="label" pos="485 11" stroke="black" valign="baseline" halign="right" size="normal">$A_i-s$</text>
+<text type="label" pos="26 15" stroke="black" valign="baseline" halign="right" size="normal">$0$</text>
+<text type="label" pos="273 15" stroke="black" valign="baseline" halign="right" size="normal">$0$</text>
+<text type="label" pos="180 11" stroke="black" valign="baseline" halign="center" size="normal">$e+\eta$</text>
+<text type="label" pos="427 11" stroke="black" valign="baseline" halign="center" size="normal">$e+\eta$</text>
+<text type="label" pos="83 129" stroke="black" valign="baseline" size="normal">$w_i=w$</text>
+<path stroke="black">99 123 m 91 87 l</path>
+<text type="label" pos="42 97" stroke="black" valign="baseline" size="normal">$w_i&lt;w$</text>
+<text type="label" pos="101 51" stroke="black" valign="baseline" size="normal">$w_i&gt;w$</text>
+<text type="label" pos="305 67" stroke="black" valign="baseline" size="normal">$d=e$</text>
+<text type="label" pos="398 80" stroke="black" valign="baseline" size="normal">$C_i=t$</text>
+<text type="label" pos="355 135" stroke="black" valign="baseline" size="normal">$\frac78 e-\eta$</text>
+<path stroke="black">369 130 m 351 118 l 328 105 l</path>
+</page>
+</ipe>

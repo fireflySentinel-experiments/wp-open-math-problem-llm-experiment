@@ -1,0 +1,505 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite,graphicx,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\hypersetup{pdftitle={Superpolynomial polytope diameter in the binary encoding length},pdfauthor={Qiyuan Gu}}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{definition}{Definition}{Definitions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cD}{\mathcal D}
+\DeclareMathOperator{\supp}{supp}
+\setlist[enumerate]{itemsep=3pt,topsep=4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Superpolynomial polytope diameter in the binary encoding length}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct simple rational polytopes whose graph diameter exceeds every fixed power of the total binary length of an inequality description. In fact, two parallel facets are this far apart. It follows that no choice of improving primal simplex pivots can guarantee polynomial bit complexity from a prescribed feasible basis, even on bounded nondegenerate instances. The construction uses the scheduler of OpenAI's counterexample to the polynomial Hirsch conjecture. We couple all the coordinates of a single inner polyhedron to one interval of readings. The coupling preserves enough independent tight equations to transfer a path one segment at a time, including paths that reverse direction. This permits equally spaced samples throughout the construction.
+\end{abstract}
+
+\section{Introduction}
+
+One step of the simplex method can change the current vertex only by traversing an edge. Consequently, a lower bound on the distance from the initial vertex to the optimal face applies to every pivot rule, even one given the destination in advance. How large can this distance be compared with the size of the linear program?
+
+Hirsch's 1957 conjecture proposed the bound $f-d$ for the graph diameter of a $d$-dimensional polyhedron with $f$ facets. Santos~\cite{santos} constructed a $43$-dimensional polytope with $86$ facets and diameter at least $44$. For the history of the question and its polynomial version we refer to the survey~\cite{survey}. OpenAI~\cite[Theorem~1.1]{openai} disproved the polynomial Hirsch conjecture by constructing simple rational polytopes of superpolynomial diameter in $f$. This also rules out a simplex pivot bound polynomial in the numbers of variables and constraints. For a bit complexity bound there is a further parameter. A rational realization of a polytope may require very long numerators and denominators. A polynomial in the input length can therefore be much larger than every fixed power of the facet count.
+
+We count all entries of a rational inequality description, including zeros, using signed binary numerators and positive binary denominators, and include dimensions and separators. The distance between two faces means the minimum graph distance between a vertex of one and a vertex of the other. Our main result is the following.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ such that, for every positive integer $K$ and arbitrarily large integers $n$, there exists a full-dimensional simple rational polytope $P$ with an inequality description of at most $n^C$ bits and a coordinate $x$ ranging over $[0,1]$ for which
+\[
+                 \operatorname{dist}(P\cap\{x=0\},P\cap\{x=1\})>n^K .
+\]
+Both faces are facets. The description has exactly $\dim P$ tight inequalities at each vertex.
+\end{theorem}
+
+\clearpage
+\begin{corollary}\label[corollary]{cor:pivot}
+For every $a>0$ there are arbitrarily large rational standard-form instances
+\[
+              \max\{c^{\mathsf T}v:Av=b,\ v\ge0\}
+\]
+with a specified feasible basis $B_0$, of total binary length $N$ including $B_0$, on which every sequence of improving primal simplex pivots from $B_0$ to a basis with all reduced costs nonpositive has length greater than $N^a$. The matrix has full row rank, the feasible set is bounded, and every feasible basis is nondegenerate.
+\end{corollary}
+
+In particular, even with the entire input and the history of the run available at every step, no uniform deterministic rule performing the successive pivots has polynomial total bit complexity. The starting basis matters in this statement. A general linear programming algorithm can compute a solution without following a path from that basis. The geometry of the underlying polytope also matters. For example, Sanità~\cite{sanita} obtains polynomial pivot sequences from arbitrary feasible bases for $0/1$-polytopes, counting even degenerate pivots.
+
+The geometric idea behind \cref{thm:main} is to require a long polygonal path within each of many disjoint intervals of $x$. These intervals have to share the inequalities responsible for the long path. In the construction of~\cite[Sections~4--6]{openai}, three different systems are read on disjoint intervals of an auxiliary variable. Their separation keeps the number of inequalities small. A path can reverse direction, however, and move between the parts of the construction where the different systems apply. Further intervals nested in physical time impose a cost on such reversals. Their spacing enters the realization of the scheduler through the interpolation powers in~\cite[Section~11.1]{openai}.
+
+We give a coupling with just one inner system and one interval. Each inner coordinate has its own pair of clock variables. A common lower bound on all cross sums keeps their readings close on the support of any tight inequality. When the bound is attained, each relevant pair still has a coordinate free of the cross sums. During the transition between the two clock floors, independent slacks supplied by the scheduler take over the role of the free coordinates. Distinct small offsets limit to one the number of coordinates lost at the transition.
+
+Closeness of the readings alone would give only approximate equations. We perturb the inner right-hand sides before coupling, so that counting distinct tight rows gives a rank bound. We then choose one exact inner point per joint of the path, imposing the equations from \emph{both} adjacent segments. This transfers a crossing without increasing its number of segments. We prove the transfer in \cref{sec:coupling}, establish the bit bound for equally spaced scheduler samples in \cref{sec:precision}, and complete the construction and the passage to standard form in \cref{sec:iteration}.
+
+\section{Crossings and tight equations}\label{sec:crossings}
+
+A \emph{blocking system} in time $x$ and coordinates $z\in\R^p$ is a list of inequalities
+\begin{equation}\label{eq:blocking}
+                         b_q\cdot z\ge \ell_q(x)
+\end{equation}
+with nonzero $b_q\ge0$ and affine $\ell_q$. Each coordinate has at least one individual lower bound. A restriction to a set $I$ of coordinates keeps the rows supported on $I$. It gives the projection onto $I$ at any fixed time, since the omitted coordinates can all be made sufficiently large. Each restricted slice is pointed. A crossing of an interval is a continuous polygonal path in the system which runs from one endpoint time to the other and stays in the interval. Either orientation is allowed. We count segments in any given subdivision into affine pieces. Its interior subdivision points are called breaks.
+
+\subsection{Which tight equations suffice?}
+
+The coordinates which supply the tight equations may change along a path. We use the request programs of~\cite[Section~3.2]{openai} to specify which sets of coordinates suffice. A \emph{signature} $T$ is a finite rooted tree. Each edge out of the root is an option $\gamma$ with successor signature $T_\gamma$, the tree below that edge. A program on $T$ consists of a finite list of direct requests. For each direct request $i$ and each option $\gamma$ it specifies a fresh program on $T_\gamma$, the upgrade of $i$ along $\gamma$. Empty lists are allowed. All requests have distinct identities, and each indexes one coordinate. They form a forest in which the children of $i$ are the direct requests in its upgrades.
+
+A set $I$ of requests is \emph{viable} if each direct request belongs to $I$ or has an upgrade for which $I$ is viable. At a leaf of the signature all direct requests must be present. Viability is preserved under enlargement. Concatenating direct lists of disjoint programs on the same signature requires viability for each program. The \emph{span} of a set of requests is the size of its closure under ancestors in the request forest. A row has the span of its support.
+
+\begin{definition}\label[definition]{def:cert}
+A feasible point has a \emph{certificate of nullity at most $J$} if there are a viable set $I$ of usable coordinates and a selection of tight rows supported on $I$ such that the matrix of their $b_q$ restricted to columns in $I$ has kernel of dimension at most $J$. A crossing is $J$-admissible if every point has such a certificate.
+\end{definition}
+
+The selection in \cref{def:cert} is important. Additional rows may be tight outside $I$. This lets us pass to an exact face with more tight equations than the ones we transfer. In particular, on a segment it suffices to have a certificate at a relative interior point. Each selected affine slack is then zero on the entire segment.
+
+We will need one viable set simultaneously in three different roles. Intersecting arbitrary viable sets on the same tree need not work, since the sets can use different upgrades at a missing request. Given trees $T_1,T_2,T_3$, let $S$ be the tree of walks from their roots in which each step descends one edge in just one tree. Different walks remain distinct, and a walk is maximal when all three trees are at leaves. For a program on $S$ its projection to role $j$ is a program on $T_j$ with the same requests. Recursively, each upgrade along a step of role $j$ remains an upgrade with its projected program. The projected direct list of each other upgrade is concatenated unconditionally to the current direct list. In particular a projection uses each request exactly once.
+
+\begin{lemma}\label[lemma]{lem:roles}
+Projection does not increase the span of any set. If $I_j$ is viable for the projection to role $j$, then $I_1\cap I_2\cap I_3$ is viable for the original program.
+\end{lemma}
+\begin{proof}
+Every ancestor after projection was an ancestor before projection. If a direct request is missing in $I_j$, viability supplies an upgrade along role $j$ for which $I_j$ is viable after projection. In the other projections this upgrade was included in the direct list, so both of their viability conditions hold for it as well. Induction on the remaining height gives the result.
+\end{proof}
+
+\subsection{The scheduler}
+
+We state the part of the scheduler theorem of~\cite[Theorem~3.2]{openai} that we need, including the quantitative assertion proved in \cref{sec:precision}. An episode is an interval with its two endpoints called anchors. It contains $B$ interior points, called probes, one for each bucket $P\in\{1,\ldots,B\}$. A probe band is a closed subinterval of the episode containing the probe in its interior.
+
+\begin{proposition}\label[proposition]{prop:schedule}
+For each integer $r\ge100$ one can take arbitrarily large integers $L$ with an associated integer $V$ satisfying $10V\le L^{3/r}$. Write $n=L^h$, $h\ge1$. Given a signature $T$ of height $H$ and maximum outdegree $G$, there is a signature $T^+$ of height at most $h+2H$ and maximum outdegree at most $10V(G+1)$. It is independent of the client program and of $B$.
+
+For any integer $B\ge1$ and any client program on $T^+$ with $m\ge1$ requests, there is a blocking system on a program on $T$ with $n$ disjoint episodes in $(0,1)$. Some rows are designated red, in groups $(P,i)$ indexed by buckets and client requests. The following properties hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Each group consists of one to $2V$ rows. Removing all red rows leaves an individual lower bound for every coordinate.
+\item There are disjoint probe bands and a positive tolerance $\xi$. Within the band of $P$, after arbitrary changes of each right-hand side by at most $\xi$ in absolute value, every coordinate restriction has independent tight normals at every feasible point of the slice. At every vertex of a viable restriction, the requests $i$ with a tight retained red row in $(P,i)$ are viable for the client.
+\item At any anchor, if every row has slack at least $-\xi$, at most $2Vm$ buckets have a red row of slack at most $\xi$.
+\item The system has at most $10VBm$ coordinates and $O_{r,L}(nBm(1+(Bm)^2))$ rows. Each row has span $O(h+H)+O_{r,L}(1)$ with absolute constant in the first term. For fixed $P$, one red row per request in a set of span $s$ has union of supports of span at most $5s$.
+\end{enumerate}
+If $Bm\le n$, all the coefficients, the anchors, the probes, the band endpoints and $\xi$ can be taken rational with at most $n^{C_0}$ bits each for an absolute $C_0$ and all sufficiently large $n$ depending on $r,L$.
+\end{proposition}
+
+\subsection{Rational incidence bounds}
+
+For an individual rational number we bound the binary lengths of its numerator and denominator. We will need bounds linear in this precision and polynomial in the number of variables. The number of equations may be much larger than either.
+
+\begin{lemma}\label[lemma]{lem:precision}
+Suppose the entries of a rational system of affine inequalities in $d$ variables have at most $b$ bits each. There is an absolute $c$ for which the following statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If the system is infeasible, it stays infeasible when all its inequalities are relaxed by $2^{-c(d+2)^4(b+1)}$. Equalities may be included by taking both signs.
+\item Every nonsingular basis solution and its slacks have at most $c(d+2)^4(b+1)$ bits per entry.
+\item For $F$ affine equations, independent changes of their constant terms can make every consistent subsystem have linearly independent normals. The changes can be made in prescribed open intervals of length at least $2^{-u}$ inside $[-1,1]$, using dyadics of $O(u+(d+2)\log(2+F))$ bits, for $u\ge1$. One can keep some equations fixed if every consistent subsystem of the fixed equations already has this property.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $Az\ge b'$ infeasible, Farkas' lemma gives $\lambda\ge0$ with $\lambda^{\mathsf T}A=0$, $\one^{\mathsf T}\lambda=1$ and $\lambda^{\mathsf T}b'>0$. Maximizing the last expression on this compact set gives such a vector at a vertex, supported on at most $d+1$ entries. Cramer's rule on this support gives the bound on the positive value, with room to take the relaxation strictly smaller. Indeed, clearing denominators in each row of an order-$k$ determinant costs $O(k(b+1))$ bits per row and its expansion costs another $O(k\log(2k))$ bits. The same estimates give (ii).
+
+For (iii) each minimal dependence, of size at most $d+1$, gives one forbidden affine hyperplane in the changes, unless entirely fixed. In that case consistency is already excluded. There are at most $(F+1)^{d+1}$ such hyperplanes. In a Cartesian product of grids of equal cardinality $Q$ each proper affine hyperplane contains at most a fraction $1/Q$ of the points. Taking $Q>(F+1)^{d+1}$ gives the stated bit bound.
+\end{proof}
+
+\section{Transferring a crossing on one interval}\label{sec:coupling}
+
+Let $T$ be the outer signature and let $S$ be the tree of \cref{lem:roles} for $(T^+,T,T)$. Suppose a blocking system $Q$ on a program on $S$ has $m$ coordinates and $F$ rows, and every viable set has more than $J+2$ requests. Normalize the rows so that $\sum_i b_{qi}=1$ and write the inner time as $2w-1/2$. Using $\ell_q$ for the resulting affine functions, on the interval $W=[1/4,3/4]$ the system now reads
+\begin{equation}\label{eq:inner}
+           b_q\cdot Z\ge \ell_q(w),\qquad q=1,\ldots,F.
+\end{equation}
+We will force a crossing of $Q$ in every episode. The scheduler of \cref{prop:schedule} takes the first projection of the program as client. For each bucket we introduce two vectors $A,C$ of $m$ coordinates, on fresh copies of the second and third projected programs. Their direct lists and that of the scheduler are concatenated on $T$. All these coordinates are distinct, with $i$ referring to the same underlying client request in each copy. We take $B>4Vm$.
+
+\subsection{The inequalities}
+
+Within each episode and for each bucket choose two times strictly inside its probe band. A continuous piecewise affine function $f$ is zero up to the first time, rises linearly to one at the second, then stays one to the right anchor. In each gap it returns linearly to zero. It is constant up to the first episode and after the last one. As in~\cite[Section~4.1]{openai}, write $f=a-c$ with $a,c$ convex piecewise affine by assigning the positive slope jumps to $a$ and the absolute values of negative jumps to $c$. A common additive constant makes both greater than one on $[0,1]$. Suppressing the bucket index, we impose the floors
+\begin{equation}\label{eq:floors}
+                    A_i\ge a(x),\qquad C_i\ge c(x).
+\end{equation}
+A convex piecewise affine bound stands for the list of its affine pieces. The common reading and the individual readings are
+\[
+  s=\min_i A_i,\quad t=\min_i C_i,\quad w=s-t,\qquad
+  w_i=A_i-C_i,\quad u_i=A_i+C_i.
+\]
+Only the individual readings will appear in the copies of \eqref{eq:inner}.
+
+Keep all non-red rows of the scheduler. For each red row $g$ let $h_g$ be its affine slack divided by a small positive $\tau$. In our bucket put
+\[
+       h_i^*=\min_{g\in(P,i)}h_g,\qquad
+       h_*=\min_i h_i^*,\qquad \nu=-h_*.
+\]
+Choose $M>2+\max(a+c)$, with the maximum taken over all buckets and $0\le x\le1$. The first inequalities replacing the red rows are
+\begin{equation}\label{eq:cross}
+            h_*\ge -M,\qquad A_i+C_j+h_*\ge-e\quad(1\le i,j\le m),
+\end{equation}
+where $0<e<1/8$. Thus $\nu\le M$ and $\nu-s-t\le e$. We use distinct cutoffs
+\begin{equation}\label{eq:cut}
+       \Delta=\frac{e}{8m},\qquad d_i=i\Delta,\qquad
+       \zeta_i=\min\{h_i^*,h_*+d_i\}.
+\end{equation}
+
+Change the intercepts of $\ell_q$ by small constants to obtain $\widetilde\ell_q$. For a positive $\rho$ we impose
+\begin{equation}\label{eq:coupled}
+     \sum_{i=1}^m b_{qi}\big(u_i+\zeta_i-\rho\,\widetilde\ell_q(w_i)\big)\ge0
+                  \qquad(1\le q\le F).
+\end{equation}
+Every occurrence of a minimum in \eqref{eq:cross} and \eqref{eq:coupled} is expanded into affine inequalities. In \eqref{eq:coupled} we first choose the indices in $\supp b_q$ using $h_*+d_i$. All of these terms together have just one multiple of $h_*$, so a \emph{single} red row of the bucket suffices for them. For each remaining index $i$ we choose one row in its group. The full list of these choices represents the minimum exactly. A tight expanded row uses only minimizing choices, including at ties. We call a choice of $h_i^*$ direct and a choice of $h_*+d_i$ truncated.
+
+All displayed auxiliary quantities are functions of the coordinates. The only new variables besides the scheduler coordinates are the $A_i,C_i$. For $\rho|\widetilde\ell_q'|<1/2$, both coefficients at each pair in the support of \eqref{eq:coupled} are positive. Every selected red slack also enters positively. Thus the construction is a blocking system. In particular, whenever an expanded row is supported on a set of coordinates, so are all the red rows used in it.
+
+The cutoffs serve two purposes (\cref{fig:pairs}). They keep $u_i$ close to $\nu$ when $i$ occurs in a tight copy, irrespective of how large its own red slack is. They also distinguish the indices for which both clock floors hold with equality at the instant when the red slack is truncated.
+
+\begin{lemma}\label[lemma]{lem:bounds}
+For fixed $\widetilde\ell_q$ and $e$, one may choose $\rho$ sufficiently small that the following estimates hold for every $\tau>0$ and every feasible point with $0\le x\le1$. Write $\eta=\Delta/10$ and
+\[
+                Z_i=(u_i+\zeta_i)/\rho .
+\]
+Then $u_i+\zeta_i\ge-\eta$ for all $i$. For every row $q$ one has
+\begin{equation}\label{eq:approx}
+               b_q\cdot Z-\widetilde\ell_q(w)\ge -2De ,
+\end{equation}
+where $D\ge1$ bounds the absolute slopes and intercepts of the $\widetilde\ell_q$. If an expansion of $q$ is tight, the absolute value in \eqref{eq:approx} is at most $2De$, and, for every $i\in\supp b_q$,
+\begin{equation}\label{eq:triangle}
+ |u_i+\zeta_i|\le\eta,\qquad
+ 0\le u_i-s-t\le e+\eta,\qquad
+ |w_i-w|\le e+\eta .
+\end{equation}
+All red slacks are at least $-M\tau$. Every red slack used in a tight row is at most $M\tau$ in absolute value.
+\end{lemma}
+
+\begin{proof}
+For a row $q$ put $R_{qi}=u_i+\zeta_i-\rho\widetilde\ell_q(w_i)$. Since $|w_i|\le u_i$ and $\zeta_i\ge-M$, we have
+\[
+                  R_{qi}\ge(1-\rho D)u_i-M-\rho D .
+\]
+For $u_i\le 4(M+2)$ an individual inner bound for $i$ in \eqref{eq:coupled} gives $u_i+\zeta_i\ge-\rho D(4M+9)$, whence $R_{qi}\ge-2\rho D(4M+9)$. For larger $u_i$ both quantities are positive when $\rho D<1/2$. Write $\beta=\min\{b_{qi}: b_{qi}>0\}$. If $\sum_i b_{qi}R_{qi}=0$, then $R_{qi}\le 2\rho D(4M+9)/\beta$ on its support. For sufficiently small $\rho$ this forces $u_i\le4(M+2)$ there. These estimates give $|u_i+\zeta_i|\le\eta$ on a tight support and the claimed global lower bound. Since $\zeta_i\ge-\nu$ and \eqref{eq:cross} gives $\nu\le s+t+e$, the other two bounds in \eqref{eq:triangle} follow by adding the two nonnegative differences $A_i-s$ and $C_i-t$.
+
+To prove \eqref{eq:approx} also on rows with arbitrarily large coordinates, put $v_q=\sum_i b_{qi}(u_i-s-t)\ge0$. Since $|w_i-w|\le u_i-s-t$, the slack $b_q\cdot Z-\widetilde\ell_q(w)$ is at least $-Dv_q$ by \eqref{eq:coupled}. If $v_q\le2e$ this suffices. Otherwise $\zeta_i\ge-\nu$ gives
+\[
+ b_q\cdot Z-\widetilde\ell_q(w)
+ \ \ge\ \frac{s+t+v_q-\nu}{\rho}-D(1+s+t).
+\]
+For $s+t\le 2(M+1)$ the numerator is greater than $e$. For $s+t>2(M+1)$ it exceeds $(s+t)/2$. Both give nonnegative slack for sufficiently small $\rho$. The upper estimate for tight rows follows from \eqref{eq:triangle} and equality in \eqref{eq:coupled}.
+
+A red row used for a tight cap or a tight cross sum in \eqref{eq:cross} has scaled slack $-M$ or $-e-A_i-C_j$, respectively. In a tight expansion of \eqref{eq:coupled} it has scaled slack $\zeta_i$ or $\zeta_i-d_i$ for some index in \eqref{eq:triangle}. Each is nonpositive, since $u_i>2$, and each is at least $-M$.
+\end{proof}
+
+\subsection{Counting independent equations}
+
+Take $M\tau<\xi$ for the tolerance in \cref{prop:schedule}. Fix a certificate of nullity at most $J$ for a point of the outer system. Let $I_A,I_C$ be the usable indices in the two clock programs of a bucket and set $E=I_A\cap I_C$. Let $\cD$ be the set of original row indices $q$ represented in the certificate by at least one expansion of \eqref{eq:coupled} in this bucket. Write $S_{\cD}=\bigcup_{q\in\cD}\supp b_q$. Then $S_{\cD}\subseteq E$, and $E$ is viable for the inner program by \cref{lem:roles} with all requests in the first role.
+
+\begin{lemma}\label[lemma]{lem:count}
+If $x$ is in one of the episodes and $w\in W$, there is a viable set $U$ for the inner program such that
+\[
+             S_{\cD}\subseteq U,\qquad
+             |\cD|\ge |U|-J-1 .
+\]
+\end{lemma}
+
+\begin{proof}
+We give variations in the usable outer coordinates at fixed $x$. They need to annihilate only the selected rows. On the space of variations constructed below, all the selected expansions of a fixed $q$ have the same differential. They will thus impose at most one equation per member of $\cD$.
+
+Put $d=\nu-s-t$. If $d=e$, \cref{lem:bounds} and $\zeta_i\le-\nu+d_i$ give
+\begin{equation}\label{eq:surplus}
+             u_i-s-t\ge e-d_i-\eta>0
+\end{equation}
+for \emph{every} $i$. In each pair indexed by $E$ we can vary one coordinate strictly above its minimum $s$ or $t$. It is above its floor and occurs in no tight cross sum, since such sums require $A_i=s$ and $C_j=t$. If $d<e$ all cross sums are slack. When $s>a(x)$ we can then vary $A_i$ for each $i\in E$, and when $t>c(x)$ we can instead vary $C_i$ for each such $i$. In both cases we hold the scheduler fixed. Only the rows in $\cD$ can constrain these $|E|$ variations and their differentials on the clock coordinates depend only on $q$. Hence $|E|-|\cD|\le J$ and we can use $U=E$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.83\linewidth]{clock-pairs.pdf}
+\caption{Coordinates relative to the two minima. Left, a pair in the support of a tight row lies in the triangle of \eqref{eq:triangle}. Right, when $d=e$, inequality \eqref{eq:surplus} excludes a neighborhood of the origin. Even a pair on an axis has a coordinate which can vary without changing any tight cross sum.}\label{fig:pairs}
+\end{figure}
+
+It remains to treat $d<e$, $s=a(x)$ and $t=c(x)$. Here $f(x)=w\in W$. On the episode under consideration $x$ is in the probe band of our bucket. The cap is slack since $\nu<a(x)+c(x)+e<M$.
+
+Let $I$ consist of the usable scheduler coordinates. It is viable for the scheduler by concatenation of the programs. In this restriction let $\cW$ consist of the selected non-red scheduler rows and all red rows used by any selected expansion, including \eqref{eq:cross}, in \emph{any} bucket. Each row identity occurs just once. Set the right-hand sides of the used red rows equal to their current left-hand sides, and relax each other violated red row just enough for feasibility. The changes are within $\xi$ by \cref{lem:bounds}. By \cref{prop:schedule} the normals in $\cW$ are independent on $I$. The linear map of variations in $\R^I$ to the variations of these slacks is onto, with kernel dimension
+\[
+                              j_0=|I|-|\cW|.
+\]
+Its kernel, extended by zero on the clocks, annihilates every selected row.
+
+Let $U_0$ be the requests represented by the red rows of our bucket in $\cW$. The face of the perturbed restricted slice on which $\cW$ is tight is nonempty and pointed. At a vertex of this face exactly $j_0$ more rows are tight, by independence. The scheduler gives a set $U'\supseteq U_0$ viable for the first projection with $|U'\setminus U_0|\le j_0$. Hence, by \cref{lem:roles},
+\[
+ U=(U'\cap E)\cup S_{\cD}\quad\text{is viable.}\qquad
+ U_1=(U_0\cap E)\cup S_{\cD}\quad\text{satisfies}\quad |U_1|\ge |U|-j_0 .
+\]
+
+We obtain one independent variation per index in $U_1$, with at most one exception. If $A_i$ or $C_i$ is strictly above its floor, we vary one such coordinate. For the remaining indices both floors are attained. If a selected expansion uses a truncated term at such an $i$, \eqref{eq:triangle} gives
+\[
+             |\,a(x)+c(x)-\nu+d_i\,|\le\eta ,
+             \qquad\text{so}\qquad |d-d_i|\le\eta .
+\]
+There is at most one such index because $2\eta<\Delta$. Omit its variation.
+
+To see why all other indices at both floors admit independent variations, suppose first that any selected expansion in our bucket uses a truncated term, say at $k$. Then
+\[
+              d\ge d_k-\eta\ge\Delta-\eta .
+\]
+Indeed $u_k\ge a(x)+c(x)$ and $|u_k-\nu+d_k|\le\eta$. Whenever $h_i^*=h_*$, we have $\zeta_i=-\nu$ and the global lower bound of \cref{lem:bounds} gives $u_i\ge\nu-\eta>a(x)+c(x)$. Thus no red row realizing a global minimum in a truncated term can come from an index at both floors.
+
+Consequently every remaining index $i\in U_1$ at both floors is represented in $\cW$ by a direct choice, and all selected occurrences of its red rows are direct. This is also true if no truncated term was selected. The slack map allows us to change the scaled slacks of all rows of $\cW$ in $(P,i)$ by one common amount, keeping every other slack in $\cW$ fixed. The resulting differential of any selected expansion of $q$ is $b_{qi}$ times this amount. Distinct such variations are independent modulo the kernel of the slack map because their images have disjoint nonempty supports.
+
+More explicitly, let $\gamma_i$ denote the change of the scaled slacks in a group varied this way, and zero in all other groups. With $\alpha_q$ the slope of $\widetilde\ell_q$, every selected expansion of $q$ in our bucket has differential
+\[
+       \sum_i b_{qi}\big((1-\rho\alpha_q)\,\delta A_i
+                         +(1+\rho\alpha_q)\,\delta C_i+\gamma_i\big).
+\]
+Indeed, every selected truncated term has zero slack variation and has $\gamma_i=0$. Ties among its minimizing red rows impose no further conditions on this space. Together with the kernel of the slack map and the clock variations we have at least $j_0+|U_1|-1$ independent directions. They preserve every selected equation outside the expansions indexed by $\cD$ and give at most $|\cD|$ conditions within them. Thus
+\[
+                 J\ge j_0+|U_1|-1-|\cD|\ge |U|-1-|\cD|,
+\]
+as claimed.
+\end{proof}
+
+\subsection{Exact inner paths}
+
+The differentials counted in \cref{lem:count} contain the slopes of the $\widetilde\ell_q$. A large rank for those differentials need not imply the same rank for the vectors $b_q$. We use independence in the joint variables $(w,Z)$, where passing to a fixed time can lose at most one rank.
+
+\begin{proposition}\label[proposition]{prop:transfer}
+Parameters can be chosen so that every $J$-admissible traversal of a complete episode, with any subdivision into $k$ affine pieces, gives a $(J+2)$-admissible crossing of $Q$ with at most $k$ pieces. The traversal must stay within the episode but may reverse direction arbitrarily.
+\end{proposition}
+
+\begin{proof}
+Consider \eqref{eq:inner} together with $w\in W$, with any selection of rows also imposed as equalities, and optionally $w$ fixed at either endpoint. By \cref{lem:precision}(i) there is a common $\epsilon_0>0$ such that feasibility up to additive errors $\epsilon_0$ implies exact feasibility for each such system. Choose the changes in the intercepts smaller than $\epsilon_0/4$ and generic as in \cref{lem:precision}(iii) for the rows of \eqref{eq:inner} in $(w,Z)$. Choose a corresponding tolerance $\epsilon_1>0$ from (i) for the changed systems. Now take $e$ small enough that $2De<\min(\epsilon_1,\epsilon_0/4)$, then $\rho$ as in \cref{lem:bounds}, then $\tau$ as above.
+
+Orient the traversal from the left to the right anchor. At each endpoint choose a certificate. By \cref{lem:bounds} and \cref{prop:schedule}(iii), a bucket exists for which no red row is used by either certificate, since $B>4Vm$. At either endpoint, some $A$ floor in that bucket must be attained. Otherwise all usable $A$ coordinates could vary freely in the chosen equations. There are more than $J+2$ such coordinates by \cref{lem:roles}, taking the other projected sets full. The same holds for $C$. Thus $w$ runs from zero to one. We stop at its first visit to $3/4$ and start at the last visit to $1/4$ before that time. Throughout this part $w\in W$ by continuity.
+
+On each remaining piece take a certificate at its midpoint and obtain $\cD,U$ from \cref{lem:count}. All these selected outer rows are tight on the whole piece, including its endpoints. At the midpoint, \cref{lem:bounds} gives a feasible point up to error $2De$ for the changed inner system with all rows of $\cD$ imposed as equalities. Those equalities are therefore consistent. Their joint normals are independent and their restrictions to $U$ in the $Z$ coordinates have rank at least
+\begin{equation}\label{eq:rank}
+             |\cD|-1\ \ge\ |U|-J-2 ,
+\end{equation}
+since all columns outside $U$ vanish and only the $w$ column has been removed.
+
+At each joint of consecutive pieces evaluate $w$ and $Z$ at the actual outer point of the joint. By \cref{lem:bounds} these values satisfy \emph{all} inequalities and the equalities from both adjacent selections to within $2De$ for the changed system. They satisfy the original system with those same equalities to within $\epsilon_0$. The same applies at the two ends, where we include the exact value of $w$. Thus at each joint and each end we can choose a single exactly feasible point of \eqref{eq:inner} in $W$ satisfying the corresponding equalities. Connecting successive choices by straight segments gives a crossing. Each segment retains its equations throughout, so \eqref{eq:rank} certifies the required nullity, even if other rows become tight. The affine change back to the time of $Q$ completes the proof.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:couplecost}
+Suppose $Q$ has maximum row span $s_0$ and coefficients of at most $b$ bits. Let $b_0$ bound the bit lengths of the scheduler data in \cref{prop:schedule} and of the floor pieces and $M$. The new system has at most $(10V+2)Bm$ coordinates. Its maximum row span is at most
+\[
+              7s_0+O(h+H)+O_{r,L}(1).
+\]
+In addition to the scheduler rows, the number of rows is at most
+\begin{equation}\label{eq:rows}
+         O\left(Bnm+B(2Vm+1)\big(m^2+1+F(4V)^{s_0}\big)\right).
+\end{equation}
+For an absolute polynomial $P_1$ the parameter and coefficient bit lengths are bounded by
+\begin{equation}\label{eq:bitdriver}
+                   P_1(m+1)\big(b+b_0+\log(2+F)+1\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A floor or a cross sum uses at most two clock coordinates and at most one red row. In an expansion of \eqref{eq:coupled} the clocks contribute at most $2s_0$ to the span by projection. The direct red choices contribute at most $5s_0$ by \cref{prop:schedule}(iv). The common choice for all truncated terms contributes the span of just one scheduler row. There are at most $(4V)^{s_0}$ choices of the subset and direct rows together, and at most $2Vm$ common choices. These counts and the $O(n)$ pieces of each clock floor give \eqref{eq:rows}.
+
+Normalization and the change of time in \eqref{eq:inner} use sums of at most $m$ rational entries and a bounded number of multiplications and divisions. For each tolerance in \cref{prop:transfer} the number of variables in \cref{lem:precision} is $m+1$. The first tolerance determines a dyadic interval for the changes, and the second is taken after the changes. The number of such applications is absolute. We may take $D$ a power of two and $e$ an inverse power of two. In \cref{lem:bounds} it suffices to take $\rho>0$ dyadic with
+\[
+                 \rho D(4M+9)<\eta\beta/16 .
+\]
+Finally take $\tau$ with $M\tau<\xi$. For these small parameters we can always use the largest inverse power of two satisfying the indicated strict upper bounds.
+Every expanded coefficient is obtained by summing at most $O(m+1)$ products of boundedly many entries. These operations give \eqref{eq:bitdriver}.
+\end{proof}
+
+\section{Precision of the scheduler}\label{sec:precision}
+
+\begin{proof}[Proof of \cref{prop:schedule}]
+The signature, assertions (i)--(iv) and the construction are those of~\cite[Theorem~3.2 and Sections~11--13]{openai}. We prove the final assertion by specifying the sizes of the choices in that construction. We use its notation locally in this section. There are two places where a repeated loss in precision would affect the exponent of $n$. The interpolation of the numerical states depends on the spacing of the samples. The choice of the scale at a module depends on the data below it. For the latter we bound the minors of a matrix in which only $2V$ columns can have large entries.
+
+\paragraph{Samples and numerical states.}
+Use the $L$-ary tree of $n=L^h$ episodes in~\cite[Section~11.2]{openai}. Order all anchors and probes, inserting the two blank samples around each child block before assigning any times. Place this entire ordered list at $x_k=k/Q_0$, $1\le k<Q_0$, where $Q_0=O(nB)$ is one more than its length. The samples used within each block are consecutive on the grid. In particular both interpolation weights at every interior sample are $1/2$.
+
+The numerical layer theorem~\cite[Theorem~7.1]{openai} supplies a bounded number of states at each sample, with positive entries $4^{-j}$, $j=O_{r,L}(nB)$. The merge factor $1/4$ already suffices at this spacing, so the powering in~\cite[Section~11.1]{openai} has exponent one. At each sample let $Z_x$ be the convex hull of the states plus the nonnegative orthant, as there. Every nontrivial facet $c\cdot z\ge m_c$ of $Z_x$ has an integral description of $O_{r,L}(nB)$ bits. Indeed, one can use a state on the facet and independent differences of states and coordinate rays, clearing the common dyadic denominator and taking minors in dimension $V$.
+
+For any such $c$, the minima of $c\cdot z$ at the other samples have the same bit bound. For the supporting line at a positive minimum use the mean of the two adjacent slopes, or the sole adjacent slope changed outward by one at an end. Strict separation at other samples follows from the strict bend in~\cite[Section~11.1]{openai}. The positive separations are at least $2^{-O_{r,L}(nB)}$. In equation~(21) of that paper we can take $M_0$ an integral power of two with $O_{r,L}(nB)$ bits, since it suffices that $M_0m_c\ge\max_\ell c_\ell$. We can use $g(x_k)=4Q_0^2-2k^2$, which retains concavity under the prescribed zero-one offsets. In what follows $r,L$ are fixed and $n$ is sufficiently large. All the bit costs so far, including the negative logarithms of the strict separations, are bounded by $n^3$.
+
+\paragraph{One height.}
+We show that if the bit bound up to the last completed height is $P\ge n^4$, it can be replaced at the next height by
+\begin{equation}\label{eq:recurprec}
+                       C_1(1+r+V)^{C_1}P
+\end{equation}
+for an absolute $C_1$. The bound includes the physical rows and output expressions, the shifts, the positive pair gaps and the allowances for independently raising the output floors. Every positive parameter to be made small can be chosen as a power of two. At height zero equation~(17) of~\cite{openai} takes $I_0=4Q_0$, pair gap one and allowance $1/2$. The shifts at this height are obtained by the construction below and fit within the initial $n^4$ bits.
+
+At a positive height $t$ the data from below have already been fixed. The inequalities for the module use $\delta$ smaller than a tenth of every child pair gap, with $2\delta$ within the child allowance. The convex part $R_{t-1}$ of the child shift is the linear interpolant of a small multiple of $x^2$, for example $\delta x^2/16$ at the samples. As in~\cite[Section~11.4]{openai}, $\delta$ for the next height is chosen as soon as the local pair gaps and allowances are fixed, before making these shifts. It may be taken with $O(P)$ bits. The strict second differences of $R_{t-1}$ are $\delta/(8Q_0^2)$. The additional maximum of the affine shifts $T_{E'}$ is convex, so in equation~(24) of~\cite{openai} one can take $0<\lambda<\delta/(100Q_0^2)$. The price bounds $K_0,K_1$ there need only dominate absolute values of the child lines and their differences, plus fixed constants. We may use powers of two of $O(P)$ bits for these bounds and for an integer $M_1>2rK_1/\delta$. From here to \eqref{eq:recurprec} the constants in the estimates are absolute. Factors polynomial in $n,r,V$ in magnitude estimates can be absorbed into $2^{O(P)}$, since $n$ may be taken larger than $r,V$.
+
+\paragraph{The vertex estimate.}
+Write $\mu=\sigma^2$ and $\varepsilon=\sigma^3$ as in~\cite[Section~11.3]{openai}. We quantify the smallness of $\sigma$ in the descent argument of~\cite[Lemma~12.1]{openai}. At each of the $V$ labels $\ell$ a module has a variable $W_\ell$, a price $p_\ell$ and two quick outputs $F_{\ell,Q},G_{\ell,Q}$ per bucket $Q$. A physical child output $v$ at this label propagates as $p_\ell+\varepsilon v$. The physical blocking coordinates are the variables corresponding to $W,p-W,F-W,G-p$, with the shifts of~\cite[equation~(26)]{openai}. At a probe the two quick outputs at each label in the probed bucket are the targets. The descent lemma either produces a tight target floor or passes the vertex condition to all children of a suitable label.
+
+Consider a vertex as in that lemma, with all $W,p$ and target coordinates retained and with all retained output floors raised by amounts in $[0,\varepsilon\lambda/4]$. Suppose that no target quick output is at its raised floor. We need estimates uniform in those raises and the restriction.
+
+First freeze the current module. Each child is a vertex of the system on its own subtree with additional output floor and pair bounds from the parent. After dividing these bounds by $\varepsilon$ their right-hand sides are at most $K_0+\lambda/4$ and $2K_0+\delta$, respectively, by the parent price floor. All the physical coordinate normals are nonnegative. Individual lower bounds give each retained coordinate a lower bound $-2^{O(P)}$. Each such coordinate occurs with a positive coefficient in some tight row, for otherwise the child would not be a vertex. That coefficient is at least $2^{-O(P)}$, all coefficients are at most $2^{O(P)}$, and the tight right-hand side is bounded above by $2^{O(P)}$. Substituting the other lower bounds in this one row gives an upper bound $2^{O(P)}$ for the coordinate. Here the total number of coordinates is at most $10VBm\le n^2$ for large $n$. The same magnitude bound holds for all retained physical child outputs. This estimate avoids a determinant in the dimension of a whole subtree.
+
+Now freeze the children. In the notation of~\cite[proof of Lemma~12.1]{openai}, set $z=W-\sigma g(x)\one$, fix $D_0=1+M_0\sum_\ell z_\ell^-$ and replace $z$ by $\widehat z=z^+$. Here $z^+$ and $z^-$ are both nonnegative. Write $o_Q$ for the indicator of the target bucket and $\mathcal D(x)$ for the largest child shift at $x$. In the replacement system $\widehat z\in D_0Z_x$, and the local prices and outputs satisfy
+\[
+\begin{split}
+ p_\ell&\ge \max\{-K_0\varepsilon,\widehat z_\ell-3\mu\},\\
+ F_{\ell,Q}&\ge\widehat z_\ell-\sigma o_Q,\qquad
+ G_{\ell,Q}\ge p_\ell+\varepsilon(\mathcal D(x)+\lambda-2\lambda o_Q).
+\end{split}
+\]
+The other rows are the output floors, pair sums with bounds $\mu,\varepsilon\lambda/4,\varepsilon\delta$ for the three types of output, and the tournament rows. Each tournament row has the form
+\[
+       \sum_{j=0}^r M_1^{r-j}
+          \big(p_{\ell_j}+\varepsilon(T_{E_s}(x)+\delta)\big)\ge0
+\]
+for a tuple of labels of site $s$, whose child block is $E_s$. The vertex property passes to this system by fixing the zero entries of $\widehat z$ in any two-sided motion and restoring the original negative parts. This uses $K_0\varepsilon<2\mu$. Also $1\le D_0\le 1+M_0 V\sigma g(x)\le2$ once $\sigma$ is small enough.
+
+The displayed tournament rows already include multiplication by $\varepsilon$ relative to~\cite[equation~(23)]{openai}. Divide all current variables and right-hand sides by $D_0$. The normals are independent of $\sigma$. Two facts about the resulting matrix and right-hand side control the precision.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The normals can be taken integral. Only the $V$ columns for $\widehat z$ and the $V$ columns for the prices $p$ can have entries of magnitude greater than two. The large entries come from the integer facets of $Z_x$ and the powers $M_1^j$, $0\le j\le r$, in the tournament rows. All have magnitude at most $2^{O((1+r)P)}$. The quick outputs $F,G$ occur only in floors, links and pair sums. Frozen propagated outputs give bounds on prices.
+\item The limiting right-hand sides are integral, consisting of the facet constants of $Z_x$ and zeros. The target $F$ links have offsets $-\sigma/D_0$. Apart from these, all differences from the limiting right-hand sides are bounded by $2^{O((1+r)P)}\sigma^2$. This follows from the child bound above and equations~(19), (22)--(25) of~\cite{openai}. In particular the terms from frozen child outputs have a factor $\varepsilon$.
+\end{enumerate}
+
+The order $d_0$ of a basis is at most $V(2+2B)$. Every determinant of order at most $d_0$ is bounded in absolute value by
+\[
+         d_0!\,2^{d_0}\big(2^{O((1+r)P)}\big)^{2V}.
+\]
+Indeed each term uses at most $2V$ entries from the exceptional columns. Since $d_0\log(2d_0)\le n^3$ for large $n$, there is an absolute $C_2$ such that
+\[
+                       \Lambda=2^{C_2(1+r)(1+V)P}
+\]
+bounds these minors, the absolute entries of every basis inverse, all matrix entries and the multipliers in (b). We take $C_2$ large enough that it also bounds the preceding magnitude estimates by $\Lambda$. At a limiting basis solution every nonzero slack and every nonzero coordinate has magnitude at least $1/\Lambda$, by integrality and Cramer's rule.
+
+Choose $\sigma$ a power of two in $[\Lambda^{-12}/2,\Lambda^{-12}]$. For a basis at the divided vertex, the solution to the limiting equations differs by at most $\Lambda^3\sigma$ in maximum norm. Every slack changes by at most $2\Lambda^5\sigma$, so no negative limiting slack is possible. Thus the limiting solution for this very basis is a vertex. As in~\cite[Lemma~12.1]{openai}, the limiting system is $Z_x$ times an orthant in difference coordinates. In particular the limiting $\widehat z$ after division is a state $z_*$ and the limiting $F_{\ell,Q}$ and $p_\ell$ equal $z_{*,\ell}$.
+
+For completeness, the stronger error estimate needed at zero labels uses the same minors. A target $F$ paired by a tight pair sum has a partner of value at most $\mu$, giving $\widehat z_\ell\le\mu$ by the other-bucket link. Its own target link is therefore slack. Every unpaired target $F$ occurs among tight equations only through its link, since its floor is slack. Translating that divided variable by $+\sigma/D_0$ cancels the link offset. In the translated basis the solution is within $\Lambda^3\sigma^2$ of the same limiting solution. At a zero label the translated value would be at least $\sigma/2$ if unpaired. Thus all these target outputs are paired, and $p_\ell>z_\ell-3\mu$ at the zero labels by the price floor.
+
+The other use of a limit in the descent argument is the strictness of tournament inequalities from a different site. Each has a label with positive limiting price, at least $1/\Lambda$. The undivided price there is at least $1/(2\Lambda)$. In the tournament units $-p_\ell/\varepsilon-T_{E_s}(x)-\delta$ its negative contribution dominates all positive terms, whose weighted sum is at most $(r+1)M_1^r K_1$. This follows from our choice of $\sigma$, increasing $C_2$ if necessary. The rest of the label selection and descent in~\cite[Lemma~12.1]{openai} uses only the explicit inequalities on $M_1,\delta,\lambda$, the price floor and the child allowance. Hence the allowance $\varepsilon\lambda/4$ in that lemma holds with the precision just chosen. The same $\sigma$ also makes equation~(21) of~\cite{openai} strict off its generating sample when compared with the prescribed numerical state conditions, by the strict separations above.
+
+\paragraph{Shifts and the height recurrence.}
+The local equations at height $t$ now have bit bounds of the form \eqref{eq:recurprec}. To see this also for propagated expressions, each propagation adds a price on fresh coordinates and multiplies the child expression by $\varepsilon$. Pair sums use two such expressions. Tournament sums have at most $r+1$ terms and the numerical rows at most $V$. Interpolation on the grid uses two sample values for each affine piece. These operations cost at most an absolute polynomial in $1+r+V$ times $P$ bits per entry.
+
+For the block lines $T_E$ of~\cite[Section~11.4]{openai}, take consecutive integral slopes starting at zero and successive intersections at the midpoints of the gaps between consecutive blocks. With first intercept zero the lines have a common denominator $2Q_0$ and the dominance gap at the samples of a block is at least $1/(2Q_0)$. Before scaling these lines, let $P'$ be the current bit bound, including the new convex shift $R_t$ when $t<h$. In the coordinates local to the current block every off-block inequality has deficiency at most $2^{O(P')}$ before the gain from the line difference. Indeed the individual blocking coordinates in local units are bounded below by the current individual rows, the physical descendant coordinates have the earlier lower bounds, and the normals are nonnegative. The gain coefficient is positive and at least $2^{-O(P')}$ except for the shared $G-p$ links, identical across blocks. Thus a common integral scaling of $O(P')$ bits suffices. The same reasoning at height zero uses only the grid, the bounds in (17) of~\cite{openai} and the initial allowance. The root has zero shift. This proves \eqref{eq:recurprec}, increasing $C_1$ by an absolute amount.
+
+We choose $L$ so large that $C_1(1+r+V)^{C_1}\le L^{C_3}$ for an absolute $C_3$. This is possible since $10V\le L^{3/r}$ and $L$ can be arbitrarily large for fixed $r$. The total bit bound over all $h$ heights is at most $n^{4+C_3}$.
+
+\paragraph{Perturbations and bands.}
+The row selection in~\cite[Section~13.3]{openai} only deletes inequalities. Denote the number of remaining rows by $F_0$ and the dimension of a slice by $p_0$, so $p_0\le n^2$ and $F_0\le n^5$ for large $n$. For the first perturbation of~\cite[Section~13.4]{openai}, raise the red constants by small positive amounts within the allowance, avoiding any extra red equality at a basis solution at a probe in any restriction. Each such equality specifies a proper hyperplane since its own constant is absent from the basis. There are at most
+\[
+                 nB\,2^{p_0}(F_0+1)^{p_0+2}
+\]
+choices. The grid argument of \cref{lem:precision} therefore costs only polynomially many bits. Every feasible basis in a viable restriction now includes red identities certifying viability.
+
+The strict violation at each infeasible basis has magnitude at least $2^{-n^{O(1)}}$ by \cref{lem:precision}(ii). The entries of all basis inverses and the time slopes are at most $2^{n^{O(1)}}$ by the same determinant estimate. Thus a common inverse power of two of polynomial bit length bounds changes of the time and constants under which no infeasible basis becomes feasible. Within this neighborhood perturb all constants again, avoiding consistency on every minimal dependence at a probe in every restriction. The same hyperplane count and grid argument apply. Applying \cref{lem:precision}(i) to these inconsistent systems of equations gives a common positive radius for time bands and right-hand side errors, again of polynomial bit length. This yields (ii), since every feasible basis still carries its red identities. For (iii) it suffices to keep both perturbations and the tolerances small compared to the least original root pair gap. Indeed two nearly tight outputs from the same class would violate its pair bound. This minimum gap already has the required bit bound. Shrinking the bands inside the disjoint grid intervals and taking a smaller common $\xi$ preserves it. Only an absolute number of polynomial operations on the bit bound occur after the height recurrence, so the exponent $C_0$ is absolute.
+\end{proof}
+
+\section{Iteration and the simplex lower bound}\label{sec:iteration}
+
+We now use $K$ levels. The number $n$ of episodes at each level will tend to infinity while $K$ is fixed. It is essential that the final exponent in the bit bound be independent of $K$.
+
+\begin{proposition}\label[proposition]{prop:large}
+There is an absolute $C_4$ such that for every positive integer $K$ and arbitrarily large $n$ there is a rational blocking system with at most $n$ coordinates besides time, at most $n^2$ rows and at most $n^{C_4}$ bits per coefficient in which every $2$-admissible crossing of $[0,1]$ has at least $n^K+1$ segments. The program requires all coordinates.
+\end{proposition}
+
+\begin{proof}
+Number the levels $1,\ldots,K$ from the inside out and set $J_j=2+2(K-j)$. Use a one-node signature $T_K$. Going down from $j$ to $j-1$, form $T_{j-1}$ as the tree of \cref{lem:roles} from $(T_j^+,T_j,T_j)$. This is possible before any of the programs are chosen. Choose $r,L$ as in \cref{prop:schedule}, with lower bounds to be specified below, and use $n=L^h$.
+
+\paragraph{Crossings.}
+At level one take $J_1+1$ copies of a program making one direct request at the root and at every upgrade of the signature $T_1$. A viable set contains at least one request in each copy. On every one of its coordinates impose
+\[
+                      z_i\ge\sum_{k=1}^n\max(0,x-k/(n+1)).
+\]
+This is the tracer of~\cite[Section~6.1]{openai}. At a point with a certificate of nullity at most $J_1$, some coordinate attains the displayed bound, for otherwise all usable directions are free. No affine piece of an admissible crossing can have times strictly on both sides of a kink. A tight affine bound at the intervening kink would stay tight throughout the piece, contrary to the strict change of slope. There are thus at least $n+1$ pieces.
+
+At level $j\ge2$ use \cref{sec:coupling} with the level $j-1$ system as $Q$ and $J=J_j$. The hypothesis on sizes of viable sets holds by induction. Indeed every viable set at the new level restricts to a viable set for a clock projection, which by \cref{lem:roles} alone already contains at least $J_1+1$ requests. The bucket condition is verified below. A crossing of $[0,1]$ contains traversals of the $n$ episodes with disjoint parameter interiors, obtained by taking a first visit to the far anchor and the preceding last visit to the near anchor. By \cref{prop:transfer}, each traversal has at least $n^{j-1}+1$ pieces by induction, since $J_j+2=J_{j-1}$. Its at least $n^{j-1}$ interior breaks are all original breaks. Hence the full crossing has at least $n^j+1$ pieces.
+
+\paragraph{Coordinates and rows.}
+Let
+\[
+        \alpha_K=\frac{1}{100K},\qquad
+        \alpha_{j-1}=\alpha_j/5\quad (2\le j\le K),\qquad
+        B_j=\lceil n^{\alpha_j}\rceil\quad (j\ge2).
+\]
+If a signature has height $H$ and maximum outdegree $G$, a step down the construction increases these bounds to at most $h+4H$ and $10V(G+1)+2G$, respectively. Thus for all signatures the height is $O_K(h)$, the outdegree plus two at most $(20V)^{O_K(1)}$, and
+\[
+                    |T_j|\le n^{c_K/r}
+\]
+with $c_K$ independent of $r,L$. Here we used $20V\le(10V)^2\le L^{6/r}$. Taking $r$ sufficiently large, the coordinate count $p_1=(J_1+1)|T_1|$ is at most $n^{2\alpha_1}$ for large $n$. Inductively $m=p_{j-1}\le n^{2\alpha_j/5}$, so $B_j>4Vm$, $B_jm\le n$, and \cref{lem:couplecost} gives
+\[
+                 p_j\le(10V+2)B_jm\le n^{2\alpha_j}.
+\]
+
+An individual row at level one has span at most $1+\operatorname{height}(T_1)$. Iterating the span estimate of \cref{lem:couplecost} gives a maximum span $s_j\le c'_K h+O_{K,r,L}(1)$ at every level, with $c'_K$ independent of $r,L$. We take $r$ large enough also that $3c'_K/r<1/(100K)$. Then $(4V)^{s_j}\le n^{1/(100K)}$ for large $n$. These requirements on $r$ precede the choice of $L$.
+
+Write $F_j$ for the row count. The tracer gives $F_1=p_1(n+1)$. By \cref{prop:schedule}(iv) and \eqref{eq:rows}, for sufficiently large $n$,
+\[
+        F_j\le n^{1+1/(10K)}+n^{1/(10K)}F_{j-1}.
+\]
+Indeed $B_jm\le 2n^{7\alpha_j/5}$ and the part independent of $F_{j-1}$ is $O_{r,L}(n(1+(B_jm)^3))$. In particular $F_j\le n^{1+j/(5K)}\le n^2$.
+
+\paragraph{Bit lengths.}
+The scheduler uses at most $n^{C_0}$ bits per entry at each level, independently of the coefficients at the preceding level. We can use the two trisection points of each probe band for the change of $f$. Its affine pieces, the positive and negative sums of slope jumps, the intercepts obtained by continuity, the common additive constant and $M$ all have bit bounds $n^{C_5}$ for an absolute $C_5$. For example each slope is a difference of two values divided by a difference of two times, and one may sum the hinge functions at the breakpoints directly. This computation is repeated on fresh scheduler data at each level.
+
+Let $b_j$ be the maximum bit length of an entry at level $j$, increasing $C_5$ to include the tracer, the scheduler and $\log(2+F_j)$. By \eqref{eq:bitdriver}, for absolute $c,c'$,
+\[
+        b_j\le c(1+p_{j-1})^{c'}(b_{j-1}+n^{C_5}).
+\]
+Since $\sum_{j=1}^K 2\alpha_j\le1$ we have $\prod_j p_j\le n$. Iteration costs at most a factor depending only on $K$ times $n^{c'}$ in addition to $n^{C_5}$. Absorbing that factor by increasing the threshold on $n$ proves the assertion with an absolute exponent. At the one-node signature $T_K$ all requests are mandatory.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Take the system of \cref{prop:large} in $(x,z)\in\R^{1+p}$ and impose $0\le x\le1$. An integer $R>0$ of polynomial bit length makes $z=R\one$ strictly feasible in all the blocking rows throughout this interval. Indeed one need only compare the endpoint values on the right with $R$ times the positive row sums. Add
+\[
+                             \one^{\mathsf T}z\le pR+1 .
+\]
+The individual lower bounds make the polyhedron bounded. The two end slices have relative interior points at $R\one$.
+
+Perturb all constants except the two bounds on $x$, leaving the normals fixed. Keep the strict inequalities at $(0,R\one)$ and $(1,R\one)$. By \cref{lem:precision}(i) we may make the changes so small that every collection of rows tight at a feasible point of the perturbed polytope can be made tight simultaneously at a feasible point of the original polytope. Indeed we apply the lemma to the original inequalities with any subset also imposed as equalities. By part (iii) we can at the same time ensure independence of all tight normals. The two fixed bounds are never simultaneously tight. The perturbations have polynomial bit length with absolute exponent, since the dimension, the number of inequalities and the initial coefficient bit lengths have such bounds. The resulting polytope $P$ is full-dimensional and simple, and the two end faces are facets.
+
+Consider any edge path in $P$ between these facets. At each vertex choose one original feasible point keeping all its tight rows tight, and connect the choices consecutively. At the relative interior of each perturbed edge the common tight normals have joint kernel of dimension one. Restricting to variations with $x$ fixed leaves dimension at most one. Removing the two time bounds then has no effect, and removing the single sum bound increases the dimension by at most one. The remaining blocking rows are tight on the entire corresponding original segment. They certify nullity at most two on the full coordinate set. We have obtained a $2$-admissible crossing, since the endpoint time equalities were preserved. By \cref{prop:large} the path has more than $n^K$ edges. The dense description of $P$ has polynomial total bit length with absolute exponent.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:pivot}]
+Translate all coordinates, including time, so they are strictly positive on $P$. The translation can be integral with polynomial bit length, by the individual lower bounds. Write the translated description as $Dy\le g$ with $f$ inequalities and $d$ variables, and take the standard form
+\[
+            Dy+s=g,\qquad y,s\ge0,\qquad \max y_1 ,
+\]
+where $y_1$ is translated time. This is an affine copy of $P$ and $[D\ I_f]$ has rank $f$. At any vertex exactly $d$ slacks vanish. The $d$ original columns together with the $f-d$ positive slack columns form a basis, by independence of the tight rows of $D$. All its basic values are positive. Since basic feasible solutions are vertices, every feasible basis is nondegenerate. Choose as $B_0$ the indicated basis at any vertex of the minimum-time facet.
+
+For a feasible basis $B$ and nonbasic column $j$ of the standard-form matrix $A$, the direction increasing $v_j$ at unit rate has basic part $-A_B^{-1}A_j$ and vanishing remaining nonbasic entries. It keeps the point on a one-dimensional face until the minimum ratio is reached. Boundedness gives a finite step and nondegeneracy makes it positive. A positive reduced cost gives a strictly improving edge. At a basis with all nonbasic reduced costs nonpositive, every feasible $v$ satisfies
+\[
+               c^{\mathsf T}v-c_B^{\mathsf T}A_B^{-1}b
+                 =\sum_{j\notin B}(c_j-c_B^{\mathsf T}A_B^{-1}A_j)v_j\le0 .
+\]
+The final vertex therefore belongs to the maximum-time facet.
+
+Adding the identity columns, encoding the objective and the right-hand side and listing the indices of $B_0$ still give $N\le n^{C_6}$ for an absolute $C_6$. Choosing an integer $K>aC_6$ gives more than $n^K\ge N^a$ pivots. The lengths $N$ are unbounded, since only finitely many descriptions have bounded length and the distances tend to infinity. Each successive basis exchange costs at least one step in the bit model, regardless of the work used to select it. For any constants $C',d'>0$, taking $a=d'+1$ gives, for sufficiently large $N$, more than $C'(N+1)^{d'}$ steps.
+\end{proof}
+
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\begingroup
+\small
+\bibliographystyle{alpha}
+\bibliography{simplexpivot}
+\endgroup
+\end{document}
