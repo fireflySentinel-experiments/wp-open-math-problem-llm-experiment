@@ -17,4 +17,5 @@ Each folder has the paper (PDF and LaTeX source) and, where linked, a Lean 4 for
 | Universal C-free graphs | Existence is Π¹₁-complete, hence undecidable | [paper](cfree-universality/paper/cfree-universal.pdf) · [Lean](cfree-universality/lean) |
 | Shelah's conjecture on the local Hanf number below the continuum | Independent of ZFC even when $\aleph_{\omega_1} < 2^{\aleph_0}$ | [paper](shelah-hanf-number/paper/shelah.pdf) |
 | Symplectic isotopy conjecture for smooth plane curves | True: every smooth symplectic surface in ℂP² is symplectically isotopic to a nonsingular algebraic curve | [paper](symplectic-isotopy/paper/symplectic_isotopy.pdf) |
+| Kudla's modularity conjecture for arithmetic special cycles | True: the arithmetic theta series on the ℤ-model of orthogonal Shimura varieties is a Siegel modular form in every codimension, with singular coefficients fixed by integral change of basis | [paper](kudla-modularity/paper/kudlamodular.pdf) |
 
