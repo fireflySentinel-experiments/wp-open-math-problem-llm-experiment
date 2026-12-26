@@ -81,7 +81,7 @@
 \maketitle
 
 \begin{abstract}
-We prove a coefficientwise arithmetic Siegel--Weil formula in genus \(n+1\) for orthogonal Shimura varieties of even dimension \(n\) at the level of a maximal even lattice of square-free discriminant. We use the height of the closure of a representative of the corrected class with support and the finite part of the integral of the unmodified Green family. We prove that these prescriptions give well-defined degrees, including at the boundary, and determine the normalizing constant for every discriminant coset. The proof compares two elliptic relations obtained by fixing a positive definite block. In full rank the differences of the two sets of coefficients occur in holomorphic forms of weight one. Finite Fourier inversion on their discriminant modules determines the contributions at \(2\) and at the primes of bad reduction. The constant terms of the elliptic relations then determine the heights in all smaller ranks.
+We prove the arithmetic Siegel--Weil formula in genus \(n+1\) for orthogonal Shimura varieties of arbitrary dimension \(n\) at the level of a maximal even lattice. The discriminant is unrestricted. For singular Fourier indices we use heights of closures of corrected cycles and finite parts of integrals of the Green family. We prove independence of the choices in these definitions. The proof compares two elliptic relations obtained by fixing a positive definite block. In full rank the differences occur as coefficients of holomorphic forms of weight one. Finite Fourier inversion determines these forms at the primes of bad reduction, including \(2\). The constant terms of the relations then determine the heights in all smaller ranks. Conversely, for every nonmaximal even lattice we exhibit a test function and a singular coefficient for which the arithmetic degree vanishes and the central derivative is nonzero.
 \end{abstract}
 
 \section{Introduction}
@@ -90,13 +90,13 @@ Kudla's question on top arithmetic degrees \cite[Problem 6, (6.4) and (6.6)]{Kud
 
 \subsection{The degrees}
 
-Let \(V\) be a rational quadratic space of signature \((n,2)\), where \(n\ge 0\) is even. Its bilinear form is \(B\), its quadratic form is \(Q(x)=B(x,x)/2\), and for a row of vectors \(\boldsymbol x\) we put \(Q(\boldsymbol x)=(B(x_i,x_j)/2)_{ij}\). Fix a maximal even lattice \(L\subset V\) of square-free discriminant. Write
+Let \(V\) be a rational quadratic space of signature \((n,2)\), where \(n\ge0\). Its bilinear form is \(B\), its quadratic form is \(Q(x)=B(x,x)/2\), and for a row of vectors \(\boldsymbol x\) we put \(Q(\boldsymbol x)=(B(x_i,x_j)/2)_{ij}\). For now let \(L\subset V\) be a maximal even lattice, that is, maximal among the lattices on which \(Q\) is integral. Write
 \[
  D=L^\vee/L,\quad \widehat L=L\otimes\widehat{\Z},\quad
  G=\GSpin(V),\quad K=G(\A_f)\cap C^0(\widehat L)^\times,\quad
  r=n+1,\quad k=1+n/2,
 \]
-where \(C^0\) denotes the even Clifford algebra. The action of \(K\) on \(D\) is trivial. Indeed commuting a vector of \(L_p^\vee\) past an even Clifford monomial in \(L_p\) changes the product by an integral Clifford element. Conjugation by a Clifford unit thus changes the vector by an element of \(C(L_p)\cap V_p=L_p\). We work on the regular flat integral model \(\cX=\cX_K\) of \cite[\S2]{HM} and fix a regular projective toroidal compactification \(\overline{\cX}\). For \(n=0\) the model is the stack of CM elliptic curves with \(C^0(L)\)-action of \cite[\S4]{AGHMP}. Put \(X=\cX(\C)\). All degrees are pushed down to \(\Spec\Z\), and all integrals and degrees use stack multiplicities.
+where \(C^0\) denotes the even Clifford algebra. The action of \(K\) on \(D\) is trivial. Indeed commuting a vector of \(L_p^\vee\) past an even Clifford monomial in \(L_p\) changes the product by an integral Clifford element. Conjugation by a Clifford unit thus changes the vector by an element of \(C(L_p)\cap V_p=L_p\). In positive dimension we work on the normal flat integral model \(\cX=\cX_K\) of \cite[\S6]{HMP} with a projective toroidal compactification \(\overline{\cX}\), choosing a smooth cone decomposition. At the primes covered by \cite[Proposition 2.2.4]{HM} this is their regular integral model. One may also compute on a regular modification with pulled back data, as shown in \cref{heightind}. In dimension zero we use the CM curve over \(\Z\) with generic level \(K\), including both embeddings. This is the stack of \cite[\S4]{AGHMP} for maximal even Clifford order. The construction for general orders and the treatment of the possibly singular integral model are given in \cref{heights}. Put \(X=\cX(\C)\). All degrees are pushed down to \(\Spec\Z\), and all integrals and degrees use stack multiplicities.
 
 We write \(\omega\) for the tautological line of weight one and for its canonical extension. In the metric of \cite[(4.2.3)]{HMP}, with \(\gamma\) Euler's constant, put
 \begin{equation}\label{metric}
@@ -116,9 +116,9 @@ where \(U_i\) are the columns of \(U\) and \(S\) is nonsingular of size \(h\), e
 
 For \(T\ge0\) and \(\boldsymbol\mu_0=0\), let \(\cY=\cZ(S,\boldsymbol\nu)\) be the stack of special quasi-endomorphisms with moment matrix \(S\) and denominator labels \(\boldsymbol\nu\). Take any cycle \(W\) representing
 \[
- C(S,\boldsymbol\nu)\in\mathrm{CH}^{h}_{\cY}(\cX)_{\Q}
+ C(S,\boldsymbol\nu)\in\mathrm{CH}_{d}(\im(\cY\to\cX))_{\Q}
 \]
-of \cite[Definition 5.1.3]{HM}. The class is obtained by taking the derived intersection of the \(h\) special divisors and restricting to the open and closed part of matrix \(S\). For \(h=0\) use \(\cY=\cX\), \(W=[\cX]\). For \(n=0,\ h=1\) use the special divisor of \cite[\S4.5]{AGHMP}. Close \(W\) component by component in \(\overline{\cX}\). The height is
+with support as in \cite[Definition 5.1.3]{HM}, computed in the regular case on \(\cX\) itself and in general by proper pushforward from a regular alteration divided by its degree. The class is obtained by taking the derived intersection of the \(h\) special divisors and restricting to the open and closed part of matrix \(S\). For \(h=0\) use \(\cY=\cX\), \(W=[\cX]\). For \(n=0,\ h=1\) use the CM special divisor described in \cref{CMmodel}. Close \(W\) component by component in \(\overline{\cX}\). The height is
 \begin{equation}\label{Hdef}
  H(T,\boldsymbol\mu)=\hdeg\big(\hc(\overline{\cL})^d\mid\overline W\big).
 \end{equation}
@@ -160,7 +160,7 @@ Here the self-intersection means \eqref{Hdef} for the fundamental cycle.
 
 \subsection{The formula}
 
-We use the incoherent series of \cite[(4.6)--(4.8), (5.8)]{BZ}. The finite Weil section \(\lambda_f(\varphi)\) comes from \(V\), and \(\Phi_k\) comes from the Gaussian of \(\R^{n+2,0}\) with value one at zero. The additive character at infinity is \(\e\). The standard extension multiplies the section at zero by \(|\det a(g)|_\A^s\), where \(a(g)\) is the Siegel Levi coordinate in the Iwasawa decomposition. The value at \(g_\tau=n(u_0)m(v^{1/2})\) is multiplied by \((\det v)^{-k/2}\).
+We use the incoherent series in the normalization of \cite[(4.6)--(4.8), (5.8)]{BZ}. For odd \(n\) we use the metaplectic double cover and its canonical rational splitting, as in \cite[\S5.1]{GS}. The finite Weil section \(\lambda_f(\varphi)\) comes from \(V\), and \(\Phi_k\) comes from the Gaussian of \(\R^{n+2,0}\) with value one at zero. The additive character at infinity is \(\e\). The standard extension multiplies the section at zero by \(|\det a(g)|_\A^s\), where \(a(g)\) is the Siegel Levi coordinate in the Iwasawa decomposition. The value at \(g_\tau=n(u_0)m(v^{1/2})\) is multiplied by \((\det v)^{-k/2}\).
 
 \begin{theorem}\label[theorem]{main}
 For every \(V,L,K\) as above, all heights and integrals in \eqref{Hdef}--\eqref{zerodegree} exist, and the integral in \eqref{defG} admits meromorphic continuation to a neighborhood of zero with at most a simple pole. The degree \(A(T,v,\varphi)=\hdeg\,\bZ(T,v,\varphi)\) is independent of \(U,W,\pi\). For every \(\varphi\in\C[D^r]\) one has, coefficient by coefficient,
@@ -169,11 +169,26 @@ For every \(V,L,K\) as above, all heights and integrals in \eqref{Hdef}--\eqref{
  =
  -\frac{\vX}{2}\left.\frac{\partial}{\partial s}
  E(\tau,s,\lambda_f(\varphi)\otimes\Phi_k)\right|_{s=0},
- \qquad 0<\vX<\infty .
+ \qquad 0<(-1)^n\vX<\infty .
 \end{equation}
 \end{theorem}
 
-This gives the top-degree formula of \cite[Conjecture 6.2]{BZ} with the boundary and singular terms specified by \eqref{Hdef}--\eqref{defdegree}. For \(n=0\) the height identities are those of Andreatta, Goren, Howard and Madapusi Pera \cite{AGHMP}. In higher dimension Bruinier and Yang \cite{BY} computed the archimedean term at full rank and the degrees of proper intersections at odd primes of good reduction. Li and Zhang \cite{LZ} proved the semi-global formula at these primes without the proper intersection hypothesis. Chen and Zhu \cite{CZ} treated all ranks for the product of modular curves. For general \(V\) the comparisons below use the semi-global identity at good primes, and also give the arithmetic volume of the whole model from the coefficient \eqref{zerodegree}.
+The maximality in \cref{main} is necessary for this formula with all the stated test functions. The following obstruction is independent of integral models.
+
+\begin{theorem}\label[theorem]{converse}
+Let \(L\) be any nonmaximal even lattice in \(V\), with \(D,K\) defined as above. There exist \(T\ge0\) of rank \(n\) and a sum \(\varphi\) of distinct coset indicators in \(\C[D^r]\) such that for every \(v\)
+\[
+ A(T,v,\varphi)=0,\qquad
+ \left.\frac{\partial}{\partial s} E_T(\tau,s,\lambda_f(\varphi)\otimes\Phi_k)\right|_{s=0}\ne0 .
+\]
+Each summand has nonzero kernel label and empty Green sum. Consequently at least one individual coset gives such a discrepancy. For an inclusion of prime index into a maximal lattice, \eqref{singleratio} gives the derivative for each coset of the construction. In particular no nonzero constant can give the coefficientwise formula for this \(L\).
+\end{theorem}
+
+In signature \((1,2)\) the single coset in \eqref{explicitfailure} has derivative \((\log 3)q^T\).
+
+Here evenness is part of the integral quadratic datum. For example, if \(B\) is integral and \(B(x,x)\) is odd for some \(x\in L\), the even Clifford algebra generated integrally by the lattice already contains \(1/2\) at \(2\), since it contains \(x^2=Q(x)\). Its unit group then gives no compact central level at \(2\). Moreover \(Q\) does not descend to \(D\) modulo \(\Z\).
+
+\Cref{main} gives the top-degree formula of \cite[Conjecture 6.2]{BZ} with the boundary and singular terms specified by \eqref{Hdef}--\eqref{defdegree}. The height identities for CM elliptic curves of odd fundamental discriminant were proved by Andreatta, Goren, Howard and Madapusi Pera \cite{AGHMP}. We obtain the dimension-zero identities for all maximal binary lattices by adjoining an even unimodular positive definite summand. In higher dimension Bruinier and Yang \cite{BY} computed the archimedean term at full rank and the degrees of proper intersections at odd primes of good reduction. Li and Zhang \cite{LZ} proved the semi-global formula at these primes without the proper intersection hypothesis. Chen and Zhu \cite{CZ} treated all ranks for the product of modular curves. For general \(V\) the comparisons below use the semi-global identity at good primes, and also give the arithmetic volume of the whole model from the coefficient \eqref{zerodegree}.
 
 We describe the main argument. For each positive definite matrix \(S\) of size \(h\) we keep the last \(h\) vectors, denoted by \(\boldsymbol y\), and vary one more vector. Its orthogonal projection onto their span is \(\boldsymbol y b\). The norm \(m\) of the perpendicular component and the projection \(b\) give the matrix
 \begin{equation}\label{augT}
@@ -183,7 +198,7 @@ We describe the main argument. For each positive definite matrix \(S\) of size \
 \end{equation}
 The relevant finite quadratic module records the coset of the extra vector together with \(b\) modulo changes by integral combinations of the last vectors. The two sides of \eqref{eqmain} give elliptic relations on this module of weight \(\kappa=k-h/2\). On the geometric side they follow from restrictions of integral Borcherds products. On the analytic side we construct a family of elliptic Eisenstein series by conditioning a representation density on the last \(h\) vectors. Its Fourier coefficients recover the large-height terms of the Siegel coefficients, including the contribution of the opposite cell at \(h=n\).
 
-For \(h=n\), testing by weakly holomorphic forms with zero constant term gives a holomorphic modular form of weight one whose positive coefficients are the errors at full rank. We first prove vanishing when, at the exceptional primes, the fixed vectors leave a self-dual binary lattice. If a nonzero coefficient remains, we choose one of maximal rank modulo an exceptional prime after splitting off the discriminant direction. Pairing the new vector with the radical of the fixed block can increase this rank. Thus some components of the elliptic form vanish. Fourier inversion then allows division of a radical vector by the prime inside a change of the new vector. This contradicts minimality of the norm ideal's valuation in the remaining block. The argument at \(2\) uses the bilinear radical and the quadratic norm ideal separately.
+For \(h=n\), testing by weakly holomorphic forms with zero constant term gives a holomorphic modular form of weight one whose positive coefficients are the errors at full rank. We first prove vanishing when, at the exceptional primes, the fixed vectors leave a self-dual binary lattice. If a nonzero coefficient remains, we choose one of maximal rank modulo an exceptional prime after splitting off generators of the discriminant group. Pairing the new vector with the radical of the fixed block can increase this rank. Thus some components of the elliptic form vanish. Fourier inversion then allows division of a radical vector by the prime inside a change of the new vector. This contradicts minimality of the norm ideal's valuation in the remaining block. The argument at \(2\) uses the bilinear radical and the quadratic norm ideal separately. When the labels span a proper subgroup, we use its annihilator to translate the elliptic components. This last step uses the anisotropy of the discriminant form. In \cref{nonmax} we compute what happens when this anisotropy fails. The two Bruhat cells for a kernel of rank one have different dependence on the test function, and restricting the first vector to a complement of a hyperplane detects the derivative of just one of them.
 
 For \(h<n+1\), testing with one prescribed constant vector propagates equality from size \(h+1\) to size \(h\). In dimensions one and two the theta integral on the cycle can diverge. We choose the test form orthogonal to the holomorphic forms that occur in the divergent terms. Raising the theta kernel gives an integrable kernel and identifies the remaining ambiguity in the integral. The same orthogonality removes the divisors at the cusps that could contribute to the height. This permits the use of the elliptic relations on the compactification without assuming Siegel modularity of an arithmetic generating series there.
 
@@ -195,16 +210,36 @@ We first prove that \eqref{Hdef} gives a function of the positive block with its
 \]
 Here \(d\) is the absolute dimension of a cycle representing the class and \(d_Y\) is the dimension of a nonempty complex fibre. When \(h=r\) that fibre is empty. We use \(d_Y=-1\) then only for dimension inequalities.
 
-The discriminant of \(L\) is odd. Indeed the Gram matrix modulo \(2\) is alternating of even size, so positive nullity would be at least two, contrary to square-freeness. Thus \cite[Proposition 2.2.4 and Remark 2.2.5]{HM} applies with no primes removed for \(n>0\). The map \(\cY\to\cX\) is finite and unramified. Over \(\C\) its local branches are given by perpendicular domains. At a point on such a branch the differentials of the \(h\) orthogonality equations are independent, since \(S>0\). In particular no horizontal substack of the image has dimension greater than \(d\). For \(n=0\) the even Clifford order has square-free discriminant and is the maximal order of an imaginary quadratic field. We use both complex embeddings in the CM model over \(\Z\).
+\subsection{The corrected class with support}
 
-We recall how to choose a representative convenient for intersection with one more divisor. Let \(U_h(S,\boldsymbol\eta)\in F^hG_0(\cY)_\Q\) be the derived fundamental class of \cite[Definition 5.1.3]{HM}. This is the alternating Tor class on the specified summand. The filtration is by codimension of the image in \(\cX\). Set \(U_0=[\mathcal O_\cX]\), and in the CM case set \(U_1\) equal to the class of the structure sheaf of the special divisor. In the rational \'etale \(G\)-group we may write
-\begin{equation}\label{support}
- U_h(S,\boldsymbol\eta)=\sum_C n_C[\mathcal O_C]\pmod {F^{h+1}},
- \qquad \dim C=d ,
+Suppose first \(n>0\). We use the normalization construction of \cite[\S6.3]{HMP} at every prime. In particular \cite[Proposition 6.3.2]{HMP} gives the tautological line and the Kuga--Satake abelian scheme. For square-free discriminant in even dimension the integral model is regular at every prime by \cite[Proposition 2.2.4 and Remark 2.2.5]{HM}. For unrestricted discriminant the construction below also treats the nonregular locus of \cite[Remark 2.2.6]{HM}. The map \(\cY\to\cX\) is finite unramified by \cite[\S6.4]{HMP}, by taking products and the open and closed summand for the mixed moments. Over \(\C\) its local branches are perpendicular domains. At a point on such a branch the differentials of the \(h\) orthogonality equations are independent since \(S>0\). Thus the image has no horizontal substack of absolute dimension greater than \(d\).
+
+We describe precisely how to take the supported class on this model. Component by component, let \(a:P\to\cX\) be the restriction of a regular projective alteration of the compactification, of generic stack degree \(e_a\). Such alterations exist by the proper scheme cover construction of \cite[\S2.5]{Gil} and \cite[Theorem 8.2]{dJ}, as explained below in the proof of \cref{heightind}. We allow the identity on a regular component. Put \(\cY_P=\cY\times_{\cX}P\). The special divisors pull back to finite unramified maps locally given by Cartier divisors. Indeed on an \'etale chart of the target this holds before pullback by \cite[Proposition 6.5.2]{HMP}, and no component of the pulled back chart is mapped into a divisor. The obstruction of \cite[Propositions 6.5.1--6.5.3]{HMP} identifies the conormal line of a branch with \(\omega\). This identification pulls back, since the equation is still a non-zero-divisor.
+
+Let \(U_h(P)\) be the alternating class of the derived product on the summand \(\cY_P\), as in \cite[Definition 5.1.3]{HM}, with \(U_0(P)=[\mathcal O_P]\). By \cite[Proposition A.4.4]{HM} it is in \(F^hG_0(\cY_P)_\Q\), where the filtration is by codimension of the image in \(P\). We may write
+\begin{equation}\label{repup}
+ U_h(P)=\sum_B u_B[\mathcal O_B]\pmod{F^{h+1}},\qquad \dim B=d .
 \end{equation}
-with integral closed substacks \(C\) of \(\cY\). In fact one takes the generic ranks on each reduced support in the definition of \(F^h\), with lengths for a nonreduced support, and uses localization and d\'evissage \cite[Remark A.2.2, (A.13)]{HM}. The horizontal terms are the closures of the generic components with multiplicity one, by regularity of the intersection in characteristic zero.
+Here \(B\) ranges over integral closed substacks of \(\cY_P\). This follows by localization at the generic points of the reduced supports and d\'evissage, as in \cite[Remark A.2.2, (A.13)]{HM}. We use rational \'etale \(G\)-theory on stacks. After pushforward to the image in \(P\), the cycle \(\sum u_B[B]\) represents the corrected class with support, independently of the expression \eqref{repup}, by \cite[(A.4), (A.10), (A.14), Theorem A.2.7]{HM}. We take
+\begin{equation}\label{support}
+ \sum_C n_C[C]=(e_a)^{-1}(a_{\cY})_*\sum_B u_B[B]\quad\text{on }\cY ,
+ \qquad a_{\cY}:\cY_P\longrightarrow\cY,
+\end{equation}
+and define \(C(S,\boldsymbol\eta)\) by its pushforward to the image in \(\cX\), in the Chow group of that image. Thus all branch degrees are included. When \(h=0\) this gives the fundamental cycle.
 
-Pushforward of \(\sum n_C[C]\) to the image in \(\cX\) represents \(C(S,\boldsymbol\eta)\) by \cite[(A.4), (A.10), (A.14), Theorem A.2.7]{HM}. In particular the pushforward includes the degrees of the maps from the individual branches. The group with support here is the Chow group on the image, with dimensions indexed in \(\cX\), as in \cite[Appendix A.1]{HM}. Any other \(W\) differs from this pushforward by a rational linear combination of divisors on integral substacks of dimension \(d+1\) in that image. Each such substack is vertical. Extending the divisors from the open model to the compactification may add vertical cycles in the boundary. We next control their degrees.
+On regular sources a further proper dominant generically finite map \(f:P'\to P\) of degree \(e_f\) satisfies
+\[
+ (f_{\cY})_* U_h(P')=e_f U_h(P)\pmod{F^{h+1}}.
+\]
+To justify this equality on the tuple space, let \(D_i\to P\) be the finite unramified maps for the individual divisors, and let \(\mathfrak Z\) be their derived fibre product over \(P\), before taking the moment summand. Each \(\mathcal O_{D_i}\) is perfect over \(P\). Its derived pullback to \(P'\) is the ordinary pullback since the local Cartier equation remains a non-zero-divisor. Thus the derived product upstairs is \(\mathfrak Z\times_P^{\mathbf L}P'\). By the projection formula, the derived direct image of its structure sheaf is
+\[
+ \mathcal O_{\mathfrak Z}\otimes^{\mathbf L}_{\mathcal O_P}Rf_*\mathcal O_{P'}.
+\]
+Explicitly, on an affine chart of \(P\) one tensors the complexes of the divisor algebras with a complex computing the cohomology of the inverse image of that chart. This commutes with the differentials and the actions of the divisor algebras, and the natural projection map giving the identification is compatible with restriction. Hence both sides have cohomology sheaves on the ordinary fibre product with the same alternating class there. Taking the moment summand is exact. The direct-image spectral sequence on the left computes \((f_{\cY})_*U_h(P')\), while on the right one starts with \([Rf_*\mathcal O_{P'}]\) and applies the successive derived intersections, by the tensor-product spectral sequences. The difference from \(e_f[\mathcal O_P]\) before intersection belongs to \(F^1\) by generic rank. Each intersection increases the filtration by one by \cite[Proposition A.4.4]{HM}. Proper pushforward preserves the dimension filtration and on its leading cycles uses the generic degrees. Hence the asserted equality gives equality of the pushed supported Chow classes on \(P\). Two choices are dominated by a common regular alteration, obtained from the closure of a generic component of their fibre product. This proves independence on \(\cX\), and agreement with \cite[Definition 5.1.3]{HM} on every regular open, by comparison with the identity there. In particular the horizontal terms in \eqref{support} have generic multiplicity one on each branch. Indeed the same projection formula on the regular generic fibre gives equality in dimension \(d-1\) there on the tuple space itself, where there are no components of higher dimension. The original intersection in characteristic zero is transverse.
+
+The identification of moment summands by an integral change of basis preserves the class. To see this on \(P\), the proof of \cite[Proposition 5.4.1]{HM} applies to the pulled back equations. In detail, the first-order obstruction sections for replacing \(x_1\) by \(x_1+x_2\) add on the first infinitesimal neighborhood of the common intersection. This identity follows by functoriality and linearity of the obstruction in \cite[Proposition 6.5.1]{HMP}. These are the sections in \cite[Lemma 5.4.2]{HM}. On the regular Noetherian charts of \(P\), Lemma 5.4.3 there gives equations \(\sigma_1,\sigma_2,\sigma_1+\alpha\sigma_2\) with the prescribed first-order restrictions. The triangular change in the two Koszul factors therefore gives the canonical isomorphisms of homology sheaves of \cite[(5.8)--(5.10)]{HM}, which glue by the homotopy argument there. Permutations and sign changes are immediate, so all of \(\GL_h(\Z)\) acts as asserted. Proper pushforward gives the assertion on the normal model.
+
+Any other \(W\) differs from the pushforward of \eqref{support} by a rational combination of divisors on integral substacks of dimension \(d+1\) in the image. Each such substack is vertical. Extending the divisors from the open model to the compactification may add vertical cycles in the boundary. We next control their degrees.
 
 \subsection{The boundary and the line bundle}
 
@@ -215,7 +250,7 @@ A positive power of the canonical extension of \(\omega\) is the pullback by \(\
 \end{lemma}
 
 \begin{proof}
-We give the details that also apply in bad characteristic. A primitive embedding in a self-dual lattice with two negative directions exists by \cite[Proposition B.2.2]{HM}. The positive rank can be increased by orthogonal sums with \(E_8\). We take it large enough to split off two hyperbolic planes. Indeed a primitive isotropic vector in the self-dual lattice splits off a plane, and rational isotropy holds in indefinite dimension at least five. The two planes supply orthogonal vectors of norm \(-1\) for the Clifford polarization of \cite[\S6.1]{HMP}. The maps of integral models and the extensions of the filtered bundles are those of \cite[Remark 2.2.7]{HM} and \cite[\S8.1]{HMP}. For a chosen Siegel fan these statements may be used on a common refinement, with auxiliary neat level away from the residue characteristic. We explain descent to the fixed compactification below.
+We give the details that also apply in bad characteristic. A primitive embedding in a self-dual lattice with two negative directions exists by \cite[Proposition B.2.2]{HM}. The positive rank can be increased by orthogonal sums with \(E_8\). We take it large enough to split off two hyperbolic planes. Indeed a primitive isotropic vector in the self-dual lattice splits off a plane, and rational isotropy holds in indefinite dimension at least five. The two planes supply orthogonal vectors of norm \(-1\) for the Clifford polarization of \cite[\S6.1]{HMP}. The map of normal models into the enlarged space is the one in \cite[\S6.3]{HMP}, using a self-dual enlargement at every place. The line is pulled back by its construction there. We use the extensions of filtered bundles in \cite[\S8.1]{HMP}. For a chosen Siegel fan these statements may be used on a common refinement, with auxiliary neat level away from the residue characteristic. We explain descent to the fixed compactification below.
 
 Write \(P\) for the Clifford homology bundle of the enlarged space and \(F=F^0P\) for its Lagrangian subbundle. Clifford multiplication identifies \(\omega\otimes(P/F)\) with \(F\). In fact \(F=zP\) in the filtered representation, and for a local generator \(z\) of the isotropic summand there is a \(z'\) with \(zz'+z'z=1\). This proves exactness integrally. The polarization gives \(P/F\simeq F^\vee\), with the constant Tate line trivialized. Hence
 \[
@@ -233,6 +268,40 @@ The monodromy belongs to \(G(\Q_\ell)\). The compatible prime-to-residue-charact
 
 For \(h=n-1\) the complement has dimension three. Over an algebraic closure a nonzero nilpotent in its orthogonal Lie algebra lifts to a nonzero nilpotent of \(\mathfrak{sl}_2\) in the even Clifford algebra of this complement. This algebra is \(M_2\), and the enlarged Clifford module is a sum of copies of its standard module under left multiplication. The rank on homology is therefore half its dimension. The degeneration is totally toric, so the image lies in the zero-dimensional Siegel cusp. This argument works for a trait in a special fibre as well.
 \end{proof}
+
+\subsection{The CM curve}\label{CMmodel}
+
+When \(n=0\) put \(E=C^0(V)\), an imaginary quadratic field, and \(\mathcal O=C^0(L)\). Then \(G=E^\times\) as a torus and \(K=\widehat{\mathcal O}^{\,\times}\). A maximal quadratic lattice need not give a maximal order. For instance, multiplying the negative norm form on the integers of an imaginary quadratic field by an inert prime gives a maximal quadratic lattice. At that prime the divided form has anisotropic reduction, and elsewhere maximality is unchanged. The even Clifford order then has that prime as conductor. In this situation the moduli problem of all elliptic curves admitting an action of \(\mathcal O\) would include extra generic points with larger endomorphism orders. We use the normalization for the given generic level, as follows.
+
+Let \(B_*=E_8\) with a fixed ordered basis \(\boldsymbol y_*\) of moment \(S_*\), and set
+\[
+ L^*=L\perp B_*,\qquad V^*=L^*\otimes\Q .
+\]
+Use a superscript \(*\) for the data of this lattice. It is maximal since \(D_{L^*}=D\). In the generic fibre of \(\cZ^*(S_*,0)\) take the part on which the tuple in the finite frame belongs to \(K^*\boldsymbol y_*\). This gives a union of components over \(\Q\). Indeed fixing the rational embedding by Witt extension gives the Shimura morphism for the pointwise stabilizer of \(B_*\), with the ordered special endomorphisms. This stabilizer is \(\GSpin(V)\) and its intersection with \(K^*\) is \(K\), by the integral monomial basis of the Clifford algebra. The two orientations give the conjugate CM data, taken together over \(\Q\). Equivalently, in the complex uniformization the finite elements can be taken in \(G(\A_f)K^*\) and their quotient is exactly at level \(K\), with the same stabilizers. This is the torus construction of \cite[\S4.2]{AGHMP} with compact subgroup \(\widehat{\mathcal O}^{\,\times}\).
+
+We take \(\cX\) to be the normalization of the closure of this generic part in the tuple stack. It is proper by \cref{boundary} in dimension eight, and regular and flat of absolute dimension one. We take the pullback of \(\omega^*\) with \eqref{metric}. The divisor of moment \(m>0\) and label \(\mu\in D\) is the pullback of \(\cZ^*(m,\mu)\) on which the additional vector is perpendicular to the eight distinguished ones. It is a union of branches of the pulled back Cartier divisor, with no horizontal points. We take its fundamental cycle, including the scheme lengths. Together with the fundamental cycle for the empty tuple this specifies \eqref{support} in dimension zero.
+
+We verify the moduli interpretation. The Clifford lattice \(C(L^*)\) is free as a left \(C(L)\)-module with basis the ordered monomials from \(B_*\). On the generic curve the Kuga--Satake abelian scheme is
+\begin{equation}\label{KSCM}
+ \cA^*=\cA_0\otimes_{C(L)} C(L^*) ,
+\end{equation}
+with \(\cA_0\) the graded abelian surface with homology \(C(L)\) at the identity, by the Clifford representation. The summand projections, identifications of the copies and gradings extend to the regular curve by the extension property of abelian schemes over discrete valuation rings, applied on \'etale charts. Thus \eqref{KSCM} holds integrally. The positive graded part \(\cA_0^+\) is an elliptic curve with \(\mathcal O\)-action. In characteristic zero its homology ideals, up to homothety, are the locally free rank-one \(\mathcal O\)-lattices given by the torus double quotient. In particular the action has exactly order \(\mathcal O\) there.
+
+In fact the map to the stack of elliptic curves given by \(\cA_0^+\) identifies this curve with the normalization in the indicated generic CM stack. To see representability, an automorphism fixing \(\cA_0^+\) fixes \(\cA_0^-\) as well, by right multiplication by a nonzero element of \(L\), an isogeny whose square is a nonzero scalar. It then fixes \(\cA^*\) by \eqref{KSCM}. The Kuga--Satake action on stabilizers is faithful, as one sees by passing to an auxiliary neat frame level away from the characteristic, a finite \'etale scheme cover of the integral model. The tuple map and normalization are representable. This proves injectivity on stabilizers. The morphism is proper by properness of the CM curve and separatedness of the elliptic moduli stack, and quasi-finite since the fibres of the CM curve over rational primes are zero-dimensional. Hence it is finite. Normality gives the assertion. In particular for \(\mathcal O=\mathcal O_E\) this is precisely the regular stack of \cite[Definition 4.3.1]{AGHMP} viewed over \(\Z\). That stack has the same generic fibre and is finite over the elliptic moduli stack by its properness and the faithfulness of forgetting the action.
+
+Here are the identifications of the integral line and divisors in the latter case, including residue characteristic two. Write \(\mathcal E=\cA_0^+\). Then \(\cA_0=\mathcal E\otimes_{\mathcal O_E} C(L)\), since this is true generically and the tensor product is an abelian scheme, \(C(L)\) being projective over \(\mathcal O_E\). Use a primitive self-dual enlargement \(L^\sharp\) of \(L^*\) as in \cref{boundary}. Its Kuga--Satake scheme restricts to \(\mathcal E\otimes_{\mathcal O_E}C(L^\sharp)\) by the same extension argument. Extension of endomorphisms by Clifford linearity embeds the grade-shifting \(C(L)\)-linear de Rham endomorphisms of \(\cA_0\) as a direct summand in the larger endomorphism bundle. Indeed \(C(L^\sharp)\) is free over \(C(L)\) by completion of an integral basis. On the small module the identification with maps from the positive to the negative summand is \cite[(4.3)]{AGHMP}. In the large bundle the tautological line is saturated by \cite[\S6.3]{HMP}, and in the small one the filtered line is saturated by \cite[Proposition 4.3.5]{AGHMP}. The two agree generically and hence everywhere. This gives the line of \cite[(4.4)--(4.5)]{AGHMP} with its metric \cite[(5.8)]{AGHMP}.
+
+For divisors one can make the same comparison directly on the functor of points. The rational special action perpendicular to the added lattice is the grade-shifting \(C(L)\)-linear action on \(\cA_0\), hence is given by \(x\in\operatorname{End}_{\overline{\mathcal O_E}}(\mathcal E)\otimes_{\mathcal O_E}V\), where the bar denotes conjugate linearity. Here is an argument that also checks specialization. For rational specialness it suffices by \cite[Proposition 6.4.2]{HMP} to check geometric points of each connected base. At a point use a rational Tate realization, and in residue characteristic \(p\) also the rational crystalline realization. In each one the homology is the right regular Clifford module after a choice of frame, by \eqref{KSCM} and the rank-one module of the CM elliptic curve over \(E\) in the realization. The latter follows from its dimension and the faithful action of \(E\), with the two idempotents giving the two lines in the split case. The lattice perpendicular to \(L\) in \(L^\sharp\) acts by left Clifford multiplication and consists of special vectors by construction and \cite[(6.4.8)--(6.4.11)]{HMP}. In the right-linear endomorphisms the odd operators anticommuting with this lattice constitute a two-dimensional subspace. Indeed over a field of characteristic zero the graded commutant in the Clifford algebra is \(C(V)\), by expansion in orthogonal monomials, and its odd part is \(V\). The perpendicular part of the special subspace is contained in this space and has dimension two as well. In the crystalline realization the integral vector inclusion is a direct summand, so containment after inverting \(p\) gives the required realization after clearing denominators. The de Rham condition at the point follows by reduction. On abelian schemes the same commutation identities give extension from the small factor by \eqref{KSCM}. More explicitly restriction to the summand for the empty monomial has image in that summand, as checked in a faithful rational Tate realization at geometric points and then by rigidity. Right linearity gives the whole map from that restriction. This identifies the small action with the one in \cite[(4.6)--(4.8)]{AGHMP}, including the quadratic form.
+
+Choose a lift \(u\in L^\vee\) of \(\mu\), and a matching complementary vector \(v\) with \(u+v\in L^\sharp\), \(v\perp L^*\). By \cite[(6.4.9)--(6.4.11)]{HMP} the integral condition is that the extended action of \(x\) plus the action of \(v\) be integral. At primes away from the characteristic this equivalence follows also from the same gluing of the Tate lattices. Evaluated on \(e\otimes1\), the map is
+\[
+ (x-\id\otimes u)(e)+e\otimes(u+v).
+\]
+The second term is integral. Since \(L\) is an \(\mathcal O_E\)-module summand of \(C(L^\sharp)\), projection after subtraction gives the condition
+\[
+ x-\id\otimes u\in\operatorname{End}(\mathcal E)\otimes_{\mathcal O_E}L .
+\]
+Conversely, under this condition the map on every \(e\otimes c\), \(c\in C(L^\sharp)\), is integral by right multiplication by \(c\). This suffices since a surjection from a finite free \(\mathcal O_E\)-module to \(C(L^\sharp)\) splits. Multiplication by a generator of the different makes \(x\) integral in \(L\), since the different times \(L^\vee\) is \(L\). Thus \(x\in\operatorname{End}_{\overline{\mathcal O_E}}(\mathcal E)\otimes_{\mathcal O_E}L^\vee\). These are precisely the conditions of \cite[\S\S4.4--4.5, (4.21)]{AGHMP}. The calculation uses homomorphisms over the base scheme, so gives equality of the divisor schemes. For a general order the perpendicular construction above uses \eqref{KSCM} and the integral condition in the self-dual enlargement directly, without any projectivity assumption on \(L\) over \(\mathcal O\).
 
 \subsection{The metric on the compactification}\label{metricest}
 
@@ -263,7 +332,7 @@ In particular \(\overline{\cL}\) is good in the sense of \cite[Definition 7.14]{
  q_i\circ\pi=\varepsilon_i\prod_{\alpha=1}^l u_\alpha^{m_{i\alpha}},
  \qquad m_{i\alpha}\ge0,\quad \varepsilon_i\ \text{a holomorphic unit}.
 \]
-For each nonzero exponent, \(m_{i\alpha}(-\log|u_\alpha|)\ll t_i\circ\pi\) on a smaller chart. This bounds the pulled back coframe and the logarithms, as in \cite[Proposition 7.5]{BKK}. The calculation is local for the \'etale topology, so it applies to stack charts. In particular all the products of \(d_Y\) curvatures with one factor \(b\) are integrable on a horizontal alteration. The same estimates give finiteness of \(\vX\) and of \(\int_Y\Omega^{d_Y}\) when \(d_Y\ge0\). Since \(n\) is even and the invariant measure is positive, \(\vX>0\).
+For each nonzero exponent, \(m_{i\alpha}(-\log|u_\alpha|)\ll t_i\circ\pi\) on a smaller chart. This bounds the pulled back coframe and the logarithms, as in \cite[Proposition 7.5]{BKK}. The calculation is local for the \'etale topology, so it applies to stack charts. In particular all the products of \(d_Y\) curvatures with one factor \(b\) are integrable on a horizontal alteration. The same estimates give finiteness of \(\vX\) and of \(\int_Y\Omega^{d_Y}\) when \(d_Y\ge0\). The positive measure is \((-\Omega)^n\), so \((-1)^n\vX>0\).
 
 \begin{proposition}\label[proposition]{heightind}
 The height \eqref{Hdef} exists and is independent of the representative \(W\) and the maps \(\pi\). For an integral cycle \(C\) on \(\cY\) let \(H(C)\) mean the height of the componentwise closure of its pushforward, including the generic degree. For a horizontal \(C\) of dimension \(d\) it is given by
@@ -276,7 +345,7 @@ for a local frame \(s\) of \(\cL\), with \(H_0\) the smooth reference height. Fo
 \begin{equation}\label{Hh}
  \cH_h(S,\boldsymbol\nu)=\sum_C n_C H(C)
 \end{equation}
-using \eqref{support}. It is independent of \(U\).
+using \eqref{support}. It is independent of \(U\). The same height results on a proper regular modification of the model, isomorphic on the generic fibre, with the pulled back line and tuple problems and a compatible compactification.
 \end{proposition}
 
 \begin{proof}
@@ -294,14 +363,14 @@ The reference term is \((\deg\pi)H_0(\mathcal B)\) by the smooth projection form
 
 We detail why properness of the chosen regular source suffices here. The ambient arithmetic Chow ring in \cite[Definition 7.54]{BKK} is presented for projective arithmetic varieties. For the pairing against the fundamental cycle used in \eqref{alterheight}, the calculation on a proper source can be made directly, or on a projective alteration of that source. In fact all terms involving a metric change have zero finite cycle, and their evaluation in Definition 7.54 consists just of the integral in \eqref{topchange}. Multiplication by a curvature and integration of these forms are local operations followed by integration on the compact complex fibre. They commute with passage to a further alteration, with the generic degree as multiplier. For the smooth term, one can intersect successively with pullbacks of reciprocals of hyperplane sections of the projective space just used, choosing them nonzero at the generic points of the cycles on which they act. Equivalently one uses rational sections of the restricted line on each component. At each step the algebraic operation is the divisor of the section and the archimedean operation is integration of its log norm with the remaining smooth Chern forms. Under a proper modification or alteration these operations push forward by the divisor projection formula and change of variables. For a component mapping to a smaller dimension the pulled back volume form of its dimension is zero and the pushforward of its divisor of a pulled back section is zero in that dimension. This proves the projection formula inductively, starting with finite cycles. Thus the smooth term and every pure form term in the top pairing are computed on any further projective alteration divided by its degree. Such alterations exist by \cite[Theorem 8.2]{dJ}. The calculation is additive on the connected components of a regular source. Only components of absolute dimension \(d\) enter the pushforward in arithmetic codimension one. If such a component does not dominate \(\mathcal B\), its smooth term is zero by projection and its pulled back top form is zero by dimension. A vertical component of that dimension also contributes zero by the algebraic projection formula. Thus the multiplier is the total generic stack degree. This justifies \eqref{topchange} for all the maps in \eqref{alterheight} without requiring an intersection ring for arbitrary proper sources.
 
-It remains to check the change of representative. A principal divisor on a vertical substack of dimension \(d+1\) in the support extends to a principal divisor on its closure. Its total intersection with \(c_1(\cL)^d\) is zero. The difference from the closure of the original divisor is supported in the boundary of that fibre. If \(d\ge2\) its image under \(\xi\) has dimension at most one, hence less than \(d\). For \(d=1,0\) the closure of the support misses the boundary by \cref{boundary}. The projection formula therefore kills each added component. This proves independence for the entire Chow group with this support in dimension \(d\), and gives \eqref{Hh}.
+It remains to check the change of representative. A principal divisor on a vertical substack of dimension \(d+1\) in the support extends to a principal divisor on its closure. Its total intersection with \(c_1(\cL)^d\) is zero. The difference from the closure of the original divisor is supported in the boundary of that fibre. If \(d\ge2\) its image under \(\xi\) has dimension at most one, hence less than \(d\). For \(d=1,0\) the closure of the support misses the boundary by \cref{boundary}. The projection formula therefore kills each added component. This proves independence for the entire Chow group with this support in dimension \(d\), and gives \eqref{Hh}. In particular, on a proper regular modification as in the statement, the pushed supported class is the class defining \eqref{support}, by the same common-alteration comparison. Closing its cycle commutes with proper pushforward since the modification is proper over the open model and the compactification is compatible with it. The projection formula above for horizontal cycles and the ordinary one for vertical cycles give the asserted equality of heights.
 
 Two adapted bases differ by
 \begin{equation}\label{kernelchange}
  U'=U\begin{pmatrix}P_0&B_0\\0&P_1\end{pmatrix},
  \qquad P_0\in\GL_d(\Z),\quad P_1\in\GL_h(\Z).
 \end{equation}
-The relation label changes to \(\boldsymbol\mu_0P_0\). If it vanishes, the remaining pair changes to \((P_1^\ttt S P_1,\boldsymbol\nu P_1)\). The identification of stacks and corrected classes is \cite[(5.6), Proposition 5.4.1]{HM}. In the CM divisor case it is \(x\mapsto\pm x\). This proves the assertion about \(U\). It also identifies the volume integrals in \eqref{defdegree}, and \(R'=RP_0\) leaves \eqref{ellT} unchanged.
+The relation label changes to \(\boldsymbol\mu_0P_0\). If it vanishes, the remaining pair changes to \((P_1^\ttt S P_1,\boldsymbol\nu P_1)\). The identification of stacks and corrected classes follows from the linear invariance proved above. In the CM divisor case it is \(x\mapsto\pm x\). This proves the assertion about \(U\). It also identifies the volume integrals in \eqref{defdegree}, and \(R'=RP_0\) leaves \eqref{ellT} unchanged.
 \end{proof}
 
 \subsection{The height formula for a rational section}
@@ -508,13 +577,13 @@ In genus \(j>0\) let \(\Phi_j(s)\) denote the standard section at parameter \(\s
  \Phi_{j,p}(w_j^{-1}n(X),s)\psi_p(-\tr(SX))\,dX ,
  \qquad W^j_{S,f}(s)=\prod_{p<\infty}W^j_{S,p}(s).
 \end{equation}
-The measure is the product in the independent entries, with \(\Z_p\) of measure one. We use Lebesgue measure in these entries at infinity. The difference from self-dual measures for the trace pairing has product one.
+The measure is the product in the independent entries, with \(\Z_p\) of measure one. We use Lebesgue measure in these entries at infinity. The difference from self-dual measures for the trace pairing has product one. In the metaplectic case the lift of \(w_j^{-1}\) at infinity is the product of the positive quarter turns in the \(j\) coordinate planes. Thus the logarithm defining the power of \(\det(X+iY)\) has imaginary part \(j\pi/2\) at \(X=0\). At the finite places we use the corresponding product of the one-variable Fourier operators, with the Weil factors for the rational splitting. Restriction to a coordinate subspace then uses exactly the lifts for that smaller genus. On the Levi, the finite Weil factors and the real factor cancel for rational changes of basis by the product formula. The real Gaussian and the real quadratic space of signature \((n,2)\) have the same inducing character since their determinants agree modulo squares.
 
 The global standard intertwiner in genus \(r\) satisfies
 \begin{equation}\label{scatter}
  M_r(s)\Phi_r(s)=m_r(s)\Phi_r(-s)
 \end{equation}
-with the same scalar for all cosets. To see this, evaluation at the identity after intertwining is a functional on \(\C[D^r]\) invariant under the integral translations at all finite places. The primary groups of \(D\) have prime order when nontrivial, hence are anisotropic. The diagonal translations alone show that the functional is supported at the zero coset. Equivariance on the compact group now gives \eqref{scatter}, since the weight \(k\) line at infinity has multiplicity one. By \cite[Proposition 6.1 and Lemma 6.3]{GQT} the series is regular at zero and the intertwiner acts by \(-1\) on the incoherent submodule there. Our section at zero belongs to that submodule since changing the real signature from \((n,2)\) to \((n+2,0)\) changes the Hasse invariant. Thus \(m_r(0)=-1\) and the series vanishes by the functional equation, in agreement with \cite[(5.2.99)]{GS}. The functional equation gives \(m_r(s)m_r(-s)=1\). The holomorphic germ
+with the same scalar for all cosets. To see this, evaluation at the identity after intertwining is a functional on \(\C[D^r]\) invariant under the integral translations at all finite places. The primary forms \(D_p\) are anisotropic. In fact an isotropic class would generate an even overlattice, and conversely every even overlattice gives such a subgroup. The diagonal translations alone show that the functional is supported at the zero coset. Equivariance on the compact group now gives \eqref{scatter}, since the weight \(k\) line at infinity has multiplicity one. By \cite[Proposition 6.1 and Lemma 6.3]{GQT} the series is regular at zero and the intertwiner acts by \(-1\) on the incoherent submodule there. Our section at zero belongs to that submodule since changing the real signature from \((n,2)\) to \((n+2,0)\) changes the Hasse invariant. Thus \(m_r(0)=-1\) and the series vanishes by the functional equation, in agreement with \cite[(5.2.99)]{GS}. The functional equation gives \(m_r(s)m_r(-s)=1\). The holomorphic germ
 \[
  \beta(s)=(-m_r(s))^{-1/2},\qquad \beta(0)=1,
  \qquad \beta(s)m_r(s)=-\beta(-s)
@@ -543,16 +612,22 @@ Here \(L_p(l)=L_p\perp\mathbb H_p^l\) adds integral hyperbolic planes to the lat
 \begin{proof}
 For a nonsingular character the integral stabilizes on large balls. Indeed on a shell \(\|X\|_p=p^b\) average by \(X\mapsto A^\ttt X A\), \(A=1+p^a Z\), with \(Z\) ranging over integral matrices and \(a=\lceil b/2\rceil+c_0\). For large \(b\) the section is unchanged by this substitution by compact invariance and the inducing law. For fixed sufficiently large \(c_0\) the quadratic term in \(Z\) in the character is integral, whereas the linear term is nontrivial since \(S\) is invertible. This argument includes \(p=2\). Thus the integral is a Laurent polynomial in \(p^{-s}\). At \(s=l\) the added hyperbolic factors have compact-invariant characteristic functions and do not change the Fourier scalar. Fourier inversion on the independent entries gives \eqref{padicdensity}, as the moment map is a submersion above \(S\).
 
-For completeness, at almost all \(p\) the ratio of the finite orthogonal group orders for the ambient form and the complementary form gives
+For the unramified factors put \(a=n+2\), \(b=a-j\) and
+\[
+ H_p(U,s)=
+ \begin{cases}
+ 1-\chi_U(p)p^{-\dim(U)/2-s},&\dim U\ \text{even},\\
+ 1,&\dim U\ \text{odd}.
+ \end{cases}
+\]
+Here \(\chi_U\) is the quadratic character of the signed determinant, and \(V-S\) denotes the formal orthogonal complement of dimension \(b\). At almost all \(p\),
 \begin{equation}\label{unram}
  W^j_{S,p}(s)=
- (1-\chi_V(p)p^{-k-s})\prod_{i=1}^{\lfloor j/2\rfloor}(1-p^{-2k-2s+2i})
- \begin{cases}
- (1-\chi_{V-S}(p)p^{-k-s+j/2})^{-1},&j\text{ even},\\
- 1,&j\text{ odd}.
- \end{cases}
+ \frac{H_p(V,s)}{H_p(V-S,s)}
+ \prod_{\lfloor(b-1)/2\rfloor<i\le\lfloor(a-1)/2\rfloor}
+             (1-p^{-2i-2s}).
 \end{equation}
-Here the quadratic character for an even-dimensional form is that of its signed determinant, and \(V-S\) denotes the formal orthogonal complement. In fact for \(s=l\) all solutions modulo \(p\) are smooth. Their number is the quotient of the orders since the full orthogonal group acts transitively. Dividing by \(p^{j(n+2+2l)-j(j+1)/2}\) gives the displayed factors from the orders in even and odd dimension. Equality at all \(l\) proves the formula. The only potential numerator pole at zero for \(j>0\) comes from \(j=n\) even. In that case the complementary binary form is negative definite at infinity, so its character is nontrivial. The denominators are regular and nonzero for \(n>0\). For \(n=0\) the denominator at \(j=1\) is the \(L\)-function of an imaginary quadratic character at \(1\).
+Indeed at \(s=l\) all solutions modulo \(p\) are smooth. The quotient of the orders of the orthogonal groups of dimensions \(a+2l,b+2l\) counts the solutions by transitivity. Division by \(p^{j(a+2l)-j(j+1)/2}\) gives \eqref{unram} at \(s=l\), with the signed determinants unchanged on adding hyperbolic planes. This proves the formula by Laurent polynomial continuation. The only possible pole from the complementary character at zero is for \(b=2\). Then the signed determinant is negative at infinity, so the character is nontrivial. The Euler products in the denominator are regular and nonzero there, including the imaginary quadratic \(L\)-function at \(1\) for \(a=2\).
 \end{proof}
 
 Write \(C_T(v,s)=q^{-T} E_T(\tau,s,\lambda_f(\varphi_{\boldsymbol\mu})\otimes\Phi_k)\) for the classical Fourier coefficient in \eqref{eqmain} with the factor \(q^T\) removed. A prime denotes \(s\)-differentiation at zero.
@@ -575,21 +650,21 @@ For a matrix with a negative direction, \(\langle\go_{T,v}(\varphi_{\boldsymbol\
 
 
 \begin{proof}
-First we justify the coherent Siegel--Weil calculation for the kernel \eqref{nu}. With the Gaussian factor included and the top form divided by \(\Omega^n\), this is the Schwartz function in \cite[(3.4.2), (5.3.6)]{GS}, up to the choice of sign of the Chern form, whose \(n\)-th power here is unchanged. The mixed integral calculation in \cref{current} gives rapid decrease in the orthogonal variable for this kernel. This is sufficient for the usual value of the theta integral in the boundary case of Siegel--Weil.
+First we justify the coherent Siegel--Weil calculation for the kernel \eqref{nu}. With the Gaussian factor included and the top form divided by the positive volume form \((-\Omega)^n\), this is the Schwartz function in \cite[(3.4.2), (5.3.6)]{GS}. In that notation \(\Omega_E=-\Omega\). In particular each summand at the origin divided by \(\Omega_E^n\) has value \((-1)^n\), as in (3.4.4) there. The mixed integral calculation in \cref{current} gives rapid decrease in the orthogonal variable for this kernel. This is sufficient for the usual value of the theta integral in the boundary case of Siegel--Weil.
 
-More precisely, in the isotropic case use \cite[\S3.5 and Theorem 7.3(ii)]{GQT}, with symplectic genus \(r\) and orthogonal dimension \(r+1\). In the defining regularized integral move the regularizing operator on the orthogonal group to the auxiliary Eisenstein series. Its eigenvalue cancels the polynomial in the denominator before taking the residue. For instance one may take the matching spherical Hecke operators of \cite[\S3.2]{GQT} at a split unramified place. On the full orthogonal group the spherical double cosets there are invariant under inversion, by interchanging the vectors in the hyperbolic pairs. The adjoint therefore has the same eigenvalue. The move is justified by rapid decrease, initially off the poles, and the rank condition in that regularization holds since the Witt index is at most two and the genus is at least three. The constant residue of the auxiliary series cancels its normalizing factor. Thus the coherent value is twice the ordinary integral with probability measure. The same argument works after taking a Fourier coefficient if that coefficient with derivatives is rapidly decreasing. In the anisotropic case this is the convergent formula \cite[Theorem 5.1.3]{GS}. The orthogonal and special orthogonal probability averages agree here. At each finite place the stabilizer of the cosets contains a reflection of determinant \(-1\) in a lattice vector \(u\) of unit norm, since \(B(x,u)u/Q(u)\in L_p\) for \(x\in L_p^\vee\). Such a vector exists since the unimodular part represents a unit, also for an even self-dual lattice at \(2\). At infinity the scalar Schwartz function is invariant under the compact orthogonal stabilizer of the unoriented plane. These symmetries identify the determinant components in the integral. Passage from \(G\) to \(\SO(V)\) preserves the probability average.
+More precisely, in the isotropic case use \cite[\S3.5 and Theorem 7.3(ii)]{GQT}, with symplectic genus \(r\) and orthogonal dimension \(r+1\). In the defining regularized integral move the regularizing operator on the orthogonal group to the auxiliary Eisenstein series. Its eigenvalue cancels the polynomial in the denominator before taking the residue. For instance one may take the matching spherical Hecke operators of \cite[\S3.2]{GQT} at a split unramified place. On the full orthogonal group the spherical double cosets there are invariant under inversion, by interchanging the vectors in the hyperbolic pairs. The adjoint therefore has the same eigenvalue. The move is justified by rapid decrease, initially off the poles, and the rank condition in that regularization holds since the Witt index is at most \(\min(n,2)\le r\). The constant residue of the auxiliary series cancels its normalizing factor. Thus the coherent value is twice the ordinary integral with probability measure. The same argument works after taking a Fourier coefficient if that coefficient with derivatives is rapidly decreasing. In the anisotropic case this is the convergent formula \cite[Theorem 5.1.3]{GS}. The orthogonal and special orthogonal probability averages agree here. For \(n>0\), at each finite place the stabilizer of the cosets contains the reflection of determinant \(-1\) in a vector \(u\in L_p\) of unit norm, since \(B(x,u)u/Q(u)\in L_p\) for \(x\in L_p^\vee\). If \(Q(L_p)\subset p\Z_p\), the reduction of \(Q/p\) in at least three variables would have a nontrivial zero over \(\F_p\), also for \(p=2\). A primitive lift \(z\) would have \(Q(z)\in p^2\Z_p\) and \(B(z,L_p)\subset p\Z_p\), so that \(z/p\) would contradict maximality. At infinity the scalar Schwartz function is invariant under the compact orthogonal stabilizer of the unoriented plane. These symmetries identify the determinant components in the integral. Passage from \(G\) to \(\SO(V)\) preserves the probability average.
 
 For \(n>0\), the archimedean lowering identity \cite[(5.3.10)--(5.3.15)]{GS} now gives
 \begin{equation}\label{radialder}
  \int_X N_t(T,v,\boldsymbol\mu)=\vX t\frac{d}{dt}C'_T(tv,0).
 \end{equation}
-Indeed the normalized coherent coefficient for the transgression Schwartz function in \cite[(5.3.13)]{GS} is \(2(-1)^{r-1}t\,\partial_t C_T'(tv,0)\) by the real section identity (5.3.15) there. Its probability theta average is half that coefficient, and \((-1)^{r-1}=1\). This uses the real section calculation before any integration of Green currents.
+Indeed the normalized coherent coefficient for the transgression Schwartz function in \cite[(5.3.13)]{GS} is \(2(-1)^{r-1}t\,\partial_t C_T'(tv,0)\) by the real section identity (5.3.15) there. Its probability theta average is half that coefficient, and the integral of the positive volume form is \((-1)^n\vX\). The signs cancel since \(r-1=n\). This uses the real section calculation before any integration of Green currents.
 
 For \(n=0\) the same identity follows directly in weight one. Write \(E_j\) for the classical series of weight \(j=1,-1\) with the given finite section. The identity terms have \(v\)-dependence \(v^{s/2}\) and \(v^{1+s/2}\), so
 \[
  -2iv^2\partial_{\bar\tau}E_1(\tau,s)=(s/2)E_{-1}(\tau,s).
 \]
-The negative definite binary Gaussian gives the section of \(E_{-1}\) at zero. By \cite[Theorem 7.1]{GQT}, its value is twice the probability average of the corresponding theta series multiplied by \(v\) in classical coordinates. In this average the two orientations give the same integrand. At the coefficient of \(q^T\) the Gaussian remaining after removal of \(q^T\) is exactly \(\exp(-v\radz(x,z))\). Differentiating in \(s\) and dividing by \(v\) therefore gives \eqref{radialder} at \(v\) replaced by \(tv\).
+The negative definite binary Gaussian gives the section of \(E_{-1}\) at zero. By \cite[Theorem 7.1]{GQT}, its value is twice the probability average of the corresponding theta series multiplied by \(v\) in classical coordinates. In this average the two orientations give the same integrand. The orthogonal and special orthogonal averages are equal here without a unit assumption on \(L_p\). Indeed for each nonzero rational norm represented in the binary space there is one rational special orthogonal orbit, with trivial stabilizer. On unfolding, any adelic determinant component gives the same orbital integral, since a reflection fixing the vector supplies the change of component at each place. The zero vector contributes the same constant. At the coefficient of \(q^T\) the Gaussian remaining after removal of \(q^T\) is exactly \(\exp(-v\radz(x,z))\). Differentiating in \(s\) and dividing by \(v\) therefore gives \eqref{radialder} at \(v\) replaced by \(tv\).
 
 We spell out the radial asymptotic, including the dependence on the finite section. For nonsingular \(S>0\) in size \(j\), the real Whittaker integral after removal of the classical exponential is
 \begin{equation}\label{winfty}
@@ -664,13 +739,7 @@ for the dual tautological line with metric \eqref{metric}.
 
 The numbers \eqref{defD} are invariant under simultaneous integral changes of basis and vanish for incompatible moment congruences. For the analytic part this follows by the compact action in the Whittaker integral, in particular by translating \(X\) in \eqref{Wfin}. For the finite cycle, in residue characteristic \(p\) the congruences away from \(p\) follow from the Tate labels. At \(p\) add to each vector the corresponding dual vector of the auxiliary orthogonal summand as in \cite[(6.4.9)--(6.4.11)]{HMP}. The sums have integral norms, and the auxiliary labels have the negative discriminant form. Applying this also to sums of pairs gives all the prescribed congruences, including at \(2\). In particular no nonholomorphic terms remain in this comparison.
 
-For \(n=0\) the two identities follow from \cite[Theorem 4.5.1 and Corollary 5.3.2]{AGHMP}. Indeed their series in \cite[\S3.3]{AGHMP} has the factor \((\Im\gamma\tau)^{s/2}\) and the weight-one factor of our section. Its positive holomorphic derivative coefficients are \(a'_1\) and its holomorphic constant is \(2\beta'(0)\) in the zero label, by \eqref{expansion}. The cotautological metric is exactly \cite[(5.8)]{AGHMP}. In their \S5.1 the finite weight \(\log\mathrm N\mathfrak p\) includes the residue degree over \(\Z\), and the archimedean sum uses one embedding of the imaginary quadratic field \(E\). For the metrized line this equals half the sum over both conjugate embeddings. By \cite[\S4.3]{AGHMP} each has mass \(h_E/w_E\), where \(h_E\) is the class number and \(w_E\) the number of roots of unity. Thus \(\vX=2h_E/w_E\) and their formulas give
-\[
- \cH_1(T,\boldsymbol\mu)=-\frac{h_E}{w_E}a'_1(T,\boldsymbol\mu;0),
- \qquad \cH_0=-\frac{h_E}{w_E}\,2\beta'(0).
-\]
-Together with \eqref{compareall} these give the entire identity also in dimension zero. We assume \(n\ge2\) from now on.
-
+We will prove the vanishing of \eqref{defD} simultaneously in all dimensions, including \(n=0\).
 
 \section{Elliptic relations with a fixed block}\label{tests}
 
@@ -1044,18 +1113,20 @@ With \(H\) evaluated on the closures of the indicated pushforwards, one has
 For the restriction of any special divisor of positive norm to \(C^\nu\), each moment summand contributes the divisor line of the proper cuts tensored with \(\cL^{e_C}\) for the containing branches. This description of the line also applies to summands of perpendicular norm zero.
 \end{lemma}
 \begin{proof}
-Let \(U_{h+1}([m,\delta])\) denote the derived fundamental class of the augmentation. By \cite[(5.2), Proposition A.4.4]{HM} it is the product of \(U_h(S,\boldsymbol\eta)\) with \([\mathcal O_{\cZ(t,\mu)}]\), restricted to the indicated open and closed summand. This operation carries \(F^{h+1}\) into \(F^{h+2}\). We may therefore substitute \eqref{support} and replace \([\mathcal O_C]\) by the finite pushforward of \([\mathcal O_{C^\nu}]\), since the difference is supported in smaller dimension. The derived product commutes with that pushforward by the projection formula for a locally free resolution of the divisor on ambient charts, equivalently by \cite[(A.15)--(A.18)]{HM}.
+For \(n>0\) work first over \(P\) in \eqref{repup}. By \cite[(5.2), Proposition A.4.4]{HM} the class of the augmentation is the product of \(U_h(P)\) with the structure sheaf of the pulled back divisor, restricted to the indicated open and closed summand. The operation carries \(F^{h+1}\) into \(F^{h+2}\). We may therefore substitute \eqref{repup} and replace \([\mathcal O_B]\) by the finite pushforward of \([\mathcal O_{B^\nu}]\), since the difference is supported in smaller dimension. The derived product commutes with that pushforward by the projection formula for a locally free resolution of the divisor on ambient charts, equivalently by \cite[(A.15)--(A.18)]{HM}.
 
-We describe the product on \(C^\nu\). By \cite[Propositions 6.5.1--6.5.3]{HMP}, \'etale locally the finite unramified divisor splits into principal immersions. The first order obstruction is a section of \(\omega^{-1}\) times the conormal line, generating the conormal in a local frame. Consequently the conormal line of each branch is canonically \(\omega\). On a connected normal local chart of \(C^\nu\) each pulled back equation is either zero identically or a non-zero-divisor. This distinguishes an open and closed part of the finite pullback which is \'etale over \(C^\nu\). The description descends since refinements permute the local branches.
+We describe the product on a normalization, writing \(C^\nu\) for the moment also for \(B^\nu\). By \cite[Propositions 6.5.1--6.5.3]{HMP}, \'etale locally the finite unramified divisor splits into principal immersions. The first order obstruction is a section of \(\omega^{-1}\) times the conormal line, generating the conormal in a local frame. Consequently the conormal line of each branch is canonically \(\omega\). On a connected normal local chart of \(C^\nu\) each pulled back equation is either zero identically or a non-zero-divisor. This distinguishes an open and closed part of the finite pullback which is \'etale over \(C^\nu\). The description descends since refinements permute the local branches.
 
 A nonzero equation gives the structure sheaf of its cut, with the codimension-one lengths. On the \'etale part the Koszul differential is zero, so the two Tor sheaves are \(\mathcal O\) and \(\omega\) there. Their difference in the first graded piece is \(c_1(\cL)\) capped with that part. For this assertion on a possibly singular normalization one can use the exact sequences comparing a line and the structure sheaf with their common intersection in the sheaf of rational functions. At a height-one point the difference of the two lengths is the order of the rational trivialization of the dual line. A power trivial at the generic stabilizer suffices, by additivity in the graded piece. Pushing forward over the finite \'etale part gives \(e_C(m,\delta)c_1(\cL)\cap[C^\nu]\) on the normalization. Likewise, the restriction of the ambient divisor line on the whole branches is the norm of their normal lines, which is \(\cL^{e_C}\). On the other branches the restricted line is the divisor line of the proper cuts. The latter two statements require only \(t>0\). The descriptions commute with \'etale base change.
 
-All these contributions can be taken on the augmented support, before forgetting the new vector. For a whole branch the map to \(\cX\) factors through that support, so a divisor representing \(c_1(\cL)\) on it gives a cycle in the supported group. Thus \cite[Theorem A.2.7]{HM} and \cref{heightind} in size \(h+1\) allow us to compute \(\cH_{h+1}\) from these representatives. The proper cuts have absolute dimension \(d-1\) and are paired with \(\hc(\overline{\cL})^{d-1}\). A whole branch occurs only over a vertical \(C\). On its closure we may take the first Chern divisor of the extended line. The difference from closing its interior divisor has degree zero against \(c_1(\cL)^{d-1}\) by \cref{boundary} for the augmented support. Intersecting all \(d\) copies on that vertical component and multiplying by \(\log p\) gives precisely \(e_C(m,\delta)H(C)\). This proves \eqref{cutid}, including \(d=1\).
+All these contributions can be taken on the augmented support, before forgetting the new vector. For a whole branch the map to \(\cX\) factors through that support, so a divisor representing \(c_1(\cL)\) on it gives a cycle in the supported group. Before applying the height we push the cycles from \eqref{repup} to \eqref{support}. If \(B\) maps to \(C\), the map of normalizations \(B^\nu\to C^\nu\) is proper dominant. Whole branches are pulled back from whole branches since this can be checked at the generic point on each \'etale chart. The other branches are cut by the pullbacks of the equations of their divisors. For a generically finite map the divisor projection formula therefore gives the cuts downstairs multiplied by the generic degree, as it does for the first Chern classes from whole branches. If \(\dim C<d\), a proper cut maps into a proper closed subset of \(C\) and has zero pushforward in dimension \(d-1\). The first Chern classes in that case push to zero by the projection formula as well. These assertions hold on the augmented support by applying them to the individual branches, with the degrees of the finite maps included. Division by \(e_a\) now gives precisely the use of \(n_C\) in \eqref{cutid}. For the CM curve with empty fixed block the same statement follows directly by taking the divisor on the curve.
+
+Thus \cite[Theorem A.2.7]{HM} on the regular source and \cref{heightind} in size \(h+1\) allow us to compute \(\cH_{h+1}\) from these representatives. The proper cuts have absolute dimension \(d-1\) and are paired with \(\hc(\overline{\cL})^{d-1}\). A whole branch occurs only over a vertical \(C\). On its closure we may take the first Chern divisor of the extended line. The difference from closing its interior divisor has degree zero against \(c_1(\cL)^{d-1}\) by \cref{boundary} for the augmented support. Intersecting all \(d\) copies on that vertical component and multiplying by \(\log p\) gives precisely \(e_C(m,\delta)H(C)\). This proves \eqref{cutid}, including \(d=1\).
 \end{proof}
 
 \subsection{Restriction of the Borcherds product}
 
-We explain the use of theta contraction at auxiliary level. Take two distinct odd primes \(p\) away from \(|D|\) and the numerators and denominators needed for \(2S\) and its inverse. At each of them \(M_p=\Z_p^h\) is self-dual and embeds as an orthogonal summand in \(L_p\). Indeed, over the odd residue field one chooses the determinant of the complement to give that of \(L_p\) in the orthogonal sum, then lifts the resulting isometry. No point of the complex cycle is needed. For \(N=p^a\) put
+We first work in positive ambient dimension. For the CM curve this calculation will be applied in the space \(V^*\) of \cref{CMmodel}. Take two distinct odd primes \(p\) away from \(|D|\) and the numerators and denominators needed for \(2S\) and its inverse. At each of them \(M_p=\Z_p^h\) is self-dual and embeds as an orthogonal summand in \(L_p\). Indeed, over the odd residue field one chooses the determinant of the complement to give that of \(L_p\) in the orthogonal sum, then lifts the resulting isometry. No point of the complex cycle is needed. For \(N=p^a\) put
 \[
  P_M=N^{-1}M_p/NM_p,\qquad D_{NM}=D_M\oplus P_M,\qquad
  \vartheta_{\alpha,\xi}(w)=
@@ -1068,7 +1139,7 @@ By the theta contraction lemma \cite[Lemma 4.2]{Gu} one can take \(a\) such that
  \qquad
  F\in M^!_{2-k}(\rho_D^\vee\otimes\rho_{P_M}^\vee).
 \end{equation}
-The first sum is the full fibre in \(J^\perp\). The hypotheses used by that lemma are the finite-module identities \eqref{Delta} and the local splitting just verified. In particular the row-rank argument uses evaluations of the independent theta functions of \(M\) at \(p\)-power torsion and surjectivity on the affine modular curve. The bounded-denominator assertion uses a primitive embedding of \(NL\) into a self-dual lattice and the isotropic lift from the complementary summand at \(p\). Neither part uses a dimension bound on a special cycle. The lemma gives a spanning set with simultaneous rational lifts of bounded denominators for the two primes. Since the conditions \(c_f(0,\delta)=0\) for \(\delta\ne0\) are rational, the same spanning assertion holds in their kernel. We impose \eqref{orth} only on the final linear combination.
+The first sum is the full fibre in \(J^\perp\). The hypotheses used by that lemma are the finite-module identities \eqref{Delta} and the local splitting just verified. In particular the row-rank argument uses evaluations of the independent theta functions of \(M\) at \(p\)-power torsion and surjectivity on the affine modular curve. The bounded-denominator assertion uses a primitive embedding of \(NL\) into a self-dual lattice and the isotropic lift from the complementary summand at \(p\). Neither part uses a dimension bound on a special cycle. To check the parity in this application, let \(m_0\) be the rank of the positive complement of \(NL\) in the self-dual enlargement. The Taylor generators in the proof of that lemma have weights \(m_0/2+j\), \(j\ge0\), and bounded rational denominators. Since \(m_0+n+2\) is even, the remaining scalar weights \(2-k-m_0/2-j\) are integral, also for odd \(n\). Thus the finite-cover surjectivity and averaging in that proof give the same rational lifts. The lemma gives a spanning set with simultaneous rational lifts of bounded denominators for the two primes. Since the conditions \(c_f(0,\delta)=0\) for \(\delta\ne0\) are rational, the same spanning assertion holds in their kernel. We impose \eqref{orth} only on the final linear combination.
 
 Over \(\Z[1/p]\) we take at \(p\) the kernel of the action on \(C(L_p)/p^eC(L_p)\) for \(e\ge(n+2)a\). This fixes the Clifford frame to precision at least \(N^2\). It lies in \(C^0(NL_p)^\times\), since \(p^e C(L_p)\subset C(NL_p)\) by the integral monomial basis, and the same congruence holds for inverses. The finite \'etale cover at this level is obtained by selecting the components of the frame cover prescribed on the generic fibre. They extend as open and closed components by normality. The normalized models at this common level for \(L\) and \(NL\) agree away from \(p\). Indeed the lattices agree over each \(\Z_q\), \(q\ne p\), in the construction of \cite[\S\S6.3--6.4]{HMP}. The Clifford lattice inclusion has \(p\)-power index and induces a prime-to-\(q\) isogeny of the Kuga--Satake varieties. Its kernel extends in the finite \'etale \(p\)-power torsion. Thus the rational special endomorphisms, their \(q\)-integrality conditions and the filtered tautological lines agree. At \(p\) we use the separate Tate labels in the chosen frame.
 
@@ -1125,7 +1196,7 @@ On a vertical \(C\) of residue characteristic different from \(p\), containing b
 \end{equation}
 Here the notation denotes divisor classes and \(c_1\) denotes the class of the line. This equality follows by restricting the line of \eqref{bor} even if the section itself vanishes identically. It descends from the level by the norm. Using the other auxiliary prime when needed gives \eqref{vertpsi} on every vertical component.
 
-For a horizontal \(C\) the two sections produced at the two primes have identical norm on the complex locus by \eqref{normpsi}. After taking a common power their ratio has absolute value one on each connected complex component, hence is constant there. The ratio on the generic fibre thus belongs to its field of constants \(F_C\). Write it as \(a\). All embeddings of \(a\) have modulus one, so \(|\Nm_{F_C/\Q}a|=1\). Although the ratio need not be a unit at every place of \(F_C\), its divisor over any one rational prime has height zero after multiplication by \(c_1(\cL)^{d_Y}\). Indeed on \(\widetilde C\) from the proof of \cref{heightprop}, which maps to \(\Spec\mathcal O_{F_C}\) by normality,, the projection formula gives the degree of \(\cL^{d_Y}\) on the generic fibre times
+For a horizontal \(C\) the two sections produced at the two primes have identical norm on the complex locus by \eqref{normpsi}. After taking a common power their ratio has absolute value one on each connected complex component, hence is constant there. The ratio on the generic fibre thus belongs to its field of constants \(F_C\). Write it as \(a\). All embeddings of \(a\) have modulus one, so \(|\Nm_{F_C/\Q}a|=1\). Although the ratio need not be a unit at every place of \(F_C\), its divisor over any one rational prime has height zero after multiplication by \(c_1(\cL)^{d_Y}\). Indeed on \(\widetilde C\) from the proof of \cref{heightprop}, which maps to \(\Spec\mathcal O_{F_C}\) by normality, the projection formula gives the degree of \(\cL^{d_Y}\) on the generic fibre times
 \[
  \sum_{\mathfrak p\mid p}\ord_{\mathfrak p}(a)\log\#(\mathcal O_{F_C}/\mathfrak p)=0.
 \]
@@ -1141,7 +1212,10 @@ In particular applying \eqref{heightchange} in this step computes the specified 
  \sum_{\delta,m>0}c_f(-m,\delta)
    \big(H(P_C(m,\delta))+e_C(m,\delta)H(C)\big)+c_0H(C)=0 .
 \]
-In the sum with coefficients \(n_C\) of \eqref{support} the horizontal integrals count the complex cycle \(Y\) with its stack multiplicities. Formula \eqref{cutid} now gives \eqref{geomrel}.
+In the sum with coefficients \(n_C\) of \eqref{support} the horizontal integrals count the complex cycle \(Y\) with its stack multiplicities. Formula \eqref{cutid} now gives \eqref{geomrel} in positive dimension.
+
+For \(n=0\) we prove \eqref{geomrel} using the curve of \cref{CMmodel} inside the dimension-eight model. More precisely, the restriction argument just given proves the horizontal formula on each normalized horizontal component before taking the sum with \(n_C\). Apply that formula to the selected components of \(\cZ^*(S_*,0)\), with \(h^*=8\) and \(d_Y^*=0\). Here \(M=B_*\), \(D_M=0\), \(J=0\), \(\Delta=D\) and the test weight is one. The two auxiliary primes and \eqref{lift} are used in dimension eight. Each augmentation may be taken with \(b=0\). Its proper cut is exactly the CM divisor by definition, and there are no containing branches of positive perpendicular norm. The perpendicular theta series on these components is \eqref{thetaY} for \(V\) and the empty block, by the level identification in \cref{CMmodel}. Thus their sum, with the given CM stack degrees, is \eqref{geomrel} in dimension zero. No vertical component of the ambient eightfold intersection is included in this restriction to the CM curve.
+
 \end{proof}
 
 Substitution of \eqref{analrel} in \eqref{geomrel} proves \eqref{relation}. When \(h=n\), the coefficient of the augmented derivative is \(\vX/2\) and the coefficient of the fixed derivative is \(\vX\). For \(h<n\) both coefficients are \(\vX\). This is exactly the distinction between the two lines of \eqref{defD}.
@@ -1159,20 +1233,20 @@ Let \(\Sigma_{\rm bad}=\{p:p\mid 2|D|\}\). For \(T>0\) of size \(r\) let \(\Diff
 If \(\Diff(T)\cap\Sigma_{\rm bad}=\varnothing\), then \(\mathcal R_r(T,\boldsymbol\mu)=0\) for every label.
 \end{lemma}
 \begin{proof}
-It remains to treat \(\Diff(T)=\{p\}\) with \(p\notin\Sigma_{\rm bad}\). We give the normalization of the semi-global identity \cite[Theorem 12.9.1]{LZ} from its uniformization and local density formulas. This permits us to use \(x\circ x=Q(x)\,\id\) for a special endomorphism and the trace pairing of \eqref{Wfin} throughout.
+It remains to treat \(\Diff(T)=\{p\}\) with \(p\notin\Sigma_{\rm bad}\). Suppose first \(n>0\). We give the normalization of the semi-global identity \cite[Theorem 12.9.1]{LZ} from its uniformization and local density formulas. This permits us to use \(x\circ x=Q(x)\,\id\) for a special endomorphism and the trace pairing of \eqref{Wfin} throughout.
 
 In this proof write \(\widetilde W_{T,q}\) for the Whittaker integrals in genus \(r\) with the self-dual measure of \cite[(2.1)]{BY}. In independent coordinates the trace pairing has diagonal weights \(1\) on the \(r\) diagonal entries and \(2\) on the \(r(r-1)/2\) others. Thus the self-dual measure in \cite[(2.1)]{BY} multiplies \eqref{Wfin} by \(|2|_q^{r(r-1)/4}\). Their Weyl element is our \(w_r^{-1}\). Write \(\widetilde W_{T,f}\) for the finite product. Put
 \[
  \widetilde c_r=2^{r(r-1)/4} c_r(T,0),\qquad
  a'_r(T,\boldsymbol\mu;0)=\widetilde c_r\,\widetilde W'_{T,f}(0).
 \]
-Indeed \(W^r_{T,p}(0)=0\), and \(c_r(T,0)\) is independent of \(T>0\) since \(\sigma_r=0\). Write \(K^{\rm o}\) for the image of \(K\) in \(\SO(V)(\A_f)\) and \(v^{\rm o}\) for the volume at this orthogonal level with the same form \(\Omega^n\). In the notation of \cite[Propositions 2.2 and 3.1, (7.6)]{BY}, we have
+Indeed \(W^r_{T,p}(0)=0\), and \(c_r(T,0)\) is independent of \(T>0\) since \(\sigma_r=0\). Write \(K^{\rm o}\) for the image of \(K\) in \(\SO(V)(\A_f)\) and \(v^{\rm o}\) for the volume at this orthogonal level with the same form \(\Omega^n\). In \cite[(3.2)]{BY} the form is the same \(\Omega\), since the two metrics differ by a constant. Thus the volume in their real orbital integral is signed also in odd dimension. In the notation of \cite[Propositions 2.2 and 3.1, Remark 4.4, (7.6)]{BY}, we have
 \begin{equation}\label{Bocomp}
  B_{r,\infty}\widetilde c_r=-2,\qquad
  \frac{B_{r,\infty} C(L)}{\vol(K^{\rm o},d_Lh)}
        =\frac{v^{\rm o}}2=\vX .
 \end{equation}
-The first identity is (7.6) there at the identity after removing the exponential. For the second, choose a rational tuple of length \(r\) with nonsingular moment in \(V\), and clear denominators so it belongs to \(L^r\). Use the coherent theta series with finite test \(\one_{\widehat L^r}\) and the positive majorant Gaussian at infinity. The coefficient for this tuple's moment is rapidly decreasing in the orthogonal variable. Indeed no tuple with that moment can be perpendicular to an isotropic line, since its span would then be a degenerate hyperplane. The first dual coordinate is therefore nonzero and the cusp estimate of \cref{current} applies. By the coherent calculation in \cref{radform} the integrated coefficient is \(v^{\rm o}/2\) times the coherent Whittaker product. On unfolding, the rational orbit is unique with trivial stabilizer in \(\SO(V)\). The two cited orbital integral formulas give the middle quotient of \eqref{Bocomp} times that same product. The integral is nonzero by positivity of the Gaussian. Finally the map from the spinor quotient to the orthogonal one is bijective on points and surjective on stabilizers with kernel \(\{\pm1\}\). This follows by lifting through the central \(\mathbf G_m\), using \(\A_f^\times=\Q^\times\widehat\Z^\times\) and \(K\cap\A_f^\times=\widehat\Z^\times\). Thus \(v^{\rm o}=2\vX\).
+The first identity follows from (7.6) there after removing the exponential. For the second, choose a rational tuple of length \(r\) with nonsingular moment in \(V\), and clear denominators so it belongs to \(L^r\). Use the coherent theta series with finite test \(\one_{\widehat L^r}\) and the positive majorant Gaussian at infinity. The coefficient for this tuple's moment is rapidly decreasing in the orthogonal variable. Indeed no tuple with that moment can be perpendicular to an isotropic line, since its span would then be a degenerate hyperplane. The first dual coordinate is therefore nonzero and the cusp estimate of \cref{current} applies. By the coherent calculation in \cref{radform} the integrated coefficient is \(v^{\rm o}/2\) times the coherent Whittaker product. On unfolding, the rational orbit is unique with trivial stabilizer in \(\SO(V)\). The two cited orbital integral formulas give the middle quotient of \eqref{Bocomp} times that same product. The integral is nonzero by positivity of the Gaussian. Finally the map from the spinor quotient to the orthogonal one is bijective on points and surjective on stabilizers with kernel \(\{\pm1\}\). This follows by lifting through the central \(\mathbf G_m\), using \(\A_f^\times=\Q^\times\widehat\Z^\times\) and \(K\cap\A_f^\times=\widehat\Z^\times\). Thus \(v^{\rm o}=2\vX\).
 
 Let \(V'\) be the positive definite rational space obtained by adjoining to \(U_T=(\Q^r,Q_T)\) the line that gives the determinant of \(V\). Locally away from \(p,\infty\) it is isometric to \(V\), by the definition of \(\Diff(T)\), and at \(p\) has the other Hasse invariant. Fix the tuple \(\boldsymbol x\) given by the standard basis of \(U_T\) in \(V'\). Its \(\Z_p\)-span is denoted by \(J_T\). We may suppose \(T\) integral at \(p\), since otherwise the cycle is empty and the local Whittaker integral is identically zero by translation.
 
@@ -1182,7 +1256,7 @@ We first compute the intersection on one connected component of the GSpin Rapopo
     =\frac{\widetilde W'_{T,p}(0)}{\widetilde W_{T_u,p}(0)},\qquad
  \widetilde W_{T_u,p}(0)=\frac{\vol(K^{\rm o}_p,d_{L_p}h)}{C(L_p)}.
 \end{equation}
-For the first identity use \cite[Definitions 3.4.1--3.4.2]{LZ}. At \(s=l\ge0\), \cref{density} gives the ordinary density of representations of \(J_T\) by \(L_p(l)\). The scalar \(\gamma_p(V)\) is one. The congruences on the moment entries agree with those for the bilinear form \((x,y)=B(x,y)/2\) of \cite[\S4.3]{LZ}, since multiplying the mixed entries by \(2\) is a unit change at \(p\). The normalizing polynomial at \(p^{-l}\) is the density for \(T_u\). Indeed all unimodular forms of odd rank \(r\) have the same density here, by the orthogonal group orders in \eqref{unram}. Hence
+For the first identity use \cite[Definitions 3.4.1--3.4.2]{LZ}. At \(s=l\ge0\), \cref{density} gives the ordinary density of representations of \(J_T\) by \(L_p(l)\). The scalar \(\gamma_p(V)\) is one. The congruences on the moment entries agree with those for the bilinear form \((x,y)=B(x,y)/2\) of \cite[\S4.3]{LZ}, since multiplying the mixed entries by \(2\) is a unit change at \(p\). The normalizing polynomial at \(p^{-l}\) is the density for \(T_u\). Indeed the complementary rank is one before adding hyperbolic planes, so the denominator \(H_p(V-T_u,s)\) in \eqref{unram} is one for either parity of \(r\), and the density is independent of \(T_u\). Hence
 \[
  \widetilde W_{T,p}(s)=\widetilde W_{T_u,p}(s)
                  \operatorname{Den}^\varepsilon(p^{-s},J_T).
@@ -1203,7 +1277,36 @@ Writing \(\varphi^p\) for the test away from \(p\), this proves
  &=\frac{C(L)}{\vol(K^{\rm o},d_Lh)}\,\widetilde W'_{T,f}(0)
    =-\frac{\vX}2\,a_r'(T,\boldsymbol\mu;0).
 \end{align*}
-Here \(V'\) is identified with \(V\) at the places of integration. The second equality uses \cite[Proposition 2.2]{BY} there and the second identity of \eqref{localmass} at \(p\). The last follows from \eqref{Bocomp}.
+Here \(V'\) is identified with \(V\) at the places of integration. The second equality uses \cite[Proposition 2.2]{BY} there and the second identity of \eqref{localmass} at \(p\). The last follows from \eqref{Bocomp}. This completes the calculation for \(n>0\). We record that the calculation of the contribution at \(p\) works with any factorizable \(K\)-invariant finite test equal to \(\one_{L_p^r}\) at \(p\), in the sense of \cite[\S12.5]{LZ}. Only its value on the prime-to-\(p\) orbit is used in the orbital integral. For a condition coupling several coordinates one may separate it into product conditions after shrinking the prime-to-\(p\) level and then divide by the degree.
+
+For \(n=0\), let \(T=(m)\) with \(\Diff(m)=\{p\}\), \(p\nmid 2|D|\). We use the calculation for \(n^*=8\) with the notation of \cref{CMmodel}. The augmented matrix \(T^*=(m)\oplus S_*\) has the same difference set by Witt cancellation. In the last eight variables take a finite test \(\tau_*\) whose restriction to the moment fibre is the indicator of \(K^*\boldsymbol y_*\). At \(p\) and almost all primes \(q\) we take \(\one_{(L^*_q)^8}\). Indeed at every \(q\nmid2|D|\) an integral tuple of this moment splits off a unimodular summand, and its unimodular binary complement is isometric to \(L_q\) by rank and determinant. One can adjust the determinant of the isometry by a reflection in that complement and lift to \(K_q^*\) by the integral spinor sequence. At the remaining primes the specified orbit is compact open in the moment fibre. It has a compact open extension inside the integral tuples by local constancy on the fibre, which can be made \(K_q^*\)-invariant by taking its translates. Use
+\[
+ \varphi^*=\one_{\mu+\widehat L^*}\otimes\tau_*,
+ \qquad (L^*)^\vee/L^*=D .
+\]
+
+Over \(\Z_{(p)}\) the selected eight-vector cycle is finite \'etale after taking a neat prime-to-\(p\) level. Properness follows from \cref{boundary}. For the local assertion use \cite[Proposition 5.16 and Corollary 5.17]{MPspin} at the self-dual prime \(p>2\). The tangent space of the smooth ambient model is \(\operatorname{Hom}(\ell,\ell^\perp/\ell)\) at the Hodge line \(\ell\). The eight equations have differentials given by pairing with the eight special vectors in this quotient. Their Gram determinant is one, so they form a basis of the quotient. This gives the \'etale assertion by the relative Jacobian criterion, and the eight equations form a regular sequence. The prime-to-\(p\) orbit condition selects open and closed parts. Thus this cycle is already the normalization of its generic fibre, namely the CM curve at \(p\). The derived product with the ninth divisor restricted to the indicated mixed moments computes precisely its perpendicular cut on this curve. In particular the contribution at \(p\) for \(T^*,\varphi^*\) is \(\cH_1((m),\mu)\) after division by the level degree. The CM divisor has no other residue primes by its Tate realizations.
+
+Write \(a_j^*\) for \eqref{aj} on \(V^*\), indicating the finite test in place of the label. In size eight only its value at zero will be used, and in size nine the zero at \(p\) makes the derivative independent of the choice of normalizing scalar with value one at zero. We claim
+\begin{equation}\label{cmcomparison}
+ v_{X^*}a_8^*(S_*,\tau_*;0)=\vX,\qquad
+ (a_9^*)'(T^*,\varphi^*;0)=a_8^*(S_*,\tau_*;0)a'_1((m),\mu;0).
+\end{equation}
+For the first identity begin with the full integral test in \eqref{mass}. By the measure disintegration in the proof of \cref{thetaSW} for \(d_Y=0\), the fraction of the mass selected by \(\tau_*\) is exactly the product of the fractions of the local fibre measures it selects. By \eqref{padicdensity} these are the ratios of the local Whittaker values in size eight, proving the identity.
+
+For the second identity only the derivative at \(p\) can contribute. At each \(q\ne p\) disintegrate \eqref{padicdensity} at zero parameter, fixing first the eight vectors of moment \(S_*\). They are \(K_q^*\)-equivalent to the standard tuple. The first-vector condition on the perpendicular space then becomes \(\mu+L_q\), since \(K_q^*\) fixes \(D\). By the measure and scalar computation in \eqref{condW} we obtain
+\begin{equation}\label{cmfactors}
+ W^{9,*}_{T^*,q}(0,\varphi_q^*)=
+ \gamma_q(B_*)|\det(2S_*)|_q^{-1/2}\,
+ W^{8,*}_{S_*,q}(0,\tau_{*,q}) W^1_{(m),q}(0,\mu).
+\end{equation}
+At \(p\) the same factorization holds as a function of \(s\). Indeed for \(s=l\) every integral eight-tuple splits off the same unimodular summand in \(L_p^*(l)\) with complement isometric to \(L_p(l)\), again by rank and determinant. Apply \eqref{padicdensity} and continue in \(p^{-s}\). Differentiating these products at zero, the finite scalars cancel the ratio of the real constants by the computation in \cref{ellterms}. This proves \eqref{cmcomparison}. The dimension-eight formula at \(p\) gives
+\[
+ \cH_1((m),\mu)=-\tfrac12v_{X^*}(a_9^*)'(T^*,\varphi^*;0)
+              =-\tfrac12\vX a'_1((m),\mu;0),
+\]
+as required.
+
 \end{proof}
 
 \subsection{Vanishing at exceptional primes}
@@ -1223,41 +1326,104 @@ This is the specialization of Zhang's vanishing criterion \cite[Lemma 13.6]{Zhan
 \end{proof}
 
 
-For a compatible matrix of size \(j\) and its labels, the local label map sends \(\Z_p^j\) to \(D_p\). At \(p\mid |D|\), if the map is nonzero, choose a basis vector \(z_0\) of nonzero label. Its bilinear norm has valuation \(-1\). Orthogonal subtraction of its projection splits the lattice over \(\Z_p\) as
-\begin{equation}\label{splitz}
- \Z_p z_0\perp M_0,\qquad M_0\text{ integral with zero labels}.
+\subsection{The local label maps}
+
+For \(p\in\Sigma_{\rm bad}\) put \(s_p=\dim_{\F_p}D_p/pD_p\), the minimum number of generators of \(D_p\). The facts about maximal lattices needed here follow from a short argument. Split the bilinear lattice \(L_p\) into a unimodular summand and a summand \(A\) with \(B(A,A)\subset p\Z_p\), by lifting a nonsingular subspace modulo \(p\). Then \(\rk A=s_p\). No primitive \(z\in A\) has \(Q(z)\in p^2\Z_p\), by maximality. For odd \(p\), \(Q/p\) on \(A/pA\) is consequently anisotropic, so \(s_p\le2\) and \(D_p\simeq\F_p^{s_p}\).
+
+At \(2\), \(Q\bmod2\) on \(A/2A\) is linear. On its kernel, \(Q/2\bmod2\) is well defined and anisotropic, with polar form \(B/2\bmod2\). This gives
+\begin{equation}\label{dyadicrank}
+ s_2\le3,\qquad s_2\equiv n\pmod2 ,
 \end{equation}
-Indeed the projection coefficients are integral and the discriminant pairing on the group of order \(p\) is perfect. The residual form is integral with integral quadratic norms. When \(p\nmid |D|\) we use the entire lattice as \(M_0\). At \(2\) we always take the rank of the bilinear matrix modulo \(2\), and valuations of norms refer to \(Q\).
+using also that the unimodular summand has even rank. If \(s_2=3\), the kernel has dimension two and \(B/2\) is nonsingular there modulo two, since an anisotropic quadratic plane over \(\F_2\) has nondegenerate polar form. Its orthogonal line for \(B/2\) has odd norm. Thus \(B/2\) is unimodular on \(A\), \(D_2=\frac12 A/A\simeq\F_2^3\), and
+\begin{equation}\label{dyadicplane}
+ D_2^0=\{0\}\cup\{\alpha\in D_2:Q(\alpha)=1/2\bmod\Z_2\}
+\end{equation}
+is the plane given by that kernel.
 
-Call a block of size \(n\) good at \(p\in\Sigma_{\rm bad}\) if \(M_0\) is unimodular and, when \(p\mid |D|\), the label map is nonzero. Its module \(\Delta_p\) is trivial. At a ramified prime this follows since \(M_p=p\Z_p z_0\perp M_0\) has discriminant order \(p\) and the group \(J_p\) in \eqref{Delta} has order \(p\). We say that a full tuple admits such a block locally if this holds after an integral local basis change.
+A compatible moment matrix of size \(j\) defines a quadratic form on \(\Z_p^j\) with a label map to \(D_p\). Suppose its image \(H\) is nondegenerate for the discriminant pairing, and select a minimal generating set of \(s\) labels from a basis. Write \(Z\) for the span of the selected columns and \(G_Z\) for their bilinear matrix. We have
+\begin{equation}\label{splitz}
+ \Z_p^j= Z\perp M_0,\qquad
+ G_Z^{-1}\in p M_s(\Z_p),\qquad
+ \ker(Z\to H)=G_Z^{-1}\Z_p^s ,
+\end{equation}
+where \(M_0\) has zero labels and integral quadratic form. Indeed for integral \(c\), \(G_Zc\) is integral exactly when the label of \(c\) is orthogonal to \(H\), hence zero. No primitive \(c\) can have zero label, by minimality and reduction modulo \(pH\). Thus \(G_Z\) is invertible and every elementary divisor has strictly negative valuation. This proves the last two assertions in \eqref{splitz}. From each remaining column subtract an integral combination of the selected columns giving its label. Its pairings with \(Z\) are now integral, so its orthogonal projection belongs to the kernel in \eqref{splitz}. Subtraction of these projections gives the first assertion. For \(s=0\) we take \(M_0=\Z_p^j\).
 
-\begin{lemma}\label[lemma]{goodtail}
-If \(S,\boldsymbol\eta\) is good at all primes of \(\Sigma_{\rm bad}\), then \(F_{S,\boldsymbol\eta}=0\). In particular \(\mathcal R_r\) vanishes on every pair admitting a good block locally at each of these primes.
+For any size \(j\), denote by \(M_p\) the kernel of the label map, and use \eqref{Delta} for its graph \(J_p\). The lattice
+\[
+ N_p=(L_p\perp(-M_p))_{J_p}
+\]
+is the even overlattice obtained by taking the inverse image of \(J_p\) in the dual. If \eqref{splitz} holds with \(M_0\) unimodular, then \(M_p\) has discriminant of order \(|H|\) since the dual of the kernel on \(Z\) is \(Z\). Consequently
+\begin{equation}\label{glued}
+ |N_p^\vee/N_p|=|D_p|/|H|,\qquad N_p^\vee/N_p=J_p^\perp/J_p .
+\end{equation}
+
+We specify the following conditions on a fixed block of size \(n\) at \(p\), calling the block good there.
+\begin{enumerate}[label=(\roman*)]
+\item If \(s_p\le n\), its labels generate \(D_p\), and in \eqref{splitz} for some such generators \(M_0\) is unimodular.
+\item If \(s_p>n=1\), the single label \(\alpha\) is nonzero for \(p\) odd and belongs to \(D_2^0\setminus\{0\}\) for \(p=2\).
+\item For \(s_p>n=0\) the empty block is always good.
+\end{enumerate}
+These are all cases by \eqref{dyadicrank}. We say a full tuple admits a good block locally if it admits one as its last \(n\) columns in some integral local basis.
+
+\begin{lemma}\label[lemma]{replocal}
+For a good block at \(p\) in case \textup{(i)}, \(\Delta_p=0\) and the augmented moment \eqref{augT} is represented by \(V_p\) whenever \(m\) is a unit. In cases \textup{(ii)} and \textup{(iii)} there exists \(\gamma_p^*\in\Delta_p\) with \(Q_\Delta(\gamma_p^*)\ne0\) such that the augmented moment is represented by \(V_p\) whenever \(\delta_p\notin(\gamma_p^*)^\perp\).
+\end{lemma}
+
+\begin{proof}
+In case (i) apply \eqref{glued} to the fixed block. The even unimodular lattice \(N_p\) of rank \(2n+2\) contains \(n\) hyperbolic planes. In fact a nonsingular quadratic reduction of dimension at least four has a nonzero isotropic vector, which lifts by a unit derivative and splits off a plane. The remaining unimodular binary lattice represents every unit since its reduction is a hyperbolic or a norm plane and a nonzero value lifts. As the rational space of \(N_p\) is \(V_p\perp(-U_{S,p})\), Witt cancellation gives \(V_p\simeq U_{S,p}\perp (N_p)_{\rm bin,\Q_p}\). This proves the assertion, including \(n=0\).
+
+In case (ii) with \(p\) odd, \(s_p=2\). The line of \(\alpha\) is nondegenerate. Choose \(0\ne z\in\alpha^\perp\subset D_p\), and put \(\gamma_p^*=[(z,0)]\). If the first label \(\mu\) pairs nontrivially with \(z\), it and \(\alpha\) generate \(D_p\). Apply \eqref{splitz} and \eqref{glued} to the \emph{full} moment of size two. The resulting lattice has rank five and is unimodular, hence contains two hyperbolic planes. Witt cancellation gives the required representation.
+
+In case (ii) at \(2\), \(s_2=3\), and \(B_D(\alpha,\alpha)=0\). Take \(\gamma_2^*=[(\alpha,0)]\). If \(B_D(\mu,\alpha)\ne0\), the plane spanned by \(\mu,\alpha\) is nondegenerate. Now \eqref{glued} for the full moment gives an even lattice of rank five of discriminant order two. It splits as a unimodular summand of rank four and a line with unit quadratic norm. After splitting off one hyperbolic plane, the unimodular binary part represents the negative of this unit. The resulting isotropic vector has a unit pairing, giving a second hyperbolic plane and hence the representation. The classes \([(z,0)]\) and \([(\alpha,0)]\) used here belong to \(J_p^\perp/J_p\), and their norms are nonzero by anisotropy of \(D_p\).
+
+In case (iii) we have \(\Delta_p=D_p\). We show that the labels at which a representation could fail are contained in a proper subgroup \(H_0\subset D_p\). We can then take any nonzero element of \(H_0^\perp\) for \(\gamma_p^*\). At odd \(p\) a nonzero label has a representative \(z/p\) in the summand \(A\) over \(\Q_p\), with \(z\) primitive. Since \(pm\equiv (Q/p)(z)\bmod p\), this is a nonsingular value of \(Q/p\) and can be lifted. Thus \(H_0=0\) suffices.
+
+At \(2\) we have \(s_2=2\). If all norms are even, \(Q=2Q_0\) with \(Q_0\) nonsingular anisotropic modulo two, and the same lifting works for every nonzero label. Otherwise split off a unit norm vector, using the integral form \(B/2\). Maximality leaves the two possibilities
+\[
+ Q=\epsilon x^2+\beta y^2,\qquad Q=\epsilon x^2+2\beta y^2,
+ \qquad \epsilon,\beta\in\Z_2^\times .
+\]
+For the first, take labels with precisely one odd numerator over two. For example \(4m\equiv\epsilon\bmod4\) for the first coordinate label. Choose \(y\) equal to zero or one so \(4m-4\beta y^2\equiv\epsilon\bmod8\). The quotient by \(\epsilon\) is a square in \(\Z_2^\times\). Interchanging coordinates proves the other case, leaving at most the diagonal subgroup. For the second form take a label \((a/2,b/4)\) with \(b\) odd. Then \(8m-2\epsilon a^2\equiv\beta\bmod8\), which gives a representation by the same square criterion. The remaining labels have \(b\) even and form a proper subgroup. This completes the proof.
+\end{proof}
+
+\begin{lemma}\label[lemma]{supportinvert}
+If the values of \(F_{S,\boldsymbol\eta}\) are supported in \(\gamma^\perp\subset\Delta\), then
+\[
+ F_{S,\boldsymbol\eta,\delta+\gamma}(w)=F_{S,\boldsymbol\eta,\delta}(w).
+\]
+If also \(Q_\Delta(\gamma)\ne0\), then the form is zero. The assertions apply to one primary component with all other labels held fixed.
 \end{lemma}
 \begin{proof}
-Take \(m\) a unit at all these primes. At an odd unramified prime the unimodular block and the new line of norm \(m\) embed in the self-dual ambient lattice by classification of unimodular forms. At an odd ramified prime the line of valuation \(-1\) in \eqref{splitz} agrees up to isometry with the dual of the \(p\)-modular line of \(L_p\). Indeed the prescribed discriminant value fixes its unit square class. After this line is removed the same unimodular argument works in dimension \(n+1\). At \(2\) the even unimodular block has an even unimodular binary complement in \(L_2\). This follows from the classification of even unimodular \(2\)-adic lattices by their nonsingular quadratic reductions, choosing the Arf invariant of the complement. Both binary classes, the hyperbolic plane and the norm plane of the unramified quadratic extension, represent every unit. Thus in each case the rational moment \eqref{augT}, isometric to \(S\perp\langle m\rangle\), is represented at the prime. By \cref{goodprime} the corresponding coefficient is zero.
+The support condition holds also after inversion \(w\mapsto-1/w\). Finite Fourier inversion therefore gives translation invariance. On \(\gamma^\perp\), translation changes the norm by \(Q_\Delta(\gamma)\). Unless this is zero, the transformation law under \(w\mapsto w+1\) forces vanishing. For the assertion with other labels held fixed, \(\Delta\) comes from the lattice of \eqref{glued} in even rank \(2n+2\). Its finite action factors through the product of the linear groups \(\SL_2(\Z_p)\), with open kernel. By the Chinese remainder theorem and surjectivity of reduction of \(\SL_2(\Z)\), we can act by inversion on any one primary factor and by the identity on the others, up to a scalar. The same argument applies to this partial Fourier transform.
+\end{proof}
 
-All components of \eqref{errorform} are modular on some \(\Gamma(N)\) with \(N\) prime to every member of \(\Sigma_{\rm bad}\). Indeed \(\Delta\) is the discriminant module of the overlattice of \(L\perp(-M)\) determined by \(J\). The overlattice has even rank since \(h=n\), so its finite Weil action factors through the local linear groups \(\SL_2(\Z_p)\). For \(p\in\Sigma_{\rm bad}\) we have \(\Delta_p=0\), so the local upper unipotents act trivially, and their conjugates generate \(\SL_2(\Z_p)\). At the other places the compact action is smooth with finite image, and is trivial at almost all places. \Cref{units} proves the first assertion. For the second, local bases can be normalized to determinant one by multiplying a column by a unit. The conditions are open in the \(p\)-adic topology. Surjectivity of \(\SL_r(\Z)\to\SL_r(\Z/N'\Z)\) and the Chinese remainder theorem give a simultaneous global basis with the required last \(n\) columns.
+\begin{lemma}\label[lemma]{goodtail}
+If \(S,\boldsymbol\eta\) is good at every \(p\in\Sigma_{\rm bad}\), then \(F_{S,\boldsymbol\eta}=0\). In particular \(\mathcal R_r\) vanishes on every pair admitting a good block locally at every such prime.
+\end{lemma}
+\begin{proof}
+Write \(P_0\) for the primes in case (i). First restrict to components such that \(\delta_p\notin(\gamma_p^*)^\perp\) for all primes in cases (ii) and (iii). By \cref{replocal,goodprime} all positive coefficients of these components with frequency a unit at every prime of \(P_0\) vanish. Each component is modular on some \(\Gamma(N)\) with \(N\) prime to \(P_0\). In fact \(\Delta_p=0\) there, so the local upper unipotents act trivially, and their conjugates generate \(\SL_2(\Z_p)\). At the remaining primes the kernel is open and is the full compact group at almost all primes. Thus \cref{units} gives vanishing of the selected components. If \(P_0\) is empty, they are constant and hence zero by positive weight.
+
+Fix a prime in case (ii) or (iii), retaining the restrictions at the other such primes. The resulting vector of components is now supported in \((\gamma_p^*)^\perp\). By \cref{supportinvert} it vanishes. Removing the restrictions one at a time proves the first assertion. For the second, when \(r>1\), normalize the local bases to determinant one by multiplying the first column by a unit. The stated conditions are open in the local bases. Simultaneous approximation by \(\SL_r(\Z)\) gives an integral basis with the required last \(n\) columns. For \(r=1\) the block is empty.
 \end{proof}
 
 \begin{proposition}\label[proposition]{vanish}
 One has \(\mathcal R_r(T,\boldsymbol\mu)=0\) for all positive definite \(T\) and all labels.
 \end{proposition}
 \begin{proof}
-We remove the conditions of \cref{goodtail} one prime at a time. Suppose vanishing is known when good blocks exist locally at each prime of \(P\subset\Sigma_{\rm bad}\), and fix \(p\in P\). Throughout the step retain this condition at \(P\setminus\{p\}\). When \(p\mid |D|\), first restrict to nonzero full label map at \(p\), and split \eqref{splitz} for the full tuple. Put \(r_p=\rk M_0\), so \(r_p=n\) in this case and \(r_p=r\) if \(p\nmid |D|\).
+We remove the local conditions of \cref{goodtail} one prime at a time. Suppose vanishing is known whenever a good block exists locally at each prime of \(P\subset\Sigma_{\rm bad}\), and fix \(p\in P\). Throughout the step retain this condition at \(P\setminus\{p\}\). For \(n=0\) there is no condition to remove. Put \(s=s_p\).
 
-Among nonzero errors subject to these conditions choose one with maximal rank \(j\) of the residual bilinear form modulo \(p\), allowing every splitting \eqref{splitz}. Necessarily
+First suppose \(s\le n\) and the full tuple generates \(D_p\). Split \eqref{splitz} for the full tuple with \(H=D_p\). Put \(r_p=\rk M_0=r-s\). Among nonzero errors subject to these conditions choose one with maximal rank \(j\) of the residual bilinear form modulo \(p\), allowing every splitting \eqref{splitz}. Necessarily
 \[
  j<r_p-1 .
 \]
-Indeed at rank at least \(r_p-1\) there is a unimodular block of size \(r_p-1\). At odd primes this follows by diagonalization, and at \(2\) the rank is even with \(r_p-1=n\). Together with the line of \eqref{splitz} when present, it gives a good block. Split
+Indeed at rank at least \(r_p-1\) there is a unimodular block of size \(r_p-1\). At odd primes this follows by diagonalization, and at \(2\) both the rank and \(r_p-1=n-s\) are even by \eqref{dyadicrank}. Together with \(Z\) this gives a good block. Split
 \[
  M_0=M_1\perp K_0,\qquad M_1\text{ unimodular of rank }j,\qquad
  B(K_0,K_0)\subset p\Z_p .
 \]
 The rank of \(K_0\) is at least two. Among the nonzero errors at maximal \(j\), and among all these splittings, minimize the integer \(t\) such that the ideal generated by \(Q(K_0)\) is \(p^t\Z_p\). It is nonnegative. Choose a primitive \(y_0\in K_0\) with \(\ord_p Q(y_0)=t\) and complete it to a basis containing a second vector \(x_0\).
 
-Use \(x_0\) as first column. The last \(n\) columns include \(y_0,M_1\) and the line of \eqref{splitz} if present. They can also be chosen good at all primes of \(P\setminus\{p\}\). More precisely use determinant-one bases and approximate by an integral basis as in \cref{goodtail}. The projection off the chosen nondegenerate blocks varies continuously over \(\Q_p\). We can therefore retain the ranks, the zero labels of the \(x_0,y_0\) columns at \(p\), the condition that the \(y_0\) column pair into \(p\Z_p\) with the whole lattice, and, for the projections \(x,y\) of these columns off the chosen blocks, the conditions
+Use \(x_0\) as first column. The last \(n\) columns include \(y_0,M_1\) and \(Z\) of \eqref{splitz}. They can also be chosen good at all primes of \(P\setminus\{p\}\). More precisely use determinant-one bases and approximate by an integral basis as in \cref{goodtail}. The projection off the chosen nondegenerate blocks varies continuously over \(\Q_p\). We can therefore retain the ranks, the zero labels of the \(x_0,y_0\) columns at \(p\), the condition that the \(y_0\) column pair into \(p\Z_p\) with the whole lattice, and, for the projections \(x,y\) of these columns off the chosen blocks, the conditions
 \begin{equation}\label{minxy}
  \ord_p Q(y)=t,\qquad Q(x),B(x,y)\in p^t\Z_p .
 \end{equation}
@@ -1271,7 +1437,7 @@ Indeed its pairings with \(\Z^n\) are integral by the radical condition at \(p\)
 \[
  B_\Delta(\delta,\gamma_*)=-\frac{a}{p}B_S(b,e_y)\pmod{\Z}.
 \]
-Here \(B_S(b,e_y)\) is integral at \(p\) because the \(y_0\) column has zero \(p\)-label. Thus a component not perpendicular to \(\gamma_*\) has the new column pairing to a unit at \(p\) with that column. The fixed block already contains the \(j\)-dimensional unimodular part. Projecting off it and off the line in \eqref{splitz} preserves the unit pairing modulo \(p\) since the \(y_0\) column paired into \(p\Z_p\) with those blocks. The residual Gram matrix on the two columns reduces to
+Here \(B_S(b,e_y)\) is integral at \(p\) because the \(y_0\) column has zero \(p\)-label. Thus a component not perpendicular to \(\gamma_*\) has the new column pairing to a unit at \(p\) with that column. The fixed block already contains the \(j\)-dimensional unimodular part. Projecting off it and off \(Z\) in \eqref{splitz} preserves the unit pairing modulo \(p\) since the \(y_0\) column paired into \(p\Z_p\) with those blocks. The residual Gram matrix on the two columns reduces to
 \[
  \begin{pmatrix} * & u\\ u & 0\end{pmatrix}\pmod p,\qquad u\ne0.
 \]
@@ -1287,18 +1453,98 @@ The fixed block retains a unimodular summand of rank \(j\), so maximality forces
 \[
  Q(x)+\frac{a}{p}B(x,y)+\frac{a^2}{p^2}Q(y).
 \]
-In this calculation the same nonsingular blocks really do split off integrally over \(\Z_p\). The original \(y_0\) pairs into \(p\Z_p\) with the fixed block, so the additional pairings from \((a/p)y_0\) are integral. Projection onto the unimodular part uses its integral inverse, and projection onto the ramified line uses an inverse of valuation one. The original first label is unchanged, since \(\gamma_*\) has zero first entry. At every other retained prime the fixed block itself remains good, independent of the projection of the first vector. By \eqref{minxy} the three summands have valuations at least \(t\), at least \(t-1\), and exactly \(t-2\), respectively. The last is strictly smallest, even at \(2\) where the bilinear radical alone need not imply that the norms are even. A negative valuation contradicts integrality. Otherwise the norm ideal of this residual lattice has valuation at most \(t-2\), contradicting the choice of \(t\). This proves the desired vanishing, with the nonzero label condition still in force when \(p\mid |D|\).
+In this calculation the same nonsingular blocks really do split off integrally over \(\Z_p\). The original \(y_0\) pairs into \(p\Z_p\) with the fixed block, so the additional pairings from \((a/p)y_0\) are integral. Projection onto the unimodular part uses its integral inverse, and projection onto \(Z\) uses \eqref{splitz}, after subtracting a combination carrying the first label. The change in this projection has zero label because the additional pairings are integral. The original first label is unchanged, since \(\gamma_*\) has zero first entry. At every other retained prime the fixed block itself remains good, independent of the projection of the first vector. By \eqref{minxy} the three summands have valuations at least \(t\), at least \(t-1\), and exactly \(t-2\), respectively. The last is strictly smallest, even at \(2\) where the bilinear radical alone need not imply that the norms are even. A negative valuation contradicts integrality. Otherwise the norm ideal of this residual lattice has valuation at most \(t-2\), contradicting the choice of \(t\). This proves vanishing for full label image if \(s\le n\).
 
-Finally, for zero full labels at such a ramified prime choose a block good at the other retained primes. Since \(\boldsymbol\eta_p=0\), the module \(\Delta_p\) has \(D_p\) as an orthogonal direct summand. By the preceding case the modular form can have nonzero components only at zero in this summand. Its finite Fourier transform has the same support, which is impossible for a nonzero vector supported at zero in a nontrivial direct summand. Thus the error vanishes in this case too. This removes the condition at \(p\), and induction starting from \cref{goodtail} proves the proposition.
+If \(s>n\), we have \(n=1\). In this case any image requiring two generators admits a good block. For \(p\) odd it contains a nonzero label. For \(p=2\) it meets the plane \eqref{dyadicplane} in a nonzero label. A preimage of the label is primitive since the discriminant group has exponent \(p\). Thus vanishing is already known for these images by the hypothesis at \(P\).
+
+It remains in both cases to consider proper subgroups \(H\subsetneq D_p\) generated by at most \(n\) labels. Proceed by decreasing order of \(H\). Choose the last \(n\) columns to generate \(H\), which is possible by taking generators modulo \(pH\) among the columns. Keep them good at the other retained primes by simultaneous approximation. In \eqref{errorform} all components with \(\mu_p\notin H\) have zero positive coefficients by the induction on subgroups. Indeed this condition is independent of the representative of \(\delta\), and the full label image then strictly contains \(H\). These components vanish by positive weight. Take \(0\ne z\in H^\perp\subset D_p\). The class \(\gamma=[(z,0)]\in\Delta_p\) exists by \eqref{Delta}, has nonzero norm by anisotropy and is perpendicular to every remaining component. Therefore \cref{supportinvert} gives vanishing. This removes the condition at \(p\), and induction starting with \cref{goodtail} proves the proposition.
 \end{proof}
 
 \begin{proof}[Proof of \cref{main}]
-By \cref{vanish} the numbers \eqref{defD} vanish in size \(r\). Suppose they vanish in size \(h+1\) and fix any positive block in size \(h\), with any compatible label. Choose the test of \cref{principal} with \(c_0=1\). All positive terms of \eqref{relation} are zero, so \(\mathcal R_h(S,\boldsymbol\eta)=0\). This includes the empty block. The case \(n=0\) was proved in \cref{radial}. By \cref{heightind,pairing} all the expressions in \eqref{compareall} are well defined and independent of the choices. Both cases on its right hand side now vanish, including the empty block in \eqref{zerodegree}. Multiplying by \(q^T\) gives \eqref{eqmain} coefficient by coefficient. Linearity gives the identity for every \(\varphi\). The Fourier series so obtained converges to the derivative, since the latter is smooth and periodic on the real translation torus after passing to the common level.
+By \cref{vanish} the numbers \eqref{defD} vanish in size \(r\). Suppose they vanish in size \(h+1\) and fix any positive block in size \(h\), with any compatible label. Choose the test of \cref{principal} with \(c_0=1\). All positive terms of \eqref{relation} are zero, so \(\mathcal R_h(S,\boldsymbol\eta)=0\). This includes the empty block. By \cref{heightind,pairing} all the expressions in \eqref{compareall} are well defined and independent of the choices. Both cases on its right hand side now vanish, including the empty block in \eqref{zerodegree}. Multiplying by \(q^T\) gives \eqref{eqmain} coefficient by coefficient. Linearity gives the identity for every \(\varphi\). The constant is unique since \eqref{expansion} for \(T=0\) and the zero label has leading logarithmic term \(r\log t\). The Fourier series so obtained converges to the derivative, since the latter is smooth and periodic on the real translation torus after passing to the common level.
 \end{proof}
 
 
+\section{The obstruction for a nonmaximal lattice}\label{nonmax}
+
+We prove \cref{converse}. The only coefficients needed are those with kernel of rank one. Let \(L\subsetneq L^+\) be an inclusion into a maximal even lattice. At a prime \(p\) of strict inclusion choose a nonzero linear form
+\[
+ \pi:L^+_p/pL^+_p\longrightarrow\F_p,\qquad \pi(L_p)=0 .
+\]
+We take
+\begin{equation}\label{testsplus}
+ \varphi^+=\one_{(\widehat L^+)^r},\qquad
+ \varphi(x_1,\ldots,x_r)=\varphi^+(x_1,\ldots,x_r)\one_{\pi(x_1)\ne0},
+\end{equation}
+where the condition is on the reduction at \(p\). Since \(L\subset L^+\subset L^\vee\), the second function is a sum of coset indicators as asserted. Choose \(n\) vectors of \(L^+\) spanning a positive definite space, let \(S\) be their moment matrix, and take \(T=0\oplus S\). Such a choice follows from openness of positivity over \(\R\), rational approximation and multiplication by a common denominator. For \(n=0\) the block is empty. In any rational tuple of moment \(T\), the first vector is isotropic in a negative definite plane, hence zero. Thus every Green sum in \eqref{testsplus} for \(\varphi\) is empty. The first label is nonzero, so the height and the logarithmic correction vanish too.
+
+For the analytic calculation, write \(I^+(s),O^+(s)\) for the two terms of the Bruhat expansion of the coefficient for \(\varphi^+\) with \(q^T\) removed, ordered by ranks \(n,r\). The first term at zero is
+\[
+ I^+(0)= c_n(S,0)W^n_{S,f}(0)\ne0
+\]
+for \(n>0\), and is one for \(n=0\). In fact each local density is positive by the submersion at the chosen tuple, and the unramified product is nonzero by \eqref{unram} and the nonvanishing of the imaginary quadratic \(L\)-value at \(1\). Thus \(O^+\) is regular at zero and \(O^+(0)=-I^+(0)\), by incoherence. For \(\varphi\) the first term is identically zero. The other term is the open Whittaker integral, in which only the factor at \(p\) changes.
+
+\begin{lemma}\label[lemma]{propiso}
+For these two tests the local open integrals satisfy
+\begin{equation}\label{primitiveratio}
+ W^r_{T,p}(s,\varphi_p)=(1-p^{-2s})P(p^s) W^r_{T,p}(s,\varphi^+_p)
+\end{equation}
+for a rational function \(P\) regular at \(1\), with \(P(1)>0\).
+\end{lemma}
+\begin{proof}
+We first set \(s=l\) a sufficiently large positive integer and write \(A_l=L^+_p\perp\mathbb H_p^l\), extending \(\pi\) by zero. As in \eqref{padicdensity}, the local integrals are the Fourier scalar times the densities at \(T\) of the moment map on \(A_l^r\) with the indicated restrictions. The density is continuous even at this singular moment. Indeed its Fourier transform is absolutely integrable by convergence of the standard intertwining integral for \(l\) large. This argument works for each Schwartz function on the enlarged space at its Weil point, in particular with \(x_1\in p A_l\). Changing \(x_1\) to \(p x_1\) fixes \(T\), multiplies the source measure by \(p^{-(n+2+2l)}\), and multiplies the moment measure by \(p^{-2-n}\). Hence the part with \(x_1\in p A_l\) accounts for \(p^{-2l}\) of the unrestricted density.
+
+Every primitive isotropic \(x_1\) has a unit pairing in \(A_l\). Otherwise \(x_1/p\) would give an even overlattice, whereas \(A_l\) has the same anisotropic discriminant form as \(L^+_p\). All such \(x_1\) are integrally equivalent to a hyperbolic basis vector. To see this, use a summand with basis \(e,f\), \(B(e,f)=1\). If both coefficients of \(x_1\) are divisible by \(p\), the remaining component pairs to a unit with some \(u\in\langle e,f\rangle^\perp\). The isometry fixing \(e\), taking \(f\) to \(f+u-Q(u)e\) and \(z\) in the remainder to \(z-B(z,u)e\), makes the \(e\)-coefficient a unit. Interchange \(e,f\) if necessary, rescale by a unit, and use another such isometry to remove the remainder. Isotropy gives the assertion.
+
+On the primitive part the moment map is a submersion over \(T\) since the tuple is independent. We first integrate over \(Q(x_1)=0\). The mixed equations place the remaining vectors in \(x_1^\perp\), where their coordinates along \(x_1\) are free and the moment condition on the quotient is \(S\). The preceding isometries show that the inner density is constant. Each smooth isotropic residue class of \(x_1\) has the same measure on \(Q(x_1)=0\) by the unit derivative. All primitive solutions lie in such classes. Therefore \(P(p^l)\) is the proportion of the smooth isotropic residue classes on which \(\pi\ne0\).
+
+Let \(Z\) be the subspace in the polar radical of \(L^+_p/pL^+_p\) on which the reduced quadratic form is zero, and let \(W\) be the quotient by \(Z\). The smooth zeros in question are the preimages of the nonzero zeros in \(W\perp\mathbb H_{\F_p}^l\), also in characteristic two. If \(\pi(Z)\ne0\), we obtain \(P=1-1/p\). Otherwise let \(W_0\) be the kernel of \(\pi\) in \(W\). For a finite quadratic space \(U\) let \(N(U)\) be the number of zeros, including zero, and set
+\[
+ N_U(X)=p^{-1}|U|X^2+\big(N(U)-p^{-1}|U|\big)X.
+\]
+Counting the solutions of \(xy=a\) gives \(N(U\perp\mathbb H_{\F_p}^l)=N_U(p^l)\) by induction. Thus
+\[
+ P(X)=\frac{N_W(X)-N_{W_0}(X)}{N_W(X)-1}.
+\]
+If \(W\) contains a hyperbolic plane, its isotropic vectors span it, as is seen from \(e,f,e+u-Q(u)f\). Hence \(P(1)>0\). Otherwise \(W\) is anisotropic of dimension one or two. Cancelling \(X-1\) gives respectively
+\[
+ P(1)=\frac{p-1}{2p},\qquad P(1)=\frac{p-1}{p+1}.
+\]
+This proves \eqref{primitiveratio} for the indicated integers. As in \cref{localcond}, both open integrals in a right half-plane have convergent Laurent expansions in \(p^{-s}\) with at most a finite principal part at zero. The identity follows there, and then by meromorphic continuation.
+\end{proof}
+
+The open term factors in the half-plane of absolute convergence. Multiplication of \(O^+(s)\) by the factor in \eqref{primitiveratio} and continuation therefore give
+\[
+ q^{-T} E'_T(\tau,0,\lambda_f(\varphi)\otimes\Phi_k)
+       =-2(\log p)P(1)I^+(0)\ne0 .
+\]
+In fact, prescribe any \(c\in\F_p^\times\), \(\boldsymbol b\in\F_p^n\), and inside \(\varphi^+\) impose \(\pi(x_1)=c\), \(\pi(x_{i+1})=b_i\) for \(1\le i\le n\). Call this test \(\varphi_{c,\boldsymbol b}^+\). Multiplication by units acts transitively on the nonzero values of \(\pi(x_1)\) and preserves the isotropic measure. For each such \(x_1\) the free coordinate along \(x_1\) in every remaining vector is uniformly distributed modulo \(p\), and changing it adds a multiple of \(c\) to that vector's label. Thus in the calculation at \(s=l\) the prescribed test takes a fraction \(1/((p-1)p^n)\) of the open integral for \(\varphi\). The same continuation gives
+\begin{equation}\label{singleratio}
+ q^{-T} E'_T(\tau,0,\lambda_f(\varphi_{c,\boldsymbol b}^+)\otimes\Phi_k)
+   =-\frac{2(\log p)P(1)}{(p-1)p^n} I^+(0).
+\end{equation}
+When \([L^+:L]=p\) this test is one coset indicator. This proves \cref{converse}.
+
+We give a single coset with an explicit derivative. Take
+\[
+ Q(x,y,z)=xy-z^2,\qquad L^+=\Z^3,\qquad
+ L=\Z\oplus\Z\oplus3\Z,\qquad
+ \alpha=(0,0,1)+L,\qquad T=\diag(0,1).
+\]
+The discriminant of \(L^+\) has absolute value two, hence \(L^+\) is maximal. The element \(\alpha\in L^\vee/L\) is nonzero and isotropic. Take \(p=3\) and \(\pi=z\bmod3\). There are nine zeros of \(xy-z^2\) and five of \(xy\) over \(\F_3\), so \(P(1)=1/2\). We compute \(I^+(0)\) with \(S=(1)\). At odd primes \eqref{unram} gives
+\[
+ \prod_{q\ne2} W^1_{1,q}(0)=
+ \frac{L(1,\chi_{-4})}{(1-2^{-2})\zeta(2)}=\frac{2}{\pi}.
+\]
+At \(2\) the self-dual measure of \(L^+_2\) is \(2^{-1/2}\). For fixed \(z\) the density of \(xy=1+z^2\) for product measure of unit volume is \(1/2\) for even \(z\) and \(1\) for odd \(z\). Indeed one sums \(1/2\) over the possible valuations of \(x\) from zero to \(\ord_2(1+z^2)\), which is zero or one respectively. Thus \(W^1_{1,2}(0)=\gamma_2(V)3/(4\sqrt2)\). By Weil reciprocity \(\gamma_2(V)=i^{-1/2}\), and \eqref{cj} gives \(c_1(1,0)=i^{-3/2}2^{5/2}\pi\). Therefore \(I^+(0)=-6\). Taking \(c=1\), \(\boldsymbol b=0\) in \eqref{singleratio} yields
+\begin{equation}\label{explicitfailure}
+ A(T,v,\varphi_{(\alpha,0)})=0,\qquad
+ q^{-T}E'_T(\tau,0,\lambda_f(\varphi_{(\alpha,0)})\otimes\Phi_{3/2})
+       =\log 3 .
+\end{equation}
+
 \subsection*{AI Declaration}
-The proof was discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}
 \bibitem{AGHMP}
@@ -1356,6 +1602,9 @@ Cambridge University Press, 2004, 243--270.
 \bibitem{LZ}
 C.~Li and W.~Zhang, On the arithmetic Siegel--Weil formula for GSpin Shimura varieties,
 \emph{Invent. Math.} \textbf{228} (2022), 1353--1460. arXiv:2106.15038v1.
+\bibitem{MPspin}
+K.~Madapusi Pera, Integral canonical models for Spin Shimura varieties,
+\emph{Compos. Math.} \textbf{152} (2016), 769--824. Numbering of arXiv:1212.1243v6.
 \bibitem{MP}
 K.~Madapusi Pera, Toroidal compactifications of integral models of Shimura varieties of Hodge type,
 \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} (4) \textbf{52} (2019), 393--514. arXiv:1211.1731v6.
