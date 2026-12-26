@@ -1,0 +1,379 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="ipetoipe 7.2.29">
+<preamble>\usepackage{amsmath,amssymb}\usepackage[T1]{fontenc}\usepackage{lmodern}</preamble>
+<ipestyle name="basic">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fptarc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="mark/circle(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</symbol>
+<symbol name="mark/disk(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+</path>
+</symbol>
+<symbol name="mark/fdisk(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+0.5 0 0 0.5 0 0 e
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</group>
+</symbol>
+<symbol name="mark/box(sx)" transformations="translations">
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</symbol>
+<symbol name="mark/square(sx)" transformations="translations">
+<path fill="sym-stroke">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+</path>
+</symbol>
+<symbol name="mark/fsquare(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+-0.5 -0.5 m
+0.5 -0.5 l
+0.5 0.5 l
+-0.5 0.5 l
+h
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="mark/cross(sx)" transformations="translations">
+<group>
+<path fill="sym-stroke">
+-0.43 -0.57 m
+0.57 0.43 l
+0.43 0.57 l
+-0.57 -0.43 l
+h
+</path>
+<path fill="sym-stroke">
+-0.43 0.57 m
+0.57 -0.43 l
+0.43 -0.57 l
+-0.57 0.43 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="arrow/fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/pointed(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fpointed(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/linear(spx)">
+<path stroke="sym-stroke" pen="sym-pen">
+-1 0.333 m
+0 0 l
+-1 -0.333 l
+</path>
+</symbol>
+<symbol name="arrow/fdouble(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-pointed(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.3 0 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fpointed(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.3 0 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+1 0 m
+0 0.333 l
+0 -0.333 l
+h
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fdouble(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+1 0 m
+0 0.333 l
+0 -0.333 l
+h
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="22.5 deg" value="22.5"/>
+<anglesize name="30 deg" value="30"/>
+<anglesize name="45 deg" value="45"/>
+<anglesize name="60 deg" value="60"/>
+<anglesize name="90 deg" value="90"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<dashstyle name="dash dot dotted" value="[4 2 1 2 1 2] 0"/>
+<dashstyle name="dash dotted" value="[4 2 1 2] 0"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="10 pts (~3.5 mm)" value="10"/>
+<gridsize name="14 pts (~5 mm)" value="14"/>
+<gridsize name="16 pts (~6 mm)" value="16"/>
+<gridsize name="20 pts (~7 mm)" value="20"/>
+<gridsize name="28 pts (~10 mm)" value="28"/>
+<gridsize name="32 pts (~12 mm)" value="32"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="56 pts (~20 mm)" value="56"/>
+<gridsize name="8 pts (~3 mm)" value="8"/>
+<opacity name="10%" value="0.1"/>
+<opacity name="30%" value="0.3"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="75%" value="0.75"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="ultrafat" value="2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Huge" value="\Huge"/>
+<textsize name="LARGE" value="\LARGE"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="huge" value="\huge"/>
+<textsize name="large" value="\large"/>
+<textsize name="script" value="\scriptsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="center" begin="\begin{center}" end="\end{center}"/>
+<textstyle name="item" begin="\begin{itemize}\item{}" end="\end{itemize}"/>
+<textstyle name="itemize" begin="\begin{itemize}" end="\end{itemize}"/>
+<layout paper="397 134" origin="0 0" frame="397 134"/>
+<tiling name="falling" angle="-60" step="4" width="1"/>
+<tiling name="rising" angle="30" step="4" width="1"/>
+</ipestyle>
+<page>
+<layer name="axes"/>
+<layer name="curves"/>
+<layer name="points"/>
+<layer name="labels"/>
+<view layers="axes curves points labels" active="curves"/>
+<path layer="axes" stroke=".48" pen="0.55" arrow="normal/4.4">
+10 65 m
+150 65 l
+</path>
+<path layer="axes" stroke=".48" pen="0.55" arrow="normal/4.4">
+80 9 m
+80 120 l
+</path>
+<text layer="labels" transformations="translations" pos="155 55" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">\operatorname{Re} z</text>
+<text layer="labels" transformations="translations" pos="80 128" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">\operatorname{Im} z</text>
+<path layer="points" fill="black" stroke="black" pen="0.72">
+2.3 0 0 2.3 32 65 e
+</path>
+<text layer="labels" transformations="translations" pos="32 53" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">-\sqrt{\varepsilon}</text>
+<path layer="curves" stroke="black" pen="0.92" arrow="normal/5.1">
+34 65 m
+69 65 l
+</path>
+<path layer="points" fill="white" stroke="black" pen="0.9">
+2.6 0 0 2.6 80 30 e
+</path>
+<text layer="labels" transformations="translations" pos="102 30" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">-\mathrm i\sqrt{\varepsilon}</text>
+<path layer="curves" stroke="black" pen="0.92" arrow="normal/5.1">
+80 61 m
+80 36 l
+</path>
+<path layer="points" fill="black" stroke="black" pen="0.72">
+2.3 0 0 2.3 128 65 e
+</path>
+<text layer="labels" transformations="translations" pos="128 53" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">\sqrt{\varepsilon}</text>
+<path layer="curves" stroke="black" pen="0.92" arrow="normal/5.1">
+126 65 m
+91 65 l
+</path>
+<path layer="points" fill="white" stroke="black" pen="0.9">
+2.6 0 0 2.6 80 100 e
+</path>
+<text layer="labels" transformations="translations" pos="102 100" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">\mathrm i\sqrt{\varepsilon}</text>
+<path layer="curves" stroke="black" pen="0.92" arrow="normal/5.1">
+80 69 m
+80 94 l
+</path>
+<path layer="points" fill="black" stroke="black" pen="0.72">
+1.5 0 0 1.5 80 65 e
+</path>
+<text layer="labels" transformations="translations" pos="72 72" stroke="black" type="label" halign="center" valign="center" size="small" style="math">0</text>
+<path layer="axes" stroke="black" pen="1" arrow="normal/5.1">
+208 56 m
+382 56 l
+</path>
+<path layer="axes" stroke=".48" pen="0.55" arrow="normal/4.4">
+295 6 m
+295 119 l
+</path>
+<text layer="labels" transformations="translations" pos="390 56" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">a</text>
+<text layer="labels" transformations="translations" pos="295 127" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">b</text>
+<path layer="curves" stroke="black" pen=".9" dash="[4 2.4] 0">
+222 117 m
+270.667 35.667
+319.333 35.667
+368 117 c
+</path>
+<text layer="labels" transformations="translations" pos="242 113" stroke="black" type="label" halign="left" valign="center" size="normal" style="math">4b=a^2</text>
+<text layer="labels" transformations="translations" pos="356 44" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">b=0</text>
+<path layer="curves" stroke="black" pen="0.92" arrow="normal/5.1">
+295 25 m
+295 49 l
+</path>
+<path layer="curves" stroke="black" pen="0.92" arrow="normal/5.1">
+295 60 m
+295 81 l
+</path>
+<path layer="points" fill="black" stroke="black" pen="0.72">
+2.3 0 0 2.3 295 25 e
+</path>
+<path layer="points" fill="white" stroke="black" pen="0.9">
+2.6 0 0 2.6 295 87 e
+</path>
+<path layer="points" fill="black" stroke="black" pen="0.72">
+1.7 0 0 1.7 295 56 e
+</path>
+<text layer="labels" transformations="translations" pos="307 25" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">-\varepsilon</text>
+<text layer="labels" transformations="translations" pos="304 87" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">\varepsilon</text>
+<text layer="labels" transformations="translations" pos="288 47" stroke="black" type="label" halign="center" valign="center" size="small" style="math">0</text>
+</page>
+</ipe>
