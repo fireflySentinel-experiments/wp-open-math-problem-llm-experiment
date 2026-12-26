@@ -1,0 +1,1003 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdfauthor={Qiyuan Gu},pdftitle={A complete nonproperly embedded minimal surface in three-space}]{hyperref}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{section}{Section}{Sections}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\YY}{\mathsf Y}
+\newcommand{\e}{\mathrm e}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\wh}{\widehat}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bq}[2]{\langle #1(#2),#2\rangle}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\title{A complete nonproperly embedded minimal surface in three-space}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a connected, complete, embedded minimal surface without boundary in $\R^3$ whose closure consists of the surface and a disjoint plane. The surface is doubly periodic and lies on one side of this plane. In the horizontal quotient, consecutive punctured tori are joined by increasingly fine rectangular arrays of catenoidal necks. Conservation of vertical flux makes the waist radius quadratic in the mesh, while a horizontal displacement of consecutive arrays makes the distance between their waists at least linear in the mesh. We solve the conformality equations by separating successive changes of lattice. The estimates use the response of two semi-infinite stacks to a change of lattice, including the redistribution of vertical flux among the necks.
+\end{abstract}
+
+\section{Introduction}
+
+Calabi's questions on complete minimal surfaces concerned the size of the image of the surface and of its projections. As recounted in the introduction to \cite{CM}, the examples of Jorge and Xavier in a slab and of Nadirashvili in a ball resolved the corresponding questions for immersions. For embeddings, one of the questions in the Calabi--Yau problem asks whether a complete embedded minimal surface without boundary in Euclidean three-space must be proper \cite[Section 7]{Perez}. Completeness requires every divergent path to have infinite length. Properness requires such paths to leave every compact subset of the ambient space.
+
+Colding and Minicozzi \cite[Corollary 0.13]{CM} proved properness for surfaces of finite topology. Meeks and Rosenberg \cite{MR} established it under a positive lower bound on the injectivity radius. For finite genus with infinitely many ends, Meeks, P\'erez and Ros \cite[Theorem 1.3(3-B)]{MPR} proved properness when there are at most countably many limit ends. At infinite genus unbounded curvature can occur on a properly embedded example \cite{Tends}. In dimensions $n\ge 3$, Aryan and McWeeney \cite[Theorem 2]{AM} constructed complete nonproperly embedded minimal hypersurfaces in $\R^{n+1}$ by successively attaching ends asymptotic to parallel planes. A two-dimensional catenoid has logarithmic growth at both ends. In dimension two we use a large number of necks in each of a sequence of compact horizontal quotients.
+
+\begin{theorem}\label{th:main}
+There is a connected smooth surface $M$ without boundary and a complete minimal embedding $F:M\longrightarrow\R^3$ with
+\[
+ F(M)\subset\{x_3<0\},\qquad
+ \overline{F(M)}=F(M)\cup\{x_3=0\}.
+\]
+The image is invariant under two independent horizontal translations and is properly embedded in the open half-space. The surface has infinite genus, and its curvature is unbounded in every neighborhood of every point of the boundary plane. In particular $F$ is not proper in $\R^3$.
+\end{theorem}
+
+In our example a single surface accumulates on the plane. This requires control of infinitely many scales on the same surface. In constructions by opening nodes on tori, the number of necks between consecutive tori can vary over a finite vertical period \cite[Sections 2.2 and 5.6]{Tgenus}. In an infinite stack with uniformly separated nodes, one can vary the placement of the necks without a vertical period \cite{CT}. The issue of unbounded numbers of necks already occurs for the nonperiodic Riemann examples with handles \cite[Remark 2.5]{MT}. A construction on the round three-sphere uses two alternating rectangular lattices to place the catenoidal bridges \cite[Remark 1.3]{Wiygul}. We use an infinite sequence of changes of horizontal period within a fixed ambient quotient.
+
+Suppose the horizontal area per neck is $A d^2$ and the vertical flux per unit horizontal area is $2\pi a$. The leading waist radius is $a A d^2$. At radius comparable to $d$, the height of a half-neck is of order $a d^2\log(1/(ad))$. On the other hand, consecutive arrays in a long stretch of the stack are offset by half a lattice vector. A path through this stretch must travel a distance at least of order $d$ per layer. With $d=2^{-j}$ we use order $d^{-3/2}$ layers before changing scale. The resulting height series converges and the length series diverges.
+
+The construction requires a single $a>0$ for all scales. A separate smallness condition for each finite collection of tori could collapse the entire surface. We first solve for one change of lattice, with infinitely many layers of constant mesh on either side. On its own horizontal period cell this problem has bounded complexity. On the full torus, the same surface must respond to perturbations that can have much longer periods. We compute this response at all the horizontal characters. At short wavelengths the principal operator comes from a complex quadratic form of elliptic functions. At long wavelengths the height equation has a pole of order two in the frequency. The vertical flux must then be allowed to vary even to compute the leading horizontal response.
+
+We will choose the aspect ratio and the flux so that inversion at a change of lattice costs at most a fixed power of the reciprocal mesh. The influence of a distant change decays exponentially in the number of intervening layers times the mesh. These two estimates allow the simultaneous solution of the equations on the infinite surface. The necks have shrinking waists and become dense along the limiting plane. In particular the closure fails to be a smooth minimal lamination, distinguishing the two questions on accumulation in \cite[Section 7]{Perez}.
+
+\section{The arrays and the local problems}\label{sec:arrays}
+
+Put $L=2\pi$. We identify the horizontal plane with $\C$, write
+\[
+ \Gamma(s,h)=s\Z+\ii h\Z,\qquad
+ \Lambda=\Gamma(1,2b),\qquad \T=\C/\Lambda,
+\]
+and take $b$ large. A \emph{level} is the set of necks between two consecutive sheets. The levels are indexed by $k\in\Z$. Sheet $k$ lies between levels $k$ and $k+1$. The reference points at a level form a translate of a rectangular lattice, taken modulo $\Lambda$. Each point is a label $e$ for one neck. Its reference position is $p_e^0$. Within a sequence of equal lattices each successive translate is obtained by adding half the short horizontal period. At scale $d=2^{-j}$, $j\ge 0$, the long side is halved first and then the short side. The two changes are
+\begin{align}
+ \YY:\quad &\Gamma(d,2bd)\longrightarrow\Gamma(d,bd),
+       &&\text{translation } d/2,\label{eq:Y}\\
+ \XX:\quad &\Gamma(d,bd)\longrightarrow\Gamma(d/2,bd),
+       &&\text{translation } \ii bd/2.\label{eq:X}
+\end{align}
+The translation is added to the old origin to obtain the new one. We start with $\Gamma(1,2b)$, with origin zero at its last level. It extends downwards indefinitely. Above it the changes alternate, starting with $\YY$. The distance in level indices from either change at scale $d$ to the next change is
+\begin{equation}\label{eq:spacing}
+ m_j=\lceil M_0 d^{-3/2}\rceil .
+\end{equation}
+Here $M_0$ will be chosen large after $a$ and $b$. Every reference array is invariant under $p\mapsto-p$ in $\T$. Indeed twice its origin belongs to its lattice. We impose the corresponding half-turn on the entire construction.
+
+For the two changes in \eqref{eq:Y} and \eqref{eq:X}, a \emph{single change} has the old lattice at all $k\le0$ and the new one at all $k\ge1$, with the same rule of translation on either side. A \emph{constant stack} has one lattice at all levels, with alternating translates. In calculations at one change the unit of length is $d$. In these units the ambient horizontal period lattice is $d^{-1}\Lambda$, and we use
+\begin{equation}\label{eq:units}
+ \eps=ad,\qquad \ell=-\log\eps,\qquad \lambda=\frac{1}{2\ell}.
+\end{equation}
+Write $\Gamma_i=\Gamma(s_i,h_i)$ for the two lattices in these units, $i=0,1$ in increasing order of level. Their areas are $A_i=s_i h_i$ and $A_1=A_0/2$. An old cell contains one site per old level and two per new level. The separation of all the reference points on any one sheet is at least $1/4$ in these units.
+
+The following estimate is the main analytic step. The equations and their norms are given in \cref{sec:plumbing}. The inverse in the statement includes the variables used for the Laurent expansions. Its entries are operators between all the data at two specified levels, with data on the intervening sheets assigned to their lower level.
+
+\begin{proposition}\label[proposition]{prop:local}
+There are $b$ arbitrarily large and $a>0$ arbitrarily small for which the following assertions hold simultaneously for all $j$ and both changes.
+\begin{enumerate}[label=(\roman*)]
+\item The equations at a single change have a solution periodic under the old lattice. In the scaled variables the solution is uniformly bounded. On each side it differs from the constant stack on that side by at most $C\e^{-c|k|}$.
+\item On the full horizontal torus, with the half-turn imposed, the linearized equations have an inverse with entries bounded by
+\begin{equation}\label{eq:kernelbound}
+ C\exp(C\ell-cd|k-l|).
+\end{equation}
+\end{enumerate}
+The constants are independent of the scale and the locations of the two levels.
+\end{proposition}
+
+We prove (i) in \cref{sec:background}. The proof of (ii) occupies \cref{sec:reduction,sec:symbols,sec:short,sec:long,sec:inverse}. In \cref{sec:assembly} we use \eqref{eq:spacing} to solve the equations on all the sheets at once. We prove embeddedness and completeness in \cref{sec:geometry}.
+
+\section{Harmonic coordinates on the joined tori}\label{sec:plumbing}
+
+We give the equations in the units of a single change. Their construction uses the regular and polar parts of harmonic coordinates on each punctured torus. This is useful when the number of punctures in the ambient quotient grows without bound. In particular, it keeps the equations local in the level index before inversion. For opening infinitely many nodes with bounded incidence see \cite{Tnodes}.
+
+\subsection{The maps and their periods}
+
+For a site $e$ at a level with cell area $A$, the variables include
+\[
+ p_e=p_e^0+u_e,\qquad Q_e=A(1+v_e),\qquad \sum_{e\ \mathrm{at\ level}\ k}v_e=0 .
+\]
+The horizontal displacement $u_e$ is complex and $v_e$ is real. The vertical flux at this neck will be $L\eps Q_e$ in the current units. We let $\sigma_{se}=1$ for the sheet $s$ above the neck and $-1$ for the sheet below. The auxiliary residues are complex numbers $\mu_e$. The variables $u,\mu$ are odd under the half-turn, and $v$ is even. In particular $\sum_e\mu_e=0$ on each level. The two ends of a neck have complex parameters $T_{se}$ conjugate to one another, near $Q_e^2/4$.
+
+The parameter torus for sheet $s$ has lattice $D_s^{-1}(d^{-1}\Lambda)$, where
+\[
+ D_s z=z+\eps^2\overline{\beta_s}\bar z,\qquad \beta_s\in\C .
+\]
+Its punctures $q_{se}$ are specified by $D_s q_{se}=p_e+y_{se}$, with $y$ odd. At the two ends $s,s'$ of a neck we use $w=z-q_{se}$ and $w'=z'-q_{s'e}$, and identify annuli by
+\begin{equation}\label{eq:annulus}
+ w'=\frac{\eps^2 T_{se}}{\bar w}.
+\end{equation}
+The complex structures can be conjugated on alternate sheets. The resulting surface is orientable and these are conformal charts for the abstract surface with either choice of orientation. Equivalently we take each sheet down to $|w|=\eps\sqrt{|T_{se}|}$ and identify these circles, using \eqref{eq:annulus} for charts across them.
+
+On the parameter torus of sheet $s$ let $G_s$ be the real, mean-zero Green function with
+\[
+ \Delta G_s=L(\delta_0-1/\mathrm{area}),\qquad
+ G_s(z)=\log|z|+G_s^*(z)\quad\text{near }0,
+\]
+where $\Delta=\partial_x^2+\partial_y^2$ and $G_s^*$ is smooth near zero. We use the periodic functions
+\[
+ \Psi_{s,m}=\frac{2(-1)^{m-1}}{(m-1)!}\partial_z^m G_s,\qquad m\ge1 .
+\]
+Their polar parts are $z^{-m}$. The regular part of $\Psi_{s,1}$ has an antiholomorphic linear term. For $m\ge2$ the functions are meromorphic.
+
+At each side of a neck we introduce three holomorphic germs $f,g,h$ vanishing at zero. Their norm is $\sum_{m\ge1}|c_m|r^m$ for Taylor coefficients $c_m$, where $r$ is a fixed small radius. We use radii smaller than $1/100$ and specify the change of units below. Thus the space of germs is the weighted $\ell^1$ space of Taylor coefficients, viewed as a real Banach space. The regular nonconstant parts of the horizontal and vertical maps are required to be
+\begin{equation}\label{eq:regular}
+ w+\eps^2(f(w)+\overline{g(w)}),\qquad \eps\re h(w)
+\end{equation}
+respectively. The half-turn takes $f,g$ to $-f(-w),-g(-w)$ and $h$ to $h(-w)$. In the following formulas a prime on a Taylor coefficient denotes the opposite side of the neck. Put
+\begin{equation}\label{eq:negative}
+ \begin{aligned}
+ f^-_m&=(\eps^2\overline{T_{se}})^m\overline{g'_m},\\
+ g^-_m&=\mathbf 1_{m=1}\overline{T_{se}}+
+             (\eps^2\overline{T_{se}})^m\overline{f'_m},\\
+ h^-_m&=(\eps^2\overline{T_{se}})^m\overline{h'_m}.
+ \end{aligned}
+\end{equation}
+These are precisely the coefficients obtained by substituting \eqref{eq:annulus} in \eqref{eq:regular}. With kernels evaluated at $z-q_{se}$ and sums taken over the punctures of the sheet, the maps are
+\begin{equation}\label{eq:maps}
+\begin{aligned}
+ X_s&=D_s z+\eps^2\left(2\sum_e\sigma_{se}\mu_eG_s+
+ \sum_{e,m}\left(f^-_{se,m}\Psi_{s,m}+
+                 \overline{g^-_{se,m}\Psi_{s,m}}\right)\right),\\
+ Z_s&=H_s+\eps\left(\sum_e\sigma_{se}Q_eG_s+
+                   \re\sum_{e,m} h^-_{se,m}\Psi_{s,m}\right).
+\end{aligned}
+\end{equation}
+The sums of the signed residues vanish on each sheet. Thus these maps are harmonic, $X_s$ has the prescribed horizontal periods and $Z_s$ is single valued. For small $\eps$ the series converge on the punctured tori down to the waist circles and across them. Indeed the polar series converge for $|w|>\eps^2|T_{se}|/r'$ with $r'$ the opposite radius, and the regular parts converge on slightly larger discs than those used in the norm. We give uniform estimates below.
+
+We require the regular nonconstant parts of \eqref{eq:maps} to equal \eqref{eq:regular}, after removing the logarithms and negative powers. Write $x_{se},\eps z_{se}$ for the regular constants of $X_s,Z_s-H_s$, respectively, in a lift near $p_e$. The constant terms must satisfy
+\begin{align}
+ x_{se}+\sigma_{se}\eps^2\mu_e\log|\eps^2 T_{se}|&=p_e,\label{eq:horiz}\\
+ H_k-H_{k-1}+\eps\left(\sum_{s=k-1,k}\sigma_{se}z_{se}
+              +Q_e\log|\eps^2 T_{ke}|\right)&=0
+ \qquad(e\text{ at level } k).\label{eq:vert}
+\end{align}
+In \eqref{eq:vert} we project the expression in parentheses off its level mean and multiply it by $A$. This gives the equation for $v$. The mean determines $H_k-H_{k-1}$ afterwards, with no vertical cycle to close. For example, the logarithmic terms in $X$ on the two sides are $2\sigma_{se}\eps^2\mu_e\log|w|$ and $-2\sigma_{se}\eps^2\mu_e\log|w'|$. Their difference is $2\sigma_{se}\eps^2\mu_e\log|\eps^2 T_{se}|$, exactly canceled by the difference of constants in \eqref{eq:horiz}. The vertical computation gives \eqref{eq:vert}. Together with \eqref{eq:negative} these are identities on the annuli, with the horizontal map taken modulo the prescribed periods. In particular, a path through two different necks of the same level has no additional period condition.
+
+\subsection{Conformality and the choice of units}
+
+Let
+\[
+ \cH_s=\eps^{-2}\big((X_s)_z(\overline{X_s})_z+((Z_s)_z)^2\big).
+\]
+We use its Laurent coefficients $[m]_{se}$ at the necks. In forming these coefficients off a solution we use the germs in \eqref{eq:regular}, the polar parts in \eqref{eq:negative}, and the indicated logarithmic terms. For the last equation below we use the actual maps \eqref{eq:maps}. Our equations are
+\begin{equation}\label{eq:hopf}
+ [-2]_{ke}=0,\qquad [-1]_{ke}-[-1]_{k-1,e}=0,\qquad
+ 2\overline{[-1]_{ke}+[-1]_{k-1,e}}=0,\qquad
+ \av_s\cH_s=0 .
+\end{equation}
+The first three equations are complex equations indexed by necks at level $k$. The last is one complex equation per sheet. Here $\av_s$ is a weighted average supported off smaller fixed discs at the punctures. We take a smooth cutoff in the physical positions $D_s z$ relative to the reference points, zero within radius $r/4$ and one outside radius $r/2$ at each site, and normalize the integral of the product to one. Displacements are kept much smaller than these radii. This choice commutes with the translations preserving the arrays and with the half-turn. The equations for $u$ are the third equations of \eqref{eq:hopf}. The other variables besides $u,v$ will be called auxiliary variables.
+
+A change of short side requires local units for these equations. In physical units let $d_e$ be the short side of the lattice of $e$, and let $d_s$ be the larger of the short sides on sheet $s$. At a site we measure lengths in units of $d_e$, use $\eps_e=ad_e$, and take the physical germ radius $r_*d_e$ for a fixed $0<r_*<1/100$. On a sheet we use $d_s$ for $\beta_s$ and for the last equation of \eqref{eq:hopf}. For example, the physical vertical logarithmic coefficient is $\sigma_{se}d_e\eps_e Q_e$, the horizontal one is $2\sigma_{se}d_e\eps_e^2\mu_e$, and the gluing parameter is $d_e^2\eps_e^2 T_{se}$. A regular part is multiplied by $d_e$ after evaluating \eqref{eq:regular} at $w/d_e$. In particular the unsigned vertical residues on each entire level sum to $a\,\mathrm{area}(\T)$, since $d_e^2 A$ is the physical area per site. This gives the required cancellation even on a sheet joining arrays with different short sides. To pass from units $d_e$ to a common unit $d$, the variables $u,y,Q,\mu,T$ are multiplied respectively by
+\[
+ t,\quad t,\quad t^2,\quad t^3,\quad t^4,\qquad t=d_e/d .
+\]
+The germ radius becomes $tr_*$, and $f,g,h$ become $t^3 f(w/t),t^3g(w/t),t^2 h(w/t)$. The sheet variable $\beta_s$ is multiplied by $(d_s/d)^2$. For example the new vertical regular constant in \eqref{eq:vert} is $t^2(z_{se}-\sigma_{se}Q_e\log t)$. At the same time $\log|\eps^2 t^4 T_{se}|=\log|\eps_e^2 T_{se}|+2\log t$. The two changes cancel in \eqref{eq:vert}, and the same cancellation occurs in \eqref{eq:horiz}. Thus on any single change all variable and equation norms in the two conventions are uniformly equivalent. For example a Laurent coefficient of degree $m$ of the normalized quadratic differential changes by $t^{2-m}$, and the projected and multiplied height equation changes by $t^4$. The mean is always projected within a single level, where this factor is common. On the whole surface we use the physical quadratic differential, without the local normalizing factors, when comparing different sheets.
+
+For clarity, the residuals of the germ equations are the differences in the scaled Taylor coefficients in \eqref{eq:regular}. In particular, when extracting the regular germs on a disc we first subtract the entire polar part at its center. The resulting horizontal regular germ has linear term $D_s w$ plus terms divisible by $\eps^2$, so subtraction of $w$ and division by $\eps^2$ is regular at zero parameters. The height germ is divided by $\eps$. The horizontal constant equation is a length in the site unit. All remaining residuals are as specified above. At each level we take the maximum of the component norms, using the germ norm for series and including the next sheet. Every residual depends only on data a bounded number of levels away.
+
+\begin{lemma}\label[lemma]{lem:conformal}
+For uniformly bounded scaled data, with $Q,|T|$ bounded away from zero and the indicated displacements small, a solution of the equations gives a weakly conformal harmonic map if $a$ is sufficiently small.
+\end{lemma}
+
+\begin{proof}
+At a solution the two physical quadratic differentials agree across the seam according to
+\[
+ P_s(w)=\bar\tau^{\,2} w^{-4}\overline{P_{s'}(\tau/\bar w)},\qquad
+ \tau=d_e^2\eps_e^2 T_{se}
+\]
+with $T_{se}$ in site units. In particular the two coefficients of degree $-2$ are conjugate and the vanishing of the simple coefficients gives the vanishing of those of degree $-3$. Thus all polar coefficients through order three vanish on both sides.
+
+Let $N$ be the supremum of $|P_s|$ off the discs of radii $r_*d_e/8$ about the actual punctures, assumed finite for the moment. For $m\ge4$ the polar coefficient of order $m$ is bounded by
+\[
+ N|\tau|^{m-2}(r_*d_e/8)^{4-m},
+\]
+by Cauchy's formula on the opposite circle. For $m\ge 3$ the functions $\Psi_{s,m}$ are the absolutely convergent translates of $w^{-m}$, as follows by differentiating the periodic Green function. On the region defining $N$ the sum of their absolute bounds over the punctures is at most $(C/d_s)^m$. This follows by counting separated points in annuli of width comparable to $d_s$ in the plane. The sum of the polar parts completed by these periodic functions has supremum at most $Ca^4 N$. Subtracting it leaves a holomorphic function on the full torus, hence a constant. The average in \eqref{eq:hopf} bounds that constant by the same quantity. It follows that $N=0$.
+
+Finiteness of $N$ also follows directly from \eqref{eq:maps}. In units $d_s$, there are $O_b(d_s^{-2})$ sites. Away from the discs, first derivatives of the Green function and of the completed polar terms are bounded by $C_b$ and $C_b^m$ per site, respectively. For the vertical logarithms this crude bound need not be uniform after multiplication by $\eps_s$. Instead, the first derivative of $G_s$ is bounded by $C_b/\dist(z,0)$ in the parameter torus, by scaling its fixed shape. Its sum over the sites off the discs is $O_b(1/d_s)$. This bounds the vertical gradient uniformly. The horizontal logarithms carry an additional factor $\eps_s$, and the other terms carry at least $\eps_s^2$. This proves the assertion.
+\end{proof}
+
+We record also a coarse estimate for the nonlinear equations. On a fixed small ball about bounded separated data as above, the equations and their first two derivatives on any row, in the maximum norms, are bounded by
+\begin{equation}\label{eq:coarse}
+ C\exp(C\ell)
+\end{equation}
+in a neighborhood of scale $d$. In fact $G_s$ in units $d$ is a rescaling of a mean-zero Green function on a torus of bounded shape. Removing its logarithm at the pole costs at most $C(1+|\log d|)$ in the regular constant. On separated discs its derivatives of order $m\ge1$ are bounded by $C^m m!$, and the same bounds with a changed $C$ hold for the regular parts. Two differentiations with respect to sites and the shape cost at most a fixed power of $d^{-1}$, by pulling back to the fixed torus. The shape dependence can also be obtained by cutting off the logarithm and solving the resulting smooth Poisson equation by Fourier series. For each $m$ the factors in \eqref{eq:negative} for the nonleading terms are bounded by $(C\eps^2)^m$ times the germ norm. Cauchy estimates on discs twice the germ radii give the asserted bounds in the Taylor norms, including after differentiating twice. Summing over the sites and using the stated normalizations gives \eqref{eq:coarse}. This argument applies to arbitrary nearby data, without additional translation symmetry.
+
+\section{One change in its own period cell}\label{sec:background}
+
+\subsection{The principal equations}
+
+On a horizontal torus with the original Euclidean metric let $G$ denote its Green function with the preceding normalization. For the diagonal entry of $G(p_e-p_f)$ we use the regular value at zero. We denote this convention by $G^{\circ}_{ef}$. Consider the expression
+\begin{equation}\label{eq:energy}
+ \cE=\frac12\sum_s\sum_{e,f\in s}
+           \sigma_{se}\sigma_{sf}Q_eQ_f G^{\circ}_{ef}
+       +\sum_e Q_e^2\big(\log(\eps Q_e/2)-1/2\big).
+\end{equation}
+Only derivatives in finitely many rows are meant. In particular we do not need convergence of this sum. The variables are $u,v$, and the derivative in $v$ is projected onto the level mean-zero space.
+
+We explain how \eqref{eq:energy} enters the exact equations. In the germ variables,
+\begin{equation}\label{eq:residues}
+ \begin{aligned}
+ [-2]_{se}&=-\overline{T_{se}}+Q_e^2/4+O(\eps^2),\\
+ [-1]_{se}&=\sigma_{se}\big(\bar\mu_e+Q_e h_{se,1}/2\big)+O(\eps^2).
+ \end{aligned}
+\end{equation}
+Here and below we work on bounded sets of the scaled variables. These errors and their derivatives in the germs and neck data are $O(\eps^2)$. Indeed $(X_s)_z$ has leading term 1, and $\eps^{-2}\partial_z\overline{X_s}$ has principal terms $\sigma_{se}\bar\mu_e/w-\overline{T_{se}}/w^2$. Also $2(Z_s)_z/\eps$ begins with $\sigma_{se}Q_e/w+h'_{se}(w)$, where here the prime means differentiation. The remaining contributions follow by \eqref{eq:negative} on a fixed circle.
+
+At leading order \eqref{eq:horiz} gives $y=0$, the double coefficient gives $T=Q^2/4$, and the height germ has first coefficient
+\[
+ h_{se,1}=2\partial_z\sum_{f\in s}\sigma_{sf}Q_f G(z-p_f)\big|_{z=p_e}^{\rm reg}.
+\]
+The difference of the simple coefficients determines $\mu_e$. Their sum, with the factor and conjugation in \eqref{eq:hopf}, is the $u_e$ gradient of \eqref{eq:energy}. The height equation gives its $v_e$ gradient since
+\[
+ Q_e\log(\eps^2 Q_e^2/4)
+     =\frac{\dd}{\dd Q_e}\big[Q_e^2(\log(\eps Q_e/2)-1/2)\big].
+\]
+The average equation determines $\beta_s$ with coefficient one. To see the last assertion, the leading part of $\eps^{-2}\partial_z\overline{X_s}$ off the punctures is
+\[
+ \beta_s+2\sum_e\sigma_{se}\bar\mu_e\partial_z G(z-p_e)
+           +\sum_e\overline{T_{se}}\,\partial_z\Psi_1(z-p_e).
+\]
+The regular horizontal germs are then determined by \eqref{eq:maps}. This order of elimination will be used for the linearization as well.
+
+\subsection{The symmetric solution}
+
+On the old torus $\C/\Gamma_0$ the number of sites on any sheet is at most four. Solving there gives exactly the old-periodic equations in a larger quotient. In fact the sum of the translates of a mean-zero Green function over a finite group of periods is the mean-zero Green function of the smaller torus, by the Poisson equation and the mean. The same identity holds for its derivatives, with the corresponding regularization at a site.
+
+Multiply the $v$ equation by $\lambda$ and regard $\lambda,\eps^2,\eps^2\ell$ as independent small parameters, separating the logarithms in \eqref{eq:horiz} and \eqref{eq:vert}. In the old cell the equations are smooth in these parameters at zero on the space of bounded sequences, by \eqref{eq:negative} and the fixed separation. The leading $v$ equation is $-A^2 v=0$. At the reference positions with $v=0$, each point is a center of symmetry of both arrays on either incident sheet. Thus the leading regular vertical gradients vanish and $u=y=\mu=0$ solves the position and residue equations.
+
+For a change of type $\YY$, the half-turn fixes all sites separately modulo $\Gamma_0$. For $\XX$ it fixes every old site and the two sites of the first new level. On the second new level the horizontal coordinates are $1/4$ and $3/4$ modulo one, up to a common half-period. The half-turn interchanges these, and the same holds at every other new level thereafter. An opposite displacement of the two sites is allowed on precisely the interchanged levels. At zero parameters its linearized equation is diagonal in these levels, since adjacent levels have fixed positions.
+
+We compute its coefficient. For $z\in\C$ put
+\begin{equation}\label{eq:realmatrix}
+ S(z)=\begin{pmatrix}\re z&-\im z\\-\im z&-\re z\end{pmatrix}.
+\end{equation}
+Then $\nabla^2\log|z|=-S(z^{-2})$. For a horizontal row of spacing $s$ the same-row coefficient, in units $L^2/s^2$, is
+\[
+ \frac{1}{L^2}\sum_{n\ne0}\frac{(-1)^n-1}{n^2}=-\frac18 ,
+ \qquad
+ \frac1{L^2}\sum_{n\in\Z}\frac1{(n+1/2)^2}=\frac14
+\]
+for the self-interaction and the adjacent half-shifted row respectively. The other rows give $O(\e^{-\pi h/s})$ by summing along each horizontal line, as in \cref{lem:rows} below. The constant background Hessian of the periodic Green function cancels by neutrality and the opposite displacements. Thus after division by $L^2 A_1^2$ the coefficient per site from the two incident sheets is
+$2s_1^{-2}S(1/8+O(\e^{-\pi h_1/s_1}))$, which is invertible.
+
+It follows from the order of elimination above that the limiting derivative is invertible on the half-turn invariant space. Its inverse has finite range in the level index. Indeed the height row first determines $v$, then the constant equations determine $y$ and the double coefficients determine $T$. The vertical germs can now be expressed in terms of $u$ and the given data. The position equation just computed determines $u$, and the remaining equations successively determine $\mu,\beta,f,g$. The same reasoning on a constant stack in its own cell has no free displacement at all.
+
+The implicit function theorem gives a bounded solution, smooth in the three small parameters and in $b$ on compact intervals of sufficiently large aspect ratios. In particular,
+\begin{equation}\label{eq:background}
+ u,\mu,v=O_b(\ell^{-1}),\qquad y=O_b(\eps^2),\qquad
+ T_{se}=Q_e^2/4+O_b(\eps^2).
+\end{equation}
+For $y$ we used $\ell|\mu|=O_b(1)$ in \eqref{eq:horiz}. On either tail the difference from the corresponding constant stack is $O_b(\e^{-c|k|})$. One proof uses the contraction obtained by subtracting the equations multiplied by the limiting inverse. Its contraction factor can be taken less than $1/2$, and each iteration uses only a fixed number of neighboring levels. Starting with the zero-parameter solution, the iterates agree with the constant-stack iterates until this range of dependence reaches the change. On the fine tail, constant-stack data repeat in the old cell, and the limiting inverse on that tail acts on the repeated data by the constant-stack inverse, by the same triangular elimination. This proves \cref{prop:local}(i). The derivative in the trivial character, with the half-turn imposed, also has an inverse with entries $O_b(\e^{-c|k-l|})$, by the Neumann series about the limiting derivative.
+
+For later use, in a change of type $\YY$ the first two fine sites are in the old horizontal row and in the intervening row, respectively. At these two sites,
+\begin{equation}\label{eq:fluxbias}
+ v_1=\lambda g_b+O_b(\lambda^2),\qquad
+ v_2=-\lambda g_b+O_b(\lambda^2),\qquad
+ g_b=G_{\Gamma_0}(1/2+\ii b)-G_{\Gamma_0}(1/2).
+\end{equation}
+All other $v$ are $O_b(\lambda^2)$. To first order the only height difference between the two sublattices comes from the old site, with weight $2A_1$. Subtracting the two height equations gives \eqref{eq:fluxbias}. The horizontally constant Fourier term of $G_{\Gamma_0}$ is $\pi |y|-\pi y^2/(2b)$ up to a constant on $|y|\le b$. The nonconstant terms at the two specified points are bounded as $b\to\infty$, by the Fourier series of $\log|2\sin\pi z|$ and its vertical translates. Thus $g_b=\pi b/2+O(1)$.
+
+\section{Reduction of the linearized equations}\label{sec:reduction}
+
+The solution on the old torus must be varied on the much larger torus $\C/(d^{-1}\Lambda)$. We give the estimates which relate its exact linearization to \eqref{eq:energy}. Throughout the estimates $b$ belongs to a compact interval $[B,B+1]$ with $B$ sufficiently large. The constants may depend on this interval. We use complex Fourier coefficients of real vectors, complexifying real linear maps. In particular, the two real components of a horizontal displacement each have their own Fourier coefficient.
+
+\subsection{Characters and the Green function}
+
+Translations by $\Gamma_0$ preserve the background. Before imposing the half-turn, the nontrivial character spaces have zero sums for the variations of $\mu$ and $v$ at every level. They therefore define legitimate linearized harmonic coordinates. We use
+\[
+ \kappa=(Lx,\theta/h_0),\qquad -1/2\le x\le1/2,\quad
+ -\pi\le\theta\le\pi,\qquad p=|\kappa| .
+\]
+Here $s_0=1$, and the available $\kappa$ are characters of $\Gamma_0/(d^{-1}\Lambda)$. For a nontrivial character
+\begin{equation}\label{eq:minwave}
+ c_b d\le p\le C_b.
+\end{equation}
+All formulas in the reduced cells extend to continuous character parameters away from zero. We work with the phase $\e^{\ii\kappa\cdot p_e^0}$ at the reference points. In each layer the representatives for the orbits of sites are chosen in a bounded set modulo $\Gamma_0$, using the same choice when an array repeats. In particular the phase factors in a reduced cell and their derivatives have bounds independent of the layer index. The phase of an old lattice translate is accounted for by the character. On a fine level we use a mean and a difference, so that the coefficients after taking out the phase are $u+w,u-w$ for the displacements and $v+t,v-t$ for the relative fluxes. We use the same letters $u,v$ for the old coefficients and the fine means. The two fine characters differ by the reciprocal vector $g_*=(0,\pi/b)$ for $\YY$ and $g_*=(L,0)$ for $\XX$. In the formulas for pure fine sheets we always use the full second phase. Explicitly, with $p_*^0$ the first site at level 1, the two fields at any fine site have the form
+\[
+ \e^{\ii\kappa\cdot p_e^0}
+ \left((u_k,v_k)+\e^{\ii g_*\cdot(p_e^0-p_*^0)}(w_k,t_k)\right).
+\]
+The second factor in the difference term gives the two signs at level 1. At subsequent levels this convention multiplies the difference coefficient by a unit scalar relative to the two-sign convention. In particular it accounts for the quarter shifts in $\XX$. The half-turn interchanges opposite characters. We will invert on every nontrivial character before restricting to its invariant subspace.
+
+For a sequence let $\nabla_k u=u_{k+1}-u_k$. On finitely supported coefficients put
+\begin{equation}\label{eq:norm}
+ \cN^2=\sum_k\big(|\nabla_k u|^2+p^2|u_k|^2+
+                   p^{-2}|\nabla_k v|^2+2\ell|v_k|^2\big)
+        +\sum_{k\ge1}(|w_k|^2+2\ell|t_k|^2).
+\end{equation}
+We take the completion in this norm. For fixed $p,\ell$ this is $\ell^2$ with an equivalent norm. We pair equations with variations by summing over the sites per old cell, and divide by $L^2 A_0^2$. Thus on the two fine sites the pairing of mean and difference variables has a factor two. In an expression for a form such as \eqref{eq:energy} per old cell, the quadratic form on complex coefficients means the Hermitian extension of the real Hessian. Denote the resulting dual norm by $\cN^*$.
+
+The kernel for variation of a source with character $\kappa$ is the sum of the large-torus Green functions translated by the old lattice with the character as coefficient. In an undeformed cell its expansion is
+\begin{equation}\label{eq:blochG}
+ G_\kappa(z)=-\frac{L}{A_0}\sum_{q\in\Gamma_0^*}
+       \frac{\e^{\ii(\kappa+q)\cdot z}}{|\kappa+q|^2}.
+\end{equation}
+The dual lattice here includes the factor $2\pi$ and a zero denominator is omitted. The formula follows in distributions by applying $\Delta$ and checking the mean when $\kappa=0$. Under a change of variables $D_s$, the cell in the parameter plane is $D_s^{-1}\Gamma_0$, the wave vectors become $D_s^t(\kappa+q)$ and the cell area changes accordingly.
+
+We shall use the following consequence of \eqref{eq:blochG}. After subtracting the $q=0$ term and the local logarithm, the remaining kernels near a site, and the kernels off the sites with just the $q=0$ term removed, have uniformly bounded derivatives of every fixed order in position, $\kappa$, and cell parameters. Here and below a local logarithm at a translated site carries its phase. To see these bounds, subtract a cutoff logarithm at each lattice point with the corresponding phase. The Poisson equation for the remainder then has smooth right hand side with uniformly rapidly decreasing Fourier coefficients after removing the phase. Division at $q\ne0$ preserves this property under any fixed number of differentiations. The $q=0$ coefficient of the cutoff is smooth. On smaller discs the spatial Taylor estimates used in \eqref{eq:coarse} follow by adding back the elementary particular solution for the constant or plane-wave right hand side, or by Cauchy estimates on the harmonic regular part. More explicitly, the regular kernel after removing the pole in frequency and the local logarithm has a Laplacian proportional to a plane wave on each such disc. If $\alpha,\beta$ are the coefficients of $z,\bar z$ in the exponent on a disc centered at zero, an analytic particular solution for the wave is
+\[
+ \frac14\sum_{l,m\ge0}
+    \frac{\alpha^l\beta^m z^{l+1}\bar z^{m+1}}
+         {(l+1)!(m+1)!}.
+\]
+The remainder is harmonic, so its Taylor bounds follow from the circle integral on a larger disc. For the parameter derivatives one uses the same formula, centering the discs at the moving evaluation sites. In particular the regular kernels used for $\Psi_m$ and their fixed-order parameter derivatives have bounds $C^m$ on separated discs, after extracting the indicated Fourier term. The extracted plane wave in $\partial^m G_\kappa$ is $O_b(C^m p^{m-2})$.
+
+\subsection{The exact derivative and the logarithmic interactions}
+
+Write $U$ for the collection $(u,v,w,t)$. Let $B_\kappa$ denote the Hessian of \eqref{eq:energy} on this character at the actual displacements and fluxes of the single-change solution, using the undeformed metric. Let $B_\kappa^0$ be the same form with displacements and relative flux variations of the background set to zero, retaining the dependence of \eqref{eq:energy} on $\ell$. Both use the pairing just specified.
+
+\begin{lemma}\label[lemma]{lem:reduce}
+For all sufficiently small $a$, and at every nontrivial character, the auxiliary block of the linearization is invertible. After eliminating it, the operator $D_\kappa$ on $U$ satisfies
+\begin{align}
+ \|D_\kappa-B_\kappa\|_{\cN\to\cN^*}
+       &\le C\eps^2(\ell+p^{-2}),\label{eq:exacterr}\\
+ \|B_\kappa-B_\kappa^0\|_{\cN\to\cN^*}
+       &\le C/\ell .\label{eq:baseerr}
+\end{align}
+The auxiliary inversion and the maps in the elimination have ordinary sequence norm at most $C\e^{C\ell}$. These assertions hold with exponential conjugation in $k$, by weights $\e^{\varphi_k}$ with $|\nabla_k\varphi|\le c p$ for small fixed $c$. The change of $B_\kappa^0$ under this conjugation has norm at most $C c$ in \eqref{eq:norm}.
+
+For $p$ bounded below, \eqref{eq:exacterr} holds after any fixed number of derivatives in $b$ at fixed $x,\theta$, with at most polynomial losses in $\ell$. The same polynomial-loss assertion holds for $\ell\partial_\ell$ when $p\sqrt{\ell}$ stays in a compact subinterval of $(0,\infty)$. In this latter range \eqref{eq:baseerr} holds also for $\ell\partial_\ell$, in the norm at the point of differentiation.
+\end{lemma}
+
+\begin{proof}
+We first describe the Hessian of a single sheet. Index its sites modulo $\Gamma_0$ by $i$, and put $r_i=p_i^0+u_i^*$ and $\omega_i=\sigma_i Q_i^*$. The unnormalized position-position form is
+\begin{equation}\label{eq:Hessian}
+\begin{aligned}
+ &\sum_i \omega_i\left\langle\left(\sum_j \omega_j\nabla^2 G_{0}^{\circ}(r_i-r_j)\right)
+            \dot u_i,\dot u_i\right\rangle\\
+ &\quad-\sum_{i,j}\omega_i \omega_j
+ \left\langle \e^{\ii\kappa\cdot(p_j^0-p_i^0)}
+     \nabla^2 G_{\kappa}^{\circ}(r_i-r_j)\dot u_j,\dot u_i\right\rangle .
+\end{aligned}
+\end{equation}
+In this formula the inner product is linear in the first variable and the diagonal regularization removes the local logarithm before differentiation in the kernel argument. The two copies of the differentiated local self term cancel. This formula follows by expanding the second derivative in the difference of the two displacements. Writing $A_j$ for the area per site on the level of $j$, the variation of the position gradient at $i$ due to weight changes $a_j=\sigma_j A_j\dot v_j$ is
+\[
+ a_i\sum_j\omega_j\nabla G_0^\circ(r_i-r_j)
+ +\omega_i\sum_j a_j \e^{\ii\kappa\cdot(p_j^0-p_i^0)}
+                   \nabla G_\kappa^\circ(r_i-r_j).
+\]
+The weight-weight block uses the undifferentiated kernel with the same phases.
+
+Put $\nu=1/(LA_0)$ and $n=\kappa/p$. The exceptional Fourier term in these three blocks together is
+\begin{equation}\label{eq:pole}
+ -\nu\left|\frac{1}{A_0 p}\sum_{e\ \mathrm{in\ cell}}
+ \sigma_{se}\e^{-\ii\kappa\cdot u_e^*}
+        (A_e\dot v_e-\ii Q_e^*\kappa\cdot\dot u_e)\right|^2 .
+\end{equation}
+The superscript $*$ on a variable denotes the background. Dots are amplitudes with the reference phase removed, including the difference component on a fine level. Indeed the factor inside the absolute value, up to its normalization, is the first variation of the Fourier coefficient of the signed point masses. Their zero-character total is fixed, so there is no second-variation term involving a background pole. Regular diagonal terms are treated by subtracting the local logarithm. At the reference array \eqref{eq:pole} is
+\begin{equation}\label{eq:pole0}
+ -\nu|\nabla_k v/(\ii p)-n\cdot\nabla_k u|^2 .
+\end{equation}
+Because $\sum_{e\ \mathrm{at\ one\ level\ in\ cell}}Q_e^*=A_0$, a change of the weights by $O(\ell^{-1})$ costs $O(\ell^{-1})|w|$ inside the square. The phase change costs at most $C\ell^{-1}(p|\dot u|+|\dot v|)$. This proves the required stability of the pole.
+
+In the regular part of the interaction on one sheet a common translation of all sites at $\kappa=0$ annihilates the Hessian, including its pairing with a flux variation. A common displacement tested against a common displacement has coefficient $O(p^2)$, since this block is even in $\kappa$. Indeed interchange of the two sites and reversal of the translation index preserve the symmetric spatial Hessian and reverse the Fourier phase. All other blocks paired with a common translation are $O(p)$. In this argument the common displacement is a common \emph{amplitude} after removal of the reference phase. These cancellations hold for every background near the reference points. For instance, taking the common amplitude to be that of the lower level, the remaining displacement data on a sheet have norm bounded by
+\[
+ C\big(|\nabla_k u|+|w_k|+|w_{k+1}|\big),
+\]
+where absent variables are zero. They enter with no loss, whereas the common amplitude always enters multiplied by $p$. Here and below these are bounds on the slots of the polarized form, so different variations may be used in the two slots. By the regular kernel estimates the same bounds hold with an additional factor $C/\ell$ for the difference between the background in \eqref{eq:background} and the reference array. The local term in \eqref{eq:energy} has second derivative $2\log(\eps Q_e/2)+2$ in $Q_e$, whose leading constant $-2\ell$ is independent of the background. These observations give \eqref{eq:baseerr} by summing the estimates for each sheet and using Cauchy--Schwarz. They also show that one may test the positional slot of an individual sheet against arbitrary displacements $y_{se}$ at a cost at most $C\|y\|_2\cN(U)$, with the other slot occupied by $U$. The $y$ in this assertion need not agree at the two sides of the neck.
+
+We next give details of auxiliary elimination. A nontrivial character has no $\dot\beta_s$, since there is just one average per sheet. In the following estimates $Y,P_\mu,P_T,F,J_h$ denote the $\ell^2$ norms over levels and sites per old cell of the variations of $y,\mu,T,(f,g),h$ respectively, with the Taylor norm for the germs. We use $N=\cN(U)$. For homogeneous auxiliary right hand sides the bounds from \eqref{eq:maps}, \eqref{eq:horiz}, \eqref{eq:residues} are
+\begin{align}
+ J_h&\le C(N+Y+\eps^2(J_h+P_T)),\notag\\
+ F&\le C(p^{-1}(N+P_\mu)+Y+P_T+\eps^2 F),\notag\\
+ Y&\le C\eps^2\big((\ell+p^{-2})P_\mu+
+       p^{-2}N+p^{-1}(P_T+\eps^2 F+Y)\big),\label{eq:auxbounds}\\
+ P_T&\le C(N+\eps^2(P_\mu+P_T+F+J_h)),\notag\\
+ P_\mu&\le C(N+J_h+\eps^2(P_\mu+P_T+F+J_h)).\notag
+\end{align}
+We justify the frequency powers explicitly. In a nonconstant vertical germ the first spatial derivative of the Green function gives at worst $p^{-1}$ on a varying charge. Its sum in the low mode is controlled by $p^{-1}|\nabla_k v|$ and the phase error above. A moving source gives two derivatives and the pole part is bounded by $C(|\nabla_k u|+|w|+p|u|+|y|)$, with the terms on both levels understood. In the regular part, motion of the evaluation point cancels common source translation at zero frequency. The nonconstant vertical polar completions use at least two derivatives of the kernel and the factor $\eps^2$ in \eqref{eq:negative}. Varying their coefficients costs $C\eps^2(J_h+P_T)$. Moving these poles or their evaluation points costs at most $C\eps^2(N/p+Y)$, absorbed in $C(N+Y)$ by \eqref{eq:minwave}. This proves the first line. For a horizontal germ we allow $p^{-1}P_\mu$ without taking a difference, and bound movement of sources by $C(N/p+Y)$. The leading $g^-_1$ costs $C P_T$ in the nonconstant germ.
+
+In the horizontal \emph{constant}, a varying horizontal residue costs $C(p^{-2}+\ell)$, where the logarithm comes from \eqref{eq:horiz}. Variation of $T$ and of the higher polar coefficients costs at most $C p^{-1}(P_T+\eps^2 F)$. A moving horizontal logarithm in a background with nonzero $\mu$ costs at most $C p^{-1}(N/p+Y)$. All other moving polar terms have bounded second or higher derivative kernels. The last two inequalities follow directly from \eqref{eq:residues}.
+
+More formally, in the auxiliary equations normalize the $f,g$ entries and rows by $p$. In the order $y,T,h,\mu,(f,g)$ the diagonal at principal order is invertible with bounded inverse, the lower triangular entries are bounded, and the remaining terms have norm at most $C\eps^2(\ell+p^{-2})$. This follows from the same estimates with $U=0$, including the term $p^{-1}Y$ just described. The diagonal for $\mu$ uses the difference of the two simple coefficients. Since $\eps=ad$ and $p\ge c_b d$, the perturbation is uniformly small. This proves existence of the auxiliary inverse and gives
+\begin{equation}\label{eq:auxsol}
+ P_T+P_\mu+J_h+pF\le C N,\qquad
+ Y\le C\eps^2(\ell+p^{-2})N .
+\end{equation}
+
+To compare the remaining rows with the Hessian, first keep the positions of the two ends separate in the logarithmic interactions. The terms from the vertical logarithms in the simple coefficients and regular constants are exactly the derivatives of the first sum of \eqref{eq:energy}, as computed in \cref{sec:background}. A contribution from the variation of $y$ on either sheet is bounded in the dual norm by $CY$, by the individual-sheet estimate following \eqref{eq:pole0}. This use of the two slots of the Hessian avoids an extra factor $p^{-1}$. The background changes of metric and of the positions by $y^*$ are $O_b(\eps^2)$. In the position-position, position-charge, and charge-charge blocks their costs in ordinary norm are bounded respectively by $C\eps^2$, $C\eps^2/p$ and $C\eps^2/p^2$, by \eqref{eq:blochG}. Converting a parameter gradient to a physical gradient costs a further relative $O_b(\eps^2)$. Together these errors cost at most $C\eps^2 p^{-2}$ in the stated norms.
+
+The remaining parts of the simple coefficients and of the vertical nonconstant germs cost at most $C\eps^2 N/p$ in ordinary norm by \eqref{eq:negative}, \eqref{eq:residues} and \eqref{eq:auxsol}. For the vertical constants one derivative less on the polar kernels costs at most a further $C/p$. Finally the error from replacing $\log|T|$ by $\log(Q^2/4)$ and differentiating is bounded by $C\eps^2 N/p$ by the double coefficient equation. The ordinary norms of test positions and test fluxes are at most $C/p$ and $C$ for a unit test vector. This proves \eqref{eq:exacterr}.
+
+Exponential conjugation replaces a neighboring value by the same value times $1+O(cp)$. On every one-sheet difference this adds an error bounded by $Ccp$ times the undifferenced value. For the Hessian estimates the weights on the two test slots are reciprocal. Thus the errors in the difference slots in \eqref{eq:pole0} have size at most $C c\,\cN$, and the common-translation estimates for the regular part give the same bound. All estimates in \eqref{eq:auxbounds} and \eqref{eq:auxsol} persist. The conjugation here is applied to variables on both sides of a neck with the same level weight. There are only a bounded number of shifts in the uneliminated equations.
+
+Finally all the regular kernel bounds hold with fixed-order derivatives in $b$ at frequencies bounded away from zero. For a block $A$ with bounded inverse the derivative of the inverse is $-A^{-1}A' A^{-1}$. In particular, on differentiating the identity for the perturbed and principal inverses
+\[
+ (A+E)^{-1}-A^{-1}=-(A+E)^{-1} E A^{-1},
+\]
+every term still contains $E$ or one of its derivatives. Applying this to the triangular system above, all fixed-order derivatives of the error inherit the factor $\eps^2$ with at most polynomial losses in $\ell$. In the range $p\sqrt\ell\asymp 1$ all frequency losses are polynomial in $\ell$, and one application of $\ell\partial_\ell$ to a term with factor $\eps^2$ still gives an exponentially small term times a polynomial. The background estimates in \eqref{eq:background} for $u,v$ persist under this derivative by smooth dependence on the independent parameters. Repeating the two-slot estimates gives the last assertion.
+\end{proof}
+
+\section{Horizontal interactions on rectangular lattices}\label{sec:symbols}
+
+We calculate the displacement part at the reference array. For a constant lattice $\Gamma(s,h)$ write the phases as $2\pi X,\vartheta$ along the short and long generators, with $0\le X\le1/2$ after possibly reversing both. In the following sums $H=h/s$. Define
+\begin{equation}\label{eq:rows}
+\begin{aligned}
+ \mathfrak t_l(X,\vartheta;H)&=-\frac{|X+l|}{\exp(LH|X+l|+\ii\sgn(X+l)\vartheta)-1},\\
+ C(X,\vartheta)&=s^{-2}\left(\frac1{12}-\frac{X(1-X)}2+
+                                  \sum_{l\in\Z}\mathfrak t_l\right),\\
+ K(X,\vartheta)&=s^{-2}\left(\frac14-\frac X2+
+                                  \sum_{l\in\Z}(-1)^l \mathfrak t_l\right).
+\end{aligned}
+\end{equation}
+At $X+l=0$ the corresponding term is set equal to zero, including at the trivial character. These row sums specify the order of summation at zero. Write
+\begin{equation}\label{eq:DK}
+ \eta=C(0,0),\qquad \Xi=K(0,0),\qquad D=C-\eta+\Xi .
+\end{equation}
+
+
+\begin{lemma}\label[lemma]{lem:rows}
+For a nontrivial character, on a sheet bounded by equal arrays of area $A$ the horizontal Hessian of \eqref{eq:energy} at the reference positions, divided by $L^2 A^2$ per lattice cell, is
+\begin{equation}\label{eq:puresheet}
+ \tfrac12\bq{S(D-K)}{u+u'}+\tfrac12\bq{S(D+K)}{u-u'} ,
+\end{equation}
+where $u,u'$ are the two displacement amplitudes. The pairings are Hermitian. Uniformly for $H$ sufficiently large,
+\begin{equation}\label{eq:positive}
+ s^2\re(D-K)\ge c\big(X^2+\e^{-LH}(1-\cos\vartheta)\big),\qquad
+ s^2\re(D+K)\ge c .
+\end{equation}
+Near zero $D-K=O_b(p^2)$, where $p$ is the length of the physical frequency in these coordinates. The symbol $D-K$ extends analytically there.
+\end{lemma}
+
+\begin{proof}
+In a rectangular period cell the Hessian of the Green function away from its poles is the sum of $-S(z^{-2})$ over the translates, horizontal rows first, plus the constant matrix $-L e_y e_y^t/\mathrm{area}$, where $e_y=(0,1)^t$. Indeed the sum over a row is given by the second derivatives of $\log|2\sin(\pi z/s)|$. The vertical translates of these second derivatives decay exponentially. The mean in the horizontal direction of the resulting potential has slope jump $2\pi/s$ at a row, and subtracting $\pi y^2/(sh)$ supplies the required constant Laplacian and makes the gradient periodic. This also follows by integrating the row series on a fundamental strip. In the Hessian of \eqref{eq:energy} the constant matrix cancels since the signed charges sum to zero and the signed displacement sum vanishes in a nontrivial character.
+
+For unit horizontal spacing the Fourier transform of $(t+\ii y)^{-2}$ at $2\pi q$, with exponential $\e^{-2\pi\ii qt}$, is $-L^2 |q|\e^{-L|qy|}$ if $qy>0$ and zero if $qy\le 0$, for $y\ne0$. This follows by closing the integration contour in the appropriate half-plane. Periodizing with a shift of zero or $1/2$ and including the physical phase gives the factors $1$ or $(-1)^l$ at $q=X+l$. Summation over nonzero rows gives the terms $\mathfrak t_l$. On the row $y=0$ the unshifted series omits zero and equals $1/12-X(1-X)/2$ after division by $L^2$. The half-shifted series equals $1/4-X/2$, by subtracting the even terms in the series at half the spacing. This proves \eqref{eq:rows}. Summing the self-pairs gives $S(C-\eta)$ on each diagonal, and the opposite charges on the two boundaries give $S(\Xi)$ on the diagonals and $-S(K)$ off them. The phase has been taken out at the physical sites, so the pairing of a difference vector and its negative in the lattice sum uses the cosine. This gives \eqref{eq:puresheet} also for complex amplitudes.
+
+In $s^2(D-K)$ only the odd indices contribute to the correction to $X^2/2$,
+\[
+ 2\sum_{l\ {\rm odd}}\big(\mathfrak t_l(X,\vartheta;H)-\mathfrak t_l(0,0;H)\big).
+\]
+At $\vartheta=0$ pairing $l$ with $-l$ bounds this correction by $C H^2\e^{-LH/2}X^2$. Replacing zero by $\vartheta$ increases its real part, by the geometric series for $\mathfrak t_l$. The first term of the series at $l=-1$ gives at least $c\e^{-LH}(1-\cos\vartheta)$. This proves the first inequality and also analyticity and the quadratic upper bound, by simultaneous reversal of the phases. For $s^2(D+K)$ the row term is $(1-X)^2/2$. The only nonsmall correction can come from $\mathfrak t_0$, of magnitude at most $1/(LH)$ for $X>0$. The second inequality follows.
+\end{proof}
+
+The row convention agrees with the large-torus Hessian in \eqref{eq:Hessian}. For example, summing over all the cosets of a level in the large period rectangle with their phases gives precisely the full horizontal row sum at the specified phase. At zero short phase the mean of the row of inverse squares is zero on each nonzero vertical translate. Thus no summation over a constant tail is being interchanged here.
+
+In particular, at a nonzero frequency the contribution of a semi-infinite constant stack with prescribed end value is $S(Z_*)$, where
+\begin{equation}\label{eq:impedance}
+ Z_*=\sqrt{D-K}\sqrt{D+K},\qquad R=Z_*+C-\eta .
+\end{equation}
+Both square roots have positive real part. For real two-vectors viewed as complex numbers, $S(z)$ acts by $u\mapsto\overline{zu}$. Conjugating the resulting equations gives the scalar recurrence
+$2D u_k=K(u_{k-1}+u_{k+1})$. The decaying ratio is
+\[
+ \frac{K}{D+Z_*}=
+ \frac{\sqrt{D+K}-\sqrt{D-K}}{\sqrt{D+K}+\sqrt{D-K}} .
+\]
+It has modulus less than one by \eqref{eq:positive}. Substitution at the end gives $D-K^2/(D+Z_*)=Z_*$. The calculation extends by complexification. The additional term $C-\eta$ in $R$ is the self-interaction of that same end on the sheet at the change.
+
+\subsection{The two sides of a change}
+
+Set the last old origin to zero. On the first fine level let $z_0,z_1$ be the two positions in the old cell. They are $1/2,1/2+\ii b$ for $\YY$, and $\ii b/2,1/2+\ii b/2$ for $\XX$. Use the row convention above to set
+\begin{equation}\label{eq:couplings}
+ \chi_j=\frac1{L^2}\sum_{z\in z_j+\Gamma_0}z^{-2},\qquad
+ \Pi_j=\frac1{L^2}\sum_{z\in z_j+\Gamma_0}z^{-2}\e^{-\ii\kappa\cdot z}
+ \qquad (j=0,1).
+\end{equation}
+We write $\chi_\Sigma=\chi_0+\chi_1,\ \chi_\Delta=\chi_0-\chi_1$, and similarly for $\Pi$. At nonzero frequency $R_0$ is computed on the old lattice. Write $R_+,R_-$ for \eqref{eq:impedance} on the fine lattice at the continuing and the second character, respectively.
+
+The two end levels have displacement amplitudes $U$ and $V+W,V-W$. Eliminate the constant half-lines, keeping the fluxes fixed for now. In the normalization $L^2 A_0^2$ per old cell the resulting form has the matrix
+\begin{equation}\label{eq:interface}
+ \frac12
+ \begin{pmatrix}
+ 2R_0+\chi_\Sigma&-\Pi_\Sigma&-\Pi_\Delta\\
+ -\Pi_\Sigma&R_++\chi_\Sigma&\chi_\Delta\\
+ -\Pi_\Delta&\chi_\Delta&R_-+\chi_\Sigma
+ \end{pmatrix},
+\end{equation}
+with $S$ applied to each entry. Indeed the self and half-line terms at the two fine sites have relative weights $1/4$ each. In the mean and difference variables they give $R_+/2,R_-/2$. Each old-fine pair has relative weight $1/2$ with opposite charges, hence diagonal $\chi_j/2$ and off-diagonal $-\Pi_j/2$ before changing variables. The cosets in \eqref{eq:couplings} are invariant under negation. These facts give \eqref{eq:interface}.
+
+\section{Frequencies separated from zero}\label{sec:short}
+
+We first consider phases in a compact set away from the trivial character. Estimates in this section can depend on this set. We use analyticity in the aspect ratio to treat the entire family of discrete frequencies occurring as the mesh tends to zero. We will need information about orders of vanishing at one particularly symmetric character.
+
+\begin{lemma}\label[lemma]{lem:short}
+At each such phase one can keep a fixed finite set of end displacements and eliminate all other variables with bounded inverse in the norm \eqref{eq:norm} for the reduced equations. On finitely many phase neighborhoods the resulting exact finite matrices have determinants $D_{\rm end}$. There are positive constants $C,\alpha$ such that for all sufficiently large $\ell$ and $0<\delta<1$,
+\begin{equation}\label{eq:shortmeas}
+ \left|\{b\in[B,B+1]: |D_{\rm end}|<\delta\}\right|
+             \le C(\ell^2\delta)^\alpha .
+\end{equation}
+Here and in what follows vertical bars on parameter sets denote Lebesgue measure.
+\end{lemma}
+
+\begin{proof}
+We give the details of the transversality calculation. It is enough at first to retain both end levels. In the flux block, division of the equations by $2\ell$ gives an invertible diagonal limit, since the frequency is separated from zero. At fixed phase all the unscaled mixed blocks are bounded. In the remaining position block with end values fixed at zero, \eqref{eq:puresheet} and \eqref{eq:positive} give coercivity after reversing the sign of the second component of a test vector. More explicitly the real part of $\langle S(z)a,(a_x,-a_y)\rangle$ equals $(\re z)|a|^2$. Both sides of the change therefore have bounded Dirichlet inverses. The same holds for the exact interior equations by \cref{lem:reduce}, where one can equivalently use the variable $\sqrt{2\ell}\,v$ and its fine difference counterpart. This proves the assertion on elimination.
+
+At $\lambda=0$ the end matrix is \eqref{eq:interface}. The exact matrix has an expansion in $\lambda$ through first order with remainder $O(\lambda^2)$ in every fixed $C^q$ norm in $b$. Indeed the flux block can be inverted after multiplying its rows by $\lambda$. The background is smooth in $\lambda,\eps^2,\eps^2\ell$, and all terms with a factor $\eps^2$ in \eqref{eq:exacterr} are smaller than any power of $\lambda$. The coefficients of order zero and one are real analytic functions of $b$ for large $b$. For the coefficient of order one only the logarithmic Hessian, the first variation of the background at zero parameters, and the leading diagonal flux inverse are used. The Green kernels for the undeformed lattice at separated sites and their regular parts are real analytic in $b$, either by horizontal summation or by the locally convergent image series. Inversion on the constant half-lines is analytic by the bounded inverse theorem locally in $b$. These statements hold locally in the phases away from zero with a continuous labeling of the two fine characters. Indeed all coefficient blocks before inversion have finite range in the layer index and are smooth uniformly in that index by the bounded representatives and \eqref{eq:blochG}. In the principal terms one has locally convergent differentiated row sums. At $X=0$ with $\vartheta\ne0$ the summand with $l=0$ combines with $-X/2$ in the same-row term to give the analytic continuation $-X/2-X/(\exp(LHX+\ii\vartheta)-1)$ for either sign of $X$. At a boundary of a phase chart a reciprocal translation just changes the basis phases. The operator inverse identity used in \cref{lem:reduce} then gives the expansions after the successive eliminations, with derivatives on compact subcharts.
+
+\subsection*{Expansion for large aspect ratio}
+
+For the calculation put $E=\e^{-Lb}$, $r=1-x$ and first suppose $0<x\le1/2$. For unit spacing and height $b$ put $t_1=E^x\e^{-\ii\vartheta}$ and $t_2=E^r\e^{\ii\vartheta}$. In particular $t_1t_2=E$. The expansion of \eqref{eq:impedance} is
+\begin{equation}\label{eq:Rexpand}
+ R=-\frac{x}{r}t_1-\frac r x t_2
+ -(1-2xr)\left(\frac{x}{r^3}t_1^2+\frac{r}{x^3}t_2^2\right)
+ +\frac{2E}{xr}+O((|t_1|+|t_2|)^3).
+\end{equation}
+For verification, up to degree two in $t_1,t_2$,
+\[
+\begin{aligned}
+ C-\eta&=-xr/2+\mathfrak t_0+\mathfrak t_{-1}+2E,\\
+ D-K&=x^2/2+2\mathfrak t_{-1}+4E,\qquad
+ D+K=r^2/2+2\mathfrak t_0+4E .
+\end{aligned}
+\]
+Here $\mathfrak t_0=-x(t_1+t_1^2)$ and $\mathfrak t_{-1}=-r(t_2+t_2^2)$ to this order. The product of the square roots through degree two is
+\[
+ \frac{xr}{2}+\frac{x}{r}\mathfrak t_0+\frac r x \mathfrak t_{-1}
+ +2\left(\frac x r+\frac r x\right)E
+ -\frac{x}{r^3}\mathfrak t_0^2-\frac r{x^3}\mathfrak t_{-1}^2
+ +\frac{2}{xr}\mathfrak t_0\mathfrak t_{-1}.
+\]
+Adding $C-\eta$ gives \eqref{eq:Rexpand}. The expansions are convergent power series for fixed $x$ and $b$ large. On a neighborhood of $x=1/2$ a fixed number of phase derivatives of a remainder of degree $m$ costs at most a polynomial in $b$ times $(|t_1|+|t_2|)^m$.
+
+For $\XX$ take $\vartheta=\theta$. Summation at height $b/2$ in \eqref{eq:couplings} gives
+\begin{align*}
+ \chi_\Sigma&\sim-8E,\qquad \chi_\Delta\sim-4\sqrt E,\\
+ \Pi_\Sigma&\sim -2x E^{x/2}\e^{-\ii\theta/2},&
+ \Pi_\Delta&\sim -2r E^{r/2}\e^{\ii\theta/2},\\
+ R_+&\sim-\frac{4x}{2-x}t_1,&
+ R_-&\sim-\frac{4r}{2-r}t_2 .
+\end{align*}
+In fact, for $\XX$ the row summation at the shifted height gives
+\[
+ \Pi_j=-\sum_{l\in\Z}(-1)^{jl}|x+l|
+ \frac{\exp[-(Lb|x+l|+\ii\sgn(x+l)\theta)/2]}
+      {1-\exp[-Lb|x+l|-\ii\sgn(x+l)\theta]} .
+\]
+A term with $x+l=0$ is taken to be zero. The sum and difference of the two translates select twice the even and twice the odd horizontal Fourier indices. In particular $\chi_\Sigma$ starts at the pair $l=\pm 2$ and $\chi_\Delta$ at $l=\pm1$. For the two $R$'s the spacing is $1/2$ and the short phases are $x/2$ and $-r/2$ modulo one. Omitting the factor $1/2$ in \eqref{eq:interface}, the complex determinant is asymptotic to
+\begin{equation}\label{eq:Xdet}
+ 16xr E\left(\frac{x}{2-r}+\frac r{2-x}-2\right).
+\end{equation}
+Indeed the leading terms are $-\Pi_\Sigma^2 R_- -\Pi_\Delta^2 R_++2\Pi_\Sigma \Pi_\Delta \chi_\Delta$. Expression \eqref{eq:Xdet} is nonzero. At $x=0,\ \theta\ne0$, $R_0$ is positive of order $\sqrt E$, $\Pi_\Sigma=O(E),\Pi_\Delta=O(\sqrt E)$ and $R_\pm=O(E)$. The leading term is then $-2R_0\chi_\Delta^2$. Thus no phase in question gives an identically singular matrix for $\XX$.
+
+For $\YY$ label the fine sites by the old row and the intermediate row. Put $\vartheta=\theta/2$, and denote the half-sum and half-difference of values at $\vartheta$ and $\vartheta+\pi$ by subscripts $e,o$, respectively. Here $K,R$ refer to the lattice of height $b$, and $\Xi_b,\Xi_{2b}$ display the height. In the two site variables, with normalization changed from $L^2 A_0^2$ to $L^2 A_1^2$, the complex matrix is
+\begin{equation}\label{eq:Ymatrix}
+ \begin{pmatrix}
+  4R_0+2\Xi_b & -2K_e & -2K_o\\
+  -2K_e & R_e+2\Xi_{2b} & R_o\\
+  -2K_o & R_o & R_e+2(\Xi_b-\Xi_{2b})
+ \end{pmatrix}.
+\end{equation}
+For $x>0$ the limit of its upper left block is
+$\frac12\left(\begin{smallmatrix}1&2x-1\\2x-1&1\end{smallmatrix}\right)$, of determinant $xr$. The top two entries of the last column have linear part $t_1 a_1+t_2 a_2$, where $a_1=(2x,-x/r)^t,\ a_2=(-2r,-r/x)^t$. The inverse of the limiting block is
+\[
+ N_*=\frac1{2xr}
+  \begin{pmatrix}1&r-x\\ r-x&1\end{pmatrix}.
+\]
+In particular $a_1^tN_*a_1=x(1+4xr)/(2r^3)$, $a_2^tN_*a_2=r(1+4xr)/(2x^3)$ and $2a_1^tN_*a_2=4-1/(xr)$. Subtracting the resulting quadratic form from the last diagonal entry, using \eqref{eq:Rexpand} and $\Xi_b-\Xi_{2b}=2E+O(E^2)$, gives the last Schur complement
+\begin{equation}\label{eq:Yschur}
+ s_Y=-\frac32\left(\frac{x}{r^3}t_1^2+\frac r{x^3}t_2^2\right)
+       +\frac{3E}{xr}+O((|t_1|+|t_2|)^4).
+\end{equation}
+Only even total degrees occur, since $\vartheta\mapsto\vartheta+\pi$ changes the signs of both $t_i$ and conjugates the matrix by $\diag(1,1,-1)$. For $0<x<1/2$ the first summand dominates. For $x=1/2$ the term of order $E$ is $12E(1-\cos\theta)$. Finally at $x=0,\theta\ne0$ the two fine $R$'s are positive of order $\sqrt E$ by \eqref{eq:rows}, while $R_0=O(E)$. The order-one part of \eqref{eq:Ymatrix} imposes equality of the first two amplitudes. On this subspace the two remaining eigenvalues to order $\sqrt E$ are governed by the positive form with diagonal $R_e$ and off-diagonal $R_o$. This proves nonvanishing for large $b$ in this case too. In passing to the real matrices, the absolute determinant of a matrix of $S$ blocks is the squared modulus of its complex determinant, by the conjugation description following \cref{lem:rows}.
+
+\subsection*{The alternating character}
+
+It remains to treat $\YY$ at $(x,\theta)=(1/2,0)$. In its neighborhood the upper left block of \eqref{eq:Ymatrix} is uniformly invertible for large $B$. We now retain only the two displacement components of the intermediate row. If $s_Y(1/2,0)$ is not identically zero as a function of $b$, the same analytic argument as at the other phases will apply. Suppose it is identically zero. Write $\zeta=(x-1/2,\theta)$ and allow $x$ on both sides of $1/2$. The scalar $s_Y$ is even in $\zeta$. Indeed reversal of the two phases preserves the kernels, and shifting the horizontal frequency by a full period changes the signs of $K_e,K_o$, which conjugates \eqref{eq:Ymatrix} by $\diag(-1,1,1)$. Define the quadratic term
+\[
+ q_b(\zeta)=\tfrac12\partial_\zeta^2s_Y(1/2,0)[\zeta,\zeta].
+\]
+For any fixed real direction $\zeta\ne0$ it is not identically zero in $b$. If $\zeta_1\ne0$, \eqref{eq:Yschur} gives leading term $-6(2Lb)^2 E\zeta_1^2$ as $b\to\infty$. If $\zeta_1=0$ the leading term is $6E\zeta_2^2$.
+
+Let $M_b$ be the coefficient of $\lambda$ in the exact two-component Schur complement at this phase. We claim
+\begin{equation}\label{eq:Mb}
+ M_b=S(g_b/4)+O(1)\qquad (b\to\infty).
+\end{equation}
+To check it, at the alternating character the half-shift kernel $K$ vanishes on each of the two lattices for the phases with long component $0$ or $\pi$. This follows by pairing the terms across a horizontal half-step and reflecting the vertical index. Consequently the extension of the boundary displacements to the interiors of the constant stacks is zero. The first two entries in the last column of \eqref{eq:Ymatrix} are $O(\sqrt E)$, so that the old and matched displacements resulting from a unit intermediate displacement are $O(\sqrt E)$. In differentiating a symmetric Schur complement one evaluates the derivative on its stationary extension, since the terms differentiating the extension itself vanish.
+
+For precision, let $P(\lambda),C(\lambda),F(\lambda)$ be the positional, mixed and flux blocks of the logarithmic Hessian, respectively, with $C$ mapping fluxes to positions. Write $F=-\lambda^{-1}F_0+O_b(1)$, with $F_0$ positive diagonal. Then
+\begin{equation}\label{eq:fluxelim}
+ P-C F^{-1} C^*
+ = P(0)+\lambda\big(P'(0)+C(0)F_0^{-1}C(0)^*\big)+O_b(\lambda^2).
+\end{equation}
+If $E_*$ extends the intermediate displacement by the stationary position solution at $\lambda=0$, then $M_b$ is the coefficient in parentheses restricted by $E_*^*(\,\cdot\,)E_*$. In the positional Hessian the new relative weights in \eqref{eq:fluxbias} are $1+\lambda g_b$ and $1-\lambda g_b$ to first order. The intermediate site has two self-row terms, each $-1/8$ before weighting, and one half-shift interaction of $1/4$ with the following level, in the normalization of \eqref{eq:Ymatrix}. All its interactions with other horizontal rows have exponentially small row kernels. The constant background Hessian still cancels by neutrality. Thus the coefficient of $\lambda$ from the positional part is obtained, up to $O(b\sqrt E)$, from
+\[
+ S\left(-\tfrac14(1-\lambda g_b)^2+\tfrac14(1-\lambda g_b)\right).
+\]
+The second contribution in \eqref{eq:fluxelim} is bounded as $b\to\infty$. In the site normalization of \eqref{eq:Ymatrix}, $F_0$ has entries $(A_e/A_1)^2/L^2$ and the two weights have ratio two. The mixed entries involve the first derivatives of the logarithmic potential at horizontal phase $\pi$. The same-row sums are bounded by the alternating harmonic series and the separated-row terms by $C\sum_{j\ge1}\e^{-\pi b j}$, from the horizontal Fourier series. The terms without an oscillating factor at the evaluation site vanish by half-turn symmetry of the charges. These estimates bound the mixed operator on the sequence space uniformly. This proves \eqref{eq:Mb}.
+
+The exact two-component Schur complement is therefore
+\begin{equation}\label{eq:exception}
+ S(q_b(\zeta))+\lambda M_b+
+ O(|\zeta|^3+\lambda|\zeta|+\lambda^2)
+\end{equation}
+in every fixed $C^q$ norm on the compact $b$ interval. Divide the matrix by $\lambda+|\zeta|^2$. As $\lambda,|\zeta|\to0$ its possible limits are
+\[
+ S(q_b(\omega))+\gamma M_b,\qquad
+ |\omega|^2+\gamma=1,\qquad \gamma\ge0.
+\]
+Each determinant is real analytic in $b$ and is not identically zero. For $\gamma=0$ this follows from the quadratic term. For $\gamma>0$ it follows from \eqref{eq:Mb}, as $g_b$ grows linearly and $q_b(\omega)$ decays exponentially times a polynomial. The two-component matrix is understood in the complexification of real coordinates. The same determinant argument applies if a Fourier basis gives complex entries.
+
+\subsection*{A uniform sublevel bound}
+
+For completeness, if a compact family of smooth functions of one variable has only real analytic, non-identically-zero limits on a connected open interval containing $[B,B+1]$, then on this compact interval some derivative of order at most $m$ has modulus at least $\eta>0$ at each point, uniformly in the family. Otherwise compactness in each fixed $C^q$ norm and passage to a diagonal subsequence would give a flat limit. This argument applies equally to functions tending to such a family as $\ell\to\infty$. For complex functions one takes the real or imaginary part. Uniform bounds on one more derivative give a bounded number of intervals of fixed small length on which a selected derivative has a lower bound. On an interval with $|f^{(j)}|\ge\eta/2$, $j>0$, the set $|f|\le t$ has length at most $C_j(t/\eta)^{1/j}$. Indeed one can choose $j+1$ points in that set with mutual distances bounded below by a fixed multiple of its measure, and use the divided difference formula. For $j=0$ the set is empty for small $t$.
+
+On the compact sets away from the alternating character the large-$b$ calculations prove the required nonidentity by analytic continuation. The same applies near that character if its limiting determinant there is not identically zero. In the remaining case the normalized matrices in \eqref{eq:exception} have the compact family of limits just described. Away from $\zeta=0$ any limiting normalization is a nonzero constant multiple of the original matrix. Returning to the unnormalized two-dimensional determinant costs at most $\lambda^{-2}$. Finite phase charts and the sublevel estimate give \eqref{eq:shortmeas}.
+\end{proof}
+
+\section{Long wavelengths and the vertical flux}\label{sec:long}
+
+The limiting matrix \eqref{eq:interface} alone does not describe inversion when $p$ is small. The pole in \eqref{eq:pole0} allows a flux variation to change the force across the interface even when the relative flux variation tends to zero. We compute the effect by fixing the difference of the two end displacements.
+
+Set $f_i=A_i/A_0$ and use
+\[
+ z_k=\frac{v_k}{\ii p},\qquad \xi=\frac{p\sqrt{2\ell}}{L},\qquad
+ \delta=u_1-u_0,\qquad W=w_1 .
+\]
+Here $z_k$ is a scalar Fourier amplitude. In the norm \eqref{eq:norm} the terms for $z$ are $\sum(|\nabla_k z|^2+L^2\xi^2 |z|^2)$. The two other fine variables still use the second character.
+
+We first describe a comparison form $\cB$ on these variables. In a pure stretch of lattice $i$, write
+\[
+ L_i=\diag(l_i,\nu-l_i),\qquad l_i=f_i\Xi_i,\qquad \nu=1/(LA_0).
+\]
+The $\Xi_i$ are calculated at the spacings of $\Gamma_i$. We have $l_i\ge c>0$ and $\nu=O(1/b)$, so $l_i>4\nu$ for $B$ sufficiently large. Define $M_i(n)$ by
+\begin{equation}\label{eq:mass}
+ 2f_i S(D-K)=p^2 M_i(n)+O_b(p^4)
+\end{equation}
+for the continuing character on that lattice. The horizontal and vertical phases here are $p n_x s_i$ and $p n_y h_i$. The expansion follows from \cref{lem:rows}. The first diagonal entry of $M_i(n)$ is bounded below by a positive constant depending on $b$, and the second is its negative. For each sheet $k\ne0$ of type $i$ the low displacement terms of $\cB$ are
+\begin{equation}\label{eq:comparepure}
+ \bq{L_i}{\nabla_k u}
+   +p^2 \bq{M_i(n)}{\frac{u_k+u_{k+1}}2}.
+\end{equation}
+On the changing sheet the corresponding terms, including the coupling to $W$, are
+\begin{equation}\label{eq:compareseam}
+\begin{aligned}
+ &\bq{(S(\chi_\Sigma)/2+\nu e_y e_y^t)}{\delta}
+  +\re\langle S(\chi_\Delta)W,\delta\rangle\\
+ &\hspace{30mm}
+ +\tfrac12\bq{S(\chi_\Sigma+C_- -\eta_1)}{W}.
+\end{aligned}
+\end{equation}
+Here $C_-$ and all second-character symbols in the comparison form are evaluated at the nontrivial fine character above the trivial old character. We add on the fine half-line the forms \eqref{eq:puresheet} with multiplier $f_1=1/2$ for $w$ at this character. Finally we add the flux terms
+\begin{equation}\label{eq:compareflux}
+ -\nu\sum_{k\in\Z}|\nabla_k z-n\cdot\nabla_k u|^2
+ -\sum_k f_{i(k)}\xi^2 |z_k|^2
+ -\frac{2\ell}{L^2}f_1\sum_{k\ge1}|t_k|^2 ,
+\end{equation}
+where $i(k)=0$ for $k\le0$ and $1$ otherwise.
+
+\begin{lemma}\label[lemma]{lem:longform}
+For small nonzero $p$ the exact reduced form satisfies
+\begin{equation}\label{eq:longerr}
+ \|D_\kappa-\cB\|_{\cN\to\cN^*}
+ \le C_b\left(\sqrt p+\ell^{-1/2}+\eps^2(\ell+p^{-2})\right).
+\end{equation}
+On the subspace $\delta=W=0$ both forms are invertible as maps to the dual of that subspace, with uniformly bounded inverses. Here $p$ and $a$ are sufficiently small and \eqref{eq:minwave} holds. The restricted inversion persists with weights as in \cref{lem:reduce} constant on the two end levels. On compact positive $\xi$ intervals the error tends to zero also after applying $\ell\partial_\ell$ at fixed frequency.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:reduce} it suffices to compare $B_\kappa^0$ with $\cB$. Keep exactly the pole \eqref{eq:pole0} and the diagonal $-2\ell$ of the flux Hessian, which give \eqref{eq:compareflux}. Regular interactions involving a flux variation now cost at most $C_b/\sqrt{\ell}$, by the common-translation bound in that lemma.
+
+For a pure sheet the continuing position symbol at small $p$ satisfies
+\begin{equation}\label{eq:direction}
+ C-\eta,\ K-\Xi
+   =-\frac{n_x(n_x-\ii n_y)}{L A_i}+O_b(p^2)
+\end{equation}
+for each of the two expressions on the left. In \eqref{eq:rows} the term with $l=0$ gives this directional part and a term $s_i^{-2}X/2$ which cancels the linear part of the horizontal row. All remaining first derivatives at zero vanish by symmetry. The identity
+\[
+ S(n_x(n_x-\ii n_y))=nn^t-e_y e_y^t
+\]
+then gives \eqref{eq:comparepure} by \eqref{eq:puresheet}, after removing the positional part of the pole. The error for the difference term is $O_b(p^2)|\nabla_k u|^2$, and \eqref{eq:mass} controls the other term. The fine second-character block changes by $O_b(p)$ in ordinary norm and is uncoupled from the continuing character on the pure fine sheets.
+
+At the change, each of the shifted symbols $\Pi_j$ in \eqref{eq:couplings} has directional limit $\chi_j-\nu n_x(n_x-\ii n_y)$. This follows either by the same row summation or by subtracting the pole from \eqref{eq:blochG} and using the constant background Hessian in \cref{lem:rows}. In the latter calculation, at a half-period the regular Fourier Hessian tends to $-L^2 S(\chi_j)-L e_y e_y^t/A_0$. The pole contributes $Lnn^t/A_0$. Applying the two limits in the interface sheet, before adding the half-line responses, gives exactly \eqref{eq:compareseam} and the positional part of \eqref{eq:pole0}. In particular the self-interaction on the fine difference variable contributes $(C_--\eta_1)/2$ in the $S$ notation. For the error on this one sheet the elementary trace estimate
+\begin{equation}\label{eq:trace}
+ \sup_k|u_k|\le C p^{-1/2}\cN(U)
+\end{equation}
+follows by summing differences of $|u_k|^2$ and using Cauchy--Schwarz. The regular error paired with a common translation twice is $O_b(p^2)$, and with a common translation once it is $O_b(p)$. The remaining entries incur errors at most $O_b(p)$. This gives the term $C_b\sqrt p$ in \eqref{eq:longerr}.
+
+On the constrained subspace test each displacement against $(u_x,-u_y)$ and each scalar flux variable against its negative. For a pure sheet the real part from the difference and pole terms is
+\[
+ (l_i-\nu n_x^2)|\nabla_k u_x|^2
+ +(l_i-\nu)|\nabla_k u_y|^2+
+       \nu|\nabla_k z-n_y\nabla_k u_y|^2 .
+\]
+Together with the mass terms this controls the norm of the low variables, since the average on each neighboring pair and the difference control each endpoint. At the changing sheet $\nabla_0 u=0$ and the pole gives $\nu|\nabla_0 z|^2$. The second-character bound follows from \eqref{eq:positive}. The test preserves both constraints, so coercivity gives the asserted inverse on the constrained space. The error is small by \eqref{eq:minwave} after choosing first the frequency neighborhood and then $a$. The same argument with \cref{lem:reduce} proves the weighted assertion. Differentiating the comparison at fixed $p$ only affects the mass terms, the terms estimated using $\ell^{-1/2}$ in the scaled norm, and the errors already treated in \cref{lem:reduce}. This proves the derivative assertion.
+\end{proof}
+
+\subsection{The displacement jump}
+
+Let $R_-$ now denote the second-character value of $R$ at zero old frequency, and put
+\begin{equation}\label{eq:J}
+ J=\tfrac12\left(\chi_\Sigma-\frac{\chi_\Delta^2}{\chi_\Sigma+R_-}\right).
+\end{equation}
+These entries are real. In a change of type $\YY$ the two $\chi_j$ are $\Xi_{2b}$ and $\Xi_b-\Xi_{2b}$, tending respectively to $1/4$ and zero, with the second asymptotic to $2E$. At short phase zero and long phase $\pi$, $C_- -\eta_1\sim 4E$ and $\Xi_1-K_-\sim4E$, so $R_-\sim2\sqrt E$. Consequently $J\sim\sqrt E$. For $\XX$ the two $\chi_j$ have sum asymptotic to $-8E$ and difference asymptotic to $-4\sqrt E$. At short phase $\pi$ and long phase zero on the fine lattice, $K_-=0$, $C_- -\eta_1=-1/2-4E+O(E^2)$ and $\Xi_1=1+O(E^2)$. This gives $R_-\sim-8E$ and $J\to1/2$. In particular $\chi_\Sigma+R_-\ne0$ in both cases and
+\begin{equation}\label{eq:Jbounds}
+       0<J<\nu\quad(\YY),\qquad J>\nu\quad(\XX).
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:jump}
+For $p$ sufficiently small and $\ell$ sufficiently large with \eqref{eq:minwave}, the exact equations can be reduced to the two components of $\delta$. Their Schur complement, in the normalization of \cref{sec:reduction}, is
+\begin{equation}\label{eq:jump}
+ \diag(J,\nu-J)-\rho(\xi,n)\,nn^t+
+ O_b\left(\sqrt p+\ell^{-1/2}+\eps^2(\ell+p^{-2})\right).
+\end{equation}
+The function $\rho$ is smooth for $\xi>0$, with strictly positive $\xi$ derivative, and increases from $0$ to $\nu$. The convergence at the two ends is uniform in $n,b$ on the chosen compact parameter set. For $\xi$ in compact positive intervals the error in \eqref{eq:jump} tends to zero also after applying $\ell\partial_\ell$ at fixed $p,n$.
+\end{lemma}
+
+\begin{proof}
+To form the Schur complement, fix $\delta,W$ and solve on the kernel of these two traces, testing there as well. Both traces admit a simultaneous right inverse with bounded norm, for example $u_k=0$ for $k\le0$, $u_k=\delta\e^{-p(k-1)}$ for $k\ge1$, with $w_1=W$ and the remaining entries zero. It follows by \cref{lem:longform} and the inverse identity that the finite Schur complements for $D_\kappa$ and $\cB$ differ by at most the error in \eqref{eq:longerr}. This reasoning applies also to the derivative on the specified $\xi$ intervals, since the scaled forms and their derivatives are bounded there.
+
+The pure fine half-line in $w$ adds $\tfrac12 S(Z_{*,-})$ at $W$. Its total coefficient becomes $\tfrac12 S(\chi_\Sigma+R_-)$. Eliminating $W$ in \eqref{eq:compareseam} gives $\diag(J,\nu-J)$ at $\delta$, by \eqref{eq:J}. The same elimination remains bounded for the exact form. It remains to evaluate the effect of the first two sums in \eqref{eq:compareflux}.
+
+We first omit the $p^2$ term in \eqref{eq:comparepure} and allow the pure differences of $u$ on either side to vary independently. For a fixed difference of $z$, stationarity in a pure difference of $u$ gives
+\begin{equation}\label{eq:elimu}
+ \nabla_k u=-\nu(L_i-\nu nn^t)^{-1}n\,\nabla_k z .
+\end{equation}
+Substitution gives $-c_i|\nabla_k z|^2$, where
+\[
+ c_i=\frac{\nu}{1-\nu n^tL_i^{-1}n}>0 .
+\]
+On a half-line including its endpoint, the stationary value of the positive form with coefficients $c_i$ on differences and $f_i\xi^2$ on values, at prescribed endpoint $z_*$, is $m_i|z_*|^2$ with
+\begin{equation}\label{eq:m}
+ m_i=f_i\xi^2+c_i(1-r_i),\qquad
+ r_i+r_i^{-1}=2+f_i\xi^2/c_i,\quad 0<r_i<1 .
+\end{equation}
+Indeed the extension at distance $l$ is $r_i^l z_*$. At fixed endpoint difference $t_*=z_1-z_0$, eliminating the two endpoint values costs $m|t_*|^2$, $m=(m_0^{-1}+m_1^{-1})^{-1}$. The last expression to minimize is
+\[
+ m|t_*|^2+\nu|t_*-n\cdot\delta|^2.
+\]
+Its minimum is $\rho|n\cdot\delta|^2$, with
+\begin{equation}\label{eq:rho}
+             \rho=\frac{\nu m}{\nu+m}.
+\end{equation}
+This term enters the original form with a minus sign. Formula \eqref{eq:m} proves all the monotonicity statements.
+
+We justify omitting the displacement mass. For $|\delta|\le1$ the two endpoint values of $z$ just computed have modulus at most one. The energy of $z$ is bounded uniformly, since the minimum above is at most $\nu$. On each side \eqref{eq:elimu} gives $u_k$ equal to a bounded matrix times $z_k$ plus a constant vector. Choose the constants to give $u_0=0,u_1=\delta$. Multiply just the constant vectors by $\e^{-p l}$ on their respective half-lines. The change in the $\ell^2$ norm of the differences is at most $C_b\sqrt p$. Also $p\|u\|_2\le C_b\sqrt p$, since $(1-r_i^2)^{-1}\le C_b(1+\xi^{-1})$ and $\xi\gtrsim p$. Thus the restored mass term and the change in the difference equations have residual at most $C_b\sqrt p$ in the dual norm. The uncut equations for independent differences give zero residual on the constrained tests, by \eqref{eq:elimu} and the stationarity in $z$. The constrained inverse makes the correction $O_b(\sqrt p)$ in norm. Substituting the cut extension in the form changes its value by at most this order, by the bounded difference and $z$ energies. This proves the Schur estimate for $\cB$, by polarization. On compact positive $\xi$ intervals, differentiation by $\ell\partial_\ell=(\xi/2)\partial_\xi$ at fixed $p$ keeps the bounds, since the differentiated geometric sequences have uniformly bounded norms. This completes the proof.
+\end{proof}
+
+\section{Choosing the two parameters and inverting at a change}\label{sec:inverse}
+
+Write $s=-\log a$, so that $\ell=s+j\log2$. We choose $(b,s)$ in a rectangle $[B,B+1]\times[S_0,S_0+1]$. The scaled frequencies are labeled by the two phases on old generators, independently of $b$. At a given scale there are at most $C4^j$ labels. We separate a small, fixed neighborhood of the zero phases, where \cref{lem:jump} applies, from the remaining compact set. All choices of the neighborhood can be made uniformly on the $b$ interval.
+
+For $\XX$ in this neighborhood the leading matrix in \eqref{eq:jump} is uniformly invertible. Its first diagonal entry is at least $J-\nu>0$, and the second is at most $\nu-J<0$. For $\YY$ its determinant is
+\begin{equation}\label{eq:lowdet}
+ J(\nu-J)-\rho\big((\nu-J)n_x^2+J n_y^2\big).
+\end{equation}
+At $\rho=0$ it is positive and at $\rho=\nu$ strictly negative, uniformly on the compact set of $b,n$. By \cref{lem:jump}, after shrinking the neighborhood and increasing $S_0$, the exact determinant is bounded away from zero outside an interval $0<c_0\le\xi\le C_0<\infty$. Here $\eps^2 p^{-2}\le C_b a^2$ by \eqref{eq:minwave}. On this interval the derivative of \eqref{eq:lowdet} under $\ell\partial_\ell$ is uniformly strictly negative, by \eqref{eq:m} and \eqref{eq:rho}. The same holds for the real part of the exact determinant. With $b$ fixed, $\xi$ increases with $s$, and $\partial_s=\partial_\ell$ at fixed phase. Thus for each small nonzero frequency the length of the set of $s$ where the modulus of the determinant is less than $\delta$ is at most $C(1+S_0+j)\delta$ for small $\delta$.
+
+For the other frequencies we use \cref{lem:short} with $s$ fixed. These two estimates, integrated in the other parameter, imply that one can arrange simultaneously
+\begin{equation}\label{eq:choice}
+ |D_{\rm end}|\ge \e^{-K(S_0+j)}
+\end{equation}
+at every nontrivial character of both changes, where at small frequencies $D_{\rm end}$ means the determinant after reduction to $\delta$. In fact, with $\alpha$ decreased to at most one if necessary, the excluded area is bounded by
+\[
+ C\sum_{j\ge0}4^j(1+S_0+j)^2 \exp(-\alpha K(S_0+j)).
+\]
+Choosing $K$ large and then $S_0$ large makes this less than one. For each label choose its phase chart and end variables once, independently of $b,s$. The determinants in \eqref{eq:choice} are continuous in these parameters, so the pairs satisfying all the inequalities form a compact set of positive measure. Every pair in this set works. We fix one such pair. All inequalities on a sufficiently large $B$ and a sufficiently small $a$ in the geometric estimates below can be met in this order.
+
+\begin{proof}[Proof of \cref{prop:local}(ii)]
+We detail the decay estimate, since a loss in the decay rate proportional to the reciprocal of the small determinant in \eqref{eq:choice} would not suffice. Work first at a nonzero character. The inverse \emph{with the end constraints} has bounded energy norm for the reduced variables. For short wavelengths the constraints simply prescribe the two end levels, or, in the special neighborhood of \eqref{eq:exception}, the intermediate displacement. In that neighborhood the upper left block in \eqref{eq:Ymatrix} is uniformly invertible, so one more bounded elimination suffices. For long wavelengths the constraints prescribe $\delta,W$. The bounded elimination of $W$ can be made either before or after solving the constrained problem.
+
+The constrained inverse stays bounded after conjugation by weights $\e^{\varphi_k}$ with $|\nabla_k\varphi|\le c p$ and $\varphi_0=\varphi_1$. For long wavelengths this is \cref{lem:longform}. For short wavelengths it follows from the bounded interior inverse and \cref{lem:reduce} with $c$ sufficiently small. Equivalently, one can use the norm continuity of the shifted bounded half-line operators in the geometric weight there. Lifting through the auxiliary equations costs at most $\e^{C\ell}$ in ordinary $\ell^2$ norm, by \eqref{eq:auxbounds}, \eqref{eq:auxsol}, and \eqref{eq:minwave}. The inhomogeneous auxiliary right hand sides incur only these same polynomial losses in $1/p,\ell$, since all blocks prior to elimination have at most that size in a character. This gives the constrained inverse for the full equations, omitting both the prescribed variables and the rows dual to them. With the two end weights equal, any fixed linear change to jump and common displacement coordinates commutes with this conjugation.
+
+For input at level $l$, take $\varphi_k$ to be $cp$ times the distance from $l$ in the integer line with the edge $(0,1)$ contracted, truncated above at an arbitrary constant. The inverse entries are consequently bounded by $C\e^{C\ell-cp|k-l|}$. To add back the omitted variables one may lift them by vectors supported at levels 0 and 1. The full uneliminated equations have fixed finite range. Therefore a column produced by the omitted variables, after solving the constrained equations, is bounded by $C\e^{C\ell-cp\,\dist(k,\{0,1\})}$, and the corresponding row has the same bound in $l$. The finite Schur matrix is precisely the one estimated above, up to bounded choices of row and variable scalings. If $W$ was retained, its extra block is uniformly invertible. Its inverse and the inverse of the whole finite matrix cost at most $C\e^{C\ell}$ by \eqref{eq:choice}. More explicitly, writing $A$ for the constrained block, $B,C$ for the columns and rows meeting it and $D$ for the omitted block, the inverse is
+\[
+ \begin{pmatrix}A^{-1}&0\\0&0\end{pmatrix}
+ +\binom{-A^{-1}B}{I}(D-CA^{-1}B)^{-1}
+                   \begin{pmatrix}-CA^{-1}&I\end{pmatrix}.
+\]
+The sum of the distances of $k,l$ from $\{0,1\}$ is at least $|k-l|-1$. Thus the small determinant affects the prefactor while the decay rate is preserved.
+
+Finally, the zero character has already been handled in \cref{sec:background}. Fourier transformation and recombination on the finite horizontal quotient incur at most a polynomial loss in $1/d$ in the maximum norms, also for the Banach spaces of germs, by the triangle inequality. The inverse for nonzero characters commutes with the half-turn and preserves real data. Estimate \eqref{eq:minwave} gives \eqref{eq:kernelbound}. The summable bounds on its rows allow use on bounded sequences, by absolute convergence and the finite range of the original equations.
+\end{proof}
+
+\section{Solving on all the sheets}\label{sec:assembly}
+
+We now use the fixed parameters above. All norms are in the site and sheet units specified in \cref{sec:plumbing}. Denote the equations, with the means of \eqref{eq:vert} left out, by $\cF$. Put the solution for each single change on the levels nearer to that change than to any other, making a fixed choice at ties. All sheets and variables use the assignment of their index. Denote the resulting data by $x^0$. The first such interval extends indefinitely downwards. The consecutive single-change solutions have the same constant stack between them, with exactly the same translates. Indeed, on a constant tail one may solve in the cell of its lattice and repeat the solution in the larger cell. Changing units gives the same solution in site units by \cref{sec:plumbing} and local uniqueness in \cref{sec:background}. We use the actual reference arrays continued to define each model. If the old origin of a change is $o$, its model is symmetric about $o$ and periodic by the old lattice. Since $2o$ is an old lattice vector, it is symmetric about zero as well. There is no free height constant in these data.
+
+For an interval of scale $d=2^{-j}$ let $m=m_j$, $\ell=s+j\log 2$. Distances to adjacent changes are comparable to $m$, and adjacent $\ell$'s differ by at most $\log 2$. By the exponential approach in \cref{prop:local}(i), the residual vanishes except within bounded distance of the cuts and satisfies there
+\begin{equation}\label{eq:residual}
+       \|\cF(x^0)_k\|\le C\exp(C\ell-cm).
+\end{equation}
+Here and below \eqref{eq:coarse} is available in every row, and all constants in these estimates are independent of $M_0$.
+
+For $\gamma>0$ write $\mathcal X_\gamma$ and $\mathcal Y_\gamma$ for the data and residual spaces with norm $\sup_k \e^{\gamma\ell(k)}\|\cdot\|_k$, where $\ell(k)$ is the value assigned by the nearest change. We claim that for a constant $C_1$ independent of $\gamma$ the derivative $\cL=\cF'(x^0)$ has a right inverse
+\begin{equation}\label{eq:right}
+       \mathcal R:\mathcal Y_\gamma\longrightarrow
+                        \mathcal X_{\gamma-C_1}
+\end{equation}
+of bounded norm independent of $M_0$, for $\gamma>C_1$ fixed and $M_0$ sufficiently large. We need only $\cL\mathcal R=I$ as a rowwise identity.
+
+To construct it, split an input according to the nearest change, extend each part by zero to the corresponding single change, and solve there by \eqref{eq:kernelbound}. Keep this answer on the assigned interval and on an additional sixth of the distance to the next change on either side, setting it to zero outside that enlarged interval. Integer rounding is harmless and the first interval needs no cut on its infinite side. The arrays agree throughout these enlargements, including the fixed number of neighboring levels used in the equations. The sum $\mathcal P$ of these operators has the mapping property \eqref{eq:right}, since summing the exponential in \eqref{eq:kernelbound} costs $O_b(1/d)$ and the enlargements have bounded overlap.
+
+To see the error estimate, let $I$ be one of the assigned intervals, $I^+$ its enlargement and $\chi$ the characteristic function of $I^+$. If $z$ is the solution of $\cL_I z=\mathbf 1_I r$ on the single change, its contribution to the error is
+\[
+ \cL(\chi z)-\mathbf 1_I r=
+              (\cL-\cL_I)\chi z+[\cL_I,\chi]z .
+\]
+The comparison takes place only within a fixed distance of $I^+$, where all variables and rows have identical indexing. There $\cL-\cL_I$ has row norm at most $C\e^{C\ell-cm}$, by the two constant-stack limits and \eqref{eq:coarse}. The commutator uses only values of $z$ within bounded distance of the new cuts. With $l$ in this region, \eqref{eq:kernelbound} gives
+\[
+ \|z_l\|\le C\e^{C\ell}\sum_{k\in I}\e^{-cd|k-l|}
+                   \sup_{k\in I}\|r_k\|
+       \le C d^{-1}\e^{C\ell-c'dm}\sup_{k\in I}\|r_k\|.
+\]
+The resulting bound is
+\begin{equation}\label{eq:patch}
+ \|\cL\mathcal P-I\|_{\mathcal Y_\gamma\to\mathcal Y_\gamma}
+       \le C_\gamma\sup_{j\ge0}\exp(C\ell-cd m_j).
+\end{equation}
+Here the weight ratios in adjoining intervals are at most $2^\gamma$, and $d^{-1}$ is absorbed by increasing $C$ in the exponent. As $d m_j\ge M_0 2^{j/2}$, the right hand side tends to zero with $M_0$. This proves \eqref{eq:right} by taking $\mathcal R=\mathcal P(\cL\mathcal P)^{-1}$.
+
+For $h$ in a small ball of $\mathcal X_{\gamma-C_1}$ put
+\[
+ \mathcal Q(h)=\cF(x^0+h)-\cF(x^0)-\cL h .
+\]
+Taking $\gamma>2C_1+C$ with $C$ as in \eqref{eq:coarse}, the second derivative bound gives
+\[
+ \|\mathcal Q(h)-\mathcal Q(h')\|_{\mathcal Y_\gamma}
+ \le C_\gamma\big(\|h\|_{\mathcal X_{\gamma-C_1}}+
+                  \|h'\|_{\mathcal X_{\gamma-C_1}}\big)
+                  \|h-h'\|_{\mathcal X_{\gamma-C_1}} .
+\]
+By \eqref{eq:residual} the map $h\mapsto-\mathcal R(\cF(x^0)+\mathcal Q(h))$ is a contraction of a small closed ball into itself for all sufficiently large $M_0$. Its fixed point solves every row of the original system. In particular the displacements from $x^0$ can be made arbitrarily small with any prescribed fixed power of $\eps$ in the row norm, by choosing $\gamma$ first and then $M_0$. The fixed point is on the doubly infinite collection of tori, without a terminal boundary.
+
+\section{Geometry of the surface}\label{sec:geometry}
+
+\begin{proof}[Proof of \cref{th:main}]
+We verify that the map given by \cref{lem:conformal} is a complete embedding. In the estimates at a level of short spacing $d$ we again measure lengths in units of $d$ and put $\eps=ad$. Adjacent units differ by at most a factor two. Constants can depend on $b$ and on the fixed radii, and we take $a$ sufficiently small.
+
+\subsection*{The heights and the graphs}
+
+On a sheet, off fixed small discs about its sites, we have in local units
+\begin{equation}\label{eq:core}
+ \|X_s-D_s z\|_{C^1}\le C\eps^2,\qquad
+ \|Z_s-H_s\|_{C^1}\le C\eps .
+\end{equation}
+The regular vertical constants $z_{se}$ in \eqref{eq:vert} are bounded. These estimates follow first for each model from \eqref{eq:maps} in its old cell, whose size is bounded. In making this comparison across adjoining models, data from the other side of a cut change the scaled maps by at most $C\e^{C\ell-cm}$, by the proof of \eqref{eq:coarse}. The same estimates for the correction follow by taking $\gamma$ sufficiently large in \cref{sec:assembly}. In particular no factor proportional to the number of sites is needed in \eqref{eq:core}.
+
+The means in \eqref{eq:vert} determine all the physical heights up to a common translation. Restoring lengths in the next inequality, we obtain
+\begin{equation}\label{eq:gaps}
+ c_b a d^2\ell\le H_k-H_{k-1}\le C_b a d^2\ell
+\end{equation}
+at each level of mesh $d$. Indeed the logarithm in site units is $-2\ell+O_b(1)$, and $Q$ is bounded above and away from zero. The intervals of scales $2^{-j}$ have length at most $C M_0 2^{3j/2}$ in level indices. The upper tail of the height series is bounded by a constant times
+\[
+ aM_0\sum_{j\ge0}2^{-j/2}(|\log a|+j+1)<\infty .
+\]
+The lower tail, of fixed spacing, extends to height $-\infty$. Translate so that the limit above is zero.
+
+In \eqref{eq:core} we can take the removed discs to have any sufficiently small fixed relative radius. The horizontal map on this region is one-to-one modulo the periods. Indeed in physical horizontal coordinates it is the identity plus a small periodic $C^1$ function. Multiplying the latter by cutoffs inside slightly larger domains extends it over the discs with Lipschitz norm less than $1/2$. Its lift is then injective and equivariant, with degree one on the torus. Hence each of these parts of a sheet is a graph. By \eqref{eq:gaps} the graphs on different sheets are disjoint.
+
+\subsection*{The necks}
+
+Use the chart from the upper sheet, with $T$ its parameter and $\tau=\eps^2 T$ in site units. Let
+\[
+ w=\sqrt{|\tau|}\,\e^{t+\ii\theta},\quad
+ w'=\tau/\bar w,\quad R_t=|w|+|w'| .
+\]
+On the annulus $|w|,|w'|\le r_0$, where $r_0$ is fixed and small compared to the germ radius, \eqref{eq:regular}--\eqref{eq:vert} give
+\begin{align}
+ X-p_e&=w+w'+2\eps^2\mu_e t+O_b(\eps^2 R_t),\label{eq:neckX}\\
+ Z-Z_e&=\eps Q_e t+O_b(\eps R_t).\label{eq:neckZ}
+\end{align}
+Here $Z_e$ is the common matched constant and the errors have the same bounds after one derivative in $t,\theta$. This follows by summing the positive Taylor series on the two sides. Since $\arg T=O_b(\eps^2)$, the leading term $w+w'$ differs from $R_t\e^{\ii\theta}$ in $C^1$ by $O_b(\eps^2 R_t)$ pointwise. Also $R_t\ge c_b\eps\cosh t$. Thus
+\[
+      \left(\arg(X-p_e),\frac{Z-Z_e}{\eps Q_e}\right)
+\]
+has a lift to the strip whose derivative differs from that of $(\theta,t)$ by at most $C_b(\eps+r_0)$. This bound follows for the logarithm in \eqref{eq:neckX} from the boundedness of $(1+|t|)/\cosh t$. Fix $r_0$ small, then $a$ small, so the bound is less than $1/2$. The strip is convex and the lift respects angular translation by $2\pi$. This proves injectivity on the annulus and excludes branch points there.
+
+Here are the overlap details. Take the graph parts down to radius $r_0$ in site units, using the graph estimate also down to $r_0/8$. Each connecting annulus lies over the disc of radius $3r_0$ about its point, by \eqref{eq:neckX}. The height on a ray increases with $t$ and at its endpoints differs by at most $C_b\eps$ from the heights of the corresponding two sheets in site units. Consecutive levels have separated horizontal discs, as do distinct sites on the same level. Levels with no shared sheet have disjoint height intervals by \eqref{eq:gaps}. If both radii are less than $r_0/4$, the projected point lies within $3r_0/4$ of the center, hence off the graph parts of the two incident sheets by \eqref{eq:core} and \eqref{eq:horiz}. If one radius is at least $r_0/4$, the point is on the enlarged graph of that sheet and separated in height from the opposite graph. Injectivity on the enlarged graph then identifies exactly the prescribed overlap. This proves that the pieces fit together without other intersections. The estimates use only comparisons with the two adjoining gaps. In particular every point lies strictly below zero.
+
+\subsection*{The ends and the lift}
+
+In $\T\times(-\infty,0)$ the map is proper, since a compact height interval in $(-\infty,0)$ meets only finitely many sheets and their annuli, and the portion between any two levels of waist circles is compact. Thus the injective immersion is an embedding. Its domain is connected, smooth and without boundary. A divergent path of finite length could only go up through the levels. The waist circles at each level separate the levels below from those above. In a stretch of equal arrays, any two successive sets of waist circles have horizontal distance at least $c_b d$ in physical units, by the half-period offset, \eqref{eq:background}, the bound on the correction and \eqref{eq:neckX}. Crossing that stretch therefore costs at least $c_b(m_j-1)d$ in length. The sum of these lower bounds diverges. It follows that the induced metric is complete.
+
+Take the full inverse image under $\R^3\to\T\times\R$. The two generators of the horizontal period lattice are represented by loops on one punctured sheet, since discs can be avoided and the horizontal map has the indicated periods. The inverse image is consequently connected. The lifted metric is complete, as a Riemannian covering of a complete surface, and the lifted map is an embedding in the open half-space. It is minimal by harmonicity, conformality, and the absence of branch points. Each lifted punctured sheet is itself connected by the same period argument. In two such consecutive sheets, choose two necks between them. A curve crossing one neck and returning through the other can be closed by arcs in the punctured sheets. It meets the first waist transversely once. A regular neighborhood of this pair of curves contains a handle, and the construction can be repeated on arbitrarily many disjoint pairs of sheets. Thus the lifted surface has infinite genus.
+
+In physical units the waist scale at $e$ is $\rho_e=d_e\eps_e Q_e$. After subtracting the matched center and dividing by $\rho_e$, \eqref{eq:neckX} and \eqref{eq:neckZ} give convergence on every bounded $t$ interval to
+\[
+                    (\cosh t\,\e^{\ii\theta},t)
+\]
+as $d_e\to0$. This holds with two derivatives by the Taylor bounds on the germs, since $\sqrt{|T|}/Q_e\to 1/2$ and $\arg T\to0$. The absolute Gaussian curvature at the waists is therefore asymptotic to $\rho_e^{-2}$. The sites become dense horizontally and their waist heights tend to zero. Hence every point of the plane is a limit point in the lift, with unbounded curvature in each neighborhood. No other points are added to the image on taking its closure, by properness in the open half-space. In particular take
+\[
+ K_{\rm box}=[0,1]\times[0,2b]\times[-1,0]\subset\R^3 .
+\]
+A point on each sufficiently high waist level can be translated into this box. The preimages have no convergent subsequence on the surface, since their heights tend to zero and the height is strictly negative everywhere. Thus $F^{-1}(K_{\rm box})$ is not compact. This proves the theorem.
+\end{proof}
+
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\begingroup
+\small
+\begin{thebibliography}{MPR21}
+
+\bibitem[AM26]{AM}
+S. Aryan and A. D. McWeeney.
+On the Calabi--Yau conjectures for minimal hypersurfaces in higher dimensions.
+\href{https://arxiv.org/abs/2602.16048}{arXiv:2602.16048}, 2026.
+
+\bibitem[CT21]{CT}
+H. Chen and M. Traizet.
+Stacking disorder in periodic minimal surfaces.
+\emph{SIAM J. Math. Anal.} \textbf{53} (2021), 855--887.
+
+\bibitem[CM08]{CM}
+T. H. Colding and W. P. Minicozzi II.
+The Calabi--Yau conjectures for embedded surfaces.
+\emph{Ann. of Math.} (2) \textbf{167} (2008), 211--243.
+\href{https://arxiv.org/abs/math/0404197v2}{arXiv:math/0404197v2}.
+
+\bibitem[MPR21]{MPR}
+W. H. Meeks III, J. P\'erez and A. Ros.
+The embedded Calabi--Yau conjecture for finite genus.
+\emph{Duke Math. J.} \textbf{170} (2021), 2891--2956.
+\href{https://arxiv.org/abs/1806.03104v1}{arXiv:1806.03104v1}.
+
+\bibitem[MR06]{MR}
+W. H. Meeks III and H. Rosenberg.
+The minimal lamination closure theorem.
+\emph{Duke Math. J.} \textbf{133} (2006), 467--497.
+
+\bibitem[MT12]{MT}
+F. Morabito and M. Traizet.
+Non-periodic Riemann examples with handles.
+\emph{Adv. Math.} \textbf{229} (2012), 26--53.
+\href{https://arxiv.org/abs/1011.6539v1}{arXiv:1011.6539v1}.
+
+\bibitem[P25]{Perez}
+J. P\'erez.
+Minimal surfaces of finite genus: classification, dynamics and laminations.
+\href{https://arxiv.org/abs/2510.12319}{arXiv:2510.12319}, 2025.
+
+\bibitem[T08]{Tgenus}
+M. Traizet.
+On the genus of triply periodic minimal surfaces.
+\emph{J. Differential Geom.} \textbf{79} (2008), 243--275.
+\href{https://hal.science/hal-00281610}{HAL:00281610}.
+
+\bibitem[T12]{Tends}
+M. Traizet.
+A minimal surface with one limit end and unbounded curvature.
+\emph{Indiana Univ. Math. J.} \textbf{61} (2012), 1325--1350.
+
+\bibitem[T13]{Tnodes}
+M. Traizet.
+Opening infinitely many nodes.
+\emph{J. Reine Angew. Math.} \textbf{684} (2013), 165--186.
+
+\bibitem[W20]{Wiygul}
+D. Wiygul.
+Minimal surfaces in the $3$-sphere by stacking Clifford tori.
+\emph{J. Differential Geom.} \textbf{114} (2020), 467--549.
+\href{https://arxiv.org/abs/1502.07420v2}{arXiv:1502.07420v2}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
