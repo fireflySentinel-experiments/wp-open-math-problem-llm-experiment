@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe">
+<info/>
+<preamble>\usepackage{amsmath,lmodern}</preamble>
+<ipestyle name="basic">
+<layout paper="420 140" origin="0 0" frame="420 140"/>
+</ipestyle>
+<page>
+<layer name="geometry"/>
+<layer name="labels"/>
+<view layers="geometry labels" active="geometry"/>
+<path layer="geometry" stroke="black" pen="0.62" >
+28 25 m
+28 131 l
+</path>
+<path layer="geometry" stroke="black" pen="0.62" >
+100 25 m
+100 131 l
+</path>
+<path layer="geometry" stroke="black" pen="0.62" >
+174 25 m
+174 131 l
+</path>
+<path layer="geometry" stroke="black" pen="0.62" >
+246 25 m
+246 131 l
+</path>
+<path layer="geometry" stroke="black" pen="0.62" >
+320 25 m
+320 131 l
+</path>
+<path layer="geometry" stroke="black" pen="0.62" >
+392 25 m
+392 131 l
+</path>
+<path layer="geometry" stroke="black" pen="0.78" >
+46.4758002 0 0 40.2492236 64 78 e
+</path>
+<path layer="geometry" stroke="black" pen="0.78" >
+36 0 0 36 210 78 e
+</path>
+<path layer="geometry" stroke="black" pen="1.72" >
+302 78 m
+410 78 l
+</path>
+<text layer="labels" transformations="translations" pos="356 88" stroke="black" type="label" size="10.5" halign="center" valign="center">$2L$</text>
+<text layer="labels" transformations="translations" pos="64 9" stroke="black" type="label" size="11" halign="center" valign="baseline">$4v^2=5-3u^2$</text>
+<text layer="labels" transformations="translations" pos="210 9" stroke="black" type="label" size="11" halign="center" valign="baseline">$v^2=1-u^2$</text>
+<text layer="labels" transformations="translations" pos="356 9" stroke="black" type="label" size="11" halign="center" valign="baseline">$v^2=0$</text>
+</page>
+</ipe>

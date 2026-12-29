@@ -1,0 +1,831 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,stmaryrd}
+\usepackage{cite}
+\usepackage[hidelinks,pdfauthor={Qiyuan Gu},pdftitle={A categorical 2-adic local Langlands correspondence for GL2(Q2)}]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{section}{Section}{Sections}
+\numberwithin{equation}{section}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cB}{\mathfrak B}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\CH}{\mathsf C}
+\newcommand{\D}{\mathrm D}
+\newcommand{\R}{\mathbf R}
+\newcommand{\LL}{\mathbf L}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Gm}{\mathbf G_m}
+\newcommand{\Ga}{\mathbf G_a}
+\newcommand{\Pp}{\mathbf P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tf}{\mathrm{tf}}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\lf}{\mathrm{lfin}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\ord}{\operatorname{Ord}}
+\newcommand{\ind}{\operatorname{Ind}}
+\newcommand{\otL}{\mathbin{\otimes^{\LL}}}
+\newcommand{\rh}{\R\operatorname{Hom}}
+\newcommand{\rsh}{\R\mathcal{H}om}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}}
+\DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\LMod}{LMod}
+\DeclareMathOperator{\RMod}{RMod}
+\DeclareMathOperator{\QCoh}{QCoh}
+\DeclareMathOperator{\Coh}{Coh}
+\DeclareMathOperator{\IndCoh}{IndCoh}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\fib}{fib}
+\newcommand{\proj}{\widetilde P}
+\newcommand{\psibar}{\bar\psi}
+
+\title{A categorical \(2\)-adic local Langlands correspondence\\ for \(\mathrm{GL}_2(\mathbf Q_2)\)}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a fully faithful functor from the unbounded derived category of locally finite smooth representations of \(\GL_2(\Q_2)\) with fixed central character to ind-coherent sheaves on the algebraized stack of two-dimensional Galois representations with the corresponding determinant. In the block containing the Steinberg representation the tensor kernel is the direct sum of the universal bundle and the image of its commutator ideal. We identify the quotient with the direct image of a line bundle on the stack of representations with an invariant line. The two strata of a pair of lines compute the self-extensions of this quotient. A comparison of fractional ideals then recovers the full block algebra over the ring of integers.
+\end{abstract}
+
+\section{Introduction}
+
+The categorical form of the \(p\)-adic local Langlands correspondence relates extensions of smooth representations of \(\GL_2(\Q_p)\) to coherent sheaves on families of local Galois representations. Johansson, Newton and Wang-Erickson constructed such an embedding for \(p\geq 5\) and related it to the homology of modular curves~\cite{JN}. Dowd established the embedding for \(p=3\)~\cite[Theorem~1.2.3]{Dowd}. We prove the result at \(2\).
+
+Let \(G=\GL_2(\Q_2)\), let \(\Gamma=\Gal(\overline{\Q}_2/\Q_2)\), and let \(\cO\) be the ring of integers of a finite extension of \(\Q_2\), with uniformizer \(\varpi\) and residue field \(k\). Fix a smooth character \(\zeta:\Q_2^\times\to\cO^\times\). We use local reciprocity taking uniformizers to geometric Frobenius and put \(\psi=\zeta\varepsilon\), where \(\varepsilon\) is the \(2\)-adic cyclotomic character. Write \(\cA=\Mod^{\lf}_{G,\zeta}(\cO)\) for the category of smooth \(\cO\)-torsion representations with this central character which are unions of subrepresentations of finite length.
+
+The algebraized stack \(\cX_\psi\) of two-dimensional representations of \(\Gamma\) with determinant \(\psi\) is the disjoint union of the stacks \(\cX_{\cB}\) attached to residual pseudorepresentations, indexed by the blocks \(\cB\) of \(\cA\). We recall the construction in \Cref{sec:blocks}. We use unbounded derived \(\infty\)-categories and write \(\IndCoh\) for the ind-completion of the bounded coherent derived category.
+
+\begin{theorem}\label{thm:main}
+For every block \(\cB\) there is an exact fully faithful functor
+\[
+ \D(\cA_{\cB})\ \longrightarrow\ \IndCoh(\cX_{\cB}).
+\]
+These functors give an exact fully faithful functor
+\[
+ \D\bigl(\Mod^{\lf}_{G,\zeta}(\cO)\bigr)\ \longrightarrow\ \IndCoh(\cX_{\zeta\varepsilon}).
+\]
+\end{theorem}
+
+At \(2\), the mod \(2\) cyclotomic character is trivial. Consequently the block containing \(\one\) and \(\Sp\) has \emph{scalar} residual Galois representation. The ordered residual character lines used for two distinct characters are no longer available, while one still needs a second sheaf to account for the character. Moreover the maximal pro-\(2\) quotient of \(\Gamma\) has a relation. Both phenomena occur in the calculation of the derived endomorphisms of the kernel.
+
+After a Teichm\"uller twist in this block we have \(\bar\zeta=1\). Write \(X=\cX_{\cB}\) and let \(\cV\) be the universal rank two bundle with its determinant trivialization. Let \(A\) be the maximal \(\cO\)-torsion-free quotient of the universal Cayley--Hamilton algebra with the given determinant and residual pseudorepresentation. The universal representation makes \(\cV\) a left \(A\)-module. Denote by \(I\) the two-sided ideal of \(A\) generated by additive commutators, and by \(\cJ_{\pi}\) the injective envelope of a simple object \(\pi\) in \(\cA\).
+
+\begin{theorem}\label{thm:kernel}
+Suppose that \(\bar\zeta=1\) and \(\cB=\{\one,\Sp\}\). The coherent sheaf
+\[
+ \cV\oplus\cW,\qquad \cW=I\cV\subset\cV,
+\]
+is maximal Cohen--Macaulay on \(X\). There are isomorphisms
+\[
+ \End_{\cA}(\cJ_{\Sp}\oplus\cJ_{\one})
+ \ \simeq\ \End_X(\cV\oplus\cW)
+ \ \simeq\ \End_{A^{\op}}(A\oplus I)
+\]
+respecting the indicated summands, where \(A\) and \(I\) on the right are right \(A\)-modules. Moreover
+\[
+ \Ext^i_X(\cV\oplus\cW,\cV\oplus\cW)=0\qquad(i>0).
+\]
+\end{theorem}
+
+Pa\v{s}k\=unas and Tung identify the algebra of the non-character summand and ask for the full algebra in the exceptional cases~\cite[\S1.2]{PT}. The last isomorphism in \Cref{thm:kernel} describes the full algebra at \(2\) using only \(A\) and its commutator ideal. The point of taking the whole ideal is that its image on \(\cV\) has a geometric quotient. If \(q:Y\to X\) forgets an invariant line and \(Q\) is the quotient line on \(Y\), we will prove
+\begin{equation}\label{eq:flag-intro}
+ 0\ra I\cV\ra \cV\ra q_*Q\ra 0 .
+\end{equation}
+For three matrices, the equations of an invariant line are three binary quadrics. The map on the cohomology of the projective line coming from any two of the quadrics is the additive commutator of the corresponding matrices. The Galois relation creates excess Koszul homology, but its contribution to \eqref{eq:flag-intro} vanishes. For the self-extensions of \(q_*Q\) we retain this homology and compare two invariant lines. The diagonal gives endomorphisms, and the open set of distinct lines gives extensions in degree one.
+
+On the smooth side there is a surjection \(\cJ_{\one}\to\cJ_{\Sp}\) with parabolically induced kernel. It plays the role of the injection in \eqref{eq:flag-intro}. The character inequality in the lifting argument of \cite[Lemma~10.60]{Pas} fails here, as observed in \cite[p.~24]{Dowd}. We characterize the maps that lift by their action on ordinary parts. This singles out the commutator ideal on the smooth side as well. The comparison of the two endomorphism rings reduces to a question about submodules of a common localization of \(A\). Here the subrepresentation on which \(\SL_2(\Q_2)\) acts trivially has a decisive effect. Its dual is finite over \(\cO\), whereas a proper principal quotient of the character deformation ring cannot be finite over \(\cO\). This forces equality of the two modules. The argument keeps the torsion factor in the character deformation ring and applies to both values of \(\zeta(-1)\).
+
+\section{Blocks and Cayley--Hamilton algebras}\label{sec:blocks}
+
+We compose maps from right to left. If \(\cJ_{\cB}\) is the sum of the injective envelopes of the simple objects in a block, then
+\[
+ \proj_{\cB}=\cJ_{\cB}^{\vee},\qquad
+ E_{\cB}=\End(\proj_{\cB})=\End(\cJ_{\cB})^{\op},
+\]
+where \({}^\vee\) denotes Pontryagin duality and the first endomorphism ring is in the compact dual category. The block equivalence gives
+\begin{equation}\label{eq:block-eq}
+ \cA_{\cB}\simeq\LMod^{\disc}(E_{\cB}).
+\end{equation}
+Indeed the compact dual category of the block is equivalent to compact right \(E_{\cB}\)-modules, and dualizing again gives \eqref{eq:block-eq}. We use the block decomposition and equivalence of \cite[Propositions~5.34 and~5.45]{Pas}, in the form of \cite[\S4.1]{PT}.
+
+Over a splitting residue field the list at \(2\) in \cite[\S\S4.1 and~4.4]{PT} consists of the following blocks with the prescribed central character.
+\begin{itemize}
+\item A supersingular block has one simple object and absolutely irreducible residual representation.
+\item Two principal series interchanged by the Weyl element give a block with residual representation \(\chi_1\oplus\chi_2\), where \(\chi_1\ne\chi_2\).
+\item The block \(\{\one,\Sp\}\otimes(\chi\circ\det)\) corresponds to \(\chi\oplus\chi\).
+\end{itemize}
+In the last case \(\chi^2=\bar\zeta\). The square root in the finite residue field is unique. Twisting by the inverse Teichm\"uller lift on the smooth side and by the corresponding character on the Galois side identifies the problem with the case \(\chi=1\), changing \(\zeta\) by the inverse square of the lift. No square root of the original \(\cO\)-valued central character is required.
+
+For a general \(k\) one takes Galois orbits of the split blocks, equivalently closed residual pseudorepresentations relative to \(\cO\), as in \cite[\S\S2.1 and~4.1]{JN}. We may split any one block by a finite unramified extension of coefficients. We explain the descent for the first two cases below.
+
+For a residual pseudorepresentation \(\bar D\) write \(R\) for its universal pseudodeformation ring with determinant \(\psi\), \(D^u\) for the universal determinant law, and
+\[
+ \CH=R\llbracket\Gamma\rrbracket/\mathrm{CH}(D^u),\qquad
+ A=\CH_{\tf}=\im\bigl(\CH\to\CH[1/2]\bigr).
+\]
+Here \(\mathrm{CH}(D^u)\) is the closed Cayley--Hamilton ideal. In degree two the trace \(t\) on group elements together with \(\psi\) determines the law, even at \(2\). Indeed its value on \(\sum a_i g_i\) is
+\begin{equation}\label{eq:law}
+ \sum_i a_i^2\psi(g_i)+
+ \sum_{i<j}a_i a_j\psi(g_i)t(g_i^{-1}g_j).
+\end{equation}
+The quadratic expression follows by polarization at two group elements. In particular the group traces topologically generate \(R\) over the coefficient ring of the residue field of \(\bar D\). Indeed in each artinian quotient of \(R\), \eqref{eq:law} defines the specialized law over the subalgebra generated by these traces. The representing property then factors the quotient map through this subalgebra.
+
+The ring \(\CH\) is finite over \(R\) by \cite[Theorem~2.2.1]{JN}. Let \(S\) represent compatible algebra maps \(\CH\to M_2(-)\), where compatibility means equality of the induced determinant law with the specified specialization of \(D^u\). With \(J=\SL_{2,\cO}\) we have
+\[
+ \cX_{\cB}=[\Spec S/J].
+\]
+The action on the framing is by conjugation. The universal bundle descends from the standard representation \(U=\cO^2\) on this presentation. These are the constructions of \cite[\S\S2.1--2.2]{JN} and \cite[Lemma~3.1 and \S5]{BIP}, including the trivialization of the exterior square.
+
+We use three consequences of the fixed determinant results of B\"ockle, Iyengar and Pa\v{s}k\=unas and of Pa\v{s}k\=unas and Tung.
+\begin{enumerate}
+\item For split residual data \(S\) is a flat normal integral \(\cO\)-algebra of dimension \(7\), locally a complete intersection~\cite[Corollaries~5.8 and~5.9]{BIP}. In particular \(S\) is Gorenstein. The tautological homomorphism
+\begin{equation}\label{eq:faithful}
+ A\lhook\joinrel\longrightarrow M_2(S)^J=\End_{\cX_{\cB}}(\cV)
+\end{equation}
+is injective. Indeed the map from \(\CH\) factors through \(A\) by flatness. After inverting \(2\) it is faithful already on the universal framed deformation of the semisimple residual representation~\cite[Corollary~A.7]{PT}.
+\item For split blocks there is a continuous central map \(R\to E_{\cB}\) making \(E_{\cB}\) finite over \(R\)~\cite[Theorems~1.2 and~1.3]{PT}. Let \(\proj'\) denote the sum of the projective envelopes in \(\proj_{\cB}\) corresponding to the non-character simples, and put \(E'=\End(\proj')\). For the compact version \(\check{\mathbf V}\) of the Montr\'eal functor the Galois action induces
+\begin{equation}\label{eq:pt}
+ A\iso\End_{E'}^{\mathrm{cont}}(\check{\mathbf V}(\proj')) .
+\end{equation}
+As a left \(E'\)-module, \(\check{\mathbf V}(\proj')\) is free of rank two in the supersingular case and of rank one otherwise~\cite[Proposition~4.18 and Theorem~6.13]{PT}.
+\item In the block \(\{\one,\Sp\}\) this gives an isomorphism
+\begin{equation}\label{eq:sp-corner}
+ A\simeq\End_{\cA}(\cJ_{\Sp}).
+\end{equation}
+Here \(\proj'=\cJ_{\Sp}^{\vee}\) is taken in the original compact category, as in \cite[\S4.2]{PT}. In particular \eqref{eq:sp-corner} uses the opposite of \(E'\).
+\end{enumerate}
+
+We make explicit the convention in \eqref{eq:pt}. The constant coefficient in the Cayley--Hamilton identity on the group algebra is the quadratic law \eqref{eq:law}. Using the linear extension of \(\psi\) in its place, as written in the definition of the ideal in \cite[\S3, p.~11]{PT}, would give \(-2=0\) on the element \(2\cdot 1\). The ideal for the quadratic law is already generated as a closed ideal by the relations
+\[
+ g^2-t(g)g+\psi(g)=0\qquad(g\in\Gamma).
+\]
+Indeed, modulo these relations,
+\[
+ \begin{aligned}
+ t(g)h+t(h)g-gh-hg
+    &=\psi(g)g^{-1}h+\psi(h)h^{-1}g\\
+    &=\psi(g)t(g^{-1}h).
+ \end{aligned}
+\]
+These are exactly the mixed coefficients in the Cayley--Hamilton identity for a linear combination of group elements. This proves the equivalence by continuity, including the identities after scalar extension.
+
+To see \eqref{eq:pt} directly from the proof of \cite[Theorem~6.13]{PT}, consider for split residual data the maps
+\[
+ \alpha:\cO\llbracket\Gamma\rrbracket\ra
+       \End_{E'}^{\mathrm{cont}}(\check{\mathbf V}(\proj')),
+ \qquad
+ \beta:\cO\llbracket\Gamma\rrbracket\ra\CH .
+\]
+Both are surjective, the first by \cite[Proposition~4.18]{PT} and the second because \(t(g)=g+\psi(g)g^{-1}\) and the image is closed. By \cite[Lemma~2.6, Corollary~5.9 and the proof of Theorem~6.3]{PT}, \(\ker\alpha\) is the intersection of the annihilators of the test representations of \cite[Lemmas~6.1--6.2]{PT}. Each is a rank two representation with determinant \(\psi\) or a summand of such a representation. The specialized trace is the trace of this rank two representation. Hence the group relations hold on each test representation, giving \(\ker\beta\subseteq\ker\alpha\). The resulting surjection factors through \(A\) by \(\cO\)-torsion-freeness. Any element in its kernel annihilates the entire image of the compact functor on the block, by the tensor description in \cite[proof of Proposition~4.18]{PT}. This image contains the universal framed representation over the torsion-free quotient of its deformation ring by \cite[Proposition~6.12]{PT}. Indeed one may project the object there to our block. All residual constituents of the framed family belong to \(\bar D\), and a nonzero simple image under the functor determines the block for fixed determinant by \cite[\S4.4]{PT}. Thus the other components have zero image, as is seen on finite length quotients. Faithfulness after inverting \(2\) in \cite[Corollary~A.7]{PT} gives injectivity. Under this identification the central action of \(t(g)\) on \(\check{\mathbf V}(\proj')\) is the action of \(g+\psi(g)g^{-1}\), as in \cite[Proposition~6.6]{PT}.
+
+\begin{proposition}\label[proposition]{prop:other}
+For a block with distinct residual characters or with absolutely irreducible residual representation, including the corresponding coefficient orbits,
+\[
+ \End_{\cX_{\cB}}(\cV)=A,\qquad
+ \Ext^i_{\cX_{\cB}}(\cV,\cV)=0\quad(i>0).
+\]
+Moreover \(\cA_{\cB}\) is equivalent to the category of discrete right \(A\)-modules.
+\end{proposition}
+
+\begin{proof}
+Over splitting coefficients in the distinct-character case, the generalized matrix algebra description of \cite[Theorem~2.3.2]{JN} identifies the action of \(\CH\) with all endomorphisms. In adapted bases the quotient is by the diagonal torus of \(J\), so higher cohomology of the endomorphism bundle vanishes. In the absolutely irreducible case the universal Cayley--Hamilton algebra is a matrix algebra and one can use the same adapted bases. We give the rank two details explaining why the argument is integral at \(2\).
+
+The map from \(\CH\) to the residual matrix image has kernel in the Jacobson radical. Modulo the maximal ideal of \(R\), every element of that kernel has square zero by Cayley--Hamilton. The image algebra is \(k\times k\) or \(M_2(k)\). Two complementary diagonal idempotents lift to complementary idempotents \(e_1,e_2\) in \(\CH\), by completeness. Their traces are units, hence both \(Re_i\) are faithful copies of \(R\). For \(x=e_i x e_i\), projecting the Cayley--Hamilton equation onto the other corner gives \(D^u(x)=0\). In particular \(t(e_i)=1\). Polarizing inside the corner at \(e_i,x\) gives \(x=t(x)e_i\). In the absolutely irreducible case one can also lift opposite matrix units in the two off-diagonal corners. Their two products have the same unit coefficient by cyclicity of trace, so rescaling one gives matrix units.
+
+In any compatible representation the idempotents have rank one. Choosing bases for their images compatible with the determinant reduces the structure group to \(\Gm\). In this frame the coordinate ring is generated over \(R\) by the two sets of off-diagonal coefficients. They have opposite weights \(2,-2\), up to the choice of sign for functions, and every mixed product belongs to the image of \(R\) by multiplication in \(\CH\). Thus every equivariant matrix is in the image of \(\CH\), by considering its four entries. This gives the assertion by \eqref{eq:faithful}, and exactness of taking weight zero gives the vanishing. Since \(\proj'=\proj_{\cB}\), the finite free generator in \eqref{eq:pt} gives the asserted Morita equivalence by \eqref{eq:block-eq}.
+
+We spell out descent. Take a finite unramified Galois extension \(\cO'/\cO\) splitting the simple constituents. Residual simples extend to sums of the distinct conjugate simples by \cite[Proposition~5.11]{Pas}. Scalar extension takes \(\proj_{\cB}\) to the sum of the corresponding projective envelopes, each once. Indeed, on the smooth side extension preserves injectivity by finite \'etale trace duality, and the extended socle is essential. To see the latter, on restriction of scalars the extended injective is a finite direct sum of copies of the original one. Its original socle extends to a semisimple subobject, and every nonzero subobject meets it. Endomorphism rings commute with this finite free extension by adjunction.
+
+On the Galois side the complete local base with the given residual field splits after extension into the product of the bases for the conjugate residual laws. This follows by lifting the residue field idempotents and applying the universal property of pseudodeformation in each factor. Formation of the Cayley--Hamilton quotient and of the compatible representation scheme commutes with this extension by their universal properties, as does taking the torsion-free image by flatness. The equivariant cohomology calculation descends by flat base change in the group cochain complex. On the compact side we have a natural identification
+\[
+ \cO'\otimes_{\cO}\check{\mathbf V}(\proj_{\cB})
+   \simeq\check{\mathbf V}_{\cO'}(\cO'\otimes_{\cO}\proj_{\cB}).
+\]
+For finite length quotients this follows directly from the construction in \cite[\S IV.1 and Theorem~IV.2.14]{Col}. A standard presentation extends to a standard presentation. The submodule generated on the half-tree extends by flatness, and so do its dual and localization defining the \'etale module. Finite free extension commutes with the fixed points defining the Galois representation. The dualities are compatible by the finite \'etale trace pairing. Passing to the inverse limit gives the assertion for the compact functor of \cite[\S4.4]{PT}, compatibly with the action of endomorphisms as in \cite[Lemma~5.50]{Pas}. The map in \eqref{eq:pt} is induced by the Galois action, so the product of these maps is equivariant for coefficient descent. Consequently \(M=\check{\mathbf V}(\proj_{\cB})\) is a finitely generated projective generator over \(E_{\cB}\) with endomorphism ring \(A\). Indeed finite presentation, projectivity and the equality of the trace ideal of \(M\) with \(E_{\cB}\) can all be checked after faithfully flat finite free extension. The Morita equivalence \(\Hom_{E_{\cB}}(M,-)\) preserves discreteness in both directions. This too can be checked after extension, where the functors have finite free generators and the topologies are the adic topologies of the complete local bases.
+\end{proof}
+
+\section{The universal bundle in the scalar block}\label{sec:bundle}
+
+We now work with \(\cB=\{\one,\Sp\}\) and \(\bar D=\one\oplus\one\). In particular \(\bar\psi=1\). Our first task is to compute the equivariant endomorphisms of \(\cV\) in the presence of the Galois relation. The relation is a matrix of four equations of height three. Its redundant equation will be removed by an equivariant contraction on the standard representation.
+
+\subsection{The ambient space of matrices}
+
+The image of \(\Gamma\) in \((\CH/\m_R\CH)^\times\) is finite of exponent dividing two, since \(g^2=1\) in this algebra. The congruence kernel is pro-\(2\), so the universal Cayley--Hamilton representation factors through \(\Gamma(2)\), the maximal pro-\(2\) quotient. The character \(\psi\) does too. We use the presentation in the proof of \cite[Lemma~2.1]{CDP},
+\[
+ \Gamma(2)=\langle x,y,z\mid w=x^2y^4yzy^{-1}z^{-1}=1\rangle_{\mathrm{pro}\text{-}2}.
+\]
+For \(i=x,y,z\) put \(\delta_i=\psi(i)\). The ring \(H\) of three matrices \(X_i\) subject only to \(\det X_i=\delta_i\) carries the simultaneous conjugation action of \(J\). Let \(C=H^J\), and put \(F=\End_\cO(U)\).
+
+\begin{lemma}\label[lemma]{lem:ambient}
+The algebra \(C\) is generated by the traces of the nonempty ordered subwords of \(X_x X_y X_z\). The \(C\)-module \((H\otimes F)^J\) is spanned by matrix words, including the identity. For \(0\le a\le4\),
+\[
+ H^i(J,H\otimes F\otimes\textstyle\bigwedge^a F^\vee)=0\qquad(i>0),
+\]
+where \(F^\vee=\Hom_\cO(F,\cO)\) is the linear dual.
+\end{lemma}
+
+\begin{proof}
+We use rational cohomology of the group scheme over \(\cO\). Write \(S_n=\Sym^n U\), identifying \(U\) with its dual by the alternating form. For \(n\geq0\), the cohomology of \(S_n\) is the equivariant cohomology of \(\cO(n)\) on \(\Pp(U)\), since the ordinary higher direct images vanish. The stabilizer of the first coordinate line is the upper triangular Borel in \(J\). On its torus \(\diag(t,t^{-1})\) the fiber has weight \(-n\). In normalized cochains of the upper unipotent subgroup, every nonconstant coordinate has weight \(-2\). Taking torus invariants therefore leaves only \(\cO\) in degree zero for \(n=0\), and zero for \(n>0\).
+
+The multiplication sequence, for \(a,b>0\),
+\[
+ 0\ra S_{a-1}\otimes S_{b-1}\ra S_a\otimes S_b\ra S_{a+b}\ra0
+\]
+has first map multiplication by the determinant bracket of the two vector variables. Exactness follows by setting the two variables equal in a bihomogeneous polynomial, whose kernel is generated by that bracket. Induction on total degree and then the number of factors gives vanishing of higher cohomology for every tensor product of the \(S_n\). It also proves that the invariants are spanned by products of brackets. Indeed a bracket monomial involving the merged variable to degree \(a+b\) lifts by assigning \(a\) occurrences to the first variable and \(b\) to the second. The kernel is treated by the first term of the sequence.
+
+Filter \(H\) by total polynomial degree. For one matrix the associated graded is the ring of a matrix of rank at most one. Under
+\[
+ X_i=v_i\det(w_i,-)
+\]
+its piece of degree \(d\) is \(S_d\otimes S_d\), from the two degrees \(d,d\) in \(v_i,w_i\). This follows from the Segre presentation, or by reducing monomials by the determinant relation. All these modules are free over \(\cO\), so the descriptions tensor for the three matrices. In a bracket monomial of multidegree \((d_i,d_i)_i\), pair the \(d_i\) occurrences of \(v_i\) with those of \(w_i\). Alternating these pairs with the bracket pairs gives cycles. Contraction around a cycle gives, up to sign, a trace of a word, with a reversed pair contributing the adjugate matrix. Indeed \(v\det(w,-)\) has adjugate \(-w\det(v,-)\). With \(F=U\otimes U\) there are also two free ends, giving a matrix word by the same contraction, or the identity when the ends are paired together. Substituting the actual matrices gives invariant lifts of these graded generators. Subtracting the lifts reduces the degree.
+
+Adjugates can be replaced by \((\tr X_i)1-X_i\). The identities
+\[
+ XY+YX=(\tr X)Y+(\tr Y)X+
+        \bigl(\tr(XY)-\tr X\tr Y\bigr)1,\qquad
+ X^2=(\tr X)X-(\det X)1
+\]
+reduce words to linear combinations of ordered subwords, by length and number of inversions. This proves the generation assertions.
+
+For the vanishing, the trace pairing identifies \(F^\vee\) with \(F\), and \(\det F\) is trivial. Only the factor \(\bigwedge^2 F\) requires an additional calculation. The exact sequence \(0\to\cO\to F\to S_2\to0\) filters \(\bigwedge^2 F\) with factors \(S_2\) and \(\bigwedge^2 S_2\simeq S_2^\vee\). Tensoring the latter with \(U\) gives \(S_3\oplus U\). Indeed \(S_2\otimes U\to S_3\) splits by polarization divided by \(3\), its kernel is \(U\), and the map from divided to symmetric cubes is invertible since its coefficients are \(1,3,3,1\). Thus the extra factor \(F\) in the assertion makes all graded pieces successive extensions of tensor products already treated. Rational cohomology commutes with the filtered union by its cochain complex.
+\end{proof}
+
+Let \(\widehat C\) be the completion at the ideal of the residual identity triple, including \(\varpi\), and put \(H'=H\otimes_C\widehat C\). The cochain complex also commutes with this flat base change. Write
+\[
+ M=w(X_x,X_y,X_z)-1 .
+\]
+
+\begin{lemma}\label[lemma]{lem:algebraize}
+There is an equivariant isomorphism \(S\simeq H'/(M)\), where \((M)\) denotes the ideal of the four entries. This ideal is prime of height three. Along its zero set the entries \(M_{11},M_{12},M_{21}\) form a regular sequence generating it locally.
+\end{lemma}
+
+\begin{proof}
+Put \(S_*=H'/(M)\). In the universal compatible representation the three generators give matrices over \(S\). The traces of their words lie in \(R_0=\im(R\to S)\), a complete local quotient of \(R\). Thus \Cref{lem:ambient} gives \(C\to R_0\), extending to \(\widehat C\to R_0\). This last map is surjective. The group traces topologically generate, traces of words are dense among group traces, and the image of the complete local ring is compact. For the density assertion one can take traces in the finite \(R\)-module \(\CH\), where the action factors through \(\Gamma(2)\). This gives a map \(S_*\to S\). It is surjective since the matrices of the three generators generate the image of \(\CH\) over \(R_0\). Indeed the subalgebra they generate in \(\CH\) over \(R\) is a submodule of a finite module, hence closed, and contains the inverses by Cayley--Hamilton.
+
+Conversely, let \(B_0\) be the image of \(\widehat C\) in \(S_*\) and let \(L_0\subset M_2(S_*)\) be the \(B_0\)-algebra generated by the three matrices. The word reduction above makes \(L_0\) a finite module over the complete local ring \(B_0\). Traces and determinants on \(L_0\) take values in \(B_0\), by polarization on words, and are continuous for the module topology. In \(L_0/\m_{B_0}L_0\) every word in the three generators and their inverses squares to one by its characteristic equation. Thus the subgroup they generate there is a finite \(2\)-group and the closed subgroup they generate in \(L_0^\times\) is pro-\(2\). The relation \(w=1\) gives a continuous representation of \(\Gamma(2)\) into this subgroup. Its determinant is \(\psi\), and its trace and determinant give a continuous pseudodeformation over \(B_0\). Continuity into the finite \(B_0\)-algebra \(L_0\) extends the action to the completed group algebra. The matrix characteristic identity and \eqref{eq:law} give a compatible map \(\CH\to L_0\subset M_2(S_*)\), hence \(S\to S_*\). The composites fix the matrices and the coefficient images, the latter by continuity on the trace generators. This proves the asserted isomorphism on the algebraized representation space.
+
+The three determinant fibers defining \(H\) are smooth over \(\cO\). Since \(C\) is of finite type over the complete discrete valuation ring \(\cO\), the map \(C\to\widehat C\) is regular by excellence. Thus \(H'\) is regular. The ideal \((M)\) is prime by \cite[Corollary~5.9]{BIP}. At the residual identity triple the completed local ring of \(H'\) is a formal power series ring in nine variables over \(\cO\), as completion of the trace base does not change this local completion. The completion of \(S\) there is the fixed determinant framed deformation ring of \(\one\oplus\one\), of dimension seven by \cite[Proposition~3.34 and Corollary~5.4]{BIP}. The height of the prime is therefore three. Since \(\det(1+M)=1\), the entry \(M_{22}\) is redundant where \(1+M_{11}\) is a unit. The three remaining generators are a regular sequence at every point of the zero set.
+\end{proof}
+
+\subsection{The redundant matrix equation}
+
+\begin{proposition}\label[proposition]{prop:bundle}
+The action \eqref{eq:faithful} is an isomorphism in the scalar block, and
+\(\Ext^i_X(\cV,\cV)=0\) for \(i>0\).
+\end{proposition}
+
+\begin{proof}
+Let \(K_M\) be the Koszul complex of the matrix \(M\) on \(H'\), in nonpositive degrees, with exterior generators \(F^\vee\) in degree \(-1\). Its only cohomology modules are
+\[
+ H^0(K_M)=S,\qquad H^{-1}(K_M)\simeq S .
+\]
+Indeed \Cref{lem:algebraize} reduces this locally to a regular sequence with one redundant generator. Reduction of the Koszul cycles modulo \((M)\) identifies \(H^{-1}\) with the kernel of the conormal map \(S\otimes F^\vee\to (M)/(M)^2\). It is the trivial line generated by the trace functional. Indeed \(\tr M+\det M=0\) gives a relation with this linear term, and the coefficient of \(M_{22}\) in that term is a unit.
+
+There is a splitting after tensoring with \(U\). Write \(c:F^\vee\to F\) for the inverse of the trace pairing. On \(K_M\otimes U\) use the degree-one operator
+\[
+ (\ell_1\wedge\cdots\wedge\ell_a)\otimes v\ \longmapsto\
+ \sum_{j=1}^a(-1)^{j-1}
+ (\ell_1\wedge\cdots\widehat{\ell_j}\cdots\wedge\ell_a)
+ \otimes c(\ell_j)v .
+\]
+It anticommutes with the Koszul differential, which contracts by scalars. Follow it by the shifted augmentation to \(S\otimes U[1]\). On \(H^{-1}\) this map is the identity under the above identification, since \(c(\tr)=1_U\). Together with the augmentation it gives an equivariant quasi-isomorphism
+\[
+ K_M\otimes U\ \iso\ (S\otimes U)\oplus(S\otimes U)[1].
+\]
+In particular there is no need for an equivariant scalar functional taking the identity matrix to \(1\).
+
+Tensoring with \(U^\vee\) and applying derived \(J\)-invariants now gives the vanishing by \Cref{lem:ambient}. The complex on the left is computed by termwise invariants and ends in degree zero. The augmentation induces a surjection in degree zero, so every endomorphism lifts to an equivariant matrix over \(H'\). By \Cref{lem:ambient} these are linear combinations of words with coefficients in \(\widehat C\), whose images in \(S\) come from \(R\). This proves surjectivity of \eqref{eq:faithful}.
+\end{proof}
+
+We record two properties of \(A\) needed to compare the two summands of \Cref{thm:kernel}. Put
+\[
+ \Lambda=\cO\llbracket\Gamma(2)^{\mathrm{ab}}\rrbracket
+       \simeq \cO\llbracket u,v\rrbracket[s]/(s^2-1).
+\]
+For the universal character \(\lambda\), the three values are determined by \(\lambda_y=1+u,\ \lambda_z=1+v,\ s=\lambda_x\lambda_y^2\). In particular \(\Lambda\) is local, with no nonzero submodule finite over \(\cO\) in its regular module. Indeed a nonzero element has zero annihilator over \(\cO\llbracket u,v\rrbracket\).
+
+\begin{lemma}\label[lemma]{lem:abel}
+The action of the universal character identifies \(A/I\) with \(\Lambda\). Every surjective \(\cO\)-algebra map \(A\to\Lambda\) has kernel \(I\). There exists a central element \(r\in I\) acting on the framed universal bundle as a nonzero scalar in \(S\).
+\end{lemma}
+
+\begin{proof}
+The completed group algebra of \(\Gamma(2)\) surjects onto \(A\) by the group trace identity. The ideal \(I\) is closed since \(A\) is finite over \(R\). Thus \(\Lambda\to A/I\) is surjective. The compatible diagonal representation with characters \(\lambda,\psi/\lambda\) and projection onto its first factor give the inverse, since \(\Lambda\) is \(\cO\)-torsion-free. A surjective endomorphism of the noetherian ring \(\Lambda\) is injective, by stabilization of the kernels of its powers.
+
+The universal matrices span \(M_2(\operatorname{Frac} S)\) as an algebra. In fact the absolutely irreducible locus is nonempty already on the fixed determinant framed deformation space by \cite[Corollary~5.7]{BIP}, and \(S\) is a domain. The determinant of an additive commutator of two matrices is not identically zero. Writing both matrices as linear combinations of words, one can therefore choose coefficients in the infinite subring \(\cO\) so that \(\det(ab-ba)\ne0\). Then \(r=(ab-ba)^2\) is the scalar \(-\det(ab-ba)\) on \(\cV\). By \eqref{eq:faithful} it is central and regular in \(A\).
+\end{proof}
+
+\section{Invariant lines and the commutator ideal}\label{sec:flag}
+
+Write \(p:Z=\Pp_X(\cV)\to X\) for the bundle of lines. Its tautological line and quotient are denoted by \(L\) and \(Q\), with \(L=Q^{-1}\) via the determinant trivialization. The locus where the line is stable under all three matrices is denoted by
+\[
+ Y\xrightarrow{i}Z\xrightarrow{p}X,\qquad q=pi.
+\]
+Powers of \(Q\) denote tensor powers, also on \(Y\). The section expressing stability under \(X_j\) is the composite \(L\to\cV\xrightarrow{X_j}\cV\to Q\), a section of \(Q^2\). Write \(K\) for the Koszul complex of these three sections on \(Z\).
+
+We compute derived Hom on bounded coherent objects in \(\D^+(\QCoh)\), with the convention of \cite[\S2.4]{JN}. On \(X\) this gives the same category of bounded coherent objects as \(\D^b(\Coh X)\). Indeed every equivariant \(S\)-module is the union of its finite equivariant \(S\)-submodules. The coefficient coalgebra \(\cO[J]\) is the union of the finite free subcoalgebras of polynomials of degree at most \(n\), each a direct summand over \(\cO\) by the determinant relation. The coefficients in the coaction of any vector thus span a finite \(\cO\)-subcomodule by coassociativity, and one takes its \(S\)-span. Consequently any epimorphism onto a coherent object is already surjective on some coherent subobject. This is the bounded derived comparison criterion, obtained by lifting the terms of a bounded above resolution successively inside coherent subobjects and truncating below the cohomology.
+
+For clarity, all the relative computations can be made on the framing atlas, with equivariant descent. For a bounded above pseudo-coherent source and a bounded below target the internal Hom is bounded below, and its formation commutes with flat pullback by local finite free resolutions bounded above. Below, even when the source is a derived pullback unbounded to the left, the Hom notation means the equivariant derived global sections of this internal Hom. The adjunction maps used to compute it are the natural maps on the atlas and its iterated fiber products. This uses only bounded below descent, as in \cite[Remark~2.4.1]{JN}.
+
+\subsection{Equations and duality}
+
+\begin{lemma}\label[lemma]{lem:line}
+There is a distinguished triangle on \(Z\)
+\begin{equation}\label{eq:excess}
+ i_*Q^{-2}[1]\ra K\ra i_*\cO_Y\ra i_*Q^{-2}[2],
+\end{equation}
+and the relative dualizing complex is \(i^!\cO_Z\simeq Q^4[-2]\). Furthermore
+\begin{equation}\label{eq:weights}
+ \R\Gamma(Y,Q^n)=
+ \begin{cases}
+  \Lambda[0]& n=0,\\
+  0& n>0.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First impose stability before the Galois relation, on the projective line over the ambient space of \Cref{lem:algebraize}. We may fix the line to be the first axis and retain its upper triangular stabilizer \(B_J\subset J\). The three lower entries form a regular sequence, as is clear before the flat trace base change. On this triangular space write
+\[
+ X_j=\lambda_j
+ \begin{pmatrix}\rho_j& b_j\\0&1\end{pmatrix},
+ \qquad \rho_j=\delta_j/\lambda_j^2,\qquad j=x,y,z .
+\]
+Here \(\lambda_j\) is the action on the quotient line. Before imposing \(w=1\) the coefficient ring of the diagonal entries is \(\cO\llbracket\lambda_x-1,\lambda_y-1,\lambda_z-1\rrbracket\), and the \(b_j\) are polynomial variables. Indeed the diagonal Laurent algebra before base change is finite over the trace image, each \(\lambda_j\) satisfying its monic characteristic equation with unit constant term. Its unique residual point above the identity traces has all \(\lambda_j=1\). Traces of triangular words are independent of the \(b_j\), giving the asserted completion.
+
+The two remaining equations on this space are
+\begin{equation}\label{eq:triang}
+ \lambda_x^2\lambda_y^4=1,\qquad f_x b_x+f_y b_y+f_z b_z=0 ,
+\end{equation}
+where the multiplication law for the normalized upper entry is \(b_{gh}=b_g+\rho_g b_h\), giving
+\[
+ \begin{aligned}
+ f_x&=1+\rho_x,\\
+ f_y&=\rho_x^2(1+\rho_y+\rho_y^2+\rho_y^3)+
+             \rho_x^2\rho_y^4(1-\rho_z),\\
+ f_z&=\rho_x^2\rho_y^4(\rho_y-1).
+ \end{aligned}
+\]
+The first equation gives the ring \(\Lambda\) on the diagonal. The second is regular over this ring since \(\rho_y-1\) is a nonzero element of the power series domain in \(u,v\) over which \(\Lambda\) is free. This proves that these equations form a regular sequence, also when \(\psi\) is nontrivial on the torsion subgroup.
+
+Let \(Z_0\) be the ambient projective bundle before \(w=1\), with its \(J\)-action understood. To calculate the derived intersection of the stable-line locus in \(Z_0\) with \(Z\), we can resolve either of the two loci. Resolving the former gives \(K\). Resolving \(Z\) gives locally the three equations of the identity in \(J\), pulled back by \(w\). On the triangular locus the lower entry vanishes identically and the two other equations form the regular sequence \eqref{eq:triang}, up to units. The excess conormal line is the dual of the quotient of the Lie algebra of \(J\) by the Lie algebra of the line stabilizer. Indeed the excess line is the kernel of the conormal map from the three identity equations to the two on the triangular locus. This map is restriction of linear forms on the Lie algebra to the stabilizer Lie algebra. Since the quotient of the Lie algebras is \(\Hom(L,Q)=Q^2\), the degree \(-1\) cohomology is \(i_*Q^{-2}\). This gives \eqref{eq:excess}.
+
+The regular immersion \(Z\hookrightarrow Z_0\) has codimension three and trivial determinant of the normal bundle, since the adjoint determinant of \(J\) is trivial. The regular immersion \(Y\hookrightarrow Z_0\) has codimension five. The three stability equations contribute \(Q^6\) to its normal determinant. The remaining two equations are the pullback of the identity section in the line stabilizer, whose Lie algebra has determinant \(\Hom(Q,L)=Q^{-2}\). Thus the determinant for \(Y\) is \(Q^4\). Transitivity of the two duality computations gives \(i^!\cO_Z=Q^4[-2]\).
+
+Finally
+\[
+ Y=\bigl[\Spec\bigl(\Lambda[b_x,b_y,b_z]/(\textstyle\sum f_j b_j)\bigr)/B_J\bigr].
+\]
+On functions the \(b_j\) have weight \(-2\) under \(\diag(t,t^{-1})\), while \(\Lambda\) has weight zero and \(Q\) has weight \(-1\). Computing first the normalized cochains of the upper unipotent subgroup and then taking torus invariants proves \eqref{eq:weights}. In positive cochain degrees there is at least one additional factor of strictly negative weight.
+\end{proof}
+
+\subsection{The direct image of the quotient line}
+
+\begin{proposition}\label[proposition]{prop:directimage}
+The complex \(\cT=\R q_*Q\) is a sheaf. The quotient map on \(Y\) induces \eqref{eq:flag-intro}, and
+\begin{equation}\label{eq:dualT}
+ \rsh_X(\cT,\cO_X)\simeq\cT[-1].
+\end{equation}
+In particular \(\cW=I\cV\) is maximal Cohen--Macaulay.
+\end{proposition}
+
+\begin{proof}
+Since \(i_*Q^n\) is a quotient of \(Q^n\) on a relative projective line, \(R^1q_*Q^n=0\) for \(n\geq-1\), and all higher direct images vanish. Tensoring \eqref{eq:excess} by \(Q\) therefore gives
+\(\mathcal H^0\R p_*(K\otimes Q)=q_*Q\).
+In the spectral sequence obtained by pushing the terms of this Koszul complex down to \(X\), the only term of total degree zero is \(p_*Q=\cV\). The kernel of the edge surjection is the image of the second differential from a quotient of
+\[
+ \bigoplus_{j<l} R^1p_*Q^{-3},
+\]
+with one summand for every pair of equations. The column in degree \(-1\) consists of copies of \(Q^{-1}\), with zero direct images in both degrees.
+
+For completeness, on the framed line put \(v_0=(s_0,t_0)^t\). A matrix \(X_j\) has stability equation \(\det(v_0,X_jv_0)\). Write two such equations as
+\[
+ a s_0^2+b s_0t_0+c t_0^2,\qquad d s_0^2+e s_0t_0+f t_0^2 .
+\]
+For the classes \(1/(s_0^2 t_0),1/(s_0t_0^2)\) the second differential gives, up to simultaneous sign,
+\begin{equation}\label{eq:bezout}
+ (ae-bd)s_0+(af-cd)t_0,\qquad
+ (af-cd)s_0+(bf-ce)t_0 .
+\end{equation}
+Indeed, after multiplication of the first fraction by the quadrics the parts regular on \(t_0\ne0\) are \(a/t_0,d/t_0\). Multiplying these by the opposite quadrics and subtracting gives the first form. For the second fraction the corresponding parts are \(a s_0/t_0^2+b/t_0,\ d s_0/t_0^2+e/t_0\), giving the second. These are the two steps of the \v{C}ech boundary. Under the identification \(u_0\mapsto\det(v_0,u_0)\) of \(U\) with sections of \(Q\), the forms \eqref{eq:bezout} are the columns of \(-(X_jX_l-X_lX_j)\).
+
+It follows that the kernel is contained in \(I\cV\). Conversely the matrices act on \(Q\) through the quotient character \(A\to\Lambda\), which we denote by \(\pi\). In fact the entire image of \(A\) preserves the tautological line since the matrices generate over \(R\). Hence \(I\) kills \(q_*Q\), proving equality of the two sheaves.
+
+For the projective line \(p^!F_0=p^*F_0\otimes Q^{-2}[1]\) for any bounded coherent complex \(F_0\) on \(X\). In particular this relative duality formula applies to \(\cT\) below. To see the compatibility with a possibly singular base, the trace map for \(Q^{-2}[1]\) gives the duality pairing on the framing atlas. It suffices to test it on \(p^*H_0\) and \(p^*H_0\otimes Q^{-1}\) for bounded coherent \(H_0\) on the base, by the resolution of the diagonal with ideal \(Q_1^{-1}Q_2^{-1}\). In the first case it is the trace isomorphism tensored with the derived Hom on the base, and in the second case both sides vanish. The pairing is equivariant by the determinant trivialization. By \Cref{lem:line} we have \(q^!\cO_X=Q^2[-1]\). Duality gives
+\[
+ \rsh_X(\R q_*Q,\cO_X)
+ \simeq \R q_*(Q^{-1}\otimes Q^2)[-1],
+\]
+as claimed. In particular, \eqref{eq:dualT} implies that \(\mathcal E xt^j_X(\cW,\cO_X)=0\) for \(j>0\) by \eqref{eq:flag-intro}. Over the Gorenstein framing space this is the maximal Cohen--Macaulay property.
+\end{proof}
+
+\section{Two invariant lines}\label{sec:two}
+
+The remaining higher Ext calculation involves the direct image \(\cT\) in both variables. The distinction between the diagonal and its complement in a pair of lines allows us to use the full complex \eqref{eq:excess} without requiring \(i\) to be a regular immersion in \(Z\). Let \(h_g:\cW\hookrightarrow\cV\) and \(e:\cV\twoheadrightarrow\cT\) be the maps in \eqref{eq:flag-intro}.
+
+\begin{lemma}\label[lemma]{lem:one-sided}
+There are natural identifications
+\[
+ \rh_X(\cV,\cT)=\Lambda[0],\qquad
+ \rh_X(\cT,\cV)=\Lambda[-1].
+\]
+The first is generated over \(\Lambda\) by \(e\). In the second the generator is the inclusion \(L\hookrightarrow q^*\cV\) under duality.
+\end{lemma}
+
+\begin{proof}
+For the first assertion the complex is \(\R\Gamma(Y,q^*\cV^\vee\otimes Q)\). The quotient \(q^*\cV\to Q\) defines a trivial subbundle of this Hom bundle with quotient \(Q^2\). Apply \eqref{eq:weights}. For the second assertion duality identifies the complex with \(\R\Gamma(Y,q^*\cV\otimes Q)[-1]\). Now \(L\otimes Q\) is the trivial subbundle and the quotient is again \(Q^2\).
+\end{proof}
+
+\begin{proposition}\label[proposition]{prop:twolines}
+The only nonzero self-Ext groups of \(\cT\) are in degrees zero and one. The following two maps are isomorphisms:
+\[
+ \End_X(\cT)\xrightarrow{\ -\circ e\ }\Hom_X(\cV,\cT),
+ \qquad
+ \Ext^1_X(\cT,\cV)\xrightarrow{\ e\circ-\ }\Ext^1_X(\cT,\cT).
+\]
+\end{proposition}
+
+\begin{proof}
+The first map is injective because \(e\) is surjective, and every multiple of \(e\) by a function on \(Y\) factors through the action of that function on \(\cT\). We compute the higher groups with the first line fixed and the second varying.
+
+Use the space \(D=Y_1\times_X Z_2\), with \(r_2:D\to Z_2\) the second projection. A subscript indicates the line from which a bundle is pulled back. Let \(\Delta\) be the section on which the two lines agree, and \(D^\circ=D\setminus\Delta\). For integers \(j\geq0\) put
+\[
+ C_j=\rh_D\left(\LL r_2^*i_* Q^{1-2j}, Q_1 Q_2^{-2}[1]\right).
+\]
+Here and below juxtaposition of line bundles means tensor product. Projective bundle duality and flat base change give
+\begin{equation}\label{eq:two-adj}
+ \rh_X(\cT,\cT)
+ \simeq \rh_{Z_2}(i_*Q,p^*\cT\otimes Q^{-2}[1])
+ \simeq C_0 .
+\end{equation}
+Indeed \(p^*\R q_* Q=\R r_{2*}Q_1\), since \(p\) is flat. Write \(C_j^\circ\) for the same Hom on \(D^\circ\). We first show that
+\begin{equation}\label{eq:diag}
+ \fib(C_0\to C_0^\circ)\simeq\Lambda[0].
+\end{equation}
+
+Let \(D_j\) and \(D_j^\circ\) be the analogous complexes on \(D\) and \(D^\circ\) with \(K\otimes Q^{1-2j}\) in place of \(i_*Q^{1-2j}\) in the source. By \eqref{eq:excess} we have triangles
+\[
+ C_j\ra D_j\ra C_{j+1}[-1]\ra C_j[1]
+\]
+and the corresponding triangles on \(D^\circ\). Let \(F_j,G_j\) be the fibers of the restriction maps for \(C_j,D_j\) respectively. They fit in triangles
+\begin{equation}\label{eq:fibrec}
+ F_j\ra G_j\ra F_{j+1}[-1]\ra F_j[1].
+\end{equation}
+
+In the calculation of \(G_j\), exterior degree \(a\) in \(K\) gives copies of the local cohomology along \(\Delta\) of
+\[
+ Q_1Q_2^{\,2(a+j)-3}[1-a].
+\]
+The section \(\Delta\) is an effective Cartier divisor with normal line \(Q^2\) on \(Y_1\). For a line bundle, local cohomology along it is the quotient of sections with arbitrary poles by regular sections, shifted by \([-1]\). Filtering by pole order, the term for order \(n\geq1\) therefore gives
+\[
+ \R\Gamma\bigl(Y,Q^{\,2(a+j+n-1)}\bigr)[-a].
+\]
+The pole quotients are supported on thickenings of the section, finite over \(Y_1\). The projection to \(Y_1\) is affine on an open neighborhood of the section locally on a trivializing atlas. Thus their filtered union pushes forward without higher direct images, and the triangular cochains of \Cref{lem:line} commute with this union. By \eqref{eq:weights} the sole contribution has \(a=j=0,\ n=1\), and has multiplicity one. Hence \(G_j=0\) for \(j>0\) and \(G_0=\Lambda[0]\).
+
+Both \(C_j\) and \(C_j^\circ\) are in degrees at least \(-1\), uniformly in \(j\), because the derived pullback in the source is in degrees at most zero. This gives the same lower bound for \(F_j\). For \(j>0\), \eqref{eq:fibrec} gives \(F_j\simeq F_{j+1}[-2]\), so iteration in any fixed degree gives \(F_j=0\). This proves \eqref{eq:diag}.
+
+We next calculate on \(D^\circ\). There the two lines give a direct sum decomposition of the universal bundle. Their simultaneous stabilizer in \(J\) is the diagonal torus. The locus \(D_{12}\) on which both are stable is the diagonal representation locus
+\[
+ D_{12}=[\Spec\Lambda/\Gm]
+\]
+with trivial action on the parameters. It is important that on this open set the intersection is Tor-independent and that the natural base change map for duals is an isomorphism. We verify both assertions.
+
+Choose the two lines as the coordinate axes in a determinant-one frame. In the ambient ring \(H'\) write \(b,c\) for the triples of upper and lower entries respectively, now without normalizing. Write \(d,u_0,l_0\) for \(M_{11},M_{12},M_{21}\). We work locally along \(D_{12}\), where these three equations suffice. In these coordinates \(u_0\in(b)\) and \(l_0\in(c)\). Set
+\[
+ B'=H'/(d,l_0),\qquad H_1=H'/(d,c),\qquad
+ K'=B'/(u_0),\qquad R_1=H_1/(u_0),\qquad R_2=B'/(b).
+\]
+Thus \(K'\) is the local ambient ring with the Galois relation imposed and \(R_i\) imposes stability of line \(i\). The element \(u_0\) is regular on \(B'\) by \Cref{lem:algebraize} and on \(H_1\) by \eqref{eq:triang}. The triple \(b\) is a regular sequence on \(B'\) and on \(H_1\). For \(B'\), impose \(b\) first and use the lower triangular version of \eqref{eq:triang} for \(d,l_0\). For \(H_1\), impose \(b,c\) first and then the single diagonal equation \(d\). These regular sequences may be permuted in the local rings in question. Consequently
+\begin{align*}
+ K'\otL_{B'}H_1&=R_1,\\
+ R_2\otL_{K'}R_1&\simeq R_2\otL_{B'}H_1
+                   = H'/(d,b,c).
+\end{align*}
+In particular the derived intersection gives the ordinary locus \(D_{12}\).
+
+For duals, the natural map
+\begin{equation}\label{eq:bchange}
+ \rh_{K'}(R_2,K')\otL_{K'}R_1
+ \ra \rh_{R_1}(R_2\otL_{K'}R_1,R_1)
+\end{equation}
+is an isomorphism. Indeed \(R_2\) is perfect over \(B'\) by the regularity of \(b\), so duality commutes with base change from \(B'\) to \(H_1\) for \(R_2\). The identifications
+\[
+ \rh_{B'}(K',B')=K'[-1],\qquad
+ \rh_{H_1}(R_1,H_1)=R_1[-1]
+\]
+are carried to one another by base change, using the same two-term resolution for \(u_0\). By Hom adjunction the perfect base change map over \(B'\) is \eqref{eq:bchange} shifted by \([-1]\). More explicitly the two evaluation maps are identified by composing with the trace maps from these two-term resolutions, which correspond under tensoring with \(H_1\). This verifies naturality, even though \(R_2\) need not be perfect over \(K'\).
+
+We may therefore use the pullback of the dual \(i^!\cO_Z\) from \Cref{lem:line} in \(C_0^\circ\). It gives
+\begin{equation}\label{eq:openext}
+ C_0^\circ\simeq
+ \R\Gamma(D_{12},Q_1Q_2^{-2} Q_2^{-1}Q_2^4)[-1]
+ =\R\Gamma(D_{12},Q_1Q_2)[-1]\simeq \Lambda[-1].
+\end{equation}
+In the last step \(L_2\to Q_1\) trivializes \(Q_1Q_2\) and taking torus invariants is exact.
+
+Under \eqref{eq:two-adj} the map from \(\rh_X(\cT,\cV)\) is restriction to the first stable line followed by the quotient to \(Q_1\) in the target. On \(D^\circ\), by \eqref{eq:bchange}, the generator in \Cref{lem:one-sided} therefore maps to
+\[
+ L_2\lhook\joinrel\longrightarrow \cV\longrightarrow Q_1 .
+\]
+This is precisely the trivialization in \eqref{eq:openext}. Functions from the second flag restrict isomorphically to \(\Lambda\) on the intersection, with the change \(\lambda\mapsto\psi/\lambda\) if the first quotient is used as parameter. Thus the map on degree one is an isomorphism on the open set. By \eqref{eq:diag} it is an isomorphism on the full space, and all higher Ext groups vanish.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:geom}
+Put \(P_g=\cV,\ D_g=\cW,\ M_g=\Hom_X(D_g,P_g)\). All positive Ext groups between \(P_g,D_g\) vanish. The action on \(P_g\) restricts to an isomorphism \(A\iso\End_X(D_g)\), and
+\begin{equation}\label{eq:geom}
+ h_g\Hom_X(P_g,D_g)=I,\qquad
+ M_g/Ah_g\simeq\Lambda
+\end{equation}
+with the latter an isomorphism of right \(A\)-modules via \(\pi\).
+\end{corollary}
+
+\begin{proof}
+Applying \(\rh_X(\cV,-)\) to \eqref{eq:flag-intro} gives the first assertion of \eqref{eq:geom} and vanishing of the positive Ext groups in this row, since the map \(A\to\Lambda\) is \(\pi\). Applying \(\rh_X(-,\cV)\) gives
+\[
+ 0\ra A\xrightarrow{a\mapsto ah_g} M_g\ra\Ext^1_X(\cT,\cV)\ra0
+\]
+and vanishing of \(\Ext^{>0}_X(\cW,\cV)\). By naturality the right action on the last term is by precomposition on \(\cT\), hence by \(\pi\) using the description on \(Y\) in \Cref{lem:one-sided}.
+
+Applying \(\rh_X(-,\cT)\) gives \(\Hom_X(\cW,\cT)\simeq\Ext^1_X(\cT,\cT)\) and no higher groups by \Cref{prop:twolines}. The map \(M_g\to\Hom_X(\cW,\cT)\) is therefore surjective with kernel \(Ah_g\), by the degree-one isomorphism in that proposition. Finally \(\rh_X(\cW,-)\) gives \(\Ext^{>0}_X(\cW,\cW)=0\) and identifies \(\End_X(\cW)\), by postcomposition with \(h_g\), with \(Ah_g\). This is the asserted restriction isomorphism, since \(I\cV\) is stable under \(A\).
+\end{proof}
+
+\section{The two injective envelopes}\label{sec:smooth}
+
+Write \(P_s=\cJ_{\Sp}\) and \(D_s=\cJ_{\one}\). We retain the fixed central character \(\zeta\) with \(\bar\zeta=1\). Let \(B\subset G\) be the upper triangular subgroup with torus \(T_G\) and unipotent radical \(N\), and let \(\bar B,\bar N\) be the opposite subgroups. We write \(\mathcal I=\ind_{\bar B}^G\) for smooth unnormalized induction, inflating from \(T_G\) when appropriate. In the locally finite categories it is left adjoint to \(\ord_B\). On all smooth representations induction from \(\bar B\) is right adjoint to restriction. It is exact, as one sees using local sections over the compact space \(\bar B\backslash G\).
+
+Let \(J_T\) be the injective envelope of the trivial residual character of \(T_G\) with prescribed central character \(\zeta\). The splitting \(T_G\simeq Z(G)\times\Q_2^\times\) given by a diagonal entry and the ratio of the two entries identifies the residual trivial block on the torus with discrete modules over \(\Lambda\) by local reciprocity. In detail, finite length objects in this block have pro-\(2\) image on the ratio factor and conversely a finite quotient of the completed local group ring has only the trivial residual simple. The continuous dual of \(\Lambda\) is the injective envelope, by duality with the free rank one compact module. In particular,
+\[
+ \End_{T_G}(J_T)=\Lambda,\qquad
+ \cU=\mathcal I J_T
+\]
+and \(\cU\) is divisible by \(\varpi\). The residual constituents of \(\cU\) are \(\one,\Sp\) since \(\mathcal I\one\) is the nonsplit extension of \(\Sp\) by \(\one\).
+
+\begin{proposition}\label[proposition]{prop:envelopes}
+There is an exact sequence in \(\cA_{\cB}\)
+\begin{equation}\label{eq:envelopes}
+ 0\ra\cU\ra D_s\xrightarrow{h_s}P_s\ra0.
+\end{equation}
+For \(J_0=D_s\) or \(P_s\), a morphism \(f:J_0\to P_s\) lifts through \(h_s\) if and only if \(\ord_B(f)=0\). Such a lift is unique.
+\end{proposition}
+
+\begin{proof}
+We first work over \(k\), using a subscript \(k\) for the \(\varpi\)-torsion of an injective or of \(\cU\). The inclusion of \(\one\) into \(\cU_k=\mathcal I J_{T,k}\) is essential. In fact its multiplicity in the socle is one by Frobenius reciprocity, while \(\Sp_{\bar N}=0\). For the latter assertion, the restriction to \(\bar N\) of \(\Sp\) is the translation representation on compactly supported locally constant functions on \(\Q_2\), by subtracting the value at the fixed point. A characteristic function of a ball is the sum of two translates of the characteristic function of a smaller ball, hence is zero in coinvariants over \(k\).
+
+We claim that in the locally finite category with trivial central character
+\begin{equation}\label{eq:extres}
+ \Ext^i_G(\mathcal I\one,\cU_k)=
+ \begin{cases}
+ k&i=0,1,\\
+ 0&i>1,
+ \end{cases}
+ \qquad
+ \Ext^i_G(\one,\cU_k)=0\quad(i=1,2).
+\end{equation}
+For the first calculation use the spectral sequence
+\[
+ \Ext^a_{T_G}(\one,R^b\ord_B(\cU_k))
+ \ \Longrightarrow\ \Ext^{a+b}_G(\mathcal I\one,\cU_k)
+\]
+with the same central character. The locally admissible and locally finite categories here agree~\cite[\S5.4]{Pas}. The adjunction gives the spectral sequence since induction is exact. The higher ordinary parts compute the derived functors also with fixed central character by \cite[Corollaries~3.11--3.12]{EP}. They vanish above degree one since the compact open root subgroup \(\Z_2\) has \(2\)-cohomological dimension one. The two ordinary parts in degrees zero and one of \(\mathcal I J_{T,k}\) are \(J_{T,k}\) and its Weyl conjugate, respectively, by \cite[(3.7.4) and Corollary~4.2.10]{Em}. The root character twist is trivial modulo \(2\). Both objects are injective with one-dimensional trivial socle. This proves the first calculation.
+
+For the second calculation only degrees one and two are needed. The comparison with the full smooth category in \cite[Corollary~5.17]{Pas} can in these degrees be reduced to a short observation. Any smooth extension of \(\one\) by a locally finite \(V_1\) is locally finite. Indeed for a lift \(v_1\) of \(1\) the differences \(gv_1-v_1\), as \(g\) ranges over a compact generating set of \(G\), take only finitely many values in \(V_1\). They generate a finite length subrepresentation containing all the differences, by the cocycle identity. This proves the assertion and also injectivity of comparison on \(\Ext^2_G(\one,\cU_k)\). A two-extension can be written as the boundary of an extension of \(\one\) by \(V_2\) for a sequence \(0\to\cU_k\to V_1\to V_2\to0\) of locally finite objects. If the boundary vanishes in the smooth category, a lift to an extension of \(\one\) by \(V_1\) is already locally finite.
+
+In the full smooth category exact induction and restriction identify these groups with
+\(\Ext^i_{\bar B/Z(G)}(\one,J_{T,k})\). Write \(\bar B/Z(G)\) as the affine group \(H_0=\Q_2\rtimes\Q_2^\times\). In degree one the displacement of any lift of \(1\) by the translation group is a homomorphism from \(\Q_2\) into a \(k\)-vector space, hence zero. The extension splits by injectivity on the torus~\cite[Lemma~4.4]{PT}.
+
+For degree two consider the tree of balls \(a+2^n\Z_2\) in \(\Q_2\), with each ball joined to its immediate parent. The group \(H_0\) is transitive on vertices and on edges oriented toward the parent. Using the vertex \(\Z_2\) and its outgoing edge, both stabilizers are \(K_0=\Z_2\rtimes\Z_2^\times\). Thus the augmented cellular sequence is
+\[
+ 0\ra k[H_0/K_0]\ra k[H_0/K_0]\ra\one\ra0 .
+\]
+By compact induction the first two terms give \(H^*(K_0,J_{T,k})\) on applying derived Hom into \(J_{T,k}\). Translation by \(\Z_2\) acts trivially on the coefficients. Its cohomology is \(J_{T,k}\) in degrees zero and one and zero above one, as follows from the resolution by a topological generator minus one. The conjugation twist in degree one is trivial modulo \(2\). Restriction of \(J_{T,k}\) to the open subgroup \(\Z_2^\times\) is injective by exact compact induction. Hochschild--Serre therefore gives \(H^2(K_0,J_{T,k})=0\), and restriction to translations is injective in degree one. The two incidence maps on degree one are the identity and zero. In fact the parent \({2}^{-1}\Z_2\) corresponds to dilation by \(2^{-1}\), so the parent map on cohomology restricts along multiplication by \(2\) on translations, followed by the dilation on coefficients. This kills every additive homomorphism into \(J_{T,k}\). The long exact sequence proves \(\Ext^2_{H_0}(\one,J_{T,k})=0\), finishing \eqref{eq:extres}.
+
+Apply \(\Hom_G(-,\cU_k)\) to \(0\to\one\to\mathcal I\one\to\Sp\to0\). By \eqref{eq:extres}, \(\Ext^1_G(\Sp,\cU_k)=k\), and \(\Ext^2_G(\Sp,\cU_k)=0\). Thus \(D_{s,k}/\cU_k\) has socle \(\Sp\) and has vanishing \(\Ext^1_G(\pi,-)\) for both simple objects. This makes it the injective envelope \(P_{s,k}\). Indeed any nonzero quotient of its injective envelope by this object would have a simple subobject, contrary to the Ext vanishing and essentiality.
+
+The injectives \(D_s,P_s\) are \(\varpi\)-divisible, by torsion-freeness of their dual projectives~\cite[proofs of Proposition~4.3 and Theorem~6.13]{PT}. Their \(\varpi\)-torsion gives the respective injective envelopes over \(k\) by adjunction. Extend the inclusion of the essential socle of \(\cU\) to an embedding in \(D_s\). Divisibility of \(\cU\) identifies \((D_s/\cU)[\varpi]\) with \(P_{s,k}\). An extension of this identification to \(D_s/\cU\to P_s\) is injective, and its cokernel has zero \(\varpi\)-torsion by divisibility of \(D_s/\cU\). This proves \eqref{eq:envelopes}.
+
+For the lifting assertion we use the ordinary parts exact sequence, in which the term after ordinary parts is the \(N\)-coinvariants with a fixed twist~\cite[Proposition~3.6.2]{Em}. This sequence applies to the present torsion objects as in \cite[proof of Proposition~4.9]{PT}. One can also pass to the filtered union of finite length short exact sequences. Ordinary parts commute with these unions by adjunction tested on finite length torus modules, whose inductions are finitely generated. The cohomological description of the twisted coinvariants is compatible with changing the annihilating power of \(\varpi\).
+
+By \cite[Lemmas~4.2 and~4.4, including their proofs]{PT},
+\[
+ (J_0)_N=(J_0)_{\bar N}=0,\qquad \ord_B(J_0)\simeq J_T.
+\]
+The adjunction unit \(J_T\to\ord_B(\cU)\) is monic since induction is exact and faithful. The composite with \(\ord_B(\cU)\to\ord_B(D_s)\) is a monomorphism between two copies of \(J_T\). It splits by injectivity, and its complement is zero by essentiality of the socle. Thus \(\ord_B(h_s)=0\), and the connecting map out of \(\ord_B(P_s)\) in \eqref{eq:envelopes} is injective.
+
+If \(\ord_B(f)=0\), pull \eqref{eq:envelopes} back along \(f\), obtaining \(0\to\cU\to V_f\to J_0\to0\). Its connecting map is zero by naturality. Thus \(\cU_N\to(V_f)_N\) is injective, and conjugation gives the same assertion for \(\bar N\). The evaluation \(\cU_{\bar N}\to J_T\) extends to \((V_f)_{\bar N}\) since \(J_T\) is injective in the smooth torus category. Frobenius reciprocity gives a retraction \(V_f\to\cU\), hence a lift. Conversely a lift forces \(\ord_B(f)=0\). Uniqueness follows from \(\Hom_G(J_0,\cU)=0\), again by \(\bar N\)-coinvariants.
+\end{proof}
+
+\begin{proposition}\label[proposition]{prop:smooth}
+Identify \(\End(P_s)\) with \(A\) by \eqref{eq:sp-corner}. There is an isomorphism \(a\mapsto a_D\) from \(A\) to \(\End(D_s)\) characterized by \(h_s a_D=a h_s\). Postcomposition with \(h_s\) identifies \(\Hom(P_s,D_s)\) with \(I\). Moreover
+\[
+ M_s=\Hom(D_s,P_s),\qquad M_s/Ah_s\simeq\Lambda
+\]
+where the quotient is a free rank one right \(A/I\)-module. The ideal \(N_s\subset\End(D_s)\) of maps factoring through finite sums of \(P_s\) has \(\cO\)-finite quotient.
+\end{proposition}
+
+\begin{proof}
+Every map from \(\cU\) to \(D_s\) becomes zero on composition with \(h_s\), by adjunction and \(\ord_B(h_s)=0\). Thus each endomorphism of \(D_s\) preserves \(\cU\) and induces an endomorphism of \(P_s\). Conversely \(a h_s\) lifts uniquely through \(h_s\) by \Cref{prop:envelopes}. This proves the assertion on \(\End(D_s)\). The same lifting criterion identifies \(h_s\Hom(P_s,D_s)\) with the kernel of
+\begin{equation}\label{eq:ord-map}
+ A\longrightarrow\End_{T_G}(\ord_B(P_s))\simeq\Lambda.
+\end{equation}
+
+To see surjectivity, put \(C_s=D_s^{\SL_2(\Q_2)}\). By \cite[Lemma~4.5]{PT}, \(P_s^{\SL_2(\Q_2)}=0\) and \(C_s^\vee\) is finite over \(\cO\). In particular \(C_s=\cU^{\SL_2(\Q_2)}\). Its ordinary parts are zero by left exactness and the character calculation of \cite[Theorem~4.2.12(3)]{Em}, applied on the finite length subobjects. Evaluation on \(\cU\) is injective on \(C_s\) by transitivity of \(\SL_2(\Q_2)\) on the flag space. Thus \((C_s)_{\bar N}\to\cU_{\bar N}\) is injective, and similarly for \(N\). The ordinary parts exact sequence gives
+\[
+ \ord_B(\cU/C_s)=\ord_B(\cU)=J_T .
+\]
+The quotient \(\cU/C_s\) has no character subobject, since extensions of objects with only character constituents still have trivial \(\SL_2(\Q_2)\)-action~\cite[Lemma~4.7]{PT}. Applying \(\Hom_G(-,\cU/C_s)\) to the length two principal series \(\mathcal I\one\) therefore gives
+\[
+ \Hom_G(\Sp,\cU/C_s)=\Hom_G(\mathcal I\one,\cU/C_s)
+                  =\Hom_{T_G}(\one,J_T)=k.
+\]
+It follows that \(\cU/C_s\) embeds into \(P_s\). On ordinary parts this induces an isomorphism, by the same essentiality argument as before. Every endomorphism of \(J_T\) induces one of \(\cU\), preserves \(C_s\), and descends to \(\cU/C_s\). The resulting map into \(P_s\) extends by injectivity to an endomorphism of \(P_s\). By naturality of the adjunction unit this realizes the desired endomorphism on ordinary parts. Hence \eqref{eq:ord-map} is surjective and its kernel is \(I\) by \Cref{lem:abel}.
+
+On applying \(\Hom_G(-,P_s)\) to \eqref{eq:envelopes} we find
+\[
+ M_s/Ah_s\simeq\Hom_G(\cU,P_s)
+       \simeq\Hom_{T_G}(J_T,\ord_B(P_s))\simeq\Lambda .
+\]
+The right action is by restriction of endomorphisms of \(D_s\) to \(\cU\). This restriction is surjective onto \(\End_G(\cU)=\End_{T_G}(J_T)\), by injectivity of \(D_s\) and the adjunction unit isomorphism. Its kernel under the identification with \(A\) is again \(I\) by \Cref{lem:abel}.
+
+Finally \(N_s\) is exactly the kernel of restriction to \(C_s\). One inclusion follows from \(P_s^{\SL_2(\Q_2)}=0\). For the other, \(D_s/C_s\) embeds into a finite sum of copies of \(P_s\) by dualizing \cite[Corollary~4.13]{PT} and taking the corresponding summand. Any map \(D_s/C_s\to D_s\) extends over that sum. Hence \(\End(D_s)/N_s\) embeds into \(\End_G(C_s)\) and is finite over \(\cO\).
+\end{proof}
+
+\section{Comparison of the endomorphism algebras}\label{sec:compare}
+
+We now compare compositions. For either pair \((P,D)=(P_s,D_s),(P_g,D_g)\) write \(h:D\to P\) for the specified morphism, \(M=\Hom(D,P)\), and \(a_D\) for the endomorphism corresponding to \(a\in A=\End(P)\). For \(i_0\in I\) let \(g_{i_0}:P\to D\) be the unique map with \(h g_{i_0}=i_0\). By \Cref{cor:geom} and \Cref{prop:smooth} we have
+\begin{equation}\label{eq:products}
+ h a_D=a h,\qquad
+ g_{a i_0 b}=a_D g_{i_0} b,\qquad
+ g_{i_0} h=(i_0)_D.
+\end{equation}
+In both cases postcomposition with \(h\) is injective on \(\End(D)\) and on \(\Hom(P,D)\), which proves the last two identities.
+
+\begin{lemma}\label[lemma]{lem:frac}
+The assignment \(m\mapsto(i_0\mapsto m g_{i_0})\) embeds each \(M\) as an \(A\)-bimodule in
+\[
+ \Hom_{A^{\op}}(I,A)
+   =\{y\in A[1/r]\mid y I\subset A\}.
+\]
+It sends \(h\) to \(1\). For the geometric pair it is surjective.
+\end{lemma}
+
+\begin{proof}
+For a right linear map \(f:I\to A\), centrality of \(r\) gives \(f(i_0)r=f(r)i_0\), proving the displayed identification by \(y=f(r)/r\). The bimodule assertion follows from \eqref{eq:products}. For the geometric pair the images of \(g_{i_0}\) generate \(\cW=I\cV\), giving injectivity. Conversely, on the framing space \(y\) is a matrix over \(S[1/r]\). Since \(y i_0\in A\) for every \(i_0\), it takes \(I\cV\) into \(\cV\). This defines an equivariant map by restriction, since \(\cV\) embeds in its localization by \Cref{lem:abel}. Its image under the assignment is \(y\).
+
+For the smooth pair suppose \(m g_{i_0}=0\) for every \(i_0\). Then \(m N_s=0\). The image of \(m\) in \(M_s/Ah_s\) generates a right module finite over \(\cO\) by \Cref{prop:smooth}. Since this quotient is free of rank one over \(A/I\simeq\Lambda\), that image is zero. Thus \(m=a h_s\) and \(a I=0\). Taking \(i_0=r\) gives \(a=0\).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:kernel}]
+Inside \(A[1/r]\) we now have \(A\subseteq M_s\subseteq M_g\). Both products with \(I\) are the actual multiplications in \(A[1/r]\). Indeed the description of \(m g_{i_0}\) is the definition, and if \(g_{i_0}m=a_D\), composing this equality on the left with \(h\) gives \(i_0 m=a h\). In the fractional description this says \(i_0m=a\). In particular \(N_s\) identifies with the ideal \(I M_s\subset A\).
+
+Choose \(m_s,m_g\) lifting generators of \(M_s/A,M_g/A\) as right \(A/I\)-modules. Write
+\[
+ m_s=m_g a+b,\qquad a,b\in A.
+\]
+The quotient map \(\pi:A\to\Lambda\) kills \(I\), whence
+\[
+ \pi(I M_s)\subseteq \pi(a)\Lambda .
+\]
+Indeed \(M_s=A+m_s A\), and every product \(i_0 m_g\) is in \(A\). Thus \(\Lambda/\pi(a)\Lambda\) is a quotient of \(A/N_s\) and is finite over \(\cO\). If \(\pi(a)\) were a nonunit, its specialization at \(s=1\) would be a nonunit in \(\cO\llbracket u,v\rrbracket\). The quotient by this one element has dimension at least two, by the principal ideal theorem, while a finite \(\cO\)-algebra has dimension at most one. Consequently \(\pi(a)\) is a unit and \(M_s=M_g\).
+
+With the order \(P,D\) both endomorphism algebras are therefore the same subalgebra
+\[
+ \begin{pmatrix} A & M_g\\ I & A\end{pmatrix}
+ \ \subseteq M_2(A[1/r]).
+\]
+The products just verified show that this identification respects all compositions. It also respects the central \(R\)-actions. They agree on \(P\) by \eqref{eq:pt} and the trace identity there. Naturality with respect to \(h\) then determines the action on \(D\), since postcomposition with \(h\) is injective on \(\End(D)\).
+
+To identify this algebra with \(\End_{A^{\op}}(A\oplus I)\), it only remains to check that left multiplication gives \(A\simeq\End_{A^{\op}}(I)\). Injectivity follows from \(r\in I\). Any right linear endomorphism of \(I\), regarded as a map to \(A\), corresponds by \Cref{lem:frac} to \(y\in M_g\) such that \(yI\subseteq I\). The geometric map \(y:\cW\to\cV\) therefore carries \(I\cV\) into \(I\cV\). It factors through \(\cW\) and hence is \(a h_g\) for some \(a\in A\) by \Cref{cor:geom}. This proves surjectivity. The maximal Cohen--Macaulay assertion follows from \Cref{prop:directimage} and the Ext vanishing from \Cref{cor:geom}.
+\end{proof}
+
+\section{The derived functor}\label{sec:derived}
+
+For the unbounded source it is essential that the passage from discrete modules to all modules be fully faithful even when projective dimensions are infinite. We include the argument in the form needed here, using the central local cohomology calculation of \cite[\S\S5.4--5.5]{Dowd}.
+
+\begin{lemma}\label[lemma]{lem:discrete}
+Let \(E\) be an algebra finite over a central complete noetherian local ring \((R,\m)\), with the \(\m\)-adic topology. Then
+\[
+ \D(\LMod^{\disc}(E))\longrightarrow \D(\LMod(E))
+\]
+is fully faithful, and the same holds for right modules.
+\end{lemma}
+
+\begin{proof}
+The right adjoint on modules is the submodule \(\Gamma_{\m}\) of elements killed by a power of \(\m\). Choose generators \(x_1,\ldots,x_t\) of \(\m\). For a central \(x=x_i\) and an injective left \(E\)-module \(J_0\), the map \(J_0\to (J_0)_x\) is surjective. Given \(v/x^l\), choose \(n\) with \((0:_E x^n)=(0:_E x^{n+l})\). The map \(a x^{n+l}\mapsto a x^n v\) on \(Ex^{n+l}\) extends to \(E\), and the value at \(1\) has the prescribed localization.
+
+Also \(\Gamma_{(x)} J_0\) is injective. A map from a left ideal \(\mathfrak a\) of \(E\) to this module has image killed by \(x^b\) for some \(b\), by finite generation. Artin--Rees over \(R\) gives \(\mathfrak a\cap x^nE\subset x^b\mathfrak a\) for sufficiently large \(n\). Extend the map by zero on \(x^nE\) and then to \(E\) using \(J_0\). Its image is killed by \(x^n\), which proves the claim by Baer's criterion.
+
+Let \(\check C\) be the tensor product over \(R\) of \([R\to R_{x_i}]\) in degrees \(0,1\). Its terms are flat. Applying the preceding facts successively gives \(\Gamma_{\m}J_0\simeq\check C\otimes_R J_0\). This comparison holds termwise for any complex of injectives, hence on the total complex because the \v{C}ech direction is bounded. For a complex \(V^\bullet\) of discrete modules choose a \(K\)-injective resolution \(V^\bullet\to J^\bullet\) with injective terms among all modules. Then \(\Gamma_{\m}J^\bullet\) is \(K\)-injective in the discrete category by adjunction. The map \(V^\bullet\to\Gamma_{\m}J^\bullet\) is a quasi-isomorphism by comparison with \(\check C\otimes_R V^\bullet\to\check C\otimes_R J^\bullet\), since every localization of the discrete terms at a generator is zero. Thus the derived unit is an isomorphism. The opposite algebra gives the right module case.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+For the scalar block set \(E=E_{\cB}\) and \(\mathcal F=\cV\oplus\cW\), transporting by the twist of \Cref{sec:blocks} if necessary. For the other blocks set \(E=A^{\op}\) and \(\mathcal F=\cV\). In every case we have an equivalence \(\cA_{\cB}\simeq\LMod^{\disc}(E)\) and a right action of \(E\) on \(\mathcal F\) inducing
+\[
+ E^{\op}\iso\End_{\cX_{\cB}}(\mathcal F),\qquad
+ \Ext^j_{\cX_{\cB}}(\mathcal F,\mathcal F)=0\quad(j\ne0),
+\]
+by \eqref{eq:block-eq}, \Cref{prop:other} and \Cref{thm:kernel}. The algebra \(E\) is finite over \(R\). Its compact topology is the \(\m_R\)-adic topology since any finite set of module generators gives a continuous surjection from a finite power of \(R\) onto a Hausdorff compact module.
+
+On bounded complexes of finite projective left \(E\)-modules consider the functor
+\[
+ \Perf(E)\longrightarrow\D^b_{\Coh}(\cX_{\cB}),\qquad
+ V^\bullet\longmapsto\mathcal F\otL_E V^\bullet .
+\]
+It is fully faithful on the generator \(E\) and all its shifts by the preceding isomorphisms. The assertion extends by cones and retracts to all perfect complexes. Taking ind-completions gives a fully faithful exact functor on \(\D(\LMod(E))\), since the latter is generated under colimits by the perfect complexes. These are functors of stable \(\infty\)-categories, with the perfect-complex functor induced by the tensor functor on complexes. Testing all shifts computes all homotopy groups of the mapping spectra. Restriction by \Cref{lem:discrete} proves the block assertion.
+
+The functor respects the central action of \(R\) by the comparison in \Cref{sec:compare} in the scalar case and by \eqref{eq:pt} and coefficient descent in the other cases. In particular the image of a discrete complex is supported over the closed point in the following sense. For each \(x\in\m_R\) the sequential colimit of multiplication by \(x\) on the image vanishes. In the source of the ind-completed functor this colimit is localization at \(x\), which kills the complex term by term.
+
+Finally the product decomposition of \(\cA\) gives the product of its derived categories, since complexes and injective resolutions can be taken componentwise. On the disjoint union of the stacks, bounded coherent objects supported on finitely many components form a full subcategory. Its ind-completion is the product of the ind-completions for the individual components. Indeed objects on single components are mutually orthogonal across components, and every family is the coproduct of its components. The inclusion of this ind-completion into \(\IndCoh(\cX_\psi)\) is fully faithful. Combining the block functors now proves the theorem.
+\end{proof}
+
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\begin{thebibliography}{10}
+\raggedright
+
+\bibitem{BIP}
+G.~B\"ockle, A.~Iyengar and V.~Pa\v{s}k\=unas.
+\emph{On local Galois deformation rings}.
+\arxiv{2110.01638v2}.
+
+\bibitem{Col}
+P.~Colmez.
+\emph{Repr\'esentations de \(\GL_2(\Q_p)\) et \((\varphi,\Gamma)\)-modules}.
+\href{https://www.numdam.org/item/AST_2010__330__281_0/}{Ast\'erisque \textbf{330} (2010), 281--509}.
+
+\bibitem{CDP}
+P.~Colmez, G.~Dospinescu and V.~Pa\v{s}k\=unas.
+\emph{Irreducible components of deformation spaces: wild \(2\)-adic exercices}.
+\arxiv{1310.2233v2}.
+
+\bibitem{Dowd}
+C.~J.~Dowd.
+\emph{The \(3\)-adic Steinberg block and a categorical \(3\)-adic local Langlands correspondence for \(\GL_2(\Q_3)\)}.
+\arxiv{2610.25055v2}.
+
+\bibitem{Em}
+M.~Emerton.
+\emph{Ordinary parts of admissible representations of \(p\)-adic reductive groups II. Derived functors}.
+\href{https://www.numdam.org/item/AST_2010__331__403_0/}{Ast\'erisque \textbf{331} (2010), 403--459}.
+
+\bibitem{EP}
+M.~Emerton and V.~Pa\v{s}k\=unas.
+\emph{On the effaceability of certain \(\delta\)-functors}.
+\href{https://www.numdam.org/item/AST_2010__331__461_0/}{Ast\'erisque \textbf{331} (2010), 461--469}.
+
+\bibitem{JN}
+C.~Johansson, J.~Newton and C.~Wang-Erickson.
+\emph{Moduli stacks of Galois representations and the \(p\)-adic local Langlands correspondence for \(\GL_2(\Q_p)\)}.
+\arxiv{2403.19565v2}.
+
+\bibitem{Pas}
+V.~Pa\v{s}k\=unas.
+\emph{The image of Colmez's Montreal functor}.
+\arxiv{1005.2008v3}.
+
+\bibitem{PT}
+V.~Pa\v{s}k\=unas and S.-N.~Tung.
+\emph{Finiteness properties of the category of mod \(p\) representations of \(\GL_2(\Q_p)\)}.
+\arxiv{2104.08948v2}.
+\end{thebibliography}
+\end{document}

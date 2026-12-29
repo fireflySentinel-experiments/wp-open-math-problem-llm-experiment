@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe">
+<info/>
+<preamble>\usepackage{amsmath,lmodern}</preamble>
+<ipestyle name="basic">
+<layout paper="420 135" origin="0 0" frame="420 135"/>
+</ipestyle>
+<page>
+<layer name="geometry"/>
+<layer name="labels"/>
+<view layers="geometry labels" active="geometry"/>
+<path layer="geometry" stroke="black" pen="0.62" >
+92.5 117 m
+165.5 117 l
+</path>
+<path layer="geometry" stroke="black" pen="0.8" dash="[1.5 1.5] 0">
+186.5 117 m
+293.5 117 l
+</path>
+<path layer="geometry" stroke="black" pen="0.62" >
+314.5 117 m
+387.5 117 l
+</path>
+<path layer="geometry" stroke="black" pen="0.67" fill="white">
+10.5 0 0 10.5 82 117 e
+</path>
+<path layer="geometry" stroke="black" pen="0.67" fill="white">
+10.5 0 0 10.5 176 117 e
+</path>
+<path layer="geometry" stroke="black" pen="0.67" fill="white">
+10.5 0 0 10.5 304 117 e
+</path>
+<path layer="geometry" stroke="black" pen="0.67" fill="white">
+10.5 0 0 10.5 398 117 e
+</path>
+<path layer="geometry" stroke="black" pen="0.62" >
+92.5 67 m
+133.5 67 l
+</path>
+<path layer="geometry" stroke="black" pen="0.88" dash="[4.5 2] 0">
+154.5 67 m
+197.5 67 l
+</path>
+<path layer="geometry" stroke="black" pen="0.8" dash="[1.5 1.5] 0">
+218.5 67 m
+261.5 67 l
+</path>
+<path layer="geometry" stroke="black" pen="0.88" dash="[4.5 2] 0">
+282.5 67 m
+325.5 67 l
+</path>
+<path layer="geometry" stroke="black" pen="0.62" >
+346.5 67 m
+387.5 67 l
+</path>
+<path layer="geometry" stroke="black" pen="0.67" fill="white">
+10.5 0 0 10.5 82 67 e
+</path>
+<path layer="geometry" stroke="black" pen="0.67" fill="white">
+10.5 0 0 10.5 144 67 e
+</path>
+<path layer="geometry" stroke="black" pen="0.67" fill="white">
+10.5 0 0 10.5 208 67 e
+</path>
+<path layer="geometry" stroke="black" pen="0.67" fill="white">
+10.5 0 0 10.5 272 67 e
+</path>
+<path layer="geometry" stroke="black" pen="0.67" fill="white">
+10.5 0 0 10.5 336 67 e
+</path>
+<path layer="geometry" stroke="black" pen="0.67" fill="white">
+10.5 0 0 10.5 398 67 e
+</path>
+<path layer="geometry" stroke="black" pen="0.88" dash="[4.5 2] 0">
+92.5 17 m
+229.5 17 l
+</path>
+<path layer="geometry" stroke="black" pen="0.88" dash="[4.5 2] 0">
+250.5 17 m
+387.5 17 l
+</path>
+<path layer="geometry" stroke="black" pen="0.67" fill="white">
+10.5 0 0 10.5 82 17 e
+</path>
+<path layer="geometry" stroke="black" pen="0.67" fill="white">
+10.5 0 0 10.5 240 17 e
+</path>
+<path layer="geometry" stroke="black" pen="0.67" fill="white">
+10.5 0 0 10.5 398 17 e
+</path>
+<text layer="labels" transformations="translations" pos="30 117" stroke="black" type="label" size="11.2" halign="center" valign="center">$t&lt;4/5$</text>
+<text layer="labels" transformations="translations" pos="129 126" stroke="black" type="label" size="10.8" halign="center" valign="center">$S$</text>
+<text layer="labels" transformations="translations" pos="240 126" stroke="black" type="label" size="10.8" halign="center" valign="center">$T$</text>
+<text layer="labels" transformations="translations" pos="351 126" stroke="black" type="label" size="10.8" halign="center" valign="center">$S$</text>
+<text layer="labels" transformations="translations" pos="82 117" stroke="black" type="label" size="10.6" halign="center" valign="center">$X_1$</text>
+<text layer="labels" transformations="translations" pos="176 117" stroke="black" type="label" size="11" halign="center" valign="center">$2$</text>
+<text layer="labels" transformations="translations" pos="304 117" stroke="black" type="label" size="11" halign="center" valign="center">$2$</text>
+<text layer="labels" transformations="translations" pos="398 117" stroke="black" type="label" size="10.6" halign="center" valign="center">$X_2$</text>
+<text layer="labels" transformations="translations" pos="30 67" stroke="black" type="label" size="11.2" halign="center" valign="center">$t=4/5$</text>
+<text layer="labels" transformations="translations" pos="113 76" stroke="black" type="label" size="10.8" halign="center" valign="center">$S$</text>
+<text layer="labels" transformations="translations" pos="176 76" stroke="black" type="label" size="10.8" halign="center" valign="center">$B$</text>
+<text layer="labels" transformations="translations" pos="240 76" stroke="black" type="label" size="10.8" halign="center" valign="center">$T$</text>
+<text layer="labels" transformations="translations" pos="304 76" stroke="black" type="label" size="10.8" halign="center" valign="center">$B$</text>
+<text layer="labels" transformations="translations" pos="367 76" stroke="black" type="label" size="10.8" halign="center" valign="center">$S$</text>
+<text layer="labels" transformations="translations" pos="82 67" stroke="black" type="label" size="10.6" halign="center" valign="center">$X_1$</text>
+<text layer="labels" transformations="translations" pos="144 67" stroke="black" type="label" size="11" halign="center" valign="center">$0$</text>
+<text layer="labels" transformations="translations" pos="208 67" stroke="black" type="label" size="11" halign="center" valign="center">$0$</text>
+<text layer="labels" transformations="translations" pos="272 67" stroke="black" type="label" size="11" halign="center" valign="center">$0$</text>
+<text layer="labels" transformations="translations" pos="336 67" stroke="black" type="label" size="11" halign="center" valign="center">$0$</text>
+<text layer="labels" transformations="translations" pos="398 67" stroke="black" type="label" size="10.6" halign="center" valign="center">$X_2$</text>
+<text layer="labels" transformations="translations" pos="30 17" stroke="black" type="label" size="11.2" halign="center" valign="center">$t&gt;4/5$</text>
+<text layer="labels" transformations="translations" pos="161 26" stroke="black" type="label" size="10.8" halign="center" valign="center">$B$</text>
+<text layer="labels" transformations="translations" pos="319 26" stroke="black" type="label" size="10.8" halign="center" valign="center">$B$</text>
+<text layer="labels" transformations="translations" pos="82 17" stroke="black" type="label" size="10.6" halign="center" valign="center">$X_1$</text>
+<text layer="labels" transformations="translations" pos="240 17" stroke="black" type="label" size="11" halign="center" valign="center">$1$</text>
+<text layer="labels" transformations="translations" pos="398 17" stroke="black" type="label" size="10.6" halign="center" valign="center">$X_2$</text>
+</page>
+</ipe>
