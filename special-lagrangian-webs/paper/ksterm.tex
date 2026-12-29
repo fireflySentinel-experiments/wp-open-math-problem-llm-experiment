@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{cite}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdfauthor={Qiyuan Gu},pdftitle={A counterexample to the termination conjecture for special Lagrangian webs}]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{section}{Section}{Sections}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\trf}{\operatorname{tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\vol}{\operatorname{vol}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Cone}{Cone}
+\DeclareMathOperator{\val}{val}
+\DeclareMathOperator{\HF}{HF}
+\DeclareMathOperator{\CF}{CF}
+\title{A counterexample to the termination conjecture\\ for special Lagrangian webs}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove the termination conjecture of Kapota and Solomon on a compact Calabi--Yau threefold. The threefold is a free cyclic quotient of the product of a K3 surface and an elliptic curve. For a nonzero morphism between two embedded strictly positive branes, termination after any motion of the fronts would force a closed imaginary-special immersion to represent its cone. Equality in a calibration inequality forces the lift of such an immersion to contain a cuspidal fibre of an elliptic K3 surface. Its normalization fails to be an immersion. The obstruction persists for local systems of arbitrary finite rank. We also obtain counterexamples admitting an explicit initialization on a prescribed finite time interval.
+\end{abstract}
+
+\section{Introduction}
+
+In the Thomas--Yau program relating stability to special Lagrangians, Joyce proposed an abelian category of positive branes~\cite[Conjecture~3.5]{J}. Kapota and Solomon~\cite{KS} seek to construct kernels and cokernels by evolving a representative of a mapping cone. The moving pieces, called fronts, are special Lagrangians with boundary. After the fronts disappear, a coefficient of the bounding cochain can still reach valuation zero and force a change of geometry. A web is terminal when its fronts are exhausted and stationary continuation encounters no further obstruction wall.
+
+Kapota and Solomon conjecture that every morphism between branes with strictly positive or imaginary-special components admits, after generic Hamiltonian perturbations of the strictly positive components and transport of the data, a web becoming terminal in finite time after finitely many geometric singularities and obstruction walls~\cite[Conjecture~1.4]{KS}. They prove this on the two-torus~\cite[Theorem~1.5]{KS}.
+
+\begin{theorem}\label{main}
+Conjecture~1.4 of Kapota and Solomon is false. There is a compact Calabi--Yau threefold $X$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item There are embedded strictly positive rank-one branes $L_0,L_1$ with $\HF^0(L_0,L_1)\ne0$. For every nonzero $f$ in this group, no web for $f$ can become terminal after having a nonempty active front at a regular time. In particular, no initialization by webbing the valuation-zero intersections of transverse positive representatives can lead to a terminal web.
+\item For every $\lambda>0$ there is a morphism admitting an initialization with regular brane transport throughout $(0,\lambda)$ for which no choice of initialization, perturbations and compatible continuations gives a finite terminal web as in the conjecture.
+\end{enumerate}
+Both assertions hold for each of two choices of coefficients, the rank-one local systems of \cite{KS} and local systems of arbitrary positive finite rank.
+\end{theorem}
+
+We use the category $\A\subset\D$ of \cite[Definition~5.1]{KS}, with $\D=H^0(\operatorname{Tw}\mathcal F(X))$. A defining brane has a compact immersed Lagrangian source without boundary, a grading, a relative spin structure, a local system and a bounding cochain of strictly positive valuation. Each source component is strictly positive, with grading in $(-\pi/2,\pi/2)$, or imaginary special, with grading $\pi/2$. Here the grading is a real lift of the phase of the holomorphic volume form $\Omega$. The full subcategory $\A$ consists of objects isomorphic to finite direct sums of these branes. A single bounding cochain may couple different components of the source. The endpoint $\pi/2$ is included in this definition. Joyce's Definition~3.4 in \cite{J} uses an open interval. By allowing finite ranks we mean that the coefficient lines are replaced by flat vector bundles on the source components, with the same geometry, brane comparisons and terminality condition.
+
+\begin{theorem}\label{admissible}
+For the same $X$, the subcategory $\A$ cannot be abelian with every short exact sequence extending to a distinguished triangle in $\D$. This holds for either convention on ranks.
+\end{theorem}
+
+Among closed integral Lagrangian cycles, the two branes of \Cref{main}(i) attain the least positive value of the real period $L\mapsto\int_L\re\Omega$. A moving front sweeps out an open set on each side. At termination the unswept regions, capped by the inactive fragments on their respective sides, would have smaller real periods. They must therefore be empty. This argument removes all corners before we use Floer theory at the terminal time.
+
+The real period is discrete because of the integral lattice fixed by an automorphism of order five. We combine this automorphism with a translation on a circle, so that its action on the product is free. The same symmetry constrains the support of the lifted terminal brane. A slice would consist of a section and two fibres, counted with multiplicity. Every nonfixed fibre belongs to an orbit of length five, and both fixed fibres are cuspidal. This excludes the required immersion.
+
+For \Cref{main}(ii) we must also rule out a web which never moves. We use $f$ unless its kernel has a clean representative of the same geometric real period as $L_0$. In that case we use the kernel inclusion. A terminal web for the inclusion would make its cone an object of $\A$ with zero real period, through which the nonzero map $f$ would have to factor. The phase inequality forbids this factorization. In either case adjoining the identity of a closed brane gives the explicit initialization in \eqref{stabilize}.
+
+\section{A K3 surface with two fixed cuspidal fibres}\label{K3section}
+
+We identify homology and cohomology in degree two on a K3 surface by Poincar\'e duality and use a dot for the intersection form. Write $U(m)$ for the lattice on two isotropic generators with mutual pairing $m$, and $U=U(1)$. We start with the action $\rho$ on the K3 lattice $\Gamma$ of a symplectic automorphism of order five. Such actions exist, and by Garbagnati and Sarti~\cite[\S3.1 and Theorem~4.1]{GS} the fixed lattice is
+\[
+ \Gamma^\rho=U\oplus U(5)\oplus U(5).
+\]
+Let $S=(\Gamma^\rho)^\perp$ in $\Gamma$. It is negative definite and contains no vector of square $-2$. Indeed, on the original surface $S$ is orthogonal to the period plane and to an averaged K\"ahler class. A root in $S$ would be effective up to sign by Riemann--Roch.
+
+Use bases $(e,F)$ of $U$ and $(e_j,f_j)$ of the two copies of $U(5)$, $j=1,2$. Put
+\begin{equation}\label{periods}
+ O=e-F,\quad h=e+2F,\quad H=\sqrt{5/2}\,h,\quad
+ \delta=e_1+f_1,\quad w=\frac{e_1-f_1+\sqrt2\,e_2+\sqrt3\,f_2}{\sqrt{\sqrt6-1}} .
+\end{equation}
+The three classes $H,w,\delta$ are mutually orthogonal of square $10$. Rational independence of $1,\sqrt2,\sqrt3$ gives
+\begin{equation}\label{fixed}
+ M:=\Gamma^\rho\cap w^\perp= U\oplus\Z \delta .
+\end{equation}
+
+\begin{lemma}\label[lemma]{elliptic}
+There is a marked K3 surface $(Y,I)$ with period line $\C(w+i \delta)$, ample class $h$ and a symplectic automorphism $\sigma$ inducing $\rho$. The class $F$ gives an elliptic fibration $\pi:Y\to\PP^1$ with section $O$. Every fibre is irreducible and reduced. The action on the base has order five, with both fixed fibres cuspidal.
+\end{lemma}
+
+\begin{proof}
+Surjectivity of the period map gives a marked K3 surface with this period~\cite[Theorem~7.4.1]{H}. Its N\'eron--Severi lattice is $U\oplus S$. Indeed, the orthogonal projection of any integral class to the fixed space is rational. If the class is orthogonal to $w,\delta$, its projection belongs to $U_\Q$ by \eqref{fixed}, and is integral since $U$ is unimodular. The surface is projective since $h^2=4$.
+
+A root $ae+cF+\xi$, with $\xi\in S$, has $2ac+\xi^2=-2$. It cannot be orthogonal to $h$, since $c=-2a$ would give $-4a^2+\xi^2=-2$. Changing the marking by a sign and reflections in algebraic roots, we can make $h$ ample by the chamber description of the ample cone~\cite[Chapter~8, \S\S1--2]{H}. These changes preserve the period line. In this marking $\rho$ is a Hodge isometry fixing $h$ and $w+i \delta$. Global Torelli~\cite[Theorem~7.5.3]{H} realizes it by a symplectic automorphism $\sigma$ of order five.
+
+For an effective root we have $2a+c>0$ and $2ac\ge-2$, which exclude $a<0$. The case $a=0$ would give a root in $S$. Thus $F$ pairs positively with every effective root. It lies in the closure of the positive cone containing $h$, so it pairs nonnegatively with irreducible curves of nonnegative square. Hence $F$ is nef. The primitive isotropic class $F$ gives an elliptic pencil~\cite[Proposition~2.3.10]{H}. The effective root $O$ is irreducible and reduced since $h\cdot O=1$. It is a section since $F\cdot O=1$. A multiple fibre is excluded by the section, and a reducible fibre would contain a vertical curve of square $-2$.
+
+The automorphism preserves the pencil and the unique curve in class $O$. A nonidentity finite symplectic automorphism fixes no curve pointwise. At a smooth fixed point of such a curve the derivative would have both eigenvalues one, so finite-order linearization would make the automorphism locally trivial. The action on the base is nontrivial, since a smooth elliptic curve has no automorphism of order five fixing its origin. Thus the base action fixes exactly two points. Their fibres cannot be smooth by the same argument. On a nodal fibre the induced action on the normalization would fix the section point and both preimages of the node, so it would be trivial. An integral singular fibre of arithmetic genus one is nodal or cuspidal, proving the assertion.
+\end{proof}
+
+We use the Ricci-flat K\"ahler metric in class $H$. Its hyperk\"ahler triple has K\"ahler forms representing $H,w,\delta$ in that cyclic order~\cite[Theorems~7.3.6 and 9.4.11]{H}. The same letters denote the parallel forms, with $\frac12 H^2=\frac12 w^2=\frac12 \delta^2$ equal to the Riemannian volume form. Uniqueness of the metric and preservation of the holomorphic two-form imply that $\sigma$ preserves the triple. In the complex structure $J$ with K\"ahler form $w$ the holomorphic volume form is $\delta+iH$.
+
+\begin{lemma}\label[lemma]{spheres}
+For the symplectic form $w$ there are $\sigma$-invariant embedded special Lagrangian spheres in the classes
+\[
+ A=2O-F+\delta,\qquad B=3O+F+\delta .
+\]
+Their gradings $\theta_A,\theta_B$ for $\delta+iH$ satisfy $0<\theta_A<\theta_B<\pi/2$, and
+\begin{equation}\label{classes}
+ A^2=B^2=-2,\qquad A\cdot B=-3,\qquad D:=B-A=O+2F .
+\end{equation}
+The section $O$ is a special Lagrangian sphere of grading $\pi/2$.
+\end{lemma}
+
+\begin{proof}
+The products in \eqref{classes} follow from $O^2=-2$, $O\cdot F=1$ and $F^2=0$. Both $\delta$-periods are $10$, and $h\cdot A=1$, $h\cdot B=4$. For $P=A,B$ set $\theta_P=\arg((\delta+iH)\cdot P)$. In the hyperk\"ahler rotation with K\"ahler form
+\[
+ \omega_P=(\cos\theta_P)\delta+(\sin\theta_P)H
+\]
+the period plane is spanned by $w$ and $-(\sin\theta_P)\delta+(\cos\theta_P)H$. Thus $P$ is of type $(1,1)$ with positive area. Riemann--Roch gives an effective divisor of class $P$. Its line bundle is fixed up to isomorphism by $\sigma$, since $H^1(Y,\mathcal O_Y)=0$. An eigenvector on the space of sections gives an invariant divisor.
+
+For the sum $z$ of the classes in any one orbit of its irreducible components, $z\in M$ and
+\[
+ \delta\cdot z=(\cos\theta_P)\,\omega_P\cdot z>0.
+\]
+By \eqref{fixed} this is a positive multiple of $10$. As $\delta\cdot P=10$, there is just one orbit, of multiplicity one. A five-element orbit would have square divisible by five, since its sum $P$ pairs equally with each member. Therefore the divisor is integral, and adjunction gives a smooth rational curve. Rotating back makes it special Lagrangian of grading $\theta_P$. The same rotation from $I$ gives the assertion about $O$.
+\end{proof}
+
+\section{Periods and imaginary-special immersions}\label{periodsection}
+
+Let $s=2\sqrt{10}$, so that $sH=10h$ in cohomology. On $E=\R^2/\Z^2$ use the holomorphic coordinate $z=x+i s y$ on the universal cover. Let $a,b$ be the positively oriented coordinate circles in the $x,y$ directions, respectively. On $\widetilde X=Y\times E$ take the product structure
+\[
+ \widetilde\omega=w+s\,dx\wedge dy,\qquad
+ \widetilde\Omega=(\delta+iH)\wedge(dx+i s\,dy).
+\]
+The group $G$ generated by
+\[
+ \gamma(q,x,y)=(\sigma q,x+1/5,y)
+\]
+acts freely and preserves both forms. We write $p:\widetilde X\to X=\widetilde X/G$ for the quotient and $\omega,\Omega$ for the descended forms. This is a compact Calabi--Yau threefold in the sense of \cite[\S2.1]{KS}.
+
+For an integral three-cycle $Z$ in $X$ write its transfer under the cover as
+\begin{equation}\label{transfer}
+ \trf[Z]=u(Z)\times a+v(Z)\times b .
+\end{equation}
+These coordinates are unique since $H_1(Y,\Z)=H_3(Y,\Z)=0$. For an immersed brane we count its oriented source components with their local-system ranks in $[Z]$. We also use the underlying geometric cycle, in which every source component is counted once. For any of these cycles write $r(Z)=\int_Z\re\Omega$.
+
+\begin{lemma}\label[lemma]{discrete}
+For every closed piecewise smooth integral Lagrangian three-cycle $Z$ in $X$,
+\begin{equation}\label{real}
+ u(Z),v(Z)\in M,\qquad
+ r(Z)=\frac{\delta\cdot u(Z)-10 h\cdot v(Z)}5\in 2\Z .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Invariance of the transfer gives $u(Z),v(Z)\in\Gamma^\rho$. Both $\widetilde\omega\wedge dx$ and $\widetilde\omega\wedge dy$ vanish on each Lagrangian piece, so $w\cdot u(Z)=w\cdot v(Z)=0$. Now \eqref{fixed} applies. Integrating $\re\widetilde\Omega$ over the transfer gives five times the period downstairs, and $\delta\cdot M=10\Z$.
+\end{proof}
+
+\begin{proposition}\label[proposition]{noimmersion}
+No finite union of closed imaginary-special immersions in $X$, counted with positive integral multiplicities, has transfer $D\times a$.
+\end{proposition}
+
+\begin{proof}
+Suppose such a union exists, and pull its sources back by $p$. Denote the resulting immersion by $\iota:N\to Y\times E$, retaining the multiplicities in all integrals. With our normalization, $\im\widetilde\Omega$ restricts to the Riemannian volume form on every oriented sheet. Since $v=0$, we have
+\begin{equation}\label{equality}
+ \int_N\vol_N
+   =\int_N\iota^*(H\wedge dx+s\,\delta\wedge dy)
+   =\int_N\iota^*(H\wedge dx).
+\end{equation}
+Here $dx$ has unit length for the metric $dx^2+s^2dy^2$ on $E$. The form $H\wedge dx$ has comass one. In an oriented orthonormal frame of a three-plane one may take the last two vectors in $\ker dx$. The first vector then contributes at most one in absolute value under $dx$, and $H$ on the last two contributes at most one by the K\"ahler inequality on $Y$. Equality with positive sign forces the plane to be the oriented product of an $I$-complex line in $TY$ and the $x$-direction. Equation~\eqref{equality} forces equality at every point.
+
+In particular $x\circ\iota:N\to\R/\Z$ is a submersion and $y$ is constant on each connected component. The vector field on $N$ lifting $\partial_x$ is complete by compactness. Its flow identifies all the slices at fixed $x$, preserving their maps to $Y$ and their multiplicities. Projecting a slice to $Y$ gives an immersion of closed surfaces with $I$-complex tangent lines. With the induced complex structures these are holomorphic immersions. Their pushforward is an effective cycle of class $D$, by intersecting \eqref{transfer} with a slice. The deck transformation carries one slice to the slice $1/5$ further along the circle and acts by $\sigma$ on the projection. Consequently the projected cycle, including its support, is $\sigma$-invariant.
+
+Since $D\cdot F=1$, exactly one component maps horizontally under $\pi$, with degree one and multiplicity one. It gives a section $C$ of the elliptic fibration. All other images are fibres by irreducibility. If their total multiplicity, including covering degrees, is $m$, then
+\[
+ [C]=O+(2-m)F,\qquad -2=C^2=-2+2(2-m).
+\]
+Thus $m=2$ and $C=O$. Each nonfixed fibre has an orbit of length five. Invariance forces every vertical image to be a fixed fibre. By \Cref{elliptic} both are cuspidal. A nonconstant holomorphic map from a closed smooth curve onto a cuspidal fibre factors through its normalization. The normalization has zero derivative over the cusp, as in $t\mapsto(t^2,t^3)$, contradicting immersion.
+\end{proof}
+
+\section{Branes on the quotient}\label{Floersection}
+
+We use the universal Novikov field $\Lambda$ over $\C$, with $\val(T^\alpha)=\alpha$ and $\val(0)=+\infty$, and the zero background class for relative spin structures. Write $\Lambda_+$ for the elements of strictly positive valuation. We use the clean-intersection de Rham model of Fukaya~\cite[\S3, Theorems~3.49 and 14.4]{F} with the gradings and local coefficients of \cite[\S2.4]{KS}. The construction uses only embedded inputs and test branes in this section. For the comparisons of data it suffices to consider the self algebras and the bimodule for a clean pair. In particular, for two different Lagrangians we need only polygons with one mixed input and a mixed output. This condition is preserved under breaking, with self discs attached to the chain of mixed components.
+
+\subsection{Descent through a finite cover}
+
+Suppose $P$ is a compact embedded graded spin Lagrangian in $X$, and $\widetilde P=p^{-1}(P)$ is connected. We use the pulled-back spin structure on $\widetilde P$. With trivial lines, one can choose Floer data so that pullback gives a strict map of curved filtered algebras
+\begin{equation}\label{strict}
+ i:\CF(P,P)\longrightarrow \CF(\widetilde P,\widetilde P).
+\end{equation}
+At energy zero this is pullback of de Rham forms with their ordinary differential.
+
+Indeed, a stable polygon downstairs lifts uniquely after a lift of its output is specified. Its domain, including all disc and sphere bubbles, is simply connected. On a nodal domain one lifts along the tree from the component with the output. The linearized operators, their orientations and the gluing maps are identified by the local isomorphism $p$. Thus the charts and perturbations can be pulled back along the finite cover of the moduli space given by the lift of the output. An automorphism fixing the output fixes the lift. On a broken polygon the lift on one component specifies the lift at each attached node. This gives the fibre product compatibility at all corners. Integration along the output fibres therefore commutes with pullback, including for the operation with no inputs. The construction works also with an interval of comparison data. For a single embedded Lagrangian the zero-energy operations are the de Rham ones.
+
+For two such Lagrangians $P,Q$ meeting cleanly, let $c_P,c_Q$ be bounding cochains downstairs. For a character $\chi$ of $G$, let $\mathcal E_\chi$ be the corresponding summand of the flat bundle $p_*\C$ on $X$. We have
+\begin{equation}\label{characters}
+ \HF^*((\widetilde P,i c_P),(\widetilde Q,i c_Q))
+ \simeq
+ \bigoplus_{\chi\in\widehat G}
+ \HF^*((P,c_P),(Q,c_Q)\otimes\mathcal E_\chi|_Q).
+\end{equation}
+On each clean intersection the forms upstairs are the forms downstairs with coefficients in $p_*\C$. The polygon lift identifies the differentials, since transport of a sheet along the boundary arc on $Q$ is the parallel transport in this bundle. The same identification applies to every insertion of $c_P,c_Q$. Decomposition of the regular representation of $G$ gives \eqref{characters}. Twisting by a restricted flat line from $X$ preserves the self Maurer--Cartan equation because the boundary of each disc has trivial holonomy in this line.
+
+\begin{lemma}\label[lemma]{descent}
+Suppose that $p^*:H^j(P,\C)\to H^j(\widetilde P,\C)$ is surjective for $j=1$ and injective for $j=2$. Every brane on $\widetilde P$ with trivial line and positive-valuation bounding cochain is isomorphic, for the lifted data, to one of the form $(\widetilde P,i c)$ with $c$ a positive-valuation bounding cochain on $P$.
+\end{lemma}
+
+\begin{proof}
+Let $\widetilde c$ be the given solution in the lifted model. We solve simultaneously for $c$ and a degree-zero cochain $q$ from $i c$ to $\widetilde c$, with $c\equiv0$ and $q\equiv1$ modulo $\Lambda_+$. The equations are
+\[
+ \mathfrak m_0^c=0,\qquad \mathfrak m_1^{\widetilde c,i c}(q)=0 .
+\]
+Here the expressions denote insertion of the indicated cochains, also at intermediate stages when the first equation is only satisfied to a given order.
+
+Suppose the equations hold below a positive exponent $\alpha$. Let $o$ and $e'$ be the coefficients of $T^\alpha$ in their left sides. The curved $A_\infty$ identities with zero and one external input give
+\[
+ \mathrm d o=0,\qquad \mathrm d e'=\pm i(o).
+\]
+Indeed, $\widetilde c$ has zero curvature, and at this order the curvature on the other side is paired with the leading unit of $q$. Injectivity in degree two allows us to kill $o$ by adding $T^\alpha\xi$ to $c$ with $\mathrm d\xi=-o$, using the de Rham differential convention. This changes $e'$ by $\pm i(\xi)$, with the unit sign, and the new error is closed. By surjectivity in degree one we may add a closed form to $\xi$ to make that error exact. A correction of $q$ at $T^\alpha$ now kills it.
+
+The positive exponents of the given cochain and of the filtered operations generate a locally finite additive monoid, by the energy filtration in this model. The induction therefore converges. Composition with the resulting closed $q$ in either direction is the identity modulo strictly positive filtration on the underlying self-cochain spaces. Its higher-filtration part increases valuation by a uniform positive amount. The geometric series gives invertible chain maps, hence left and right inverses for $[q]$ in cohomology.
+\end{proof}
+
+\subsection{The horizontal and vertical branes}
+
+Use the spheres of \Cref{spheres}, with a sufficiently small $\sigma$-equivariant Hamiltonian perturbation of the second sphere so that the pair is transverse on $Y$. This perturbation exists as follows. At a common fixed point an intersection line of the two tangent planes would be an invariant real line, hence fixed since the order is odd. The derivative has no fixed vector by symplecticity and finite-order linearization. Coincident planes are excluded by the difference of the phases modulo $\pi$. Thus transversality already holds near the fixed points. Elsewhere one can perturb on the free quotient and lift, using Hamiltonians supported away from the fixed points. We keep the phase ranges strictly ordered inside $(-\pi/2,\pi/2)$.
+
+Write $P_A,P_B,P_O$ for the resulting spheres, using the unchanged section for $P_O$. For $P$ any of the three, set
+\[
+ P^{\rm h}=p(P\times a),\qquad P^{\rm v}=p(P\times b).
+\]
+The first is the quotient of $P\times a$ by $G$, and $p$ restricts to a diffeomorphism from $P\times b$ to the second. In particular both are embedded, and
+\begin{equation}\label{probes}
+ \trf[P^{\rm h}]=[P]\times a,\qquad
+ \trf[P^{\rm v}]=5[P]\times b
+\end{equation}
+for rank one. They are graded by adding the phase of the oriented circle to that of $P$. For the horizontal branes we choose product spin structures upstairs, using the same circle spin structure. These descend since a generator preserving the sphere spin structure has a lift whose fifth power is the identity, after changing its sign if necessary.
+
+\begin{lemma}\label[lemma]{relative}
+Let $P$ be one of the three spheres in \Cref{spheres}, a smooth nonfixed fibre of $\pi$, or a $\sigma$-equivariant Hamiltonian image of one of these. There exists a $\sigma$-invariant $w$-compatible almost complex structure $J_P$ on $Y$ with no nonconstant holomorphic spheres or holomorphic discs with boundary on any translate of $P$.
+\end{lemma}
+
+\begin{proof}
+It suffices to work before the Hamiltonian change, since we can push forward the almost complex structure. Let $N$ be the union of the distinct translates of $P$. They are disjoint and all have class $[P]$. Write $\theta$ for their phase and put
+\[
+ \eta_0=-(\sin\theta)\delta+(\cos\theta)H .
+\]
+For a fibre, $\theta=\pi/2$ since the fibre is $I$-holomorphic. We have $\eta_0|_N=0$, $w\wedge\eta_0=0$ and $\eta_0^2=w^2$. Consider the relative period space
+\[
+ V_P=\left\{c\in H^2(Y,N;\R)^{\sigma^*}:\int_Y w\wedge c=0\right\},
+\]
+where the integral uses the absolute image of $c$.
+
+For every $z\in H_2(Y,N;\Z)$ of positive $w$-area, evaluation on $z$ is nonzero as a functional on $V_P$. Otherwise the average $\bar z$ under $\sigma$ would annihilate the entire kernel of $c\mapsto\int_Y w\wedge c$ on $H^2(Y,N;\R)$, as we can average $c$ first. Thus $\bar z$ would be the relative image of $t\,\mathrm{PD}(w)$ for some $t\in\R$. In particular its boundary class vanishes. By the exact sequence over $\Q$, the rational class $\bar z$ comes from an $x\in H_2(Y;\Q)$. Over $\R$ the same sequence gives $x=t w+d[P]$ for some $d\in\R$, in our degree-two identification. This is a vector in the fixed space. The class $[P]$ has zero $e_2,f_2$ coordinates, whereas those of $w$ have irrational ratio. Rationality of $x$ forces $t=0$, contrary to $\int_{\bar z}w=\int_z w>0$.
+
+We can thus choose $c\in V_P$ arbitrarily close to $[\eta_0]$ nonzero on every positive-area integral relative class, by avoiding countably many proper hyperplanes. We realize it by a form $\eta$ close to $\eta_0$ satisfying $w\wedge\eta=0$ pointwise. Represent $c-[\eta_0]$ by a compactly supported closed form $\gamma$ on $Y\setminus N$, using relative de Rham cohomology. The complement is connected, so $\int_Y w\wedge\gamma=0$ gives $w\wedge\gamma=\mathrm d\kappa$ with $\kappa$ compactly supported there. By averaging, both $\gamma$ and $\kappa$ may be taken invariant. Wedging with $w$ identifies one-forms with three-forms. Write $\kappa=w\wedge\xi$ and set
+\[
+ \eta=\eta_0+\gamma-\mathrm d\xi .
+\]
+Making the choices of $\gamma,\kappa$ on a basis of $V_P$ and extending linearly gives the required smallness. In particular $\eta^2>0$.
+
+The span of $w,\eta$ extends to a smooth positive three-plane for the wedge product, by adjoining the orthogonal projection of $(\cos\theta)\delta+(\sin\theta)H$ to its perpendicular. We use this as the space of self-dual forms of a metric with $|w|^2=2$. Indeed, the map from metrics of fixed volume to positive three-planes in $\Lambda^2$ is a local diffeomorphism. The action of $\mathrm{SL}(4,\R)$ on two-forms has differential an isomorphism onto $\mathfrak{so}(3,3)$, and the infinitesimal stabilizer of the self-dual space is $\mathfrak{so}(4)$. Thus a small change of the plane gives a smooth change of the metric with volume $w^2/2$.
+
+All the data defining this nearby metric are invariant. The normalized self-dual form $w$ now defines an invariant compatible $J_P$. The self-dual forms perpendicular to $w$ are $J_P$-anti-invariant, so $\eta$ vanishes on complex lines. A nonconstant holomorphic disc or sphere would give a positive-area integral relative class on which $c$ vanishes. This is impossible.
+\end{proof}
+
+\begin{proposition}\label[proposition]{branes}
+All six Lagrangians in \eqref{probes} admit rank-one brane structures. There are choices on $P_A^{\rm h},P_B^{\rm h}$ giving strictly positive branes $L_0,L_1$ such that
+\[
+ \HF^0(L_0,L_1)\ne0,\qquad r(L_0)=r(L_1)=2 .
+\]
+\end{proposition}
+
+\begin{proof}
+A holomorphic disc in $E$ with boundary on a coordinate circle lifts to the plane with boundary in a line. Its normal coordinate is harmonic and constant on the boundary, so the disc is constant. This also holds for a polygon with boundary arcs on the same circle. Spheres in $E$ are constant. For each individual product of $P$ with a coordinate circle, use $J_P$ of \Cref{relative} times the flat structure of $E$. This descends to $X$. A sphere or self disc downstairs lifts to the product, where it is constant by the lemma and the circle calculation. Thus all six Lagrangians have brane structures with zero bounding cochain in their respective models.
+
+To compute the morphisms we first consider the horizontal products for $P_A,P_B$ upstairs. Their clean intersections are the circles $\{z\}\times a$ for $z\in P_A\cap P_B$. Their orientation lines are constant by the product spin choices. The grading shift on a circle is the degree of $z$ in $Y$, since the common circle direction is a diagonal factor. With positive characteristic angles $\beta_1,\beta_2\in(0,\pi)$, this degree is
+\begin{equation}\label{angles}
+ j(z)=\frac{\theta_{P_A}(z)-\theta_{P_B}(z)+\beta_1+\beta_2}{\pi}\in\{0,1\}
+\end{equation}
+by the phase order and \cite[Equation~(5)]{KS}. If $n_j$ is the number of points of degree $j$, then
+\[
+ n_0-n_1=-A\cdot B=3 .
+\]
+Indeed, in complex dimension two the intersection sign is $-(-1)^{j(z)}$ by ordering the two oriented real bases against the complex orientation.
+
+For this pair fix a common auxiliary structure $J_*\times j_E$, where $J_*$ is $w$-compatible and $j_E$ is the flat complex structure. On each individual product we vary the auxiliary structure from $J_P\times j_E$ to $J_*\times j_E$ along a split path. We claim that we may transport the two zero bounding cochains to forms pulled back from the sphere factors, and that the resulting mixed differential preserves the constant zero-forms on the intersection circles.
+
+In fact every stable polygon for either the pair or the individual objects is a polygon in $Y$ times a point of $a$. The linearized problem in the $E$ factor is the scalar $\bar\partial$ problem with constant real boundary condition. It is surjective with kernel the real constants. On a tree the matching conditions identify these constants, with complex constants on sphere bubbles. One solves the matching conditions successively from the root, using the constant kernel on the next component. The remaining kernel is the tangent line to $a$. This splitting also holds for varying domains, since the derivative of a constant map to $E$ is zero.
+
+Thus the charts can be taken as charts in $Y$ times $a$, with all obstruction spaces in the $Y$ factor. Each boundary evaluation is the corresponding evaluation times $\id_a$. Taking perturbations from $Y$ preserves submersivity at the output and is compatible with gluing, since the fibre product over the common circle retains just one copy of it. The same construction works for the parametrized charts along the split paths. Integration along the output fibres preserves pullbacks from the first factor, including forms involving the path parameter.
+
+More precisely, we make the product and covering choices below each energy cutoff in \cite[Theorem~3.24 and Proposition~3.30]{F}. The comparison perturbations in \cite[Proposition~3.37 and \S14.3]{F} are taken in the same way. The extension to higher energies in \cite[Lemma~3.42 and Proposition~14.14]{F} uses sums, compositions and integration in the parameter in equation~(3.39) there. These preserve both the pullback identities for coverings and the subspaces of forms pulled back from the first factor in products.
+
+For the pseudo-isotopy along each split path write $m^t,c^t$ for its operations and generators in the suspended convention of \cite[Definition~3.36]{F}. Transport of the zero solution is obtained by solving
+\[
+ \dot b(t)=-\sum_{j\ge0} c_j^t(b(t)^{\otimes j}),\qquad b(0)=0 .
+\]
+The generators strictly increase filtration, so this equation is solved successively at each energy and $b(t)$ has positive valuation. Differentiating the curvature using \cite[Equation~(3.39)]{F} leaves only terms with an insertion of the curvature itself. Thus it stays zero. The pullback property gives the assertion about the transported forms. With their insertions the mixed differential preserves pullbacks from $P_A\cap P_B$, as claimed.
+
+On this subspace the differential out of degree zero has source of dimension $n_0$ and target of dimension $n_1$. There are no cochains of degree $-1$ in the full complex. In particular the upstairs $\HF^0$ is nonzero.
+
+We pass from the product data to data lifted from $X$ by the independence theorem for a finite clean collection~\cite[Theorem~14.4 and \S14.3]{F}. If $\Phi$ is the comparison functor, its value at a bounding cochain $b$ is $\sum_{j\ge0}\Phi_j(b^{\otimes j})$. This again has positive valuation. The one-input functor equation, with the bounding cochains inserted, gives a chain map between the deformed mixed complexes. It reduces to the identity at energy zero by \cite[Definition~3.36(4)]{F}, hence is invertible by the energy filtration. All comparisons preserve the integral gradings, since the Maslov index of each self disc and the first Chern number of every sphere vanish.
+
+On the full inverse image $P\times a$ of $P^{\rm h}$ the deck action on cohomology is trivial, since the sphere action preserves orientation and the circle action is a translation. Pullback from $P^{\rm h}$ is therefore an isomorphism in cohomology over $\C$. By \Cref{descent} the transported solutions descend up to isomorphism. Formula~\eqref{characters} supplies a character for the line on $P_B^{\rm h}$ giving nonzero $\HF^0$ downstairs, with trivial line on $P_A^{\rm h}$. Finally \eqref{real} and \eqref{probes} give both real periods.
+\end{proof}
+
+\begin{lemma}\label[lemma]{extra}
+Given a finite clean collection of brane immersions in $X$, one can choose a closed embedded imaginary-special rank-one brane $T_0$ transverse to the collection.
+\end{lemma}
+\begin{proof}
+For a smooth fibre $F_t=\pi^{-1}(t)$ with $t$ not fixed by $\sigma$, take the image under $p$ of $F_t\times\{y=y_0\}$. The five translates are disjoint, so restriction to one lift is a diffeomorphism. The phase is $\pi/2$. As in \Cref{branes}, the invariant structure of \Cref{relative} excludes all nonconstant self discs and spheres after lifting. We use a product spin structure, the trivial line and zero bounding cochain in these data. The family consists of the fibres of a submersion on the open set over the smooth nonfixed fibres, with parameters the orbit of $t$ and the circle coordinate $y_0$. Sard's theorem applied to its restrictions to the source manifolds gives the required transversality. One can include the clean intersection strata in this choice.
+\end{proof}
+
+\section{The cone of the morphism}\label{conesection}
+
+The transfers of geometric branes can be read off in $\D$. For any brane $W$, let $\chi(W,-)$ denote the Euler characteristic of the graded morphism space out of $W$. For two branes $W,Z$ the characteristic-angle convention gives
+\begin{equation}\label{Euler}
+ \chi(W,Z)=(-1)^{n(n-1)/2}[W]\cdot[Z],\qquad n=\dim_\C X .
+\end{equation}
+Indeed, with transverse mixed intersections the sign at a degree-$j$ generator is $(-1)^{n(n-1)/2+j}$, by the same orientation comparison as in \eqref{angles}. Each generator is counted with the product of the ranks. Inserting bounding cochains changes only the differential. For each mixed complex one may move the test brane by a small generic Hamiltonian, as in \cite[Lemma~5.2]{KS}. This leaves its fundamental class unchanged and gives transversality to all the sheets of the other source. For the clean model, Hamiltonian transport and the isomorphism over $\Lambda$ are given in \cite[Theorem~15.5]{F}.
+
+\begin{lemma}\label[lemma]{additive}
+There is a homomorphism
+\[
+ K_0(\D)\longrightarrow (M\otimes\Q)\oplus(M\otimes\Q)
+\]
+taking every geometric brane to its rank-weighted pair $(u,v)$ in \eqref{transfer}. In particular $r$ is additive on triangles and is determined by the isomorphism class.
+\end{lemma}
+\begin{proof}
+For $R=A,B,O$ take the two test branes $P_R^{\rm h},P_R^{\rm v}$ in \Cref{branes}. The intersection of transfers is five times the intersection downstairs. Since $a\cdot b=1$, equations \eqref{probes} and \eqref{Euler} give
+\[
+ R\cdot u(Z)=\chi(P_R^{\rm v},Z),\qquad
+ R\cdot v(Z)=-5\chi(P_R^{\rm h},Z).
+\]
+These Euler characteristics are additive on triangles. The three classes span $M\otimes\Q$ since $B-A=O+2F$ and $A=2O-F+\delta$. The form on this space is nondegenerate. Thus these equations define the desired homomorphism, and \eqref{real} gives the assertion about $r$.
+\end{proof}
+
+We use two elementary consequences of the phase restrictions. For $U,V\in\A$,
+\begin{equation}\label{negative}
+ \Hom_{\D}(U,V[j])=0\qquad(j<0).
+\end{equation}
+This is \cite[Lemma~5.2]{KS}. The compact phase ranges lie in an interval of length less than $\pi$, which makes every transverse degree nonnegative after small perturbations. The same angle formula shows that
+\begin{equation}\label{noarrow}
+ \Hom_{\D}(U,V)=0\qquad
+ \text{if $r(U)=0$ and $V$ has a strictly positive representative.}
+\end{equation}
+In fact, by positivity and \Cref{additive} every defining representative of such a $U$ has only imaginary-special components. Their phase is strictly greater than every phase on $V$, even after sufficiently small perturbations. These arguments allow arbitrary ranks and cochains coupling different source components.
+
+Fix the branes in \Cref{branes} and any nonzero $f:L_0\to L_1$. Put $C_f=\Cone(f)$. It has transfer coordinates $(D,0)$ by \Cref{additive}. As $r(C_f)=0$, \Cref{noimmersion} implies
+\begin{equation}\label{excluded}
+ C_f\notin\A .
+\end{equation}
+
+\begin{proof}[Proof of \Cref{admissible}]
+Suppose that $\A$ is abelian and that its short exact sequences extend to triangles. The image $J_f$ of $f$ admits a nonzero map to $L_1$, so $r(J_f)>0$ by \eqref{noarrow}. From \Cref{discrete} it is at least $2$. Additivity for the sequence with terms $\ker f,L_0,J_f$ implies $r(\ker f)=0$. Its inclusion in $L_0$ vanishes by \eqref{noarrow}, so $f$ is monic. The short exact sequence for its cokernel then gives $C_f\in\A$, contrary to \eqref{excluded}.
+\end{proof}
+
+\section{Terminal configurations}\label{terminalsection}
+
+We distinguish the real period $r$ of a brane from the period $r_{\rm geom}$ of the underlying immersion counted once on each source component. Only the latter is needed to control traces. For a defining brane the imaginary-special part contributes zero to both, and $r\ge r_{\rm geom}\ge0$.
+
+\begin{lemma}\label[lemma]{terminal}
+Let $g_0:U_0\to U_1$ be a morphism of defining branes with
+\[
+ r_{\rm geom}(U_0)=r_{\rm geom}(U_1)=2 .
+\]
+If it admits a terminal web as in \cite[Conjecture~1.4]{KS}, then there is a distinguished triangle
+\begin{equation}\label{triangle}
+ K[1]\longrightarrow\Cone(g_0)\longrightarrow L\longrightarrow K[2]
+\end{equation}
+with defining branes $K,L$. If a front was active at any regular time before termination, $K,L$ have only closed imaginary-special components. If no front was ever active, $r_{\rm geom}(K)=r_{\rm geom}(L)=2$.
+\end{lemma}
+
+\begin{proof}
+The two positive boundary conditions start with geometric real period $2$. The only changes to boundary conditions are auxiliary Hamiltonian perturbations and absorption~\cite[pp.~31 and 34]{KS}. Hamiltonian perturbations preserve periods, and absorption replaces a boundary cycle by its difference with a closed imaginary-special cycle~\cite[Definition~4.27 and p.~35]{KS}. The local neck adds no homology class, since the change from the oriented sum is supported in a ball. Closed-component reductions leave the boundary conditions unchanged. Thus each boundary condition keeps its real period $2$.
+
+Let $B_i$ and $R_i$ be the terminal open trace and open residue on side $i$. If a front is active, both boundary lifts sweep out nonempty open sets. Indeed, the fundamental harmonic on a connected front has nonzero normal derivative at each of its two boundary parts by the boundary point lemma. Its differential is the deformation one-form. If a boundary lift moved tangentially to its image in the boundary source, its velocity in $X$ would be tangent to the front. Contracting with the symplectic form and restricting to the front would then give the zero covector. Thus the differential of the map $(\tau,q)\mapsto\beta_{i,\tau}(q)$ has full rank on each side, so each lift sweeps an open set. Traces grow on regular intervals and the incoming open trace is retained at each event by \cite[Definition~3.7, equation~(11)]{KS}. The auxiliary perturbations preserve the swept regions. Thus both terminal traces are nonempty if there was any activity. Only the geometric rule for retaining open sets is used here. The extra continuity hypothesis on swept integrals in \cite[\S3.4]{KS} is unnecessary.
+
+At exhaustion the singular pieces of each height separately close up. In the notation of \cite[Definition~3.17]{KS}, after undoing the shift on the first part they are
+\[
+ (\overline R_0\cup D_0[-1])\sqcup D_{\mathrm{cl},0},
+ \qquad
+ (\overline R_1\cup D_1)\sqcup D_{\mathrm{cl},1}.
+\]
+The boundary lifts glue the oriented boundaries with opposite signs. Indeed the given web has a graded rounding on the glued source. Off the collars its orientation restricts to the prescribed gradings in \cite[Equation~(3)]{KS}. Restoring the collars gives the cancelling boundary orientations, and undoing the shift reverses the first part as a whole. All the fragments have zero real period. The two closed piecewise smooth Lagrangian cycles therefore have real periods $\int_{R_i}\re\Omega$, using pullback to the boundary sources. If both traces contain an open set, each period belongs to $[0,2)$. By \Cref{discrete} both are zero, so the open residues are empty by strict positivity. A trace is the interior of a closure by \cite[Definition~2.20]{KS}. A dense trace is therefore the entire boundary source. Admissibility~\cite[Definition~2.22]{KS} leaves no nonclosed fragments.
+
+If no front was ever active, both traces stay empty by the same trace and continuation rules, starting with empty incoming traces. The residues are the full boundaries and again there are no nonclosed fragments. In either case the terminal sources have no corners. Thus the locality and grading requirements on the given smoothing leave the pieces unchanged~\cite[Proposition~2.25(1),(3)]{KS}.
+
+It remains to read the stationary data. The initial comparison, regular transports and transfers at events identify the stationary brane with $\Cone(g_0)$ by \cite[Definitions~3.6, 3.10--3.11 and Lemma~3.12]{KS}. We use only comparisons supplied by the putative web. At a stationary time $\tau_0$ the source is the disjoint union of two parts of heights $0,1$, with the first shifted by $[1]$. The block of the bounding cochain from the first part to the second evolves as
+\[
+ \beta_\tau=T^{-(\tau-\tau_0)}\beta_{\tau_0}.
+\]
+By \cite[Definitions~3.14--3.15 and Lemma~3.19]{KS}, strict positivity of valuation at every finite $\tau\ge\tau_0$ forces this entire block to vanish. The formula is scalar on coefficient spaces of any rank. In fact the interior boundary labels telescope in each polygon operation, leaving just the difference of the two endpoint heights.
+
+The diagonal blocks now solve their own Maurer--Cartan equations by the source rule for the operations~\cite[\S2.4.3]{KS}. They give $K,L$ after undoing the shift. The remaining block is a closed degree-one cochain from $L$ to $K[1]$, giving exactly \eqref{triangle} by the twisted-complex definition. The description of the sources gives the asserted periods. No deformation of a rounded terminal corner or existence theorem for transport is needed.
+\end{proof}
+
+Whenever \eqref{triangle} holds for a morphism $g_0:U_0\to U_1$ in $\A$, let $k:K\to U_0$ be the composite of the shifted first arrow with $\Cone(g_0)[-1]\to U_0$. For every $W\in\A$ the two triangles give
+\begin{equation}\label{kernel}
+ 0\longrightarrow\Hom_{\D}(W,K)
+ \xrightarrow{k\circ-}\Hom_{\D}(W,U_0)
+ \xrightarrow{g_0\circ-}\Hom_{\D}(W,U_1).
+\end{equation}
+Indeed \eqref{negative} kills $\Hom_{\D}(W,L[-j])$ for $j=1,2$ and $\Hom_{\D}(W,U_1[-1])$. The same argument applies if the middle object of \eqref{triangle} is identified with $\Cone(g_0)$ by any isomorphism.
+
+\begin{proof}[Proof of \Cref{main}]
+For part~(i), let $f$ be as in \Cref{conesection}. A web that becomes terminal after an active interval gives \eqref{triangle} with $r(K)=0$ by \Cref{terminal}. By \eqref{noarrow}, $k:K\to L_0$ is zero. Taking $W=K$ in \eqref{kernel} gives $K=0$, whence $C_f\simeq L\in\A$. This contradicts \eqref{excluded}. The argument is invariant under the prescribed perturbations and transport of $f$, which preserve the cone up to isomorphism and preserve the real periods. For transverse strictly positive inputs a nonzero class is represented by a nonzero cochain. Normalization as in \cite[Remark~3.2 and Definition~3.3]{KS} gives at least one valuation-zero coefficient. The initialization at such intersections in \cite[\S4.3.2]{KS} starts an active webbing.
+
+For part~(ii), fix $\lambda>0$. We first describe a collection of morphisms with explicit initializations. Let $g_0:U_0\to U_1$ be a nonzero morphism as in \Cref{terminal}, with $U_0$ cleanly immersed and $U_1$ embedded and strictly positive. After a small generic Hamiltonian perturbation of the target and transport of the data, the two sources meet transversely. Take a closed degree-zero representative $g$ of the transported map, rescaled to have valuation zero. Choose the imaginary-special brane $T_0$ of \Cref{extra}. Consider
+\begin{equation}\label{stabilize}
+ G_\lambda(g)=1_{T_0}\oplus T^\lambda g:
+ T_0\oplus U_0\longrightarrow T_0\oplus U_1 .
+\end{equation}
+Both geometric real periods are still $2$. The cone is isomorphic to $\Cone(g_0)$, since the identity cone is contractible and a nonzero scalar rescaling does not change the cone.
+
+At time zero the only valuation-zero terms are the identity between the two copies of $T_0$. Cancel that pair by the closed-component reduction of \cite[Definition~4.30]{KS}. We use two copies of the same object with the same Floer data, so that the mixed unit is the diagonal constant $1$. The presentation is block diagonal with respect to this pair and the rest, so the contraction of the identity cone gives the comparison for the entire reduction. The positive boundaries and other closed components retain their labels, with empty incoming traces and no fronts. These are admissible data, since on each side both the boundary of the trace and the combined boundary lift are empty. On $0<\tau<\lambda$ the diagonal bounding cochains are unchanged and the forward block is
+\[
+ T^{\lambda-\tau}g.
+\]
+The Maurer--Cartan equation follows from closedness of $g$ and the two diagonal equations. All these cochains have strictly positive valuation. This is stationary regular transport at heights $0,1$, with comparison given by the identity on the first part and $T^{-\tau}$ times the identity on the second. These comparisons use the strict units of \cite[Theorem~3.49]{F}. More generally, on a fixed clean source multiplication of each block from height $i$ to height $j$ by $T^{(i-j)\tau}$ respects all operations by the same cancellation of intermediate heights. This verifies transport directly, also on retained clean loci. The resulting data give an initialization in the sense of \cite[Definition~3.6]{KS}, with a wall at $\lambda$ since $\val(g)=0$.
+
+To specify which map to use in \eqref{stabilize}, consider the functor on $\A$
+\[
+ W\longmapsto\ker\big(\Hom_{\D}(W,L_0)\xrightarrow{f\circ-}\Hom_{\D}(W,L_1)\big).
+\]
+We distinguish the two possibilities according to whether this functor is represented by a defining brane $K$ of geometric real period $2$ with clean self-intersections. This condition uses only $f$ and the Fukaya category. It is tested in the chosen rank convention and involves no web. By Yoneda the representing arrow $k:K\to L_0$ is a kernel of $f$, unique up to unique isomorphism over $L_0$.
+
+If there is no such representative, take $g_0=f$. Any terminal web for \eqref{stabilize} would give $K[1]\to C_f\to L\to K[2]$ by \Cref{terminal}. The resulting map $k$ in \eqref{kernel} represents the functor. By \eqref{excluded} we have $K\ne0$. Hence $k\ne0$, and \eqref{noarrow} gives $r(K)>0$. By \Cref{terminal} we then have $r_{\rm geom}(K)=2$. The diagonal brane is taken on the regular stationary source, with the transverse double points and retained clean intersections of \cite[\S\S2.4.4 and 3.2.2]{KS}. This gives the forbidden representative.
+
+If such a representative exists, take $g_0=k$ for any one of them. Indeed $r(K)\ge2$ implies $K\ne0$, so $k$ is a nonzero monomorphism and is eligible for \eqref{stabilize}. A terminal web for this morphism would give a triangle
+\[
+ K'[1]\longrightarrow\Cone(k)\longrightarrow L'\longrightarrow K'[2]
+\]
+with $K',L'\in\A$. Since $k$ is monic, \eqref{kernel} applied with $W=K'$ forces $K'=0$. It follows that $\Cone(k)\simeq L'$ and
+\[
+ 0\le r(L')=r(L_0)-r(K)\le 2-r_{\rm geom}(K)=0 .
+\]
+Applying $\Hom_{\D}(-,L_1)$ to the triangle of $k$ shows that $fk=0$ makes $f$ factor through $\Cone(k)$. But $\Hom_{\D}(L',L_1)=0$ by \eqref{noarrow}. This contradicts $f\ne0$. In either case the exclusion uses only the isomorphism class of the cone and the two boundary periods, so applies to every allowed choice in the conjecture.
+\end{proof}
+
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\begingroup
+\small
+\begin{thebibliography}{KS26}
+
+\bibitem[Fuk25]{F}
+K.~Fukaya, \emph{Unobstructed immersed Lagrangian correspondence and filtered $A_\infty$ functor}, SIGMA \textbf{21} (2025), 031, 284~pp. \href{https://doi.org/10.3842/SIGMA.2025.031}{doi:10.3842/SIGMA.2025.031}.
+
+\bibitem[GS07]{GS}
+A.~Garbagnati and A.~Sarti, \emph{Symplectic automorphisms of prime order on K3 surfaces}, J. Algebra \textbf{318} (2007), 323--350. \href{https://arxiv.org/abs/math/0603742v2}{arXiv:math/0603742v2}.
+
+\bibitem[Huy16]{H}
+D.~Huybrechts, \emph{Lectures on K3 Surfaces}, Cambridge Studies in Advanced Mathematics \textbf{158}, Cambridge University Press, Cambridge, 2016. Numbering as in the author's prepublication text.
+
+\bibitem[Joy15]{J}
+D.~Joyce, \emph{Conjectures on Bridgeland stability for Fukaya categories of Calabi--Yau manifolds, special Lagrangians, and Lagrangian mean curvature flow}, EMS Surv. Math. Sci. \textbf{2} (2015), 1--62. \href{https://doi.org/10.4171/EMSS/8}{doi:10.4171/EMSS/8}.
+
+\bibitem[KS26]{KS}
+A.~Kapota and J.~P.~Solomon, \emph{Toward the abelian category of positive Lagrangians}, preprint (2026), \href{https://arxiv.org/abs/2611.17282v1}{arXiv:2611.17282v1}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
