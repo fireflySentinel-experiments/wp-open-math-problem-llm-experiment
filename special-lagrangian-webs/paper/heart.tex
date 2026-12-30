@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite,enumitem}
+\usepackage[hidelinks,pdfauthor={Qiyuan Gu},pdftitle={Nonsplit idempotents in Fukaya categories of flat Calabi-Yau manifolds}]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{remark}{Remark}{Remarks}
+\Crefname{section}{Section}{Sections}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\HF}{HF}
+\DeclareMathOperator{\CF}{CF}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Hess}{Hess}
+
+\title{Nonsplit idempotents in Fukaya categories\\ of flat Calabi--Yau manifolds}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Joyce's conjecture on the heart of the derived Fukaya category. In every complex dimension at least five we construct a compact flat Calabi--Yau manifold and a positive, self-transverse Lagrangian immersion with a nonsplit idempotent. A torus fibre detects the projector with multiplicity one, whereas every closed spin source has even degree over the base. The derived category of immersed spin branes before idempotent completion admits no bounded \(t\)-structure, even with local systems of arbitrary finite rank.
+\end{abstract}
+
+\section{Introduction}
+
+Passing from embedded to immersed Lagrangians gives a geometric interpretation of many categorical constructions. For example, on a disjoint union of sources the off-diagonal entries of a twisted complex can be incorporated into the bounding cochain \cite[Remark~2.24]{J}. Direct summands present a different question. On the two-torus Haug proved that, with suitable local systems, every object of the split closure is a direct sum of geometric branes \cite[Corollaries~7.4 and~7.5]{Ha}. Joyce singled out the analogous question for Calabi--Yau manifolds in \cite[Conjecture~3.6 and Remark~3.7]{J}. It arises already for a single immersion whose phase lies strictly inside a prescribed interval.
+
+We use the branes of \cite[Definitions~2.17--2.18 and \S2.6]{J}. The coefficient field is the universal Novikov field \(\Lambda\) over \(\C\) with real exponents. A geometric object consists of a compact graded Lagrangian immersion with closed spin source, a rank-one local system and a bounding cochain. Thus the background class for relative spin structures is zero. We write \(\D=D^b\F(M)\) for the derived category obtained by finite twisted complexes, and \(D^\pi\F(M)\) for its idempotent completion. We call \(\alpha\) admissible if the ray \(e^{i\pi\alpha}\R_{>0}\) contains no period of a geometric object. As in \cite[Definition~3.4]{J}, \(\A_\alpha\) is the full subcategory of geometric objects with phase in \((\pi\alpha,\pi(\alpha+1))\), and \(\overline{\A}_\alpha\) is its closure under isomorphisms.
+
+\begin{theorem}\label{main}
+For each \(n\geq 5\) there is a compact flat Calabi--Yau \(n\)-fold \(M\) with the following properties for every admissible \(\alpha\), both for lines and for local systems of arbitrary finite rank.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=3pt]
+\item There is an object \(U\in\A_\alpha\) with connected source, only transverse double points, trivial coefficient line and zero bounding cochain, such that
+\[
+                    \End_{\D}(U)\cong\Lambda\times\Lambda .
+\]
+Neither nontrivial idempotent splits in \(\D\).
+\item Neither \(\A_\alpha\) nor \(\overline{\A}_\alpha\) is abelian. The category \(\D\) has no bounded \(t\)-structure and no Bridgeland stability condition.
+\end{enumerate}
+\end{theorem}
+
+In particular, \Cref{main} gives counterexamples to \href{https://arxiv.org/pdf/1401.4949\#page=26}{Joyce's Conjecture~3.5}, as well as to the idempotent completeness and stability assertions of \cite[Conjectures~3.6 and~3.2]{J} for immersed spin branes. \Cref{clean} gives a special Lagrangian example with clean self-intersection. We discuss singular sources in \Cref{singular}.
+
+The manifold \(M\) fibres over an oriented flat manifold \(Q\) with \(w_2(TQ)\ne0\). The role of this class in orienting the Floer complexes of torus fibrations appears in Abouzaid's work \cite[Remark~2.16]{Ab}. Here it also constrains the multiplicity of \emph{every} geometric brane over \(Q\). A connected double cover of \(Q\) has an invariant spin structure. We perturb its zero section before projecting to \(M\). On the cover the two resulting graphs are isomorphic as branes. Downstairs the operation of passing from one graph to the other gives an endomorphism whose square is a nonzero scalar. Each of its two eigenprojections acts with rank one on Floer cohomology from a torus fibre. A surface in \(Q\) forces this rank to be even for any summand represented by a twisted complex.
+
+\section{A flat manifold and its spin double cover}\label{base}
+
+Write \(\T=\R/\Z\). On \(\T^n\), \(n\geq5\), let \(s\) translate \(x_1\) by \(1/2\) and reverse the signs of \(x_2,x_3,x_4,x_5\). Let \(t\) translate \(x_2\) by \(1/2\) and reverse the signs of \(x_4,x_5\). All other coordinates are fixed. These commuting involutions generate a group \(G\) of order four acting freely. Indeed, \(s\) and \(st\) translate the first coordinate by \(1/2\), and \(t\) translates the second. Both linear parts have determinant one. We obtain a double cover of oriented flat manifolds
+\[
+    p:\wh Q=\T^n/\langle s\rangle\longrightarrow Q=\T^n/G
+\]
+with deck involution \(\tau\) induced by \(t\). Denote the two coordinate characters of \(G\), pulled back to \(H^1(Q;\FF)\), by \(b\) and \(a\), respectively. Thus \(a\) classifies \(p\).
+
+In dimension six the base is the real Bott manifold of G\k{a}sior and Lutowski \cite[Example~3.1]{GL}. In their torus coordinates \(u_1,\ldots,u_6\), quotienting first by the translation subgroup gives coordinates
+\[
+       (u_1+u_2,\ u_3+u_4,\ 2u_4,\ 2u_5,\ 2u_6,\ 2u_2).
+\]
+Indeed, the kernel consists of the simultaneous half-translations in each of the first two pairs and the independent half-translations in the last two coordinates, together with their products. The first and third generators in \cite[eq.~(11)]{GL} then act as \(s\) and \(t\).
+
+\begin{lemma}\label[lemma]{spin}
+The tangent bundle of \(Q\) has \(w_2(TQ)=a^2\). This class evaluates to one on the Klein bottle \(C\) given by \(x_3=\cdots=x_n=0\). There is a spin structure \(\sigma\) on \(\wh Q\) such that \(\tau^*\sigma\simeq\sigma\).
+\end{lemma}
+
+\begin{proof}
+Writing \(\ell_d\) for the real line bundle of character \(d\), we have
+\[
+       TQ\simeq\underline{\R}^{\,n-4}\oplus\ell_b^{\oplus2}
+                     \oplus\ell_{b+a}^{\oplus2}.
+\]
+Consequently \(w_2(TQ)=b^2+(b+a)^2=a^2\). The coordinate two-torus defining \(C\) is \(G\)-invariant. Its quotient fibres over the circle by \(2x_1\), with fibre the \(x_2\)-circle modulo translation by \(1/2\) and monodromy a reflection. In particular \(w_1(TC)=b|_C\) is dual to the fibre, and \(a\) evaluates to one on that fibre. By the Wu formula for a surface \cite[Theorem~11.14]{MS},
+\[
+       \langle a^2,[C]\rangle
+           =\langle a\,w_1(TC),[C]\rangle=1 .
+\]
+
+Start with the spin structure on the torus defined by its parallel framing. In the real Clifford algebra with \(e_j^2=-1\), lift the linear parts of \(s,t\) by
+\[
+                S=e_2e_3e_4e_5,\qquad B=e_4e_5 .
+\]
+Since \(S^2=1\), the lift of \(s\) defines a spin structure \(\sigma\) on \(\wh Q\). As \(SB=BS\), the lift of \(t\) induces an isomorphism over \(\tau\). Its square is \(-1\). We use invariance of the isomorphism class of \(\sigma\) only.
+\end{proof}
+
+We record a form of the degree obstruction in which the part of the source lying over a small exceptional set plays no role. All degrees and fundamental classes in the next lemma are taken modulo two.
+
+\begin{lemma}\label[lemma]{even}
+Let \(h_j:N_j\to Q\) be finitely many smooth maps from spin \(n\)-manifolds without boundary. Suppose they are proper over \(Q\setminus D\), where \(D\) is closed and has zero \((n-2)\)-dimensional Hausdorff measure. Let \(r_j\) be locally constant integer weights on \(N_j\). There is a common regular value \(q\notin D\) such that
+\[
+                  \sum_{x\in h_j^{-1}(q)}r_j(x)\equiv0\pmod2
+                  \qquad\text{for every }j .
+\]
+In particular every map from a closed spin \(n\)-manifold to \(Q\) has even degree.
+\end{lemma}
+
+\begin{proof}
+We can move \(C\) by a small ambient isotopy to a surface \(C'\) disjoint from \(D\) and transverse to every \(h_j\). Indeed, take a family of diffeomorphisms \(\phi_v\) given by composing short flows of finitely many vector fields spanning \(TQ\). In a sufficiently small parameter ball the maps \(v\mapsto\phi_v(x)\) are submersions uniformly for \(x\in C\). The measure of parameters sending a fixed \(x\) into a ball of radius \(\delta\) is \(O(\delta^n)\), by submersion coordinates and compactness. A \(\delta\)-net of \(O(\delta^{-2})\) points on \(C\) and a uniform Lipschitz bound on \(\phi_v\) give a bound \(O(\delta^{n-2})\) for the measure of parameters for which \(\phi_v(C)\) meets that ball. Covering \(D\) by balls proves avoidance for almost every \(v\). Parametric transversality gives the other assertion.
+
+For any one of the maps, written \(h:N\to Q\), the inverse image \(W=h^{-1}(C')\) is a closed surface. Put \(f=h|_W:W\to C'\). Transversality gives
+\[
+                 TW\oplus h^*TQ|_W\simeq TN|_W\oplus f^*TC'.
+\]
+Since \(N\) is spin and \(Q\) oriented, comparison of the first two Stiefel--Whitney classes yields
+\[
+      w_1(TW)=f^*w_1(TC'),\qquad
+      w_2(TW)+f^*(w_2(TQ)|_{C'})=f^*w_2(TC').
+\]
+Every closed surface has \(w_2=w_1^2\) by the Wu formula. Thus \(f^*(w_2(TQ)|_{C'})=0\). By \Cref{spin} the restriction to \(C'\) generates \(H^2(C';\FF)\), so \(f\) has degree zero on each component of \(W\). Choose a common regular value on \(C'\) for the finitely many surface maps. It is a regular value of all the original maps by transversality. The assertion follows since each weight is constant on each surface component.
+\end{proof}
+
+\section{Two graphs over the double cover}\label{construction}
+
+For \(\gamma\in G\) write \(A_\gamma\) for its linear part, and let it act on \(\T_x^n\times\T_y^n\) by
+\[
+                   (x,y)\longmapsto(\gamma x,A_\gamma y).
+\]
+With coordinates \(z_j=x_j+i y_j\) on the universal cover, each such map is a holomorphic isometry preserving
+\[
+           \omega=\sum_{j=1}^n dx_j\wedge dy_j,\qquad
+           \Omega=dz_1\wedge\cdots\wedge dz_n .
+\]
+They descend to the quotients
+\[
+ \rho:\wh M=(\T_x^n\times\T_y^n)/\langle s\rangle
+              \longrightarrow M=(\T_x^n\times\T_y^n)/G .
+\]
+These are compact flat Calabi--Yau manifolds with the normalization of \cite[Definition~2.1]{J}. Let \(g\) be the deck involution of \(\rho\). The projection \(\pi:M\to Q\) is a torus bundle with zero section \(Q\subset M\), and \(\wh\pi:\wh M\to\wh Q\) is its pullback. Via the flat metric each fibre is a cotangent space modulo the coordinate lattice. Both total spaces have contractible universal cover.
+
+The transfer of an integral \(n\)-cycle in \(M\) to the complex torus has \(\Omega\)-period in \(\Z[i]\). Its period is four times that of the original cycle. In particular \(\alpha=-1/3\) is admissible, since the ray of argument \(-\pi/3\) has irrational slope.
+
+Consider the function on \(\wh Q\) given by
+\begin{equation}\label{potential}
+ f(x)=\cos(2\pi x_2)\left(n+\cos(4\pi x_1)
+                                      +\sum_{j=3}^n\cos(2\pi x_j)\right).
+\end{equation}
+The displayed expression is \(s\)-invariant and \(f\circ\tau=-f\). The factor in parentheses is strictly positive. At a critical point \(\sin(2\pi x_2)=0\), and then all the other sine factors in the partial derivatives vanish. The Hessian there is diagonal with no zero entry. Thus \(f\) is Morse.
+
+For \(\eps\geq0\) let \(\iota_0:\wh Q\to\wh M\) be the graph of \(\eps\,df\) modulo the lattice. Put \(\iota_1=g\circ\iota_0\), and write \(L_i\) for these two parametrized branes with spin structure \(\sigma\) and trivial coefficient line. Under projection to the base their images are the graphs of \(\eps\,df\) and \(-\eps\,df\), respectively. We use the gradings obtained by deforming from phase zero at \(\eps=0\).
+
+\begin{lemma}\label[lemma]{graphs}
+For \(-1<\alpha<0\) one can choose \(\eps>0\) so that the immersion
+\[
+                       U_\eps:\wh Q\xrightarrow{\ \iota_0\ }
+                       \wh M\xrightarrow{\ \rho\ } M
+\]
+has only transverse double points and has phase in \((\pi\alpha,\pi(\alpha+1))\). The embedded branes \(L_0,L_1\) are Hamiltonian isotopic with their gradings and spin structures. Each has vanishing relative \(\pi_2\), as does each torus fibre of \(\pi\) or \(\wh\pi\).
+\end{lemma}
+
+\begin{proof}
+With the operator norm for the Hessian, put
+\[
+ R=\max\{1,\|df\|_\infty,n\|\Hess f\|_\infty\},\qquad
+ \eps=\frac{\min\{1,-\pi\alpha,\pi(\alpha+1)\}}{8R}.
+\]
+The graph is Lagrangian by symmetry of the Hessian. Its phase at \(x\) is \(\sum_j\arctan(\eps\lambda_j(x))\), where the \(\lambda_j(x)\) are the real eigenvalues of \(\Hess f(x)\). The absolute value is at most \(\eps R\). As \(2\eps\|df\|_\infty<1\), the graph meets its translate exactly at the critical points of \(f\), transversely by nondegeneracy. The projection of the source to \(Q\) is the double cover \(p\), so no point has more than two preimages.
+
+Fibre translation by \(-2u\eps\,df\) for \(0\leq u\leq1\) gives the Hamiltonian isotopy on \(\wh M\). Its velocity contracts with \(\omega\) to \(2\eps\,d(f\circ\wh\pi)\). It transports the prescribed grading along the straight path of graphs. In base coordinates the two spin structures are \(\sigma\) and \(\tau_*\sigma\), isomorphic by \Cref{spin}. Each graph is a section and so injects on fundamental groups. The fibres also inject by the homotopy sequence, since the bases have contractible universal cover. The relative homotopy sequences now give the last assertion.
+\end{proof}
+
+For \(q\in Q\) let \(P_q=\pi^{-1}(q)\) carry a constant grading, a spin structure from a parallel framing and the trivial coefficient line. This is possible since \(\Omega\) on an oriented vertical coordinate frame is \(i^n\). The graphs and fibres have no nonconstant holomorphic discs, and there are no nonconstant holomorphic spheres. We give these embedded branes zero bounding cochains. We next verify this choice for \(U_\eps\), where a disc could a priori change branches.
+
+\section{Floer products under the covering}\label{products}
+
+We use the de Rham model for a finite clean collection \cite[Definitions~3.13, 3.46--3.47 and Theorem~3.49]{F}, extended to \(\Lambda\). The gradings are those of \cite[Definition~2.20]{J}. The index calculation with graded paths at the corners \cite[\S12]{AJ} gives the integral grading of the operations. Indeed, the phase lifts cancel around the boundary after these paths are inserted, so there is no additional Maslov term in the dimension formula. The Novikov variable has degree zero.
+
+For an exact covering immersion in characteristic two, Alston and Bao identify the sheet labels with a local system on the image \cite[Theorem~8.10]{AB}. In our case the zero section of \(M\) does not admit a spin structure. We keep the two parametrizations upstairs and compare the operations there, including the orientation lines.
+
+\begin{lemma}\label[lemma]{lift}
+Give \(U=U_\eps\) the spin structure \(\sigma\) on its source and the trivial line. Its curvature vanishes. Write \(C_{ij}=\CF^*(L_i,L_j)\) for \(i,j\in\Z/2\). There are compatible data for which
+\begin{equation}\label{decomp}
+  \CF^*(U,U)=C_{00}\oplus C_{01}
+\end{equation}
+as complexes. If \(v\in\HF^*(L_0,L_i)\) and \(w\in\HF^*(L_0,L_j)\), then the product in which \(v\) is applied first is represented upstairs by
+\begin{equation}\label{product}
+                (g^i w)\circ v\ \in\ \HF^*(L_0,L_{i+j}).
+\end{equation}
+Here \(g\) exchanges the two labelled branes. For \(q\) off the projections of the double points and either lift \(\wh P\) of \(P_q\), we have
+\begin{equation}\label{module}
+      \HF^*(P_q,U)\cong\HF^*(\wh P,L_0)\oplus\HF^*(\wh P,L_1).
+\end{equation}
+An element of the \(i\)-th summand of \eqref{decomp} on cohomology takes the \(k\)-th summand of \eqref{module} to the \((k+i)\)-th.
+\end{lemma}
+
+\begin{proof}
+For each ordered pair \((x,y)\) in the source fibre product of \(U\) there is a unique \(i\in\Z/2\) such that
+\[
+                          \iota_0(x)=\iota_i(y).
+\]
+The part with \(i=0\) is the diagonal and that with \(i=1\) identifies with \(L_0\cap L_1\). Both identifications are diffeomorphisms on the source fibre products. Starting at \(\wh P\) gives the two types of mixed generators.
+
+An arc of a polygon carries a path in the source, including its limiting source points at the two ends \cite[Definition~3.17]{F}. Once one lifts the arc at its initial point it follows that path in one fixed labelled copy. A disc lifts uniquely from one such choice, as does a nodal disc with bubbles, by proceeding outwards on the tree of components. At a corner of type \(i\) the label changes by \(i\). The two labels on a pair of glued corners match, so internal changes cancel in the total change from the first to the last arc. This proves the stated rule for labels, including for broken configurations. In particular, a curvature disc with no inputs has diagonal output. Its lift has boundary on a single embedded graph. More explicitly, a terminal bubble with only its attaching point would have to be a sphere or a disc on a single graph. Both are constant and unstable, and the same applies to the one-pointed disc. Thus \(m_0(U)=0\).
+
+To compare orientations, recall that in the full inverse image of the immersion there are two copies of the \emph{source}, both equipped with \(\sigma\). The deck map from one copy to the other acts by the identity on the source parameter. In particular this exchange squares to the identity on the labelled spin data. The isomorphism over \(\tau\) in \Cref{spin} is needed only when comparing the graphs by a Hamiltonian isotopy in base coordinates.
+
+The differential of \(\rho\) identifies the linearized disc operators and the paths of Lagrangian subspaces at their ends. The spin frames used on the boundary arcs pull back from the very same paths of source points. Hence the determinant lines at the corners and the gluing isomorphism of orientation lines in \cite[Lemma--Definition~3.10 and Proposition~3.29]{F} pull back together. The areas and the parallel transports agree as well. No choice of spin structure on \(Q\) enters this identification.
+
+One can pull the moduli data upstairs from downstairs. Before fixing the first label the space of lifted maps is the cover obtained by choosing a lift of the output point. On a chart this is the same choice for every nearby map, with the equation and the obstruction space transported by the local isomorphism. An automorphism fixing the output preserves the lift by uniqueness. At a node the lift on the component nearer the output specifies the lift at the attaching point on the next component. Thus the pullback of a boundary fibre product is the fibre product with matching lifts, as in \cite[eq.~(3.19) and Theorem~3.24]{F}. The same holds for forgetful maps. Pulling back the perturbations of \cite[Proposition~3.30]{F} therefore gives compatible perturbations, with the same submersion property at the output. For a fixed initial label the output evaluation fibres are identified one to one. Integration in \cite[eq.~(3.32)]{F} gives equality of operations, with no covering factor. The zero-energy differential is the de Rham differential under the same identifications.
+
+This argument applies to the parametrized data at each energy cutoff as well. In the extension to higher energies the equations of \cite[eq.~(3.39) and Lemma~3.42]{F} involve compositions along trees and integration in the parameter. The unique propagation of labels at nodes preserves the identifications under these operations. Thus pullback identifies the downstairs complex with the invariant matrices in \(\bigoplus_{i,j} C_{ij}\). With rows indexing sources, the identification is
+\[
+        (v,w)\ \longmapsto\
+        \begin{pmatrix} v&w\\ g w&g v\end{pmatrix},
+        \qquad v\in C_{00},\quad w\in C_{01}.
+\]
+The deck exchange preserves these lifted data and all operations. The unit pulls back to the two diagonal units. The differential fixes both end labels, and in \eqref{product} the first input ends on \(L_i\), forcing the next input to be \(g^i w\). Starting on \(\wh P\) gives \eqref{module} and its action.
+\end{proof}
+
+\begin{proposition}\label[proposition]{projection}
+For \(U=U_\eps\) of \Cref{graphs}, \(\HF^0(U,U)\cong\Lambda\times\Lambda\). Both nontrivial idempotents have one-dimensional image on \(\HF^*(P_q,U)\) for every \(q\) off the projections of the double points.
+\end{proposition}
+
+\begin{proof}
+Each \(L_i\) has no nonconstant self discs, so its self complex is the de Rham complex. Since \(\wh Q\) is connected,
+\[
+                     \HF^0(L_i,L_i)=\Lambda\,1_{L_i}.
+\]
+By \Cref{graphs} and Hamiltonian invariance \cite[Theorem~15.5]{F}, \(L_0\) and \(L_1\) are isomorphic over \(\Lambda\). We spell out two points about this application. The transport in \cite[Theorem~15.16 and eq.~(15.5)]{F} consists of pushforward by the Hamiltonian diffeomorphism and a comparison of self data along a path of almost complex structures. The zero-input component, of strictly positive filtration, counts trees of self discs. No such tree has positive energy for any parameter, by the vanishing of relative \(\pi_2\). Thus zero transports to zero, also under the data comparisons of \cite[Theorem~14.4]{F}.
+
+Also, it suffices to use the Hamiltonian equivalence with degrees read modulo two. At any intersection of the graphs the phases differ by less than \(\pi\). For either order of the graphs the degree is
+\[
+              \frac{\theta_{\rm source}-\theta_{\rm target}
+                         +\beta_1+\cdots+\beta_n}{\pi},
+             \qquad 0<\beta_j<\pi ,
+\]
+where the \(\beta_j\) are the positive characteristic angles. This integer is nonnegative. Both mixed cohomology groups are therefore supported in nonnegative degrees. Taking degree zero in the two inverse identities on cohomology gives mutually inverse degree-zero maps.
+
+Choose an isomorphism \(v:L_0\to L_1\) of degree zero. It spans \(\HF^0(L_0,L_1)\). The exchange of the labelled copies carries \(v\) to an isomorphism \(g v:L_1\to L_0\). Let \(u\) denote the class corresponding to \(v\) in \eqref{decomp}. By \eqref{product},
+\begin{equation}\label{square}
+        \HF^0(U,U)=\Lambda\,1_U\oplus\Lambda u,\qquad
+        u^2=c\,1_U,\qquad (g v)\circ v=c\,1_{L_0},\quad c\ne0 .
+\end{equation}
+Writing \(c=c_0 T^\lambda(1+d)\) with \(c_0\in\C^\times\) and \(d\) of positive valuation, we obtain a square root in \(\Lambda\) by the binomial series for \((1+d)^{1/2}\). Thus the algebra in \eqref{square} is a product of two copies of \(\Lambda\), with complementary idempotents
+\begin{equation}\label{idem}
+                    e_\pm=\frac{1}{2}\bigl(1_U\pm c^{-1/2}u\bigr).
+\end{equation}
+
+Each lifted graph meets \(\wh P\) transversely in one point. The corresponding complex is a single line and its differential vanishes. The two degrees agree by deforming the graphs to the horizontal section while keeping each transverse to the fibre. By \Cref{lift}, \(u\) interchanges the two lines, and by \eqref{square} it acts invertibly. Both projections in \eqref{idem} therefore have rank one. This description treats the two idempotents symmetrically, so identifying the endomorphism algebra in different choices of Floer data does not require distinguishing the two roots.
+\end{proof}
+
+\begin{remark}\label[remark]{clean}
+There is also a direct computation for the special Lagrangian immersion \(U_0:\wh Q\to Q\hookrightarrow M\). Its source fibre product is the union of the diagonal and the graph of \(\tau\), each isomorphic to \(\wh Q\) and of grading shift zero. On the graph of \(\tau\), lifting the first sheet identifies the orientation line with that for two copies of the same embedded section in \(\wh M\) with spin structures \(\sigma\) and \(\tau_*\sigma\). It is trivial by \Cref{spin} and \cite[Example~3.12]{F}. Every self polygon has boundary in \(Q\) and area zero since \(\pi_2(M,Q)=0\). Hence \(m_0=0\) and \(m_1=d\). A constant triangle with two switching inputs has exactly one possible intermediate sheet over each diagonal output. It is regular, since the linearized problem is the disc with a constant totally real boundary plane, with constant kernel and zero cokernel. Evaluation at the output identifies the moduli space with the diagonal. On a flat generator of the switching line the square is therefore a nonzero signed unit. This gives \eqref{square} directly. The two fibre generators are still indexed by the two source points. The lift of a triangle starting on the fibre again shows that the switching class interchanges them, giving the same rank-one conclusion.
+\end{remark}
+
+\section{The obstruction to splitting}\label{finish}
+
+\begin{proof}[Proof of \Cref{main}]
+First take an admissible \(\alpha\in(-1,0)\) and use \(U=U_\eps\) from \Cref{graphs,lift}. For a transverse pair consisting of \(P_q\) and a geometric brane \(K\) with immersion \(j:N\to M\), write \(h=\pi\circ j\). At each \(x\in h^{-1}(q)\) the generator space is the tensor product of an orientation line and the local system fibre of rank \(m(x)\). Thus
+\begin{equation}\label{parity}
+       \dim_\Lambda\HF^*(P_q,K)
+       \equiv\dim_\Lambda\CF^*(P_q,K)
+       =\sum_{x\in h^{-1}(q)}m(x)\pmod2 .
+\end{equation}
+Here and below dimension means total dimension. The congruence follows by subtracting twice the rank of the differential. The chain space is the one for the transverse source fibre product \cite[Definition~3.46]{F}, with local coefficients as in \cite[\S\S2.5--2.6]{J}. Inserting the bounding cochains changes the differential on this space. Thus \eqref{parity} applies also when the bounding cochain couples different components or has valuation-zero terms at branch changes as in \cite[eq.~(2.17)]{J}.
+
+Suppose that one of the idempotents \(e\) of \eqref{idem} splits through an object \(K\in\D\). Write \(K\) as a finite twisted complex of shifted geometric objects \(K_j\). Apply \Cref{even} to the projections of all their sources, taking \(D\) to be the finite set of projections of the double points of \(U\). Choose \(q\) as in that lemma. Regularity is exactly transversality to \(P_q\). By \eqref{parity} every \(\HF^*(P_q,K_j)\) has even dimension. This parity is unchanged by shifts and is additive modulo two in exact triangles, by the long exact sequence from \(P_q\). The finite filtration of the twisted complex therefore gives
+\[
+                          \dim_\Lambda\Hom^*_{\D}(P_q,K)\equiv0\pmod 2.
+\]
+For a splitting \(i:K\to U\), \(r:U\to K\) with \(ri=1_K\) and \(ir=e\), composition with \(i\) identifies this space with
+\[
+                  \im\bigl(e_*:\HF^*(P_q,U)\to\HF^*(P_q,U)\bigr).
+\]
+This space has dimension one by \Cref{projection}, a contradiction. The only Floer products in \(M\) computed here are those for the pair \(U,P_q\). For every other geometric brane we use only the graded space of its transverse complex from \(P_q\).
+
+By homotopy to the horizontal double cover, \(U_\eps\) has period \(2\int_Q\Omega>0\), and \(U_\eps[1]\) has the opposite period. Hence no integer is admissible. For any admissible \(\alpha\), take the integer \(k\in(\alpha,\alpha+1)\) and apply \Cref{graphs} with \(\alpha-k\). Shifting by \(k\) increases the phase by \(k\pi\) and preserves the endomorphism algebra and the nonsplitting.
+
+Since idempotents in abelian categories split through their images, neither full subcategory can be abelian. The other assertions follow because a bounded \(t\)-structure implies idempotent completeness and a Bridgeland stability condition gives a bounded \(t\)-structure \cite[Remark~1.15(i) and Proposition~2.12]{Hu}.
+\end{proof}
+
+\begin{remark}\label[remark]{singular}
+The proof extends to a singular brane if its regular locus is spin and projects properly over the complement of a closed set of zero \((n-2)\)-dimensional Hausdorff measure, with the usual mixed complex at transverse fibres in that complement. One simply adds those exceptional sets to \(D\) in \Cref{even}. The isolated conical singularities and their products with smooth factors in \cite[Principle~3.18]{J} satisfy the dimension requirement, since the singular strata have dimension at most \(n-3\).
+\end{remark}
+
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6 under the direction of the author. The author takes full responsibility for the content.
+
+\begingroup
+\small
+\begin{thebibliography}{Fuk25}
+\setlength{\itemsep}{2pt}
+\bibitem[Ab21]{Ab}
+M.~Abouzaid, \emph{Homological mirror symmetry without correction}, J. Amer. Math. Soc. \textbf{34} (2021), 1059--1173. \href{https://arxiv.org/abs/1703.07898v2}{arXiv:1703.07898v2}.
+
+\bibitem[AJ10]{AJ}
+M.~Akaho and D.~Joyce, \emph{Immersed Lagrangian Floer theory}, J. Differential Geom. \textbf{86} (2010), 381--500. \href{https://arxiv.org/abs/0803.0717v1}{arXiv:0803.0717v1}.
+
+\bibitem[AB18]{AB}
+G.~Alston and E.~Bao, \emph{Exact, graded, immersed Lagrangians and Floer theory}, J. Symplectic Geom. \textbf{16} (2018), 357--438. \href{https://arxiv.org/abs/1407.3871v3}{arXiv:1407.3871v3}.
+
+\bibitem[Fuk25]{F}
+K.~Fukaya, \emph{Unobstructed immersed Lagrangian correspondence and filtered \(A_\infty\) functor}, SIGMA \textbf{21} (2025), 031, 284~pp. \href{https://doi.org/10.3842/SIGMA.2025.031}{doi:10.3842/SIGMA.2025.031}.
+
+\bibitem[GL22]{GL}
+A.~G\k{a}sior and R.~Lutowski, \emph{Spin-structures on real Bott manifolds with K\"ahler structure}, \href{https://arxiv.org/abs/2207.04879v2}{arXiv:2207.04879v2} (2022).
+
+\bibitem[Ha15]{Ha}
+L.~Haug, \emph{The Lagrangian cobordism group of \(T^2\)}, Selecta Math. (N.S.) \textbf{21} (2015), 1021--1069. \href{https://arxiv.org/abs/1310.8056v3}{arXiv:1310.8056v3}.
+
+\bibitem[Hu14]{Hu}
+D.~Huybrechts, \emph{Introduction to stability conditions}, in \emph{Moduli Spaces}, Cambridge University Press, Cambridge, 2014, 179--229. \href{https://arxiv.org/abs/1111.1745v2}{arXiv:1111.1745v2}.
+
+\bibitem[Joy15]{J}
+D.~Joyce, \emph{Conjectures on Bridgeland stability for Fukaya categories of Calabi--Yau manifolds, special Lagrangians, and Lagrangian mean curvature flow}, EMS Surv. Math. Sci. \textbf{2} (2015), 1--62. \href{https://doi.org/10.4171/EMSS/8}{doi:10.4171/EMSS/8}.
+
+\bibitem[MS74]{MS}
+J.~W.~Milnor and J.~D.~Stasheff, \emph{Characteristic Classes}, Annals of Mathematics Studies \textbf{76}, Princeton University Press, Princeton, NJ, 1974.
+\end{thebibliography}
+\endgroup
+\end{document}

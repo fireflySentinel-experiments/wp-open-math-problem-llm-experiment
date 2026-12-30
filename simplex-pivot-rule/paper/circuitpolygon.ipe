@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe">
+<info/>
+<preamble>\usepackage{lmodern,amsmath,amssymb}</preamble>
+<ipestyle name="polygon">
+<layout paper="470 166" origin="0 0" frame="470 166" crop="yes"/>
+<pen name="outline" value="0.65"/>
+<pen name="marked" value="1.25"/>
+<arrowsize name="small" value="5"/>
+<dashstyle name="dashed" value="[4 3] 0"/>
+</ipestyle>
+<page>
+<layer name="polygon"/><view layers="polygon" active="polygon"/>
+<path layer="polygon" fill="0.955" stroke="black" pen="outline">22 79 m 67 131 l 145 131 l 191 79 l 145 21 l 61 21 l h</path>
+<path stroke="black" pen="marked">67 131 m 145 131 l</path>
+<path stroke="black" dash="dashed">106 68 m 106 131 l</path>
+<path stroke="black" pen="outline" fill="white">3.0 0 0 3.0 22 79 e 3.0 0 0 3.0 145 131 e 3.0 0 0 3.0 61 21 e 3.0 0 0 3.0 191 79 e</path>
+<path fill="black">3.0 0 0 3.0 67 131 e 3.0 0 0 3.0 145 21 e</path>
+<path fill="black">1.7 0 0 1.7 106 68 e</path>
+<path fill="black">103.5 105 m 108.5 105 l 108.5 110 l 103.5 110 l h</path>
+<path stroke="black" pen="outline">106 127 m 106 135 l</path>
+<text type="label" pos="64 142" stroke="black" valign="baseline" halign="center" size="normal">$u_s$</text>
+<text type="label" pos="148 142" stroke="black" valign="baseline" halign="center" size="normal">$u'$</text>
+<text type="label" pos="106 142" stroke="black" valign="baseline" halign="center" size="normal">$m_e$</text>
+<text type="label" pos="115 104" stroke="black" valign="baseline" size="normal">$a_e$</text>
+<text type="label" pos="99 57" stroke="black" valign="baseline" halign="right" size="normal">$0$</text>
+<text type="label" pos="155 59" stroke="black" valign="baseline" halign="center" size="normal">$U$</text>
+<path fill="0.92">341 26 m 216 134 l 341 153 l h</path>
+<path stroke="black" pen="outline">216 134 m 341 26 l 462 133 l</path>
+<path stroke="black" pen="marked" arrow="normal/small">341 26 m 341 153 l</path>
+<path stroke="black" pen="outline" arrow="normal/small">341 26 m 315 121 l</path>
+<path fill="black">1.7 0 0 1.7 341 26 e</path>
+<text type="label" pos="341 10" stroke="black" valign="baseline" halign="center" size="normal">$0$</text>
+<text type="label" pos="313 127" stroke="black" valign="baseline" halign="center" size="normal">$As$</text>
+<text type="label" pos="350 144" stroke="black" valign="baseline" size="normal">$X_e$</text>
+<text type="label" pos="278 101" stroke="black" valign="baseline" halign="center" size="normal">$N_U(u_s)$</text>
+<text type="label" pos="376 102" stroke="black" valign="baseline" halign="center" size="normal">$N_U(u')$</text>
+</page>
+</ipe>

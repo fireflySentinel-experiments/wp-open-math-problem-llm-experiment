@@ -1,0 +1,460 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite,graphicx,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\hypersetup{pdftitle={A counterexample to the circuit diameter conjecture},pdfauthor={Qiyuan Gu}}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\DeclareMathOperator{\supp}{supp}
+\setlist[enumerate]{topsep=4pt,itemsep=3pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{A counterexample to the circuit diameter conjecture}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Borgwardt, Finhold and Hemmecke conjectured that any two vertices of a $d$-dimensional polyhedron with $f$ facets can be joined by at most $f-d$ maximal feasible steps along circuit directions. We construct a simple rational polytope of dimension $165$ with $330$ facets and two vertices for which every such walk in one direction takes at least $166$ steps. The polytope is anti-blocking and the initial vertex is the origin. A perturbation of the right-hand sides forces a putative $165$-step walk to enter the facets of the destination one at a time and never leave them. We use a planar projection of the vertices of a five-dimensional cube to make these requirements incompatible with the zero sets of circuit directions.
+\end{abstract}
+
+\section{Introduction}
+
+For a full-dimensional polyhedron $P=\{x\in\R^d:Dx\le b\}$ with a vertex and one inequality for each facet, a \emph{circuit direction} is a nonzero vector $g$ for which $\supp(Dg)$ is inclusion-minimal among the supports of $Dh$ for $h\ne0$. Equivalently, the rows of $D$ vanishing on $g$ have rank $d-1$. Indeed, if their common kernel has dimension at least two, one more row can be made to vanish on a nonzero vector in the kernel, since $D$ has full column rank. When the kernel is a line all its nonzero vectors give the same support.
+
+A circuit step from $x\in P$ goes to $x+\alpha g$ for the largest feasible $\alpha$, which must be positive and finite. The \emph{circuit distance} from a vertex $u$ to a vertex $v$ is the minimum number of such steps from $u$ to $v$. Intermediate points can be anywhere in $P$. Maximality makes this distance directed. The \emph{circuit diameter} is its maximum over ordered pairs of vertices.
+
+Every edge step is a circuit step. Allowing all circuits gives access to the edge directions of all polyhedra obtained by varying the right-hand side. In their study of augmentation in linear programming, Borgwardt, Finhold and Hemmecke~\cite{bfh} asked whether this freedom suffices to recover the bound proposed by Hirsch in 1957 for the graph diameter.
+
+\begin{conjecture}[Circuit diameter conjecture {\cite[Conjecture~1]{bfh}}]\label[conjecture]{conj:cd}
+The circuit diameter of a $d$-dimensional polyhedron with $f$ facets is at most $f-d$.
+\end{conjecture}
+
+The distinction between the two diameters is substantial. Santos~\cite{santos} disproved the graph diameter bound for bounded polytopes, following the unbounded example of Klee and Walkup. We refer to~\cite{survey} for the history of the Hirsch conjecture. OpenAI~\cite{openai} constructed simple polytopes of superpolynomial graph diameter in $f$. For circuits, Natura~\cite[Corollary~3.2]{natura} proved an upper bound of order $m^2\log m$ in standard form with $m$ independent equations. In the slack representation of $P$ one has $m=f-d$, since $x\mapsto b-Dx$ identifies $P$ with the nonnegative part of a $d$-dimensional affine subspace of $\R^f$ and sends directions to their slack changes.
+
+A \emph{spindle} is a polytope with two distinguished vertices, its apices, such that each facet contains exactly one of them. Spindles were central to the counterexample of Santos. Black, Borgwardt and Brugger~\cite[Section~3]{bbb} exhibited short circuit walks between the apices of the five-dimensional spindles underlying several graph diameter counterexamples.
+
+They asked whether a $d$-dimensional spindle can have circuit distance greater than $d$ between its apices~\cite[Open Question~1]{bbb}. We answer this affirmatively for simple spindles and disprove \cref{conj:cd}.
+
+\begin{theorem}\label{thm:main}
+For $d=165$ there are an invertible matrix $B\in\Q^{d\times d}$ with strictly positive entries and a vector $\beta\in\Q^d$ with $v=B^{-1}\beta>0$ such that
+\[
+                  P=\{y\in\R^d:y\ge0,\ By\le\beta\}
+\]
+is a simple polytope with $2d$ facets. The circuit distance from $0$ to $v$ is at least $d+1$, and that from $v$ to $0$ is $d$.
+\end{theorem}
+
+The apices $0$ and $v$ share no facet. This also disproves the circuit $d$-step and Dantzig figure conjectures of Borgwardt, Stephen and Yusun~\cite[Section~3.3]{bsy}, and their non-revisiting conjecture~\cite[Section~3.1]{bsy}, since only $d$ facets are available to enter for the first time. In standard form the example is $By+s=\beta$, $y,s\ge0$. The map $g\mapsto(g,-Bg)$ identifies circuit directions with the support-minimal nonzero kernel vectors of $[B\ I_d]$ and preserves maximal step lengths.
+
+Positivity of $B$ makes $P$ anti-blocking, meaning that $0\le y'\le y\in P$ implies $y'\in P$. The reverse upper bound is consequently a special case of~\cite[Theorem~4]{bbb}. To obtain a violation in both directions, take $P\times P$ with apices $(0,v)$ and $(v,0)$. A circuit direction of a product is a circuit direction of one factor extended by zero in the other, by support minimality. Maximality is then tested in that factor, so the two distances add. This gives a simple rational spindle of dimension $330$ with $660$ facets and circuit distance at least $331$ in each direction between its apices.
+
+The proof starts with a rectangular matrix having many more rows than columns. Splitting one column and varying the right-hand side converts the problem to ruling out a sequence of points at which specified rows become tight and remain tight. This reduction allows a step to disappear in the limit. It also retains the equations that force a nonzero step to be a circuit.
+
+The rectangular matrix has five pairs of variables. In the limit the first five steps select one variable in each pair and hence a vertex $s$ of a cube. A polygon assigns a narrow normal cone to the projection of each possible $s$. The sixth step reaches the boundary of this cone and the seventh reaches the kernel of the projection. At that point an equality involving the functional $w\mapsto s\cdot w$ on the cube must hold. Acquiring one further equality would require $s\cdot w<1/4$.
+
+The obstruction comes from the rows that are constant on each step, including those that are slack at both ends. These rows control how many cube coordinates can change and how far the projected point can move along a ray. Together the two restrictions keep the last three coordinates close to their initial values through step seven. We choose the projection so that a circuit step within its kernel cannot then produce the required decrease in $s\cdot w$. All parameters, including the sizes of the perturbations, are specified over the rationals in \cref{sec:choice}.
+
+\section{Splitting a column}\label{sec:split}
+
+Let $d\ge n\ge2$, let $M$ be a strictly positive $d\times n$ matrix and suppose that every $n$ rows of $\binom{I_n}{M}$ are independent. We will use
+\[
+                  Q(M)=\{x\in\R^n:x\ge0,\ Mx\le M\one\}.
+\]
+For $1\le l\le n$ consider the following condition $\cF_l(M)$. There exist points $x^0=0,x^1,\ldots,x^l$ in $Q(M)$ and distinct row indices $i_1,\ldots,i_l$ of $M$ satisfying both requirements below.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For $1\le a\le j\le l$ one has $M_{i_a}x^j=M_{i_a}\one$.
+\item For each $1\le j\le l$, some $n-1$ distinct rows of $\binom{I_n}{M}$ vanish on $x^j-x^{j-1}$. These rows include $M_{i_a}$ for all $a<j$.
+\end{enumerate}
+Here $M_i$ denotes a row. We allow consecutive points to coincide. Even a row that is already tight may be chosen as the next index.
+
+Write $M^{p}$ for column $p$ of $M$, and put $h=d-n+1$. In $\R^d$ let $f_a=e_{n+a}$ for $1\le a<h$, where the $e_i$ are the standard basis vectors, and set $f_h=-\sum_{a<h} f_a$. The following matrix splits the last column into $h$ columns whose sum is the original one.
+\begin{align}
+ B_\varepsilon
+   &=\big[\,M^1\ \cdots\ M^{n-1}\ \ 
+            M^n/h+\varepsilon f_1\ \cdots\ M^n/h+\varepsilon f_h\,\big],
+                  \label{eq:split}\\
+ \beta_z&=M\one+(z,z^2,\ldots,z^d)^{\mathsf T}.\label{eq:rhs}
+\end{align}
+
+\begin{proposition}\label[proposition]{prop:split}
+If $\cF_l(M)$ fails for some $l\le n$, then for every sufficiently small $\varepsilon>0$ and, given $\varepsilon$, every sufficiently small $z>0$, the polytope
+\[
+               P_{\varepsilon,z}=\{y\ge0:B_\varepsilon y\le\beta_z\}
+\]
+is simple with $2d$ facets, $B_\varepsilon$ is strictly positive and invertible, and $v=B_\varepsilon^{-1}\beta_z>0$. The circuit distance from $0$ to $v$ exceeds $d$ and the reverse distance equals $d$.
+\end{proposition}
+
+\begin{proof}
+The first $n$ rows of $M$ are independent. Thus its columns together with $f_1,\ldots,f_{h-1}$ form a basis. Summing the last $h$ columns of $B_\varepsilon$ recovers $M^n$, so $B_\varepsilon$ is invertible for $\varepsilon>0$. For small $\varepsilon$ its entries are positive. We fix such an $\varepsilon$ and write $B=B_\varepsilon$. Since $B\one=M\one$, the point $v$ tends to $\one$ as $z$ tends to zero.
+
+For small positive $z$ the polytope is bounded, and $0$ and $v$ each satisfy exactly $d$ independent equalities, with the remaining inequalities strict. The two sets of equalities are disjoint. A neighborhood of either vertex in the polytope is linearly equivalent after translation to a neighborhood of the origin in an orthant. This gives full dimension and all $2d$ facets. A dependence among simultaneously tight rows would give a linear relation on the entries of $\beta_z$, with at least one nonzero coefficient because the coordinate rows are independent. For each dependent subset we fix one such dependence. No nonzero linear functional vanishes identically on $\beta_z$ as a function of $z$. There are finitely many subsets, so for all sufficiently small positive $z$ the polytope is simple.
+
+There are finitely many circuit directions up to scaling and they do not depend on $z$. Any fewer than $d$ of them span a proper subspace. For sufficiently small positive $z$, the vector $v=B^{-1}\beta_z$ belongs to none of these finitely many subspaces, again by the distinct powers of $z$. Thus at least $d$ steps are necessary in either direction. The reverse upper bound follows from the anti-blocking property as in the introduction.
+
+We next show that for all sufficiently small $z>0$ every circuit walk of $d$ steps from $0$ to $v$ makes a distinct row of $B$ tight at each step and retains it for the rest of the walk. For each step choose a blocking inequality, one that is strict at the start and tight at the end of the step. Such a choice is possible by maximality. There are finitely many lists of circuit directions up to scaling and blocking inequalities. For a fixed list the successive points are linear functions of a variable right-hand side $\beta$. In fact a step along $g$ blocked by $a y\le b$ takes $y$ to
+\begin{equation}\label{eq:project}
+                    y+\frac{b-a y}{a g}\,g ,
+\end{equation}
+where $b$ is either zero or an entry of $\beta$.
+
+If the list occurs for arbitrarily small positive $z$, the equality $B y^{\rm last}=\beta$ holds identically in $\beta$, by the distinct positive powers of $z$ in \eqref{eq:rhs}. Each entry of $\beta$ must therefore occur as a blocking right-hand side. There are at most $d$ steps, so each occurs exactly once. Suppose a row changes after its blocking step and consider the last step at which it changes. By \eqref{eq:project}, its final value has a nonzero coefficient on the right-hand side newly used at that step. This contradicts the identity for that row. The assertion follows by finiteness of the lists.
+
+Suppose now that for arbitrarily small $\varepsilon$ there are walks of length at most $d$ for arbitrarily small $z$. We take a sequence $\varepsilon\to0$, choosing $z\to0$ small enough that the preceding assertion holds. All walk points are uniformly bounded since $B_\varepsilon$ tends to a strictly positive matrix. After passing to a subsequence the points converge, the order of the blocking rows is fixed, and for each step a fixed set of $d-1$ independent rows of $\binom{I_d}{B_\varepsilon}$ vanishes on its displacement.
+
+Consider the projection
+\[
+       \pi y=\left(y_1,\ldots,y_{n-1},\frac1h\sum_{p=n}^{d}y_p\right).
+\]
+As $B_0 y=M\pi y$, the projected limits are feasible in $Q(M)$ and retain the successive equalities in (i). If at most $h-1$ of the $d-1$ chosen rows are coordinate rows among the last $h$ coordinates, at least $n-1$ rows pass directly to distinct rows of $\binom{I_n}{M}$ vanishing on the projected displacement. If all $h$ occur, at least $n-2$ rows pass directly and the last projected coordinate is also constant. For a nonzero projected displacement at most $n-1$ rows can vanish by the independence hypothesis. Thus the vanishing rows include all the required earlier rows. For a zero displacement we may choose any $n-1$ rows including the required ones. The first $l$ projected steps give $\cF_l(M)$, a contradiction.
+\end{proof}
+
+\section{A projection of the five-dimensional cube}\label{sec:polygon}
+
+Put $k=5$, $n=2k$ and $\delta=1/100$. We use the linear map $A:\R^k\to\R^2$ whose columns are
+\[
+                 A^i=\delta^{i-1}(1,i-1)^{\mathsf T}
+                           \qquad(1\le i\le k).
+\]
+The first two coordinates largely determine the image under $A$. Even the smaller terms matter, since the projection must distinguish all $32$ vertex rays. We will also need control of sparse vectors in the kernel.
+
+\begin{lemma}\label[lemma]{lem:kernel}
+For each $s\in\{-1,1\}^k$, write $As=\xi_s(1,\theta_s)^{\mathsf T}$. Then $\xi_s$ has sign $s_1$, $0<|\theta_s|<1/50$, and the rays of the $As$ are distinct. None is parallel to a column of $A$. Any $g\in\ker A$ satisfies
+\begin{equation}\label{eq:kernel}
+ |g_1|+|g_2|\le \frac1{20}\|g\|_\infty,\qquad
+ \|g\|_1\le \frac{21}{20}\|g\|_\infty\quad\text{if }|\supp(g)|\le3.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $|\xi_s-s_1|\le\delta/(1-\delta)$, and the second component of $As$ has leading term $\delta s_2$ with a remainder bounded by $\delta/(1-\delta)^2-\delta$. This gives the sign and slope bounds and excludes the column slopes $0,1,\ldots,4$. If $s,s'$ give the same ray, their first coordinates agree and for the common slope $\theta$,
+\[
+          \sum_i (i-1-\theta)(s_i-s'_i)\delta^{i-1}=0 .
+\]
+At the first differing index the absolute coefficient would be at least $2(1-1/50)$, whereas the subsequent terms, after division by the same power of $\delta$, have sum of absolute values at most $2(4+1/50)\delta/(1-\delta)$.
+
+Any two columns of $A$ are independent since their slopes are distinct. For $g\in\ker A$ take $a=1,b=2$ or, for nonzero $g$, the first two indices of its support. Solving for $g_a,g_b$ gives
+\[
+ g_a=\sum_{i>b}\frac{i-b}{b-a}\delta^{i-a}g_i,\qquad
+ g_b=-\sum_{i>b}\frac{i-a}{b-a}\delta^{i-b}g_i .
+\]
+The sum of the absolute coefficients is at most
+$\sum_{j\ge1}(j\delta^{j+1}+(j+1)\delta^j)=2\delta/(1-\delta)^2<1/20$.
+The first choice proves the first bound, and with support at most three the second choice leaves at most one further entry.
+\end{proof}
+
+\subsection{A polygon and marked edges}
+
+We construct a polygon $U$ with a vertex $u_s$ exposed by $As$ for each sign vector $s$. The two edges incident to $u_s$ will be marked with $s$. Their normal rays bound a small cone around $As$.
+
+Let $\nu>0$ be small, set $\eta=\nu^6$ and $c=\nu^5$, and write $p(t)=(1-t^2,2t)^{\mathsf T}$. The polygon is the convex hull of the points
+\begin{equation}\label{eq:polygon}
+       u_{s,j}=(0,\eta)^{\mathsf T}+s_1 p(\theta_s+j\nu)
+       \quad\big(s\in\{-1,1\}^k,\ j\in\{-1,0,1\}\big),
+       \qquad u_s=u_{s,0}.
+\end{equation}
+The common translation will keep the line through $0$ and $u_s$ from passing through another vertex. At $\nu=0$ the distinct points form a centrally symmetric set spanning the plane, so $0$ is interior to $U$ for small $\nu$.
+
+For $t$ in the range of the right-hand branch the identity
+\[
+                  (1,t)\cdot p(t')=1+t^2-(t-t')^2
+\]
+shows that the functional with normal $(1,t)$ exposes the point on that branch with parameter $t$, whenever present. The opposite branch gives strictly smaller values since all parameters have absolute value less than $1/10$. The same argument with signs reversed works on the left. For small positive $\nu$ the triples on each branch are disjoint and ordered by their central parameters, by \cref{lem:kernel}. All the points in \eqref{eq:polygon} are vertices, and $As$ uniquely exposes $u_s$. For $\tau=\pm1$ the segment $e=[u_s,u_{s,\tau}]$ is an edge, exposed by the normal
+\begin{equation}\label{eq:ray}
+                       \xi_s(1,\theta_s+\tau\nu/2)^{\mathsf T}.
+\end{equation}
+Indeed, the two endpoint parameters are the unique nearest ones to $\theta_s+\tau\nu/2$ on their branch.
+
+Let $\cV$ be the vertex set of $U$ and $\cE$ the set of the $2\cdot2^k$ marked edges just described. For $e=[u_s,u_{s,\tau}]\in\cE$, write $s(e)=s$, $m_e$ for its midpoint, and $X_e$ for the outer normal scaled to take value $1$ on both endpoints. The endpoints are linearly independent since the supporting line misses $0$. The normal cones of the endpoints meet in the ray of $X_e$, as in \cref{fig:polygon}.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.88\linewidth]{circuitpolygon.pdf}
+\caption{A marked edge $e$ with endpoints $u_s$ and $u'=u_{s,\tau}$, and the corresponding normal cones. The diagram shows two triples schematically, with their central vertices in black. The boundary ray through $X_e$ is given by \eqref{eq:ray}.}
+\label{fig:polygon}
+\end{figure}
+
+There will be one row for each index in $\Gamma=\cV\sqcup\cE$. Its coefficients will involve $a_\gamma\in\R^2$ and $b_\gamma\in\R^k$ given by
+\begin{equation}\label{eq:ab}
+ (a_u,b_u)=(u,0)\quad(u\in\cV),\qquad
+ (a_e,b_e)=((1-\eta)m_e,s(e))\quad(e\in\cE).
+\end{equation}
+When $Aw$ lies on the ray of $X_e$, the deficit of $a_e\cdot Aw$ from the maximum over $U$ is a fraction $\eta$ of that maximum. For all other indices except the endpoints, the corresponding fraction is much larger.
+
+\begin{lemma}\label[lemma]{lem:plane}
+For all sufficiently small $\nu>0$ the points $a_\gamma$ are distinct and no three are collinear. No line through $0$ and $u_s$ contains any other $a_\gamma$. For each $e\in\cE$ with endpoints $u,u'$,
+\[
+ \rho_{e,\gamma}=1-a_\gamma\cdot X_e
+    \quad\text{satisfies}\quad
+ \rho_{e,e}=\eta,\qquad
+ \rho_{e,\gamma}\ge c\quad(\gamma\notin\{u,u',e\}).
+\]
+\end{lemma}
+\begin{proof}
+Before the common translation and the contraction of midpoints, each point has coordinates polynomial in $\nu$ of degree at most two. Any nonzero homogeneous determinant of three such points is therefore bounded below in absolute value by a positive constant times $\nu^4$ for sufficiently small positive $\nu$. There are only finitely many triples. The translation preserves these determinants, and the contraction changes them by $O(\nu^6)$. The only collinear triples before contraction consist of two endpoints and their midpoint, since three collinear boundary points must belong to a common edge. The contraction moves each midpoint into the interior and the midpoints remain distinct.
+
+Before translation, the only other vertex or marked midpoint collinear with $0$ and the vertex indexed by $s$ is its opposite vertex, by central symmetry and strict interiority of $0$. All nonzero two-by-two determinants retain their signs under the translation by the same degree bound. The determinant of the two translated opposite vertices is nonzero, since the original vertex has nonzero first coordinate. Contracting a midpoint toward $0$ does not change its line through $0$.
+
+For a vertex or midpoint $p$ off $e$ in the translated polygon, $1-p\cdot X_e$ is the absolute homogeneous determinant of $u,u',p$ divided by $|\det(u,u')|$, which is bounded above. Hence the deficit is at least $\nu^5$ for small $\nu$. Moving $p$ toward the origin preserves this lower bound. Finally $m_e\cdot X_e=1$ gives $\rho_{e,e}=\eta$.
+\end{proof}
+
+\subsection{Reaching the boundary of a normal cone}
+
+Suppose a point of the cube moves from $s$ to $w$ and its image reaches a boundary ray of the normal cone of $u_s$. If two coordinates change, the circuit condition in our construction will keep the difference of two linear functionals constant. The spacing of the three parameters in \eqref{eq:polygon} restricts the resulting position on the ray.
+
+\begin{lemma}\label[lemma]{lem:ray}
+For all sufficiently small $\nu>0$ the following holds for every $s\in\{-1,1\}^k$. Let $w\in[-1,1]^k$ with $|\supp(w-s)|\le2$ and let $Aw$ be a positive multiple of \eqref{eq:ray} for some $\tau=\pm1$. If $|\supp(w-s)|=2$, suppose also that
+\begin{equation}\label{eq:equalgap}
+                   (u_s-a)\cdot Aw=(u_s-a)\cdot As
+\end{equation}
+for $a=0$ or some $a=a_\gamma\ne u_s$. Then
+\[
+          |w_i|>1/4\quad(i=1,2),\qquad
+          |w_i-s_i|<1/10\quad(i=3,4,5).
+\]
+\end{lemma}
+
+\begin{proof}
+If this fails for arbitrarily small $\nu$, take a sequence with fixed $s,\tau$, fixed support of $w-s$ and, when needed, fixed index for $a$. Write
+\[
+                  Aw=r\,\xi_s(1,\theta_s+\tau\nu/2)^{\mathsf T}.
+\]
+Since $r$ is bounded, we may assume $w\to w^*$ and $r\to r^*$, with $Aw^*=r^*As$. If at most one coordinate changes, $r^*=1$ by \cref{lem:kernel}, since $As$ is not parallel to a column.
+
+For two changing coordinates consider \eqref{eq:equalgap}. If $a=0$, or if $a$ is indexed by a vertex or marked edge associated to a sign vector other than $s$, then the right-hand side has strictly positive limit. Indeed, the other triples converge to points strictly below the maximum at $As$. This again gives $r^*=1$. If $a=u_{s,j}$ with $j=\pm1$, the right- and left-hand sides of \eqref{eq:equalgap} respectively are
+\[
+                  |\xi_s|\nu^2,\qquad r|\xi_s|(1-j\tau)\nu^2 .
+\]
+For $a$ corresponding to the marked edge $[u_s,u_{s,j}]$, the two values are half these expressions up to $O(\nu^6)$ by \eqref{eq:ab}. Division by $\nu^2$ shows in either case that $j=-\tau$ and $r^*=1/2$.
+
+If $r^*=1$, then $w^*=s$ since any two columns of $A$ are independent. If $r^*=1/2$, the vector $w^*-s/2$ lies in $\ker A$ and has infinity norm at most $3/2$. Its first two coordinates have absolute value at most $3/40$ by \eqref{eq:kernel}. Thus both of the first two coordinates of $w^*$ differ from those of $s$, and the last three equal those of $s$. In both cases the asserted strict inequalities hold in the limit, a contradiction.
+\end{proof}
+
+\section{Pairs of coordinates and zero sets}\label{sec:pairs}
+
+We fix $\nu>0$ sufficiently small for \cref{lem:plane,lem:ray} and $\eta k/c=k\nu<1/4$. We write the coordinates of $x\in\R^{2k}$ in pairs and use the linear forms
+\[
+ t_i(x)=\frac{x_{2i-1}+x_{2i}}2,\qquad
+ w_i(x)=\frac{x_{2i-1}-x_{2i}}2,\qquad
+ \bar t(x)=\frac1k\sum_{i=1}^k t_i(x).
+\]
+Thus $x\ge0$ is equivalent to $|w_i(x)|\le t_i(x)$ for all $i$. We write $w(x)=(w_i(x))_{i=1}^k$. At $x=\one$ we have $t_i=1$ and $w=0$.
+
+Our matrix $M=M(\lambda)$ has
+\[
+        d=k+|\Gamma|=k+(3+2)2^k=165
+\]
+rows. Before perturbation the first $k$ rows bound the $t_i$ individually. The other rows compare their average with the values of
+\[
+              \ell_\gamma(w)=a_\gamma\cdot Aw+\lambda b_\gamma\cdot w
+                 \qquad(\gamma\in\Gamma)
+\]
+at a smaller scale. With $\lambda>0$, set
+\begin{align}
+ E_j(x)&=\sum_{p=1}^n \frac{\lambda^{3p}}{j+p}\,x_p\qquad (1\le j\le d),\label{eq:error}\\
+ T_i(x)&=t_i(x)+E_i(x)\qquad(1\le i\le k),\label{eq:T}\\
+ R_\gamma(x)&=\bar t(x)+\lambda\ell_\gamma(w(x))+E_{j(\gamma)}(x)
+                           \qquad(\gamma\in\Gamma).\label{eq:R}
+\end{align}
+The rows of $M$ are the $T_i$ in increasing order followed by the $R_\gamma$, first for vertices $u_{s,j}$ in lexicographic order of $(s,j)$ and then for marked edges $[u_s,u_{s,\tau}]$ in lexicographic order of $(s,\tau)$. Here $j(\gamma)$ is the row number of $R_\gamma$. We also use $T_i$ and $R_\gamma$ to denote their corresponding inequalities in $Mx\le M\one$.
+
+For sufficiently small $\lambda$ all entries are positive. Each square minor is a polynomial whose highest-degree coefficient is the corresponding minor of the Cauchy matrix $(1/(j+p))_{j,p}$. Indeed, in column $p$ the terms before perturbation have degree at most two, strictly less than $3p$. The Cauchy minors are nonzero by the Cauchy determinant formula. Consequently, for all sufficiently small $\lambda>0$ every $n$ rows of $\binom{I_n}{M}$ are independent, as is seen by expanding along the coordinate rows.
+
+The different powers in \eqref{eq:error} also control which coordinates can vary in the limit. For instance, if both coordinates of a pair are constant, requiring the corresponding $T_i$ to be constant still puts a condition on the remaining coordinates. The following lemma keeps these conditions when several such pairs occur together. All asymptotic estimates in \cref{sec:pairs,sec:exclude} refer to $\lambda\to0^+$.
+
+\begin{lemma}\label[lemma]{lem:zeros}
+Let $S\subseteq\{1,\ldots,k\}$ and $Z\subseteq\{1,\ldots,n\}$ with $|S|+|Z|\le n$. Suppose $g=g(\lambda)$ is bounded and
+\[
+                 T_i(g)=0\quad(i\in S),\qquad g_p=0\quad(p\in Z).
+\]
+Then $t_i(g)=O(\lambda^3)$ for $i\in S$. There are $|Z|$ coordinate forms, independent together with these $t_i$, whose values on $g$ are $O(\lambda^3)$. The forms can be chosen using only $S$ and $Z$.
+\end{lemma}
+
+\begin{proof}
+The estimate on $t_i$ follows from \eqref{eq:error}. Delete the columns in $Z$ and partition $S$ into $J$, the indices with a surviving column in their pair, and $K=S\setminus J$. For $i\in J$ take the last surviving column $p(i)$ of its pair as pivot. Write $F$ for the set of surviving nonpivot columns. Then $|F|\ge |K|$.
+
+Put $C_{ip}=1/(i+p)$. The pivot matrix $P$ on rows $J$ is $\tfrac12 I$ plus a matrix whose column $i$ is $O(\lambda^{3p(i)})$. Its inverse is bounded and the same column of $P^{-1}-2I=-2P^{-1}(P-\tfrac12 I)$ is $O(\lambda^{3p(i)})$. Hence the multiplier of pivot row $i$ when eliminating the pivots from a row in $K$ is $O(\lambda^{3p(i)})$. On a nonpivot column $p$ the constant term of pivot row $i$ can be nonzero only when $p<p(i)$. The resulting equations on rows $K$ are therefore
+\[
+          \sum_{p\in F}\lambda^{3p}\big(C_{ip}+O(\lambda^3)\big)g_p=0
+                              \qquad(i\in K).
+\]
+If $K$ is nonempty, let $F_0$ be the first $|K|$ columns of $F$ and $p_0=\max F_0$. The matrix on $F_0$ after removing the column factors tends to the invertible matrix $C_{K,F_0}$. All terms outside $F_0$ are $O(\lambda^{3(p_0+1)})$. Thus $g_p=O(\lambda^3)$ for every $p\in F_0$. When $K$ is empty set $F_0=\varnothing$.
+
+Modulo the $t_i$ for $i\in S$, the coordinates in $Z$ have rank $|Z|-|K|$, losing one for each fully deleted pair in $S$. After setting these coordinates and the $t_i$ to zero, the coordinates in $F$ are free by the choice of pivots. Adding the coordinates in $F_0$ supplies the missing $|K|$ independent forms.
+\end{proof}
+
+For $x\in Q(M)$ put
+\begin{equation}\label{eq:phi}
+                     \phi(x)=\frac{1-\bar t(x)}{\lambda}.
+\end{equation}
+The bounds $0\le t_i(x)\le 1+O(\lambda^3)$ follow from positivity of the perturbations on the orthant and the inequalities $T_i$. In particular all feasible points are uniformly bounded. In the next lemma $\Delta$ denotes the change from the first point of a step to the second, so $\Delta\phi=-\bar t(g)/\lambda$ for displacement $g$.
+
+\begin{lemma}\label[lemma]{lem:change}
+Consider a sequence of pairs of feasible points converging at both ends as $\lambda\to0^+$. Suppose that a fixed choice of $n-1$ distinct rows of $\binom{I_n}{M}$ vanishes on their displacements. Let $q$ be the number of chosen $R$ rows.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item\label{it:early} If the limit of $\Delta\bar t$ is nonzero, then $q=0$ and the limiting displacement has a single nonzero coordinate.
+\item\label{it:late} If $q\ge1$ and the chosen rows include all $T_i$ with $i\ne j$ for some $j$, then at most $q+1$ coordinates of $\Delta w$ have nonzero limits. If $\Delta\phi$ is not $O(\lambda^2)$, at most $q$ do.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $S$ for the chosen $T$ indices and $Z$ for the chosen coordinate indices. A single chosen $R$ row implies $\Delta\bar t=O(\lambda)$ by \eqref{eq:R}. If the limiting average changes, \cref{lem:zeros} thus supplies $n-1$ independent forms, all coordinate forms or pair sums up to scaling, annihilating the limiting displacement. Their common kernel is a line supported in a single pair, since the equations separate by pairs. A line defined within the pair by its sum would preserve the average. This proves (a).
+
+For (b), all $\Delta t_i$ with $i\ne j$ are $O(\lambda^3)$, and $\Delta\bar t=O(\lambda)$ gives $\Delta t_j=O(\lambda)$. Hence every coordinate form from \cref{lem:zeros} forces the limiting change of $w$ in its pair to be zero. When $|S|=k$, there are $k-1-q$ such coordinate forms, in distinct pairs by independence, and $\Delta\phi=O(\lambda^2)$. When $|S|=k-1$, there are $k-q$ such forms, with a repetition of a pair possible only at $j$. If both coordinates of pair $j$ occur, then $\Delta t_j=O(\lambda^3)$ and again $\Delta\phi=O(\lambda^2)$. In the remaining case at least $k-q$ distinct pairs have limiting change zero, as required.
+\end{proof}
+
+\section{Successive tight inequalities}\label{sec:exclude}
+
+\begin{proposition}\label[proposition]{prop:exclude}
+For every sufficiently small $\lambda>0$ the matrix $M(\lambda)$ of \eqref{eq:T}--\eqref{eq:R} fails $\cF_{k+3}(M(\lambda))$.
+\end{proposition}
+\begin{proof}
+Suppose that such sequences of points exist for $\lambda$ tending to zero. We pass to a subsequence on which all the points converge, all row labels in (i) are fixed and the sets of $n-1$ rows chosen in (ii) are fixed. We call the row with index $i_j$ the label of step $j$. A chosen row of a step will always mean one of the $n-1$ rows in (ii). In particular, every earlier label is a chosen row. As in \cref{lem:change}, $q$ counts the chosen $R$ rows of the step under consideration.
+
+\medskip
+\noindent\emph{Selection of a cube vertex.}
+For the first $k-1$ steps we claim that each label is a new $T_i$ and that the limiting point after each step has one entry equal to $2$ in every labelled pair, with all its other entries zero. Starting at zero, suppose the description holds after $j-1$ steps, where $1\le j\le k$. A new label $T_i$ forces a previously zero pair to have limiting $t_i=1$. A label $R_\gamma$ forces $\bar t\to1$, hence every $t_i\to1$. The earlier $T$ equalities persist, so in both cases the limiting average strictly increases. By \cref{lem:change}(a) only one coordinate changes in the limit. This proves the claim for $j<k$, since in that case at least two pairs were still zero. At step $k$ the last pair also reaches limiting sum $2$, with only one of its two coordinates nonzero. Consequently
+\[
+                      w(x^k)\longrightarrow s\in\{-1,1\}^k.
+\]
+
+At any feasible point $x$ we have
+\begin{equation}\label{eq:gaps}
+ \phi(x)\ge -O(\lambda^2),\qquad
+ G_\gamma(x)=\phi(x)-\ell_\gamma(w(x))\ge -O(\lambda^2)
+                                           \quad(\gamma\in\Gamma).
+\end{equation}
+In fact $G_\gamma(x)$ differs from the slack of $R_\gamma$ divided by $\lambda$ by $O(\lambda^2)$. In particular $G_\gamma=O(\lambda^2)$ when $R_\gamma$ is tight, and $\Delta G_\gamma=O(\lambda^2)$ when it is a chosen row. If all $T_i$ were tight at $x^k$, then $\phi(x^k)=O(\lambda^2)$, contradicting $u_s\cdot As>0$ in \eqref{eq:gaps}. Thus the label of step $k$ is an $R$ row. Since $u_s$ uniquely maximizes $a_\gamma\cdot As$ among all $\gamma\in\Gamma$, this label must be $R_{u_s}$.
+
+\medskip
+\noindent\emph{The exposed edge.}
+Write $u=u_s$ and let $j_*$ be the index of the sole unlabelled $T$ row at step $k$. For $r=0,1,2,3$ put
+\[
+ w^{(r)}=w(x^{k+r}),\qquad \phi_r=\phi(x^{k+r}),\qquad
+ \omega_r=\lim w^{(r)},\qquad \Phi_r=\lim\phi_r .
+\]
+These limits exist since $R_u$ stays tight. In particular $\omega_0=s$, $\Phi_0>0$, and
+\begin{equation}\label{eq:expose}
+ \omega_r\in[-1,1]^k,\qquad
+ \Phi_r=u\cdot A\omega_r=\max_{p\in U}p\cdot A\omega_r.
+\end{equation}
+The origin is interior to $U$, so $\Phi_r=0$ is equivalent to $A\omega_r=0$. At any of these four points, tightness of $T_{j_*}$ implies $\phi_r=O(\lambda^2)$ because the other $T$ rows are tight.
+
+We first show $\Phi_1>0$. Otherwise $A\omega_1=0$, and the limiting values of all $G_\gamma$ other than $G_u$ change from strictly positive to zero in step $k+1$. Thus the only chosen $R$ row is $R_u$. Since $\Phi_1\ne\Phi_0$, \cref{lem:change}(b) allows at most one coordinate of $\omega_1$ to differ from $s$. This would make $As$ parallel to a column of $A$.
+
+It follows that the label of step $k+1$ is another vertex row $R_{u'}$. Indeed, $T_{j_*}$ would give $\Phi_1=0$ and all points $a_\gamma$ indexed by edges are interior to $U$. The vertices $u,u'$ form the exposed edge $e$ at $A\omega_1$. Both edges at $u$ are marked, so $s(e)=s$ and $A\omega_1=\Phi_1 X_e$. In particular $A(\omega_1-s)\ne0$, since only $u$ maximized at $As$. For every chosen $R_\gamma$ of this step, taking the limit of $\Delta G_\gamma$ gives
+\begin{equation}\label{eq:line}
+                      (a_\gamma-u)\cdot A(\omega_1-s)=0.
+\end{equation}
+Their planar points all lie on the line in \eqref{eq:line}. Thus $q\le2$ by \cref{lem:plane}. There are two cases.
+
+If $\Phi_1\ne\Phi_0$, at most $q$ coordinates of $\omega_1$ differ from $s$ by \cref{lem:change}(b). If two differ, a second chosen $R_\gamma$ supplies \eqref{eq:equalgap} by \eqref{eq:line}. If $\Phi_1=\Phi_0$, the line in \eqref{eq:line} also contains $0$, so $q=1$ by \cref{lem:plane}. At most $q+1=2$ coordinates differ and \eqref{eq:equalgap} holds with $a=0$. Thus \cref{lem:ray} applies in both cases. In particular
+\begin{equation}\label{eq:first}
+        |(\omega_1)_i|>1/4\quad(i=1,2),\qquad
+        |(\omega_1)_i-s_i|<1/10\quad(i=3,4,5).
+\end{equation}
+
+At step $k+2$ we must have $\Phi_2=0$. A positive value would exclude $T_{j_*}$ and would require a third point of the planar configuration on the exposed edge. Thus each $G_\gamma$ with $\gamma\notin\{u,u'\}$ changes from a strictly positive limiting value to zero. Exactly two $R$ rows are chosen. As $\Phi_2\ne\Phi_1$, at most two coordinates change in the limit by \cref{lem:change}(b). But $A\omega_2=0$, so \eqref{eq:kernel} gives $|(\omega_2)_1|+|(\omega_2)_2|\le1/20$. By \eqref{eq:first} both changes are needed in the first two coordinates. The last three stay fixed, giving
+\begin{equation}\label{eq:large}
+              s\cdot\omega_2\ \ge\ 3\cdot\frac9{10}-\frac1{20}=\frac{53}{20}.
+\end{equation}
+
+\medskip
+\noindent\emph{The inequality indexed by $e$.}
+The two equalities $R_u,R_{u'}$ at $r=2,3$ give
+\[
+                      Aw^{(r)}=\phi_r X_e+O(\lambda^2),
+\]
+since $u,u'$ are linearly independent. We write $\rho_\gamma=\rho_{e,\gamma}$ and also use a symbol $*$ for $T_{j_*}$, putting $\rho_*=1$, $b_*=0$, $G_*=\phi$. The equations \eqref{eq:gaps} now give, for $\gamma\in\Gamma\cup\{*\}$ and $r=2,3$,
+\begin{equation}\label{eq:local}
+ G_\gamma(x^{k+r})
+      =\rho_\gamma\phi_r-\lambda b_\gamma\cdot w^{(r)}+O(\lambda^2)
+      \ \ge\ -O(\lambda^2).
+\end{equation}
+For $\gamma=e$ the two coefficients are $\rho_e=\eta$ and $b_e=s$. For $\gamma$ other than $u,u',e$ we have $\rho_\gamma\ge c$. If any such other row is tight, then $G_\gamma=O(\lambda^2)$ and hence
+\[
+              \phi_r\le \frac{\lambda k}{c}+O(\lambda^2),
+                 \qquad s\cdot\omega_r\le \frac{\eta k}{c}<\frac14 ,
+\]
+where the second inequality uses feasibility of $R_e$. By \eqref{eq:large}, step $k+2$ must therefore have label $R_e$. Step $k+3$ needs a different label, so
+\begin{equation}\label{eq:small}
+                         s\cdot\omega_3<1/4.
+\end{equation}
+
+Throughout the last step $R_e$ remains tight, giving
+\begin{equation}\label{eq:delta}
+       \eta(\phi_3-\phi_2)
+        =\lambda s\cdot(w^{(3)}-w^{(2)})+O(\lambda^2).
+\end{equation}
+If an additional $R_\gamma$ besides $R_u,R_{u'},R_e$ is chosen in this step, then $\Delta G_\gamma=O(\lambda^2)$. Equations \eqref{eq:local} and \eqref{eq:delta} imply
+\[
+      |s\cdot(\omega_3-\omega_2)|
+           =\frac{\eta}{\rho_\gamma}\,|b_\gamma\cdot(\omega_3-\omega_2)|
+           \le \frac{2\eta k}{c}<\frac12 ,
+\]
+contrary to \eqref{eq:large} and \eqref{eq:small}. Thus $q=3$. By \eqref{eq:delta} the change of $\phi$ is not $O(\lambda^2)$, so \cref{lem:change}(b) allows at most three coordinates to change in the limit. Since $\Phi_2=0$, \eqref{eq:delta} gives $\Phi_3=0$ as well. Thus $\omega_3-\omega_2$ belongs to $\ker A$ and has infinity norm at most $2$. Applying \eqref{eq:kernel} to this displacement yields
+\[
+       s\cdot\omega_3\ge s\cdot\omega_2-\|\omega_3-\omega_2\|_1
+                 \ge \frac{53}{20}-\frac{42}{20}=\frac{11}{20},
+\]
+which contradicts \eqref{eq:small}.
+\end{proof}
+
+\section{The rational polytope}\label{sec:choice}
+
+\begin{proof}[Proof of \cref{thm:main}]
+We use $M(\lambda)$ from \cref{sec:pairs} in \eqref{eq:split} and \eqref{eq:rhs}, setting $B=B_\varepsilon$ and $\beta=\beta_z$. We have $k+3=8\le n=10$ and every $n$ rows of $\binom{I_n}{M(\lambda)}$ are independent for sufficiently small positive $\lambda$ with $\nu$ fixed as in \cref{sec:pairs}. By \cref{prop:exclude,prop:split}, the conclusion holds for all sufficiently small positive parameters chosen in the order $\nu,\lambda,\varepsilon,z$, each depending on the preceding ones. In particular all four can be rational.
+
+For a single explicit choice we use the polynomial array over $\Q[\nu,\lambda,\varepsilon,z]$ given by
+\[
+                         \begin{pmatrix}
+                         -I_d&0\\ B&\beta
+                         \end{pmatrix}.
+\]
+Multiply the whole array by the least common multiple of the denominators of its coefficients, writing the result as $[D\ \ b]$. Let $L$ be $d$ plus the sum of the absolute values of all integer coefficients in this array. Define
+\begin{equation}\label{eq:choice}
+        N=d^6,\quad \nu=L^{-N},\quad \lambda=\nu^N,\quad
+                   \varepsilon=\nu^{N^2},\quad z=\nu^{N^3}.
+\end{equation}
+We verify that these values preserve the conclusion without having to determine any walk.
+
+The required properties can be tested by signs of determinants of order at most $d^2+1$, using entries of $[D\ \ b]$, their negatives and zeros. This holds for positivity, invertibility, and the strict positivity of $B^{-1}\beta$ by Cramer's rule. It holds for simplicity as well, since one can test the solution of any $d$ independent tight equations against all inequalities. For the walk condition, fix a length $1\le m\le d$. At step $j$ choose $d-1$ row indices $J_j$ and a blocking index $p_j$. For $y^0=0$ the equations
+\begin{equation}\label{eq:walksystem}
+          D_{J_j}(y^j-y^{j-1})=0,\qquad
+          D_{p_j}y^j=b_{p_j}\qquad(1\le j\le m)
+\end{equation}
+form a square system of order $md$. For an actual walk one can choose independent vanishing rows in each step. The blocking row does not vanish on the displacement, so the block triangular system is nonsingular. Conversely, if the system is nonsingular, so is each diagonal block. The solution gives a walk to $v$ precisely when all points are feasible, $D_{p_j}y^{j-1}<b_{p_j}$ for each $j$, and $B y^m=\beta$. Indeed, strictness at the previous point makes each displacement nonzero and the step maximal, and the $d-1$ independent vanishing rows give a circuit direction. The last equality can be tested in the cleared rows. Each test on the solution uses just one additional row and column in a determinant. For a system $W Y=b'$ with $W$ nonsingular, the identity is
+\[
+       \det\begin{pmatrix} W&b'\\ a&b''\end{pmatrix}
+                         =\det(W)\,(b''-aY).
+\]
+To exclude reverse walks of length $m<d$, we use \eqref{eq:walksystem} with $y^0$ also unknown, impose $By^0=\beta$ using the cleared rows and test $y^m=0$ at the end. The system now has order $(m+1)d\le d^2$. The reverse upper bound only uses positivity of $B$ and $v$.
+
+The entries of the cleared array have degree at most $d$. Indeed, the $a_\gamma$ have degree at most $12$ in $\nu$, the perturbations \eqref{eq:error} have degree at most $3n$, and the highest power in \eqref{eq:rhs} is $z^d$. A determinant of order $a\le d^2+1$ as above has degree at most $ad<N$ and sum of absolute coefficients at most $a!L^a<L^N$. Substituting the last three parameters from \eqref{eq:choice} sends distinct monomials to distinct powers of $\nu$. Their increasing order compares the exponents of $z$ first, then $\varepsilon$, then $\lambda$, then $\nu$. This is exactly the order determining the sign for the successive small parameters above. In a nonzero determinant the coefficient of the lowest power is a nonzero integer. After factoring out that power, the remaining terms of positive degree have total absolute value less than one at $\nu=L^{-N}$. Thus all the signs, including zeros, agree with the successive choices. This proves the claim for \eqref{eq:choice} and completes the construction.
+\end{proof}
+
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's Codex under the direction of the author. The author takes full responsibility for the content.
+
+\begingroup
+\small
+\bibliographystyle{alpha}
+\bibliography{circuitdiameter}
+\endgroup
+\end{document}

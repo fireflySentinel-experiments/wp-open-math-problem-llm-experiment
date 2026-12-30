@@ -1,0 +1,1143 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+\hypersetup{pdftitle={A structure theorem for vertex-minors and classical simulation of measurement-based quantum computation},pdfauthor={Qiyuan Gu}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\hh}{\mathbb H}
+\newcommand{\one}{\mathbf1}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\off}{offdiag}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\title{A structure theorem for vertex-minors and classical simulation of measurement-based quantum computation}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Geelen's structural conjecture for graphs excluding a fixed vertex-minor. At each node of a tree-decomposition, one perturbation of bounded rank reduces all incident cuts to rank at most two. Decomposing on these cuts simultaneously gives a circle graph. For a fixed excluded graph the decomposition and perturbations can be found in polynomial time. We prove the simulation conjecture of McCarty and Geelen. On every proper vertex-minor-closed class we compute graph-state product amplitudes in polynomial time and efficiently simulate adaptive single-qubit measurements on a classical computer. In the structure theorem we use reductions of binary isotropic systems to self-dual codes. We locate a side of bounded cut-rank by showing that independent obstructions to a dimension formula require distinct unmatched coordinates of the code. The remaining separations of order two are treated using the action of the symplectic group of dimension four on six points.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{vertex-minor} of a graph is obtained by vertex deletions and local complementations. Local complementation at a vertex complements the graph induced by its neighbors. A \emph{circle graph} is the intersection graph of a set of chords of a circle with distinct endpoints. Reversing an arc between the ends of a chord implements local complementation, so circle graphs are closed under taking vertex-minors. The grid theorem of Geelen, Kwon, McCarty and Wollan~\cite[Theorem~1.1]{GKMW} says that every class of unbounded rank-width closed under taking vertex-minors contains all circle graphs. Thus, in seeking a description of the members of such a class, one has to allow arbitrary chord diagrams.
+
+Geelen proposed a converse of a structural nature. The building blocks for a proper class should be circle graphs with perturbations of bounded rank. The weak form, concerning graphs of sufficiently high rank-connectivity, was proved in~\cite{Weak}. The general conjecture specifies how much information about each of several other parts of a graph has to appear in a single chord diagram. We use the formulation in McCarty~\cite[\S1.5, pp.~22--23]{McCarty}. Barabash, Geelen, McCarty, McFarland and Wollan~\cite[pp.~4, 7--8, footnotes~5 and~6]{BGMMW} announced a forthcoming algorithmic structure theorem of Geelen, McCarty and Wollan with a successive treatment of sets of cut-rank two. In the simultaneous version of the conjecture the perturbed graph must already display all the required cuts before any of the decompositions at that node.
+
+All graphs in a vertex-minor statement are finite and simple. Let $A_G$ denote the adjacency matrix of a graph $G$ on $V$. We write
+\[
+ \rho_G(U)=\rk_{\F} A_G[U,V\setminus U]
+\]
+for the \emph{cut-rank} of $U$. A \emph{rank-$p$ perturbation} of $G$ has adjacency matrix $\off(A_G+P)$, where $P$ is symmetric over $\F$ of rank at most $p$ and $\off$ sets the diagonal to zero.
+
+For $\rho_G(U)\le2$ we define $G\circ U$ as follows.
+\begin{itemize}[leftmargin=*,beginpenalty=10000,midpenalty=10000]
+\item At rank zero delete $U$.
+\item At rank one retain just one vertex of $U$ with a neighbor outside $U$.
+\item At rank two retain two vertices of $U$ with independent rows to the outside, and add a new vertex adjacent precisely to these two vertices. The edge between the retained vertices, if present, is kept.
+\end{itemize}
+For a family $\cA$ of disjoint such sets, $G\circ\cA$ uses these operations on all of them. Keeping a basis of the rows to the outside preserves the cut-ranks and the row dependencies of the other sets. A tree-decomposition is a tree $T$ together with a map $\varphi:V\to V(T)$. Its bag at $t$ is $\varphi^{-1}(t)$, possibly empty. Its sides at $t$ are the nonempty sets $\varphi^{-1}(V(C))$ over the components $C$ of $T-t$. We denote this family by $\cA_t$.
+
+\begin{theorem}\label{thm:main}
+For each graph $H$ there is an integer $p$ such that every graph $G$ with no vertex-minor isomorphic to $H$ has a tree-decomposition with the following property. At each node $t$ there is a rank-$p$ perturbation $G_t$ of $G$ such that
+\[
+       \rho_{G_t}(U)\le 2\quad (U\in\cA_t),\qquad
+       G_t\circ\cA_t\ \text{is a circle graph}.
+\]
+For fixed $H$, the tree-decomposition, the perturbation matrices and the chord diagrams can be found in polynomial time.
+\end{theorem}
+
+We obtain the assertion about the circle graph for every choice of the retained vertices. The perturbation at a node acts on the original graph, and all incident sides, including the side towards a root, use that same perturbation. The proof gives existence of a polynomial-time algorithm for each fixed $H$ without an explicit estimate for $p$ as a function of $H$.
+
+The second question we address concerns the computational power of graph states. A graph $G$ on $n$ vertices specifies the state
+\[
+  |G\rangle=2^{-n/2}\sum_{x\in\{0,1\}^{V(G)}}(-1)^{Q_G(x)}|x\rangle,
+  \qquad Q_G(x)=\sum_{vw\in E(G)} x_vx_w .
+\]
+Single-qubit measurements in the Pauli bases correspond, up to local Clifford operations and outcomes, to the vertex-minor operations. In measurement-based quantum computation the measurement bases are unrestricted. Both the next qubit and the basis can be chosen by a randomized classical computation depending on the previous outcomes. Geelen's simulation conjecture is stated for decision problems in McCarty~\cite[\S1.4, p.~18]{McCarty} and for classical simulation of measurements in Goodenough and Sales~\cite[\S III]{GS}.
+
+\begin{theorem}\label{thm:sim}
+Let $\mathcal F$ be any proper vertex-minor-closed class of graphs. For $G\in\mathcal F$ and pairs of Gaussian rational numbers $f_v(0),f_v(1)$ one can evaluate
+\[
+               \sum_{x}(-1)^{Q_G(x)}\prod_{v\in V(G)} f_v(x_v)
+\]
+exactly in polynomial time. For $0<\epsilon<1$ one can sample classically from the outcome distribution of adaptive single-qubit projective measurements on $|G\rangle$ to within total variation distance $\epsilon$. For efficiently computable bases this takes randomized polynomial time in the graph size, the running time of the classical controller and $\log(1/\epsilon)$. The sampling assertion holds also for stabilizer states in any proper vertex-minor-closed class, given by their stabilizer generators. In particular, in the graph-state model,
+\[
+                         \mathrm{BQP}_{\mathcal F}=\mathrm{BPP}.
+\]
+\end{theorem}
+
+No decomposition is part of the input. Here $\mathrm{BQP}_{\mathcal F}$ denotes bounded-error polynomial time with measurement-based quantum computation on graph states from $\mathcal F$, with a randomized classical controller and a classical polynomial-time algorithm producing the resource graph. A proper vertex-minor-closed class excludes every graph outside it. Thus \cref{thm:main} applies with any one such graph as $H$.
+
+Harrison, Iyer, Parekh, Thompson and Zhao~\cite[Theorem~7.2]{HIPTZ} computed product-state probabilities for circle graph states by a fermionic representation. Combining different parts of a decomposition calls for relative phases as well, even at a node where the remaining graph is a circle graph.
+
+The proof of \cref{thm:main} begins in \cref{sec:local} by reducing the problem to finding one collection of sides at a specified tangle. In the highly rank-connected case one can start with a large circle graph anywhere in the graph. Here that circle graph could lie entirely on the wrong side of a low-order cut. We prove a version of the grid theorem which locates the reference graph at the specified tangle. The labelled routing results of~\cite{BGMMW,Weak} then bound the part of the reference graph seen by any individual vertex. A bounded part may still be seen by arbitrarily many vertices.
+
+The local algebra is developed in \cref{sec:systems,sec:two,sec:matching,sec:ordinary}. On measuring all the vertices of a binary isotropic system with free ends, we obtain a self-dual code. Some of the ends are paired. At a measurement maximizing the number of unmatched ends we keep the subspace obtained by setting the unmatched entries to zero. A dimension formula for the span of these subspaces would allow the unmatched ends to be continued to new, individually distinguishable ends. A minimal violation of the formula can move through the space of measurements. We show that each member of an independent family of such violations has to use a different unmatched end. To use this bound algorithmically we must be able to start with a measurement of unknown optimality. We use a polynomial-time test which either increases the number of unmatched ends, recovers the span, or supplies a minimal violation that can be transported.
+
+In \cref{sec:grid,sec:ref,sec:extend} we use the violations to choose an entire side of bounded cut-rank. After measuring this side, the added ends can be chosen consistently on different regions. We obtain a nearby system in which every full measurement within each region gives a matching of its ends. The remaining problem is to construct a chord diagram in the presence of intersecting low-order separations. At order two we keep vertices common to different maximal sides outside their interiors. Replacing the interiors by fixed networks with six ends makes it possible to use a trilinear form for the circle graph equations. In \cref{sec:finish} we prove the local theorem by combining these forms.
+
+Finally, the sum in \cref{thm:sim} involves relative phases from many subtrees. In \cref{sec:sim} a Pfaffian on the chord endpoints evaluates this sum at a node once the contributions of its children are given. We use the third vertex of the operation $\circ$ to incorporate an arbitrary two-bit table, and do all the required square roots in a single truncated power series ring.
+
+\section{Decomposition at a tangle}\label{sec:local}
+
+Let $\rho$ be the cut-rank function of a graph on $V$. It is symmetric and submodular. We will also use the inequality
+\[
+      \rho(P\setminus Q)+\rho(Q\setminus P)\le \rho(P)+\rho(Q)
+\]
+obtained by applying submodularity to $P$ and $V\setminus Q$. A tangle $\cT$ of order $k\ge2$ selects one side, called small, of each cut of order less than $k$. No three small sides cover $V$, where repetitions are allowed, and singletons are small. The rank of a set at $\cT$ is
+\[
+ r_{\cT}(I)=\min\big(\{k\}\cup\{\rho(P): I\subseteq P,\ P\in\cT\}\big).
+\]
+This is a matroid rank function of rank $k$. In fact, the intersection and union of two small sides, whenever of order less than $k$, are small by the covering axiom. Submodularity follows by using two minimizing sides when both ranks are less than $k$ and by monotonicity otherwise. The singleton bound follows from the definition. A set of rank equal to its size will be called independent at $\cT$. In particular a small side of order $s$ contains at most $s$ points of such a set.
+
+\begin{theorem}\label{thm:star}
+For each graph $H$ there are integers $k,p$, with $k>p+2$, with the following property. Given a graph $G$ excluding $H$ as a vertex-minor and a tangle $\cT$ of order $k$, there is a family $\cA$ of disjoint small sides and a rank-$p$ perturbation $G'$ of $G$ such that
+\[
+        \rho_{G'}(U)\le2\quad (U\in\cA),\qquad
+        G'\circ\cA\ \text{is a circle graph}.
+\]
+For fixed $H$ such a family and matrix can be found in polynomial time with oracle access to $r_{\cT}$ and to the orientation of the cuts of order less than $k$.
+\end{theorem}
+
+We refer to such a family together with its perturbation as a star. Before proving \cref{thm:star} we give the passage to \cref{thm:main}.
+
+The perturbations can also be performed by adjoining a bounded number of vertices, locally complementing at them and deleting them, as in~\cite[p.~8]{BGMMW}. Indeed write $P=LDL^t$ with $D$ symmetric of order at most $p$, using a column basis $L$ of $P$ and a left inverse of $L$. The identity
+\[
+  uv^t+vu^t=(u+v)(u+v)^t+uu^t+vv^t
+\]
+writes $P$ as a bounded sum of symmetric matrices of rank one. For each summand $ww^t$ we add one vertex with neighborhood the support of $w$. All the added vertices are pairwise nonadjacent.
+
+The conditions on a star can be checked in polynomial time. In the rank-two operation the two retained vertices and the new vertex will be called a cap. Local complementation at the new vertex toggles the edge between the representatives. With this edge absent, pivoting on the edge from the new vertex to the first representative and exchanging their names adds the first exterior row to the second. Here a pivot on $uv$ is local complementation at $u,v,u$ in succession. Neither operation changes edges among exterior vertices. Together with interchange these operations give every change of basis of the two rows. They work also in the presence of the other caps. This proves the asserted independence of choices for testing circularity.
+
+The conclusion also holds if the condition of distinct neighborhoods in~\cite[p.~23]{McCarty} is taken to allow a zero row at rank two. In that case we can first use a basis containing the nonzero row, then delete the other representative and add a leaf at the new cap vertex. A local complementation there, if needed, sets the edge between the representatives. Adding a leaf preserves circularity, by drawing a short chord around an endpoint. This argument works successively as well. At each operation a basis of the rows to the current exterior can be extended to a basis for the original exterior, since earlier operations only deleted columns and added zero columns on the current side. A drop to rank one or zero therefore just calls for further deletions in the original cap.
+
+A split is a cut of rank one with at least two vertices on either side. We use Naji's equations to test for circle graphs and to obtain diagrams. In a connected graph with no split, every solution is realized by an oriented chord diagram, by Geelen and Lee~\cite[Lemmas~2.1 and~2.2]{GL}. The diagram for that solution can be built in a connected vertex ordering. At each insertion its two positions are prescribed by the sides of the earlier chords, using uniqueness for connected restrictions~\cite[Lemma~3.4]{GL}. At a split one uses the two smaller induced subgraphs retaining one representative from the opposite side and joins the diagrams as in~\cite[Fig.~5]{GL}. Disconnected components can be drawn separately. Splits can be found by minimizing cut-rank with two vertices prescribed on each side.
+
+Throughout the paper we use polynomial-time submodular minimization~\cite[Theorem~4.2]{IFF}, also with prescribed inclusions and exclusions, which amount to fixing some elements. A largest minimizer under such prescriptions is obtained by taking the union of minimizers, or by testing single additional inclusions.
+
+\begin{proof}[Proof of \cref{thm:main} from \cref{thm:star}]
+Write $d=10k$. In a recursive call we have a nonempty vertex set $U$ of cut-rank at most $d$. Its complement $E$ will be the side towards the parent. Initially $U=V(G)$. All ranks in the recursion are in $G$. A singleton is put in a bag by itself. Whenever $U$ is partitioned into two proper nonempty parts of cut-rank at most $d$, we may use an empty bag with these two children. At this node we can delete all edges between the three parts, at a cost of at most $3d$ in rank, by bounding the rank of each block of rows. The singleton case costs at most $2d$. If $|U|>1$ and $\rho(U)<d$, we may use such a partition with one singleton part.
+
+Suppose therefore that $\rho(U)=d$. Let $W$ consist of $d$ vertices of $U$ with independent rows to $E$. For any $A\subseteq V(G)$, with complement $\bar A$, we have
+\begin{equation}\label{eq:split}
+        \rho(U\cap A)+\rho(U\cap\bar A)\le d+2\rho(A).
+\end{equation}
+Indeed submodularity applied twice with $U$ gives the upper bound $2d+2\rho(A)-\rho(E\cap A)-\rho(E\cap\bar A)$. The last two ranks sum to at least $d$. Also $\rho(U\cap A)\ge|W\cap A|$.
+
+If a cut of order less than $k$ has at least $2k$ points of $W$ on both sides, \eqref{eq:split} gives a partition as above. This case can be decided by constrained minimizations for partitions of the fixed-size set $W$. Otherwise the sides containing fewer than $2k$ points of $W$ define a tangle of order $k$. Its rank oracle is obtained by the same constrained minimizations. Each small side $A$ satisfies $\rho(U\cap A)\le4k$ by \eqref{eq:split}. We apply \cref{thm:star} and use the nonempty intersections $U\cap A$, for $A\in\cA$, as the children. They are proper subsets of $U$. The remaining vertices of $U$ form the bag.
+
+At this node we use $G'[U]$ and $G[E]$ with no edges between them. The cost in rank is at most $p+2d$. The parent side has rank zero, and the other sides have rank at most two. Their decomposition gives an induced subgraph of $G'\circ\cA$ for suitable representatives. Indeed, any basis of the surviving rows restricted to the surviving outside extends to a basis of the original rows. We can keep precisely the desired representatives and keep the new cap vertex only when the rank remains two. This proves the circle graph assertion. The recursion has linear size, since a unary node has a nonempty bag. Since $p+2d\le 3d$, the rank bound $3d$ works throughout the tree. This proves the theorem, including its algorithmic assertion. The empty graph can use a single empty bag.
+\end{proof}
+
+\section{Binary systems and measurements}\label{sec:systems}
+
+\subsection{Planes and ends}
+
+We use the conventions for isotropic systems with ends in~\cite[\S2]{Weak}. Let $\hh=\F^2$ with form $\pair{(x,z)}{(x',z')}=xz'+zx'$. A system on a vertex set $V$ with a set $D$ of $2b$ ends is a self-dual subspace
+\[
+                 L\ \le\ \hh^V\oplus\F^D
+\]
+with the sum of the plane forms and the dot product on the ends. We use $\pi_I$ for projection to the planes in $I$ and $\pi_i$ at a single vertex. Since all the end words are even, $L$ contains the all-one end word with zero vertex coordinates. We may equivalently use the symplectic space
+\[
+        \cP(D)=\{w\in\F^D:\one^tw=0\}/\langle\one\rangle
+\]
+on the ends, with $\cP(\varnothing)=0$, passing to the inverse image when individual bits are used. For four ends this space is a plane. Joining two systems along equal coordinate spaces means identifying the two coordinates and projecting both away. More generally one may restrict the coordinates being discarded to a self-dual subspace and project them away. These operations preserve self-duality.
+
+A measurement at $i$ restricts to the kernel of a nonzero linear form $y_i$ on its plane and projects the plane away. For an assignment $y$ on $J\subseteq V$ we keep the notation
+\[
+               L[y]=\{w\in L:y_i\pi_i(w)=0,\ i\in J\}
+\]
+for the space \emph{before} projection. The assignment is regular if the equations on $L$ are independent, equivalently if projection is injective on this space. After a regular measurement we call the inverse of this projection on its image the lift. Every output has a regular realization. In fact, a nonzero vector in the kernel of the projection is supported on the prescribed lines in $J$. At a vertex of its support one may change the line, since before imposing the old line every vector already satisfies it by orthogonality, and the kernel vector can be used to clear that coordinate. This reduces the nullity. We use this procedure also for partial measurements. A full measurement measures all the vertices.
+
+With no ends the system is closed. The system of a graph is
+\[
+                      L_G=\{(x,A_Gx):x\in\F^{V(G)}\}.
+\]
+We use the fundamental graph correspondence for isotropic systems~\cite[\S3.3, in particular Propositions~3.16 and~3.17]{KO}. In suitable local bases a closed system is the graph of a symmetric matrix, whose diagonal can be cleared by local shears. The resulting simple graphs, called fundamental graphs, are locally equivalent. Measurements and changes of local bases realize exactly vertex-minor operations up to local equivalence. These identifications are effective. For instance, on a graph the local change for complementation at $v$ adds the second coordinate to the first at $v$ and adds the first to the second at its neighbors. Deletion measures the first coordinate.
+
+For a vertex subset $U$ put
+\begin{equation}\label{eq:ports}
+ K_U=L\cap\hh^U,\quad \lambda_L(U)=|U|-\dim K_U,\quad
+ E_U=K_U^{\perp_{\hh^U}}/K_U .
+\end{equation}
+Thus $\pi_U L=K_U^\perp$, $\dim E_U=2\lambda_L(U)$, and $\lambda_{L_G}=\rho_G$. For disjoint subsets we can simultaneously take the quotient by the direct sum of their $K_U$. Each part then occurs as the space $E_U$. Its original relation to $E_U$ is the graph of the quotient map $K_U^\perp\to E_U$. A replacement of the part uses another such relation with an isometry of its boundary space to $E_U$. For clarity, the system on $E_U$ and the exterior consists of the vectors $([u],w)$ for $(u,w)\in L$. Joining it with the relation of the part recovers $L$, since any two representatives of $[u]$ differ by an element of $K_U$. A later reduction on the exterior commutes with this join. In that case we may still use $K_U$ for the quotient, even if the reduced system contains more vectors supported on $U$.
+
+The order $\lambda_L$ is submodular and satisfies the difference inequality of \cref{sec:local}. Indeed the same dimension formula, using half the ambient dimension in place of $|U|$, gives a symmetric submodular function when the ends are included as one more part. Symmetry follows by self-duality and submodularity by taking sums of the supported spaces. Measurement cannot increase the order of the induced cut. We will use the following more precise observation. If $L$ on $U$ and its exterior is changed only by a reduction on the exterior, the new supported space on $U$ contains $K_U$. For $J\subseteq U$ the increase in $\dim K_J$ is at most the increase in $\dim K_U$. In particular the difference $\lambda(J)-\lambda(U)$ cannot decrease.
+
+For systems on the same coordinates write $\Delta(L,M)=\dim L-\dim(L\cap M)$. This distance satisfies the triangle inequality and does not increase under common reductions~\cite[\S2.1]{Weak}. We use the following consequence of the linear algebra in the proof of~\cite[Lemma~2.1]{Weak}. If $\Delta(L_G,M)\le c$, then by local changes in $M$ one obtains a rank-$2c$ perturbation of $G$. More precisely, one exchanges the two coordinates on an information set of the space of second coordinates of vectors of $M$ with first coordinate zero, and then clears the diagonal. Thus the conversion preserves cut-ranks of $M$ and acts by isometries on the spaces in \eqref{eq:ports}.
+
+\subsection{A family of subspaces}
+
+Here are the linear facts from~\cite[\S3]{Weak} that we need. We state them also for spaces with an additional coordinate, as will occur when we extend linear forms. Suppose there are plane maps $\pi_i$ on a vector space, indexed by $B$, a nonempty family $\Gamma$ of assignments of measurement forms to $B$, and $q$-spaces $W_y$ satisfying those forms for $y\in\Gamma$. We say $i$ is active on a space if its plane projection is nonzero. Assume the following rules for changing one coordinate $i$ at $y$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item If $i$ is inactive on $W_y$, at least two of the choices are in $\Gamma$ and the spaces for all choices in $\Gamma$ are equal.
+\item If $i$ is active, all three choices belong to $\Gamma$. The spaces are the three hyperplanes through $W_y\cap\ker\pi_i$ in a common $(q+1)$-space, and their images at $i$ are the three lines.
+\end{enumerate}
+A slice fixes some coordinates, leaving the others variable. The rules apply in any nonempty slice. For a linear map $X$ write
+\[
+          r(X)=\max_{y\in\Gamma}\dim XW_y,\qquad N_y=W_y\cap\ker X.
+\]
+For several maps we use their joint map, and for a set $I$ we write $r(I)=r(\pi_I)$. A set of assignments has the majority property if at each of its members at least two choices at each single coordinate stay in the set. Any two nonempty such sets intersect, by making two assignments agree one coordinate at a time. This also gives paths of length at most $2|B|$ inside one such set.
+
+\begin{lemma}[{\cite[Lemmas~3.1--3.3]{Weak}}]\label[lemma]{lem:span}
+Under the two rules the following statements hold.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The maximizers of $X$ have the majority property, and $r(I)$ is a matroid rank. Two maps have a simultaneous maximizer.
+\item By changing coordinates active on $N_y$ one can reach a maximizer of $X$ from any assignment in the family. Each such step preserves or enlarges $XW_y$. At the maximum, the set of coordinates active on some $N_y$ is
+\[
+             F=\{j:r(X,\pi_j)>r(X)\}.
+\]
+From each maximizer these changes suffice to realize every maximizing kernel $N_y$. They can attain $\dim ZN_y=r(X,Z)-r(X)$ for any map $Z$.
+\item If $B^+$ is the set of vertices active somewhere, the span of the $W_y$ has dimension at least $q+|B^+|$. At any $y^0\in\Gamma$, the rows $y^0_i\pi_i$ map this span onto the coordinate space on $B^+$.
+\item If a slice with variable set $S$ has span dimension greater than $q+|S|$ and no proper subslice violates its corresponding bound, then $|S|\ge2$ and $r(S)=1$ in the entire family.
+\end{enumerate}
+\end{lemma}
+
+We call a slice as in (d) a minimal violation. Its common kernel $W_y\cap\ker\pi_S$ is constant on the slice, by the rules and connectivity. We record a feature of the proof of~\cite[Lemma~3.3]{Weak}. If $j$ outside $S$ is active on this common kernel, changing $j$ simultaneously transports a violation. In fact the section $\pi_j=0$ in the old span has codimension one and is spanned by the corresponding sections of the individual spaces. One common vector can be used to clear the $j$-coordinate in every summand. The new span contains this section and has a vector nonzero at $j$. This argument works for any list of spaces with such a common vector. At a change of equal $X$-rank which is not active on $N_y$, the two $N_y$ are equal, since the common hyperplane has lost one dimension of image if the spaces differ.
+
+We will frequently take $W_y=L[y]$ for all regular full measurements of a system with $2b$ ends. Here $q=b$, and the rules follow by undoing one equation. If the projection to that plane now has rank one, two of the three equations are regular and have the same kernel. If the projection has rank two, the three kernels are the hyperplanes in rule (ii). There is a useful interpretation of the rank in this case.
+\begin{lemma}\label[lemma]{lem:min}
+For regular full measurements,
+\[
+                 r(I)=\min_{P\supseteq I}\lambda_L(P).
+\]
+The closure $\cl(I)=\{i:r(I\cup\{i\})=r(I)\}$ is the largest minimizing set.
+\end{lemma}
+\begin{proof}
+The projection of $L[y]$ to $P$ lies in the prescribed lines and meets $K_P$ trivially by regularity. Its image in $E_P$ is isotropic, so its dimension is at most $\lambda_L(P)$. Conversely let $P=\cl(I)$ and $a=r(I)$. The kernels $N_y$ at the maximizers vanish on $P$. Their span has dimension at least $b-a+|V\setminus P|$ by the activation argument of \cref{lem:span}(b),(c). Explicitly, from one maximizer one visits activations outside $P$, changing each newly active point. Under the starting measurement rows each first change gives a new unit direction modulo earlier directions, and the starting kernel has dimension $b-a$. The whole space of $L$ vanishing on $P$ has dimension $b+|V\setminus P|-\lambda_L(P)$. This gives equality, and the upper bound applied to any minimizer proves maximality.
+\end{proof}
+
+\subsection{The trilinear form}
+
+On a system $L$ write $a_t$ for the bit at end $t$ and $e_i,b_i$ for the two coordinate forms at vertex $i$. For a form $h_i$ on $L\cap\ker\pi_i$, extended arbitrarily to $L$, put
+\[
+ \mathcal H_i=h_i+\{0,e_i,b_i,e_i+b_i\},\qquad
+ \Phi_L=\sum_{t\in D} a_t^{\otimes3}
+       +\sum_{i\in V}\sum_{u\in\mathcal H_i}u^{\otimes3}.
+\]
+The four terms are counted with multiplicity. Their sum is independent of the extension. The form is alternating by self-duality, and it is affine linear in the unknown $h_i$, by expansion. Translating all the end and half-edge forms by the same form leaves the sum unchanged. The terms at a measured vertex vanish together on restriction. We use three facts from~\cite[Lemmas~2.2, 2.4 and Proposition~2.3]{Weak}.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item A self-dual code on $D$ is a matching, that is, the span of the indicator vectors of the pairs of a perfect matching, if and only if its end sum in $\Phi$ vanishes.
+\item For an alternating form on a system, regular assignments on a prescribed subset with nonzero restriction before projection have the majority property if nonempty. A nonzero alternating form of degree three has nonzero restriction under some regular measurement leaving at most three vertices unmeasured.
+\item On a closed system, $\Phi_L=0$ implies that every fundamental graph is a circle graph.
+\end{enumerate}
+The restriction in (ii) is to the space satisfying the measurement equations, so it can be tested by linear algebra.
+
+\section{Separations of order two}\label{sec:two}
+
+The boundary in \eqref{eq:ports} on a side of order two has dimension four. We first describe the measurements available on this space and then deal with the overlaps of such sides.
+
+\subsection{Four and six ends}
+
+In a network of four-valent vertices, bits on the four half-edges at a vertex have even sum and give the plane coordinate modulo simultaneous complementation. Bits agree across an edge. For example, the two differences of the first bit with the second and third give plane coordinates. The dot product of two even words on the four half-edges is the symplectic pairing of their plane coordinates. This gives a system, also when some half-edges lead to free ends. Measurement of a vertex pairs its four half-edges in one of three ways. For a connected closed network the fundamental graph from an Euler tour is the circle graph of its double occurrence word~\cite[\S2.2]{Weak}.
+
+At six ends each nonzero class in $\cP(D)$ has a unique representative of weight two. Permutations of the ends act faithfully and
+\[
+            |\mathrm{Sp}(4,2)|=15\cdot8\cdot3\cdot2=6!.
+\]
+Thus every isometry is a permutation of the ends. A Lagrangian plane in this space gives three disjoint pairs, since distinct orthogonal representatives of weight two are disjoint. There are fifteen such planes.
+
+For a side $P$ we consider the relation between its vertices and $E_P$ from \eqref{eq:ports}. Its orders on subsets of $P$ are the original orders. We say it realizes a Lagrangian on $E_P$ if a measurement of its vertices gives that Lagrangian.
+\begin{lemma}\label[lemma]{lem:all}
+A side of order one realizes every line on its boundary. A side $P$ of order two with $|P|\ge3$ realizes every Lagrangian on its boundary if
+\begin{equation}\label{eq:nosplit}
+  \lambda(J)\ge\min(2,|J|)\qquad (J\subseteq P).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We may use the full-measurement rank formula of \cref{lem:min} on the relation to the boundary, using four or six ends. For order one, some vertex can be left transmitting a whole plane to the boundary. Indeed the rank of the whole side is one, and undoing an active measurement gives a surjective projection at that vertex. All three lines are then possible.
+
+For order two, any two vertices $u,v$ can be left transmitting their full planes. A full regular measurement with rank two at this pair exists by \cref{lem:min}. On undoing the two measurements the projection contains the product of the two prescribed lines and is onto under the two measurement equations. The relation after undoing the two measurements projects onto $\hh^{\{u,v\}}$. Both spaces have dimension four, so the relation is the graph of an isometry to $E_P$.
+
+Fix the other measurements, writing them as $x_j=0$, $j\in J=P\setminus\{u,v\}$. The map $x_J$ on $K_P$ is bijective, since the two-vertex relation has no vector supported on those vertices and the measurements are regular. We can write $K_P$ as
+\[
+              \pi_{\{u,v\}}=\sum_{j\in J}q_j x_j,\qquad z_J=B x_J .
+\]
+Isotropy gives $B_{ij}+B_{ji}=\pair{q_i}{q_j}$. If one $q_j$ is nonzero at both $u$ and $v$, keeping $j$ also gives a three-vertex relation with a single internal generator nonzero at all three vertices.
+
+Otherwise regard the nonzero $q_j$ as of type $u$ or $v$ according to their support. There is a path between the two types through zero columns, with successive coefficients $B_{ij}=B_{ji}=1$. Indeed if there were none, the coordinates could be partitioned into two sets with no cross coefficients, one for each type, with zero columns assigned by components. Including $u$ and $v$ on their respective sides splits $K_P$ as a direct sum with each side of order one. This also covers the absence of one type. At least one side has size at least two, contrary to \eqref{eq:nosplit}.
+
+Take a shortest such path. At an internal zero column $j$ impose $z_j+(B_{jj}+1)x_j=0$ and eliminate $x_j$. Thus $x_j=\sum_{k\ne j}B_{jk}x_k$, so for $i,k\ne j$ the new coefficients are
+\[
+        B'_{ik}=B_{ik}+B_{ij}B_{jk},\qquad q'_k=q_k+q_j B_{jk}.
+\]
+At an internal vertex $q_j=0$. The operation shortens the path by joining the two neighbors, leaving the other incidences on the path unchanged since it is induced. When the two types are adjacent, the same elimination at one endpoint adds its column to that of the other. Each elimination solves for one free parameter on the supported space. Thus every value of the boundary can still be lifted, by adjusting that parameter. Measuring the remaining unwanted $x$-coordinates gives the claimed three-vertex relation.
+
+Local coordinates put its internal generator at $x=0$, $z=(1,1,1)$. The boundary is the space of $(x,z)$ with $x_1+x_2+x_3=0$, modulo this generator. The choices $z_j=s_jx_j$ give eight distinct planes transverse to $x=0$, since the three diagonal forms restrict to independent symmetric forms on the even plane. In the basis $(1,1,0),(0,1,1)$ their sum with coefficients $s_1,s_2,s_3$ has diagonal $s_1+s_2,s_2+s_3$ and off-diagonal $s_2$. Imposing $x_j=0$ at one position and slopes at the other two gives two planes for each of the three possible image lines of $x$, distinguished by the sum of the two slopes. Finally one obtains the plane $x=0$. These are all fifteen.
+\end{proof}
+
+\subsection{A fixed six-ended network}
+
+We need a replacement that can be measured to give a cap in any boundary coordinates and that has no small separation cutting off part of the replacement. We use the following facts about ordinary four-regular graphs. Consider a sequence $Q$ of connected four-regular graphs of growing order and girth such that
+\begin{equation}\label{eq:edgecut}
+    |\delta_Q(U)|=O(1)\quad\Longrightarrow\quad
+    \min(|U|,|V(Q)\setminus U|)=O(1).
+\end{equation}
+Such sequences exist by~\cite[\S7.1]{Weak}. We give the relation to cut-rank since we will also need it after changing a reference graph.
+
+\begin{lemma}\label[lemma]{lem:gir}
+For each fixed $h$, eventually the closed systems of these graphs satisfy
+\[
+       \lambda(U)\ge\min(h,|U|,|\bar U|)\qquad (U\subseteq V(Q)).
+\]
+\end{lemma}
+\begin{proof}
+For a nontrivial cut let $c_U,c_{\bar U}$ be the numbers of components on the two sides, and let $D$ be the matrix counting edges between their components modulo two. Then
+\begin{equation}\label{eq:components}
+       \lambda(U)=|\delta_Q(U)|/2+1-c_U-c_{\bar U}+\rk D.
+\end{equation}
+To count the vectors supported on $U$ we use one bit for each component on the other side and one for each internal edge of $U$. The parity equations have rank $|U|-c_U+\rk D$, by first taking the internal incidence matrix. Simultaneous complementation removes one dimension. This proves \eqref{eq:components}.
+
+Every proper component on either side has at least four edges leaving it, and one with exactly four is a singleton for large indices, apart from the possibility that its complement is a singleton. This follows from \eqref{eq:edgecut} and the girth, since a tree on $a$ vertices has $2a+2$ edges leaving it. Excluding singleton cuts, if the order in \eqref{eq:components} is bounded, the sum over the components on both sides of their degrees in the cut minus four is bounded, as is $\rk D$. Thus the nonsingletons have bounded total cut degree. Between singletons the matrix has at most four ones per row and column. It has boundedly many nonzero rows, since the union of the column supports of a basis covers them. The cut size is therefore bounded.
+
+By \eqref{eq:edgecut} we may suppose $U$ bounded. It induces a forest. Apart from a single large component, the components on the opposite side are bounded trees, as follows again from \eqref{eq:edgecut} and the bounded cut size. The columns of these trees in $D$ are independent. Indeed, the graph of their incidences with the components of $U$ is a forest, with at least four edges at each of the trees. Any nonempty selection of them has a neighbor of degree one in the corresponding forest. The columns sum to zero when the large component is included, so $\rk D=c_{\bar U}-1$. Substitution gives $\lambda(U)=|U|$.
+\end{proof}
+
+A \emph{region} in a sequence as in \eqref{eq:edgecut} will mean a nonempty bounded set with each outside vertex having at most one neighbor in it. The unlabelled case of the routing lemma~\cite[Lemma~5.2]{Weak} allows any fixed pairing of the half-edges leaving a region together with the half-edges of any fixed number of new four-valent vertices. It partitions the edges off the region into trails for this pairing, with the new vertices chosen outside the region. We use a fixed sufficiently large $Q$ from the sequence, removing two adjacent vertices. They form a region, leaving six ends. Denote the resulting network by $\cU$, and its vertex set by $C$.
+
+\begin{lemma}\label[lemma]{lem:net}
+The relation of $\cU$ to the six ends has full boundary $\cP(6)$, of dimension four. It satisfies
+\[
+  \lambda_{\cU}(J)\ge\min\{4,|J|,|C\setminus J|+2\}\qquad(J\subseteq C).
+\]
+Any nonzero vector in $K_C^\perp$ has support of size at least three. By measurements, $\cU$ can realize each of the following relations, with arbitrary specified boundary isometry.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Any Lagrangian on the boundary.
+\item A Lagrangian relation to one or two retained vertex planes, with no nonzero vector supported just on the retained planes.
+\item A three-vertex relation whose internal space has dimension one with a generator of full support.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The two removed vertices joined by their edge give an isometry from their two planes to $\cP(6)$. Thus \cref{lem:gir} gives the inequality and fullness. A vector in $K_C^\perp$ extends over the two removed vertices. If it is nonzero and supported on at most two vertices of $C$, this contradicts \cref{lem:gir} with $h=4$.
+
+For (a) we use the pairing on the six ends. For one retained vertex in (b), the kernel on the boundary is generated by a pair. The other four ends give its plane, with all plane isometries available by permuting them. Two vertices use one edge between them. For (c) a triangle with two free legs at each vertex has exactly the indicated internal space. Local plane changes match any full-support generator. In each case any further isometry of the boundary is a permutation of the six ends, so the finitely many prescriptions are available by the routing lemma. We choose $|C|\ge 8$.
+\end{proof}
+
+\subsection{Intersecting sides}
+
+We will use the same argument in two settings. In a system with free ends every subset of the vertex set is eligible as a side, the ends always being outside. In a closed system we have a distinguished set $A$ and a regular measurement off $A$ giving a reference system $M_A$ with $\lambda_{M_A}(I)\ge\min(6,|I|,|A\setminus I|)$ for every $I\subseteq A$. We take $|A|>12$ and use only the sides of order at most two meeting $A$ in at most two vertices. We call these sides small. In the open setting all sides of order at most two are called small. In the closed setting a set of order at most two meeting $A$ in at most six vertices meets it in at most two, by the reference measurement. Thus whenever the union of two small sides has order at most two it is again small. The same reasoning applies to intersections and differences.
+
+First discard the largest small side of order zero, a direct summand. In the remainder the maximal small sides of order one are disjoint. Indeed, intersecting such sides would have union of order at most one. Replace every nonsingleton maximal side of order one by one plane identified with its boundary. We now have a \emph{simple} system in the sense that every nonempty small side has order at least $\min(2,|U|)$ for its size $|U|$. This follows by expanding a purported exception to a union of original parts. For a union of entire parts the order is unchanged under the boundary replacements, by \eqref{eq:ports}. In the closed setting an order-one side contains at most one point of $A$. If a point is retained, the reference measurements on the rest of that side give an isometry from its plane to the boundary, since the reference on $A$ has no vector supported just at this point. We give the new plane its name and these coordinates. If no point is retained we prescribe the reference line directly on the new plane.
+
+Let $\mathcal D$ be the maximal small sides of order two with at least three vertices in this simple system. Distinct members meet in at most one vertex by submodularity and simplicity. Write
+\[
+             P_F=F\setminus\bigcup_{F'\in\mathcal D,\ F'\ne F} F'
+                       \qquad(F\in\mathcal D).
+\]
+If $J\subseteq F$ has order two and contains a vertex $v$ of $F\cap F'$, then
+\begin{equation}\label{eq:peel}
+                 \lambda(J\setminus\{v\})\le2,
+\end{equation}
+by the difference inequality, since $F'\setminus J$ contains at least two vertices. In particular $P_F$ has order two whenever it has at least two vertices. For each $|P_F|\ge3$ replace $P_F$ by a copy of $\cU$. We refer to the system so obtained as the expanded system.
+
+In the closed setting the reference on $A$ can be kept throughout. Indeed on each replaced part the reference measurements off $A$ give a relation of the type in \cref{lem:net}(a) or (b). A vector supported just on the retained planes would give such a vector on the reference system on $A$, contrary to its order bound. If no point is retained, the reference gives a Lagrangian. The prescribed relations can be implemented regularly, giving the vertices left in the network the names and local coordinates of the retained points. Regularity of the combined prescription follows from regularity in the old system and equality of the relations. More explicitly a vector in the new projection kernel projects first to the joint exterior and boundary data, which lift under the old prescription. These data vanish by old regularity, and the regularity inside each replacement finishes the argument.
+
+
+\begin{proposition}\label[proposition]{prop:expanded}
+The expanded system is simple. Every small side of order two containing at least three vertices has the relation of a connected four-valent network with six free ends, up to local coordinates and a boundary isometry. In the open setting the set of output codes of full measurements is unchanged. The construction in both settings takes polynomial time.
+\end{proposition}
+\begin{proof}
+Consider the substitutions one at a time. If the preceding system is simple and a small side $J$ meets a new copy $C$ without containing it, then $J\cup C$ has order at least two, by expanding back to the preceding system. Thus $\lambda(J\cap C)\le\lambda(J)$. If $\lambda(J)\le1$ we must have $|J\cap C|=1$. By \cref{lem:net}, $\lambda(C\setminus J)\ge3$, so the difference inequality implies $\lambda(J\setminus C)=0$. This set is disjoint from $C$, so it is empty. This proves simplicity by induction.
+
+Applying the argument in the final system to any one copy, a small side $J$ of order two meeting it partially satisfies $|J\cap C|\le2$. If it meets $C$ in two vertices then $\lambda(C\setminus J)\ge4$, so $\lambda(J\setminus C)=0$ and $J\subset C$. If it meets $C$ in one vertex then $\lambda(C\setminus J)\ge3$, so $\lambda(J\setminus C)\le1$ and $|J\setminus C|\le1$. Here we use simplicity in the final system. In both cases $|J|\le2$. Hence every small side of order two with at least three vertices uses only whole copies.
+
+Expand these copies back to the corresponding $P_F$. The resulting set of order two, if of size at least three, is contained in some $F\in\mathcal D$. If it contains an entire replaced part, this must be $P_F$, since distinct maximal sides share at most one point. Otherwise at most two of its vertices belong to $P_F$. By \eqref{eq:peel} it can therefore be reduced to the copy $C$ or to two vertices, removing one vertex at a time while keeping order two. The inequalities apply in the system before substitution, and each set used is a union of whole parts, so the orders are the same after substitution.
+
+Two vertices of order two are represented by two four-valent vertices with one edge between them and six free ends. Suppose we have a six-ended representation of $J$ and add $v$ with $\lambda(J+v)=2$. Then $K_{J+v}/K_J$ is a line in $E_J\oplus\hh_v$ with both components nonzero. The first component is a pair of the six ends. Attaching these two ends to $v$ and giving $v$ two new free ends realizes this line, after a plane change at $v$. Indeed, at zero new boundary the two attached ends can both have bit one, giving the specified generator. Since the supported space determines the relation up to a boundary isometry, this proves the assertion by induction.
+
+For the assertion about outputs, order-one sides realize every line, and each substituted $P_F$ realizes every Lagrangian by \cref{lem:all}. The copies do so by \cref{lem:net}. Thus the possible relations presented to the exterior are unchanged. In particular this holds simultaneously for disjoint replacements.
+
+For the algorithm, maximal order-zero and order-one sides are obtained by minimizing with the empty set or a singleton prescribed. After simplification a pair in a small side of order two determines the largest such side containing the pair, by submodularity. In the closed setting the same minimizations can be made with at most two allowed points of $A$, taking the largest minimizing side over the feasible choices by union, whenever the desired order is attained. This uses polynomially many constrained minimizations. All relations are computed by linear algebra. The network and its fixed prescriptions are independent of the size of the input.
+\end{proof}
+
+\section{Recognizing systems whose measurements are matchings}\label{sec:matching}
+
+A \emph{matching system} is a system all of whose full measurements give matchings. We first analyze the common value of the four half-edge bits at a vertex with zero plane coordinate. This will give both a finite test and a way of interpreting measurements made in different regions of a large graph.
+
+Let $M$ be a matching system with $2b$ ends. At a vertex $i$ active on $M[y]$ for a regular full measurement, its nonzero coordinate on the measurement line is the sum of two distinct pair bits~\cite[Lemma~4.1]{Weak}. The four corresponding ends have one common value on
+\[
+                 N_{i,y}=M[y]\cap\ker\pi_i.
+\]
+Write $l_{i,y}$ for this form. With the measurement at $i$ fixed and $i$ active, the graphs of $l_{i,y}$ on $N_{i,y}$ satisfy the rules of \cref{lem:span} on the other vertices, by~\cite[Lemma~4.3]{Weak}. Changing the fixed measurement of $i$ does not change the kernel or form.
+
+\begin{lemma}\label[lemma]{lem:six}
+Let $P$ be of order two, satisfy \eqref{eq:nosplit}, have at least three vertices and have a connected six-ended network representation. Suppose $i\in P$. Fix measurements outside $P$ extending to a regular full measurement with rank two on $P$. Then a single linear form on the section $\pi_i=0$ of this partial measurement gives $l_{i,y}$ for every regular completion with $i$ active.
+\end{lemma}
+\begin{proof}
+The fixed measurements leave the same $K_P$. Indeed they cannot raise the order, and a completion of rank two on $P$ forces equality by \cref{lem:min}. In the remaining system the end code $N$ at zero on $P$ has dimension $b-2$, and $E_P$ is identified isometrically with $N^\perp/N$. All fifteen Lagrangian extensions of $N$ are matchings, by \cref{lem:all}. Partition the end positions by equality of their coordinates on $N$. Each class is even, because it is a union of pairs in any extension. There are at least $b-2$ classes. With $b$ or $b-1$ classes there would be at most three possible matchings. With two classes of size four and the rest of size two there would be at most nine. Hence there is one class of size six and all others are pairs. The code $N$ consists of all words constant on the classes.
+
+Consequently the given network can be connected to these six ends by a permutation, the remaining ends being paired. We use the actual bits at the six ends. In a connected network they and the plane coordinates determine the internal edge bits uniquely, since at a vertex any one bit and the plane coordinate determine all four bits. They depend linearly on the data. On $\pi_i=0$ the common bit at $i$ gives the desired form. In fact the transitions of a regular measurement have no closed trail in this network. Such a trail would give a nonzero projection kernel by putting ones on it and zeros elsewhere, using connectedness and the presence of free ends. At an active $i$ two distinct trails pass through it and the common bit is the value at their ends.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:h}
+Suppose $M$ is simple in the open setting of \cref{prop:expanded} and every side of order two with at least three vertices has a connected six-ended representation. There are forms $h_i$ on $M\cap\ker\pi_i$ agreeing with all $l_{i,y}$.
+\end{lemma}
+\begin{proof}
+For fixed $i$ all the other vertices are active somewhere in the family of the $N_{i,y}$ by \cref{lem:min}. By \cref{lem:span}(c) the span of these kernels has dimension at least $b-1+|V(M)|-1$. This is the dimension of $M\cap\ker\pi_i$, since activity implies full projection to $\hh_i$. If the graphs of the forms do not give a single form, their span violates the upper bound in \cref{lem:span}(d). Take a minimal violation with variable set $S$. It has rank one in the kernel family. In terms of the full measurements this means
+\[
+                         r(S\cup\{i\})=2 ,
+\]
+by simultaneous maximization at $i$ and $S\cup\{i\}$ and invariance under changing the measurement at $i$. Thus $P=\cl(S\cup\{i\})$ is a side of order two. The slice has a member of rank one on $S$ in the kernel family, since rank zero could not violate the bound. This member has rank two on $P$ in the full system. As all vertices outside $P$ are fixed on the slice, \cref{lem:six} gives one form on it. The kernels on the slice lie in a space of dimension at most $b-1+|S|$, by the fixed regular equations and the additional condition $\pi_i=0$ at an active member. The graphs therefore satisfy the same bound, a contradiction.
+\end{proof}
+
+The next observation will also be used when independence can be obtained only in a larger region.
+\begin{lemma}\label[lemma]{lem:cubic}
+Suppose $h_i$ agree with all active common values in a matching system. A regular partial measurement leaving a set $I$ of vertices, with $\Phi$ nonzero on its restriction but zero after any further regular single measurement, cannot have $|I|\le1$. If it has at least two vertices, their plane forms together have rank at most three on this restriction.
+\end{lemma}
+\begin{proof}
+For a full measurement the matching criterion applies. With one vertex, if active in a regular completion, its four forms are the four exposed end forms by~\cite[Lemma~4.4]{Weak}. If inactive at a regular completion, the one-vertex extension has zero response to the matching, so this plane is a direct summand on a line and its terms cancel. For the last assertion every nonzero local form at a remaining vertex divides the restricted alternating form in the exterior algebra, since the restriction to its kernel vanishes. The space of linear factors of a nonzero exterior three-form has dimension at most three, by extending a basis of the factors to a full basis of the dual space.
+\end{proof}
+
+\begin{theorem}\label{thm:test}
+There is a polynomial-time algorithm which decides if a system is a matching system and, if not, produces a regular full measurement giving a nonmatching.
+\end{theorem}
+\begin{proof}
+Apply \cref{prop:expanded} in the open setting and solve the affine linear equations $\Phi=0$ there. Solvability implies that all outputs are matchings. Conversely, in a matching system take the forms of \cref{lem:h}. Suppose there is a regular restriction with $\Phi\ne0$, with the number of unmeasured vertices as small as possible. There are at least two by \cref{lem:cubic}. Choose two of them. Simplicity and \cref{lem:min} give a full measurement with rank two on the pair. Its maximizers have the majority property and so do their restrictions to the fixed positions. We may therefore find a regular partial measurement on the same positions with $\Phi\ne0$ and with a completion of rank two on the pair. The two plane projections together are onto before measuring the pair, by the independent equations and the product of the two lines in the completion. This contradicts \cref{lem:cubic}.
+
+For a negative decision, fix one vertex at a time in the original system, retaining a negative decision. Such a choice exists at each step by composition of measurements. The resulting measurement can be made regular.
+\end{proof}
+
+\section{Finding a violation and moving it}\label{sec:ordinary}
+
+Let $L$ be a system on $B$ with $2d$ ends. A word of weight two in a self-dual code is called a pair. The pairs are disjoint, since distinct such words are orthogonal, and each splits off as a direct summand. Call the other ends unmatched. Suppose we are given a regular assignment $y^0$ with $2m$ unmatched ends. We work at this value of $m$ until we find an assignment with more unmatched ends, which we call an increase. We do not assume optimality of the input.
+
+For a regular full assignment $y$ with the given number of unmatched ends, set
+\[
+         W_y=\{w\in L[y]: w_t=0\text{ at the unmatched ends of }y\},
+                     \qquad q=d-m .
+\]
+We call it the ordinary space. Its end projection is the matching on the other ends, so it has dimension $q$. Throughout this section we keep the coordinates at the measured vertices. Unless otherwise indicated, a slice here consists of the regular assignments at the given level satisfying a fixed prescription on some of the vertices. We consider nonempty slices. Restricting to such a slice and passing to the system after its fixed measurements gives the same spaces under a common injective lift.
+
+\subsection{Single changes and paths}
+
+We recall the one-vertex rule~\cite[Lemma~4.1]{Weak} in its local form. At any visited $y$ and coordinate $i$ we can check the other two choices. Unless this gives an increase, the two rules of \cref{lem:span} hold on that coordinate line for the regular assignments with $2m$ unmatched ends. Write the measurement as $x_i=0$. On the full end code the response $z_i$ is a linear form. At an active vertex it is either the sum of two ordinary pair bits, or the sum of one ordinary pair bit and the bit of one unmatched end. In the first case changing $i$ reconnects the two pairs, and in the second it moves the unmatched end along the pair. These statements use only the two neighboring outputs in the proof of the one-vertex rule. In particular, in the second case the two other choices pair the formerly unmatched end to the two different ends of the ordinary pair. We say that $i$ uses that unmatched end.
+
+A step at $i$ is allowed for a map $X$ when $i$ is active on $N_y=W_y\cap\ker X$. A step allowed for the zero map is called an active step. All path operations below test the relevant coordinate line and may instead return an increase.
+\begin{lemma}\label[lemma]{lem:path}
+The following operations take polynomial time.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Given a path of single changes of constant $X$-rank, we can start at its first member and make only allowed steps to attain the kernel at the last member, or to increase the $X$-rank. If the given path ends with a first rise of rank, we can reach a rise by allowed steps.
+\item Given an assignment of $X$-rank $a$ and another at which $(X,Z)$ has rank greater than $a$, we can start at the first and by allowed steps either raise its $X$-rank or make $Z$ nonzero on its kernel.
+\item Given two assignments in a slice and, for each variable coordinate, an assignment in the slice at which it is active, we can connect the two assignments by active steps in the slice.
+\end{enumerate}
+In each assertion the algorithm may instead return an increase in the number of unmatched ends.
+\end{lemma}
+\begin{proof}
+For (a), process the path from the end. Suppose the suffix already uses allowed steps and the step preceding it, at $i$, is not allowed. At that step the kernels agree. Perform the suffix also on the first side, as long as the kernels agree and the two current members still differ at $i$. Each next step is available on both sides. If the $i$-step becomes allowed, insert it and follow the rest of the suffix. Until then equality of the kernels persists at constant rank. If the second path increases in rank, either the first does too or changing $i$ from the first to the second is now a rank increase, hence allowed. If the suffix ends without a rise or an insertion, we have attained its final kernel, even though the last assignment may differ at $i$. At each preceding stage only the kernel at the end of the new path matters. This replaces the original segment by one of at most the same length.
+
+At any visited assignment at least two choices at each coordinate maintain or increase the rank of a specified map, unless we find an increase in unmatched ends. This follows by considering the three hyperplanes in the active rule. For (b) we synchronize the two assignments, maintaining rank at least $a$ on the first for $X$ and greater than $a$ on the second for $(X,Z)$. The path on the first side up to the first rise or the common assignment gives (b) by (a).
+
+For (c), first connect the two assignments by synchronization. For any inactive step at $i$, we can reach an activation of $i$ by active steps using (b) with $X=0$, $Z=\pi_i$ and the supplied witness. Follow these steps on both sides of the inactive step up to the first activation of $i$. The spaces agree until then. At the activation we can cross at $i$ and return by the reverse path on the second side. Replacing each inactive step this way proves (c). All synchronizations are linear in the number of coordinates, and (a) uses at most a quadratic number of single-step checks in the length of its path.
+\end{proof}
+
+\subsection{Adding ends to the ordinary span}
+
+We give the linear construction of~\cite[Lemma~4.2]{Weak} in a form allowing some vertices to be inactive. Suppose $F\subseteq B$ and $W\subseteq L$ is zero on $B\setminus F$, contains $W_{y^0}$, and satisfies
+\begin{equation}\label{eq:dimW}
+       \dim W=q+|F|,\qquad
+       (y_i^0\pi_i:i\in F)\text{ maps }W\text{ onto }\F^F .
+\end{equation}
+View $W$ on $F$ and the old ends. Then $W^\perp/W$ has dimension $2m$. In each coset choose a representative satisfying the reference equations on $F$. It is constant on the old pairs by orthogonality to $W_{y^0}$. Reading its bits on the unmatched ends, in a specified order on a set $Z$ of $2m$ new ends, is an isometry
+\[
+                          W^\perp/W\simeq\F^Z .
+\]
+Indeed the choices differ by $W_{y^0}$ and only those unmatched bits contribute to the pairing. We denote the graph of the map from $W^\perp$ to $\F^Z$ by $M(W)$. This is the unique system whose section at zero on $Z$ is $W$ and whose reference matching links $Z$ to the specified unmatched ends. To see uniqueness, projection forgetting $Z$ is injective by the reference matching, and its image is $W^\perp$ by dimension and orthogonality. The reference matching specifies the quotient map.
+
+Since $L$ contains $W$, it is obtained by joining $M(W)$ to a system on $Z$ and $B\setminus F$. This follows by taking the quotient by $W$, with the coordinates of $B\setminus F$ left in place. In particular, if $M(W)$ is a matching system, no measurement of $L$ has more than $2m$ unmatched ends. Indeed every pair of old ends in the output of $M(W)$ survives, and there are at most $2m$ old ends left over. At equality all of $Z$ must be paired to distinct old ends.
+
+For a regular measurement at equality, every ordinary vector is in $W$. Indeed the ordinary pairs in the first system lift with zero on $Z$ and can be extended by zero on the other system. The lift in $L$ is unique. Conversely an element of $W$ satisfying the measurement rows on $F$ has zero $Z$-word, so it vanishes at all these unmatched ends. Thus if $W$ was spanned by ordinary spaces, it is now the entire ordinary span. Every maximizing regular assignment is regular on $W$ in the rows on $F$, since its kernel there is exactly the $q$-dimensional ordinary space.
+
+\begin{proposition}\label[proposition]{prop:find}
+Given $L,y^0$ as above, a polynomial-time algorithm returns one of the following.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item A regular measurement with more than $2m$ unmatched ends.
+\item The conclusion that $2m$ is the maximum, together with the active set $F$, the entire ordinary span $W$ satisfying \eqref{eq:dimW}, and a matching system $M(W)$.
+\item A slice in which $2m$ is the maximum and which is a minimal violation for the ordinary spaces at this maximum. The algorithm gives a list of assignments witnessing the excess dimension and activity of every variable.
+\end{enumerate}
+The same assertion holds within a slice supplied with an assignment, using only its variable positions as vertices.
+\end{proposition}
+\begin{proof}
+We first seek either (i), (ii), or a list witnessing excess dimension in a slice with all variables active somewhere on the list. Begin with $y^0$. Whenever an active vertex appears for the first time, retain an assignment witnessing this and make an active change there, adding the new assignment to the list. Process all newly seen activations. Write $F$ for the vertices encountered. The assignments differ from $y^0$ only on $F$. On the span $W$ of the listed spaces the measurement rows of $y^0$ have image the coordinate space on $F$. In order of first changes the new nonzero entries are triangular, as in \cref{lem:span}(c). If $\dim W>q+|F|$ we have the desired list with the other vertices fixed. Otherwise \eqref{eq:dimW} holds.
+
+Apply \cref{thm:test} to $M(W)$. A positive decision gives (ii) by the quotient argument above. If a regular nonmatching measurement is returned, synchronize it with $y^0$ on $F$, keeping the other vertices of $L$ fixed. On the first side use $\Phi$ on $M(W)$ with arbitrary local forms. On a full measurement only its end sum remains, so regular nonmatchings have the majority property by \cref{sec:systems}. On the second keep a regular assignment with $2m$ unmatched ends, unless we find more. By \cref{lem:path}(c) there is now a constructed path in $L$ from $y^0$ to the common assignment using active steps on $F$.
+
+If any space on the path is outside $W$, it supplies the desired excess. Otherwise we show along the path that $M(W)$ always gives a matching with the asserted correspondence of the unmatched positions to $Z$. At the start the rows are independent on $W$. When changing an active $i$, the new row is nonzero on the old kernel, so independence persists. With just this row undone, the section of $W$ has dimension $q+1$ and contains both consecutive ordinary spaces. They span it by the one-vertex rule.
+
+A vector in this section transverse to the old line has differences on exactly two pairs of the augmented matching. In the two-ordinary-pair case these are the pairs reconnected. In the other case they are the moving pair and the pair linking its unmatched position to $Z$, since the new $Z$-entries are zero on $W$. Orthogonality determines the response at $i$ on the augmented matching by these differences. Hence changing $i$ reconnects these two pairs in $M(W)$ and makes precisely the prescribed change on the old ends. This is the single-step argument of~\cite[Lemma~4.2]{Weak}. At the common assignment it contradicts the nonmatching we retained.
+
+Given a list witnessing excess in a slice with variable set $S$, test its immediate subslices by the preceding procedure. All three choices at each variable have witnesses, by changing it at a listed activation, unless an increase is found. If a test yields excess, it supplies a new list on a strictly smaller variable set. Continue there.
+
+If every test gives (ii), the current slice has true maximum $2m$, since the immediate subslices cover it. No further subslice with maximum $2m$ can violate the bound inside a successful test. Indeed at any maximizing member the rows on the active positions of that test are independent on its span, as proved after \eqref{eq:dimW}. Fixing rows thus leaves dimension at most $q$ plus the number of remaining variables. We have obtained (iii). A slice on zero or one variable cannot have excess under the rules. There are at most $|B|$ strict decreases, with a polynomial number of tests at each, and lists can always be reduced to witnesses for a basis together with the activations.
+\end{proof}
+
+
+\subsection{Distinct unmatched ends}
+
+For the following statement a minimal violation is supplied with its list as in \cref{prop:find}. The maximum is required only in that slice. Its variables all occur actively somewhere there. We choose any one of them as a representative.
+
+\begin{lemma}\label[lemma]{lem:move}
+Given a minimal violation on $S$, a representative $i\in S$, and a regular measurement at level $2m$ with $i$ active, either $i$ uses one unmatched end there or one can find an increase in polynomial time.
+\end{lemma}
+\begin{proof}
+First consider the slice itself. In the family on that slice $r(S)=1$ by \cref{lem:span}(d). At an activation of $i$, the common kernel on $S$ is therefore $N_y=W_y\cap\ker\pi_i$, of dimension $q-1$. If $i$ used two ordinary pair bits, the end projection of this kernel would consist of $q-2$ independent pairs and one class of four equal bits. Every ordinary space on the slice contains this kernel. Its matching must use precisely these $2q$ positions, retaining the $q-2$ pairs. After projection of the fixed measurements the span is isotropic on the $|S|$ planes, four end coordinates, and the $q-2$ fixed pair lines. Its dimension is at most $|S|+2+q-2$, contradicting the violation.
+
+We describe how to move a list with excess. For a variable set $U$ we include in the list paths in its slice from a designated member to all the others. Such paths are obtained by synchronization, unless an increase is found. The section at $\pi_U=0$ is constant along each path, by the single-change rules. We test the coordinate lines on the paths whenever we use these rules.
+
+If $k$ is active on the common section, then $k\notin U$ and we can change $k$ at every member of every path. The new paths are again paths in a single $U$-slice, of the same lengths, and their members have a common section at $\pi_U=0$. The section may have changed. Excess is preserved by the clearing argument after \cref{lem:span}, applied to the old common section. Each activation at a variable $h\in U$ is preserved too. Indeed we can clear its witness at $k$ by adding a common vector zero on $U$, and the new ordinary space has a vector nonzero at $k$. In particular, the new member witnesses joint rank two at $h,k$. The designated member can therefore follow a whole path allowed for $\pi_U$, carrying the list with it.
+
+Apply this observation with $U=S$ and change a position $j$ active on the common section. Test all immediate subslices of the new $S$-slice as in \cref{prop:find}. We claim that the new slice is again minimal unless we obtain an increase. If the tests do not certify minimality and give no increase, they provide a minimal violation on some $U\subsetneq S$. Choose $h\in U$ and designate a member of this violation active at $h$. Its rank on $U$ is one. In the new $S$-slice we still have a witness of joint rank two at $h,j$ from the change at $j$. Apply \cref{lem:path}(b) within the new $S$-slice with $X=\pi_U$ and $Z=\pi_j$, carrying the list of the violation on $U$ along the allowed path.
+
+If $j$ becomes active on the common kernel, undo the change at $j$ on this list. The resulting excess is in a proper subslice of the original $S$-slice, which is impossible. If the rank on $U$ rises, the transported list still has excess and activations for all of $U$, and now includes a member of rank at least two on $U$. Either an immediate subslice yields a smaller violation by the same tests, or all pass. In the latter case the new $U$-slice is minimal with true maximum $2m$, contradicting \cref{lem:span}(d). In the former case repeat with the strictly smaller set. At every restart the witnesses of joint rank two with $j$ are still available in the new $S$-slice for every remaining variable. Thus this procedure terminates in polynomial time and proves the claim unless it produces an increase.
+
+The paths incorporated in a list need be constructed only once during its transport. At a restart we use a fresh list from \cref{prop:find}. We have at most $|S|$ restarts, and these do not call the transport algorithm recursively. Thus all operations so far take polynomial time, without any assumption on the maximum in an untested slice.
+
+Finally, take the entire family of measurements at level $2m$. We synchronize an activation of $i$ in the original slice with the supplied measurement, keeping $i$ active. This is possible by the rank rule with $X=\pi_i$. By \cref{lem:path}(a) the kernel $W_y\cap\ker\pi_i$ at the target $y$ can be reached by changes active on the kernel at $i$, since this rank cannot exceed one. At every step this is the common kernel of the current minimal slice, so the step is outside $S$ and the preceding argument applies. We test the target line at $i$ as well. At the end the common kernel projects on the ends to $q-1$ independent pairs, by the first paragraph. This distinguishes the one-pair case from the two-pair case at the target.
+\end{proof}
+
+\begin{proposition}\label[proposition]{prop:bound}
+Suppose that representatives $i_1,\ldots,i_a$ of supplied minimal violations have joint rank $a$ on an ordinary space. Unless an increase can be found in polynomial time, $a\le 2m$.
+\end{proposition}
+\begin{proof}
+By \cref{lem:move} the representatives use single ordinary pair bits and single unmatched ends. The ordinary pairs are distinct by independence. Suppose $i,j$ use the same unmatched position $t$. Undo their two measurements, retaining $x_i=x_j=0$ as reference. We can choose lifts of the unit values in $(x_i,x_j)$ with end parts
+\[
+                         e_\alpha+e_t,\qquad e_\beta+e_t,
+\]
+where $\alpha,\beta$ are one position of the respective ordinary pairs and $e$ here denotes a unit vector on the ends. Indeed the responses on the code specify these parts modulo the self-dual code. The two cross entries, $z_j$ on the first lift and $z_i$ on the second, sum to one by isotropy. Suppose the first is one. Change the measurement at $i$ to the line of the first lift. The new ordinary pair $\{\alpha,t\}$ has response one at $j$, and the old pair of $j$ still has response one there. This contradicts \cref{lem:move} applied at $j$, or gives the desired increase. Thus the unmatched ends are distinct.
+\end{proof}
+
+\section{A circle graph at a prescribed tangle}\label{sec:grid}
+
+In the grid theorem, passing to a minimal graph of large rank-width can place the resulting vertex-minor entirely in a small side of a given tangle. We need to retain the location of its vertices. The following version suffices. The hypothesis on $H$ lets us use the alternatives giving arbitrary graphs in the proof of the grid theorem.
+
+\begin{theorem}\label{thm:root}
+For fixed $H$ and a fixed circle graph $J$, there is an integer $k_0$ with the following property. From a graph $G$ excluding $H$ as a vertex-minor and a tangle $\cT$ of order at least $k_0$, one can obtain $J$ as a vertex-minor on a set independent at $\cT$. With the rank oracle for the tangle, the operations can be found in polynomial time.
+\end{theorem}
+
+We use the terminology and results of Geelen, Kwon, McCarty and Wollan~\cite[\S\S4--7]{GKMW}. We give details of how the location is preserved. All constructions of induced subgraphs up to local equivalence can be performed in the original graph. If a vertex is discarded during such a construction we ignore it for the remaining operations of that construction. Local complementation restricts correctly to an induced subgraph containing its center. At the end we have a locally equivalent graph on the whole vertex set, with the specified induced subgraph. Thus the original cut-rank function, and the original tangle, are available at every new application of a linking result.
+
+\subsection{Rows and links}
+
+A row is an ordered list of distinct vertices. Two disjoint rows of equal length are coupled if the matrix between them is an identity or a triangular all-one matrix (ones on and above, or on and below, the diagonal), or the complement of one of these. Restrictions to corresponding subsequences remain coupled. A row will be used with a bound $f$ such that each small side of order $s$ contains at most $f(s)$ of its entries. For a row independent at the tangle we have $f(s)=s$. If a new row is coupled to such a row with bound $f$, it has bound $f(s)+s+1$. Indeed the rows of any $j$ selected positions to the old row have rank at least $j-1$, and at most $f(s)$ columns have to be dropped to use the cut. The same argument applies to a submatrix of full row rank. Boundedly many iterations of this observation give bounds independent of the length of the rows.
+
+For disjoint sets $S,T$ write
+\[
+      \kappa(S,T)=\min_{S\subseteq X\subseteq V\setminus T}\rho_G(X).
+\]
+If both sets contain sufficiently long rows with given bounds, then $\kappa(S,T)$ exceeds any prescribed fixed number, provided the order of the tangle is sufficiently large. This follows by considering the small side of a separating cut. The disentangling lemma~\cite[Lemma~4.3]{GKMW} gives the following construction when the rank directly between $S$ and $T$ is less than $l$ and $\kappa(S,T)$ is sufficiently large in terms of $l$. Preserving the induced subgraph on $S\cup T$, we obtain two $l$-sets $Z_1,Z_2$ off that union, with full row rank to $S,T$, respectively. Either they coincide or they are disjoint with an invertible matrix between them.
+
+For fixed sizes of $S,T$ this construction is polynomial. In the proof of~\cite[Claim~4.3.1]{GKMW}, two equal columns to $S\cup T$ permit removal of one vertex, retaining the induced graph and $\kappa$. One tests deletion and the other indicated operation, local complementation or a pivot according as the two are nonadjacent or adjacent, with the restoring local complementation in the nonadjacent case. The connectivity test is a constrained submodular minimization. When there are no equal columns at most $2^{|S|+|T|}$ vertices remain outside the prescribed sets. The rest of the proof of that lemma uses only this bounded graph. The local operations lift as described above.
+
+\begin{lemma}\label[lemma]{lem:stars}
+Given fixed $a,b$, at sufficiently high tangle order we can obtain, up to local equivalence, an induced disjoint union of $a$ stars each with $b$ leaves, with the leaves independent at the tangle. This can be done in polynomial time.
+\end{lemma}
+\begin{proof}
+Start with an arbitrarily large fixed independent set of the tangle matroid, obtained greedily. By Ramsey's theorem it contains a large clique or coclique. In the clique case, complementing at one vertex and discarding it gives a coclique. We use its singletons as columns. Our inductive construction maintains disjoint anticomplete copies, called columns, of a connected graph on $s$ positions. Each position across the columns is a row with a bound as above. The columns retain a specified subset of the initial independent vertices.
+
+Split a sufficiently large family of columns into two batches and use the linking construction with $S,T$ the unions of the batches. Its hypotheses hold because the batches are anticomplete and each contains a long row. As in~\cite[Lemma~6.3]{GKMW}, we can retain corresponding lists of columns in each batch and corresponding elements of $Z_1,Z_2$ such that a position of the first batch is coupled to $Z_1$, a position of the second to $Z_2$, and the two new rows, if different, are coupled to each other.
+
+To see the extraction, first take independent rows to $Z_1$ in one position of the first batch by subadditivity of rank. Keep a nonsingular minor, and carry its selected indices through the invertible matrix to $Z_2$ if the sets are different. Take independent positions on the second side in the same way, restricting back through the minors. The coupled-pair lemma~\cite[Lemma~5.2]{GKMW} applied successively along this chain gives the lists, with the next list ordered at each step. All these restrictions can leave any prescribed fixed length by making the initial $l$ large enough. The new rows consequently have bounds depending only on the earlier bounds.
+
+Group the two corresponding old columns and the one or two new points as a new column. By Ramsey's theorem on ordered pairs of columns we may arrange that adjacency between positions in different columns depends only on their positions and on which column comes first, and that the graph within a column is fixed. If the two orders give different answers for some two positions, those rows induce a half graph between them, each row itself being a clique or a coclique.
+
+In this case we can obtain a path of any prescribed fixed length on these rows. Indeed, after reversing orders or interchanging rows, the relation across them is $i\le j$ or $i<j$. We may use a last vertex of the first row and a first vertex of the second, outside the retained intervals, to complement each clique row to a coclique without changing the retained bipartite graph. By interleaving the retained indices we get an upper triangular matrix of ones with diagonal included. Pivoting on a full nonsingular matching of this bipartite matrix gives its inverse, up to transposition and labelling. This is ordinary binary elimination by edge pivots, and the inverse is bidiagonal, giving a path.
+
+The path contains as many independent points at the tangle as needed. At each choice the closure of the preceding points, of rank below the tangle order, is contained in a small side of that order by the definition of $r_{\cT}$. The two row bounds thus suffice. We can shorten the path to the selected points in their path order by suppressing unwanted degree-two vertices by local complementation and deletion, and trimming the ends.
+
+Otherwise the matrix $D$ of adjacencies between distinct columns is symmetric. We can clear it while keeping the difference between the within-column graph and the off-diagonal part of $D$ unchanged. When $D_{ii}=1$, local complementation at position $i$ of a spare column updates $D$ to $D+D_{\cdot i}D_{i\cdot}$. When the diagonal is zero and $D_{ij}=1$, pivoting on these two positions in distinct spare columns updates $D$ by adding $D_{\cdot i}D_{j\cdot}+D_{\cdot j}D_{i\cdot}$. The same formulas hold off the diagonal within every retained column. These are symmetric elimination steps, discarding the spare columns. After clearing $D$, each old copy is intact and the coupled chain has an edge at each of its successive positions within the new column. Thus each new column is connected and retains the two old sets of specified vertices.
+
+Only a fixed number of doublings is needed to make the number of specified independent vertices in each connected column as large as desired. All required lengths may be chosen backwards, since at each stage the new row bounds are independent of the lengths. In a connected graph we can retain connectivity on any given nonempty subset by removing the other vertices one by one. At a cut vertex we first locally complement, joining neighbors from distinct components of its deletion. The resulting graph after deletion is connected, since every component has such neighbors and every piece left within a component still reaches one. At a non-cut vertex deletion suffices.
+
+On the specified vertices we can now apply~\cite[Lemma~7.1]{GKMW}, which gives a large induced path, star or clique in a sufficiently large connected graph. A clique gives a star by one local complementation. A path gives disjoint stars by using separated odd-order subpaths and measuring alternate internal vertices. Explicitly, on a path with vertices $1,\ldots,2b+1$, imposing zero second coordinate on the even vertices makes all odd first coordinates equal, with odd second coordinates of sum zero. Exchanging the two plane coordinates at all but one of the odd vertices gives a star. This handles also the earlier long-path case. Every size used in the construction is fixed before processing $G$.
+\end{proof}
+
+
+\subsection{From the rows to a grid}
+
+\begin{proof}[Proof of \cref{thm:root}]
+Recall that an $(n,m,l)$-constellation~\cite[Definition~6.1]{GKMW} consists of $n+m$ stars whose centers form a coclique and disjoint coclique leaf rows of length $l$. Each center sees just its own row. The graph describing which pairs of rows are coupled is connected on $n$ of the rows and has $m$ further isolated vertices. Along its edges the matrices are matchings or coupled half graphs, and elsewhere the rows are anticomplete.
+
+For fixed $n,m$ we can obtain these constellations with leaf rows as long as desired, with bounds on the rows independent of the desired length. For $n=1$ use \cref{lem:stars}. For the induction use the augmentation in the proof of~\cite[Lemma~6.6]{GKMW}, starting with $(n-1,m+1,l')$. The only connectivity requirement in the augmentation, the lower bound on $\kappa$ between the connected part and the remaining stars, holds by the row bounds when $l'$ and the tangle order are large. Lemmas~6.3 and~6.5 there supply the augmentation. The first new row is coupled to an old leaf row and the second, if distinct, is coupled to another old row. In both cases of the proof of Lemma~6.6 the retained rows are restrictions of these and of the old rows. In particular the choice of a new center by a pivot consumes an entry and does not require any bound on the locations of the centers.
+
+For constructivity, the adjustments of Claim~6.6.1 there are simultaneous local complementations on the leaves of the isolated star when the required center adjacency is absent. Case~2 converts the two new rows to the one-row augmentation and Case~1 gives the larger constellation. Thus the choices in that proof require only the linking construction and operations on bounded induced subgraphs.
+
+Take $m=0$. By~\cite[Lemma~7.1]{GKMW} we can restrict the connected graph on rows to a large star, clique, or path. A sufficiently large star gives $H$ by Lemma~7.4 there. A sufficiently long path or a sufficiently large clique with matching couplings gives $H$ by Lemma~7.3. Consequently, for every fixed $u$ we obtain $u$ rows with the following property, of any prescribed length, and with bounds independent of this length. Between row $i$ and row $j$ for $i<j$, the relation is $s\le t$ or $s<t$ in the row indices $s,t$. For the clique case this is the Ramsey step of Lemma~7.7 there, reversing the list of rows if necessary.
+
+In the path case we give the details on row restrictions in~\cite[Claims~7.8.1--7.8.4]{GKMW}. A run of matching couplings has bounded length, by the exclusion of $H$ and~\cite[Lemma~7.3]{GKMW}. We can therefore keep $u$ rows joined in order by half graphs with intervening matching runs. More precisely, we keep the last row of each of $u$ consecutive maximal blocks of rows joined by matchings, counting singleton blocks. We discard the other centers.
+
+Between successive retained rows we have a half graph with matrix $U$ followed by zero or more identity matrices. Beginning just after the half graph, we locally complement at every vertex of each intervening row in turn and discard that row. Each step passes $U$ on to the next row, keeps that next row a coclique and adds the off-diagonal part of $UU^t$ within the left retained row. It does not affect incidences with retained centers. On positions of a single parity the off-diagonal entries of $UU^t$ are constant, since they count a common prefix or suffix modulo two. We keep the odd positions in every row and complement at the corresponding center whenever a retained row is a clique. This gives coclique rows and preserves all the half graphs.
+
+By shifting the starting positions successively by zero or one relative to the preceding row, each matrix can be made upper triangular with ones on the diagonal or its complement, at a total loss of at most $u-1$ positions. Indeed the relations $s<t$ and $s\ge t$ change to $s\le t$ and $s>t$ on shifting the right row by one. Claim~7.8.3 of~\cite{GKMW} makes all matrices upper triangular by pivots at a center and the first entry of its row, dropping the first position in all rows at each step. Claim~7.8.4 then produces the required relations on all pairs of rows, halving the length at each of $u-1$ steps. Its argument with initial length $2^{u-1}l$ gives final length $l$. The number of original rows needed depends only on $u,H$, and every final row is contained in an original leaf row.
+
+For an $a$ by $a$ grid use $u=a^2$ rows. In row $(i-1)a+j$ choose one position, with positions strictly increasing in the order of $(j-1)a+i$, for $1\le i,j\le a$. We can choose each point outside the closure of its predecessors, reserving a sufficiently long interval of positions for each choice, by the row bounds. As in~\cite[Lemma~7.6]{GKMW}, the two orders are precisely the two lexicographic orders giving the comparability grid. This gives an induced grid on an independent set. By~\cite[Lemma~3.1]{GKMW} a sufficiently large such grid gives $J$, and its retained set is still independent. The construction of the fixed minor inside the grid can be fixed in advance. All unbounded input operations in the argument are polynomial, as required.
+\end{proof}
+
+\section{The reference graph and an exceptional side}\label{sec:ref}
+
+\subsection{Polynomial-time choices}
+
+We prove \cref{thm:star} by contradiction. We may assume $H$ nonempty. We explain the quantifiers so that the use of maxima over measurements will not require an optimization oracle. We will first maximize two integers belonging to the reference graph, then the size of an independent collection of violations. At the last maximum the algorithm of \cref{prop:find} will certify a statement about \emph{all} measurements.
+
+If the theorem fails, take a sequence of instances $(G_n,\cT_n)$ of tangle orders tending to infinity on which no fixed polynomial-time algorithm gives stars of bounded perturbation rank on infinitely many indices. To obtain this sequence, list clocked deterministic polynomial-time algorithms with the two tangle oracles. The orientation oracle may return a fixed symbol on queries of order outside its domain. At index $n\ge1$ use order $n+3$ and rank bound $n$, and require failure of the first $n$ algorithms. If this is impossible at some index, run that finite list and verify the answers as in \cref{sec:local}. This would give the theorem. The list is used only to express the negation of the polynomial-time assertion.
+
+We use two indices. For the input index $n$ take a nonprincipal ultrafilter. A second index $j$ with a nonprincipal ultrafilter allows the size of a finite reference graph to grow. Writing $\mathcal V,\mathcal U_0$ for the filters on $n,j$ respectively, an assertion $P(j,n)$ holds almost everywhere if
+\[
+        \{j:\{n:P(j,n)\}\in\mathcal V\}\in\mathcal U_0 .
+\]
+We suppress both indices. Boundedness and growth refer to this convention. The graph $G=G_n$ and $\cT=\cT_n$ are independent of $j$. We say a choice is \emph{available} if, for almost every fixed $j$, it can be made on almost all inputs in the sequence by a fixed deterministic polynomial-time algorithm for that $j$. This allows composition of polynomial-time procedures, including ones whose constants depend on the reference graph. It does not allow an arbitrary measurement string on the input vertices.
+
+An available star of bounded perturbation rank is a contradiction. Indeed fix one $j$ for which its algorithm works and the bound holds on a set in $\mathcal V$. The algorithm occurs at some finite place in the list. On that set, $n$ can be taken larger than both this place and the rank bound.
+
+At each fixed $j$ the reference graph will have a fixed finite size, independent of $n$, with its vertices numbered. Any choice from a finite set specified in those indices can be held constant on a set in the inner ultrafilter. For example, any sequence of subsets of the reference positions is available. The set $V(G_n)$ can have unbounded size even for a fixed $j$, and the program for this $j$ must work without advice depending on $n$. For a statement about finite data that holds almost everywhere for every sequence of objects, we can assert it simultaneously for all such objects almost everywhere, by selecting a failing object otherwise. This last argument would not justify passing from available sequences of input vertices to all input vertices.
+
+In a finite test on reference subsets, if a bounded witness exists for every sequence of requests, a smallest witness has bounded size, uniformly over those requests, by taking a worst request. Finally, if we can obtain every fixed target almost everywhere, we can take targets growing sufficiently slowly with $j$. For each initial list of targets the set of $j$ where they are all possible belongs to the outer ultrafilter. We may use the longest such initial list of length at most $j$. All of these conventions also apply to available constructions with a fixed target, since programs for different $j$ may be different.
+
+\subsection{Labelled reference graphs}
+
+We specify the data from~\cite[\S\S5--7]{Weak} used in the proof. Let $Q$ be a sequence of connected four-regular graphs with girth and order tending to infinity and satisfying \eqref{eq:edgecut}. Its vertices $T$ will be an independent set at $\cT$. Cut $m$ edges at mutual distances tending to infinity and put a fixed self-dual code $C_0$ with no pairs on their $2m$ free ends. The case $m=0$ is allowed. There are $r$ binary label rows on the edges, zero on the cut edges and of total sum zero. The matrix $\beta$ with these rows is required to satisfy
+\begin{equation}\label{eq:dense}
+         \min_{U\subseteq T} |\supp(\xi^t\beta)\mathbin{\triangle}\delta_Q(U)|
+                         \longrightarrow\infty\qquad(0\ne\xi\in\F^r).
+\end{equation}
+For each fixed $r,m$ the underlying graphs, positions and labels with these properties can be prescribed by~\cite[\S7.1]{Weak}. Their size is fixed at each $j$.
+
+In the labelled network the bits at the two ends of an uncut edge are $w_e,w_e+\beta_e^tc$, where $c\in\F^r$ and $\beta_e$ is the label column. The four bits at each vertex have even sum and define its plane coordinate as before. The auxiliary dual coordinate is
+\[
+                  a=\sum_e\beta_e w_e+Kc,\qquad
+                  K+K^t=\sum_e\beta_e\beta_e^t .
+\]
+The reference system uses $a=0$ with any such $K$. On cutting the network into two pieces the labels on the legs can be distributed to balance the two sums of labels, and the dual coordinates add up to a possible symmetric shear in $c$. The value of $c$ is intrinsic on any subgraph on which the label sums on cycles span $\F^r$, by~\cite[eq.~(6)]{Weak}.
+
+We call $(r,m)$ attainable if a regular measurement of $B=V(G)\setminus T$ obtaining such a reference system, including the identification in local coordinates and the independent set $T$, is available. Regularization is effective by \cref{sec:systems}.
+\begin{lemma}\label[lemma]{lem:attain}
+There is an attainable pair with $r$ maximum and, subject to this, $m$ maximum.
+\end{lemma}
+\begin{proof}
+For $(0,0)$ use \cref{thm:root} on the circle graphs given by Euler tours of the prescribed four-regular graphs. We explain why the maximization argument of~\cite[Proposition~7.1]{Weak} applies with both additional requirements, location and availability.
+
+A bounded region containing the endpoints of the cut edges induces a forest. After the cuts each of its components has at most one leg to $C_0$, by the separation of the edges and the girth. Measuring by transitions carries these legs to distinct exterior ends and pairs the others. All $c$ are free, and so the rewiring in~\cite[Corollary~5.3]{Weak} applies. It permits any fixed network of wires and four-valent vertices with the code plugged in and any labels of total sum zero, up to the auxiliary shear. Its routing input is~\cite[Lemma~5.2]{Weak}, using the labelled tour graph results in~\cite{BGMMW}.
+
+New reference vertices are selected among $T$, so they remain independent at the tangle. For fixed $j$ every operation after the available reduction is on a fixed finite reference network. Thus the prescribed transitions, local bases and resulting code and shear can all be fixed in the inner ultrafilter.
+
+By~\cite[Lemma~6.3]{Weak} exclusion of $H$ bounds $r$ and the minimum dimension $s$ of the space of pair differences of $C_0$, minimized over partitions into pairs. More explicitly, if the ends in the chosen partition have values $u_i,v_i$, the difference space is the image of the code under $(u,v)\mapsto u+v$. Its dimension is $s$.
+
+If $m$ is unbounded for the largest $r$, in a minimizing partition some nonzero column of an $s$-row matrix of pair differences occurs arbitrarily often. Here zero columns would be pairs in $C_0$. Using this column in a basis and identifying the other basis pairs leaves a single difference variable with arbitrarily many occurrences~\cite[Lemma~6.1 and proof of Proposition~7.1]{Weak}. One may place these occurrences on any prescribed even support in a fixed new graph and place the surplus two at a time in series. This gives one additional label row, with the old $r$ rows still arbitrary. Taking the fixed targets to grow slowly gives $(r+1,0)$ with \eqref{eq:dense}, a contradiction.
+\end{proof}
+
+Fix the maximizing pair, its reference, and the measurement $y^0$ on $B$. In $L=L_G$ write its equations as $x_b=0$. The coordinates $z_b$ on the regular lift of the reference system are forms $p_b$ on that system.
+
+\subsection{Regions and their lifts}
+
+All regions below contain the endpoints of the $m$ cut edges. We call a region separated if the distances between its components tend to infinity. Every bounded set is contained in a region, by adding vertices having two neighbors already present, and in a separated one by also joining components at bounded distance. These operations stay bounded by the girth, as in~\cite[\S5.2]{Weak}.
+
+The exterior $T\setminus X$ of a region is connected. For $X\subseteq Y$ the forest on $Y\setminus X$ has inputs from $X$ and outputs to the new exterior. There are \emph{exposing} transitions, carrying the old ends to distinct new ends and pairing the rest. The extra output pairs over such transitions span all assignments with input zero on the intervening forest~\cite[Lemma~5.1]{Weak}. If $X$ is separated, each new tree has at most one input, so every transition is exposing.
+
+For a region $X$ let $D_X$ be the ends along its cut, $|D_X|=2d_X$, and $t=|T|$. In the exterior the space $O_X$ of internal cycles with all label sums zero has zero interface. With zero coordinates on $X$ it is contained in the reference system. By~\cite[\S\S5.1 and 7.2]{Weak},
+\begin{equation}\label{eq:interface}
+ O_X^\perp/O_X\simeq \cP(D_X)\oplus\hh^r,\qquad
+ \dim O_X=t-|X|-d_X+1-r
+\end{equation}
+in the space on the exterior. Every interface value occurs. Put
+\[
+       B_X=\{b\in B:p_b(O_X)=0\},\qquad V_X=X\cup B_X .
+\]
+These definitions use the regular lift in $L$. After measuring $B\setminus B_X$ at reference, $O_X$ occurs supported on the exterior, since the coordinates at $B_X$ vanish on its lift. Quotienting by $O_X$ in \eqref{eq:interface} leaves a system on $V_X$ and the interface. We impose $c=0$, discard $a$, and take the inverse image from $\cP(D_X)$ to even end words. Write $\cL_X$ for the resulting system on $V_X,D_X$. Although $X$ and $D_X$ are bounded, $B_X$ need not be.
+
+\begin{lemma}\label[lemma]{lem:charts}
+The following assertions hold for every sequence of regions.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Every $b\in B$ belongs to $B_X$ for some region $X$, with a uniform bound on the required size.
+\item Measuring $B_X$ at reference and $X$ by any transitions in $\cL_X$ is regular and gives $2m$ unmatched ends. No available regular full measurement of $\cL_X$ gives more.
+\item If $X\subseteq Y$, measuring $B_Y\setminus B_X$ at reference in $\cL_Y$ gives $\cL_X$ joined to the intervening forest. Exposing transitions preserve regularity and the number of unmatched ends in both directions. The ordinary spaces lift with a direct summand of $d_Y-d_X$ new pair bits followed by a common linear injection.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+These are the localization and region assertions of~\cite[Lemmas~7.2 and~7.3]{Weak} with the upper bound in (b) required only for available choices. We check the uses of maximality. After quotienting, $c$ is free already at the reference measurement, by the forest description. Any regular measurement at $c=0$ leaves $c$ free, since its equations are onto on the zero section. In detail, to realize a prescribed $c$, take any vector with that value and use the zero section to clear its measurement rows.
+
+If an available such measurement had more unmatched ends, its code at $c=0$ would be of bounded size. The translate of this code at general $c$ can be absorbed in the leg labels by~\cite[\S5.1]{Weak}. Rewiring on the reference positions as in \cref{lem:attain} would increase $m$. The same reasoning rules out an available extra label satisfying \eqref{eq:dense} with its variable free.
+
+For (a), a vertex failing localization can be chosen by maximizing the minimum size of a set witnessing membership. For this finite test use nonempty sets satisfying the neighbor condition on regions and containing the prescribed endpoints, with size $t+1$ assigned in the absence of a witness. For each fixed $j$ these tests use only finitely many subsets of $T$ and linear algebra on the input. Thus the vertex is available if the required sizes are unbounded. On any fixed initial region represent its $p_b$ on $O_X$ by an edge row of the exterior. A bounded support modulo cuts and old labels would give a bounded witness by including the support endpoints. Hence this row satisfies \eqref{eq:dense} with the old rows. Keeping $b$ and measuring $z_b=0$ frees the new variable together with $c$, by the calculation of~\cite[Lemma~7.2]{Weak}: the new variable equals $x_b$ by pairing with a cycle on which $p_b=1$, and that cycle clears $z_b$ without changing any variable. The construction is available, a contradiction.
+
+The reference and joining statements follow from~\cite[Lemma~7.3]{Weak} without using its upper bound. In particular the quotient at the two cuts uses the same $c$, and at $c=0$ bits propagate without a change.
+\end{proof}
+
+
+\subsection{Retaining a whole side}
+
+In a region call a list of distinct representatives independent if they have supplied minimal violations as in \cref{lem:move}, and a regular measurement with $2m$ unmatched ends has joint rank equal to their number on its ordinary space. The slices and the joint witness can use different assignments. These data persist in larger regions by \cref{lem:charts}(c). In fact, fixing the new measurements at reference and at exposing transitions gives exactly the old slice, with the same increase in span dimension and in $q$ on every subslice. We can take common enlargements whenever needed.
+
+Choose an available independent list $I$ of largest fixed length $a$, with its data available. Such a length exists, allowing zero, by \cref{prop:bound,lem:charts}. By extending all the data we may take the joint witness $y^*$ in a separated region $X_*$. If $a=0$ any reference assignment in such a region suffices. We next show that fixing a suitable entire side to its values in $y^*$ suffices to obtain \eqref{eq:dimW} in all regions containing $X_*$. The size of that side will play no role.
+
+\begin{proposition}\label[proposition]{prop:side}
+There is an available $S_0$ with $I\subseteq S_0\subseteq V_{X_*}$ such that
+\[
+       \rho_G(S_0)\le a+\ell,\qquad \ell=r+\max(m-1,0).
+\]
+Fix $S_0$ at $y^*$. For every $X\supseteq X_*$ the remaining system from $\cL_X$ has maximum $2m$ unmatched ends, and \cref{prop:find}(ii) holds with available data. Every remaining vertex is active in some such region.
+\end{proposition}
+\begin{proof}
+Use $E_0=B\cup X_*$, with the measurement rows of $y^*$ on $V_{X_*}$ and the reference on the other vertices of $E_0$. Denote this map on $L$ by $P_0$. In any enlargement $Y$ start by extending $y^*$ at reference and by transitions of the intervening forest. These choices all preserve rank $a$ on $I$. We use kernels
+\[
+                     N_y=W_y\cap\ker\pi_I
+\]
+at that rank. Changes active on such a kernel stay at rank $a$, since $a=|I|$.
+
+Take the enlargements of size at most a sufficiently large fixed bound, including $X_*$, and their starting assignments. We take all transition choices on $Y\setminus X_*$ as starts. At each start we process activations on the kernel in $E_0\cap V_Y$. Whenever a new coordinate occurs actively, retain its witness and change it from that witness, adding the new assignment to the list. Continue until all activations on all listed kernels in these positions have been processed. Only a linear number of changes per start is required. Write $F_0$ for the union of positions seen actively and put $S_0=E_0\setminus F_0$.
+
+All these choices are available. In particular the bound on the region sizes is fixed and for fixed $j$ all the enlargements and starts on reference positions form a finite family independent of $n$. For each start we process the vertices of the input by linear algebra, with ties broken by input order. Any increase found in the procedure would contradict \cref{lem:charts}(b). The kernels vanish on $I$.
+
+The fixed bound on enlargement sizes can be chosen so that $B\setminus B_{X_*}\subseteq F_0$. For such a $b$ take a region $Y$ containing $X_*$ with $b\in B_Y$, of uniformly bounded size by \cref{lem:charts}(a). A cycle $u\in O_{X_*}$ with $p_b(u)=1$ lifts at reference with zero on $V_{X_*}$. In $Y$ use its bits on the intervening forest and choose compatible transitions. All inputs are zero, so the ends continuing the old unmatched ends have zero entries. The vector satisfies $y^*$, gives an ordinary kernel vector, and activates $b$. Thus $S_0\subseteq V_{X_*}$.
+
+For the cut estimate lift the listed kernels back to $L$ as in~\cite[proof of Proposition~8.1]{Weak}. At $c=0$ the auxiliary dual value is unique because $c$ is free. Take all compatible exterior vectors and lift through the regular reference equations on $B\setminus B_Y$. At the initial region the lifted kernel has dimension
+\begin{equation}\label{eq:lift}
+     d_{X_*}-m-a+\dim O_{X_*}-\mathbf1_{m=0}
+                  =t-|X_*|-\ell-a.
+\end{equation}
+Indeed the raw all-one word with zero vertex coordinates is in the ordinary kernel precisely for $m=0$, accounting for passage to $\cP(D_{X_*})$. This lifted kernel lies in $\ker P_0$.
+
+The span of all the lifts vanishes on $S_0$, and under $P_0$ its image contains the coordinate space on $F_0$. At each first activation the change yields a vector nonzero in the new row, with all other nonzero rows among earlier activations for that start. The new forest vertices have no row in $P_0$. This proves the image assertion by triangular elimination. With $N=|V(G)|$, \eqref{eq:ports} and \eqref{eq:lift} give
+\[
+ N-|S_0|-\rho_G(S_0)\ \ge\ t-|X_*|-\ell-a+|F_0|
+                          =N-|S_0|-\ell-a .
+\]
+
+The prescription on $S_0$ is regular in $\cL_X$, since it extends to the stated full measurement. It is regular also in $L$ by lifting through the surjective exterior interface. Every recorded activation survives after fixing $S_0$, since no change was made there. The remaining vertices of $T\setminus X_*$ are active at the extended reference in any region containing them. At such a vertex there are two distinct trails, at least one an ordinary output pair, since its tree has at most one input.
+
+Apply \cref{prop:find} in a region after fixing $S_0$, starting with the extended reference. An increase is excluded by availability. A returned minimal violation would also be a minimal violation with $S_0$ fixed in the original family, because the regular common lift preserves all span dimensions. Take a representative $v$ of it. If $v\in E_0$, its recorded activation on a kernel gives an available joint witness for $I\cup\{v\}$. If $v\notin E_0$, an extra forest pair through $v$ gives such a witness. In either case the witness can be selected by the algorithm from the recorded data or from the reference forest. Taking a common enlargement would contradict the choice of $a$.
+
+We are left with conclusion (ii), including the true maximum over all measurements. In particular, the choice of an input vertex in any later argument with this conclusion need no longer be restricted by availability.
+\end{proof}
+
+\section{Extending the end coordinates to all vertices}\label{sec:extend}
+
+Let $L'$ be the closed system after the measurement of $S_0$ in $L$. Use only regions containing $X_*$. Write
+\[
+  A=T\setminus X_*,\quad R=(B\cup X_*)\setminus S_0,\qquad
+  A_X=X\setminus X_*,\quad R_X=(B_X\cup X_*)\setminus S_0 .
+\]
+The reference on $R$ uses $y^*$ on the old region and $y^0$ elsewhere. We choose a transition at every point of $A$, used when that point belongs to $A_X$. These prescriptions give the full reference in each region. Write $L_X$ for $\cL_X$ after fixing $S_0$.
+
+Let $P_X\subseteq R_X$ be the vertices active somewhere on its maximizing ordinary spaces, and $I_X=R_X\setminus P_X$. The other active vertices are all of $A_X$. Let $W_X$ be the span of the ordinary spaces in $L_X$, retaining zeros at $I_X$. By \cref{prop:side},
+\[
+           \dim W_X=|A_X|+|P_X|+q_X,\qquad q_X=d_X-m.
+\]
+The reference rows map $W_X$ onto the coordinate space of the active vertices. Activity persists under enlargement, so $P_X\subseteq P_Y$ for $X\subseteq Y$. On the active vertices $M(W_X)$ is a matching system. We use the same $2m$ new ends $Z$ in each region by first assigning them to the unmatched ends at $X_*$ and then following the reference trails.
+
+The difference between $P_X$ and $R_X$ matters when we replace a side. To make a substitution using its supported space we will need the entire side in one region, including the vertices there that are never active. The sets $I_X$ can be arbitrarily large, and there need not be a bounded enlargement making all their vertices active together. We first add the missing directions to $W_X$ one at a time. We then prove that the corresponding system is a matching system by composing relations on $Z$.
+
+\subsection{Lifting through the forest}
+
+For $X\subseteq Y$, imposing the reference equations on $R_Y\setminus R_X$ in $L_Y$ gives $L_X$ joined to the intervening forest, by \cref{lem:charts}. A lift of a vector from $L_X$ uses its bits as inputs of the forest, with any compatible extension on the forest, and the unique lift through the prescribed reference equations. Conversely a vector satisfying the equations determines its old vector, since the forest plane coordinates and the output bits determine the inputs. Every tree has an output. The space of lifts of zero has dimension
+\begin{equation}\label{eq:forest}
+                         |Y\setminus X|+d_Y-d_X .
+\end{equation}
+Indeed a tree on $u$ vertices with $v$ inputs has $2u+2-v$ outputs and at fixed inputs $2u+1-v$ free bits.
+
+The lifts of $W_X$ all belong to $W_Y$. For exposing transitions this follows from the extension of ordinary measurements. Their extra pairs span all lifts of zero by the forest lemma, giving the assertion for arbitrary lifts.
+
+\begin{lemma}\label[lemma]{lem:fullspan}
+There are available subspaces $\widehat W_X\subseteq L_X$ containing $W_X$ such that
+\[
+ \dim\widehat W_X=|A_X|+|R_X|+q_X,
+\]
+and the reference rows are onto on $\widehat W_X$. For $X\subseteq Y$ the section of $\widehat W_Y$ at the reference equations on $R_Y\setminus R_X$ consists of exactly the lifts of $\widehat W_X$.
+\end{lemma}
+\begin{proof}
+Put $J_{Y,X}=I_X\cap P_Y$. Impose the stated equations on $W_Y$ and take the old vectors in $L_X$. Denote the resulting space by $U_{Y,X}$. It contains $W_X$, is zero on $I_X\setminus J_{Y,X}$, and has dimension
+\[
+                 |A_X|+|P_X|+q_X+|J_{Y,X}|.
+\]
+Indeed the independent equations used on $W_Y$ number $|P_Y\setminus R_X|$, and \eqref{eq:forest} is the kernel dimension. The section contains all the lifts of its image since it contains all lifts of zero. On $U_{Y,X}$ the reference rows at $J_{Y,X}$ are onto with kernel $W_X$, by surjectivity on $W_Y$ and the dimension formula. Moreover $U_{Y,X}\subseteq U_{Y',X}$ whenever $Y\subseteq Y'$, by lifting once more. The reference equations imposed in passing from $Y'$ down to $X$ are exactly the union of the two lists imposed for $Y'$ to $Y$ and $Y$ to $X$.
+
+Write $x_i$ for the reference row at $i\in I_X$. For each such $i$ choose an enlargement $Y$ making $i$ active and a vector of $U_{Y,X}$ with $x_{I_X}$ the $i$-th unit vector. Its class modulo $W_X$ is independent of the enlargement by passage to a common larger region. We take $\widehat W_X$ to be the sum of $W_X$ and the lines of these vectors. This proves the dimension and surjectivity assertions.
+
+For each $Y$, $U_{Y,X}$ is contained in this sum, with equality on setting the other $x_i$ to zero. Indeed a failure could be witnessed by a single index of $J_{Y,X}$ and compared with its chosen witness in a common enlargement.
+
+Here and below these per-coordinate choices are made on the finite instances. We may use a smallest reference subset satisfying the specified finite conditions, breaking ties in reference order. Existence of a bounded witness for every sequence of coordinates implies a uniform bound on the sizes chosen. In this application \cref{prop:side} supplies the witnesses and the test uses \cref{prop:find}. For each fixed reference size the choices and all linear lifts are polynomial-time operations on the input. Conditions established for every bounded region sequence hold simultaneously on any fixed size range, since a failing reference subset could itself be fixed in the inner ultrafilter.
+
+For $X\subseteq Y$, the lifts of $W_X$ belong to $W_Y$. For each added unit vector, take a common enlargement $Y'$ containing $Y$ and its witness. All its lifts to $Y'$ belong to $W_{Y'}$ by the assertion for $U_{Y',X}$. Every lift to $Y$ extends further, so belongs to $U_{Y',Y}\subseteq\widehat W_Y$. This proves inclusion on a generating set, with all lifts of zero included. Equality follows from \eqref{eq:forest} and the rank of the reference rows on $\widehat W_Y$.
+\end{proof}
+
+\subsection{Why the extension still gives matchings}
+
+\begin{proposition}\label[proposition]{prop:extend}
+The system $\widehat M_X=M(\widehat W_X)$, with new ends $Z$ in the prescribed order, is a matching system. On measuring $R_Y\setminus R_X$ at reference in $\widehat M_Y$ one obtains $\widehat M_X$ joined to the intervening forest, with $Z$ unchanged.
+\end{proposition}
+\begin{proof}
+First, $M(U_{Y,X})$ on $A_X\cup P_X\cup J_{Y,X}$ is a matching system. In $M(W_Y)$ measure the new active vertices of $R_Y\setminus R_X$ at reference and choose exposing transitions. At zero on $Z$, the resulting system is $U_{Y,X}$ with its ends continued, together with the extra pairs. To verify this, the section describing the lifts in the proof of \cref{lem:fullspan} allows all forest assignments. Restricting it to the exposing transitions leaves just the old bits and the extra pair bits, with unique lift. In particular the prescribed rows are independent there by dimension. The extra pairs are vectors supported on two ends alone, so they split off from the entire system.
+
+At the old reference measurement every end of $Z$ is paired to a different continued unmatched end. This follows also from the dimension of the ordinary reference space and the matching property in $Y$: a pair inside $Z$ would give an extra old pair at zero on $Z$, whereas that section projects to a matching of dimension exactly $d_Y-m$. Uniqueness in \eqref{eq:dimW} gives the assertion, allowing a permutation of $Z$ and removing the extra pairs.
+
+We now work at a fixed $X$ and write $I=I_X$. In the quotient $W_X^\perp/W_X$ on the active vertices and old ends, use its isometry with $\F^Z$ from the reference measurement. Use coordinates $(x_i,z_i)$ on $I$ with $x_i=0$ the reference equations. The image of $\widehat W_X/W_X$ including the planes on $I$ is
+\[
+             \left(\sum_{i\in I} x_i t_i,\ x,\ Bx\right),
+   \qquad t_i\in\F^Z,\qquad B_{ij}+B_{ji}=t_i^t t_j .
+\]
+Here the first entry is the old $Z$-word, and the last identity follows from isotropy. In particular each $t_i$ is even. The extension $\widehat M_X$ is obtained from $M(W_X)$ by inserting the relation between a new word $b$ and the old word $a$ given by
+\begin{equation}\label{eq:serial}
+           a=b+\sum_i x_i t_i,\qquad
+           z_i=t_i^t b+\sum_j B_{ij}x_j .
+\end{equation}
+To see self-duality, the pairing of two vectors with parameters $(b,x)$ and $(b',x')$ reduces to
+\[
+       x^t\big((t_i^t t_j)_{ij}+B+B^t\big)x'=0,
+\]
+and the free parameters give half the ambient dimension. At $b=0$ the relation gives the required section $\widehat W_X$ after joining to $M(W_X)$. At $x=0$ it identifies the two words. Thus the reference matching and the uniqueness after \eqref{eq:dimW} identify the composite with $\widehat M_X$.
+
+Draw an arc $j\to i$ for $i\ne j$ if $B_{ij}=1$. For every $Y$ the set $J_{Y,X}$ is closed under following arcs. Indeed the unit lift at $j\in J_{Y,X}$ lies in $U_{Y,X}$, whose physical coordinates outside $J_{Y,X}$ in $I$ are zero. Each strongly connected component is therefore entirely contained in some $J_{Y,X}$, by choosing a witness for one of its vertices. This works for components of unbounded size as well, since all entries outside the set vanish simultaneously.
+
+The relation \eqref{eq:serial} restricted to a single such component, setting the remaining $x_i$ to zero and discarding those planes, gives only matchings on its two lists of ends upon full measurement. In fact take $M(U_{Y,X})$ with that component included and measure the other added vertices at reference. Measure the old active vertices at reference too. This exposes the old $Z$-word at distinct old ends, the rest of the old ends being paired. The first paragraph now proves the claim. Equivalently, passing to $U_{Y,X}$ uses precisely the corresponding columns $t_i$ and principal submatrix of $B$, by \cref{lem:fullspan} and the formula at $b=0$.
+
+In a topological ordering of the components, compose their relations from $b$ towards $a$. When the component of $i$ is reached, the incoming word is $b$ plus $\sum_j x_jt_j$ over the earlier components. The coefficient at $i$ from an earlier $j$ is $t_i^t t_j=B_{ij}$ since $B_{ji}=0$, and a later $j$ contributes zero. Thus the composite is exactly \eqref{eq:serial}. Composing matchings, including deleting closed circuits, gives a matching. This proves the first assertion.
+
+Finally, after the reference measurements on $R_Y\setminus R_X$, the sections at zero on $Z$ agree by \cref{lem:fullspan}. The reference matchings agree by propagation from $X_*$, since each tree added to $X_*$ has at most one input. Even if the intervening transitions from $X$ to $Y$ alone do not expose all the old ends, their composition with the reference from $X_*$ does. Uniqueness using the full reference assignment gives the stated equality, with regularity already on the zero section.
+\end{proof}
+
+
+\subsection{One closed system}
+
+Pair the ends of $Z$ by a fixed matching in every $\widehat M_X$, obtaining a matching system $M_X$ on $A_X\cup R_X$ with ends $D_X$. This operation commutes with the forest extensions of \cref{prop:extend}. It is regular at the reference, since all new ends are then matched to distinct old ends. Close $M_X$ with the unlabelled exterior of $X$ in $Q$, obtaining $S_X$ on $A\cup R_X$.
+
+\begin{lemma}\label[lemma]{lem:closed}
+There is an available closed system $S$ on $A\cup R$ with
+\[
+                         \Delta(L',S)\le r+m.
+\]
+The reference measurements on $R$ are regular on $S$. Measuring $R\setminus R_X$ at reference gives $S_X$ for each region. The reduction on $A$ is a four-regular graph system satisfying the conclusion of \cref{lem:gir} for each fixed $h$. Moreover, if $v\in R\setminus R_X$, some reference lift in $S$ of a cycle in the exterior of $X$ is nonzero at $v$.
+\end{lemma}
+\begin{proof}
+First measure $R\setminus R_X$ in $L'$ at reference. In the description by \eqref{eq:interface}, replace identification of the two auxiliary planes of dimension $2r$ by imposing $c=0$ on both sides, with the dual values unrestricted. This changes the joining subspace by $\Delta=r$. The result is $L_X$ joined to the unlabelled exterior. Both $L_X$ and $M_X$ contain $\widehat W_X$ with codimension $m$. Thus $S_X$ is within $r+m$ of the indicated reduction of $L'$.
+
+The reference equations on $R$ in $L'$ and on $R_X$ in $S_X$ are regular, as in~\cite[Lemma~10.1]{Weak}. In the first system, zero exterior forces zero interface and the regular prescription at $X_*$ then forces the entire vector to vanish. In the second, the exterior bits of a kernel vector are constant. All the new ends then have that same value by the reference matching. The only lift is the constant word with zero vertex coordinates.
+
+The $S_X$ reduce to each other at the stated reference measurements by \cref{prop:extend}. We recall the matrix argument of~\cite[\S10.2]{Weak}. Use the reference equations as first coordinates on $R$. The two reference reductions to $A$, from $L'$ and from $S_X$, are independent of $X$. On $\hh^A$ choose symplectic coordinates in which the two reference reductions to $A$ are graphs of matrices. A common Lagrangian complement exists by taking dual bases after quotienting out the intersection and using their pairwise sums, and completing on the remaining orthogonal summand. This coordinate choice on $A$ is used only for comparing matrices. By regularity, $L'$ and all $S_X$ are graphs of matrices in these coordinates. Reduction on the extra vertices of $R$ takes a principal submatrix.
+
+Every entry on $A\cup R$ can be read in a region containing its indices, and the value is independent of this choice by common enlargement. This constructs a single symmetric matrix, with all the given principal submatrices. The choices are available by \cref{lem:charts,lem:fullspan}. Its difference from the matrix of $L'$ has rank at most $r+m$, since a larger rank would be witnessed on boundedly many indices, lying in a common region. Taking the graph of the matrix gives $S$ in the original coordinates.
+
+The reference reduction on $A$ simply pairs off the legs at $X_*$ in the exterior. This preserves \eqref{eq:edgecut}, since only boundedly many vertices and edges are changed. Paths in the exterior joining distinct legs have length tending to infinity, by the girth and separation of $X_*$. The new graph is connected with girth tending to infinity, as required.
+
+Finally $v\in R\setminus R_X$ is an original $b\notin B_X$. Choose $u\in O_X$ with $p_b(u)=1$ and a larger $Y$ with $b\in B_Y$. Its old reference lift is zero in $V_X$. At $c=0$ the bits on $Y\setminus X$ therefore give a lift of zero from $X$, with the reference equations on $R_Y\setminus R_X$. This lift belongs to $\widehat W_Y$ by \cref{lem:fullspan}. Joining the remaining exterior using the bits of $u$ gives exactly the reference lift in $S_Y$, with value nonzero at $b$. It lifts further to $S$, proving the last assertion.
+\end{proof}
+
+\section{The circle graph at the tangle}\label{sec:finish}
+
+We now have the perturbation in the form of the closed system $S$. It remains to choose disjoint sides for this system and prove circularity after the simultaneous operations on those sides. We will first obtain a circle graph with a six-ended network in place of each selected side of order two. We can then put the required caps into a single graph by measurements.
+
+We apply the closed version of \cref{prop:expanded} to $S$ with distinguished set $A$. To see all the replacements on the original ground set, first put aside the zero-order side. Each replaced set $P_F$ of the simple system stands for the union of the corresponding parts before the order-one replacements. Use these unions as order-two parts. The nonsingleton order-one parts not used in a union remain separate. Each remaining point is its own part. Thus the expanded system, denoted by $S^+$ on $A\cup R^+$, is obtained by simultaneous substitutions on disjoint sets. For a part $P$, let $C_P$ be its replacement, either a single plane or a copy of $\cU$. At an unchanged point we use the original plane. The old and new parts have the same boundary and the same reference relation to the retained vertices of $A$. The discarded summand has no vertex of $A$.
+
+\subsection{Which parts enter a region}
+
+Every small side $P$ of $S$ is contained in $A_X\cup R_X$ for some region $X$, even if $|P|$ is unbounded. To see this take a region containing $P\cap A$. Use internal cycles of its unlabelled exterior and lift them to $S$ by the reference measurements. Their projections to $P$ vanish on $P\cap A$ and lie on prescribed lines elsewhere. These projections intersect $K_P$ trivially by regularity. Their images in $E_P$ are isotropic, so the projection has dimension at most two. Choose at most two reference positions in $P\cap R$ whose bit forms span the restrictions to these cycles. Enlarge the region to include those positions in $R_X$. A cycle outside the enlarged region is still an old exterior cycle. It has a reference lift zero on the chosen positions, since we can use the zero interior vector and the cycle itself on the exterior in the closing of $M_X$. Regularity makes this lift unique. Thus all such cycles have lift zero on $P$. By the last assertion of \cref{lem:closed} every point of $P\cap R$ is in the enlarged $R_X$.
+
+Call $P$ included at $X$ when $P\subseteq A_X\cup R_X$. Define $R_X^+$ by taking the non-$A$ points of $C_P$ for included parts only. In $M_X$ make the boundary substitutions for included parts, and measure at reference the non-$A$ vertices of the other parts that are present. Remove the zero-order summand by the reference measurements. Write $M_X^+$ for the resulting system on $A_X\cup R_X^+$ and $D_X$.
+
+In this definition the internal space used for a substitution is $K_P$ in $S$. It is contained in the supported space in $M_X$, as one sees by first reducing $S$ to $S_X$. A vector supported on $P$ survives these measurements unchanged. In the closing of $M_X$ the exterior planes are then zero, so all exterior bits agree by connectedness. Complementing them and the end word together if necessary gives zero ends. Thus the substitution is defined even if more vectors have become supported on $P$.
+
+\begin{lemma}\label[lemma]{lem:plus}
+The $M_X^+$ are matching systems. Closing with the unlabelled exterior gives the reduction of $S^+$ by the reference measurements on $R^+\setminus R_X^+$. For $X\subseteq Y$, measuring $R_Y^+\setminus R_X^+$ at reference in $M_Y^+$ gives $M_X^+$ joined to the intervening forest. These measurements are regular. Every vertex of $R^+$ occurs in some $R_X^+$.
+\end{lemma}
+\begin{proof}
+The old relation on an included part realizes all Lagrangians of its boundary. For order two this follows by using \cref{lem:all} after the order-one substitutions, then realizing the resulting lines at the order-one parts. Therefore any measurement of a new part can be replaced by a measurement of the old one with the same effect on the exterior, even after a restriction there. This proves the matching assertion.
+
+Consider the comparison at $X\subseteq Y$. For a part included at $X$, the same join with the replacement is made on both sides of the forest identity of \cref{prop:extend}, after pairing $Z$. For a part included at $Y$ but missing even one vertex at $X$, measuring the new non-$A$ vertices at reference restores precisely the old reference relation to the vertices of $A$ in this part. Consequently we can do the comparison with all old non-$A$ vertices of this part measured at reference. Those of its $A$ vertices that are in $Y\setminus X$ then take their original places in the forest. In a part still incomplete at $Y$ we have measured every non-$A$ vertex present at each stage. This proves the forest identity. The same comparison with the full parts of $S$ proves the closing identity.
+
+For regularity, the original full reference has unique lifts and all the substituted reference relations have regular realizations. A vector in the new projection kernel has boundary data that lift in the old system with the prescribed measurements. The data are therefore zero, and regularity inside the replacements gives the zero vector. This applies also after imposing just a subset of the reference rows. Occurrence follows from the preceding argument for a small side, applied to each entire old part.
+\end{proof}
+
+We next relate ranks witnessed by measurements in the regions to small sides of $S^+$. For a bounded set $I$ of vertices of $S^+$ let $a$ be the maximum of $r_{M_X^+}(I)$ in \cref{lem:min} over regions containing $I$ on their vertex sets. Here a bounded set may vary along the sequence, and the maximum is over region sequences. The ranks take bounded integer values and are therefore constant almost everywhere along any one region sequence. Once attained, the maximum persists by exposing transitions. We can take a separated maximizing $X$ in which the parts meeting $I$ are included.
+
+\begin{lemma}\label[lemma]{lem:recover}
+There is a set $P\subseteq A_X\cup R_X^+$ containing $I$ with $\lambda_{S^+}(P)\le a$. If $a\le2$ it is small. We can require $P$ to contain any specified, possibly unbounded set $J\subseteq A_X\cup R_X^+$ lying in $\cl_{M_Y^+}(I)$ in every enlargement $Y\supseteq X$, where the closure uses \cref{lem:min}.
+\end{lemma}
+\begin{proof}
+We first show that each missing vertex lies outside the closure of $I$ in some enlargement. Take $v\in R^+\setminus R_X^+$, in a part $C_P$ not yet included. Choose an enlargement $Y$ including this entire part. The old part $P$ has a nonzero projection of a reference lift of a cycle of the exterior of $X$. This follows from \cref{lem:closed} if a vertex of $P\cap R$ is missing. If a vertex of $P\cap A$ is outside $X$, choose through it an output-to-output trail in the intervening forest by~\cite[Lemma~5.1]{Weak}, with zero bits at all inputs, and complete its two output bits by a path in the connected exterior of $Y$. This gives such a cycle.
+
+The projection on $P$ has nonzero boundary value. Otherwise it would itself be a vector supported on $P$, with the prescribed lines off $A$. Its reduction on $A$ would be supported on at most two points, so would be zero by \cref{lem:gir}. Regularity would give the zero projection. Since all the reference relations at their boundaries are preserved, the reference lift in $S^+$ has the same nonzero boundary value at $C_P$. For a copy of $\cU$ this requires support on at least three of its vertices by \cref{lem:net}.
+
+To read this support in $M_Y^+$, we use the bits of the cycle on the exterior of $Y$. In the closing at $X$ we have the zero interior vector and zero inputs. Thus at $Y$ we get a vector with zero projection on $A_X\cup R_X^+$, the cycle bits on the intervening forest, and the reference equations on $R_Y^+\setminus R_X^+$. Indeed this is the unique lift through those equations in \cref{lem:plus}. Choose forest transitions compatible with these bits. They are exposing because $X$ is separated. Any maximizing measurement for $I$ in $M_X^+$ extends by these transitions and reference values to a maximizer in $M_Y^+$. Our vector satisfies the extended measurement and is zero on $I$.
+
+Let $F=\cl_{M_Y^+}(I)$. Its rank is $a$, so at a maximizer every vector zero on $I$ is zero on $F$. The support just obtained misses $F$. This suffices for a one-point part. For a copy $C=C_P$ we have $I\cap C=\varnothing$ by the choice of $X$. Therefore
+\[
+          \lambda_{M_Y^+}(F\setminus C)\ge a,\qquad
+          \lambda_{M_Y^+}(C\setminus F)\le\lambda_{M_Y^+}(C)
+\]
+by \cref{lem:min} and the difference inequality. Since $|C\setminus F|\ge3$, the second inequality implies $C\cap F=\varnothing$. In fact every proper subset of $C$ of size at least three has order strictly greater than two in $\cU$, and the difference from the order of $C$ cannot decrease under exterior reduction, as observed after \eqref{eq:ports}. In all cases $v\notin F$.
+
+Now use the argument of \cref{prop:side} with all regular full measurement spaces, without labels or unmatched ends. For precision, put $E_0=R^+\cup A_X$. Use the maximizing equations on $A_X\cup R_X^+$ and reference elsewhere on $E_0$. For the enlargements of $X$ up to a sufficiently large fixed size, use the extensions by reference values and all forest transitions as starting assignments. Within each such region take all changes active on the kernel of $I$. These stay at rank $a$. Let $F_0$ be the union of coordinates in $E_0$ active on these kernels. If $v$ is missing at $X$, in its enlargement above we have $r_{M_Y^+}(I\cup\{v\})>a$. By \cref{lem:span}(b) an activation at $v$ is reachable there, so $v\in F_0$. A uniform size bound is possible by choosing a vertex requiring a largest minimum enlargement. The size bound can be applied simultaneously to all the finite data just used. On the other hand, in each enlargement the whole of $J$ is in the closure, so no activation can occur on $J$. Consequently $P=E_0\setminus F_0$ lies in $A_X\cup R_X^+$ and contains $I$ and $J$.
+
+The exterior cycles at $X$ have dimension $|A\setminus A_X|-d_X+1$. Each end word of even weight can be completed there. The kernel at the initial maximizing measurement has dimension $d_X-a$, and passing to end words modulo complementation loses one dimension. Its full lift to $S^+$ thus has dimension $|A\setminus A_X|-a$. All the lifted kernels vanish on $P$. Under the initial rows on $E_0$ the image of their span contains the coordinate space on $F_0$, by the first-activation argument of \cref{prop:side}. Therefore
+\[
+    |A\cup R^+|-|P|-\lambda_{S^+}(P)
+                 \ \ge\ |A\setminus A_X|-a+|F_0|.
+\]
+This proves the bound. Since $P$ meets $A$ in boundedly many points, \cref{lem:gir} applied to the reference on $A$ implies $|P\cap A|\le a$ for bounded $a$. This proves the small-side assertion.
+\end{proof}
+
+
+\subsection{Common values in different regions}
+
+By simplicity of $S^+$ and \cref{lem:recover}, any two different vertices have joint rank two in some region, and any single vertex has rank one in some region.
+
+Within $M_X^+$ the vertices never active on regular full measurements form a direct summand of order zero by \cref{lem:min}. They lie in $R_X^+$, since the forest from $X_*$ activates every point of $A_X$ at reference. We measure them at reference, obtaining $M_X^0$ on $U_X=A_X\cup P_X^+$, where $P_X^+\subseteq R_X^+$ denotes the active vertices there. Activity persists by exposing transitions. A vertex in $R_X^+$ which first becomes active at $Y$ is measured at reference when returning to $M_X^0$. Thus $P_X^+\subseteq P_Y^+$ and the forest and closing statements of \cref{lem:plus} hold with $M_X^0$ and $P_X^+$ in place of $M_X^+$ and $R_X^+$. Dropping the zero summand leaves the same rank on retained sets.
+
+\begin{lemma}\label[lemma]{lem:heights}
+For $i\in U_X$ the common values $l_{i,y}$ give a linear form on the span of the kernels $N_{i,y}$ in $M_X^0$, taken over all regular full measurements with $i$ active.
+\end{lemma}
+\begin{proof}
+Consider the family of graph spaces in~\cite[Lemma~4.3]{Weak}. Suppose it has a minimal violation with variable set $J$, fixing also the measurement at $i$. Fixing it does not affect the kernels or values. In an enlargement, measure the extra $P_Y^+$ at reference and use exposing transitions. The slice and all its subslices acquire the same additional direct summand of pair bits and then a common injective lift. In particular the two pairs at $i$ are continued and their common value is unchanged. Thus the violation stays minimal. This holds also in $M_Y^+$, with the locally inactive vertices fixed.
+
+Take $j\in J$ and enlarge to a separated region $X'$ where $i,j$ have rank two and all parts meeting $\{i,j\}$ are included. For every $Y\supseteq X'$ the span lemma applied to the graphs gives rank one on $J$ in the whole kernel family at $i$. As in \cref{lem:h}, $J$ is contained in the closure of $\{i,j\}$ in $M_Y^+$.
+
+By \cref{lem:recover} there is a small side $P$ of $S^+$ of order at most two in the vertices of $M_{X'}^+$ containing $J\cup\{i\}$. This set has at least three vertices. Its order in $M_{X'}^+$ is at least two by the rank of $i,j$, and at most its order in $S^+$. Indeed all vectors of $S^+$ supported there occur with zero ends, since the exterior is connected and has constant bits when its plane coordinates vanish. Thus the two supported spaces agree.
+
+By \cref{prop:expanded} the side $P$ has a six-ended network representation in $S^+$, hence also in $M_{X'}^+$. The same equality of supported spaces on subsets gives \eqref{eq:nosplit}. On the transported slice there is a member of rank two on $P$, by activity on $J$ in the kernel family. The exterior of $P$ is fixed. The argument of \cref{lem:h} using \cref{lem:six} contradicts the violation. Thus there is no minimal violation.
+
+Fix the coordinates never active in the kernel family at one occurring choice. By \cref{lem:span}(b) for the zero map this retains all the graph spaces. If $f$ coordinates remain variable, the graph span has dimension at most $d_X-1+f$ by absence of a violation. Its projection onto the kernel span has dimension at least that much by \cref{lem:span}(c). The projection is injective, as required.
+\end{proof}
+
+\begin{proposition}\label[proposition]{prop:circle}
+Every fundamental graph of $S^+$ is a circle graph.
+\end{proposition}
+\begin{proof}
+We describe the compatibility argument to specify precisely the independence required. For fixed $i\in U_X$ put $K_{i,X}=M_X^0\cap\ker\pi_i$ and let $E_{i,X}$ be the span in \cref{lem:heights}. At a regular $y$ with $i$ active let $D_{i,y}$ be the map on $K_{i,X}$ given by all its measurement rows except the one at $i$. It has kernel $N_{i,y}$ of dimension $d_X-1$. Since $\pi_i$ is onto, $\dim K_{i,X}=|U_X|+d_X-2$, so $D_{i,y}$ is onto. Write $F_{i,X}$ for the vertices having joint rank two with $i$ in this region. Then
+\begin{equation}\label{eq:heightspace}
+                    E_{i,X}=D_{i,y}^{-1}(\F^{F_{i,X}}).
+\end{equation}
+In fact the vertices of $F_{i,X}$ are precisely those active somewhere on the kernel family. We can hold all the others at their values in $y$ without changing the family of kernel spaces by \cref{lem:span}(b) with the zero map. The image assertion in part (c) now gives \eqref{eq:heightspace}. The forms of \cref{lem:heights} agree under every lift of $E_{i,X}$ to a larger region. This follows first for exposing transitions by continuation of the two pairs and then for all lifts since the extra pairs span the lifts of zero and have common value zero at $i$.
+
+We apply the extension argument of~\cite[Proposition~9.4]{Weak}, for which \eqref{eq:heightspace} and eventual pair independence suffice. For each $i$ fix an initial region $X_i$ with $i\in U_{X_i}$ and an activation there. For every $X$ containing $X_i$ use an extension $y^i_X$ by the reference on the added vertices of $P_X^+$ and by exposing transitions. In $K_{i,X}$ take the kernel of $D_{i,y^i_X}$ and a vector above each unit vector of its target. On the kernel we have the form of \cref{lem:heights}. For the vector above the $j$-th unit vector take an enlargement $Y$ with $j\in F_{i,Y}$. Using exposing transitions from $X$ gives a lift in $E_{i,Y}$ by \eqref{eq:heightspace} applied to the extended assignment. Give the vector the value there. In any larger region every lift has that value, since the difference from a further lift of this one is a lift of zero. Comparing in a common enlargement proves independence of the witness.
+
+For $X_i\subseteq X\subseteq Y$ the selected assignments agree on the common $P_X^+$ coordinates. A lifted generator thus has at most one nonzero row on $P_Y^+\setminus\{i\}$ relative to $y^i_Y$, and at most a bounded number on $A_Y$. It is the sum of a kernel vector and boundedly many chosen unit lifts. In a common enlargement containing the witnesses for these summands and the original generator all the values come from a single linear form of \cref{lem:heights}. This proves agreement on lifted generators and hence on all lifts. If $X$ does not contain $X_i$ we pull back from a common enlargement. The choices of witnesses can be made on the finite systems by smallest reference subsets as in \cref{lem:fullspan}. We thus have compatible forms $h_{i,X}$ on $K_{i,X}$.
+
+At a vertex of an intervening forest, on lifts with that vertex coordinate zero, the form is the common bit of its four half-edges. This is~\cite[Lemma~9.5]{Weak}, whose hypotheses here are the forest extension, the one-input condition from $X_*$, and the spanning of $M_X^0$ by its regular measurement spaces. The last follows from activity of every retained vertex and \cref{lem:span}(c).
+
+We claim that $\Phi_{M_X^0}=0$ with these forms. If not, take a regular restriction with nonzero form leaving as few vertices as possible among all region sequences and restrictions. We can leave at most three by \cref{sec:systems} and at least two by \cref{lem:cubic}. Enlarge to make two of the remaining vertices independent and extend the partial measurement by the reference and exposing transitions. The restriction stays nonzero, since old half-edge multisets are preserved, ends are continued or paired, and all new measured vertex terms cancel. As in the proof of \cref{thm:test}, synchronize with the maximizers on this pair. The resulting nonzero restriction is still minimal by the choice across all regions. The completion of rank two gives four independent plane forms on that restriction, contradicting \cref{lem:cubic}. This proves the claim.
+
+We descend to the closed systems by the normalization in~\cite[\S10]{Weak}. In each region close with the exterior, using representatives consisting of the vectors in $M_X^0$ and the exterior bits. Representatives are unique up to simultaneous complementation, by connectivity of the exterior. At a vertex with zero plane coordinate use $h_{i,X}$ in the interior and the common bit in the exterior. Each form takes value one on the nonzero representative of zero, by activity and the all-one end word. The cubic identity holds on representatives by cancellation of the bits along the exterior edges. These prescriptions agree when measuring the new $P_Y^+$ at reference, including at the intervening vertices by the forest assertion.
+
+Choose two vertices $o,p$ of $A$ with joint projection onto both planes in the closed reference system, possible by \cref{lem:gir}. On its parameter space choose two vectors mapping to a basis at $o$ and zero at $p$. On each space of representatives subtract the same form from all the prescriptions, namely the form agreeing with the prescription at $o$ on $\ker\pi_o$ and with that at $p$ on representatives of the two reference lifts. This defines a form since the two prescriptions agree on the ambiguity of the representatives. The differences descend to the closed spaces and are compatible by uniqueness. The cubic sum is unchanged.
+
+Finally, use the reference rows as first coordinates on $R^+$ and choose first coordinates on $A$ making the reference reduction a matrix graph. By regularity the closed regional systems are principal restrictions of $S^+$ in these common parameters. For each $i$ choose a section $\sigma_i$ of its plane projection, with image supported on at most two unit parameters. Write $\bar h_{i,X}$ for the normalized form in a closed region. At a unit parameter $v$ define
+\[
+                 h_i(v)=\bar h_{i,X}\big(v-\sigma_i\pi_i(v)\big)
+\]
+using a region containing $i$ and all the parameter indices involved. Here containment for an index off $A$ means membership in $P_X^+$. Extend on the unit basis by linearity. A common enlargement shows independence of the region. For agreement on the kernel at $i$ in a fixed region, enlarge it to contain the section indices. The displayed formula then uses one and the same normalized form on every old unit parameter, so gives that form on the old kernel.
+
+Evaluating the cubic sum on any three unit parameters now gives zero, using a region containing their indices. Terms at omitted vertices vanish because their first coordinates are zero. Hence $\Phi_{S^+}=0$ and the circle graph criterion in \cref{sec:systems} applies.
+\end{proof}
+
+
+\subsection{The star in the original graph}
+
+\begin{proof}[Proof of \cref{thm:star}]
+Return to the original vertex set. Put $s=\rho_G(S_0)$ and on $S_0$ take a Lagrangian extension $L_0$ of the original supported space. The original spaces supported on $S_0$ and its complement both occur in $L_0\oplus L'$. Their dimensions sum to $|V(G)|-2s$. By \cref{lem:closed} and the triangle inequality,
+\[
+         \Delta(L_G,L_0\oplus S)\le 2s+r+m .
+\]
+By the conversion in \cref{sec:systems} we obtain a graph $G'$ by an available symmetric perturbation of rank at most $2(2s+r+m)$, with system $L_0\oplus S$ up to local plane changes.
+
+Use as sides $S_0$, the discarded zero-order side of $S$, the original order-two parts used for the copies of $\cU$, and the remaining nonsingleton order-one parts, omitting empty sets. These sides are disjoint and have the asserted orders in $G'$. Each meets $T$ in boundedly many vertices, since $X_*$ is bounded and the other reference vertices are in $A$. Its order in $G$ is bounded by the order in $G'$ plus the perturbation rank. Each is small at $\cT$, since the opposite side contains unboundedly many points of the independent set $T$ and cannot be small.
+
+We verify that the graph operation $\circ$ gives a fundamental graph of a measurement of $S^+$, up to local equivalence. A representative at order one just identifies its plane with the boundary. At order two, deleting all vertices of the part except two independent representatives still gives order two, so it identifies their two planes isometrically with the boundary.
+
+In graph coordinates, adjoining the third vertex adds its first coordinate to the second coordinates of both representatives and takes its second coordinate to be the sum of their first coordinates. Thus the internal space of the cap is generated by one vector nonzero on all three vertices. This is exactly a prescription in \cref{lem:net}(c), with any boundary isometry, including those induced by the local plane changes. The prescriptions on different parts are simultaneous since they use the same exterior quotient. By \cref{prop:circle} and closure of circle graphs under vertex-minors this gives a circle graph.
+
+The sides and the perturbation are available. The choices up to $S_0$ were made by polynomial procedures at the fixed reference sizes, \cref{lem:fullspan,lem:closed} give the matrix of $S$, and the small sides and the groupings used in \cref{prop:expanded} are obtained by constrained submodular minimization. The forms in \cref{prop:circle} were needed only for existence of the diagrams, which can be obtained by \cref{sec:local}. We have produced an available star of bounded rank, a contradiction. This completes the proof.
+\end{proof}
+
+
+\section{Product amplitudes and adaptive measurements}\label{sec:sim}
+
+We now prove \cref{thm:sim}. The decomposition gives bounded cut-rank in the original graph along each tree edge. A node, however, can have arbitrarily many neighbors. We will sum over their boundary values using a single chord diagram. We first give the required identity for complex amplitudes.
+
+\subsection{A Pfaffian on the chord endpoints}
+
+Let a chord diagram on $2l$ ordered endpoints have chords $a_v<b_v$ and circle graph $C$. Write $J$ for the skew-symmetric matrix with ones above the diagonal and $E_{ab}$ for a matrix unit. For indeterminates $u_v$ put
+\[
+       D(u)=\sum_v(-1)^{b_v-a_v-1}u_v(E_{a_v b_v}-E_{b_v a_v}).
+\]
+Then
+\begin{equation}\label{eq:pf}
+       \Pf(J+D(u))=\sum_{x\in\{0,1\}^{V(C)}}(-1)^{Q_C(x)}
+                                      \prod_{v:x_v=1}u_v .
+\end{equation}
+Every even principal submatrix of $J$ has Pfaffian one by expansion along its first row. In expanding the left side of \eqref{eq:pf}, fix the chords chosen from $D$ and let $e_1<\cdots<e_{2r}$ be their endpoints. Moving these endpoints to the front in order has sign
+\[
+          (-1)^{\sum_{k=1}^{2r}(e_k-k)}
+             =(-1)^{\sum_v (b_v-a_v-1)},
+\]
+where the last sum is over the chosen chords. This cancels the signs in $D$. The matching on the selected endpoints contributes a factor of $-1$ per crossing pair, proving \eqref{eq:pf}. In particular, multiplying by $\prod_v f_v(0)$ and setting $u_v=f_v(1)/f_v(0)$ gives the sum in \cref{thm:sim} for $C$ when the denominators are nonzero.
+
+The next lemma includes the correlated weights needed for order two. In its statement, each block of size two consists of the two representatives of a cap. The additional vertex of each cap is omitted in the sum.
+
+\begin{lemma}\label[lemma]{lem:capweights}
+Suppose a graph $C'$ is partitioned into singleton and two-vertex blocks, and for each two-vertex block we adjoin a separate vertex adjacent precisely to its two vertices. Suppose we have a chord diagram for the resulting graph. With an arbitrary Gaussian rational table on the bit or pair of bits of each block, the sum of the product of the tables times $(-1)^{Q_{C'}(x)}$ is computable exactly in polynomial time.
+\end{lemma}
+\begin{proof}
+For each entry $f$ of each table use the deformation $1+t(f-1)$. With $N$ blocks the answer is a polynomial of degree at most $N$ in $t$. We work in $\mathbb Q(\mathrm i)[t]/(t^{N+1})$. For one deformed table $F_{uv}$ on a pair, put
+\[
+         h=\left(\frac{F_{00}F_{11}}{F_{01}F_{10}}\right)^{1/2},
+                  \qquad h(0)=1 .
+\]
+All divisions here are by units, and the square root exists uniquely with that constant term. Give the two vertices rows
+\[
+          (s_0,s_1)=(F_{00}/h,F_{10}),\qquad
+          (w_0,w_1)=(1,F_{01}h/F_{00}),
+\]
+and the additional vertex the row $((h+1)/2,(h-1)/2)$. Summing its bit gives
+\[
+              s_u w_v\big((h+1)/2+(-1)^{u+v}(h-1)/2\big)=F_{uv}.
+\]
+The possible edge between the two representatives is left in the graph. The zero-bit entry of every resulting row is invertible, including that at the new vertex. Thus \eqref{eq:pf} computes the deformed polynomial. Evaluating its recovered coefficients at $t=1$ permits arbitrary zeros in the original tables.
+
+To evaluate the Pfaffian with its sign, we use a second variable $z$. We compute $\det(J+zD(u))$ through degree $l$ in $z$ and take the square root with constant term one in $z$. By the Pfaffian identity this gives the full Pfaffian as a polynomial in $z$. It can then be evaluated at $z=1$. A determinant of the truncated polynomial entries can for instance be computed by clearing denominators and ordinary polynomial interpolation with the degree bounds from the matrix size and the entry degrees, followed by truncation. The degree bounds before truncation are $2lN$ in $t$ and $2l$ in $z$, so integer interpolation points of polynomial size suffice.
+
+For the bit bound, the inverses and square roots use the finite geometric or binomial expansions in the respective variables. For a common integer denominator $B$ of the input entries, the coefficients of a power of exponent $d$ of a polynomial with denominators dividing $B$ have denominators dividing $B^d$. Their absolute values are bounded by the $d$-th power of its coefficient $\ell_1$ norm. The binomial coefficients through degree $d$ have numerators and a common denominator of bit length $O(d\log(d+2))$, using $2^d d!$ for the denominator. Determinants add at most a factorial factor in the corresponding norm bound. The construction has a bounded number of these stages with polynomial degrees and matrix sizes. These bounds give polynomial bit lengths throughout, also for interpolation since the products of differences of interpolation points have polynomial bit length.
+\end{proof}
+
+\subsection{Combining the sides at a node}
+
+Root the tree of \cref{thm:main}. For each node $t$ let $U$ be the set of vertices in its subtree, with complement $\bar U=V(G)\setminus U$. The table sent to its parent is indexed by the image of $A_G[\bar U,U]$ and is given by
+\begin{equation}\label{eq:message}
+   g_U(\sigma)=
+   \sum_{\substack{x\in\F^U\\ A_G[\bar U,U]x=\sigma}}
+          (-1)^{Q_{G[U]}(x)}\prod_{v\in U} f_v(x_v).
+\end{equation}
+The index space has dimension at most $p+2$ by \cref{thm:main}. At the root it is zero. For a node with children $U_j$ and bag $B$ let $U=B\cup\bigcup_j U_j$. Use blocks $U_j$ and the individual bag vertices.
+
+We compute the Fourier transform of \eqref{eq:message}, one character at a time. A character on the image of $A_G[\bar U,U]$ extends to a linear character on the ambient space. Its value on the sum of the block contributions is the product of its values on those contributions. For a child its contribution is just the restriction of its index to $\bar U$. Thus this factor can be incorporated into the child table, and for a singleton into its two weights. Fourier inversion on the bounded-dimensional image then recovers the message.
+
+For each child choose a linear section of its original index map, and write $x_j$ for the representative of its index. For a bag vertex $x_j$ is its actual bit. All original cross terms
+\[
+                     x_j^t A_G[U_j,U_k]x_k
+\]
+are independent of the representatives by the boundary signature lemma of de Colnet et al.~\cite[\S3.1, Lemma~1]{dC}. Here and below we also use $U_j$ for a singleton block. The internal phase of a block is already included in \eqref{eq:message}. In particular, for each character the sum that we have to evaluate has the form
+\[
+        \sum_{(x_j)_j}(-1)^{\sum_{j<k}x_j^t A_G[U_j,U_k]x_k}\prod_j w_j(x_j),
+\]
+where $x_j$ runs over the image of its section, or both bit values for a bag vertex, and $w_j$ includes the character factor.
+
+Factor the perturbation matrix at this node as $L D L^t$ over $\F$, with $D$ symmetric of size at most $p$, using a basis of the column space. Put $s_j=L[U_j,\cdot]^t x_j$. To use the perturbed cross edges we must supply the additional sign
+\[
+ (-1)^{\sum_{j<k}s_j^tDs_k}
+       =\mathrm i^{\,q_D(\bigoplus_j s_j)}
+                \prod_j\mathrm i^{-q_D(s_j)},\qquad
+ q_D(s)=s^t D s\pmod 4 ,
+\]
+where binary entries in $q_D$ are lifted to integers. Changing a lift by an even vector does not change the quadratic value modulo four. For $d$ the order of $D$ write
+\[
+ \mathrm i^{q_D(s)}=\sum_{\eta\in\F^d}c_\eta(-1)^{\eta^ts},\qquad
+ c_\eta=2^{-d}\sum_{u\in\F^d}\mathrm i^{q_D(u)}(-1)^{\eta^tu}.
+\]
+Thus for each of at most $2^p$ terms we absorb $(-1)^{\eta^ts_j}\mathrm i^{-q_D(s_j)}$ into $w_j(x_j)$. This use of a section is essential. Two assignments with the same original index may have different $s_j$, but the perturbed cross term and its correcting sign are evaluated on the very same representatives.
+
+The remaining cross terms now use $G_t$. For each child let $B_j$ be its set of at most two retained vertices. Group its representatives $x_j$ by the unique bit vector $u_j$ on $B_j$ satisfying
+\[
+ A_{G_t}[\overline{U_j},U_j]x_j=A_{G_t}[\overline{U_j},B_j]u_j .
+\]
+Adding the weights within each group gives a scalar, a single-bit row or a two-bit table, with zero for empty groups. The cross term of two children is $u_j^t A_{G_t}[B_j,B_k]u_k$, by applying the equality first to one block and then to the other.
+
+The bag vertices already have individual weights. Delete the cap or representative of the parent side from the node diagram. For each order-two child with its two retained vertices adjacent, multiply its table by $(-1)^{uv}$ to cancel this internal edge when using the diagram. The remaining sum is exactly the one in \cref{lem:capweights}. Rank-zero factors are scalars. Summing with the coefficients $c_\eta$ computes the desired Fourier coefficient and completes the induction.
+
+There are polynomially many node computations with a bounded number of transforms and perturbation terms per node for fixed $H$. The messages themselves have polynomial bit length independently of the depth of the tree. Indeed a common denominator can be taken as a product of the denominators of the two weights for every vertex in the subtree, and a coefficient has at most $2^{|U|}$ summands of products of these weights. Reducing the exact rational results between nodes gives the bit bound required for the next use of \cref{lem:capweights}.
+
+\subsection{Adaptive sampling}
+
+We use the full-string update of Bravyi, Gosset and Liu~\cite[Algorithm~3]{BGL}. Start with a uniform string on $V(G)$, the computational basis distribution of $|G\rangle$. At any history the measured vertices have the rows for their actual outcomes in the bases chosen at that history, and the other vertices still have computational basis rows. When the classical controller chooses a previously unmeasured vertex $v$ and a basis, keep all bits except $v$ and resample this bit in proportion to the squared moduli of the two new product amplitudes. Their common normalization cancels. These two squared moduli sum to the corresponding sum before the update, by unitarity at $v$.
+
+For a fixed history and fixed controller randomness, the chosen $v$ and its basis are independent of the bits at still unmeasured positions. Thus the update gives the correct joint distribution of the history and the remaining computational basis sample, by induction. A zero denominator occurs with probability zero. Once a qubit has been projected, it is in a product state with the rest. Subsequent measurements of that qubit are sampled separately, updating its pure state and keeping the row for its first outcome in the product amplitude.
+
+For Gaussian rational unitary bases all amplitudes needed in the update are exact up to the common factor $2^{-n/2}$. After choosing the phases of the basis vectors, a general measurement basis can be approximated by a Gaussian rational unitary within operator norm $\delta$ in polynomial time in the requested bit precision, given the usual polynomial-time access to its entries. We take the first row $(a,b)$ and use $(-\bar b,\bar a)$ as second row. The first row is a unit vector in $\mathbb R^4$. Stereographic projection from one of the two opposite poles keeps the denominator bounded away from zero. Rounding its three coordinates and using the inverse rational parametrization gives the desired exactly unitary approximation.
+
+The measurement channels at a given history then differ in output trace distance by at most $2\delta$, also with an unmeasured register present, by comparing the basis changes before a computational basis measurement and, if the qubit is retained, the inverse basis changes afterwards. Contractivity and induction on the classical histories give error at most $2s\delta$ over $s$ steps. Rounding each resampling probability to $k$ binary places adds at most $s2^{-k}$ by coupling. We may assign an arbitrary output if an update with a zero denominator is reached after rounding, since this requires a previous mismatch in the coupling. For $s\ge1$, taking $\delta\le\epsilon/(4s)$ and $2^{-k}\le\epsilon/(2s)$ gives the claimed simulation. The exact update for the approximating bases is used in this comparison, so no lower bound on the probability of a history is needed.
+
+For a uniform graph preparation the simulation and classical postprocessing are polynomial-time. Bounded error can be amplified in the usual way, and a randomized classical computation is allowed without using the resource. This gives $\mathrm{BQP}_{\mathcal F}=\mathrm{BPP}$.
+
+For the stabilizer-state formulation, the graph states in the class form a vertex-minor-closed family by~\cite[Definition~A.8 and the discussion following it]{GS}. This family is proper, since every stabilizer state is locally Clifford equivalent to a graph state. The equivalence is computable and the local operations can be absorbed in the measurement bases. Indeed the binary stabilizer space is a closed system. We can choose an independent first-coordinate equation at each successive vertex by taking any nonzero row there on the current reduction. Such a row exists by \eqref{eq:ports} and self-duality. These single-plane changes are implemented by one-qubit Clifford gates. Gaussian elimination gives a symmetric matrix, local phase gates clear its diagonal, and local Pauli signs fix the generator signs. This proves \cref{thm:sim}.
+
+\subsection*{AI Declaration}
+The proof was discovered and the manuscript was prepared with the assistance of OpenAI's Codex under the direction of the author. The author takes full responsibility for the content.
+
+\begin{thebibliography}{10}
+
+\bibitem{BGMMW}
+H.~Barabash, J.~Geelen, R.~McCarty, C.~McFarland, and P.~Wollan,
+Finding full immersions is fixed-parameter tractable in labeled tour graphs,
+\href{https://arxiv.org/abs/2611.06776v1}{arXiv:2611.06776v1} (2026).
+
+\bibitem{BGL}
+S.~Bravyi, D.~Gosset, and Y.~Liu,
+How to simulate quantum measurement without computing marginals,
+\href{https://arxiv.org/abs/2112.08499v2}{arXiv:2112.08499v2} (2022).
+
+\bibitem{dC}
+A.~de Colnet, F.~Geerts, R.~Hai, A.~Laarman, J.~H.~Lee, and G.~A.~P\'erez,
+Quadratic sums-of-powers for fixed-parameter tractable quantum-circuit simulation,
+\href{https://arxiv.org/abs/2605.29944v2}{arXiv:2605.29944v2} (2026).
+
+\bibitem{GKMW}
+J.~Geelen, O.-J.~Kwon, R.~McCarty, and P.~Wollan,
+The grid theorem for vertex-minors,
+\href{https://doi.org/10.1016/j.jctb.2020.08.004}{\emph{J. Combin. Theory Ser.~B} \textbf{158} (2023), 93--116}.
+Numbering as in \href{https://arxiv.org/abs/1909.08113v2}{arXiv:1909.08113v2}.
+
+\bibitem{GL}
+J.~Geelen and E.~Lee,
+Naji's characterization of circle graphs,
+\href{https://doi.org/10.1002/jgt.22466}{\emph{J. Graph Theory} \textbf{93} (2020), 21--33}.
+
+\bibitem{GS}
+K.~Goodenough and M.~Sales,
+Asymptotic entanglement in circle stabilizer states and states forbidding arbitrary vertex-minors,
+\href{https://arxiv.org/abs/2608.21526v1}{arXiv:2608.21526v1} (2026).
+
+\bibitem{Weak}
+Q.~Gu,
+Circle graphs and the weak structure conjecture for vertex-minors,
+\href{https://doi.org/10.5281/zenodo.25800507}{Zenodo, doi:10.5281/zenodo.25800507} (2026).
+
+\bibitem{HIPTZ}
+B.~Harrison, V.~Iyer, O.~Parekh, K.~Thompson, and A.~Zhao,
+Fermionic insights into measurement-based quantum computation: Circle graph states are not universal resources,
+\href{https://arxiv.org/abs/2510.05557v2}{arXiv:2510.05557v2} (2026).
+
+\bibitem{IFF}
+S.~Iwata, L.~Fleischer, and S.~Fujishige,
+A combinatorial, strongly polynomial-time algorithm for minimizing submodular functions,
+\href{https://arxiv.org/abs/math/0004089v1}{arXiv:math/0004089v1} (2000).
+
+\bibitem{KO}
+D.~Kim and S.~Oum,
+Prime vertex-minors of a prime graph,
+\href{https://doi.org/10.1016/j.ejc.2023.103871}{\emph{European J. Combin.} \textbf{118} (2024), 103871}.
+Numbering as in \href{https://arxiv.org/abs/2202.07877v4}{arXiv:2202.07877v4}.
+
+\bibitem{McCarty}
+R.~McCarty,
+\href{https://uwspace.uwaterloo.ca/bitstreams/a3790341-2224-4c60-b8a6-34dc44a88c07/download}{\emph{Local Structure for Vertex-Minors}},
+Ph.D. thesis, University of Waterloo, 2021.
+
+\end{thebibliography}
+\end{document}

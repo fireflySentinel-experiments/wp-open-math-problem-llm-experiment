@@ -1,0 +1,455 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite}
+\usepackage[hidelinks,pdfauthor={Qiyuan Gu},pdftitle={A half-character shift in the quantized Plancherel algebra for SL(2)}]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{section}{Section}{Sections}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\slt}{\mathfrak{sl}_2}
+\newcommand{\unit}{\mathbf 1}
+\newcommand{\kk}{\underline{\C}}
+\newcommand{\rot}{\mathrm{rot}}
+\newcommand{\scal}{\mathrm{sc}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\PL}{\mathrm{PL}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\divisor}{div}
+\DeclareMathOperator{\Stab}{Stab}
+
+\title{A half-character shift in the quantized Plancherel algebra for \(\SL_2\)}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compute the loop-rotation equivariant Plancherel algebra for the standard representation of \(\SL_2\). Its cohomology is a quantum Hamiltonian reduction of differential operators on \(\PGL_2\) at half a primitive torus character, up to sign. This gives a counterexample to Conjecture~8.5.1 of Ben-Zvi, Sakellaridis and Venkatesh. The predicted reduction at zero agrees with the answer modulo the square of the rotation parameter, but the algebras are nonisomorphic modulo its cube, even without a grading or a group action. Keeping scalar multiplication on the representation as a second equivariance gives the full dependence on the character and recovers the reduction at zero for half-weight rotation.
+\end{abstract}
+
+\section{Introduction}
+
+The Plancherel algebra of a spherical variety records compositions between Hecke translates of the sheaf of integral arcs. In relative Langlands duality the spectrum of its cohomology should be a Hamiltonian space for the dual group. Rotating the disc gives a deformation of the algebra. Ben-Zvi, Sakellaridis and Venkatesh~\cite[\S8.5]{BZSV} predict both its first-order Poisson bracket and a specific quantization. For a cotangent bundle the difference between these predictions can be measured by the character used in quantum Hamiltonian reduction.
+
+We consider the first pair in \cite[Table~1.5.1]{BZSV}, with the normalized Eisenstein period on the automorphic side. Over \(\C\) put
+\[
+ G=\SL_2,\qquad X=V=\C^2,\qquad P=\check G=\PGL_2,\qquad
+ \check M=T^*(P/T),
+\]
+where \(T\subset P\) is the diagonal torus and \(G\) acts on columns by the standard representation. Write \(\p=\Lie P=\slt\) and \(h=\diag(1/2,-1/2)\). The primitive character of \(T\) given by the ratio of the two diagonal entries has differential \(1\) on \(h\). Let \(R_h\) be the vector field \(p\mapsto ph\) on \(P\). For the algebra \(\cD(P)\) of algebraic differential operators, let \(\cD_u(P)\) be its Rees algebra for the order filtration. Both \(u\) and \(uR_h\) have degree two. For a graded polynomial ring \(R'\) over \(\C[u]\) and a parameter \(\lambda\in R'\) of degree two, set
+\begin{equation}\label{red}
+ B_{R'}(\lambda)=
+ \left(\cD_{R'}\big/\cD_{R'}(uR_h-\lambda)\right)^T,\qquad
+ \cD_{R'}=\cD_u(P)\otimes_{\C[u]}R'.
+\end{equation}
+Here \(T\) acts by right translations. We abbreviate \(B_{\C[u]}(\lambda)\) to \(B(\lambda)\). Right translation by a representative of the nontrivial Weyl element identifies the reductions at \(\lambda\) and \(-\lambda\).
+
+Put \(\cO=\C[[t]]\). We use the rotation \(v(t)\mapsto v(zt)\) of \cite[\S7.5.11, pp.~166--167, and \S8.5, p.~187]{BZSV}. Thus \(u=c_1(z)\) and the constant coefficient of the loop has weight zero, as in the computation of the weight of \(t^n\cO/t^{n+1}\cO\) in \cite[Example~8.5.3(ii)]{BZSV}. Write
+\[
+ A_{\rot}=H^\bullet(\PL^X_{\hbar})
+\]
+for the cohomology algebra in this convention. We also retain the commuting action \(v(t)\mapsto a v(t)\) by scalars. The resulting cohomology algebra is denoted by \(A\), over \(R=\C[u,w]\) with \(w=c_1(a)\).
+
+\begin{theorem}\label{main}
+There are isomorphisms of graded \(P\)-algebras over the indicated parameter rings
+\[
+ A\simeq B_R(w-u/2),\qquad A_{\rot}\simeq B(-u/2).
+\]
+For \(n=2\) the algebras \(A_{\rot}/(u^n)\) and \(B(0)/(u^n)\) are isomorphic over \(\C[u]/(u^n)\). For \(n=3\) no such isomorphism exists. The full algebras \(A_{\rot}\) and \(B(0)\) are not isomorphic even as abstract \(\C\)-algebras.
+\end{theorem}
+
+For this pair the group used for reduction in \cite[Conjecture~8.5.1]{BZSV} is \(T\), with zero symplectic representation and trivial unipotent radical. The natural embedding in the conjecture is given by right infinitesimal translations. The grading on \(P/T\) is trivial and that on its cotangent fibers has weight two. Thus shearing puts functions in degree zero and the Rees lifts of vector fields in degree two, giving \(B(0)\) with zero differential. The nonisomorphism on cohomology rules out the asserted isomorphism of the deformed Plancherel algebra.
+
+The distinction between the two actions on \(V((t))\) already occurs in the construction of Coulomb branches. Braverman, Finkelberg and Nakajima~\cite[p.~6 and \S4(v)]{BFN} include weight \(1/2\) on the vector representation and explain the role of this choice for tori. The twist by a square root of the canonical bundle in \cite[Remark~16.2.9]{BZSV} also contributes a half-weight here. On the double cover the action is \(v(t)\mapsto z v(z^2t)\). This sets \(w=u/2\), so \Cref{main} gives precisely the zero reduction for that action.
+
+The computation uses the smallest nontrivial spherical Schubert variety, a quadric cone. On it two rank-two bundles meet in a divisor. At the vertex a function of weight \(2w-u\) cuts out this divisor twice. Its equivariant class computes a contraction of two copies of the adjoint representation in the Plancherel algebra. We normalize the two copies by a second intersection on the cone and by the quadratic Casimir. The contraction then determines the reduction parameter. To detect it without fixing either copy of the adjoint representation, we use the transpose on the zero reduction and the Lie algebra relation modulo \(u^3\).
+
+\section{Hecke translates of the arc sheaf}\label{sat}
+
+We verify the duality data and describe the two parts of geometric Satake that enter the calculation. We use complex constructible sheaves. Shifts and all Hom spaces are cohomological, and sheaf operations are derived.
+
+\subsection{The dual pair}
+
+On \(T^*V=V\oplus V^*\) the neutral grading scales both summands with weight one. On \(T^*(P/T)\) it fixes the base and scales the fibers with weight two. These are the neutral gradings of \cite[\S\S3.4.5, 3.7]{BZSV} for the data
+\[
+ (G,0,V\oplus V^*)\quad\text{in }G,\qquad (T,0,0)\quad\text{in }P,
+\]
+where the middle entry denotes the map from \(\slt\). Both cotangent polarizations are distinguished by \cite[Definition~3.7.1]{BZSV}, and both are anomaly-free by \cite[Example~5.1.7]{BZSV}. The determinant form identifies the standard representation with its dual, so the row convention for the action on \(X\) gives the same pair. The standard volume on \(V\) is invariant. The two opposite root weights on \(\p/\Lie T\) give an invariant volume on \(P/T\).
+
+For the other conditions of \cite[\S3.5.1]{BZSV}, both spaces are smooth, irreducible and affine, since \(P/T\) is the closed semisimple orbit of \(h\) in \(\p\). Both moment maps vanish on the zero section. On \(V\oplus V^*\simeq V\oplus V\) a general ordered pair of vectors has trivial stabilizer. On the other side the two root coordinates of a general cotangent vector at \(T\) are both nonzero. Its stabilizer in \(T\) is trivial since the root is primitive. Thus both general orbits are hypersurfaces in symplectic fourfolds, hence coisotropic.
+
+For completeness, the construction of \cite[\S4]{BZSV} starts in the indicated direction. The upper triangular Borel acts simply transitively where the second coordinate of a column is nonzero. Its eigencharacter lattice is the full character lattice of the diagonal torus. Order at the exceptional divisor of the blowup of the origin and order at the line at infinity in \(\PP(V\oplus\C)\) give opposite invariant valuations of the second coordinate. The valuation cone is therefore the whole line, so the dual group of \(X\) is \(T\). The parabolic preserving the open Borel orbit is the Borel itself, giving the trivial Arthur map by \cite[(4.7)--(4.8)]{BZSV}. The open \(G\)-orbit is \(V\setminus\{0\}\), with affine closure \(V\). Its single color is of type \(U\) and there are no colors of even sphere type. Thus \(S_X=0\) by \cite[Definitions~4.3.4 and 4.3.7]{BZSV}. Formula (4.3) of loc.\ cit.\ gives \(T^*(P/T)\). The complex pair is split in the sense of \cite[\S\S5.2, 5.3.6, 7.0.1]{BZSV}. In the notation of \cite[(3.10)--(3.12), \S4.1.2]{BZSV}, \(U=1\) and the symplectic summand in the reduction is zero. The moment map on the right of \(T^*P\) is the restriction of the right \(P\)-moment map. Its natural lift to differential operators restricts the infinitesimal right \(P\)-action to \(\Lie T\). A half-density convention gives the same operators, since right translations preserve the invariant volume of \(P\) and the adjoint determinant on \(\Lie T\) is trivial.
+
+\subsection{Equivariant multiplicities}
+
+Put \(L=V[[t]]\), \(G_{\cO}=G(\cO)\) and
+\[
+ \mathcal J=(G_{\cO}\rtimes\Gm^{\rot})\times\Gm^{\scal}.
+\]
+The action on \(V((t))\) of the two tori is \(v(t)\mapsto a v(zt)\). For a finite dimensional \(P\)-module \(U\), write \(K_U\) for its Satake sheaf with rotation equivariance. The scalar torus acts trivially on the affine Grassmannian. Let \(\delta\) denote the basic sheaf on \(L\), extended by zero. By the internal endomorphism description in \cite[(8.1)--(8.2), \S8.5]{BZSV},
+\begin{equation}\label{isotypic}
+ \Hom_P(U,A^i)=\Ext^i_{\mathcal J}(K_U\star\delta,\delta).
+\end{equation}
+The eigenmeasure character is trivial, so the shifts of \cite[\S7.4]{BZSV} vanish. If \(f,g\) correspond to two maps with labels \(U,W\), their product corresponds, with shifts understood, to
+\begin{equation}\label{product}
+ K_U\star K_W\star\delta
+ \xrightarrow{\,1\star g\,}K_U\star\delta
+ \xrightarrow{\,f\,}\delta .
+\end{equation}
+More explicitly, the internal end represents the right hand side of \eqref{isotypic} on the kernels \(K_U\). Under equivariant Satake these kernels are the free bimodules on \(U\) \cite[Theorems~2 and~5, \S6.4]{BF}. Restriction to them recovers the underlying \(P\)-algebra. Maps from a free bimodule are determined by the \(P\)-map on its generators, and \(\Hom_P(U,-)\) is exact. The tensor product of the free objects on \(U,W\) is free on \(U\otimes W\), with generator \(v\otimes v'\) represented by the tensor of the two generators. Evaluating the internal end twice on this tensor gives \eqref{product}.
+
+Let \(\alpha\) be the positive root of \(P\), let \(U_n\) have highest weight \(n\alpha\), and write \(S_n\) for the Schubert variety of \(\diag(t^n,t^{-n})\), \(n\geq 0\). Its dimension is \(2n\), and
+\(K_{U_n}=\kk_{S_n}[2n]\).
+Indeed the rank-one Schubert varieties are rationally smooth \cite[\S5.1]{BF}. Passing to homothety classes of lattices identifies \(S_n\) with the Schubert variety of dimension \(2n\) in the neutral component for \(\PGL_2\). Each such class has a unique lattice of determinant \(\cO\).
+
+\begin{lemma}\label[lemma]{multiplicity}
+The algebra \(A\) is nonnegatively graded, even and free over \(R\). Forgetting the scalar action gives \(A/(w)=A_{\rot}\). Restriction to \(v(t)\mapsto z v(z^2t)\) gives base change by \(u\mapsto 2c_1(z)\), \(w\mapsto c_1(z)\). Write \(\bar A=A/(u,w)\). Then
+\begin{equation}\label{series}
+ \sum_{d\geq 0}\dim\Hom_P(U_n,\bar A^{2d})q^d
+ =\sum_{r=1}^n\frac{q^{n-r}}{1-q}+\frac{q^n}{1-q^2}
+ =\frac{\sum_{i=-n}^n q^{|i|}}{1-q^2}.
+\end{equation}
+Also \(A^P=R[s^2]\), where \(s\) is the class of the first diagonal character of the constant torus in \(G\).
+\end{lemma}
+
+\begin{proof}
+Use the lattice model of the finite-dimensional calculation in \cite[\S7.3.3, Proposition~8.3.1 and \S8.3.6]{BZSV}. Let
+\[
+ H_n=t^{-n}L/t^n L,\qquad L_n=L/t^nL,\qquad d_n=\dim L_n=2n .
+\]
+The tautological bundle \(E_n\) over \(S_n\) has fiber \(\Lambda/t^nL\subset H_n\) at the lattice \(\Lambda\). It has rank \(d_n\), since \(t^nL\subset\Lambda\subset t^{-n}L\) and \(\Lambda\) has determinant \(\cO\). Set
+\[
+ D_n=S_n\times L_n,\qquad Z_n=E_n\cap D_n\subset S_n\times H_n ,
+\]
+and write \(p_n:S_n\times H_n\to H_n\) for projection. We regard sheaves on closed subsets as extended by zero. Up to a common shift the two objects in \eqref{isotypic} are
+\begin{equation}\label{finite}
+ K_{U_n}\star\delta=(p_n)_*\kk_{E_n}[2n+d_n],\qquad
+ \delta=\kk_{L_n}[d_n].
+\end{equation}
+In fact the translate of \(L\) at \(gG_{\cO}\) is \(gL\), and the sheaf over \(S_n\) before projection is the pullback of \(K_{U_n}\) along this family of lattices with the shift for the fiber. In the dualizing normalization the shift is \(2d_n\) for both \(E_n\to S_n\) and \(L_n\to\mathrm{pt}\). We shift both objects by \(-d_n\). Further truncation adds the same smooth affine fibers to both lattices. In particular a map of kernels on \(S_n\) acts by pulling the map back to \(E_n\), applying the common fiber shift and pushing forward by \(p_n\). All the maps and truncations are equivariant for the two tori.
+
+With \(\omega\) denoting the ordinary dualizing complex with equivariance, adjunction and proper base change give
+\begin{equation}\label{bm}
+ \Hom_P(U_n,A^i)=
+ \Hom_{\mathcal J,Z_n}(\kk_{Z_n}[2n+2d_n],\omega_{Z_n}[i]).
+\end{equation}
+For instance \(p_n^!\kk_{L_n}[d_n]\) is the dualizing complex of \(D_n\) shifted by \(-d_n\). Restriction to the intersection gives \eqref{bm}.
+
+Over the orbit of \(\diag(t^r,t^{-r})\), \(0\le r\le n\), the intersection \(Z_n\) is a vector bundle of rank \(d_n-r\), by intersecting the diagonal lattice with \(L\). This stratum has dimension \(d_n+r\). Its contribution in \eqref{bm} is the equivariant cohomology of the orbit starting in degree \(2(n-r)\). For \(r>0\) the stabilizer in \(G_{\cO}\) reduces to a Borel modulo \(t\) and has pro-unipotent congruence kernel. For \(r=0\) it is \(G_{\cO}\). The rotation fixes the diagonal lattice and acts trivially on the constant reductive quotient. The corresponding cohomology rings are \(R[s]\) and \(R[s^2]\), respectively.
+
+The closed orbit filtration thus gives short exact sequences in even degrees, with free \(R\)-modules as successive quotients. Restriction of equivariance to either of the indicated one-dimensional tori, or forgetting both, gives ordinary base change on each stratum and hence on the whole filtration. This proves \eqref{series}. At \(n=0\) multiplication is the composition of endomorphisms of \(\delta\), which gives the asserted invariant ring.
+\end{proof}
+
+\subsection{The moment map}
+
+Fix the form \((x,z)=2\tr(xz)\) on \(\p\), so \((h,h)=1\). We write \(x_i,x^i\) for dual bases and
+\[
+ F\cdot H=\sum_i F(x_i)H(x^i)
+\]
+for the ordered contraction of two \(\p\)-labeled families in an algebra. Put \(K=K_{\p}=K_{U_1}\). We need a normalization of the morphism \(K\to\unit[2]\), where \(\unit\) is the Satake unit. We spell out its two consequences for \eqref{product}.
+
+\begin{lemma}\label[lemma]{moment}
+There is a rotation-equivariant morphism \(m:K\to\unit[2]\) such that the map \(J:\p\to A^2\) corresponding to \(m\star\delta\) satisfies
+\begin{equation}\label{comm}
+ [J_x,f]=u\,x\cdot f\quad(f\in A),\qquad
+ [J_x,J_z]=uJ_{[x,z]},\qquad J\cdot J\equiv s^2\pmod{(u,w)}.
+\end{equation}
+Here \(x\cdot f\) is the differential of the action of \(P\).
+\end{lemma}
+
+\begin{proof}
+We use the monoidal identification of free asymptotic Harish-Chandra bimodules with the shifted Satake sheaves of Bezrukavnikov and Finkelberg~\cite[\S\S2.2--2.4, Theorems~1, 2 and~6, \S6.4]{BF}. In bimodule notation the free object for \(U\) is \(U_u(\p)\otimes U\), where the defining relation in \(U_u(\p)\) is \(xz-zx=u[x,z]\). The difference of left and right multiplication by \(x\) on a bimodule is \(u\) times the infinitesimal \(P\)-action. Take \(m\) to be the morphism given on free generators by \(x\mapsto x\). Equivalently its sign is chosen for the order of convolution in \eqref{product} and the chosen generator \(u\).
+
+On the free generators \(x\otimes v\) of the object for \(\p\otimes U\), the two maps \(m\star 1\) and \((1\star m)K_\tau\), with \(\tau\) the tensor switch, give \(x(1\otimes v)\) and \((1\otimes v)x\). Their difference is \(u(1\otimes xv)\). Acting on \(\delta\) and composing with a map of label \(U\) proves the commutator formula. The second equality follows by equivariance.
+
+Contracting the two morphisms on the unit gives the Casimir for our form. Modulo \(u\) its central symbol goes to the restriction of the invariant quadratic polynomial to the dual Cartan, by the quasiclassical identification in \cite[\S2.6 and Theorem~4]{BF}. In detail, the primitive cocharacter of \(T\) with differential \(h\) corresponds to the first diagonal character of the torus of \(G\). The quadratic polynomial restricts to \(\xi\mapsto \xi(h)^2\). The action of the cohomology of the unit on \(\delta\) is pullback from the point to the arc space, which gives the class \(s^2\) of \Cref{multiplicity}.
+\end{proof}
+
+\section{Two divisor classes on the smallest Schubert variety}\label{conesection}
+
+We determine the pairing of \(J\) with the unique adjoint summand in \(A^0\). This requires the two orders of composition with a morphism in that summand, as well as its pairing with itself.
+
+\subsection{The cone and the intersection}
+
+Use \(n=1\) in \eqref{finite}, omitting subscripts on \(S,H,E,D,Z,p\). Then \(H=t^{-1}V\oplus V\). The point \(o\in S\) represented by \(L\) corresponds to the plane \(V\subset H\). All other planes in \(S\) are of the form
+\[
+ \ell+\C(t^{-1}v+v'),\qquad \ell=\C v\subset V,\quad v\ne 0.
+\]
+Indeed each plane is stable under multiplication by \(t\), which maps the polar part to the constant part. Away from \(o\) the plane therefore determines a line \(\ell\) and a map \(\ell\to V/\ell\) taking \(v\) to \(v'\bmod\ell\). In Pl\"ucker coordinates the terms involving \(t^{-1}v\) give the Veronese conic in the projective plane of \(\Sym^2 V\), and the remaining coordinate lies in \(\bigwedge^2 V\). Thus \(S\) is the projective quadric cone with vertex \(o\). In particular
+\begin{equation}\label{plucker}
+ \eta=c_1(\det E^*),\qquad \int_S\eta^2=2 .
+\end{equation}
+
+The chart about \(o\) consisting of graphs over \(V\) is
+\begin{equation}\label{chart}
+ \mathcal N=\{b\in\End(V):b^2=0\},\qquad
+ E_b=\{t^{-1}bv+v:v\in V\}.
+\end{equation}
+The equation \(b^2=0\) is the condition of stability under \(t\). We use the underlying reduced varieties. Both \(D\) and \(E\) are rational homology manifolds, being vector bundles on \(S\). The intersection \(Z\) has fiber \(\ell\) over each plane in \(S\setminus\{o\}\) and fiber \(V\) over \(o\). It is an irreducible divisor in each bundle. In fact every vector in the exceptional plane lies in the kernel of some nonzero \(b\in\mathcal N\) and hence is obtained by letting a multiple of \(b\) tend to zero.
+
+Write \(z_D\) and \(z_E\) for the degree-two equivariant classes of the fundamental cycle of \(Z\) in \(D\) and \(E\). We identify the cohomology of either bundle with that of \(S\) by pullback. In restrictions to the vertex we use the same identification for the fiber \(V\).
+
+\begin{lemma}\label[lemma]{classes}
+The restrictions to \(o\) and the images in ordinary cohomology satisfy
+\begin{equation}\label{classesformula}
+ z_D|_o=z_E|_o=w-u/2,\qquad
+ z_D^{\rm ord}=\eta/2,\qquad z_E^{\rm ord}=-\eta/2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the restrictions it suffices to retain the rotation and scalar tori, since \(H^2(B\SL_2)=0\) and the congruence kernel is pro-unipotent. In the chart \eqref{chart}, using \(v\) as coordinate in each bundle, the intersection is \(bv=0\). Consider the regular function
+\[
+ d(b,v)=\det(v,bv).
+\]
+It vanishes exactly on this intersection because \(b\) is nilpotent. Where \(b\ne0\), write \(b=e\otimes\varphi\) with \(\ker\varphi=\C e\), locally choosing a generator \(e\) of the image line. The two linear forms \(\det(v,e)\) and \(\varphi(v)\) differ by a unit. Thus the divisor of \(d\) is \(2Z\), since the fiber over \(b=0\) has codimension two in either bundle. Under the two tori, \(b\mapsto z^{-1}b\) and \(v\mapsto a v\). The function defines an equivariant section of the line of character \(a^2z^{-1}\). Its divisor class is \(2w-u\), which proves the restriction formula.
+
+On \(S\setminus\{o\}\) let \(\ell\) also denote the tautological line of the description above. The constant and polar parts give an exact sequence
+\[
+ 0\longrightarrow\ell\longrightarrow E\longrightarrow\ell\longrightarrow0
+\]
+after forgetting equivariance. In \(D\) the equation of \(Z\) is the vanishing of the image of \(v\) in \(V/\ell\), and in \(E\) it is the vanishing of the polar part in \(\ell\). Their classes are \(-c_1(\ell)\) and \(c_1(\ell)\). On this open set \(\eta=-2c_1(\ell)\). The ordinary formulas follow since removing the vertex from the rationally smooth surface \(S\) induces an isomorphism on \(H^2\).
+\end{proof}
+
+\subsection{Composition and duality}
+
+Write \(r:K\to\unit[2]\) for restriction to \(o\) and \(r_!: \unit\to K[2]\) for the Gysin morphism given by the complex orientation. Both span their respective morphism spaces since \(K=\kk_S[2]\) and \(S\) is rationally smooth. The form on \(\p\) supplies a coevaluation \(\iota:\unit\to K\star K\). For a morphism \(f:K\star\delta\to\delta[i]\), put
+\begin{equation}\label{mate}
+ f^\vee=(1_K\star f)(\iota\star\delta):
+ \delta\longrightarrow K\star\delta[i].
+\end{equation}
+We use the same notation for a morphism out of \(K\) by taking the Satake unit in place of \(\delta\). Rigidity identifies these Hom spaces. In particular for \(m\) of \Cref{moment} there are nonzero scalars \(\gamma,\beta\) such that
+\[
+ m=\gamma r,\qquad m^\vee=\beta r_!.
+\]
+
+\begin{lemma}\label[lemma]{norm}
+One has \(\gamma\beta=-1/2\).
+\end{lemma}
+
+\begin{proof}
+In the chart \eqref{chart} the map \(V\to\mathcal N\) sending \(v\) to \(x\mapsto\det(v,x)v\) is the quotient by \(\{\pm1\}\). It is \(G\)-equivariant. The class of the vertex with supports pulls back to twice the class of the origin, by the local degree of this oriented finite map. Restricting to the origin gives the equivariant Euler class of the standard plane multiplied by two. Thus, with \(s\) as in \Cref{multiplicity}, after forgetting rotation
+\[
+ r[2]\,r_!=-2s^2 .
+\]
+The composite \(m[2]\,m^\vee\) acting on \(\delta\) is \(J\cdot J\) by \eqref{product} and \eqref{mate}. Its value modulo \((u,w)\) is \(s^2\) by \Cref{moment}. This gives the assertion.
+\end{proof}
+
+Write \(i_B:B\hookrightarrow S\times H\) and \(l_B:Z\hookrightarrow B\) for the inclusions, where \(B=D,E\). The fundamental class \(\kk_Z[6]\to\omega_Z\) gives morphisms
+\begin{equation}\label{FG}
+ \Phi:\kk_E[4]\longrightarrow\kk_D[6],\qquad
+ \Psi:\kk_D[2]\longrightarrow\kk_E[4]
+ \quad\text{on } S\times H .
+\end{equation}
+In each case we first restrict the source to \(Z\), then use the fundamental class in the target. Explicitly, the Gysin map \((l_B)_*\kk_Z\to\kk_B[2]\) is adjoint to \(\kk_Z\to\omega_Z[-6]\), since \(\omega_B=\kk_B[8]\). In particular these maps do not require smoothness of \(Z\).
+
+By \eqref{finite}, \(K\star\delta=p_*\kk_E[4]\) and \(\delta=\kk_V[2]\). As \(\kk_D[6]=p^!\delta\) and \(\kk_D[2]=p^*\delta\), the two adjoints of \eqref{FG} give
+\[
+ F:K\star\delta\longrightarrow\delta,\qquad
+ F':\delta\longrightarrow K\star\delta .
+\]
+Write \(Q:\p\to A^0\) for the coefficient map represented by \(F\). The class giving \(F\) is the generator in \eqref{bm} for \(n=1,i=0\). The reversed adjunction for \(F'\) gives the same fundamental class, so \(F'\ne0\). By \Cref{multiplicity} and rigidity there is a scalar \(c\ne0\) with \(F^\vee=cF'\).
+
+\begin{proposition}\label[proposition]{pairings}
+The maps \(Y_x=2\gamma Q(x)\) and \(J_x\) satisfy
+\begin{equation}\label{scalar}
+ Y\cdot Y=1,\qquad Y\cdot J=J\cdot Y=u/2-w .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first compute three endomorphisms of \(\delta\). With the shifts implicit, they are
+\begin{align}
+ F(r_!\star\delta)&=z_D|_o, &
+ (r\star\delta)F'&=z_E|_o, \label{cross}\\
+ FF'&=\int_S z_D z_E . \label{self}
+\end{align}
+To see the first equality of \eqref{cross}, the action of \(r_!\) before projection is the Gysin map of the fiber of \(E\) over \(o\), pulled back from the point class in \(S\). After restricting to \(D\) it is the restriction to \(Z\) of the Gysin map of \(\{o\}\times V\) in \(D\). This follows by pulling back the same map on \(S\) along \(Z\to S\). Composition with \(\Phi\) then multiplies the point class by \(z_D\) on \(D\). The trace along \(S\) gives \(z_D|_o\). For the other order one first uses \(\Psi\) and then restricts the result in \(E\) to the fiber over \(o\), which gives \(z_E|_o\).
+
+For \eqref{self}, let \(g_B:(l_B)_*\kk_Z\to\kk_B[2]\) be the Gysin map. The composite of restriction with \(g_B\) represents \(z_B\). In particular \(l_E^*g_E\) is multiplication by \(l_E^*z_E\), since the pullback of restriction is the identity. By proper base change, \(i_D^*(i_E)_*=(l_D)_*l_E^*\). Consequently the composite \(\Phi\Psi\), viewed on \(D\) and shifted by \(-2\), is
+\[
+ \kk_D \longrightarrow (l_D)_*\kk_Z
+ \xrightarrow{\,l_E^*z_E\,}(l_D)_*\kk_Z[2]
+ \xrightarrow{\,g_D[2]\,}\kk_D[4] .
+\]
+Here the middle arrow denotes pushforward of multiplication on \(Z\). The class \(z_E\) comes from \(S\), so the projection formula identifies the composite with \(z_E z_D\) on \(D\). The adjunction unit and counit for \(p\) integrate this class along \(S\), as claimed.
+
+The integral in \eqref{self} has degree zero. By \eqref{plucker} and \Cref{classes} it equals \(-1/2\). The coevaluation formula \eqref{mate} now gives
+\[
+ \begin{aligned}
+ Q\cdot J &= F(m^\vee\star\delta)=\beta(w-u/2),\\
+ J\cdot Q &= (m\star\delta)F^\vee=\gamma c(w-u/2),\\
+ Q\cdot Q &= FF^\vee=-c/2 .
+ \end{aligned}
+\]
+By \eqref{comm} the first two expressions differ by a multiple of \(Q(\sum_i[x_i,x^i])=0\). Hence \(\gamma c=\beta\). Substituting \(\gamma\beta=-1/2\) proves \eqref{scalar}.
+\end{proof}
+
+\section{Identification of the reduction}\label{identification}
+
+We next show that the two copies of \(\p\) give all generators and relations. The relation \(Y\cdot Y=1\) will first be used to deduce commutativity in degree zero.
+
+\begin{lemma}\label[lemma]{classical}
+The maps \(Y,J\) induce an isomorphism
+\begin{equation}\label{classicaliso}
+ \C[T^*(P/T)]\xrightarrow{\ \sim\ }\bar A .
+\end{equation}
+Moreover \([Y_x,Y_z]=0\) in \(A\) for all \(x,z\in\p\).
+\end{lemma}
+
+\begin{proof}
+Write \(y_x,j_x\) for the images in \(\bar A\). All \(j_x\) are central by \eqref{comm}. The map \(x\mapsto y_x\) is nonzero by \eqref{scalar}, and \(\p\) has multiplicity one in \(\bar A^0\) by \eqref{series}. Since the bracket identifies \(\bigwedge^2\p\) with \(\p\), we have
+\[
+ [y_x,y_z]=b_0 y_{[x,z]}\qquad (b_0\in\C).
+\]
+If \(b_0\ne0\), commuting \(y_x\) with \(y\cdot j=0\) gives \(\sum_i y_{[x,x_i]}j_{x^i}=0\) for all \(x\). In an orthonormal basis \(x_i\) the tensor \(([x_i,x_k],x_l)\) is a nonzero alternating three-form. Thus
+\[
+ y_{x_i}j_{x_k}=y_{x_k}j_{x_i}\qquad\text{for all }i,k.
+\]
+Multiplying on the left by \(y_{x_i}\) and summing over \(i\) gives \(j_{x_k}=0\), using centrality of \(j\), \(y\cdot y=1\) and \(y\cdot j=0\). This contradicts \(j\cdot j=s^2\). Hence \(b_0=0\). Since \(A\) is nonnegatively graded, \(A^0\to\bar A^0\) is an isomorphism and the \(Y_x\) commute in \(A\).
+
+The quadric \(\cQ=\{v\in\p:(v,v)=1\}\) is the orbit of \(h\). The vector fields from the \(P\)-action identify the cotangent bundle with
+\begin{equation}\label{model}
+ T^*\cQ=\{(v,\xi)\in\p^2:(v,v)=1,\ (v,\xi)=0\}.
+\end{equation}
+Indeed the dual of the infinitesimal action identifies each cotangent fiber with the annihilator of the line \(\C v\). Consequently the assignments \((v,x)\mapsto y_x\) and \((\xi,x)\mapsto j_x\) on linear coordinate functions define the homomorphism in \eqref{classicaliso}.
+
+This homomorphism is injective on \(\C[(\xi,\xi)]\), since the generator maps to \(s^2\). Over the geometric generic point of this polynomial ring the variety \eqref{model} is a single \(P\)-orbit. In fact one can take \(v=h\), and in the two root coordinates of \(\xi\) a nonzero product is prescribed. The torus acts transitively on this smooth hyperbola. Injectivity on the polynomial ring ensures that the quotient by the kernel stays nonzero over the geometric generic point. The kernel thus defines a nonempty invariant closed subscheme of this reduced homogeneous variety. This subscheme is the entire fiber. The source of \eqref{classicaliso} is a domain, so the kernel is zero.
+
+To check surjectivity, the multiplicity of \(U_n\) in functions on \(T^*(P/T)\) is computed by \(T\)-maps from \(U_n\) to \(\Sym(\p/\Lie T)\). In units of \(\alpha\) the weights of \(U_n\) are \(-n,-n+1,\ldots,n\), each once. The two variables in the symmetric algebra have weights \(1,-1\), and each has cohomological degree two. The series of weight \(i\) is \(q^{|i|}/(1-q^2)\). Summing gives \eqref{series}, proving surjectivity in every degree and isotypic component.
+\end{proof}
+
+\begin{proposition}\label[proposition]{presentation}
+As an \(R\)-algebra, \(A\) is presented by the linear generators \(Y_x,J_x\) for \(x\in\p\), in degrees zero and two respectively, with relations
+\begin{align}
+ [Y_x,Y_z]&=0,&
+ [J_x,Y_z]&=uY_{[x,z]},&
+ [J_x,J_z]&=uJ_{[x,z]},\label{brackets}\\
+ Y\cdot Y&=1,&
+ Y\cdot J&=u/2-w. \label{values}
+\end{align}
+This presentation identifies \(A\) with \(B_R(w-u/2)\).
+\end{proposition}
+
+\begin{proof}
+Let \(C\) be the presented algebra. By \Cref{moment,classical} and \Cref{pairings} there is a map \(C\to A\). On \(P\) consider the functions and differential operators
+\begin{equation}\label{operators}
+ \widetilde Y_x(p)=(\Ad_p h,x),\qquad
+ \widetilde J_x=uL_x,\qquad L_x(p)=-xp .
+\end{equation}
+They are invariant under right translations by \(T\) and obey \eqref{brackets}. The sign in \(L_x\) is the one for the left action on functions. Since \(-(\Ad_p h)p=-ph\),
+\[
+ \widetilde Y\cdot\widetilde Y=1,\qquad
+ \widetilde Y\cdot\widetilde J=-uR_h .
+\]
+This gives a second map \(C\to B_R(w-u/2)\).
+
+For the latter reduction, the Poincar\'e--Birkhoff--Witt basis of differential operators over \(\C[P]\) can be taken in left-invariant vector fields, with the two root vectors first and \(R_h\) last. In the Rees algebra each field is multiplied by \(u\). The left ideal generated by \(uR_h-w+u/2\) is the image of right multiplication by this element. The quotient therefore substitutes \(w-u/2\) for the last generator. The quotient is free over \(R\) on the two ordered root powers with function coefficients. These powers are weight vectors for \(T\), so taking invariants preserves freeness and commutes with base change. Invariants in the left-ideal quotient multiply using invariant representatives, which normalize the ideal. In particular the special fiber at \(u=w=0\) is
+\[
+ \big(\C[P]\otimes\Sym(\p/\Lie T)\big)^T
+ =\C[T^*(P/T)] .
+\]
+The symbols in \eqref{operators} identify it with the presentation \eqref{model}.
+
+The same basis also compares the two orders of forming the Rees algebra and reducing at zero. Before adjoining \(u\), the quotient by \(\cD(P)R_h\) has order filtration spanned over \(\C[P]\) by root monomials of total degree at most the given order. Its Rees module is precisely the quotient with last generator \(uR_h\) set to zero. Taking \(T\)-invariants in each filtration step is exact. Thus \(B(0)\) is the sheared Rees algebra of the quantum reduction in \cite[Conjecture~8.5.1]{BZSV}.
+
+Thus both maps from \(C\) become isomorphisms modulo \((u,w)\). The cokernels vanish by induction on degree since \(u,w\) have positive degree and all the algebras are nonnegatively graded. Both targets are free over \(R\), by \Cref{multiplicity} and the basis just described. Tensoring the two short exact sequences with \(R/(u,w)\) therefore preserves injectivity of their kernel inclusions. Each kernel vanishes modulo \((u,w)\) and hence vanishes by the same induction. This proves the presentation and the asserted isomorphism.
+\end{proof}
+
+Specializing by \Cref{multiplicity} gives \(A_{\rot}\simeq B(-u/2)\) at \(w=0\), and \(B(0)\) at \(w=u/2\).
+
+\section{The obstruction to transposition}\label{transpose}
+
+We finish the proof of \Cref{main}. By \Cref{presentation}, \(A_{\rot}\) and \(B(0)\) have the same generators and relations except for
+\[
+ Y\cdot J=u/2 \quad\text{in }A_{\rot},\qquad
+ Y\cdot J=0 \quad\text{in }B(0).
+\]
+Modulo \(u^2\) an isomorphism from the former to the latter fixes the \(Y_x\) and sends \(J_x\) to \(J_x+(u/2)Y_x\). Indeed the mixed contraction increases by \(u/2\), while the error in the Lie bracket is \((u^2/2)Y_{[x,z]}\). The opposite substitution is inverse modulo \(u^2\).
+
+The zero reduction has a \(\C\)-linear anti-involution fixing \(J_x,Y_x\) and sending \(u\) to \(-u\). This follows from the relations, since \(\sum_i[J_{x^i},Y_{x_i}]=0\). It acts as the identity modulo \(u\). Any isomorphism modulo \(u^3\) over \(\C[u]/(u^3)\) would transport it to an anti-involution \(\sigma\) of \(A_{\rot}/(u^3)\) with these last two properties. We allow arbitrary changes of the generators under this transport.
+
+Write
+\[
+ \sigma(J_x)=J_x+u \widetilde f_x,\qquad
+ \sigma(Y_x)=Y_x+u \widetilde g_x ,
+\]
+and let \(f_x,g_x\) be the reductions of \(\widetilde f_x,\widetilde g_x\) modulo \(u\). They are well defined, by freeness, as linear maps in \(x\) with values in \(\bar A=\C[T^*(P/T)]\). Applying \(\sigma\) to the Lie bracket gives
+\[
+ [J_x+u\widetilde f_x,J_z+u\widetilde f_z]=u(J_{[x,z]}+u\widetilde f_{[x,z]}).
+\]
+After subtracting \([J_x,J_z]=uJ_{[x,z]}\), the term \(u^2[\widetilde f_x,\widetilde f_z]\) vanishes since \(\bar A\) is commutative. By \eqref{comm}, comparing the coefficients of \(u^2\) gives
+\begin{equation}\label{cocycle}
+ x\cdot f_z-z\cdot f_x=f_{[x,z]} .
+\end{equation}
+Applying \(\sigma\) to the mixed contraction and using \(J\cdot Y=u/2\) gives, modulo \(u^2\),
+\[
+ -u/2=u/2+u(\widetilde f\cdot Y+J\cdot\widetilde g).
+\]
+It follows that
+\begin{equation}\label{obstruction}
+ -1=f\cdot y+j\cdot g .
+\end{equation}
+
+Take the invariant projections \(f^P,g^P\) for the action on \(\Hom_{\C}(\p,\bar A)\). These projections exist since the modules are locally finite and \(P\) is reductive. Equation \eqref{cocycle} is \(P\)-equivariant, so \(f^P\) is a cocycle. Equivariance of \(f^P\) gives \(x\cdot f^P_z=f^P_{[x,z]}\). Hence \(2 f^P_{[x,z]}=f^P_{[x,z]}\), and \(\p=[\p,\p]\) implies \(f^P=0\). The two contractions in \eqref{obstruction} are equivariant in \(f,g\), respectively. Projecting that equation gives \(-1=j\cdot g^P\), which is impossible on the zero section \(\xi=0\) of \eqref{model}.
+
+Finally the center of each full algebra is \(\C[u]\). In fact the bracket induced by dividing commutators by \(u\) on the special fiber is the cotangent Poisson bracket, as follows on the generators from \eqref{brackets} and \eqref{operators}. Its center consists of constants since the cotangent bundle is connected and symplectic. A homogeneous central element of positive degree is therefore divisible by \(u\), and its quotient by \(u\) is central by freeness. Induction on degree gives the assertion. The only commutative fiber over the center is \(u=0\), by the mixed bracket in \eqref{brackets} and \(Y\cdot Y=1\). Thus an abstract \(\C\)-algebra isomorphism must carry \(u\) to a nonzero scalar multiple of \(u\). It would still transport the anti-involution to one sending \(u\) to \(-u\) and acting identically modulo \(u\), contradicting \eqref{obstruction}. This proves \Cref{main}.
+
+\subsection*{AI Declaration}
+
+The construction and proof were discovered by OpenAI's GPT-6 under the direction of the author. The manuscript was written by the same model. The author takes full responsibility for the content.
+
+\begin{thebibliography}{BZSV}
+\raggedright
+
+\bibitem[BZSV]{BZSV}
+D.~Ben-Zvi, Y.~Sakellaridis and A.~Venkatesh,
+\emph{Relative Langlands duality},
+\href{https://arxiv.org/abs/2409.04677v1}{arXiv:2409.04677v1}.
+
+\bibitem[BF]{BF}
+R.~Bezrukavnikov and M.~Finkelberg,
+\emph{Equivariant Satake category and Kostant--Whittaker reduction},
+Mosc. Math. J. \textbf{8} (2008), 39--72,
+\href{https://arxiv.org/abs/0707.3799v4}{arXiv:0707.3799v4}.
+
+\bibitem[BFN]{BFN}
+A.~Braverman, M.~Finkelberg and H.~Nakajima,
+\emph{Towards a mathematical definition of Coulomb branches of \(3\)-dimensional \(\mathcal N=4\) gauge theories, II},
+\href{https://arxiv.org/abs/1601.03586v8}{arXiv:1601.03586v8}.
+
+\end{thebibliography}
+\end{document}
