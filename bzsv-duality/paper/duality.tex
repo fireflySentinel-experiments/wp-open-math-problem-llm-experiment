@@ -1,0 +1,1011 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{cite,enumitem}
+\usepackage[hidelinks,pdfauthor={Qiyuan Gu},pdftitle={Unramified local duality for polarized hyperspherical varieties}]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{section}{Section}{Sections}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\tlie}{\mathfrak t}
+\newcommand{\ulie}{\mathfrak u}
+\newcommand{\clie}{\mathfrak c}
+\newcommand{\alg}{\mathscr B}
+\newcommand{\W}{\mathcal W}
+\newcommand{\sh}{\mathrm{sh}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\rs}{\mathrm{rs}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\ds}{\mathop{}\!d}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\RHom}{RHom}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Shv}{Shv}
+\DeclareMathOperator{\SHV}{SHV}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\HH}{HH}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\tw}[1]{\langle #1\rangle}
+\newcommand{\inv}{^{-1}}
+\newcommand{\dlog}{\ds\!\log}
+\title{Unramified local duality for polarized hyperspherical varieties}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the local unramified conjecture of Ben-Zvi, Sakellaridis and Venkatesh for their hyperspherical dual pairs with ordinary distinguished polarization on the automorphic side. We allow the duality prescription to start on either side. For the reverse direction we pass to a central torus bundle and identify the inverse image of a Kostant section there with a Coulomb branch. A calculation with invariant valuations determines the Weyl group in the presence of a Whittaker character. The symplectic volume then detects the prime divisors of the section after passage to the Cartan. The resulting equivalence preserves the basic object, the normalized derived Hecke action, Frobenius and the first-order class of loop rotation.
+\end{abstract}
+
+\section{Introduction}
+
+The action of the spherical Hecke category on the loops of a spherical variety contains more information than its action on unramified functions. In the group case the derived Satake equivalence recovers the coadjoint representation of the dual group. For a spherical variety $X$, Ben-Zvi, Sakellaridis and Venkatesh~\cite{BZSV} replace the coadjoint representation by a Hamiltonian space mapping to it. The functions on this space should record the maps between the Hecke translates of the basic object, with their compositions. The symplectic form should record the effect of rotating the disc.
+
+Two directions enter the formulation of this problem. The construction in \cite[\S4]{BZSV} starts with a polarization, uses a system of spherical roots and divisors to prescribe a subgroup and a representation, and ends with Whittaker induction. The definition of a dual pair in \cite[\S5.2, p.~118]{BZSV} includes the reverse of every pair so obtained. In particular the space specified on the spectral side can be the \emph{input} to that construction. Recovering it from $X$ involves the involutivity assertion of \cite[\S5.2.2(iii)]{BZSV}.
+
+We work with the split pairs over $(\mathbf F,k)$ of \cite[\S\S 5.3.6, 7.0.1]{BZSV}. The field $\mathbf F$ is $\C$ or $\overline{\F}_q$, and $k$ is the characteristic-zero coefficient field of loc.\ cit., with the indicated coefficient identification. Write $F=\mathbf F((t))$, $\cO=\mathbf F[[t]]$, $J=G(\cO)$, and $P=\check G$. The notation $X_F,X_{\cO}$ refers to the loop and arc functors. We use the finite and ind-finite $!$-sheaves of \cite[\S7.2, Appendix B]{BZSV} and the neutral shear on functions. Thus $f(a\cdot m)=a^i f(m)$ places $f$ in cohomological degree $i$ with compensating parity $i\bmod 2$. We use right modules. With super coefficients, Hom formulas are enriched and generating families include the two parity shifts. We identify the ordinary even subcategory at the end. The normalization of \cite[\S7.4]{BZSV} uses a nowhere vanishing eigenvolume $\alpha_X$ on $X$, with $r_g^*\alpha_X=\eta(g)\alpha_X$ for $r_g(x)=g^{-1}x$. The shift $\tw n$ includes $[n]$, parity $n\bmod 2$ and, over a finite field, $(n/2)$.
+
+\begin{theorem}\label{local}
+Let $(G,M),(P,N)$ be a hyperspherical dual pair as above, with the ordinary distinguished polarization $M=T^*X$ and the normalization of \cite[\S7.4]{BZSV}. There are equivalences
+\[
+ \Shv(X_F/J)\simeq\Perf^P(k[N]^{\sh}),\qquad
+ \SHV(X_F/J)\simeq\Mod^P(k[N]^{\sh}),
+\]
+the second extending the first by colimits. They take the pushforward of the dualizing object of $X_{\cO}/J$ to the structure sheaf. They are linear for the normalized derived spherical Hecke action, acting on the right through derived Satake and the given moment $\mu_N$. Over a finite field they intertwine Frobenius with the analytic Frobenius of \cite[\S6.8.1]{BZSV}. The absolute Hochschild class of the first-order rotation deformation goes to the class of the sheared Poisson structure of $N$.
+\end{theorem}
+
+This is \cite[Conjecture 7.5.1]{BZSV}. We use the polarization and the category in its statement, specified in \cite[\S7.2, p.~148 and \S7.5, p.~161]{BZSV}. In particular the input is an ordinary cotangent bundle, with the eigenvolume stipulated in \cite[\S7.4, p.~160]{BZSV}. A twisted cotangent bundle can occur on the other side. The distinction is relevant to the proof because the action of its additive character changes the set of flags over a regular moment. The sheaf theory for a twist on the input side is discussed separately in \cite[Remarks 7.2.12 and 8.1.6]{BZSV}.
+
+It follows that the Plancherel algebra of \cite[Conjecture 8.1.8]{BZSV} is the sheared algebra of the specified partner, including its structure map from $\Sym(\p[-2])$, where $\p=\Lie P$. The Poisson assertion uses the class in $\HH^0$ specified in \cite[\S7.5.11]{BZSV}. In the convention in which antisymmetrization takes the difference of the two orders of multiplication, its alternating representative is $\tfrac12\omega_N^{-1}$.
+
+Fu~\cite[Theorems 10.5, 12.3 and 13.7]{Fu} computes the ordinary forward algebra, proves generation and constructs a pointed geometric equivalence for the forward partner, including the absolute rotation class. The comparison in positive characteristic there forgets Frobenius. We will use the calculation of the algebra before the identification of its spectrum, as well as the forward comparison. We give an argument for the color-weight input to the latter where \cite[Remark 4.3.8]{BZSV} notes a problem with an earlier proof. Our main geometric result is the following. Write $M_X$ for the neutral induction prescribed by \cite[\S4]{BZSV}.
+
+\begin{theorem}\label{reverse}
+Over $\C$, suppose a hyperspherical dual pair has an ordinary distinguished polarization $M=T^*X$. Then $N\simeq M_X$ as a graded Hamiltonian $P$-space. In particular the choice of ordinary distinguished polarization of $M$ does not change $M_X$. The polarization used to construct $M$ from $N$, when the pair is given in that direction, can be twisted.
+\end{theorem}
+
+Here is the idea of the proof. Write $X=G\times^H W$. The equivariant cohomology of the basic object gives the base of the integrable system for the gauge group $H$. In the calculation by regular centralizers, the remaining algebra comes from the Coulomb branch for $(H,W)$. On the other hand a polarization of $N$ presents it as a twisted cotangent bundle on a spherical $P$-variety $Y$. The comparison takes place on the inverse image of a Kostant section in $N$. We determine the ordering cover of this inverse image by changing Borel flags. A Whittaker character can eliminate whole components of the flag correspondence. The support of the character after diagonalizing a logarithmic differential determines exactly which components survive.
+
+Over the ordered base the general fiber is a torus. Along a divisor away from the reflecting hyperplanes the symplectic volume shows that two different divisorial valuations can differ only by one primitive normal. The colors and the invariant divisors supply such pairs. A count with equivariant line bundles detects all pairs that remain distinct on the quotient. To detect pairs interchanged by descent we follow the two valuations through a reflection that changes the sign of their difference. This last step uses the integral colors, even for groups with a common finite center. On a reflecting hyperplane the problem instead concerns which components of a regular centralizer occur. The ambient group action supplies them.
+
+The proof of \Cref{reverse} occupies \Cref{sec:basic,sec:flags,sec:orders,sec:colors,sec:branch,sec:descent}. We treat the sheaf categories and the comparison over the given finite field in \Cref{sec:sheaves,sec:frob}.
+
+\section{The algebra of the basic object}\label{sec:basic}
+
+We first work over $\C$, using the Betti realization of \cite[Definition 2.3]{Fu} for the algebra calculation. The comparison with the sheaf categories in \Cref{local} is given in \Cref{sec:sheaves}. All algebraic groups called reductive are connected. For a reductive group $K$ let $\clie_K=\Lie(K)^*/\!/K$, let $\kappa_K$ be a Kostant section and let $J_K$ be its centralizer, including all components. A regular covector has centralizer of dimension $\rk K$. We use the coadjoint action and the sign of \cite[(2.14)]{BZSV}. Thus $\omega(X_f,-)=\ds f$ and $\omega^{-1}(\ds f,\ds h)=\omega(X_f,X_h)$. For the left action this gives $\{\mu_x,f\}=-X_{\mu_x}(f)=d\rho(x)f$, where $\mu_x=\pair{\mu}{x}$ and $\rho$ acts on functions by inverse pullback. We freely use invariant forms to write covectors as Lie algebra elements, keeping the restriction of covectors for every change of group.
+
+An ordinary distinguished polarization has
+\[
+ X=G\times^H W,\qquad S=W\oplus W^*,
+\]
+where $H$ is the stabilizer in the induction datum and the auxiliary $\SL_2$ is trivial. The variety $X$ is smooth affine spherical and the stabilizer of a point of its open Borel orbit is connected \cite[Proposition 3.7.4]{BZSV}. The condition for the inverse-right eigenvolume is $\eta|_H=(\det W)^{-1}$. Indeed the determinant on $\Lie(G)/\Lie(H)$ is trivial, and the tangent sequence of the bundle gives the form from any such extension. The basic object is denoted by $\delta_X$.
+
+Put $\alg=\Sym(\p[-2])$. Let $\cA_X$ be the internal endomorphism algebra of $\delta_X$ for the normalized action, in $P$-equivariant $\alg$-modules under derived Satake. We write $A_X=H^\bullet\cA_X$, undoing the compensating parity when we view it as an ordinary algebra. Its multiplicity of a representation $U$ of $P$ is
+\begin{equation}\label{multiplicity}
+ \Hom_P(U,A_X)=H^\bullet\RHom(T_U\star_\eta\delta_X,\delta_X),
+\end{equation}
+where $T_U$ is the Satake kernel. Its product uses composition and evaluation of the middle representation. We will need the following description of this product.
+
+Let $Q=\check H$ and let $j:\clie_Q\to\clie_P$ be induced by the inclusion of Cartans of $H$ in $G$. In particular $j$ is finite onto its image. Denote the Coulomb branch of Braverman, Finkelberg and Nakajima~\cite{BFN} by $\cC(H,W)$, with map $a_W:\cC(H,W)\to\clie_Q$. We use the action of $j^*J_P$ through $J_Q$. The homomorphism on the ordered regular semisimple locus is the dual of the inclusion of the two Cartans \cite[Proposition 5.4.1 and \S6.3]{Gin}. In this description it is enough to specify the homomorphism on the generic fiber, by smoothness of $J_P$.
+
+\begin{proposition}[{\cite[\S10, (10.1)--(10.2)]{Fu}}]\label[proposition]{equalizer}
+As an ungraded $P$-algebra with spatial moment,
+\begin{equation}\label{eq}
+ \begin{split}
+ A_X&=\C[P\times\cC(H,W)]^{j^*J_P},\\
+ \mu(g,z)&=\Ad_g^*\kappa_P(j(a_W(z))).
+ \end{split}
+\end{equation}
+The superscript means $f(gh,z)=f(g,hz)$ for $h\in J_P(j(a_W(z)))$. On the generic ordered fiber the second factor is a torsor for the Cartan of $Q$, with the ordered Cartan of $P$ acting by the dual projection.
+\end{proposition}
+
+For the regular semisimple assertion, note that $G/H$ is spherical since it is the image of $X$. Thus there are finitely many $H$-orbits on the flag variety of $G$ (see the rank argument in \Cref{maxorbits}). The fixed points of a maximal torus of $H$ in any one of these orbits constitute at most one orbit of its Weyl group. Indeed two conjugates of the torus at one point are conjugate in the identity component of its stabilizer. Thus there are only finitely many fixed flags. A root of $G$ vanishing on this torus would give a positive-dimensional family of fixed flags by the rank-one subgroup. This proves regularity of the generic Cartan parameter also for the larger group.
+
+The group in this equalizer acts over $\clie_Q$. Both the algebra and the map on the linear generators of $\alg$ matter here. For instance, the ordered torus acts on the monomial of a modification of $H$ by its \emph{integral} cocharacter, viewed in the lattice of $G$. This follows by pushing the torus fixed point of the smaller Grassmannian to that of the larger one. The calculation of \eqref{eq} uses the graph pairing of \cite[Corollary 4.3.7, (6.3.2)]{Gin} with the dualizing pushforward of the two-lattice intersection on $\Gr_H$. The order of the frames is the one in \cite[pp.~152--155]{Fu}.
+
+We record two consequences of the grading. The first allows us to carry out the main comparison on ordinary varieties.
+
+\begin{lemma}\label[lemma]{grading}
+Suppose two neutral Whittaker inductions have coisotropic general $P$-orbit and are isomorphic $P$-equivariantly over the spatial moment. Assume that their rational quotient is finite over the image of the invariant moment and that over an ordering of the generic quotient the fiber at the indicated diagonal moment is a torus torsor, with the ordered spatial torus acting through a quotient. Assume that this diagonal is regular semisimple. Then the isomorphism respects neutral dilations.
+\end{lemma}
+\begin{proof}
+Use the comparison of dilations of \cite[pp.~164--165]{Fu}, in this case with two neutral gradings. The pointwise ratio of the dilations fixes the moment. It fixes the invariant field, since it varies in a connected family starting at the identity and that field is finite over the spatial invariant field on the image. Over the ordered generic point it commutes with all translations. Each character of its translation factor is a unit in the Laurent polynomial ring in the dilation variable over the ordered function field. Its value at $1$ is $1$. The exponents therefore form a single integral cocharacter of the quotient torus. They are invariant under changes of ordering. The group law for these translations gives an action of a torus $S$ by density. It commutes with each dilation. Indeed dilation scales the diagonal by the square and commutes with the action of the fixed spatial torus. The ordered parameters scale accordingly by finiteness over the spatial invariant and agreement at $1$.
+
+For each occupied joint label $(U,k_0)$ of $P$ and $S$ the least degree equals that for $(U^*,-k_0)$ by \cite[Lemma 10.4]{Fu}, applied to each induction. These minima exist since the degree shifts of a fixed frame representation are bounded by its Arthur weights, and the normal variables have strictly positive degrees. The two minima in one grading are obtained from those in the other by adding $k_0$ and $-k_0$, respectively. Hence $k_0=0$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{forms}
+Let $Z$ be a smooth irreducible affine $P$-variety with dilation. Suppose $\C(Z)^P=\Frac(\C[Z]^P)$ and $\C[Z]^P$ is polynomial with homogeneous generators of degrees at least two. Two invariant symplectic forms of weight two with the same moment for $P$ coincide.
+\end{lemma}
+\begin{proof}
+Write $B_0=Z/\!/P$. The difference is invariant and annihilates all orbit vectors. Generically the differentials of the coordinates on $B_0$ span the annihilator of the orbit tangent by the rational quotient theorem. In the expansion in wedges of these differentials the coefficients are invariant. The difference is thus the pullback of a rational two-form on $B_0$.
+
+At a prime divisor of $B_0$ there is a divisor of $Z$ dominating it, by surjectivity and the principal ideal theorem. If $t$ and $u$ are local equations at their generic points, $t=v u^e$ for a unit $v$. The pullback on logarithmic differentials modulo $u$ is injective after extension of residue fields. Indeed the tangential differentials remain independent by separability, and $\dlog t$ has residue $e\ne0$. The same is true on exterior powers. It follows first that the rational form has at most logarithmic poles, by clearing denominators in a logarithmic basis. Its residue vanishes since the pulled-back residue is zero. The form is regular along every divisor, hence regular. Every nonzero homogeneous regular two-form on $B_0$ has degree at least four.
+\end{proof}
+
+For an identification with \eqref{eq}, the hypotheses on invariant functions in \Cref{forms} hold. Indeed $A_X^P=H^\bullet(BH)=\C[\clie_Q]$ by the arc adjunction, contraction of the jets and the vector bundle presentation. In \eqref{eq} the base algebra acts by the corresponding gauge classes. For the field calculation, localization at the generic point of $\clie_Q$ followed by extension to its ordering commutes with \eqref{eq}, since it is a flat base change of the kernel of a difference of two pullbacks. The ordered homogeneous space $P\times^{T_P} A_Q$, where $T_P$ and $A_Q$ denote the Cartans of $P$ and $Q$, is affine. In fact it is $P$ modulo the kernel of $T_P\to A_Q$, after choosing an origin over the ordered field. Thus there are no further invariant rational functions over that field. Descent gives $\C(\clie_Q)$ over the original base. The base generators have degree twice their polynomial degree on the Cartan.
+
+\section{Flags and the ordered moment}\label{sec:flags}
+
+Suppose now that $N=T^*(Y,\Psi)$ is the member from which the construction in \cite[\S4]{BZSV} produces $M=T^*X$. We describe the geometry of $N$ without using the forward comparison. Choose a Borel $B=TU$ of $P$ opposite to the inducing parabolic in the sense of \cite[\S4.2.2]{BZSV}. In left-action notation the induction has the form
+\begin{equation}\label{parabolic}
+ R^-=L U_R^-,\qquad Y_L=L\times^D E,\qquad
+ Y=P\times^{R^-}Y_L=P\times^{D U_R^-} E .
+\end{equation}
+Here $D\subset L$ is reductive, $E$ is the polarizing half, and $U_R^-$ acts trivially on $E$. On the torsor $\Psi$ it acts through a $D$-invariant additive character $\psi$, nonzero on each irreducible summand of the abelianization in the sense of \cite[Lemma 3.7.3]{BZSV}. In the untwisted case $L=P$. The variety $Y_L$ is smooth affine spherical. The base $P/(D U_R^-)$ is quasi-affine by \cite[Proposition 3.6.3]{BZSV}, so the same holds for its vector bundle $Y$. The open Borel stabilizer is connected by \cite[Proposition 3.7.4]{BZSV}.
+
+The Arthur homomorphism on the constructed side is trivial. By \cite[(4.7)--(4.8), Proposition 4.2.3]{BZSV} there are no passive simple roots, i.e., the stabilizer of the open Borel orbit is $B$ as a setwise stabilizer. The open orbit $O$ is $U_R^+$ times the open $(B\cap L)$-orbit $O_L$ in the big cell, where $U_R^+$ is opposite to $U_R^-$. By the open parabolic chart \cite[(4.5)]{BZSV} we may choose $y_0\in O_L$ so that $B_{y_0}=T_0\subset T$ is a torus. Put
+\[
+ A=T/T_0,\qquad \Lambda=X^*(A),\qquad \Lambda^\vee=X_*(A),\qquad
+ V=\Lambda\otimes_\Z\C\subset\tlie^*,\quad r=\dim V.
+\]
+We choose multiplicative rational eigenfunctions $f_\chi$ with $f_\chi(by)=\chi(b)^{-1}f_\chi(y)$ for $\chi\in\Lambda$. The choice agrees with the right-action weights of \cite[\S4.2]{BZSV}. The map $V\to\clie_P$ orders the moment. The torus $A$ is the Cartan of $Q=\check H$.
+
+We use $\W_P,\W_L$ for the ambient Weyl groups and $\W_0$ for the little Weyl group of $Y_L$. The simple coroots of $H$ are the normalized spherical roots of $Y_L$ together with the simple roots of $P$ outside $L$. They belong to $\Lambda$. For such a coroot $\gamma$ denote the simple root of $H$ by $\delta_\gamma\in\Lambda^\vee$. The reflection on $\Lambda^\vee$ is $m\mapsto m-m(\gamma)\delta_\gamma$. We write $\W$ for the Weyl group of $H$ and $\clie_Q=V/\W$.
+
+Here are the root data used below. We write $a_\alpha$ for the image of $\alpha^\vee$ in $\Lambda^\vee$ for a simple root $\alpha$ of $P$. A color is a $B$-stable prime divisor of $Y$ meeting its open $P$-orbit. The order of an eigenfunction along a $B$-stable prime $C$ is denoted by
+\[
+ b_C(\chi)=\ord_C(f_\chi).
+\]
+In the Levi, a simple root moves either two colors, of type T, or one color, of type U. In the first case $a_\alpha=b_C+b_{C'}$ and both orders pair to one with $\alpha$. In the second $a_\alpha=b_C$. The only possible sharing of a type U color occurs for two orthogonal simples with normalized spherical root their sum. They move exactly the same one color. A type T color can be shared only with type T roots. These are \cite[Proposition 2.3, Lemma 2.5 and Propositions 5.3--5.4]{Kloc}, with type N excluded by connectedness. The additional simple roots outside $L$ each move just their own color pulled back from $P/R^-$. Its order is $a_\alpha$ and its type is $(\mathrm U,\psi)$. Indeed the open cell and its codimension-one Schubert neighbors on $P/R^-$ give these orbits, and the stabilizing root group on each neighbor acts on $\Psi$ by a nonzero character. One can see the nonvanishing by evaluating the lowest weight coordinate of the corresponding character summand on $O_L$, as in the proof below.
+
+By \cite[Table 1, \S\S5--7]{KS}, with empty passive set, and \cite[Proposition 4.2.3]{BZSV}, the possibilities for $\gamma$ and the representatives of its reflection in $\W_P$ are as follows.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For $\gamma=\alpha$ of type T or $(\mathrm U,\psi)$ we have $\delta_\gamma=a_\alpha$ and the reflection is $s_\alpha$.
+\item For the orthogonal pair $\gamma=\alpha+\beta$ of type $D_2$ we have $\delta_\gamma=a_\alpha=a_\beta$ and the reflection is $s_\alpha s_\beta$.
+\item In types $A_2,B_2,G_2$ we have $\gamma=\alpha+\beta$ with $\pair{\beta}{\alpha^\vee}=-1$ and $k_\gamma=-\pair{\alpha}{\beta^\vee}=1,2,3$, respectively. Then
+\[
+ \delta_\gamma=k_\gamma a_\alpha+a_\beta,\qquad
+ s_\gamma=s_\alpha s_\beta s_\alpha .
+\]
+Here $\alpha$ is of type U by axiom (iv) of \cite[Definition 5.1]{KS}. In type $A_2$ either end may be used.
+\end{enumerate}
+The root restrictions $a_\alpha$ are nonzero. For example, on the quasi-affine open homogeneous space an eigenfunction vanishing on a given color is obtained by triangularizing a nonzero finite-dimensional submodule of its ideal. All the color orders of this function are nonnegative. Thus no positive coroot vanishes identically on $V$. In particular $V$ meets the regular semisimple locus, and restriction to $V$ is faithful on its stabilizer in $\W_P$. The representatives above identify $\W$ with a subgroup of $\W_P$.
+
+\subsection{The flag incidence}
+
+Write $d=\dim Y$ and $n=\dim U$, so $d=n+r$. We identify $\ulie^\perp$ with $\Lie B$ using an invariant form. Consider
+\begin{equation}\label{incidence}
+ \cZ=P\times^B\mu_N^{-1}(\ulie^\perp)\longrightarrow N.
+\end{equation}
+The arrow is the pullback of the simultaneous resolution, so is proper and surjective. Its source maps to $\tlie^*$ by taking the diagonal in the indicated flag. In particular over regular semisimple values it is a $\W_P$-cover and over regular values a flag is determined by the ordering of the diagonal.
+
+For a $B$-orbit $O'$ through $y$, let $T_y$ be the image of $B_y$ in $T$, and let $r_{O'}=\dim T-\dim T_y$. Call the orbit relevant if the additive character of the action of $B_y$ on $\Psi_y$ vanishes on $U_y$. This is also equivalent to its vanishing on $B_y$, since a homomorphism from a diagonalizable group to $\Ga$ is trivial. A point of the twisted cotangent fiber can be viewed as a functional on the tangent space of the torsor taking a prescribed nonzero value on the translation vector, modulo translations. Prescribing the values on the $B$-fields therefore gives the following description, also valid with trivial torsor. The incidence over $O'$ is empty if the orbit is irrelevant. Otherwise the allowed diagonals are $\operatorname{ann}\Lie T_y$, and for each allowed diagonal the space over $y$ is affine of dimension $d-\dim O'$. Thus before adjoining the flag its dimension over $O'$ is $d+r_{O'}$, and at a fixed allowed diagonal it is $d$.
+
+\begin{lemma}\label[lemma]{maxorbits}
+There are finitely many $B$-orbits. Their ranks are at most $r$, and on each orbit of rank $r$ the space of allowed diagonals for the untwisted incidence is a Weyl translate of $V$. For $Y_L$ the orbits of maximal rank correspond to $\W_L/\W_0$.
+\end{lemma}
+\begin{proof}
+We recall the rank argument to spell out its use for the nonhomogeneous $Y_L$. Every irreducible closed $L$-stable subvariety of $Y_L$ is spherical, since its coordinate ring is multiplicity free. In fact a rational invariant of the Borel can be written as a ratio of two eigenfunctions of the same weight by taking an eigenvector in the denominator ideal. This shows sphericity by the rational quotient theorem, and gives finiteness of $L$-orbits by induction. On a proper such subvariety the rank drops. A nonzero eigenfunction in its ideal cannot have weight in the rational span of the weights surviving on the subvariety. Otherwise a power of it times a surviving eigenfunction would agree up to a scalar with another surviving eigenfunction, by multiplicity one. Here each eigenfunction of the quotient lifts by reductivity.
+
+On a homogeneous orbit one raises an irreducible Borel-stable closed subset by successive minimal parabolics until it is group stable. If the raised subset has a dense Borel orbit, its saturation of that orbit by the last minimal parabolic is open and meets the previous subset. Inside this saturation the Borel orbits are the orbits on a projective line of the image of a point stabilizer in $\PGL_2$. This image has an open orbit, hence finitely many orbits. Descending along the chain gives a dense Borel orbit in every such subset and hence finiteness. In the rank-one calculation the rank at a lower orbit does not exceed that at the upper orbit. Indeed the torus of the stabilizer in the kernel of the projection to $\PGL_2$ contributes equally at the two flags. A torus image or its normalizer adds one torus dimension at a fixed line of the identity component. An image containing a maximal unipotent with a fixed line gives equal torus dimensions, and the two projections to the Borel torus are conjugate by the simple reflection. This follows by putting that fixed line and an open line at the two coordinate flags. A transitive image has no lower orbit. Thus at maximal rank the diagonal spaces are Weyl translates, as asserted. Parabolic induction preserves these conclusions by the Bruhat decomposition of $P/R^-$, with the Levi diagonals moved by the minimal coset representatives.
+
+For the ordinary cotangent bundle of $Y_L$, each maximal orbit gives one irreducible component over regular semisimple values by the dimension calculation for \eqref{incidence}. Lower ranks give none. The Weyl action is transitive on the components since the cotangent bundle is irreducible. The stabilizer of the open-orbit component is $\W_0$ by Knop's description of polarized cotangent vectors \cite[pp.~315--316, Lemma 3.4]{Knop}. Indeed on $O_L$ the covector in the flag with a given diagonal is the logarithmic differential of the corresponding eigenfunction, extended linearly in the weight and with sign fixed by the diagonal. The Levi variety is affine, and $V$ contains regular semisimple values, so the group of the ordering cover acts faithfully on $V$.
+\end{proof}
+
+\subsection{The support of the character}
+
+For $\alpha$ a simple root outside $L$, the corresponding summand of $(\Lie U_R^-)_{\ab}^*$ is an irreducible $L$-module $E_\alpha$ with lowest weight $\alpha$. The character gives an $L$-equivariant map
+\[
+ \psi_\alpha:Y_L\longrightarrow E_\alpha,\qquad [l,e]\longmapsto l\psi_\alpha(y_{\mathrm{base}}),
+\]
+where the vector at the identity frame is the projection of $\psi$. Its lowest weight coordinate is a nonzero Borel eigenfunction, hence nowhere zero on $O_L$.
+
+For $y\in O_L$ and general $s\in V$, let $s+\nu(s,y)\in\Lie(B\cap L)$ be the moment of the unique cotangent vector with this diagonal in the Levi incidence. Let $u(s,y)\in U\cap L$ be the unique element taking $s+\nu(s,y)$ to $s$. We write $y_s=u(s,y_0)y_0$. The support of a vector is the set of its nonzero weight components.
+
+\begin{lemma}\label[lemma]{support}
+For general $s$,
+\[
+ \conv\!\left(\supp\psi_\alpha(y_s)\right)=\conv(\W_0\alpha).
+\]
+\end{lemma}
+\begin{proof}
+The vector $u(s,y)\psi_\alpha(y)$ transforms under $b\in B\cap L$ by its torus projection $\bar b$, since
+\[
+ u(s,by)=\bar b\,u(s,y)b^{-1}.
+\]
+In particular the support is constant on $O_L$ for fixed $s$, its weights belong to $\Lambda$, and it contains $\alpha$. For $w\in\W_0$ with representative $\dot w$, changing flags in the ordered Levi incidence puts $\dot w y_s$ in $O_L$ for general $s$. Its moment is already diagonal with value $ws$. The displayed transformation law and uniqueness of the covector on $O_L$ imply $\dot w y_s\in T y_{ws}$. The support for general $s$ is therefore $\W_0$-stable.
+
+Let $v$ be an $L$-invariant discrete valuation and put $\xi(\chi)=v(f_\chi|_{O_L})$. We identify the eigenfunctions on the big cell with those on $O_L$. For $D_1\in\Lie L$ the inequality $v(D_1 f)\ge v(f)$ follows first on $\C[Y_L]$ by differentiating the stable valuation filtration on finite-dimensional submodules, then on fractions by the quotient rule. Thus all entries of $\nu(s,y)$ as rational functions of $y$ are integral for $v$, being linear combinations of logarithmic derivatives. The triangular equations for $u(s,y)$ divide only by nonzero root values at $s$, so its entries in the representation $E_\alpha$ are integral as well.
+
+The nonzero coefficient functions of $\psi_\alpha$ belong to a single irreducible space, hence have the same valuation, that of the lowest weight coordinate, namely $-\xi(\alpha)$. Each nonzero coordinate of weight $\beta$ after applying $u(s,y)$ has valuation $-\xi(\beta)$ by the transformation law. Consequently
+\[
+                  \xi(\beta)\le \xi(\alpha).
+\]
+The invariant valuations fill the rational negative chamber of the little Weyl group \cite[Theorem 1.3]{Knop}, \cite[\S4.2]{BZSV}. Together with $\W_0$-stability the inequalities in every chamber say exactly that the support lies in $\conv(\W_0\alpha)$. The reverse inclusion for the convex hull follows from the presence of $\alpha$.
+\end{proof}
+
+\begin{proposition}\label[proposition]{ordering}
+The stabilizer of the open-orbit component of \eqref{incidence} over regular semisimple values is $\W$. There are identifications
+\[
+ \C[N]^P=\C[V]^\W,\qquad \C(N)^P=\C(V)^\W,
+\]
+under which the invariant moment is $j:\clie_Q\to\clie_P$. The quotient $N\to \clie_Q$ is equidimensional and $N\setminus\mu_N^{-1}(\p^{*,\reg})$ has codimension at least two.
+\end{proposition}
+\begin{proof}
+There is one component over the regular semisimple locus for each relevant orbit of rank $r$. Indeed \eqref{incidence} there is finite étale over a smooth irreducible open of $N$ and each such orbit gives an irreducible locally closed subset of full dimension. The open orbit is relevant, with generic diagonal regular semisimple. The components are permuted transitively by $\W_P$.
+
+The stabilizer contains $\W_0$. On the big cell the torsor is equivariantly trivial under $U_R^+\rtimes L$ and the Levi projection of the moment at $y_0$ is precisely the ordinary one used in \Cref{support}. Diagonalization in $U$ can first be done in $U\cap L$, then in $U_R^+$. An element of $\W_L$ normalizes $U_R^+$, so changing the flag by an element of $\W_0$ returns to the big cell with its Levi coordinate in $O_L$. For each outside simple root $\alpha$ the other orbit in the rank-one saturation of $O$ is irrelevant. At $\dot s_\alpha y_0$ the stabilizing positive root group acts on the torsor by the nonzero lowest coordinate just computed. Thus $s_\alpha$ also fixes the component. This proves containment of $\W$.
+
+To bound the stabilizer in the other direction, write $w=vu$ with $v$ minimal in $\W_P/\W_L$ and $u\in\W_L$. The maximal rank orbit represented by $\dot v\dot u y_s$ depends just on $w\W_0$, and all these cosets give distinct orbits by \Cref{maxorbits}. In the $v$-cell, $\dot v^{-1}B\dot v\cap R^-$ projects to $B\cap L$. The part in $U_R^-$ has root spaces $-\beta$ for positive roots outside the Levi with $v\beta<0$. The character in this cell is the sum of the $\psi_\alpha(\dot u y_s)$. Their possible root spaces are disjoint. Vanishing on the indicated subgroup is therefore equivalent to positivity of $w$ on the supports of all $\psi_\alpha(y_s)$. Testing by a strictly dominant linear functional and using \Cref{support} gives the criterion
+\begin{equation}\label{relevance}
+             w\W_0\alpha\subset\Phi_P^+
+            \qquad(\alpha\text{ simple outside }L).
+\end{equation}
+Each $\W_0\alpha$ consists of positive coroots of $H$, since the coefficient of the outside simple coroot stays one. They are also ambient roots. In each coset $w\W$ there is a representative carrying all these roots to positive ones. In fact a generic strictly dominant functional for $P$ pulled back by $w$ to $V$ can be made positive on the simple coroots of $H$ by an element of $\W$. Thus at least $|\W_P|/|\W|$ components survive. This proves equality of the stabilizers.
+
+Over $O$ the entire incidence is $P/T_0\times V$. For a fixed flag and point of $O$ the vector is unique, depends affinely on the diagonal and is fixed by the point stabilizer in the flag. The field of invariants now follows by descent of the regular semisimple cover. Invariant regular functions restrict to polynomials on $V$, and conversely every $\W$-invariant polynomial there is integral over the spatial invariants, hence regular on the normal variety $N$.
+
+At a fixed value in $\clie_P$ there are only finitely many possible diagonals. The dimension calculation for each orbit bounds the fiber in \eqref{incidence} by $d+n=2d-r$. Surjectivity, finiteness of $j$ onto its image and the fiber dimension inequality give equidimensionality over $\clie_Q$. Finally the locus of nonregular moments in the incidence has dimension at most $2d-1$. This follows on maximal orbits from generic regular semisimplicity and on all others from the rank bound. Every nonregular covector has a positive-dimensional variety of flags, as is seen by passing to the centralizer of its semisimple part and using the Springer fiber dimension formula. Its image locus in $N$ thus has dimension at most $2d-2$.
+\end{proof}
+
+
+\section{Orders on a Kostant section}\label{sec:orders}
+
+Let
+\[
+ N^{\reg}=\mu_N^{-1}(\p^{*,\reg}),\qquad
+ \Sigma=N\times_{\p^*,\kappa_P}\clie_P,\qquad
+ \Sigma_V=\Sigma\times_{\clie_Q}V .
+\]
+The map $\Sigma\to \clie_Q$ is induced by the quotient of \Cref{ordering}. Call a hyperplane in $V$ \emph{ambient} if it is the kernel of an ambient coroot restricted to $V$, and \emph{reflecting} if it is the kernel of a root of $H$. Every reflecting hyperplane is ambient, by the root formulas in \Cref{sec:flags}.
+
+\begin{lemma}\label[lemma]{slice}
+The variety $\Sigma$ is smooth symplectic, irreducible, affine and flat over $\clie_Q$. Its fibers, where nonempty, have dimension $r$, and its image contains every codimension-one point. There is an isomorphism over $\clie_Q$
+\begin{equation}\label{regchange}
+              N^{\reg}=P\times^{j^*J_P}\Sigma.
+\end{equation}
+The geometric generic fiber of $\Sigma_V$ is a torsor for $A$ on which the ordered spatial torus acts by $T\to A$.
+\end{lemma}
+\begin{proof}
+The orbit directions map onto the tangent space to the coadjoint orbit. Transversality to the Kostant section gives smoothness. The annihilator in $\p$ of the section tangent is complementary to the centralizer, because the latter pairs perfectly with this tangent. Its orbit vectors are the symplectic orthogonal of the inverse image tangent. Their pairings are the nondegenerate orbit form on this complement, proving the symplectic assertion. Changing the frame of a regular covector gives \eqref{regchange} by smooth descent, since its conjugacy class is determined by its invariant. Affineness follows from that of $N$ and the closed section. By \Cref{ordering}, the dimension of a nonempty fiber on the section is $2d-r-2n=r$. The total dimension is $2r$ and the base is smooth. This gives flatness by miracle flatness. The assertion about the image follows by surjectivity of the affine quotient of $N$ and the codimension bound in \Cref{ordering}.
+
+Over the generic $s\in V$ the ordered flag with diagonal $s$ on the fiber with quotient $[s]\in \clie_Q$ belongs to the open-orbit component of \eqref{incidence}. Indeed a translate by $w\in\W_P$ would require $s=ws'$ with $s'\in V$ and $[s']=[s]$, hence $w\in\W$ by regularity. The smaller-rank strata miss this generic point. Each other maximal relevant orbit belongs generically to a different component, by the count in \Cref{ordering}. In the description $P/T_0\times V$ over $O$, fixing the actual regular semisimple moment leaves precisely a torsor for $T/T_0$. This proves the last assertion, and irreducibility follows by flatness.
+\end{proof}
+
+Here are conventions for coordinates on the torsor. For each $s\in V$ choose the standard flag for the moment $\kappa_P(j([s]))$ with diagonal $s$, transporting it to the fixed Borel by a frame $g(s)$. These frames can be chosen regularly. With a pinning and a compatible Kostant section, the element $s+\sum_{\alpha}e_\alpha$ lies in the translate of the opposite Borel by the principal nilpotent. The isomorphism of this translate with the product of the opposite unipotent and the Kostant section gives the required frame. We use a section compatible with this choice, or conjugate the frames accordingly. If $y$ is the image in $Y$ of the point on the section, put
+\begin{equation}\label{z}
+             z^{-\chi}=f_\chi(g(s)y),\qquad \chi\in\Lambda .
+\end{equation}
+On the generic fiber these are torus coordinates, since the ordered translation $t$ acts by $z\mapsto\bar t z$, with $\bar t$ the image in $A$. Changes of ordering have the form
+\begin{equation}\label{coc}
+              z(ws)=c_w(s)\,wz(s),\qquad c_w\in A(\C(V)),\quad w\in\W .
+\end{equation}
+This follows from the change of the ordered identification of the spatial centralizer with $T$.
+
+We explain how to read orders of \eqref{z} in the flag incidence. The simultaneous resolution over regular elements is the base change of the Cartan cover $\tlie^*\to\clie_P$. Thus
+\[
+                   N^{\reg}\times_{\clie_Q}V
+\]
+is the closed locus of this regular incidence on which the diagonal $s$ belongs to $V$ and the quotient is $[s]$. It has smooth surjective cover $P\times\Sigma_V$, by \eqref{regchange}. The flag in this cover is the translate of $g(s)^{-1}B$. Trivializing the flag locally changes $f_\chi$ in \eqref{z} only by a regular unit, as does a change of frame by $j^*J_P$ since after conjugation it lies in $B$. The closed-locus description is scheme-theoretic: in the Cartan base change of the simultaneous resolution one imposes the linear equations of $V$ and identifies the two maps to $\clie_Q$. Hence whenever the ordered spaces are regular at the generic points in question, the orders agree under this smooth cover. This argument uses the full centralizer.
+
+\subsection{Nonreflecting divisors}
+
+For a prime divisor $D_0$ in $V$ with generic point off the reflecting hyperplanes, let $R=\cO_{V,D_0}$ and choose a uniformizer $t$. A prime of $\Sigma_R$ lying over the closed point gives the order
+\[
+             m(\chi)=\ord(z^{-\chi})\in\Z .
+\]
+We use the sign in this definition to agree with the color orders. Translating $z$ by an element of $A(\C(V))$ shifts all orders by the same vector. In \eqref{coc} their differences transform linearly by $w$.
+
+\begin{lemma}\label[lemma]{width}
+There is one order or there are two. The special fiber is generically reduced along each of its primes, and each prime is determined by its order. If there are two, their difference is a primitive vector $m_0\in\Lambda^\vee$, and $D_0$ is a hyperplane $m_0(s)=c$ for a constant $c$. If normalized coordinates have zero order along a given prime, the valuation there of a Laurent polynomial in these coordinates is the minimum of the coefficient valuations.
+\end{lemma}
+\begin{proof}
+We use the symplectic volume calculation of \cite[pp.~17--19]{Fu} on the section itself. Take a basis $\lambda_i$ of $\Lambda$, write $s=\sum b_i\lambda_i$ and $z_i=z^{\lambda_i}$. On the generic ordered fiber the fields of the coordinates $b_i$ are the translation fields dual to the $z_i$, up to the common moment sign. Indeed, the derivative of $b_i$ on the regular section is represented by the centralizer element whose conjugate by $g(s)$ projects onto a lift of the dual vector in $\Lie T$. This is seen by differentiating the diagonal and using annihilation of orbit directions. Contracting the pulled-back symplectic form $\Omega$ with that field gives the differential of $b_i$ up to sign. Closedness gives invariance under these fields. Consequently
+\begin{equation}\label{omega}
+            \Omega=\pm\sum_i\dlog z_i\wedge\ds b_i+\eta_0,
+          \qquad \eta_0\in\Omega^2_{\C(V)/\C}.
+\end{equation}
+The top wedge, up to a nonzero constant, is $\bigwedge_i\dlog z_i\wedge\bigwedge_i\ds b_i$.
+
+The ordered cover is étale over the quotient here. At a generic point of a special prime write $t=v u^e$ with $u$ a local parameter and $v$ a unit. In the top wedge replace the base differentials by $\ds t$ and complementary differentials, up to a unit. Each logarithmic pole in the fiber differentials is a constant times $\ds u/u$, so at most one such term contributes, and then only the term $u^e\ds v$ of $\ds t$ contributes. The top wedge has order at least $e-1$. Since it is a volume form, $e=1$. After translating $z_i$ by powers of $t$ to units at the prime, their residues have independent differentials over the base residue field by the same formula. Thus they are algebraically independent and no leading Laurent terms cancel. This proves the minimum rule and uniqueness of the prime for its order.
+
+In these unit coordinates the base term of \eqref{omega} is regular at $D_0$, by independence of the pulled-back base differentials modulo $t$. Comparing two primes gives
+\[
+         \ds t\wedge\sum_i (m-m')(\lambda_i)\,\ds b_i=0
+                           \pmod t .
+\]
+The linear function $(m-m')(s)$ is constant along $D_0$. If the orders differ, $D_0$ must be the stated affine hyperplane, and all differences are multiples of its primitive normal.
+
+Every horizontal prime is detected in the generic Laurent algebra. By normality and affineness the algebra over $R$ is therefore the intersection of that algebra and the valuation rings of the special primes. After translating one extreme order to zero and extending the primitive normal to a lattice basis, the minimum rule identifies the algebra, in the case of distinct orders, with
+\[
+ R[x,y,z_2^{\pm1},\ldots,z_r^{\pm1}]/(xy-t^h),
+\]
+where $h>0$ is the distance between the two extreme integer coordinates along the primitive normal. The intermediate inequalities are automatic. Regularity forces $h=1$.
+\end{proof}
+
+For the rest of this section assume that the $b_C$, for \emph{all} the $B$-stable prime divisors, freely span a direct summand of $\Lambda^\vee$. We arrange this in \Cref{sec:colors}. Write $\mathcal K$ for their closed positive cone. For each $C$ choose an eigenfunction $f_C$ with divisor $C$ and multiplicity one. Such a function exists by the lattice assumption, since every component of an eigenfunction divisor is $B$-stable. It is regular by normality. For every vertical prime the order in the coordinates \eqref{z} belongs to $\mathcal K$ with integral coefficients. Indeed each coefficient is the order of $f_C$, and eigenfunctions of divisor zero are units.
+
+\begin{lemma}\label[lemma]{visible}
+At any nonambient prime divisor there is an order zero, given by the open orbit. For a type T color or a $P$-stable divisor $C$, the hyperplane $b_C(s)=0$ is nonambient, and the two orders there are $0,b_C$.
+\end{lemma}
+\begin{proof}
+Over the open orbit every diagonal occurs, and the quotient is $[s]$ by equality on a dense open. Over a nonambient generic point the moment is regular semisimple. The open-orbit incidence at this diagonal has dimension $d+n$, so it gives a prime and all the eigenfunctions are units there. No ambient coroot restricts to a multiple of $b_C$ in the indicated cases. In fact a positive coroot restricts to a nonnegative sum of the $a_\alpha$, and each occurrence of a type T color in this sum brings another color with it.
+
+At a general point of $C$ the orbit has codimension one and rank $r-1$. For a type T color this is the rank-one calculation with a torus in $\PGL_2$. For a stable divisor the rank drops by \Cref{maxorbits}, and the dimension forces the drop to be one. In both cases $U$ acts freely there. The diagonal space is $\ker b_C$, since the eigenfunctions with order zero are units at a general point of $C$. Both kinds of divisors meet the big cell, where the torsor is $B$-equivariantly trivial.
+
+For clarity we check that the whole incidence at a general point of this orbit and a general $s_0\in\ker b_C$ occurs with quotient $[s_0]$. Let $y(t)$ be a curve transverse to $C$ there and take $s(t)=s_0+t c\chi$, with $b_C(\chi)=1$. On the open orbit use the logarithmic differential section, with the sign for diagonal $s(t)$. The part for $s_0$ is regular at the chosen point by expansion in a basis of $\ker b_C$. In the other part $t\,\dlog f_\chi$ specializes to a nonzero conormal. Varying $c$ gives the entire affine line of possible covectors. Thus these points belong to the ordered incidence by specialization. Its dimension gives a prime as above. The only positive coefficient of its order is at $C$, so \Cref{width} gives exactly $b_C$.
+\end{proof}
+
+\subsection{Changing the sign of a difference}
+
+Here we study a nonambient hyperplane with two orders. The argument will also apply to a homogeneous space with all simple roots of type T, without an assumption that its coefficient is polarized. Suppose the two orders are $0,m$ and at the ordering $s_\gamma s$ they are $0,m'$, with $m'=-s_\gamma m$. Then the zero order is carried to the nonzero one. Indeed the linear part of the change is $s_\gamma$ and the origins have been fixed by the open orbits, not by a choice of Weyl-equivariant coordinates. Thus changing the flag by $s_\gamma$ takes the open-orbit generic point of this prime to a point off $O$.
+
+\begin{lemma}\label[lemma]{switch}
+In this situation $\gamma$ is of type T or of type $A_2,B_2,G_2$. We have
+\[
+              m(\gamma)=1,\qquad m+m'=\delta_\gamma .
+\]
+In type T the two vectors $m,m'$ are precisely the two color orders moved by $\gamma$.
+\end{lemma}
+\begin{proof}
+We give the details of the flag calculation. At a step $s_\alpha$ through a minimal parabolic $P_\alpha$, keep the point of $N$ fixed and change the line in $P_\alpha/B$. The two possible lines are the eigenlines of the rank-one projection of the moment, which is regular semisimple. Put $K=(P_\alpha)_y$ for the stabilizer of the underlying point of $Y$. Its image in $\PGL_2$ acts on the lines. For a step inside $L$, the point remains in the big cell when starting there, and the character on the stabilizer vanishes by the equivariant trivialization. In particular the rank-one moment annihilates every nilpotent generator of the unipotent image of $K$. To see this, lift the generator in a unipotent subgroup. Such a lift has zero central torus coordinate, and the moment kills $\Lie R_uP_\alpha$. Therefore if the image contains a unipotent subgroup and preserves its fixed line, this line must be one of the two eigenlines. The step interchanges the fixed-line and open orbits. This includes the case where the image also contains a torus normalizing that subgroup.
+
+If the stabilizer image is a torus and the new line is a fixed line, the primitive normal of the diagonal constraint, in the lattice of the old orbit, pairs to $\pm1$ with $\alpha$. More explicitly, the stabilizer of an open line in $K$ is the kernel of the map to this torus, because the effective torus acts freely on its open orbit. Write $T_1$ for its image in the old Borel torus. In the two flags this kernel has the same torus projection under the canonical identification, since it has scalar rank-one projection. The new stabilizer is $K$. Its image $T_2$ in the torus of the new Borel has $T_2/T_1\simeq\Gm$ via the root $\alpha$ of $\PGL_2$, as that root generates the character group of its torus. In particular the extra cocharacter in $T/T_1$ is primitive and pairs to one up to sign. Annihilating it in the new diagonal gives the assertion for the old diagonal by reflection. Here the open stabilizer is connected, so $T_1$ is a subtorus. The same discussion applies on an intermediate full-rank orbit with connected Borel stabilizer.
+
+For $\gamma=\alpha$ of type $(\mathrm U,\psi)$ no lower orbit is relevant. For a type T step the preceding torus calculation applies directly. Consider next an orthogonal pair. The first step is of type U, and the new orbit is the dense orbit of the color shared by the two roots. For the second root it is the fixed-line orbit in the same rank-one description. The second step must return to the open orbit. This excludes type $D_2$.
+
+Finally take $\gamma=\alpha+\beta=s_\alpha\beta$ as in case (iii) of \Cref{sec:flags}. The first step $s_\alpha$ takes the open orbit to a full-rank orbit $O_1$ by the unipotent calculation. The stabilizer in the Borel remains connected. Indeed in the rank-one image the stabilizer of an open line is connected, so the image containing the unipotent is connected. The orbit of the open line is an affine line, and the whole group $K$ is connected since the open-line stabilizer is connected. At the fixed line this is the new stabilizer. Its torus projection is $s_\alpha T_0$. The step $s_\beta$ fixes the component of $O_1$ generically since $s_\alpha s_\beta s_\alpha$ fixes the original component. Thus in the $\beta$-line calculation $O_1$ must be the open orbit of a torus. Indeed a unipotent with fixed line would interchange orbits, a transitive group would force zero semisimple rank-one moment, and the normalizer of a torus would have disconnected stabilizer on its open orbit. If this middle step stayed in $O_1$ at the divisor in question, the last $s_\alpha$ would return to $O$. The middle step must therefore go to a fixed line. The torus calculation gives absolute pairing one with $\beta$ in the middle lattice. Pulling the constraint back by $s_\alpha$ gives absolute pairing one with $\gamma$.
+
+In every remaining case $m+m'=m(\gamma)\delta_\gamma$ is nonzero in $\mathcal K$, and $\delta_\gamma$ is in the same pointed cone. Thus the sign is positive. In type T, independence and integrality in the color basis split the sum of the two colors only in the asserted way.
+\end{proof}
+
+\subsection{A single unipotent color}
+
+\begin{lemma}\label[lemma]{unicol}
+Suppose $\alpha$ in the Levi is of type U and its one color is moved only by $\alpha$. If the ambient hyperplane $a_\alpha(s)=0$ is nonreflecting, it has only one order.
+\end{lemma}
+\begin{proof}
+Write $C_0$ for the color. Put $f=\prod_{C\ne C_0}f_C$, with the empty product allowed, and let $\lambda$ be its weight in our eigenfunction convention. The weights satisfy $a_\alpha(\lambda)=0$ and $a_{\alpha'}(\lambda)>0$ for every other simple root. Also the line of $f$ is $P_\alpha$-stable, since each prime in its divisor is $P_\alpha$-stable. For example, the ratio of the two pullbacks under the action and projection on $P_\alpha\times Y$ is a unit, so it is a product of units on the factors and is one on the identity slice. Let $L_\alpha$ be the standard Levi of $P_\alpha$.
+
+On $Y_f$ the moment of $-\dlog f$ for the ordinary cotangent action lies in $\lambda+\Lie R_uP_\alpha$, with the invariant identification. The latter is a simply transitive $R_uP_\alpha$-space by the root values of $\lambda$. Taking its fiber at $\lambda$ gives the decomposition
+\[
+          Y_f=R_uP_\alpha\times Z ,
+\]
+with $Z$ a smooth quasi-affine $L_\alpha$-variety. The part of $Z$ under $P_\alpha O$ is an open orbit with complement of codimension at least two. Indeed $P_\alpha O$ meets $C_0$ densely and every other boundary prime was removed. This orbit has the form $L_\alpha/(T_0 U_\alpha^-)$ after choosing an open point. To see this, move the open point into the fiber at $\lambda$ by $R_uP_\alpha$, preserving its torus stabilizer since that stabilizer fixes the value. The rank-one image has a unipotent subgroup and fixed line. The fixed line can be placed at the opposite coordinate line preserving $T_0$, since it is $T_0$-fixed. The open-line stabilizer is $T_0$, and a unipotent lift of the translation subgroup in the Levi is $U_\alpha^-$. They generate the stabilizer since the translations are transitive on the open lines.
+
+This description controls possible points outside the orbit. Pull $T_0$ back to $\SL_2\times Z(L_\alpha)^\circ$ by the central isogeny. Its inverse image projects injectively to the second factor, including on finite subgroups. The kernel would be the kernel of $\alpha^\vee:\Gm\to T/T_0$, which is trivial because $a_\alpha=b_{C_0}$ is primitive. In the presentation by this isogeny the quotient of $\SL_2/U_\alpha^-$ is obtained with its column coordinate $(x,y)\ne(0,0)$, on which the inverse image of $T_0$ acts by scalars from the right. Thus the orbit is the complement of the zero section of a rank-two vector bundle over a torus. The bundle is affine and is the affinization of the orbit by normality. The same is true of the affinization of $Z$ by the codimension bound. As $Z$ is quasi-affine it embeds openly in the bundle.
+
+At the hyperplane in the lemma the only vanishing ambient roots at a generic point are $\pm\alpha$, by the support of the positive coroots in the independent divisor basis. The rank-one projection of a regular upper triangular moment must therefore be a nonzero nilpotent. A point on the zero section of the column bundle is fixed by $\SL_2$, which acts trivially also on the additive torsor there. It would have zero rank-one projection. Here and below we first translate the $R_uP_\alpha$-coordinate to the identity, which preserves the Levi projection for a moment in $\ulie^\perp$.
+
+On $P_\alpha O$ the torsor is equivariantly trivial for $P_\alpha$, as $\alpha$ belongs to $L$. With the unipotent moment set to zero we may discard the $R_uP_\alpha$-coordinate and its momentum. On the column and its cotangent column $(p_x,p_y)$ the two equations are
+\[
+                   p_x y=0,\qquad xp_x-yp_y=0 .
+\]
+Regularity forces $y=p_x=0$ and $xp_y\ne0$. The other torus momenta are prescribed uniquely. More explicitly, on the central isogeny presentation one prescribes the central cotangent coordinate by the central part of $s$. Descent by the inverse image of $T_0$ imposes the zero contraction with its Lie algebra, which holds because $s\in V$ and the column scalar contraction is zero. The resulting locus at the generic diagonal is irreducible. It occurs on the ordered space, as is seen by taking $p_x=0$ and varying $y$ from nonzero values to zero at fixed $x,p_y$. The central momentum is varied with the diagonal so that it annihilates the open stabilizer together with the column momentum. This is possible since $a_\alpha$ is nonzero on $V$. On the open column chart the relative diagonal is proportional to $yp_y$.
+
+This gives a prime with zero coefficients on all the other divisors. By \Cref{width} every other order must agree there, so its generic flag would also have to lie over $Y_f$. The irreducibility just proved and the comparison of orders under the smooth cover of the regular incidence leave only one order.
+\end{proof}
+
+\section{Identifying the divisors}\label{sec:colors}
+
+\subsection{A central torus bundle}
+
+We now arrange independence of the orders. Choose a central extension $P_1\to P$ by a torus $R_0$ with $(P_1)_{\der}$ simply connected. For instance one can extend the finite kernel of the product of the simply connected semisimple cover and the connected center by embedding it in a torus and taking the diagonal quotient. Put $D_1$ equal to the preimage of $D$ and $C_1=D_1^{\ab}$. Let
+\[
+ P'=P_1\times C_1,\qquad
+ D'=\{(d,\bar d):d\in D_1\},\qquad
+ Y'=P'\times^{D'U_R^-}E .
+\]
+The group $D_1$ is connected reductive, and the character and representation in \eqref{parabolic} are pulled back. The auxiliary $\SL_2$ lifts through the central extension since it is simply connected, and its lift commutes with $D_1$ since commutation holds modulo the central kernel and $\SL_2$ has no characters. The underlying space of $Y'$ is $P_1\times^{(D_1)_{\der}U_R^-}E$. It is a principal $C_1$-bundle over $Y$. Its twisted cotangent $N'$ is again the neutral induction of the lifted data. The open Borel stabilizer maps isomorphically to that in $P_1$, by unique translation in the fiber. In particular it is connected. The morphism to the quasi-affine $Y$ is affine, so $Y'$ is quasi-affine. Its Levi model is affine by reductivity. The lifted induction is smooth affine by the vector bundle description over $P'/D'$ in \cite[(3.17)--(3.20)]{BZSV}. All the orbit and flag arguments apply.
+
+Each $B$-stable prime lifts to a single prime, and these exhaust the upper Borel-stable primes by the transitive kernel action on each fiber. On $P_1\times E$ the inverse image of each such prime is irreducible and reduced, since the structure group $(D_1)_{\der}U_R^-$ is smooth connected. The coordinate ring is factorial by the factoriality theorem for groups with simply connected derived group. A prime equation is a Borel eigenfunction and descends. Indeed a translate differs by a unit, and the ratio on the product with each acting group is a unit equal to one on the identity slice. It is a character by the product lemma for units. The structure group has no characters. The resulting order matrix contains an identity matrix, giving the direct summand required in \Cref{sec:orders}.
+
+Write $G_1=\check P_1$, $G'=\check P'=G_1\times\check C_1$. The adapted group $H'$ for $Y'$ satisfies
+\begin{equation}\label{graphcart}
+  G\subset G_1,\qquad H'\cap G_1=H,\qquad
+          H'/H=\check C_1,\qquad H'_{\der}=H_{\der}.
+\end{equation}
+Here and below we make compatible choices of the adapted embeddings up to conjugation. We give some details of the lattice assertions. The ineffective $R_0$ does not change the eigenlattice. The torus bundle gives
+\[
+  0\longrightarrow\Lambda\longrightarrow\Lambda'
+                    \longrightarrow X^*(C_1)\longrightarrow 0
+\]
+by the open stabilizer description. On the Levi the invariant valuation cone pulls back in the dual sequence, by the argument of \cite[Lemma 10.2]{Fu}. Indeed choose eigenfunctions lifting torus coordinates and extend an invariant valuation by Laurent minima with arbitrary rational values on these functions. A group translate multiplies each coordinate by a base function. Its value is zero, since it is a homomorphism to a discrete subgroup of $\Q$ on a group generated by divisible groups. This proves the assertion on cones, so the normalized wall roots are unchanged. The additional roots of \Cref{sec:flags} also pull back and the root groups in the adapted embedding are the same. The lattice sequence gives \eqref{graphcart}, including connectedness of the kernel.
+
+The color prescription on this bundle restricts to the one on $Y$. In applying \cite[\S4.4]{BZSV} one can divide $P'$ by the ineffective graph of $R_0$, so as to have a central extension by $C_1$ itself. On the open homogeneous orbit the color orders are already separated. The character of the determinant of the tangent at the zero section extends through $C_1$, since its restriction to $D_1$ factors through the abelianization. This gives an eigenvolume on the bundle, also after removing the ineffective graph, which acts trivially on the tangent. To compare two separating covers one can take their fiber product, with the fiber product of the groups. It is homogeneous because the two translations can be corrected independently, and either identity matrix of orders persists by smooth pullback. The movers agree, and the rank-one quotients agree since the covering tori lie in the radicals of the parabolics. The Weyl groups and roots are identified as above. This is the common-cover argument of \cite[pp.~157--158]{Fu}, applied on the Levi and with the unchanged outside simple roots. Stable divisors likewise pull back with multiplicity one. In particular the prescribed coefficient $S'$ restricts to $S$ with the full multiplicities. Irreducibles restrict irreducibly by \eqref{graphcart}.
+
+\subsection{Weights and their central characters}
+
+In the next calculations we work upstairs, omitting primes from the notation for the groups and varieties when there is no ambiguity. In particular $\Lambda$ and the orders are now the separated ones. Make a graph whose vertices are the colors of type T and whose edge at a simple type T root joins the two colors moved by this root. There are no higher even spheres, by the absence of passive roots and \cite[Remark 4.3.6]{BZSV}.
+
+\begin{lemma}\label[lemma]{weights}
+For the reverse pair the graph is a forest. The coefficient upstairs has a half $W'$ restricting to the given half $W$ downstairs. Its weights consist of one Weyl orbit, with multiplicity one, for each tree and each stable prime. The orbit is that of either sign of a vertex order, respectively of the stable order. Each such orbit has a nonzero central character distinguishing it from its opposite and from both signs of all the other orbits.
+\end{lemma}
+\begin{proof}
+We recall the graph computation of \cite[pp.~8--10]{Fu} and explain the effects of polarization. The edge labels are distinct simple roots $\delta_\gamma=b_C+b_{C'}$ of the adapted group. They are independent, so a component is a tree or has one cycle. An even cycle would give an alternating relation. Reflection along an edge takes an order to the negative of its neighbor. In a tree assign $1,-1$ on the two parts of the vertex set and zero at all other primes. These orders are realized by an element $\ell\in\Lambda$, by separation. All $a_\alpha$ vanish on $\ell$ by the rank-one relations, so $\ell$ is an ambient central cocharacter on the dual side. The same holds for a coordinate which is one on just a single stable prime and zero at all other primes. In particular these coordinates are constant on Weyl orbits and separate the indicated signed classes.
+
+An odd cycle would give just one self-dual orbit in its component, with
+\[
+                2b_C=\delta_1-\delta_2+\cdots+\delta_{2h+1}
+\]
+at a vertex of the cycle. The class of the double in the root lattice modulo twice that lattice distinguishes different odd components. Together with the preceding central characters this distinguishes all the dominant translates contributing to the color prescription modulo the root lattice. They are therefore incomparable in integral dominance. Vertices giving the same dominant translate are joined by an even walk, using the cycle if necessary, and this equality persists on every cover by the edge reflections. Thus the prescription assigns one irreducible to each such dominant translate. Each tree gives a dual pair and each odd component one self-dual irreducible. Each stable divisor contributes a dual pair by \cite[Definition 4.4.3]{BZSV}. The odd-component irreducibles remain distinct self-dual irreducibles on restriction, since their doubled root-lattice identities persist with the same simple roots. The other summands occur in dual pairs and hence contribute even multiplicities to all self-dual types after restriction. But $S=W\oplus W^*$ has even multiplicity at every self-dual irreducible. This rules out odd cycles. In the remaining pairs choose one member of each so as to recover $W$. This is possible separately for each restricted duality class by matching multiplicities. Equivariant alternating forms on the resulting doubles are unique up to equivariant isometry.
+
+It remains to check that no interior weights have been omitted. Work for this purpose downstairs. Every irreducible summand $V_1$ of $W$ is spherical for $H$ with connected open Borel stabilizer. In fact if $[g,w]\in X$ lies in the open Borel orbit for $G$, then $K=H\cap g^{-1}B_Gg$ has open orbit through $w$ in $W$ with connected stabilizer. The identity component has the same open orbit, which proves that $K$ is connected. Project to $V_1$. The image orbit is open, and the stabilizer $K_v$ of the projection $v$ acts on the affine fiber with open orbit through $w$ and the same connected point stabilizer. The same argument makes $K_v$ connected. Enlarge $K$ to a Borel subgroup $B(H)$ of $H$. Then $K(B(H))_v^\circ$ is open in that Borel by the dimension formula. Its translates by the other components of $(B(H))_v$ would be disjoint opens, since $K_v$ is connected. Thus $(B(H))_v$ is connected.
+
+In the irreducible entries of \cite[Table 1]{KVS}, the nonminuscule derived modules are symmetric squares, the odd orthogonal vector modules (including the five-dimensional module of $\mathrm{Sp}_4$) and the seven-dimensional module of $G_2$. Here a character of a torus is allowed as minuscule. In the symmetric-square case the effective group acting by congruence is $\GL_h/\{\pm1\}$, since the determinant forces the scalar torus to be present. The triangular stabilizer of a general diagonal symmetric form has all diagonal signs modulo the common sign, disconnected for $h\ge2$. In the other cases the quadratic invariant forces the scalar torus, and the derived image has no scalar $-1$. The scalar projection of a generic Borel stabilizer has image $\{\pm1\}$. Indeed the derived Borel orbit is open in the nonzero quadric level by dimension, and its negative is the same open orbit by irreducibility. Disconnectedness in the effective image contradicts connectedness upstairs. This proves minusculeness downstairs, hence upstairs since the derived groups agree. The weights in each irreducible are exactly its extremal orbit with multiplicity one.
+\end{proof}
+
+\subsection{Primes over the unordered base}
+
+Let $b$ be the number of trees plus the number of $P$-stable primes. For a prime divisor $D_*$ of $\clie_Q$ let $n_{D_*}$ denote the number of prime divisors above it in $N$. We keep the upstairs notation.
+
+\begin{lemma}\label[lemma]{bound}
+For any finite set of divisors of $\clie_Q$,
+\[
+                  \sum_{D_*}\big(n_{D_*}-1\big)\le b .
+\]
+If $n_{D_*}=1$, the prime above $D_*$ has multiplicity one in its pullback.
+\end{lemma}
+\begin{proof}
+In the slice model of \cite[(3.17)--(3.20)]{BZSV} write $N=P\times^D F_0$. Here $F_0$ is an affine space as a variety, by splitting the quadratic moment equation. Its invariant ring and its field of rational invariants under $D$ are $\C[\clie_Q]$ and $\C(\clie_Q)$ by \Cref{ordering}. Each irreducible factor of a base prime equation in $\C[F_0]$ is semi-invariant since $D$ is connected. Its divisor gives a prime above $D_*$ and these are all the primes above it. They dominate $D_*$ by equidimensionality. The character relations among these factors over any collection of base primes have rank exactly the number of base primes in the collection. Indeed a rational product of factors of character zero comes from the base, and its orders above any one prime must be proportional to the pullback multiplicities. There is one such relation per base prime, given by its equation. This also shows that an unsplit prime pulls back with multiplicity one. Otherwise its unique factor would have torsion character, hence trivial character, contradicting primality in the invariant ring.
+
+We bound the rank of the characters obtained this way. A factor of character $\xi$ gives an equivariant line, with a generically nonvanishing invariant section on $N$, by forming the associated line bundle for the corresponding one-dimensional $D$-module (or its dual, according to the convention for the action on functions). This line is pulled back from $Y$, using the character of $D$ extended trivially across $U_R^-$. This follows either in the presentation before elimination of $U_R^-$ in \cite[(3.17)]{BZSV}, or by projection to $P/(D U_R^-)$. The group $T_0$ fixes the general twisted cotangent lift in the flag at $y_0$ and so acts trivially on the line there. Indeed the zero divisor of the section is $P$-stable, and the open-orbit incidence sweeps a dense subset of $N$. Thus the line on $Y$ has a $B$-invariant rational section, unique up to scalar by the open orbit.
+
+The resulting map from these characters to the orders of the sections along the $B$-stable primes of $Y$ is additive and injective. For if all orders vanish the section is regular and nowhere zero. A $B$-fixed regular section is $P$-fixed by local finiteness and highest weight theory. Evaluation at the point over the identity with $E$-coordinate zero then trivializes the character of $D$. For each simple $\alpha$ the sum of the orders on the colors moved by $\alpha$ is zero. Pull the section back along $P_\alpha\to Y$, $p\mapsto p y_0$, and use $p^{-1}$ to trivialize its value in the fiber at $y_0$. The resulting function descends by left $B$-invariance to a rational function on $B\backslash P_\alpha=\mathbf P^1$. The orbit map is smooth onto $P_\alpha O$, and each moved color pulls back, after this descent, to a single reduced point. Indeed the rank-one image has either a unipotent with one fixed line or a torus with two distinct fixed lines. This proves the sum assertion by degree. All single-mover equations with one color force its coefficient to vanish, and on each tree the coefficients alternate. Together with the stable divisors this gives the bound.
+\end{proof}
+
+\begin{proposition}\label[proposition]{allorders}
+Off the reflecting hyperplanes the ordered divisors with two orders are exactly the hyperplanes $\nu(s)=0$ for weights $\nu$ of $W'$. On each, the difference of the orders is $\pm\nu$. Every reflecting divisor downstairs is unsplit and reduced at the generic point of its inverse image.
+\end{proposition}
+\begin{proof}
+By \Cref{visible,weights} each tree and each stable prime gives one orbit of hyperplanes with two orders. These orbits are distinct, and in each the primitive normal has nonzero value on one of the Weyl-fixed coordinates of \Cref{weights}. In particular the stabilizer of the hyperplane cannot exchange the two orders, since this would negate their difference. Thus these give $b$ distinct divisors downstairs with at least two primes each. Here we use ordinary finite étale descent at the generic point of a nonreflecting hyperplane. On passing from the section to $N^{\reg}$ the centralizer cannot mix different orders by the unit comparison following \eqref{coc}, and the nonregular locus has codimension at least two. By \Cref{bound} all other divisors downstairs have only one prime, necessarily of multiplicity one. This includes the reflecting divisors.
+
+Suppose an additional ordered divisor had two orders. They must be exchanged by an element of its stabilizer in $\W$. If $m$ is their primitive difference, this element takes $m$ to $-m$. By \Cref{width} the hyperplane must pass through zero, and $m$ is zero on all the Weyl-fixed coordinates just used. In every ordering the difference belongs to $\mathcal K$ or $-\mathcal K$. For an ambient hyperplane this follows by writing a positive coroot in simple coroots. In the nonambient case it follows from the open order zero and regularity of the prime equations. Passing along a word that negates the difference we may choose an ordering and sign for which
+\[
+        m\in\mathcal K,\qquad -s_\gamma m\in\mathcal K
+\]
+at a simple reflection.
+
+First let the hyperplane be ambient. Write $m$ as a positive rational multiple of a positive ambient coroot restricted to $V$. This coroot must be inverted by the indicated representative of $s_\gamma$. For a single simple reflection or the orthogonal product all such restrictions give reflecting hyperplanes. For the length-three representative they are the coroots of $\alpha,\gamma,-s_\gamma\alpha$, by the reduced word. The middle is reflecting. The others reduce by changing ordering to $a_\alpha$. If its color is shared the hyperplane is reflecting by type $D_2$. Otherwise \Cref{unicol} applies and gives a contradiction.
+
+In the nonambient case \Cref{switch} applies. Type T contradicts the central character condition. In the other cases put $a=a_\alpha$, $a'=a_\beta$ and $k=k_\gamma$. We have
+\[
+               m+(-s_\gamma m)=ka+a',\qquad m(\gamma)=1.
+\]
+The first color is single, and if $\beta$ moves two colors their coefficients in $m$ must agree by evaluating on the alternating coordinate of their tree. Thus $m=i a+j a'$ with $0\le i\le k$ and $j=0$ or $1$. The pairing gives $i+(2-k)j=1$. Both possibilities, $a$ and $(k-1)a+a'=-s_\gamma a$, are ambient. This finishes the proof.
+\end{proof}
+
+\section{The comparison with the Coulomb branch}\label{sec:branch}
+
+We continue on the central torus bundle. Denote the weight set of the chosen half by $\mathcal L\subset\Lambda^\vee$. All these weights are primitive and distinct, and no two are proportional by \Cref{weights}. None is proportional to a root of $H$.
+
+\begin{lemma}\label[lemma]{normalize}
+One can choose the ordered coordinates $z$ by translation of \eqref{z} so that
+\[
+ \begin{gathered}
+ z(ws)=wz(s),\\
+ \left\{\chi\mapsto \ord_E(z^\chi): E\text{ lies above }D_0\right\}
+ =\begin{cases}
+       \{0,\nu\}& D_0=\{\nu(s)=0\},\quad \nu\in\mathcal L,\\
+       \{0\}&\text{otherwise}.
+   \end{cases}
+ \end{gathered}
+\]
+Here the orders are taken on $\Sigma_V$ with the \emph{positive} exponent $\chi$. At a general point of the reflecting hyperplane for $\gamma$ the common reduction satisfies $z^\gamma=1$.
+\end{lemma}
+\begin{proof}
+First consider the singularities of the ordered base change. It is integral by flatness and the description over the generic point, and a complete intersection locally, being the flat fiber product of smooth varieties over $\clie_Q$. Over a reflecting divisor the quotient $N\to \clie_Q$ is smooth at the generic point of every prime above it by \Cref{allorders} and separability in characteristic zero. The same holds on $\Sigma$ by \eqref{regchange}. Thus $\Sigma_V$ is smooth over $V$ at the generic points of its vertical divisors there. Off the reflecting hyperplanes the base change is étale over $\Sigma$. There are no primes over higher codimension by flatness. This proves normality.
+
+At a reflecting hyperplane the difference between any two orders is again normal to the hyperplane. For the proof of the differential comparison in \Cref{width}, the pulled-back form need only be regular and the map to $V$ smooth at the generic points. Both hold here, and the base uniformizer has order one. The reflection fixes each prime there, since it acts on the ordered fiber product through $V$ alone. Thus the difference is fixed by the reflection by \eqref{coc}, whereas the normal is negated. There is a single order vector, possibly on several primes.
+
+Now \Cref{allorders} permits the asserted normalization of the sets of orders by translation. Use the product over base divisors of their prime equations raised to the required cocharacters, with only finitely many nonzero exponents since a basis of rational coordinates has only finitely many zeros and poles. The normalized sets are permuted linearly by $\W$ because $\mathcal L$ is a union of its orbits. No finite set of lattice vectors admits a nonzero translation preserving it. Hence each $c_w$ of \eqref{coc} has zero valuation at every base divisor and is constant.
+
+At a simple reflection $s_\gamma$, reduce \eqref{coc} at any prime over its reflecting hyperplane. All the coordinates are units, and the reflection acts trivially on the residue field. Hence
+\[
+         c_{s_\gamma}=\bar z\,(s_\gamma\bar z)^{-1}
+                           =\delta_\gamma(\bar z^\gamma).
+\]
+Every $\delta_\gamma$ is primitive by the root formulas and independence of the color orders. Thus $\bar z^\gamma$ is a constant independent of the prime. One more translation by a constant can make all these values one, because the simple $\gamma$ are independent characters and the field is algebraically closed. This kills the cocycle on generators, hence everywhere. The reduction assertion for all roots follows by conjugation.
+\end{proof}
+
+\subsection{The reflecting divisors}
+
+\begin{lemma}\label[lemma]{rankone}
+At the generic point of each reflecting divisor in $\clie_Q$ the normalized ordered identification of \Cref{normalize} identifies the section algebra with the algebra of the regular centralizer $J_Q$.
+\end{lemma}
+\begin{proof}
+Make the faithfully flat change to a strictly henselian local ring $R$ at the generic point, and choose a simple root $\gamma$ by changing ordering. The chosen connected part of the Cartan cover has the form $R'=R[t]/(t^2-\tau)$ where $\tau$ is a parameter of $R$, $t$ a nonzero constant multiple of $\delta_\gamma(s)$, and the involution is $s_\gamma$. The remaining coordinates on the Cartan can be taken invariant under this reflection. Only this one reflection is in the inertia group.
+
+In this situation the regular centralizer is
+\begin{equation}\label{model}
+        \mathcal J=(\Res_{R'/R} A_{R'})^{s_\gamma},
+\end{equation}
+with the simultaneous action on the cover and torus. We detail the rank-one description. Only $\pm\gamma$ vanish in the root system of $Q$. The regular centralizer is computed in the rank-one Levi. Indeed over the ordering one can use the upper-triangular representative of the Kostant covector and eliminate by the unipotent radical of this Levi parabolic all complementary positive root entries, since their diagonal differences are units. Equivalently one can use over $R$ the regular section in that Levi with the given invariant and the chosen ordering of the complementary roots. It is regular in the full group and has the same invariant, so is conjugate smooth-locally to the ambient section. Its centralizer is in the Levi by the nonvanishing of the complementary roots, and the conjugations identify centralizers independently of choice by commutativity. The inclusion of the Levi centralizer is an isomorphism already on geometric fibers by Jordan decomposition.
+
+For the integral rank-one datum put $\delta=\delta_\gamma$. If $\gamma$ is divisible then $\gamma=2\lambda$ and $\lambda(\delta)=1$. Thus $A=\delta(\Gm)\times\ker\lambda$, and the Levi is $\SL_2$ times a torus. In the first factor the ordered coordinate and the equation are
+\[
+               a=x+t y,\qquad x^2-\tau y^2=1 .
+\]
+These are the eigenvalue and determinant of $x I+y\left(\begin{smallmatrix}0&\tau\\1&0\end{smallmatrix}\right)$, giving \eqref{model}. If $\gamma$ is primitive, take $u\in\Lambda^\vee$ with $\gamma(u)=1$. The vector $\delta-2u$ in the kernel of $\gamma$ is nonzero modulo two by primitivity of $\delta$. Changing $u$ in this kernel, we can choose a primitive representative of this class, for example using coordinates zero and one in a basis. Now $u,s_\gamma u=u-\delta$ span a direct summand with a fixed complementary basis in the kernel. This is the $\GL_2$ datum times a torus. In the two permuted coordinates the ordered values are $x+t y,x-t y$, with $x^2-\tau y^2$ invertible, again exactly \eqref{model} by the matrix formula. Adding the scalar part of the prescribed rank-one moment does not change its centralizer.
+
+On the ordered base change of $\Sigma_R$ all the $z_i$ are regular units. They have no horizontal zeros or poles by the generic torus description and none on the special primes by \Cref{normalize}. Normality gives the assertion, also after strict henselization. Their equivariance defines a map $\Sigma_R\to\mathcal J$, birational by construction. It is étale at the generic point of each special prime. To check this, compare the two top forms in \eqref{omega} after the substitution. In the first case
+\[
+        \dlog(x+t y)\wedge\ds t=\frac{\ds y\wedge\ds\tau}{2x}.
+\]
+In the second case
+\[
+ \dlog(x+t y)\wedge\dlog(x-t y)\wedge\ds t
+            =-\frac{\ds x\wedge\ds y\wedge\ds\tau}{x^2-\tau y^2}.
+\]
+The remaining torus and base coordinates supply their ordinary factors. The resulting forms are nonvanishing at the special fiber in both cases. The equality with the volume of $\Sigma$ holds as rational top forms, hence at these generic points. This proves the Jacobian assertion, using also the complementary base differentials over $\C$.
+
+The $\GL_2$ model has irreducible special fiber. For the $\SL_2$ model we must see both signs of $x$. The divisible case can occur only for a single root of type $(\mathrm U,\psi)$ or for a pair of type $D_2$, since a type T color evaluates to one on its root and $a_\alpha(\alpha+\beta)=1$ in case (iii) of \Cref{sec:flags}. The ambient roots vanishing generically are respectively $\pm\alpha$, or $\pm\alpha,\pm\beta$. Indeed in either case the normal is a single color order. No further simple can move that color, by the sharing rule and the equality of restrictions for orthogonal pairs. A positive coroot supported on these simples is one of the indicated coroots.
+
+In the chosen flag the spatial centralizer at this diagonal projects to a subgroup of $T$ containing the entire center of the indicated ambient Levi. One can again eliminate the complementary root entries by the unipotent radical, which does not change torus projection. The image of this center in $A$ is $\ker\gamma$, including components. In fact the center in $T$ is cut out by the vanishing roots as characters. Under the duality of diagonalizable groups with finitely generated abelian groups the kernel of restriction from $X^*(T)$ is their integral span, without saturation. For the image of the center in $A$ we must intersect that span with $\Lambda$. This is $\Z\gamma$ in the first case, and in the second
+\[
+     \Lambda\cap(\Z\alpha+\Z\beta)=\Z(\alpha+\beta)
+\]
+because $a_\alpha=a_\beta$. The action on the reductions of $z$ is by precisely this projection by \eqref{z}, since the change of coordinates was by base functions. Equivalently this equivariance extends from the generic point by smoothness of the acting centralizer. The special fiber is nonempty by \Cref{slice}. Since $\gamma=2\lambda$, the character $\lambda$ has order two on $\ker\gamma$. Translation by a lift of an element with $\lambda$-value $-1$ changes the sign of $x$ in the special fiber. Thus every component in \eqref{model} is reached.
+
+All special primes on the source consequently map dominantly to special primes of the model and every such prime occurs. At corresponding generic points the discrete valuation rings agree, since one dominates the other in the same field. The generic algebras already agree. Normality and affineness now identify the two algebras over $R$, and faithfully flat descent proves the lemma.
+\end{proof}
+
+\subsection{Gluing}
+
+\begin{proposition}\label[proposition]{match}
+On the central torus bundle there is an isomorphism
+\[
+                \Sigma\simeq\cC(H,W')
+\]
+over $\clie_Q$ compatible with $j^*J_P$. In this formula $H$ denotes the upstairs adapted group. Consequently, restoring primes,
+\begin{equation}\label{matchspace}
+      \C[N']\simeq
+      \C[P'\times\cC(H',W')]^{(j')^*J_{P'}}
+\end{equation}
+as $P'$-algebras with spatial moment.
+\end{proposition}
+\begin{proof}
+Use the torus chart of \cite[Proposition 5.19 and Corollary 5.21]{BFN} with the ordinary Weyl action on $V\times A$, and the coordinates of \Cref{normalize}. Over the nonreflecting locus the ordered Coulomb algebra is the torus algebra by \cite[Remark 5.23]{BFN}. In these coordinates the generator of charge $\chi\in\Lambda$ maps to
+\[
+              z^\chi \prod_{\nu\in\mathcal L}
+                      \nu(s)^{\max(0,-\nu(\chi))}
+\]
+by \cite[Theorem 4.1 and (4.10)]{BFN}. At each nonreflecting divisor these are exactly the coefficient conditions from the minimum rule of \Cref{width} and the normalized orders of \Cref{normalize}. At a reflecting divisor no weight of $W'$ vanishes generically. The rank-one specialization in \cite[Lemma 5.25 and proof of Theorem 5.26, (5.24)]{BFN} therefore has zero matter and identifies the algebra there with the regular centralizer of the dual rank-one Levi \cite[\S3(x)(a)]{BFN}, \cite[\S5.4]{Gin}. The ordered coordinates in this identification are the same ones. Indeed the pushforward of a torus fixed point of the Grassmannian gives its character on the ordered torus of the regular centralizer, by functoriality for the inclusion of the Cartan \cite[Proposition 5.4.1, second proof]{Gin}. Commutativity of (5.24) in \cite{BFN} compares the specialization through these very characters. Hence \Cref{rankone} gives agreement over the reflecting divisors as well.
+
+The algebras are affine, normal and flat over $\clie_Q$, by \Cref{slice} and \cite[Lemma 5.3, Corollary 5.22 and Proposition 6.12]{BFN}. Each is the intersection of its generic algebra and its localizations over all height-one points of the base. This follows from the height-one criterion for normality and going down for flat morphisms. Thus the ordered comparison descends and extends as claimed. The centralizer actions agree on the generic ordering by translation through $T\to A$ as in \Cref{equalizer}. They agree everywhere by flatness and separatedness. Finally functions on $N^{\reg}$ extend to $N$ by \Cref{ordering}. The descent of functions through \eqref{regchange} gives \eqref{matchspace}, and the moment in this frame is exactly \eqref{eq}.
+\end{proof}
+
+\section{Descent and the prescribed partner}\label{sec:descent}
+
+\subsection{A color-weight assertion in the forward comparison}
+
+We use the marking theorem \cite[Theorem 10.5]{Fu}. We first supply an argument for its homogeneous type T input, in view of the issue raised in \cite[Remark 4.3.8]{BZSV} about the proof of \cite[Corollary 7.3.4]{SW}. What is used in \cite[pp.~36--37, Proposition 15.19]{Fu} is the following weight assertion on the separating cover. We give the argument before using the marking.
+
+\begin{lemma}\label[lemma]{allT}
+Let $Y$ be an affine spherical homogeneous space with simply transitive open Borel orbit, all simple roots of type T, and color orders freely spanning a direct summand. The union $\Theta$ of the Weyl orbits of the color orders is the weight set of the prescribed color representation. Every weight has multiplicity one and the highest weights are minuscule. The elements of $\Theta$ have a sign in the color cone, and the positive ones made negative by any simple reflection are exactly its two color orders.
+\end{lemma}
+\begin{proof}
+Use $P$ for the group of $Y$. Apply \Cref{sec:flags,sec:orders} to $T^*Y$, with $V=\tlie^*$ and $\W=\W_P$. Those sections use no polarization on the dual side. By the two-color relation the set $\Theta$ is stable under negation. For every $\nu\in\Theta$, the hyperplane $\nu(s)=0$ is nonambient and has two orders differing by $\nu$ up to sign. This follows first for the colors by \Cref{visible}, then by changing ordering. Since one order is zero and both are in $\mathcal K$, every $\nu$ has a sign. By \Cref{switch} only the two colors of a simple root can switch from positive to negative under its reflection. Both do so by their edge relation.
+
+Let $\rho_P$ be the half-sum of the positive roots. Each color has $b_C(2\rho_P)=1$ by \cite[(4.14)]{BZSV} with invariant volume, which exists by reductivity of the stabilizer. Equivalently, contract that volume with a basis of Borel fields. The determinant is of weight $2\rho_P$ and vanishes simply at a general point of each color, since the one-dimensional stabilizer there acts on the normal line by the nontrivial tangent character at a fixed point of the rank-one torus. The preceding sign calculation therefore verifies \cite[Statement 7.1.5]{Sak} for the exact set of virtual weighted colors, all with sign parameter $+$ and exponent $1/2$. The two orders in each pair are already distinct, so the second color required by the split rule is present.
+
+We justify the use of the split unramified formula at arbitrarily large residue cardinalities. The homogeneous space can be defined over a number field. For this, choose split models over $\overline\Q$ of the ambient group and reductive stabilizer. In a faithful matrix presentation the entries of the inclusion and the inverse determinant lie in the complex span of a finite-dimensional space of regular functions defined over $\overline\Q$. The homomorphism equations in this space are finite polynomial equations, and the space can be taken stable under conjugating the matrix entries. The tangent to the homomorphisms at the inclusion consists of regular cocycles with values in the ambient Lie algebra, subject to the finite space condition. Each is a coboundary by linear reductivity, by splitting the corresponding extension of the trivial module. Thus the conjugacy orbit fills the tangent space and is open at this point. It contains an $\overline\Q$-point. Enlarge the number field to split the open point, its colors and the rank-one tori. If necessary pass to a central torus extension with simply connected derived group acting through the given group. This keeps the eigenlattice and all color data. The open stabilizer then consists of an ineffective split torus, so there is still just one rational open Borel orbit by Hilbert's theorem 90. The original invariant measure is unchanged. The integral hypotheses hold at almost all places by \cite[\S1.7, \S2.4]{Sak}. All the root supports are $A_1$, so \cite[Theorem 6.3.2]{Sak} applies.
+
+Let $K$ be hyperspecial of volume one and $\phi$ the characteristic function of the integral orbit. For a dominant cocharacter $\lambda$ use the nonnegative Hecke function
+\[
+             h_\lambda=q^{-\pair{\rho_P}{\lambda}}
+                       1_{K\lambda(\varpi)K}.
+\]
+Here $\varpi$ is a local uniformizer. If a central extension was used take a lift of $\lambda$ and restrict its dual character to the original dual, which is possible since the kernel is a torus. Write $\chi_\lambda$ for the irreducible dual character. Its Satake polynomial satisfies
+$\widehat h_\lambda=\chi_\lambda+O(q^{-1})$
+coefficientwise by Macdonald's formula \cite[Theorem 1.5.1]{CCH}, up to replacing a label by its dual throughout. By \cite[Theorems 7.2.1, 8.0.2 and 9.0.1]{Sak} and polarization of the norm formula we have, with $z=q^{-1/2}$,
+\begin{equation}\label{integral}
+ 0\le \frac{(h_\lambda\phi,\phi)}{(\phi,\phi)}
+     =\frac{\displaystyle\int \widehat h_\lambda
+                    \prod_{\nu\in\Theta}(1-ze^\nu)^{-1}\ds m}
+            {\displaystyle\int
+                    \prod_{\nu\in\Theta}(1-ze^\nu)^{-1}\ds m}.
+\end{equation}
+Here $m$ is compact Weyl probability measure for the dual group. Indeed the Levi of the open orbit is a torus, so the numerator of the squared spherical density is the Weyl density. The two denominator factors for each positive virtual weight give the two opposite weights, and the scalar normalization cancels in the ratio.
+
+For each nontrivial label the constant term is zero by orthogonality. Uniform expansion on the compact torus shows that the linear coefficient is the multiplicity of the dual label in $\sum_{\nu\in\Theta}e^\nu$. By \eqref{integral} it is nonnegative. The trivial coefficient of this virtual character vanishes since every weight has odd pairing with $2\rho_P$, whereas the root lattice of the dual group pairs evenly. Thus the sum is a genuine character. The graph argument of \Cref{weights}, before exclusion of odd cycles, separates the distinct highest-weight orbits modulo the root lattice. There is just one orbit in each occurring class, each weight with coefficient one. Hence the irreducible in each class has just its extremal weights with multiplicity one, as claimed.
+\end{proof}
+
+This supplies both the multiplicities and the positive virtual colors used in the homogeneous calculation. Coincident weights after restriction retain their separate contributions. No assertion about a decomposition of the crystal as a colored graph is needed here.
+
+\subsection{Changing the polarizing half}
+
+For ordinary $X=G\times^H W$, denote the ungraded algebra on the right of \eqref{eq} by $D(G,H,W)$, including its spatial moment. It is defined by the equalizer even without a choice of volume.
+
+\begin{lemma}\label[lemma]{volremove}
+If $X$ is smooth affine spherical with connected open Borel stabilizer then
+\[
+                  D(G,H,W)\simeq\C[M_X]
+\]
+as $P$-algebras over $\C[\p^*]$. Replacing $W$ by any half of its symplectic double leaves $M_X$ unchanged up to graded Hamiltonian isomorphism.
+\end{lemma}
+\begin{proof}
+Consider the graph of $H\to H^{\ab}$ in $\widetilde G=G\times H^{\ab}$, and put $\widetilde X=\widetilde G\times^{H} W$ with this embedding. It is a principal $H^{\ab}$-bundle over $X$, smooth affine spherical with the same open Borel stabilizer. On this bundle the character $(\det W)^{-1}$ extends using the new factor and gives an eigenvolume. Apply \cite[Theorem 10.5]{Fu}, with the type T assertion justified above, and \Cref{equalizer} to $\widetilde X$. Restricting the action to $P$ and the covector to $\p$ gives exactly the claimed isomorphism.
+
+Here the two restrictions use only the algebraic parts of \cite[Lemma 10.2]{Fu}. For the equalizer one writes the enlarged frame as a frame in $P$ times a member of the enlarged regular centralizer, using the new central factor. The homomorphism to $J_Q$ on the smaller centralizer is the original one by torus restriction and density. For the induction, the adapted group upstairs intersects $P$ in the old one and maps onto the extra torus, and its coefficient restricts to the old coefficient by the common-cover argument. The frame may therefore be chosen in $P$, and the extra covector entries are uniquely recovered from the quadratic moment of the coefficient. The tautological one-form on this frame pairs only with tangents to $P$, and the Arthur homomorphism is unchanged. This identifies the reduced symplectic forms and neutral actions. Neither restriction uses a volume downstairs.
+
+For the independence assertion, two halves of the same double have the form $W_1=L_0\oplus U$, $W_2=L_0\oplus U^*$ up to $H$-isomorphism. This follows by comparing multiplicities in each duality class. Both are distinguished polarizations of the same hyperspherical variety, so both satisfy the orbit conditions by \cite[Proposition 3.7.4]{BZSV}. On the graph bundles the two genuine volume characters are available simultaneously. The normalized basic algebras on those bundles are isomorphic over the entire Lie map by specialization and Fourier transform \cite[Lemmas 13.3--13.4]{Fu}. We recall why an auxiliary place suffices here. The reductive inclusion descends to a number field by the cocycle argument of \Cref{allT}, and the modules descend by their highest weights. Spread the groups, inclusion, direct sums and graph volumes to an open of its integers. At an odd unramified split place of good reduction pass to the strict henselization. The quotient by the closed reductive subgroup is smooth affine. Compatible tori and Borels can be chosen after shrinking and splitting the data, and the two half changes are still a partial duality. The comparison on finite Schubert tests of \cite[Lemma 13.3]{Fu} on both bundles therefore reduces the assertion to the geometric special fiber. On it \cite[Lemma 13.4]{Fu} uses the residue pairing on the loop spaces of $U$ and $U^*$, taking integral arcs to integral arcs. The two determinant shifts differ by twice the valuation of the inverse-right determinant on $U$, exactly the change of cutoff in this Fourier transform. This gives the graded isomorphism with the same unit and Lie generators. The based coefficient identification transports it back to $\C$.
+
+By \cite[Theorem 10.5]{Fu} this is a graded moment-preserving isomorphism of the two graph inductions. It is symplectic by \Cref{forms} and the invariant algebra following that lemma. Restrict both graph inductions as above to obtain the last assertion.
+\end{proof}
+
+\subsection{Returning to the original groups}
+
+\begin{proof}[Proof of \Cref{reverse}]
+If the pair was obtained from $M$ by the prescription, \Cref{volremove} takes care of a possible change of the polarizing half. Indeed for the ordinary induced datum the triple is trivial. The closed graded orbit is the zero section over $G/H$, with zero spatial moment. At a point on this orbit the stabilizer and symplectic normal space recover $H$ and $W\oplus W^*$ by \cite[Theorem 3.6.1]{BZSV}. Thus all distinguished polarizations of that datum are ordinary, and changing the base point simply conjugates the induction data.
+
+In the reverse case take the bundle $Y'$ of \Cref{sec:colors} and $W'$ of \Cref{weights}. Define
+\[
+         X'=G'\times^{H'}W',\qquad X_1=G_1\times^H W.
+\]
+By \eqref{graphcart} the restriction of $X'$ to $G_1$ is $X_1$. The latter is the extension of $X$ from $G$ to $G_1$ with torus quotient $G_1/G$. Its Borel over that of $G$ reaches every fiber over this torus and has the same open stabilizer. The extra torus $\check C_1$ on $X'$ commutes with $G_1$, preserves the open orbit and enlarges the open stabilizer by a torus quotient. Thus both are smooth affine spherical with connected open stabilizer. By \eqref{matchspace} and \Cref{volremove},
+\[
+                         \C[N']\simeq \C[M_{X'}]
+\]
+over the full spatial moment. We can therefore take the zero fiber of the $C_1$-moment and then its invariant algebra.
+
+For $N'$ this reduction gives $N$ with the $P_1$-action through $P$. Indeed the additive torsor upstairs is pulled back along $Y'\to Y$. Zero torus moment means that the twisted covector annihilates the tangent to the fiber, so is a pullback. Dividing by the free torus gives precisely the original twisted cotangent, with its form and remaining moment. For $M_{X'}$ the reduction gives $M_{X_1}$ by the geometric part of \cite[Lemma 10.3, pp.~158--159]{Fu}. In this calculation the extra commuting torus preserves every Borel eigenline. Projecting away its character identifies the eigenlattices, the valuation cones, the adapted groups and their coefficients. The upper adapted group is a graph over the lower one. The extra central covector is set to zero, and quotienting the frame by the extra torus leaves exactly the lower induction. These geometric assertions use no choice of volume. Both reductions are affine quotients, and the remaining spatial Lie maps agree.
+
+Finally
+\[
+                  D(G_1,H,W)=D(G,H,W)
+\]
+with the enlarged spatial action through $P$ and the corresponding injection $\p^*\hookrightarrow\Lie(P_1)^*$. Indeed the ordered Cartan of $H$ lies in $G\subset G_1$. Choose compatible Kostant sections with zero extra central coordinates on this image. The full regular centralizer for $P_1$ over the gauge base is the inverse image of the one for $P$, by the central quotient with kernel $R_0$. Its action on $\cC(H,W)$ factors through the latter with the original homomorphism, as can be checked on the generic ordering and extended by smoothness. Taking $R_0$-invariants of functions on the frame gives the equality. Apply \Cref{volremove} on both groups. This proves the ungraded $P$-equivariant isomorphism $N\simeq M_X$ over the spatial moment.
+
+Both sides are neutral inductions. The general orbit is coisotropic on $N$, and the orbit dimension and the rank of the pairing on orbit vectors are determined by the action and the moment. Thus the general orbit on $M_X$ is coisotropic as well. The quotient and ordered torsor hypotheses of \Cref{grading} follow from \Cref{ordering,slice}. The isomorphism preserves the neutral grading. On $\clie_Q$ the dilation is induced by $s\mapsto a^2s$, since this is so over the spatial invariant and $j$ is finite onto its image. Hence the polynomial generators of $\C[V]^\W$ have weights at least two. Apply \Cref{forms} to conclude that the isomorphism is symplectic.
+\end{proof}
+
+
+\section{The category on the automorphic side}\label{sec:sheaves}
+
+We now compare the category of \cite[\S7.2]{BZSV} with the one in \cite[Definition 2.3]{Fu}. Two points require care. Passing to the quotient by $J$ comes before taking the ind-completion of finite equivariant objects. Also, in the de Rham case the finite objects on an arbitrary scheme need not be regular holonomic.
+
+\subsection{Finite objects on the quotient}
+
+Choose a closed equivariant embedding $X\hookrightarrow U_0$ into a representation. Let $Z_h$ be the reduced closed scheme of loops in $X$ lying in $t^{-h}U_0(\cO)$. Write $\mathcal E(Z_h)$ for the category of finite $!$-objects on $Z_h$ with cartesian equivariance for $J$. Thus on the scheme in simplicial degree $a$ one uses finite $!$-objects on $J^a\times Z_h$ and pullback along the action groupoid. These objects are bounded constructible complexes in the \'etale setting and bounded holonomic complexes in the de Rham setting, at finite presentation as in \cite[\S B.7.2]{BZSV}.
+
+\begin{lemma}\label[lemma]{prec}
+In the finite and ind-finite conventions of \cite[\S\S7.2.3--7.2.4, B.6--B.7]{BZSV} we have
+\[
+ \Shv(X_F/J)=\mathop{\rm colim}_{h,i_*}\mathcal E(Z_h),
+ \qquad
+ \SHV(X_F/J)=\Ind\big(\Shv(X_F/J)\big).
+\]
+The small colimit is taken with idempotent completion. On a Nisnevich chart $T\times\A^I$ of a stage, $T$ of finite type, the underlying objects are precisely the extraordinary pullbacks from $T\times\A^{I_0}$ with $I_0\subset I$ finite. The same statements hold with the rotation group included.
+\end{lemma}
+\begin{proof}
+On an affine scheme the left Kan extension of finite objects in \cite[\S B.7.2]{BZSV} is the filtered colimit over the finitely generated subalgebras of its coordinate ring. These approximations are cofinal by finite presentation. Nilpotent thickenings do not change the categories. This also permits passage to the reduction, since any finite collection of nilpotents already generates a nilpotent ideal at a finite stage. On a product chart the finite subsets of the coordinates suffice. The transition pullbacks are fully faithful by homotopy invariance for an affine space. Such charts exist by \cite[\S\S6.1, 6.6 and Theorems 6.3, 6.4]{Dri}, applied to the intersection of the smooth generic variety with the closed polydisc. The same applies to products with $J^a$ since the higher jet maps of $G$ are torsors for vector groups. The additional rotation factors are smooth of finite type.
+
+For precision about gluing, a Nisnevich distinguished square of quasi-compact opens and \'etale maps of finite presentation descends to a square at finite type after enlarging a presentation. One can take the closed complement with a finitely generated ideal defining it and descend the inverse on that complement. Descent for this square follows from finite-type excision, since the fiber product of the categories commutes with filtered colimits. To see finiteness of the splitting argument, each residue-field section extends to a locally closed piece cut out by finitely many equations and inequations, by finite presentation. Quasi-compactness in the constructible topology gives finitely many such pieces. Refining by the vanishing patterns of their equations gives a finite filtration with sections on the strata. The cover and this splitting sequence descend after a finite enlargement of the presentation. This proves descent by the usual successive distinguished squares and Zariski gluing. Thus local finite presentation in the charts gives precisely the finite objects on the scheme. Applying cartesian descent to the nerve now gives $\mathcal E(Z_h)$. This last limit is left intact. In particular there is no assertion that an infinite set of equivariance coherences must descend simultaneously to a common jet index.
+
+The inclusions of pole bounds are equivariant closed embeddings defined up to reduction by finitely many coefficients. On a product chart even the radical of such an ideal comes from a finite cutoff, since polynomial extension of a reduced ring stays reduced. Extension by zero is fully faithful and left adjoint to $i^!$, by base change on the action groupoids. Both preserve finiteness, as may be checked after adjoining those coefficients on each chart. For the ind-finite theory take the ind-completion on each bounded quotient. Before reduction the quotient prestack is the filtered colimit of these quotient prestacks, since on affine tests every loop has a bound and realization of the groupoid commutes with this colimit. Right Kan extension on prestacks therefore gives the limit along the bounds. This limit under $i^!$ is the colimit under its left adjoints $i_*$ in presentable categories. This is the closed-embedding description of \cite[\S B.5, p.~391]{BZSV} applied to the ind-finite categories of \cite[\S B.6, Definition B.6.1 and \S7.2.3, p.~152]{BZSV}. In this step it is the \emph{presentable} category that is a limit under the extraordinary restrictions. Its compact objects are the idempotent-completed union of the images of the finite categories, since the inclusions preserve compacts. This gives the asserted two formulas. The change of pole presentation for another embedding is cofinal in both directions by polynomial bounds on the coordinate functions.
+\end{proof}
+
+We write $\mathcal C_b(X)$ for the finite-precision category of \cite[Definition 2.3]{Fu}. In positive characteristic \Cref{prec} identifies it with the small category in \Cref{local}. For the complex base we next justify the comparison with the Betti category used in that definition.
+
+\begin{lemma}\label[lemma]{RH}
+For $\mathbf F=\C$ the algebraic Riemann--Hilbert functor identifies the finite de Rham category of \Cref{prec} with the Betti category $\mathcal C_b(X)$. The identification preserves the dualizing arc, the Hecke correspondences and their rotation-equivariant versions.
+\end{lemma}
+\begin{proof}
+By algebraic Riemann--Hilbert, finite-type regular holonomic complexes identify with algebraically constructible Betti complexes, compatibly with extraordinary pullback, external product and proper pushforward \cite[\S B.4.2]{BZSV}. We take the covariant comparison, matching dualizing objects. We identify the Tate orientations by the first Chern class of a line bundle. This applies also on singular schemes by closed embedding in a smooth scheme and the equivalence for modules with closed support. The comparisons pass to the colimits on schemes and then to cartesian descent. It suffices to check regularity on the charts of the atlas.
+
+We recall the support argument of \cite[pp.~165--168, Lemma 11.1]{Fu}, specifying the step concerning algebraic connections. The eigenvolume trivializes the dimension torsor of the loop space \cite[\S\S6.8, 6.10]{Dri}. It gives compatible middle perverse structures on the charts. If the cutoff dimension section minus the volume section is $m$, the perverse test on a presentation $K$ is the ordinary perverse test on $K[m]$. On enlarging the cutoff by $a$ affine coordinates, $m$ decreases by $a$, so the change is perverse-exact smooth pullback with shift $a$. More generally this calculation holds for a smooth finite-type refinement of relative dimension $a$, using the cotangent sequence in the dimension torsor \cite[\S6.8]{Dri}. To compare two product presentations on an affine overlap, descend the \'etale maps to finite stages, with the unused variables free. A finite cutoff of one presentation factors through a sufficiently large finite cutoff of the other. The resulting finite-type map is smooth: its composite with projection from the full product is formally smooth and it is a retract of that composite over the target, by setting the unused variables equal to zero. Thus the two tests agree. The same test on the groupoid subtracts the dimensions of the group jet factors. The action preserves the volume section because the determinant character has valuation zero on $J$. The groupoid face maps are smooth projections up to changes of variables. Thus perverse truncation commutes with the normalized face pullbacks. This suffices for cartesian descent, since the conditions on degeneracies follow by the face retractions. These tests and bounds thus apply to holonomic complexes, with the usual holonomic heart in de Rham conventions. Each finite object has finite amplitude and its perverse objects have finite length. Indeed adjoining affine coordinates preserves the length of a finite-type holonomic object. For a simple this follows from the description by intermediate extension and the simplicity of the exterior product of a simple connection with the trivial connection on affine space. On affine smooth opens the latter assertion follows also by differentiating in the polynomial variables and comparing coefficients of a submodule. A finite chart cover bounds the length since every strict subquotient is detected on a chart.
+
+The geometric part of \cite[Lemma 11.1]{Fu} applies to an equivariant perverse support. On a product chart its reduced support is the inverse image of the support at a finite cutoff. The irreducible components have this property as well, and there are only finitely many globally by a finite chart cover and flat going-down. Each irreducible component has a dense open $J$-orbit $\mathcal U=xJ$, locally closed at finite precision, with $x$ a Laurent point of the open algebraic orbit. Indeed a nonempty finite chart condition away from the other components contains a whole $t$-adic neighborhood on the smooth generic variety, over a suitable algebraically closed extension of $\C$ on the coefficients. Here one descends the chart and the condition to finitely many coefficients and uses constructibility of the image. Such a neighborhood meets the open algebraic orbit, by smooth local coordinates over the Laurent field. The geometric generic point therefore lies there, and spherical Cartan decomposition puts that point in an orbit defined over $\C$. The finite conditions on the transformed integral loop in the spherical degeneration give the locally closed assertion. Thus the union of the dense orbits is open in the support with closed boundary of finite presentation. Each component is preserved by $J$ since $J$ is irreducible. Rotation, when present, preserves the finite set of dense orbits as well. A simple equivariant perverse object is the intermediate extension from this union. The maximal subobject and quotient supported on the boundary are equivariant by smooth base change of the perverse tests on the groupoid, so both vanish.
+
+Here is a local check of regularity on the dense orbits. Pullback along
+\[
+                         J\longrightarrow\mathcal U,\qquad g\longmapsto xg
+\]
+is a constant complex in the dualizing convention by the cartesian equivariance square at $x$. On a product chart over the orbit, take a finite presentation for the support and the restricted complex. On a dense smooth open of each component of this presentation its cohomology consists of connections, with the appropriate shifts. The pullback of the chart to $J$ is \'etale of finite presentation over $J$. On affine pieces it descends to an \'etale scheme over a finite jet group, with the remaining affine coordinates free. The map to the selected finite presentation factors at a finite stage, and the identity with a constant pullback holds after a further finite enlargement by the colimit description. At least one such piece maps dominantly to each selected component, since the orbit map is surjective on geometric points. We can shrink to a smooth dominant map between smooth finite-type opens in characteristic zero. Thus the connections become trivial under ordinary pullback there, with the smooth dimension shift removed. Taking a closed point of its generic fiber and spreading out gives a finite \'etale multisection over a dense open. The connection on that open is a summand of the finite pushforward of a trivial connection by trace in characteristic zero. In particular it is regular, including at infinity.
+
+The restriction on the orbit consists locally of shifted connections everywhere. This holds on some nonempty open by the finite presentation and is preserved by isomorphisms and smooth refinement. The $J(\C)$-translates of that open cover the orbit. They cover all its complex points by transitivity, and a nonempty closed remainder on an affine chart would contain a complex point: a residue field at a closed point of a countably generated $\C$-algebra has at most countable vector-space dimension. If it contained a transcendental element $b$, the inverses of $b-c$, $c\in\C$, would be linearly independent. Thus the residue field is $\C$. On any smooth finite chart a connection is the intermediate extension from a dense open on each component, since it has no subobject or quotient supported in the complement. The regularity just obtained on such opens therefore gives regularity across the chart. Regular holonomic modules are preserved by intermediate extension and by extensions. Applying these facts first to simples and then to perverse cohomology proves the assertion. Equivariance in the extra simplicial degrees uses pullbacks of the same objects. This proves essential surjectivity of the regular subcategory on the de Rham side. For the correspondences, fix a Schubert bound and a pole bound on the arc-group quotient. Over the Schubert bound the modification admits local frames, by taking an \'etale frame for the constant quotient of the arc group and lifting through the unipotent jets on affine opens. The matrices of such a frame and its inverse on $U_0$ have bounded poles on a finite cover. Consequently the other endpoint lies in a bounded stage. Over that stage the condition on the first endpoint is closed in the product with the projective Schubert bound, given locally by the vanishing of finitely many negative coefficients. After passage to a finite cutoff containing those coefficients this is a proper map of finite-type schemes pulled back to the chart. The same description works with a convolution flag, using all its intermediate endpoints. Thus proper base change and the finite-type comparison give the comparison of the correspondences, including composition: the isomorphisms for successive flags come from the functorial pullback maps and the counits of proper adjunction on a common refinement. They descend with the frame changes, also with rotation. The Satake identification is the based one, since the comparison takes the standard labels with their weight functors and the pinning by Chern classes to one another.
+\end{proof}
+
+
+For the \'etale theory over $\C$ use Artin comparison on finite-type presentations, with the chosen coefficient identification. It gives a fully faithful functor to the Betti category. Indeed it compares the Hom complexes first for finite coefficients, then for adic complexes by inverse limit, inversion of $\ell$ and extension of coefficients. Full faithfulness passes to the filtered colimits, then to the limit for equivariance. Its image in the bounded category is closed under cones and retracts, and contains the dualizing arc and its Satake translates. They generate by \cite[Theorem 11.5]{Fu}. This proves essential surjectivity there without a comparison assertion for arbitrary Betti local systems. On rotation-equivariant objects the functor compares the Homs of the lifted generators and their compositions, which will suffice for the first-order assertion. We use the same based and Tate identifications in these comparisons.
+
+\subsection{Conventions for the action}
+
+Here is the comparison of pullbacks used for the action. On a chart, let $m$ be the difference of dimension sections used in the proof of \Cref{RH}. An extraordinary presentation $K$ gives the ordinary presentation
+\[
+                         K_{\rm ord}=K\tw{2m}.
+\]
+In fact a smooth refinement $p$ of relative dimension $a$ replaces the right hand side by $p^!K\tw{2m-2a}=p^*(K\tw{2m})$. This is the shift in \cite[(6.2)--(6.4)]{Dri} applied to the coefficient as well as to the dualizing object. It commutes with restriction to \'etale charts and with closed extension in a common cutoff. For the latter assertion the defining equations lie in the finite part of the chart, so the unused variables are the same and the two cutoff sections correspond under restriction of dimension torsors \cite[\S6.3.8]{Dri}. At the arc bound with precision $l$ the volume is a unit and $m=-l\dim X$. Thus the basic object, dualizing on the arc atlas, is constant in the ordinary presentation.
+
+For $n=\operatorname{val}_t\eta(g)$ compare the fixed tangent lattice at $x$ in volume coordinates with the inverse image under $d r_g$ of the lattice at $xg$. Modulo a common deep lattice the latter exceeds the former in dimension by $n$, by the elementary divisors of the derivative. Hence, for cutoffs transported by the isomorphism $r_g$, the output value of $m$ minus its input value is $n$. In particular
+\[
+           \big((r_g^!K)\tw{-n}\big)_{\rm ord}
+                  = r_g^* K_{\rm ord}\tw{2n-n}
+                  = r_g^* K_{\rm ord}\tw n .
+\]
+This calculation is relative on the local modification frames. On a bounded family one can choose the common deep lattice locally, and changes of that lattice cancel from the difference. The index is zero on $J$, and the relative indices add on a flag. The identification consequently descends and respects convolution, with the shift taken separately on each component of the kernel. This is the normalization of \cite[(7.13)]{BZSV} in the conventions of \cite[pp.~176--177]{Fu}.
+
+Explicitly, let $\nu$ be a dominant cocharacter of $H$, $\theta$ the $G$-dominant representative of its image, and put
+\[
+ \mathscr L=W[[t]],\quad I_\nu=\mathscr L\cap t^\nu\mathscr L,\quad
+ a_\nu=\dim\mathscr L/I_\nu,\qquad b_\nu=\dim t^\nu\mathscr L/I_\nu .
+\]
+Then $n=b_\nu-a_\nu$ by the determinant identity. Write $d_K(\xi)=\pair{2\rho_K}{\xi}$. In the first argument of \eqref{multiplicity} the stalk of a perverse Satake kernel at $\theta$ is dualized, the orbit dimension is $d_H(\nu)$, and the vector intersection has codimension $a_\nu$ in the integral jet. The shift in its contribution, apart from the even terms of the stalk and stabilizer cohomology, is consequently
+\begin{equation}\label{testdegree}
+ d_G(\theta)-2d_H(\nu)+2a_\nu+n
+  = d_G(\theta)-2d_H(\nu)+
+    \sum_{\xi\in\operatorname{wt}(W)}|\pair{\xi}{\nu}|.
+\end{equation}
+This agrees with \cite[(8.10)--(8.11)]{BZSV} and \cite[pp.~164--165]{Fu}. For the simple Satake label of highest weight $\lambda$ the parity is $\pair{2\rho_G+\eta}{\lambda}\bmod 2$ since $\lambda-\theta$ is a sum of coroots. It is the parity of the action of $z_X=(2\rho_G+\eta)(-1)$ on that label.
+
+\subsection{The given special fiber}
+
+\begin{proposition}\label[proposition]{generate}
+In the setting of \Cref{local}, over either ground field, the following statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The translates $T_U\star_\eta\delta_X$ generate the finite category as an idempotent-complete stable category.
+\item There is a graded isomorphism
+\begin{equation}\label{mark}
+                 A_X \xrightarrow{\ \sim\ } k[N]^{\sh}
+\end{equation}
+of unital $P$-algebras over $\alg$. In particular the linear generators of $\alg$ go to the components of the specified spatial moment.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In characteristic zero these statements follow from \cite[Theorems 10.5 and 11.5]{Fu}, \Cref{reverse} and the preceding comparisons. In applying the forward calculation here and below we use the type T assertion of \Cref{allT}. We explain the passage to positive characteristic because the polarization of the input need only be given on that fiber.
+
+Use the diagram of doubled data in \cite[Definitions 3.9.3, 3.9.9 and \S5.3.6]{BZSV} at the given prime $p$. The based root data are identified using this diagram and the pinning in \cite[\S5.3, p.~119]{BZSV}. Thus $p$ is odd and does not divide $N_G$ of \cite[(3.41)]{BZSV}. Pass to the strict henselization at $p$, with residue field $\mathbf F$, and split the two reductive groups there.
+
+We first check triviality of the auxiliary homomorphism $\rho_0:\SL_2\to G$ without assuming affineness of a general special Whittaker induction. In the actual ordinary polarization the zero section has moment zero. In \cite[(3.9)--(3.12), (3.42)]{BZSV} the covector in the induction frame restricts on the weight-two part of $\Lie G$ to the lowering covector $f$, since the variable part of the unipotent moment is supported in weight one. At a point with zero moment the frame covector itself is zero. As $f$ has weight $-2$, this gives $f=0$. Here the weights are characters of the diagonal torus, including in positive characteristic.
+
+By the perfect pairing of \cite[Definition 3.9.3(i)]{BZSV}, $d\rho_0$ kills the lowering operator and hence all of $\mathfrak{sl}_2$ in odd characteristic. In any integral presentation of the datum a nontrivial generic homomorphism would give a nonzero weight-two subspace in $\Lie G$ via its raising operator. This weight space has constant rank on the integral base, whereas on the special fiber its differential weight $2$ would contradict $d\rho_0=0$. Thus the generic homomorphism, and hence the homomorphism over the base, is trivial. In particular the actual base is $G\times^H W$.
+
+The same conclusion holds for a presentation of the doubled datum identified just by the graded $G$-space. Indeed the ordinary bundle has a grading-fixed point. Projection in \cite[\S3.4.5]{BZSV} to $HU\backslash G$, with $U$ the inducing radical, takes it to a fixed coset for left multiplication by the diagonal cocharacter $\varpi$. Thus $\varpi(\Gm)\subset HU$ and Levi projection gives $\varpi(\Gm)\subset H$. The lowering covector is $H$-fixed and of weight $-2$ under $\varpi$, giving $f=0$ again.
+
+Let $S$ be the doubled symplectic module in this diagram. The grading-fixed locus is now $G/H$, and the weight-one part of its normal space at the identity coset is $S$. Indeed in the covector presentation the remaining independent fiber coordinates have weight two and the moment constraint on $\Lie H$ is quadratic in $S$. Thus even if the actual polarization is presented in different frames we recover its stabilizer up to conjugation and have $S_{\mathbf F}\simeq W\oplus W^*$ as $H$-modules. This identification can be made symplectic: the transition operator between two invariant perfect alternating forms is invertible, self-adjoint and equivariant. It has a polynomial square root, by taking a square root of the variable modulo each primary factor of its minimal polynomial and using the Chinese remainder theorem. This works over $\mathbf F$ since $2$ is invertible.
+
+The generic fiber has a half. Indeed the formal character of $W$ is an integral combination of Weyl characters, and that of $S$ is its sum with its dual. The latter character is unchanged in specialization. In the characteristic-zero decomposition each self-dual simple therefore has even multiplicity and the multiplicities of opposite simples are equal. Over an algebraically closed field the form on each isotypic pair, or on the multiplicity space of a self-dual simple, now gives a hyperbolic splitting $V\oplus V^*$. This argument does not require semisimplicity of $W$.
+
+By \cite[Proposition 3.7.4]{BZSV} the corresponding complex bundle is spherical with connected open Borel stabilizer. In particular $V$ is a spherical module for $H$: project the open Borel orbit to $G/H$ and use its intersection with one fiber. The connected component of the stabilizer in the Borel has an open orbit in that fiber and is contained, after conjugation, in a Borel of $H$. Apply \cite[Lemma 13.1]{Fu} over the completion. It identifies $W$ with the reduction of a sum of Weyl lattices whose generic half $V'$ is a partial dual of $V$. That sum itself exists over the strict henselization by its highest characters. We only need the isometry on the special fiber and the isomorphism type of the generic double. Thus we can use this sum for the relative bundle. The complex generic half $V'$ is again distinguished, by hyperbolic exchange on the dualized summands.
+
+In the split character lattices $\eta|_H=(\det W)^{-1}$ also holds for this lift, with the determinant of the lifted sum in place of $\det W$. It gives a relative eigenvolume by the tangent sequence. In particular the generic half to which the forward theorem is applied has its own eigenvolume. There is no requirement on the determinant of the other possible halves. The inclusion of reductive groups over the base is closed by \cite[Theorem 5.3.5]{Con}. The quotient is smooth by the frame torsor and affine by \cite[Corollary 9.7.7]{Alp}. The same follows for the associated vector bundle. For compatible tori choose a maximal torus in $H$ and then one in its ambient centralizer \cite[Lemma 2.2.4 and Theorem 3.2.6]{Con}. A cocharacter regular in $H$ avoiding all nonzero restrictions of ambient roots, and a choice of positives on the remaining roots, give compatible Borels as in \cite[p.~196]{Fu}. All the data needed for a bounded test descend to an \'etale neighborhood.
+
+Proposition 13.2 of \cite{Fu} applies to this bundle. It gives the special open Borel orbit with smooth connected stabilizer and the smooth proper toroidal embedding with separable closed orbits needed for generation. By \cite[Lemma 13.3]{Fu} the finite Schubert tests on the two fibers compare the products, units and pinned linear Satake arrows. Apply \cite[Theorem 10.5]{Fu} to $V'$, then \Cref{reverse} to the given complex pair for this half, and transport coefficients as in \cite[\S5.3.6]{BZSV}. The comparison on these tests gives \eqref{mark} on the actual fiber. In particular the algebra used for generation is a domain on forgetting the grading. The generation argument of \cite[Proposition 13.6 and proof of Theorem 13.7]{Fu} now gives (i). It uses the orbit and toroidal properties just obtained and the algebra of the translates on this fiber. In this use of the diagram it is its existence that enters the proof, so extending the residue field to its algebraic closure requires no new uniqueness assertion.
+\end{proof}
+
+
+\section{Frobenius and loop rotation}\label{sec:frob}
+
+Write $R=k[u]$ with $|u|=2$, using the orientation $t\mapsto zt$. The arc and the Satake labels have their canonical rotation linearizations. On a Schubert closure of dimension $d$ this is the intermediate extension of the linearization of the constant object with shift $\tw d$ on its open orbit. The tensor intertwiners lift with their relations: negative Ext vanishes between perverse labels and degree-zero maps of constant families over a power of the connected rotation torus are determined at the identity. Denote the lifts by $\widetilde\delta_X,\widetilde T_U$. For the action of representation labels, denote the two internal endomorphisms of the arc with and without rotation by $E_u,E_0$, so that
+\[
+ \RHom_P(U,E_u)=\RHom(\widetilde T_U\star_\eta\widetilde\delta_X,
+                               \widetilde\delta_X).
+\]
+The right side is in the rotation-equivariant category. The algebra $E_0$ is the underlying $P$-algebra of $\cA_X$. Write $A_u=H^\bullet E_u$. In this section we use the reconstruction and rotation argument of \cite[\S12, proof of Theorem 13.7]{Fu}. There a finite field of definition is used to make these algebras formal and the Weil operator is then forgotten. We will need the operator for the given finite field, including on the diagram $E_u\to E_0$.
+
+\subsection{The split field of definition}
+
+Suppose the datum and ordinary polarization are given over $\F_q$ as in \cite[\S\S5.3.6, 7.0.1, 7.5.6]{BZSV}. Put $s=q^{1/2}$ with the prescribed choice of square root. We use geometric Frobenius $\phi$. The groups $H$ and $G$ are split in the split datum \cite[Definition 3.9.3(iv), \S5.3.1(a)]{BZSV}. Choose a split maximal torus $T_H$ and a split maximal torus $T_G$ containing it. Indeed the centralizer of a split torus in a split group is a split Levi. A cocharacter of $T_H$ regular in $H$ avoiding the nonzero restrictions of $G$-roots, followed by a Borel in its centralizer in $G$, gives compatible Borel subgroups over $\F_q$. This choice amounts to conjugacy for the based Satake identifications.
+
+\begin{lemma}\label[lemma]{scalars}
+On the multiplicities of each simple label in $H^j E_0$ and $H^j E_u$ the operator $\phi$ is $s^j$ times the identity. Moreover $A_u$ is free over $R$ and the forgetful map induces $A_u/uA_u\simeq A_X$.
+\end{lemma}
+\begin{proof}
+We give the field-of-definition argument for the bounded calculation of \cite[(12.1), pp.~176--179, 197]{Fu}. Let $\mathcal Q\subset\Gr_G$ be the Schubert closure of the label, and $r:\Gr_H\to\Gr_G$ the natural map. For a sufficiently large integer $l$ the required incidence has the presentation
+\[
+ Z=\big\{(hH(\cO),w): r(hH(\cO))\in\mathcal Q,\ 
+                      w\in(\mathscr L\cap h\mathscr L)/t^l\mathscr L\big\},
+ \qquad b:Z\longrightarrow\mathcal Q .
+\]
+Indeed a frame of the first integral reduction identifies the modified integral reduction with an $H$-modification. Such frames exist smoothly locally on jets. The remaining condition on the common vector is precisely the intersection in the formula. Only finitely many $H$-coweights occur, by injection of the torus lattices and the Schubert bound. Thus $l$ can be chosen with $t^l\mathscr L\subset h\mathscr L$ on the incidence. This calculation is equivariant for $H(\cO)$, or for its semidirect product with rotation.
+
+First restrict to the split torus, with rotation included in the second case, and use the frames
+\[
+                 (\A^{m+1}-0)^a\longrightarrow(\mathbb P^m)^a
+\]
+of this torus of rank $a$. Write $Z_m,b_m,\mathcal Q_m,K_m$ for the associated incidence, projection, Schubert bound and descended Satake kernel. The test is the dual of compactly supported cohomology of $Z_m$ with coefficients $b_m^* K_m$, shifted by $\tw{-2(l\dim W+am)}$ and with the component shift in the first argument. This is closed arc adjunction and proper base change, with the quotient of the two frame groups cancelling the base jet dimension. One takes $m$ sufficiently large for the degree in question, as the omitted loci have increasing codimension.
+
+Let $\mathcal I$ be the chosen Iwahori in $J$. Take the maximal representative of the parahoric double coset for $\mathcal Q$, write it as a length-zero element times an element $v$ of the affine Weyl group, and use a Demazure resolution for a reduced word of $v$. Left translation by the first factor followed by projection to $\Gr_G$ gives a proper surjection onto $\mathcal Q$. All the parahorics and representatives are defined over $\F_q$. The length-zero representative normalizes $\mathcal I$, and rotation changes the representative by a constant torus factor. Transporting the action therefore gives equivariance for the Iwahori and rotation. The corresponding map on the framed spaces is proper surjective with smooth source. The intersection complex normalized in degree zero on the open stratum is an arithmetic direct summand of the pushforward of the constant sheaf by \cite[Theorem 2.1.2]{dCHL}. Proper base change and duality exhibit the dual of the test coefficient in the corresponding dualizing calculation, with the normalization shifts.
+
+The preimage of $\mathcal Q$ is a finite union of $H$-Iwahori cells. The usual ordered root subgroups give a section over each of these cells through $t^\nu$: the coordinates are the affine root groups of the Iwahori outside its intersection with $t^\nu H(\cO)t^{-\nu}$. They are split over $\F_q$ and map into the $G$-Iwahori by compatibility of the Borels. Thus over the cell the resolved incidence is a product of the cell, the vector space $I_\nu/t^l\mathscr L$ and the Demazure fiber over the image of $t^\nu$. We spell out the paving of this fiber, using \cite[Theorem 2.5.2(1), \S\S7.1--7.2]{dCHL}. Translate the point back by the length-zero representative and write it as $wJ$ with $w$ of minimal length in its right coset modulo the finite Weyl group. The flags over that point form $wJ/\mathcal I\simeq G/B_G$. In its Bruhat cell indexed by $w'$ the flags have representatives $w n w'$, with $n$ running over the corresponding product of positive root subgroups of $G$. Since $w$ carries every finite positive root to a positive affine root, $w n w^{-1}$ belongs to $\mathcal I$. Thus each cell is contained in a single Iwahori orbit of the full affine flag variety and is either wholly in the Schubert image or disjoint from it. The same element $w n w^{-1}$ trivializes the Demazure map along the cell with fiber that over $ww'\mathcal I$. The latter has a split affine paving by the full-flag theorem just cited. Filtering the finite flag fiber by the Bruhat closures gives the required paving.
+
+The torus frames are trivial on the standard affine cells of their bases. Refining these filtrations and the Bruhat filtration gives an affine paving of the framed resolved incidence over $\F_q$ itself.
+
+The classes of the cell closures span the even Borel--Moore groups and the odd groups vanish \cite[proof of Lemma 6.2.1]{dCHL}. Hence $\phi$ acts by $s^j$ in cohomological degree $j$ of dualizing cohomology. All the shifts are balanced: a shift $\tw c$ takes the old degree $j+c$ to $j$ and multiplies the scalar by $s^{-c}$. Consequently the asserted scalar holds also for the summand. Restriction from the finite jet group to the torus is split on cohomology over the same field. Removing the unipotent radical does not change the Borel calculation, and for the flag projection, integration against the top Chern class of the relative tangent divided by the Weyl group order retracts pullback. This works also with rotation, which acts trivially on the constant reductive quotient.
+
+For a simple label, the nonrotating degrees have one parity by \eqref{testdegree}. The spectral sequence for rotation has terms $H^i(B\Gm)\otimes H^j\RHom_P(U,E_0)$ since the rotation torus is connected. It degenerates by parity and has finite filtration in each total degree because the test is bounded below. Lifts of a homogeneous basis at the edge give an $R$-basis, by comparison of the filtrations. This proves both claims after summing over the isotypic components.
+\end{proof}
+\subsection{The algebra and its module category}
+
+By \cite[Proposition 6.7.2 and \S\S6.7.4--6.7.5]{BZSV}, in analytic Satake the constant representation labels have the identity operator, $\alg^j$ has scalar $s^j$, and the rotation line gives $\phi(u)=q u$. We use the full algebra structure over $\alg$ in making the following identifications:
+\begin{equation}\label{formal}
+ \begin{array}{ccc}
+ E_u&\longrightarrow&E_0\\
+ \big\downarrow\vcenter{\rlap{\scriptsize$\simeq$}}&&
+ \big\downarrow\vcenter{\rlap{\scriptsize$\simeq$}}\\
+ A_u&\longrightarrow&A_X .
+ \end{array}
+\end{equation}
+They are identifications of a diagram of unital associative $P$-algebras. On the left they respect $R$, on the right the identification is induced by one for $\cA_X$ over $\alg$, and the bottom arrow is reduction. Over the given finite field the identifications respect $\phi$.
+
+Indeed, in the category of complexes with automorphism, the full subcategory with operator $s^j$ on degree $j$ has discrete mapping spaces. To see this, work on each $P$-multiplicity and resolve the line in degree $j$ by the two-term resolution with differential $\phi-s^j$ over $k[\phi,\phi^{-1}]$. Lifting a cohomology basis to cycles and choosing primitives for the relations gives a splitting by the sum of the shifted resolutions, also for complexes without a common bound on their isotypics. The Ext groups between distinct eigenvalues vanish. For the same eigenvalue the two cohomological degrees agree and $\operatorname{Ext}^1$ contributes in positive cochain degree. Thus the degree-zero maps are precisely graded maps, and all negative-degree maps vanish. Tensor products over $k$ preserve the indicated property. For multilinear maps balanced over $\alg$ or $R$, the free simplicial resolutions reduce the mapping spaces term by term to the same calculation with extra copies of the base algebra. The limit of the discrete spaces just imposes the graded balancing conditions. This argument applies simultaneously to products, units, structural maps and the forgetful arrow. Using \Cref{scalars} gives \eqref{formal}, as in \cite[proof of Lemma 12.1]{Fu}. In characteristic zero the required geometric diagram is \cite[Lemma 12.1]{Fu} through the comparisons of \Cref{sec:sheaves}.
+
+Put $A_N=k[N]^{\sh}$ and compose the right equivalence with \eqref{mark}. In the finite-field case the latter is automatically Weil equivariant. Indeed in the split case the analytic action is $s^j$ on functions $f$ with $f(a\cdot n)=a^j f(n)$ \cite[\S6.8.1]{BZSV}. This is the action on functions of $s^{-1}$ under inverse pullback. The internal Hom functor
+\[
+                  F\longmapsto\underline{\Hom}(\delta_X,F)
+\]
+takes values in right modules by precomposition. Transport it along the indicated equivalence of algebras. It sends $\delta_X$ to $A_N$ and the translate of label $U$ to $U\otimes A_N$. On two translates its mapping formula is
+\[
+         \RHom_P(U,V\otimes A_N)
+\]
+by moving $V$ across the Hom and using the internal adjunction. Composition is matrix multiplication using the internal product. Hence the functor is fully faithful on their thick envelope. The free modules of this form are compact and generate: their maps into a module detect each multiplicity of its underlying rational $P$-representation. They generate precisely the perfect modules under finite stable operations and retracts. By \Cref{generate}(i) we obtain both the small equivalence and its continuous extension.
+
+For a dualizable object $h$ of the derived Satake category the projection map
+\[
+  h\otimes_{\alg}^{\mathbf L}\underline{\Hom}(\delta_X,F)
+     \longrightarrow\underline{\Hom}(\delta_X,h\star_\eta F)
+\]
+is invertible by the same internal adjunction, testing against a variable object and using $h^\vee$. This map is natural on the derived category and its associativity and unit constraints come from evaluation. The internal Hom preserves colimits since all translates of the arc by the compact generators are compact. Thus the assertion extends by colimits to all inputs. Under \eqref{mark} the action is tensoring over $A_N$ with $A_N\otimes_{\alg}^{\mathbf L} h$ through the given moment. The Weil structure of the arc identifies the internal Hom of the Frobenius pullback with the transformed internal Hom. On modules this precomposes the action by the inverse algebra automorphism, exactly as in \cite[pp.~142, 144, 164]{BZSV}. This proves equivariance of the equivalence itself. For a simple $U$, the parity of its translate is the character of $z_X$ on $U$ by \eqref{testdegree}. On $A_N$ the action of $z_X$ agrees with the compensating parity by \eqref{mark}. Applying the Hom description on every simple label now identifies even sheaves with the modules on which parity is the action of $z_X$, as required in \cite[\S7.5.7]{BZSV}.
+
+This also gives the ordinary module formulation. On the spectral side one forgets the super grading, with inverse given by the two eigenspaces of $z_X$. All equivariant morphisms respect these eigenspaces, and multiplication adds their parities. For the Hecke action, give each spectral kernel the same $z_X$ parity. This is a monoidal convention since $\alg$ is even and $z_X$ is central. In Satake it puts the kernel on a component of degree $n$ in parity $n$ by \cite[Example 6.5.2]{BZSV}, so the normalized action preserves even sheaves. When the parity lines are removed, interchanging the line for one shift with the other kernel contributes $(-1)^{n_1n_2}$ to the composition constraint. This is absorbed by multiplying the comparison on degree $n$ by $(-1)^{n(n-1)/2}$. The identification on the unit is unchanged. Thus the ordinary equivalence retains the module action.
+
+\subsection{The absolute first-order class}
+
+The zero fiber of the rotating category after derived scalar extension is the category just identified. In detail, forgetting rotation is pullback along the complement of zero in the universal rotation line. For this smooth map $a$ the shifts between $a^!$ and $a^*$ cancel on Homs. With a coefficient $C$ on the base the Euler triangle is
+\[
+           C[-2](-1)\xrightarrow{u} C\longrightarrow Ra_*a^* C .
+\]
+The twist is omitted in the Betti setting. This is localization at the zero section, using homotopy invariance on the total space of the line. Applying $\RHom(C',-)$ and adjunction identifies the third term with $\RHom(a^*C',a^*C)$. In the finite presentations of bounded supports this gives derived reduction by $u$. Its comparison map is induced by pullback, so is compatible with composition and passes to equivariant descent. Thus the scalar-extended category maps fully faithfully on the compact generators from the rotating category, and its image contains all the translates. This gives the zero-fiber assertion. The lifted translates generate after base change to $S_2=k[u]/u^2$ as well. Indeed the quotient by their localizing span reduces to zero over $k$ by the zero-fiber assertion. In the quotient the action of $k$ as an $S_2$-module is then zero, and the filtration $0\subset uS_2\subset S_2$ makes the identity zero. Here one may compute scalar extension throughout using the bar resolution on the small category of compacts and then taking modules.
+
+The linear arrow $m_0:T_{\p}\to\mathbf1[2]$ of $\p\hookrightarrow\alg^2$ admits a rotating lift $m$. The identity we use is
+\begin{equation}\label{cross}
+           (m\star1_U)-(1_U\star m)\widetilde T_\tau
+                    =u\,\widetilde T_{d\rho_U},
+ \qquad \tau:\p\otimes U\xrightarrow{\ \sim\ }U\otimes\p .
+\end{equation}
+This is \cite[Lemma 12.2]{Fu}. For the given special fiber use the full faithfulness on rotating kernels of \cite[Lemma 13.3, pp.~197--198]{Fu} to transport the identity. The switch, action and the pinned $m_0$ specialize with the labels. To check the sign, write the right action on a loop as $x(t)\mapsto x(zt)h(t)$. The input of the kernel at an output $x$ is $xg$. Compatibility of the two frames gives
+\[
+                  g(zt)h_{\rm in}(t)=h_{\rm out}(t)g(t).
+\]
+At $g=t^\lambda$ and for constant torus elements this gives $h_{\rm out}=\lambda(z)h_{\rm in}$. Thus the endpoint parameter in the first term of \eqref{cross} minus that in the second is $v_{\rm out}-v_{\rm in}=u\lambda$.
+
+Acting with $m$ on the lifted arc gives $j(x)\in A_u$ for $x\in\p$. For $a:U\to A_u$ homogeneous, naturality identifies the two terms of \eqref{cross} followed by its representing arrow with the two products by $j(x)$. Evaluating on $x\otimes w$ gives
+\[
+                 [j(x),a(w)]=u\,a(d\rho_U(x)w)=u\,d\rho(x)a(w).
+\]
+The elements $a(w)$ span $A_u$, and $j(x)$ reduces to $\mu_x$ under our chosen identification. A graded $P$-equivariant unit-preserving splitting modulo $u^2$ gives multiplication
+\[
+                        a*b=ab+u c(a,b).
+\]
+The cohomological and super signs cancel on functions. Associativity makes $c$ a Hochschild cocycle of internal degree $-2$, and $\sigma(a,b)=c(a,b)-c(b,a)$ is a biderivation. Its value on $(\mu_x,b)$ is $d\rho(x)b$.
+
+Lowering both indices of $\sigma-\omega_N^{-1}$ by $\omega_N$ gives a $P$-invariant horizontal two-form of weight two. The proof of \Cref{forms} applies to every such form. Its quotient hypotheses hold by \eqref{mark} and the invariant calculation after \Cref{forms}, transported to the coefficient field. Hence $\sigma=\omega_N^{-1}$. The difference $c-\tfrac12\sigma$ is a symmetric Hochschild cocycle. Its commutative square-zero deformation splits because $N$ is smooth affine, and the splitting can be taken graded and equivariant. For the last assertion choose a finite-dimensional homogeneous $P$-stable space of algebra generators. Corrections to a fixed linear lift on the generators satisfying the relations form a nonempty invariant affine subspace of a rational $P\times\Gm$-module, since the ideal of the extension has square zero. Taking invariants gives a solution. Thus this difference is a coboundary also on equivariant graded free modules.
+
+Finally, by rigidity of the lifted labels and \eqref{formal}, the complexes and compositions between the lifted translates over $S_2$ are the matrices over $A_u/u^2 A_u$ with the indicated $P$-equivariance. For right modules the correction to a composite with entries $a$ followed by $b$ uses $c(b,a)$. Thus its absolute Hochschild cochain is cohomologous to the matrix cochain of $\tfrac12\omega_N^{-1}$ in this order. Passing to the thick envelope and continuously to the large category gives the class for the full deformation. The special-fiber functor here uses the right arrow of \eqref{formal} and \eqref{mark}, the same ones used for the derived Hecke action. The binary class has total degree zero. This proves the Poisson condition of \cite[\S7.5.11]{BZSV} and completes the proof of \Cref{local}. \qed
+
+\subsection*{AI Declaration}
+
+The proof was discovered and the manuscript was written by OpenAI's GPT-6 under the direction of the author. The author takes full responsibility for the content.
+
+\clearpage
+\begin{thebibliography}{dCHL}
+\raggedright
+
+\bibitem[Alp]{Alp}
+J.~Alper,
+\emph{Adequate moduli spaces and geometrically reductive group schemes},
+Algebr. Geom. \textbf{1} (2014), 489--531,
+\href{https://arxiv.org/abs/1005.2398v3}{arXiv:1005.2398v3}.
+
+\bibitem[BZSV]{BZSV}
+D.~Ben-Zvi, Y.~Sakellaridis and A.~Venkatesh,
+\emph{Relative Langlands duality},
+\href{https://arxiv.org/abs/2409.04677v1}{arXiv:2409.04677v1}.
+
+\bibitem[BFN]{BFN}
+A.~Braverman, M.~Finkelberg and H.~Nakajima,
+\emph{Towards a mathematical definition of Coulomb branches of $3$-dimensional $\mathcal N=4$ gauge theories, II},
+\href{https://arxiv.org/abs/1601.03586v8}{arXiv:1601.03586v8}.
+
+\bibitem[CCH]{CCH}
+W.~Casselman, J.~E.~Cely and T.~Hales,
+\emph{The spherical Hecke algebra, partition functions, and motivic integration},
+\href{https://arxiv.org/abs/1611.05773v1}{arXiv:1611.05773v1}.
+
+\bibitem[Con]{Con}
+B.~Conrad,
+\emph{Reductive group schemes},
+in \emph{Autour des sch\'emas en groupes}, Vol.~I, Panoramas et Synthèses \textbf{42/43},
+Soc. Math. France, 2014, 93--444.
+
+\bibitem[dCHL]{dCHL}
+M.~A.~de Cataldo, T.~J.~Haines and L.~Li,
+\emph{Frobenius semisimplicity for convolution morphisms},
+Math. Z. \textbf{289} (2018), 119--169,
+\href{https://arxiv.org/abs/1602.00645v3}{arXiv:1602.00645v3}.
+
+\bibitem[Dri]{Dri}
+V.~Drinfeld,
+\emph{Infinite-dimensional vector bundles in algebraic geometry (an introduction)},
+\href{https://arxiv.org/abs/math/0309155v4}{arXiv:math/0309155v4}.
+
+\bibitem[Fu]{Fu}
+H.~Fu,
+\emph{The ordinary forward comparison in geometric relative Satake},
+\href{https://hexagonmath.org/abs/2612.00365v1}{Hexagon:2612.00365v1}.
+
+\bibitem[Gin]{Gin}
+V.~Ginzburg,
+\emph{Pointwise purity, derived Satake, and symplectic duality},
+\href{https://arxiv.org/abs/2508.15958v2}{arXiv:2508.15958v2}.
+
+\bibitem[Kno]{Knop}
+F.~Knop,
+\emph{The asymptotic behavior of invariant collective motion},
+\href{https://doi.org/10.1007/BF01231563}{Invent. Math. \textbf{116} (1994), 309--328}.
+
+\bibitem[KL]{Kloc}
+F.~Knop,
+\emph{Localization of spherical varieties},
+\href{https://arxiv.org/abs/1303.2561v3}{arXiv:1303.2561v3}.
+
+\bibitem[KS]{KS}
+F.~Knop and B.~Schalke,
+\emph{The dual group of a spherical variety},
+\href{https://arxiv.org/abs/1702.08264v3}{arXiv:1702.08264v3}.
+
+\bibitem[KVS]{KVS}
+F.~Knop and B.~Van Steirteghem,
+\emph{Classification of smooth affine spherical varieties},
+\href{https://arxiv.org/abs/math/0505102v2}{arXiv:math/0505102v2}.
+
+\bibitem[Sak]{Sak}
+Y.~Sakellaridis,
+\emph{Spherical functions on spherical varieties},
+\href{https://arxiv.org/abs/0905.4244v3}{arXiv:0905.4244v3}.
+
+\bibitem[SW]{SW}
+Y.~Sakellaridis and J.~Wang,
+\emph{Intersection complexes and unramified $L$-factors},
+\href{https://arxiv.org/abs/2009.03943v3}{arXiv:2009.03943v3}.
+
+\end{thebibliography}
+\end{document}

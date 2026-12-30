@@ -1,0 +1,1265 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite,enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Whittaker coefficients and Eisenstein series on the Fargues--Fontaine curve},pdfauthor={Qiyuan Gu}}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{section}{Section}{Sections}
+\DeclareMathOperator{\Bun}{Bun}
+\DeclareMathOperator{\Par}{Par}
+\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\QC}{QCoh}
+\DeclareMathOperator{\IndCoh}{IndCoh}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\Eis}{Eis}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Sat}{Sat}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\BC}{BC}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\thick}{thick}
+\DeclareMathOperator*{\colim}{colim}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\GG}{\widehat G}
+\newcommand{\MM}{\widehat M}
+\newcommand{\PP}{\widehat P}
+\newcommand{\UU}{\widehat U}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cHom}{\underline{\mathrm{Hom}}}
+\newcommand{\sw}{\mathrm{sw}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\cts}{\mathrm{cts}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Spd}{\operatorname{Spd}}
+\newcommand{\tw}{\operatorname{Tw}}
+\newcommand{\Sur}{\operatorname{Sur}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\bP}{\widetilde{\Bun}_{P^-}}
+\newcommand{\bN}{\overline{\Bun}_N}
+\newcommand{\bB}{\widetilde{\Bun}_B}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\uu}{\mathfrak u}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\HH}{\widehat H}
+\newcommand{\BG}{\mathrm B}
+\newcommand{\pt}{\mathrm{pt}}
+\setlength{\emergencystretch}{2em}
+\title{Whittaker coefficients and Eisenstein series\\on the Fargues--Fontaine curve}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the compatibility of enhanced Whittaker coefficients with geometric Eisenstein series for quasi-split reductive groups over $p$-adic fields, with $\overline{\QQ}_\ell$-coefficients. The constant term of the Whittaker sheaf carries an action of the functions on the stack of parabolic lifts of a Levi parameter. We construct the action from the extreme terms of Hecke filtrations and compute its derived restriction to split lifts. The calculation uses the geometric Casselman--Shalika formula on the $B_{\dR}^+$-Grassmannian and a contraction on a Zastava space at a moving point. Together with the theorem of Hansen and Mann this gives the categorical local Langlands correspondence for $\GL_n$.
+\end{abstract}
+
+\section{Introduction}
+
+The spectral action of Fargues and Scholze~\cite{FS} associates to a sheaf on the stack of bundles on the Fargues--Fontaine curve a family of Hecke transforms. Taking a Whittaker coefficient of the family retains the dependence on the parameter, including its automorphisms. Hansen and Mann~\cite{HM} ask how the resulting functor interacts with parabolic induction. On the open stratum of the trivial bundle the question is closely related to the Jacquet module of a Gelfand--Graev representation. The other strata enter even when the inducing sheaf is supported on a single basic stratum.
+
+Let $F$ be a finite extension of $\QQ_p$ with residue field of cardinality $q$, let $\ell$ be a prime distinct from $p$, and put $k=\overline{\QQ}_\ell$. We fix a square root of $q$ in $k$ and use the corresponding half Tate twists. Let $G/F$ be connected reductive and quasi-split, let $T\subset B=TN$ be a maximal torus in a Borel subgroup, and fix a nondegenerate smooth character $\psi:N(F)\to k^\times$. For a standard parabolic $P=MU$ we take $M$ containing $T$, write $P^-=MU^-$ for the opposite parabolic, and put $N_M=M\cap N$ and $\psi_M=\psi|_{N_M(F)}$. We use $N_G=N$ and $\psi_G=\psi$. The dual groups are taken over $k$, with their pinned Galois actions. We write $\PP^-\subset\GG$ for the opposite standard parabolic of the dual group with Levi $\MM$, and $\UU^-$ for its unipotent radical. We use the derived stacks $Z_H=\Par_H$ of Langlands parameters and write
+\[
+ Z_M\xleftarrow{\ q_\pm\ } Z_{P^\pm}\xrightarrow{\ p_\pm\ } Z_G,
+ \qquad P^+=P.
+\]
+On the geometric side we use the normalized functors of Hamann, Hansen and Scholze~\cite[Definition 2.1.7]{HHS}. Write $\cD_H=D(\Bun_H,k)$ and denote by $c_\psi^{\cts}$ the continuous enhanced Whittaker coefficient of~\cite[\S5.3]{HM}.
+
+\begin{theorem}\label[theorem]{main}
+There is a natural equivalence of functors $\cD_M\to\QC(Z_G)$
+\begin{equation}\label{alpha}
+ c_\psi^{\cts}\circ\Eis_{P^-!}\ \simeq\
+ p_{+*}q_+^*\circ c_{\psi_M}^{\cts}.
+\end{equation}
+\end{theorem}
+
+Hansen and Mann formulate~\eqref{alpha} as Conjecture~5.4.1 of~\cite{HM}. They report ongoing joint work with Hamann on this question and an announcement by Hamann and Imai for $\GL_2$~\cite[pp.~4, 39]{HM}. In the proof below, the choice of an open in the Hecke correspondence singles out $P^-$ on the constant term side. Dualizing the functors then exchanges the two spectral parabolics.
+
+\begin{corollary}\label[corollary]{gln}
+For every $n\ge 1$ and every Whittaker datum $(B,\psi)$ for $\GL_n$, the functor $a_\psi$ of~\cite[\S5.1]{HM} obtained by the spectral action on the Whittaker sheaf extends along $\Xi:\QC(Z_{\GL_n})\hookrightarrow\IndCoh(Z_{\GL_n})$ to an equivalence
+\[
+ \IndCoh(Z_{\GL_n})\ \xrightarrow{\ \sim\ }\ D(\Bun_{\GL_n},k).
+\]
+
+\end{corollary}
+\begin{proof}
+Every standard Levi of $\GL_n$ is quasi-split. Applying \cref{main} to every standard parabolic of each such Levi gives the hypothesis of~\cite[Theorem 1.1.1]{HM}. The inverse of their $L_\psi$ has the asserted extension property by~\cite[Theorem 1.7.3 and Proposition 5.5.2]{HM}.
+\end{proof}
+
+The self-dualities of the two categories reduce \cref{main} to a statement about constant terms. For $H=G,M$ write $i_1:\BG H(F)\to\Bun_H$ for the open immersion of the trivial stratum. In this reduction we use the inverse character and put
+\[
+ \cW_H=i_{1!}\,\mathrm{c\text{-}Ind}_{N_H(F)}^{H(F)}\psi_H^{-1},
+ \qquad a_{\psi_H^{-1}}(D)=D\star\cW_H .
+\]
+Here $\star$ denotes the spectral action. By~\cite[Proposition 5.4.2]{HM} and the second adjointness theorem~\cite[Theorem 3.2.1]{HHS}, it suffices to construct an equivalence, natural in $D\in\QC(Z_G)$,
+\begin{equation}\label{beta}
+ (q_{-*}p_-^*D)\star\cW_M
+ \ \longrightarrow\ \CT_{P^-!}(D\star\cW_G).
+\end{equation}
+In fact the dual of $c_{\psi_H}^{\cts}$ involves $a_{\psi_H^{-1}}$ and the Chevalley involution on $Z_H$. The involutions on $Z_G$ and $Z_M$ exchange the two spectral parabolic correspondences, while geometric second adjointness identifies $\CT_{P*}$ with $\CT_{P^-!}$.
+
+Put $\cK=\CT_{P^-!}$, $K=\cK(\cW_G)$, and $C=q_{-*}\cO_{Z_{P^-}}$. The functoriality in $D$ in~\eqref{beta} requires information about nonsplit lifts of Levi parameters. For such a lift, a representation of $\GG$ acquires a filtration and a canonical map from its highest piece. In \cref{sec:hecke} we construct the analogous maps on $\cK$ by open immersions. On the associated graded a Koszul complex of flag coordinates contracts. This allows us to work on the flag variety itself and to pass in \cref{sec:parameters} to a functor on parabolic parameters. In particular $K$ becomes a module for $C$ through the spectral action of $M$. The inclusion of $\cW_M$ as the degree-zero term of $K$ will then give the arrow in~\eqref{beta} for every $D$.
+
+Freeness of this module reduces to a support assertion after derived restriction to the split lifts. A splitting of a parabolic local system consists of splittings at the points together with all their transport compatibilities. In \cref{sec:integrate} we impose these compatibilities by integrating the algebra of splittings at finitely many moving points. Coinciding points give two operations, a diagonal map on the positions and multiplication on the labels. Separating the two operations makes it possible to calculate the costalk on any diagonal using a single label at each distinct point.
+
+Whittaker coefficients of geometric Eisenstein series on algebraic curves involve the transverse locus of a pair of reductions and its factorization over divisors~\cite[\S10]{CCGR}, \cite[\S9.3]{GR}. The relation of parabolic restriction to Hecke actions on Whittaker sheaves is developed in~\cite[\S6]{FH}. We retain the projections of all the highest vectors to the Levi bundle. These data give a proper map in \cref{sec:geometry}, so we can calculate a costalk by dualizing before integration. To identify the dual we separate the two reductions by auxiliary modifications in \cref{sec:charts}. A local Whittaker integral computed in \cref{sec:cs} forces the resulting integration onto a semi-infinite orbit at each marked point. When a point lies on the divisor of the central projection, the integral left on that orbit vanishes by contraction (\cref{sec:incidence}). On the complement the inclusion of the extreme term is an isomorphism. Integration now eliminates every positive degree, and the grading recovers~\eqref{beta} from the restriction to split parameters.
+
+Throughout, categories and operations on them are derived. We use the six operations $D_{\rm rel}$ of~\cite[\S4.1]{HM}, also used in~\cite{HHS}, and write $D(S)$ for the resulting category on a small v-stack $S$. For $\Bun_H$ this notation agrees with the one above by~\cite[Theorem 4.2.1]{HM}. We write $X=\Div^1$ and $\cX_S$ for the relative Fargues--Fontaine curve over $S$. The map $X\to *$ is proper and cohomologically smooth~\cite[Proposition II.1.21]{FS}, \cite[Proposition 2.2]{Sch}. We use $\omega_f=f^!\one$, $\omega_S=\omega_{S\to *}$, and $f_\sharp=f_!(-\otimes\omega_f)$ for a cohomologically smooth map $f$. The latter functor is left adjoint to $f^*$. We use the term ULA for suaveness in this formalism. The relative dual of a ULA sheaf $A$ for $f:Y\to S$ is $\DD_{Y/S}A=\cHom(A,\omega_f)$, and its formation commutes with arbitrary pullback on the base. We write $\DD_{\rm rel}$ when the base is understood and $\DD$ for the absolute dual.
+
+\section{The parabolic structure on the constant term}\label{sec:hecke}
+
+The Hecke filtration for a Borel occurs in~\cite[Theorem 6.1]{Ham}. For a parabolic we will use the filtration itself, since its associated graded loses the action of the unipotent radical. The key observation is that the extreme open of a composite modification is the intersection of the extreme opens of its factors. This gives insertion maps into the filtration, even when one of the labels is reducible.
+
+Assume $P\ne G$, the case $P=G$ of~\eqref{alpha} being immediate. We use absolute roots with the positive system defined by $B$ and the induced positive systems on Levi subgroups. Write $\rho_H$ and $\rho_H^\vee$ for the half sums of positive roots and positive coroots of $H$. For a dominant weight $\lambda$ of $G$ write $V_G(\lambda)$ for the irreducible representation of that weight over a splitting field. For a dominant cocharacter $\nu$ of $G$ write $V_\nu$ for the irreducible representation of $\GG$ of highest weight $\nu$.
+
+Choose a Galois invariant dominant weight $\lambda_*$ of $G$ which is zero on the simple coroots of $M$ and strictly positive on the others. Such a weight is a character of $M$. Set
+\[
+ \eta=-\lambda_*:\Gm\longrightarrow Z(\MM),\qquad
+ \Lambda_M=\pi_1(M)_{\operatorname{Gal}(\overline F/F)}.
+\]
+We use the Kottwitz convention $\deg\lambda_*(m)=-\la\lambda_*,\kappa(m)\ra$ for an $M$-bundle $m$. On the spectral side a central weight $\chi$ of $\MM$ has degree $-\la\eta,\chi\ra$. The action of such a weight changes $\la\eta,\kappa(m)\ra$ by its degree, by~\cite[Proposition 5.1.3]{HM}. In a representation $V$ of $\GG$ we write $V_b$ for the subspace of $\eta$-weight $b$. Thus the filtration by weights $\ge b$ is $\PP^-$-stable. In an irreducible representation the highest $\eta$-weight space is $V^{\UU^-}$. For several factors we use the sum of the weights.
+
+For a finite set $I$ let $T^H_V$ be the Hecke functor with legs in $X^I$ attached to a representation $V$ of $(\HH\rtimes Q)^I$, where $Q$ is a finite Galois quotient through which the pinning action factors. We take the functor of~\cite[Propositions 4.5.1 and 4.5.6]{HM}. On a splitting cover we also use labels in $\Rep(\HH^I)$, with their descent data. We write $\Sat_H(V)$ for the sheaf on the local Hecke stack. At a split leg $x$ we use $O=B_{\dR}^+$, $K_x=B_{\dR}$ and a local generator $t$ of the ideal of $x$. If the input bundle is $\cE$ and the output bundle is $\cF$, the local coordinate is the lattice of $\cE$ in a frame of $\cF$. In particular, at a split leg $x$, a central cocharacter $\nu$ gives the change $\cE\mapsto\cE(\nu x)$. When we use the opposite coordinate we apply $\sw$, the interchange of the two bundles. We identify kernels with functors using the pairing $(A,B)\mapsto R\Gamma_c(\Bun_H,A\otimes B)$ and the exterior product formula of~\cite[Proposition 3.2]{Sch} after extension of scalars as in~\cite[proof of Proposition 4.5.1]{HM}. In particular we may perform operations on kernels over $X^I$.
+
+\begin{proposition}\label[proposition]{filtration}
+For $V$ as above there is a functorial finite decreasing filtration $F_{\ge b}(V)$ of $\cK T^G_V$ by functors over $X^I$ with
+\begin{equation}\label{gr}
+ \gr_b F(V)\simeq T^M_{V_b}\cK.
+\end{equation}
+If $R$ has all its weights $\le a$, there are maps
+\begin{equation}\label{insert}
+ T^M_{R_a}F_{\ge b}(V)\ \longrightarrow\ F_{\ge a+b}(R\otimes V).
+\end{equation}
+On graded objects these are induced by $R_a\otimes V_b\hookrightarrow (R\otimes V)_{a+b}$. Inserting a sequence of representations in order is coherently compatible with tensoring consecutive representations and adding their bounds. These assertions commute with the maps of finite sets on the legs.
+\end{proposition}
+
+\begin{proof}
+Let $m_2$ be the Levi bundle of a $P^-$-reduction of $\cF$. Away from the legs it gives a reduction of $\cE$. On a geometric curve it extends to a reduction with Levi bundle $m_1$, by properness of $G/P^-$. Put
+\[
+ \gamma=\kappa(m_1)-\kappa(m_2),\qquad b'=\la\eta,\gamma\ra .
+\]
+The condition $b'\ge b$ is open. Indeed, for the irreducible representation $V_G(\lambda_*)$ of highest weight $\lambda_*$ the projection to the $U^-$-coinvariants gives a meromorphic map
+\[
+ V_G(\lambda_*)(\cE)\ \dashrightarrow\ \lambda_*(m_2).
+\]
+After allowing poles of order $d_i$ at the legs, with the $d_i$ sufficiently large on a bounded Hecke stack, its image has colength $\sum_i d_i-b'$ in the resulting line bundle. The assertion follows from semicontinuity of torsion length applied to the dual map. On a level set the image is a line bundle, compatibly with change of base, by~\cite[Lemma 4.1.4 and the proof of Proposition 4.2.8]{HHS}. The saturated line in the dual represents a $P^-$-reduction since the flag is closed in the projective space and the equations hold off the legs. This also proves uniqueness in families. Thus on a level set we can use either endpoint reduction and a $P^-$-modification between them. The degree $\gamma$ is locally constant there. These arguments apply on the finite splitting cover and descend. They give a finite range of levels on any fixed Schubert bound, by the weight bounds for the semi-infinite orbits~\cite[\S VI.3]{FS}.
+
+We use extension by zero from the indicated open, followed by the pushforward defining the composite, to define $F_{\ge b}$. For its graded object we can fix the \emph{input} reduction and the induced $M$-modification. The remaining integration is over the lifts of the latter to a $P^-$-modification. In a frame of the input reduction this is the local constant term of the interchanged Satake sheaf. This description descends along the positive loop group of $P^-$, whose unipotent kernel acts trivially after integration. Indeed the construction is equivariant, and descent for this kernel follows by its filtration by vector groups, or~\cite[Lemma 4.4.1]{HM}. The kernel on the $M$-Hecke stack before normalization is therefore
+\[
+ L_\gamma(V)=
+ \left(\sw_M^*\CT_{P^-}^{\loc}\sw_G^*\Sat_G(V)\right)_\gamma ,
+ \qquad
+ \CT_{P^-}^{\loc}=(\Gr_{P^-}\to\Gr_M)_!(\Gr_{P^-}\to\Gr_G)^* .
+\]
+
+To compare the two normalizations let $\xi_-=\det(\Ad_M|\uu^-)$, $d(m)=\la\xi_-,\kappa(m)\ra$, $s_\gamma=-\la\xi_-,\gamma\ra$ and let $\Delta_-^{1/2}$ be the sheaf for the square root of the modulus character as in~\cite[Definition 2.1.4]{HHS}. The normalizing factor in $\cK$ is
+\[
+ J_-(m)=\Delta_-^{1/2}(m)[d(m)].
+\]
+We take the modulus line to be pulled back by $\xi_-$ from $\Bun_{\Gm}$, with its multiplicative structure given by the splitting of degrees by $\cO(1)$. This agrees with~\cite[Definition 2.1.4]{HHS} on each component. At distinct split legs put $\gamma_i$ equal to the local component of the input lattice in the output frame. Then
+\[
+ \xi_-(m_2)=\xi_-(m_1)\Big(\sum_i\la\xi_-,\gamma_i\ra x_i\Big),
+ \qquad d(m_2)-d(m_1)=-\la\xi_-,\gamma\ra .
+\]
+Consequently $J_-(m_2)J_-(m_1)^{-1}$ gives the shift $[s_\gamma]$ and the half Tate twists $(s_{\gamma_i}/2)$ at the legs. The line on the full modification space is defined by the modification of the character bundle, so no ordering of local degrees over a diagonal is required. This statement uses the pullback of $|\cdot|$ under $x\mapsto\cO(x)$, which is $k(-1)$. One can see the sign intrinsically. For the exact sequence
+\[
+ 0\longrightarrow F\longrightarrow H^0(\cO(x))
+       \longrightarrow \cO(x)/\cO\longrightarrow0
+\]
+of v-sheaves over $X$, the map $\BG F\to\BG H^0(\cO(x))$ has relative fibre an affine line. The relative dualizing complex of its target over $X$ is $|\cdot|(\cO(x))[-2]$ by~\cite[Theorem 2.1.5]{HHS} for $\GL_2$, and that of its source is trivial. This gives the claimed twist. To pass to the square root, the valuation of the $\underline{F^\times}$-torsor on $X$ gives a $\ZZ$-torsor. Its inertia character vanishes by compactness and its Frobenius exponent is uniquely determined by the character with values in $q^\ZZ$. Replacing $q$ by our $\sqrt q$ thus gives the stated half twist. The relation is multiplicative in divisors. In particular on any ordered product of torus modifications it gives the external product of the twists, also on diagonals.
+
+With this ratio inserted the local functor is restriction to $\MM$. In fact write $\CT^{\loc,\mathrm n}$ for constant term with the shift by the pairing with the determinant of the unipotent radical and the corresponding half twist. Then
+\begin{equation}\label{switch}
+ \sw_M^* \CT^{\loc,\mathrm n}_{P^-}\sw_G^*
+ \ \simeq\ \CT^{\loc,\mathrm n}_{P}.
+\end{equation}
+Indeed interchange is relative Verdier duality composed with tensor duality. The latter commutes with the tensor functor of parabolic restriction. Relative Verdier duality exchanges the two constant terms by hyperbolic localization and reverses the normalizing shift and twist~\cite[Propositions IV.6.13, VI.8.2, Corollary VI.9.5, Proposition VI.9.6]{FS}. On the intermediate Grassmannian the component is $-\gamma$, so that its $P^-$ shift is $\la\xi_-,-\gamma\ra=s_\gamma$.
+
+We recall the Tate convention in identifying the right side with restriction. Use $t^\gamma$ for the lattice in the torus Grassmannian. Thus an input lattice $t^\gamma$ in an output frame has output bundle obtained by adding $\gamma x$ to the input, in agreement with~\cite[Proposition 5.1.3]{HM}. The shifted weight functors for $B$ identify the dual torus in the Satake group, and transitivity through the rank-one Levi subgroups identifies the inclusion of the pinned dual Levi~\cite[Proposition VI.7.13 and \S VI.11]{FS}. In passing to the pinned Weil actions the two $2\rho$-cocharacters used to untwist the pinning differ by $2\rho_G-2\rho_M$. This difference is central on the Levi, so the correction on a component is the half Tate power for its pairing with this difference. Its sign can also be read on a dominant torus weight $\nu$. On the Schubert cell of type $\nu$ the normalized coefficient is $\one[d_\nu](d_\nu/2)$, where $d_\nu=\la 2\rho_G,\nu\ra$. The highest orbit of the weight functor is $N(O)t^\nu G(O)/G(O)$ of dimension $d_\nu$. Its compact integral is $\one[-d_\nu](-d_\nu/2)$, so the weight line of the pinned representation uses the \emph{positive} half twist with the positive shift. The comparison on a Levi component is the quotient of the two torus corrections. This gives~\eqref{gr}.
+
+These identifications can first be made on integral Satake objects. Local parabolic constant term takes ULA objects to ULA objects by transitivity to a Borel and~\cite[Proposition 4.4.6]{HM}. Its value is therefore $\ell$-complete, and reduction modulo each $\ell^n$ gives the Satake calculation of~\cite{FS}. Tensoring by the character-bundle correction respects this argument. On passage to the torus the support of each weight summand is a section, on which the correction is the corresponding product of Tate lines. The comparison follows by~\cite[Corollary 4.4.7 and Theorem 4.5.4]{HM}.
+
+More precisely we use the ordinary integral Satake categories, then invert $\ell$ on their morphisms, extend scalars and take summands, mapping the resulting categories to $D_{\rm rel}(-,k)$. All the representation labels used here occur this way. For example, over a finite coefficient extension containing the chosen square root one takes Weyl lattices and their finite pinned translates, and then allows summands after rationalization. The same procedure on morphisms is valid since intertwining on finite free modules is an equalizer of the coactions and commutes with flat localization. This is the base change used in~\cite[proof of Proposition 4.5.6]{HM}. Whenever we compare morphisms by restriction to disjoint legs, we do it in these ordinary categories before mapping to $D_{\rm rel}(-,k)$.
+
+Consider now a word of modifications, written in order of application. The numbers $b'$ add on concatenation, because on a geometric curve all the intermediate reductions are determined by the same reduction on the complement. For a letter with bound $a$ the maximal locus $b'=a$ is open. With input reduction fixed, its possible output modifications are exactly the Levi modifications on the extreme face, with a unique lift. To see this, describe the output lattice in the input at a single split point. For a dominant relative position $\nu$ in this coordinate the maximum is $\la\lambda_*,\nu\ra$. In an output frame adapted to the reduction, write the input as $h t^{-\nu}G(O)$, $h\in G(O)$. The maximum condition is nonvanishing of the projection of $h\bmod t$ on the maximal $\nu$-weight space of $V_G(\lambda_*)$ to the highest line. Equivalently $h\bmod t\in P^-P_\nu$, where $P_\nu$ contains $B$. Indeed in the Bruhat decomposition the condition on $w$ is that $w^{-1}\lambda_*$ maximize pairing with $\nu$, or $w\in W_M W_\nu$. The factorization lifts to $O$ by smoothness on the big cell and $P_\nu(O)$ fixes $t^{-\nu}G(O)$. Inverting this description shows that the possible output lattices are $P^-(O)t^\nu G(O)$. Since $U^-(O)\subset t^\nu U^-(O)t^{-\nu}$, these are exactly $M(O)t^\nu G(O)$.
+
+This description works on the whole face. A Levi lattice on the face gives a lift using any splitting of the input reduction on the formal neighbourhood of the legs. The inclusion for $U^-$ just proved gives independence of the splitting. The lattice equalities can be tested on geometric fibres, since they are inclusions of lattices with bounded poles, hence vanishing of sections of torsion bundles on relative effective divisors. For a divisor split into degree-one points this last assertion follows by filtering by the individual ideals and using reducedness of the untilts. In particular it applies with multiplicities. Conversely the reduction of the resulting lattice on the output is the saturated one. This proves the assertion in families. A label with smaller maximum than the indicated bound contributes zero on this open.
+
+To construct~\eqref{insert}, put $R$ last and take the locus where the total is at least $a+b$ and the last letter attains $a$. Its extension by zero maps to the extension by zero for the total bound alone. Integration of the last letter on the smaller open gives the left side by~\eqref{gr}. On the total stratum $a+b$ the resulting map can be computed on the local $M$-Hecke stack. Indeed the input reduction is then defined on the family, and we push the inclusion of the open in the local convolution diagram along the map to the total Levi modification. With the shifts just described both source and target are Satake objects. After separating the legs of the two letters the map is the inclusion of the corresponding summand by the product formula. These maps are determined on the disjoint locus by~\cite[Proposition VI.9.3]{FS}. Restriction to the diagonal proves the assertion about graded objects. Here and below this argument compares morphisms made on integral Satake objects, allowing denominators in representation maps.
+
+We specify the sign convention in this calculation. Put $S_u=\one[u](u/2)$, writing only the total shift, and write $p_H$ for the parity of $2\rho_H$ on $\pi_1(H)_{\operatorname{Gal}(\overline F/F)}$. We put shifts on the left and put the kernel of the last operation on the left. We use the ordered K\"unneth pairing for relative duality. To make the identifications $S_u^\vee\simeq S_{-u}$ multiplicative, we rescale the bases dual under evaluation by $(-1)^{u(u-1)/2}$. This cancels the sign $(-1)^{uv}$ of the tensor pairing. With these identifications the duality comparison of opposite constant terms respects ordered exterior products, since on disjoint blocks the hyperbolic localization correspondence and its evaluation are products. For $\sw_H^*$ use the ordered exterior product on disjoint blocks. Interchange preserves the parity of each block, so the modified commutativity constraints on the two sides agree and fusion gives a symmetric monoidal structure. To relate this convention to the presentation by duals in~\cite[Corollary VI.9.5]{FS}, one can first keep the reversed order for the adjoint of a convolution. On disjoint blocks this is the reversed order of the two evaluation pairings. Returning to the original order with the ordinary permutation gives the ordered exterior product for interchange, by the K\"unneth pairing for Verdier duality. Returning with the Satake permutation instead contributes $(-1)^{p_H(\beta)p_H(\alpha)}$ by~\cite[p.~228]{FS}. The two conventions are monoidally isomorphic by the scalar $\sqrt{-1}^{\,p_H}$ on each object of pure parity. This change depends on total parity and is compatible with all maps of legs. Thus one may use~\eqref{switch} with the ordered convention, transporting the comparison by this isomorphism whenever passing from a reversed convolution by the Satake permutation. Equivalently one compares by the two dualities on disjoint legs as in~\cite[p.~240]{FS}, and uses uniqueness in~\cite[Proposition VI.9.3]{FS}.
+
+On two disjoint blocks, of degrees $\alpha$ followed by $\beta$, the unshifted comparison for $L$ is therefore the ordinary K\"unneth comparison, in the same order on both sides. Splitting off $J_-(m_2)$ successively gives the tensor comparison for $S_s L$ in which one moves $S_{s_\alpha}$ through $L_\beta$.
+
+In passing to the symmetric Satake comparison one must also commute the shift for the Levi weight functor past the shift for parabolic restriction. More explicitly, apply the weight functor of $M$ for the opposite Borel in the middle of~\eqref{switch}. If $e_\gamma$ is its shift at a torus weight above the indicated component, the total shift for the Borel of $G$ is $e_\gamma+s_\gamma$. Comparing the orders
+\[
+ S_{e_\beta} S_{e_\alpha} S_{s_\beta} S_{s_\alpha},
+ \qquad
+ S_{e_\beta} S_{s_\beta} S_{e_\alpha} S_{s_\alpha}
+\]
+gives
+\[
+ c(\beta,\alpha)=(-1)^{s_\beta p_M(\alpha)}.
+\]
+Indeed all passages through the unshifted factors are the same in the two calculations. The Borel comparison uses the ordinary ordered K\"unneth map with the shift placed on the left, as in~\cite[p.~228]{FS}. This determines the comparison by faithfulness. Equivalently this is transitivity of the normalized constant terms in~\cite[Proposition VI.9.6]{FS}. The interchanges in~\eqref{switch} preserve parity and use the ordered exterior product on disjoint blocks, cf.~\cite[p.~240]{FS}. In particular the quotient of the two interchange signs for $G$ and $M$, after accounting for the shifts $s$, is $c(\beta,\alpha)c(\alpha,\beta)$, since $p_G=p_M+s\bmod 2$. We incorporate the ordered correction by multiplying the identification~\eqref{gr}, on input component $m=\kappa(m_1)$, by $c(\gamma,-m)$. This works since
+\[
+ c(\beta,-m+\alpha)c(\alpha,-m)
+   =c(\beta,\alpha)c(\beta+\alpha,-m).
+\]
+We use this identification also when integrating an extreme letter in~\eqref{insert}. In particular the correction works for an interior weight of the earlier block. The signs depend only on total components and so commute with fusion.
+
+We finish by giving the coherence argument. For letters $(R_j,a_j)$, $1\le j\le n$, following $V$, take the chain of $n+1$ opens in the convolution space given by
+\[
+ b'_{\rm tot}\ge b+\sum_{j=1}^n a_j,\qquad
+ b'_j=a_j\quad(j>i),\qquad 0\le i\le n .
+\]
+The inclusions give an $n$-simplex of extension by zero maps. Its $i$-th vertex after integration is
+\[
+ T^M_{(R_n)_{a_n}}\cdots T^M_{(R_{i+1})_{a_{i+1}}}
+ F_{\ge b+\sum_{j\le i}a_j}(R_i\otimes\cdots\otimes R_1\otimes V).
+\]
+For an inner face, composing two modifications pulls the shorter chain back to the chain with that vertex deleted, on the given supports. This uses additivity and the fact that equality in a sum of upper bounds forces equality in both bounds. The direct image of the sheaf along this composition is convolution. The two outer faces absorb the first letter into $V$ or integrate the last extreme letter. Inserting a unit repeats a vertex. For any ordered partition, forgetting the prescribed intermediate bundles in any order gives the same map. The opens are pulled back along this map on the bounded correspondences. The comparisons for integration of extreme blocks are iterations of the two-block comparison in the ordinary Satake category.
+
+To include changes of the set of legs we use the global convolution correspondences of~\cite[Lemma B.2.3 and Proposition B.3.4]{HM}, with the stack of reductions pulled back at the output. For $f:I\to J$ the local labels are transported by $\iota_!\pi^*$ through $\mathrm{Hck}^{I\to J}$ of~\cite[Proposition B.1.4]{HM}, letter by letter. In the intermediate global diagram the modification is allowed poles only at the images of $I$. Thus the diagram is obtained by base change to $X^J$ from the diagram for $I$. This description follows by gluing in the completed neighbourhood, including when legs of $J$ outside the image coincide with legs in the image. On these diagrams the levels for the two sets of legs agree since they are differences of degrees of the same reductions. For a string of maps of finite sets use the same diagrams with allowed poles at the images of the first set in the last. Composition is by fibre product, by~\cite[Proposition B.1.4]{HM}. This description works also for the $M$-modifications in the final extreme blocks.
+
+More explicitly, for a chain of contractions and changes of legs, decorate the uncontracted word over the last base with the chain of opens for the retained cuts. Pullbacks of these decorations to any further refinement are the decorations for the same cuts, by the equality of opens above. They thus form a diagram of subobjects of the convolution diagrams, natural under restriction of a chain to a subchain. All comparison homotopies lift uniquely to the decorations because subobjects over a fixed ambient object form a poset. On each ambient word take the diagram of coefficients $j_!j^*A$ for the decorated opens $j$ and the original coefficient $A$. This is functorial in inclusions with all simplices, by composition of left adjoints to restriction. It commutes with pullback and with pushforward by $!$ along the contractions for pulled-back opens, by base change. All constructions here are on bounded supports, enlarged along contractions, as in~\cite[Proposition B.3.2]{HM}. Applying the convolution pushforwards thus gives the indicated diagrams and their coherences. At a cut the removal of the final extreme blocks uses the canonical Levi lift and the local Satake identifications above. The lift is unique over the given data and the local identifications are in an ordinary category, so these comparisons too apply on chains. The same construction with inclusions of total bounds takes values in filtered objects. This proves the proposition.
+\end{proof}
+
+\subsection{The flag and its affine closure}
+
+Write $\cC=\Fun^L_k(\cD_G,\cD_M)$, $\cC_I=\cC\otimes D(X^I)$, taking tensor products of presentable categories over $D(k)$. Put
+\[
+ H_Q=(\GG\times\MM)\rtimes Q,\qquad
+ \cR_I=\QC(\BG H_Q^I),\qquad \cP_I=\QC(\BG(\PP^-\rtimes Q)^I).
+\]
+The homomorphism to $H_Q$ uses inclusion and projection on the two factors. The category $\cC_I$ is a module for $\cR_I$, by precomposition on the $G$ side and postcomposition on the $M$ side. For precomposition we use the symmetry on representations to pass to the reverse product. The two actions are over $\QC(\BG Q^I)$, acting by pullback to the legs. We use the relative tensor product over this category to identify their joint source with $\cR_I$. Equivalently one may trivialize the $Q^I$-torsor and use equivariant descent.
+
+\begin{proposition}\label[proposition]{flag}
+There are continuous $\cR_I$-linear functors
+\[
+ \Phi_I:\cP_I\longrightarrow\cC_I,\qquad
+ \Phi_I(\one)=\cK\boxtimes\one_{X^I},
+\]
+compatible with maps of finite sets. In particular, on restriction of $V\boxtimes L$ from the two factors they are $T_L^M\cK T_V^G$. For a highest piece $R_a\to R$ as in \cref{filtration} they induce the extreme open map.
+\end{proposition}
+
+\begin{proof}
+First work on the splitting cover, omitting $Q^I$. Let
+\[
+ A_0=k[(\GG/\UU^-)^I].
+\]
+The space has the left $\GG^I$-action and the inverse right $\MM^I$-action. Consider the additive category of representations tagged by an upper bound on their $\eta$-weights, with morphisms preserving the tag, allowing direct sums with different tags. The tag of a tensor product is the sum. Taking $t(R,a)=R_a$ is strong monoidal by the upper bound condition. We have a coend description
+\begin{equation}\label{coend}
+ A_0=\int^{(R,a)} R^\vee\boxtimes t(R,a).
+\end{equation}
+In fact the coefficient of $(f,v)$ is $g\mapsto f(gv)$. By semisimplicity the coend is a direct sum over tagged simples, and for each simple just the actual maximum contributes. Thus the identity follows from the matrix coefficient decomposition of $k[\GG^I]$ by taking right $(\UU^-)^I$-invariants. Multiplication is induced by tensoring tagged objects. This proof also computes the derived coend, since on a semisimple category tensoring over the category is exact.
+
+To construct an action of $A_0$ we extend $F$ to a functor $\widetilde F$ on $\cR_I$ with values in decreasing filtrations in $\cC_I$. On finite-dimensional representations it is given by
+\[
+ \widetilde F_{\ge h}(V\boxtimes L)
+    =\bigoplus_e T^M_{L_e}F_{\ge h-e}(V).
+\]
+This extension is by sums, shifts and complexes, or equivalently by stability and continuity from simples. For each term of~\eqref{coend}, the map
+\[
+ \widetilde F\big((R^\vee\boxtimes R_a)\otimes(V\boxtimes L)\big)
+       \longrightarrow \widetilde F(V\boxtimes L)
+\]
+uses~\eqref{insert} at $R^\vee\otimes V$ with bound $h-e-a$, followed by evaluation $R\otimes R^\vee\to\one$. It is dinatural in $(R,a)$. These are the structure maps of a right module over the monad $A_0\otimes -$. To verify the coherences, write $r_u$ for left tensoring by the representation of a tagged letter $u=(R,a)$ and $t_u$ for applying $T^M_{R_a}$ and translating the filtration by $a$. For a word $w$ use the composites in order of application, and let $r_w^R$ denote the right adjoint, given by the dual labels in reverse order. For functors $F_1,F_2$ with the same source and target as the filtered $F$ of \cref{filtration} we have equivalences of mapping spaces
+\[
+ \operatorname{Nat}(t_w F_1,F_2 r_w)\ \simeq\ \operatorname{Nat}(t_w F_1 r_w^R,F_2).
+\]
+The forward equivalence uses the counit of $r_w\dashv r_w^R$, the inverse the unit. These equivalences respect pasting. In fact for consecutive words $v,w$ the counit for $r_w r_v$ is the composite
+\[
+ r_w r_v r_v^R r_w^R\longrightarrow r_w r_w^R\longrightarrow 1.
+\]
+The same formula for any ordered partition is the tensor evaluation of the same pairs, with its canonical associativities. Thus the equivalences identify the operations of all arities, compatibly with substitution and units. One can also see this directly by identifying precomposition by $r_w^R$ with the left adjoint of precomposition by $r_w$ in the functor category.
+
+Under these equivalences \cref{filtration} gives a coherent action with operations $t_w F r_w^R\to F$. They are dinatural in the letters. Passing to the coend in each variable gives the iterates of the monad. Indeed in $\widetilde F(A_0^{\otimes n}\otimes (V\boxtimes L))$ symmetry in representations moves $L$ to the outside and places the Levi factors in reverse order to the dual factors on the $G$ side. A contraction of adjacent letters is precisely multiplication in~\eqref{coend}, since $t$ is symmetric monoidal and the dual of a tensor reverses its factors. Insertion of the tensor unit gives the unit map. This proves the module assertion. On the underlying object of the filtration every insertion is at $\cK$, leaving the other functors on either side unchanged. Hence the underlying module structure comes from an action of $A_0$ on $\cK$ in the $\cR_I$-module $\cC_I$. In particular the associated continuous functor on $A_0$-modules is
+\begin{equation}\label{affine}
+ U\longmapsto U\otimes_{A_0}\cK ,
+\end{equation}
+where tensoring by representations denotes their action. Equivalently one applies the unfiltered functor to a free bar resolution, using the indicated module maps.
+
+The associated graded functor restricts the representations to the diagonal $\MM^I$, takes their $\eta$-grading, and acts by the resulting Levi Hecke functors on $\cK$. The graded map in~\eqref{insert} pairs $R^\vee$ with the subspace $R_a\subset R$. Thus the algebra acts on this functor by evaluation at $(1\UU^-)^I$. The statement holds for the module diagrams themselves, since on a level the insertion diagrams descend to local Satake diagrams as in \cref{filtration}.
+
+Now let $\mu$ be a dominant weight of $\GG$, trivial on the simple coroots of $\MM$ and strictly positive on all the others. We may and do take $\mu$ invariant under $Q$. Equip $V_\mu$ with the action of $Q$ induced by the pinning and fixing a highest vector. In a single factor take $R=V_\mu^\vee$, $R_a=k_{-\mu}$. Put
+\[
+ W=V_\mu\boxtimes k_{-\mu},\qquad W\longrightarrow A_0
+\]
+using~\eqref{coend} in that factor. The nonvanishing of these coordinates in each factor cuts out $(\GG/\UU^-)^I$ in $\Spec A_0$. Indeed the map $\GG/\UU^-\to\GG/\PP^-$ is an affine $\MM$-torsor. A nonzero linear coordinate on the orbit of the highest line in $\mathbb P(V_\mu^\vee)$ cuts out an affine open of the projective flag variety. Its inverse image is affine, and its coordinate ring is the localization of the global functions at that coordinate by quasi-compactness and separatedness. These opens cover. This proves the assertion in one factor and hence in the product.
+
+Apply the free bar construction also to the filtered right module $\widetilde F$. The resulting continuous functor on $A_0$-modules takes values in filtrations and sends the free module with label $W'$ to $\widetilde F(W')$ by the extra degeneracy. Taking the underlying object or a graded piece commutes with the bar construction. In particular the graded functor is extension of scalars by evaluation at the identity coset followed by the graded Levi action just described. Apply the filtered functor to the Koszul complex on $W\to A_0$ for any one factor, with any additional finite label. Its image has a finite filtration since the complex is a finite iterated extension of shifted free modules on finite labels. After evaluation the functional on $W$ has a degree-zero Levi-equivariant section given by the opposite extremal line in $V_\mu$ tensored with $k_{-\mu}$. Exterior multiplication by that section contracts the evaluated complex. Thus all graded pieces vanish, and~\eqref{affine} kills these complexes.
+
+To descend to the open, we forget equivariance by base change along $\pt\to\BG(\GG\times\MM)^I$. This tensors with the regular algebra, whose underlying representation contains $\one$ as a summand. It is therefore conservative on objects in module categories. After base change we have the ordinary affine calculation. Complexes supported on the common zero set of finitely many functions are generated under colimits and cones by the Koszul complex. Indeed the functor of sections with this support is tensoring with the product of the fibres of localization at the individual functions. These fibres are colimits of shifted two-term complexes on powers of the functions, and the latter products are generated by the original Koszul complex by the octahedral axiom. For a finite union use the localization triangle successively, or the Mayer--Vietoris triangle for supports. Thus the functor kills the kernel of restriction, as can be checked after the conservative base change. Restriction is a localization since the open is quasi-compact. The quotient of the open by $(\GG\times\MM)^I$ is $\BG(\PP^-)^I$. This proves the factorization, uniquely as a module functor. The coefficient map~\eqref{coend} on the open is adjoint to the inclusion of the top piece, which proves the last assertion.
+
+All constructions descend for the action of $Q^I$, using the pinned action on weights and the corresponding finite torsor on $X^I$. For a map $I\to J$ the algebra map on pullback is multiplication of coordinates in each fibre. On the coends it tensors highest pieces, so the two functors on free modules agree with their module structure by the compatibility in \cref{filtration}. This comparison uses the sum grading, which is unchanged under the diagonal. It extends by the bar construction and the unique factorization through the localization. The same argument applied to chains of maps gives the asserted functoriality.
+\end{proof}
+
+\section{Passage to parameters}\label{sec:parameters}
+
+To pass from finite sets to local systems we need the evaluation property of parameter stacks for the nonreductive group $\PP^-$. We fix a discretization of the Weil group as in~\cite[Definition 3.1.15]{HM}. Let $J$ run through the open subgroups of wild inertia normal in $W_F$ and in the kernel of $W_F\to Q$. Write $\Gamma_J=W_{F,\iota}/J$ and
+\[
+ Z_H^J=\Map_{\BG Q}\big(\BG\Gamma_J,\BG(\HH\rtimes Q)\big).
+\]
+By~\cite[Proposition 3.1.16 and Theorem 3.2.6]{HM} these stacks form an increasing exhaustion of $Z_H$ by quasi-compact open and closed substacks, including for $H=P^-$. We regard $\BG\Gamma_J$ here as a space. All mapping stacks are derived.
+
+\begin{lemma}\label[lemma]{legs}
+Let $S=\BG\Gamma_J$ over $\BG Q$. For a smooth linear algebraic group $D$ over $k$ with $Q$-action put
+\[
+ \cA_D(S)=\QC\big(\Map_{\BG Q}(S,\BG(D\rtimes Q))\big).
+\]
+For a presentable stable $k$-linear category $\cY$, a continuous functor $\cA_D(S)\to\cY$ amounts, by evaluation, to continuous $\QC(\BG Q^I)$-linear functors
+\[
+ \QC\big(\BG(D\rtimes Q)^I\big)\longrightarrow\Fun(S^I,\cY)
+\]
+natural in finite sets $I$. On the right the action is via $S^I\to\BG Q^I$. The equivalence also holds with linearity for an action of $\cA_{D'}(S)$ induced on the source by $D\to D'$ and given on the target, provided the corresponding actions at the legs are used on the right.
+\end{lemma}
+
+\begin{proof}
+We adapt~\cite[Theorem X.1.1 and Lemma X.1.2]{FS}. For $S$ finite discrete choose trivializations of its $Q$-torsors. Base change at each tuple $I\to S$ replaces the source on the right by $\QC(\BG D^I)$. Indeed this is base change over a finite group in characteristic zero, or equivalently modules over the algebra of the torsor. The assertion is now Yoneda applied to the functor of $I$ with values in categories of continuous functors out of $\QC(\BG D^I)$.
+
+For passage to a space, the right side takes sifted colimits of spaces over $\BG Q$ to limits since finite powers commute with sifted colimits. The same holds if we impose linearity, by applying the assertion with additional inputs from the acting categories. For the left side, let $S_0$ be a finite simplicial set over $\BG Q$ and let $E$ be a finite set mapping to its vertices and meeting every component. Trivialize the $Q$-torsors over $E$. Evaluation presents the mapping stack as affine over $\BG D^E$. Indeed, framing at all vertices leaves a copy of $D$ on each edge and the iterated derived conditions for higher simplices, all affine by the affine diagonal of $\BG D$. To keep just one frame in each component, propagate it along a spanning tree of the one-skeleton. This sets the transports on the tree to the chosen lifts of their $Q$-transports. Each additional frame, including a repeated marking of the same vertex, contributes a copy of $D$ measuring its change from the propagated frame. Consequently $\cA_D(S_0)$ is the category of modules over a commutative algebra in $\QC(\BG D^E)$.
+
+A pushout of finite simplicial sets, taken homotopically, gives a tensor product of these symmetric monoidal categories. After separating disjoint components we can assume the common space meets all components of both sides. Take $E$ meeting each component of the common space and use its images, with repetitions, as the markings on both sides and on the pushout. The evaluations at these markings are identified by the paths in the pushout square. The mapping stacks thus form a pullback over $\BG D^E$ and their affine algebras form a derived pushout in $\QC(\BG D^E)$. The assertion follows by the tensor product formula for modules over commutative algebras there. For disjoint unions one uses
+\[
+ \QC(\BG D^a)\otimes\QC(\BG D^b)\simeq\QC(\BG D^{a+b}).
+\]
+For the product formula it suffices to work with finite-dimensional representations, even when $D$ has a unipotent radical. Indeed $\BG D$ is quasi-compact with affine diagonal in characteristic zero. Its finite-dimensional representations are compact by dualizability and~\cite[Proposition 2.6.11]{HM}. Apply~\cite[Lemma 2.6.8(iii) and Proposition 2.6.9]{HM} to the atlas $\pt\to\BG D$. Its \v Cech terms are affine, so their categories are generated by the structure sheaf. Direct images to $\BG D$ preserve colimits and take these sheaves to ordinary rational representations, which are unions of finite-dimensional ones. Descendability now gives generation on the stack. The same argument applies to each power of $D$. External products are fully faithful on the corresponding tensor product by base change and the projection formula on these compact generators. They generate the target since every finite representation has a composition series and the simple representations of a product are external products, as one sees on passing to the reductive quotients.
+
+To compute $\cA_D(S_0)$, realize the diagram on the finite sets of simplices with the transports of the $Q$-torsors. One can take the torsor at the first vertex of each simplex, transporting it along the simplex whenever a face changes that vertex. The comparison from this realization to $\cA_D(S_0)$ is an equivalence on a simplex by contraction. It is preserved under attaching a simplex along its boundary. Indeed on the realization side the attachments before realizing are pushouts of finite sets along injections on one side, hence homotopy pushouts, and the preceding calculation applies on both sides. This proves the comparison in commutative algebra objects in presentable categories. Realization there is computed on underlying categories. For the nerve $S$ take the filtered union of its finite simplicial subsets containing the single vertex, where finite means finitely many nondegenerate simplices. With this vertex framed, the affine algebras form a filtered colimit. Formation of their categories of modules with extension of scalars as transition functors preserves this colimit. Indeed, on passing to right adjoints, a module over the colimit algebra is precisely a compatible system of modules with restriction of scalars. This proves the assertion for $S$ using only the one fixed vertex frame.
+
+For linearity we take the free module resolution of the source over $\cA_{D'}(S)$. The spaces of continuous functors on its terms involve the sources
+\[
+ \cA_{D'}(S)^{\otimes n}\otimes\cA_D(S)
+     \simeq \cA_{(D')^n\times D}(S).
+\]
+This formula holds at finite discrete sets and passes to the indicated sifted colimits by cofinality of the diagonal. On the right side of the lemma take the same resolution relative to $\QC(\BG Q^I)$, so the inputs are representations of $((D')^n\times D)\rtimes Q$ at each leg. The equivalences just proved identify the two systems of functors term by term. They respect the faces for multiplication and the source action by functoriality in the groups. For the target action this is exactly the action by evaluations at the tuple of points. They also respect insertion of units. Taking the totalization gives the assertion.
+\end{proof}
+
+\begin{proposition}\label[proposition]{global}
+There is a continuous functor
+\[
+ \Phi:\QC(Z_{P^-})\longrightarrow\cC
+\]
+linear over $\QC(Z_G)\otimes\QC(Z_M)$, with actions given by $p_-^*,q_-^*$ on the source and the spectral actions on the target. It sends the unit to $\cK$. Its evaluation diagrams on the finite sets of legs, after discretization, are those of \cref{flag}.
+\end{proposition}
+
+\begin{proof}
+For $H=G,M$ denote by $\cD_H^J$ the image of the idempotent $\one_{Z_H^J}$ in the spectral action. We recall precisely how we use~\cite[proof of Theorem 4.5.8]{HM}. The diagram of Hecke functors takes values over $D(X)^{\otimes I}\subset D(X^I)$, and on applying
+\begin{equation}\label{discrete}
+ D(X)^{\otimes I}\longrightarrow
+ \colim_J\Fun((\BG\Gamma_J)^I,D(k))
+\end{equation}
+it is the diagram of evaluations of the spectral action. Here the transition functors are fully faithful inflations with both adjoints, by averaging over finite wild quotients. The functor uses~\cite[Propositions 4.3.4, 4.3.6 and 4.3.10]{HM} and restriction to the discretization. In particular on $\cD_H^J$ the diagram comes from the term for $J$, with the action of $\QC(Z_H^J)$. For this last assertion one can first work on the categories of bounded wild ramification in the proof of~\cite[Theorem 4.5.8]{HM}. There the action is defined by the evaluation property of~\cite[Theorem X.1.1]{FS}. Applying the idempotent of an open and closed smaller parameter space restricts the evaluation bundles to it. Passing to the union on compacts and then to colimits gives the stated assertion.
+
+The values of \cref{flag} belong to $\cC\otimes D(X)^{\otimes I}$. Indeed the inclusion is fully faithful by~\cite[Proposition 4.3.10(i) and Lemma A.1.5]{HM}, since $\cC$ is compactly generated. A finite representation of $(\PP^-\rtimes Q)^I$ is filtered by representations inflated from $(\MM\rtimes Q)^I$, using the weights of $\eta$. Such finite representations generate $\cP_I$, and for inflated representations the assertion just concerns Levi Hecke functors. Now apply~\eqref{discrete}, restrict the input to $\cD_G^J$ and project the output to $\cD_M^J$. Again by the same filtration, the resulting diagram takes values in the fully faithful subcategory
+\[
+ \Fun\big((\BG\Gamma_J)^I,\Fun^L_k(\cD_G^J,\cD_M^J)\big).
+\]
+We have used that tensoring the functor category with a category of diagrams on a space gives diagrams in that category, by dualizability. The linearity data are also in this subcategory by the description of both Hecke actions above. Apply \cref{legs} to $\PP^-\to\GG\times\MM$. This constructs the desired functor at wild level $J$.
+
+For $J'\subset J$ the preimages of $Z_M^J$ and of $Z_G^J$ in $Z_{P^-}^{J'}$ both equal $Z_{P^-}^J$. It suffices to check this on geometric points since the conditions are open and closed. The only possible extra image of $J/J'$ would be a finite subgroup of a unipotent group in characteristic zero. Linearity thus implies that the mixed blocks between the $J$ part and its complement vanish, in particular for $\cK$. In the $J$ block the construction at $J'$ is the original one, by fully faithful inflation and \cref{legs}, naturally for chains of subgroups. This proves the gluing assertion and the proposition.
+\end{proof}
+
+\subsection{Restriction to the splitting}
+
+Abbreviate $q_-$ to $q_0$ and let $i:Z_M\to Z_{P^-}$ be the section defined by the Levi. Write
+\[
+ \Phi_{\cW}(D')=\Phi(D')(\cW_G).
+\]
+We use integer degrees as in \cref{sec:hecke}, writing a subscript in square brackets for a degree on $\Bun_M$. The spectral action adds degrees. For an evaluation representation this follows from the change of the Kottwitz invariant under a Hecke modification. The representations at one vertex generate on each $Z_M^J$, since the map to $\BG\MM$ is affine. One can project to the required central weight in this generation statement. This gives the compatibility by continuity, with the sign of~\cite[Proposition 5.1.3]{HM}.
+
+\begin{lemma}\label[lemma]{algebra}
+The algebra $C=q_{0*}\one$ has nonnegative degrees and the augmentation $C\to\one$ is an isomorphism in degree zero. There is a natural equivalence
+\begin{equation}\label{basechange}
+ \one_{Z_{P^-}}\otimes_{q_0^*C}q_0^*\one_{Z_M}
+       \ \simeq\ i_*\one_{Z_M},
+\end{equation}
+where the first action uses the counit and the second uses the augmentation.
+\end{lemma}
+
+\begin{proof}
+Work on a wild level. After framing the Levi at a vertex, $q_0$ is the quotient of an affine morphism by $\UU^-$, by the framed description in~\cite[Theorem 3.2.6]{HM}. In particular $q_{0*}$ is continuous and satisfies the projection formula by~\cite[Proposition 2.6.11]{HM}. To see conservativity, finite representations pulled back from $\BG\PP^-$ generate by affineness of the framed space and the generation argument in \cref{legs}. Each has a finite filtration by pullbacks from $\BG\MM$. Thus the image of $q_0^*$ generates and its right adjoint is conservative.
+
+The degree assertion is the contracting action of~\cite[Proposition 3.6.2]{HM} for $\eta$. We give the calculation including degree zero. In the framed description compute the cocycle space by the nerve with one vertex. On each edge a lift of the prescribed Levi transport has a coordinate in $\UU^-$, conjugated by $\eta$ with strictly positive weights on its Lie algebra. The coordinate functions have strictly positive \emph{degree} apart from constants. Imposing the simplex identities by derived fibre products preserves nonnegativity and gives the corresponding Levi algebra in degree zero. Indeed the maps commute with conjugation, and degree zero on nonnegatively graded algebras commutes with derived tensor product by the bar construction. Equivalently, attach simplices as in \cref{legs}, keeping all vertices framed, and apply this argument at each attachment and filtered union. To divide by the remaining $\UU^-$ take the cosimplicial resolution of the quotient, with extra factors $k[\UU^-]$ in each term. The same degree assertion holds termwise and degree zero is the constant diagram of the Levi algebra. Taking weight components commutes with limits in graded complexes. Conjugation on the framed space is just the central action after pushing forward, as in~\cite[pp.~149--150]{HM}. This proves the assertion.
+
+There is a map in~\eqref{basechange} by adjunction along $i$, as the two maps of algebras agree after that pullback. Applying $q_{0*}$ and using the projection formula on the bar construction gives the identity $C\otimes_C\one\simeq\one$. Conservativity finishes the proof.
+\end{proof}
+
+\begin{proposition}\label[proposition]{reduction}
+Suppose that $K$ is supported in nonnegative degrees with $K_{[0]}\simeq\cW_M$, and that $\Phi_{\cW}(i_*\one)$ is supported in degree zero. Then~\eqref{beta} holds.
+\end{proposition}
+
+\begin{proof}
+Choose the indicated isomorphism and denote the inclusion by $\delta:\cW_M\to K$. For $D'\in\QC(Z_{P^-})$ take the composite
+\begin{equation}\label{map}
+ q_{0*}D'\star\cW_M
+ \xrightarrow{\ \delta\ }q_{0*}D'\star K
+ \simeq\Phi_{\cW}(q_0^*q_{0*}D')\longrightarrow\Phi_{\cW}(D'),
+\end{equation}
+with last map induced by the counit. It is a transformation of continuous $\QC(Z_M)$-linear functors. At $\one$ this is the map of $C$-modules from the free module $C\star\cW_M$ defined by $\delta$, the action on $K$ coming from $q_0^*C\to\one$. By~\eqref{basechange}, extension of scalars along $C\to\one$ changes this map to a map $\cW_M\to\Phi_{\cW}(i_*\one)$. It is an isomorphism in degree zero, hence everywhere by assumption. Indeed, every positive simplicial degree in the reduced bar construction contains a factor of the augmentation ideal, which has strictly positive degrees. For a module supported in degrees $\ge h$, extension of scalars therefore preserves degree $h$. Applying this observation at the least occupied degree of the cone shows that~\eqref{map} at $\one$ is an equivalence. The image of $q_0^*$ generates by the proof of \cref{algebra}, so~\eqref{map} is an equivalence for all $D'$. Take $D'=p_-^*D$ and use \cref{global}.
+\end{proof}
+
+\section{Integrating the algebra of splittings}\label{sec:integrate}
+
+Put $A=k[\PP^-/\MM]$ with the translation action of $\PP^-$ and the pinned action of $Q$. Fix a $Q$-invariant $\mu_0$ as in the proof of \cref{flag}. For $\mu$ a nonnegative multiple of $\mu_0$ put
+\[
+ A_\mu=V_\mu^\vee\otimes k_\mu
+\]
+as a representation of $\PP^-\rtimes Q$, the character being inflated from the Levi. There is an increasing union of subrepresentations
+\begin{equation}\label{bigcell}
+ A=\colim_\mu A_\mu .
+\end{equation}
+In fact the orbit of the highest line of $V_{\mu_0}$ identifies $\PP^-/\MM$ with the big cell of $\GG/\PP$. Divide sections of the line bundle of weight $\mu$ by the power of the highest coordinate nonzero on this cell. The resulting inclusions give~\eqref{bigcell}, by localization of the section ring (or extension of sections after multiplication by a sufficiently high power of that coordinate). The maps
+\[
+ A_\mu\otimes A_\nu\to A_{\mu+\nu}
+\]
+are the Cartan projections normalized by the highest vectors, and the transitions are multiplication by the unit in $A_\nu$. The latter is the extreme line of $V_\nu^\vee$ tensored with $k_\nu$. Since $\PP^-/\MM\simeq\UU^-$, the $\eta$-grading after restriction to $\MM$ gives $A$ nonnegative degrees with degree zero $k$. Each degree is finite-dimensional, so for any given $d$, $A/A_\mu$ has only degrees $>d$ for all sufficiently large $\mu$ on the ray.
+
+On $Z_{P^-}^J$ let $A_x$ denote the algebra obtained by evaluation at $x\in S=\BG\Gamma_J$. It varies as a local system of commutative algebras. Then
+\begin{equation}\label{algebracolim}
+ i_*\one\big|_{Z_{P^-}^J}=\colim_{x\in S}^{\,\mathrm{CAlg}} A_x .
+\end{equation}
+After framing the parabolic parameter at a vertex the pullback of $i$ is the space of Levi parameters with a change of parabolic frame modulo change of Levi frame. This is the product of the framed Levi space and $\PP^-/\MM$, so $i$ is affine. For any affine test scheme over $Z_{P^-}^J$, maps from the right hand algebra to the structure sheaf are a compatible family of reductions of the parabolic torsor to the Levi at the points of $S$. By the mapping stack description these are precisely the sections of the pullback of $i$. This proves~\eqref{algebracolim}, including its derived structure.
+
+\subsection{Homology of the legs}
+
+Write $\pi_I:X^I\to *$. For objects in $D(X)^{\otimes I}$, $\pi_{I\sharp}$ computes the colimit of the diagram obtained in~\eqref{discrete}, with the colimit on a wild level taken over $(\BG\Gamma_J)^I$. This statement is compatible with diagonals, in the following sense. For a map of sets $I\to I'$ let $\Delta:X^{I'}\to X^I$ denote the resulting map. The natural map
+\begin{equation}\label{gysin}
+ \Delta_!(\Delta^*L\otimes\omega_{X^{I'}})
+       \longrightarrow L\otimes\omega_{X^I}
+\end{equation}
+uses the projection formula and the counit for $\Delta^!\omega_{X^I}=\omega_{X^{I'}}$. After integration it is induced by the corresponding map of indexing spaces.
+
+To prove the assertion it suffices to work with one leg, since the functors commute with colimits and exterior products. There is a natural comparison from the discrete colimit to $\pi_\sharp$, by applying~\eqref{discrete} to the unit of $\pi_\sharp\dashv\pi^*$. This makes the compatibility with~\eqref{gysin} automatic by adjunction. Inflation between wild levels does not change the colimit since the intervening kernels are finite. We verify the comparison on generators. By descent along $\Spd\breve F\to X$ and the proof of~\cite[Proposition 4.3.4]{HM}, we can take the !-images under this \'etale map of dualizable integral generators, with scalars extended to $k$. Indeed their right orthogonal vanishes by pullback, and change of coefficients is extension of scalars. The realizations are the compact inductions from $I_F$ of finite complexes of continuous inertia representations. This follows by pullback along the cover, where the direct sum is indexed by the powers of Frobenius.
+
+Testing the comparison by maps to $k$ and using the full faithfulness in~\cite[Proposition 4.3.4]{HM} reduces it by induction-restriction adjunction to comparison of inertia cohomology on the dual complexes. One may work over a finite coefficient extension and with cohomology representations. Wild inertia is handled by averaging. For tame inertia, continuous cohomology for $\prod_{l\ne p}\ZZ_l$ on a finite-dimensional continuous $\ell$-adic representation $E$ is computed by
+\[
+ E\xrightarrow{\tau-1} E
+\]
+for a topological generator $\tau$, by the procyclic resolution on finite quotients of an invariant lattice followed by passage to the limit and inversion of $\ell$. Equivalently restriction to the infinite cyclic subgroup generated by $\tau$ induces an isomorphism on cohomology. The same holds for every generator $\tau^{1/p^n}$. Thus all restrictions in the inverse system computing cohomology of $\ZZ[1/p]$ are equivalences. This proves the comparison, cf.~\cite[proof of Proposition 3.1.16]{HM}. It remains valid with coefficients in any of our presentable categories by tensoring the functors.
+
+\subsection{Coinciding points}
+
+Let $\Sur$ be the category of nonempty finite sets and surjections. For a local system $B$ of unital commutative algebras on a nonempty connected space $S$, the underlying object in~\eqref{algebracolim}, with $A$ replaced by $B$, has the formula
+\begin{equation}\label{twisted}
+ \colim_{(D\twoheadrightarrow R)\in\tw(\Sur)^{\rm op}}
+     \ \colim_{x\in S^R}\ \bigotimes_{a\in D} B_{x_{\bar a}} .
+\end{equation}
+Here $\bar a$ is the image of $a$. An arrow from $u:D\to R$ to $u':D'\to R'$ consists of surjections $b:D\to D'$ and $r:R'\to R$ with $u=ru'b$. It multiplies labels over $b$ and uses the diagonal of positions over $r$.
+
+We justify the formula. First take colimits of \emph{nonunital} algebras. For a discrete set $S$, the coproduct has underlying object the sum over nonempty finite subsets $E\subset S$ of $\bigotimes_{x\in E}B_x$, by adjoining units before forming the coproduct. Formula~\eqref{twisted} gives that same object. In fact fix the image $E$ of the tuple of positions. Replacing $R$ by $E$ with $D$ unchanged gives a natural arrow from the replaced diagram to the original one which acts by identities on the objects. Thus we can compute with $R=E$, when the diagram has final label set $D=E$. The comparison to the coproduct is the map multiplying the structural images of the labels. Now realize a simplicial set presenting $S$, pulling the local system to its simplices. Both sides commute with this realization since finite powers of spaces and tensor products commute with sifted colimits, as does the underlying object of a nonunital commutative algebra. More explicitly the colimit over a space with coefficients is the realization of the sums indexed by its simplices with transport on the face maps. This proves the assertion for nonunital algebras.
+
+For connected $S$ the nonunital colimit has underlying object that of the unital colimit. Indeed adjoining a unit to a unital algebra with its unit forgotten gives $\one\times B_x$, augmented by the first projection. A map from this product into a commutative algebra amounts to a choice of an idempotent and a unital map from $B_x$ to the corresponding factor. The space of idempotents is discrete, by the decomposition of an algebra by complementary idempotents (one can check this on affine opens). A compatible family therefore chooses just one idempotent. This identifies the colimit after adjoining a unit with $\one$ times the unital colimit, compatibly with augmentation. Taking augmentation ideals proves~\eqref{twisted}.
+
+For a surjection $u:D\to R$ write
+\[
+ L_R(D)=
+ \Phi_R\left(\boxtimes_{r\in R}
+         \bigotimes_{a\mapsto r} A\right)(\cW_G)
+       \quad\text{on }\Bun_M\times X^R.
+\]
+The evaluation on $\cW_G$ here and below is on the functor variable. For $I\in\Sur$ take factorizations
+\begin{equation}\label{partitions}
+ I\twoheadrightarrow D\twoheadrightarrow R.
+\end{equation}
+Order them by coarsening $D$ and refining $R$, always keeping both quotient maps from $I$. These form a finite poset up to unique isomorphism. Write $\Delta_R:X^R\to X^I$ for the diagonal. Define
+\begin{equation}\label{corrected}
+ B_I=\colim_{I\twoheadrightarrow D\twoheadrightarrow R}
+     \Delta_{R!}\big(L_R(D)\otimes\omega_{X^R}\big)
+       \quad\text{on }\Bun_M\times X^I ,
+\end{equation}
+where identities on unmentioned factors and pullback of dualizing sheaves are implicit. Maps are multiplication and~\eqref{gysin}, using pullback compatibility of \cref{flag}. For $I'\twoheadrightarrow I$ there are compatible maps $\Delta_! B_I\to B_{I'}$, simply by precomposing the quotient maps. Write $p_I$ for forgetting the positions.
+
+\begin{proposition}\label[proposition]{integration}
+There is an equivalence
+\[
+ \Phi_{\cW}(i_*\one)\simeq \colim_{I\in\Sur^{\rm op}} p_{I!} B_I .
+\]
+\end{proposition}
+
+\begin{proof}
+In the combined indexing category the projection forgetting $I$ is final over $\tw(\Sur)^{\rm op}$. Explicitly an arrow also specifies $f:I'\twoheadrightarrow I$ with $I'\to D'$ equal to the composite through $f$ and $D\to D'$. This projection is a cocartesian fibration in which transport of a marking $I\to D$ is composition with $D\to D'$ at fixed $I$. Its fibres $(\Sur_{/D})^{\rm op}$ are contractible, having initial object $D$. After $p_{I!}$ the diagram is pulled back along this projection.
+
+After projection to a wild level on the Levi side we can project $\cW_G$ to that same level. This follows for $\cK$ by \cref{global}, hence for all $\Phi_R$ by the filtration by inflated representations. By the homology comparison and \cref{global}, the integrated diagram on $\tw(\Sur)^{\rm op}$ is the image under $\Phi_{\cW}$ at this level of the diagram in~\eqref{twisted} for $A_x$. The compatibility with arrows uses precisely~\eqref{gysin}. The result follows from~\eqref{algebracolim} and continuity.
+\end{proof}
+
+We record how to work with finite labels. Assume $K$ supported in nonnegative degrees. Fix an output degree $d$. In~\eqref{partitions} choose $\mu_i$ sufficiently large on the chosen ray for each $i\in I$ and put $\mu_a=\sum_{i\mapsto a}\mu_i$. In $L_R(D)$ replace each $A$ with its corresponding $A_{\mu_a}$. The comparison to the original diagram in degree $d$ is an equivalence, even before integrating the positions. Indeed a finite quotient occurring in the transition from $A_{\mu_a}$ to $A$ has a filtration with Levi degrees $>d$ by~\eqref{bigcell}. The remaining factors have nonnegative degrees. For Levi labels one uses \cref{flag} and addition of degrees in Hecke modifications. The assertion follows by exactness and colimits. This choice is uniform in the number of labels. The transition maps on these models use Cartan projection for merging labels, and insertion of the extreme line before Cartan projection for increasing any $\mu_i$. For $I'\to I$ one first increases the old labels to the sums of the new ones and then uses the same factorizations. Alternatively take the colimit over all the $\mu_i$ in each diagram. This describes the same transition since decompositions of a power on a block become cofinal after allowing increases.
+
+\subsection{A vanishing criterion for the integral}
+
+We give the argument that turns a costalk calculation at a single marked point into a vanishing after integration. Suppose $Y$ carries an effective divisor $\mathfrak d$ of fixed positive degree on the curve, with $\Sigma\subset Y\times X$ its incidence locus (the support). Write
+\[
+ r:U=(Y\times X)\smallsetminus\Sigma\longrightarrow Y,\qquad
+ j_I:U^I_Y\hookrightarrow Y\times X^I,\qquad
+ r_I:U^I_Y\to Y .
+\]
+Here $U^I_Y$ denotes the fibre power. Let $L\in D(Y)$.
+
+\begin{lemma}\label[lemma]{avoid}
+With maps given by the diagonals and trace, one has
+\[
+ \colim_{I\in\Sur^{\rm op}}p_{I!}j_{I*}r_I^!L=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+By properness of $X$, adjunction and the projection formula the term for $I$ is
+\[
+ p_{I*}j_{I*}r_I^!L
+   =\cHom_Y\big((r_!\one)^{\otimes I},L\big).
+\]
+This identification is functorial, with transition maps dual to restriction to the diagonals. Stratify the divisor by multiplicities. The localization triangles $i_*i^!L\to L\to j_*j^*L$ reduce us to $L=e_*L'$ for the inclusion of one stratum. We can also order the $s\ge1$ distinct points on the stratum, since this finite \'etale covering has a trace splitting in characteristic zero. We now include the ordering in the map $e$. Here we use the presentation of effective divisors by symmetric powers of $X$~\cite[Proposition II.3.6]{FS}. Internal Hom into $e_*L'$ uses $e^*$ on its first variable. By !-base change $e^*r_!\one$ is pulled back from the ordered configuration space $T_s\subset X^s$ of distinct points, where the corresponding object is
+\begin{equation}\label{punctured}
+ B=\fib\big(R\Gamma(X,\one)\otimes\one_{T_s}
+                    \longrightarrow\one_{T_s}^{\oplus s}\big).
+\end{equation}
+The cohomology of $X$ with these coefficients is $k$ in degrees zero and one and zero otherwise. Indeed~\cite[Proposition 4.3.4]{HM} identifies it with Weil cohomology, and on the degree-one tame inertia cohomology Frobenius has eigenvalue different from $1$. The map on the degree-zero summand in~\eqref{punctured} is the diagonal. Thus $B$ is a finite extension of copies of $\one[-1]$.
+
+The self-Ext of $\one_{T_s}$ is bounded above. To see this, dualize compactly supported cohomology with the dualizing sheaf. Use localization for the finite union of pairwise diagonals in $X^s$, restricting the exterior product of $\omega_X$ to their intersections. The calculation reduces by K\"unneth and properness to cohomology on $X$ of tensor powers of $\omega_X$, which is bounded since this is an invertible object and one can use~\cite[Proposition 4.3.4]{HM} and finite cohomological dimension of the Weil group. This argument only uses boundedness for the fixed $s$.
+
+In $\Ind(\thick(\one_{T_s}))$ the colimit of $(B^\vee)^{\otimes I}$ is zero. Indeed, if $c_s$ bounds the self-Ext above, the complexes of maps from the compact generator $\one_{T_s}$ to $(B^\vee)^{\otimes I}$ lie in degrees $\le c_s-|I|$. For each $n$ the full subcategory $|I|\ge n$ is final in $\Sur^{\rm op}$. Indeed in the category under a given $I_0$, fibre product over $I_0$ with one fixed sufficiently large surjection to $I_0$ gives a functor receiving natural maps from the identity and from a constant. Since complexes in degrees $\le c_s-n$ are closed under colimits, the maps from the compact generator to the colimit vanish in every degree. We finally extend the exact functor
+\[
+ H\longmapsto e_*(H|_{\mathrm{source}(e)}\otimes L')
+\]
+from $\thick(\one_{T_s})$ by ind-extension and apply it to this colimit. Here restriction means pullback by the ordered configuration on the source of $e$. This avoids any need for $e_*$ to preserve infinite sums, or for a boundedness hypothesis on $L$.
+\end{proof}
+
+We will use the following consequence.
+
+\begin{proposition}\label[proposition]{criterion}
+Suppose the terms $L_R(D)$ in~\eqref{corrected} are lifted to $Y\times X^R$, with the same multiplication and diagonal maps, using the finite labels above. Suppose the following hold for all sufficiently large labels.
+\begin{enumerate}[label=(\roman*)]
+ \item For a diagonal of positions the morphism adjoint to~\eqref{gysin} between the lifted terms, with all labels retained, identifies the term at the coinciding positions with the !-restriction of the term before coincidence.
+ \item For distinct positions with one label at each, the !-restriction of the lifted term, including $\omega_{X^R}$, to the locus with at least one position on $\Sigma$ is zero.
+ \item Off $\Sigma$ the unit inclusions identify the terms with the pullbacks of a single $L$ on $Y$, before the dualizing factor, compatibly with multiplication and diagonals.
+\end{enumerate}
+Write $\widetilde B_I$ for the object of~\eqref{corrected} formed over $Y$ with these lifts, taking the colimit in the bounds on the labels. Then
+\[
+ \colim_{I\in\Sur^{\rm op}}p_{I!}\widetilde B_I=0\qquad\text{in }D(Y).
+\]
+\end{proposition}
+\begin{proof}
+On the stratum of $X^I$ with equality pattern $I\to J_0$, !-restriction of~\eqref{corrected} only retains $R$ refining $J_0$. These terms form an upward closed subposet. For fixed $D$ factoring onto $J_0$ the replacement $R=J_0$ maps naturally to every such $R$, by equivalences on this stratum by (i). This is also valid for closed diagonals followed by open restriction, by proper base change for !-restriction. Now $D=J_0$ is final among the remaining label sets. Thus the costalk calculation uses exactly one label per distinct position. By (ii) and localization for the finite stratification, the !-restriction to the complement of $U_Y^I$ vanishes.
+
+On $U_Y^I$, (iii) identifies the terms with the diagram $\Delta_{R!}r_R^!L$ whose arrows in $R$ are traces. The endofunctor replacing $D$ by $I$ with $R$ fixed has a natural map to the identity inducing equivalences of terms. Thus the colimit is the one with $D=I$, in which $R=I$ is final. Equivalently, the traces from all $R$ induce an equivalence to $r_I^!L$. It follows that the lifted object is canonically $j_{I*}r_I^!L$ at every sufficiently large finite stage. The identifications are compatible with increasing labels. Maps from a diagonal into this object are determined by restriction to the open, where they are the trace maps by transitivity. We can now take the filtered colimit and apply \cref{avoid}.
+\end{proof}
+
+\section{The local Whittaker integral}\label{sec:cs}
+
+We need a geometric Casselman--Shalika formula on the $B_{\dR}^+$-Grassmannian. The argument will bound the contributions of minuscule and quasi-minuscule modifications separately. In a convolution of these modifications the highest orbits of the Satake summands already account for the entire bound. The zero weight in the quasi-minuscule calculation involves the geometry studied for Witt vectors in~\cite[\S7]{ILZ}. We carry out the calculation over the moving untilt, including the comparison of the resolution with the Satake object.
+
+Work over the finite cover of $X$ given by a splitting field of $G$, with $O$, $K_x$ and $t$ as in \cref{sec:hecke}. Set
+\[
+ H_\nu=t^\nu N(O)t^{-\nu},\qquad
+ S^\nu=N(K_x)t^\nu G(O)/G(O),\qquad d_\nu=\la 2\rho_G,\nu\ra .
+\]
+The group $H_\nu$ and the section $[t^\nu]$ are independent of the generator. We use the semi-infinite stratification on bounded parts of $\Gr_G$ of~\cite[\S VI.3]{FS}. In integral formulas we write $\int$ for !-integration, with the indicated source of integration, and $\Sat_\lambda$ for the Satake kernel of $V_\lambda$, also viewed as a sheaf on the Grassmannian.
+
+\subsection{The character and the orbit integrals}
+
+There is a multiplicative local system $\chi$ on $N(K_x)$, trivialized on $N(O)$, given by the simple root principal parts and the boundary to $\BG N^{\ab}(F)$, followed by a nondegenerate character of $N^{\ab}(F)$. Either inverse convention for this character is allowed. Explicitly the simple root groups in the abelianization occur over $F$ as restrictions of scalars of additive groups from the fields of definition $F_\alpha$. We choose linear coordinates on them. After the finite cover a simple root picks out a point $x_\alpha$ above $x$ on the curve for $F_\alpha$. For a pole of order at most $r>0$ the boundary uses the exact sequence of v-sheaves
+\begin{equation}\label{boundary}
+ 0\to\underline{F_\alpha}\to H^0(\cO(r x_\alpha))
+       \longrightarrow H^0(\cO(r x_\alpha)/\cO)\to0 .
+\end{equation}
+Here $H^0$ denotes the relative space of sections. The assertion follows from the vanishing of $H^1(\cO)$ as a v-sheaf. The boundary construction is compatible with sums of principal parts at distinct points. Equivalently it records the torsor of trivializations of the additive bundle obtained by gluing. This explains its use with a global Whittaker character.
+
+We will use the following consequence, also with arbitrary base change. On the line of simple poles of any simple root, $\chi$ has zero compactly supported cohomology. More generally if an object $D$ on the base has pullback to this line isomorphic to its tensor product with the character, then $D=0$. Indeed pull back the isomorphism along the middle term of~\eqref{boundary}. Positive Banach--Colmez spaces are cohomologically contractible~\cite[Proposition V.2.1]{FS}, \cite[proof of Theorem 3.1(ii), pp.~11--12]{Sch}, so maps between objects pulled back from the base come from the base. Deck translation by $a\in F_\alpha$ acts on the isomorphism by the character of $a$. Choosing $a$ with nontrivial value proves the assertion. Applying this to the integral, using translations of the line, proves the vanishing. The same proof applies to all the principal parts of orders $\le r$, or to a tower of affine spaces projecting onto them with constant compactly supported cohomology on the fibres.
+
+For $\gamma$ dominant denote by $\chi_\gamma$ the local system on $S^\gamma$ whose value at $n[t^\gamma]$ is $\chi(n)$, using the trivialization on $H_\gamma$. Define
+\begin{equation}\label{whitint}
+ \mathcal I_\lambda(h)=
+ \int_{n\in N(K_x)/N(O)}\chi(n)\otimes\Sat_\lambda(n^{-1}h),
+ \qquad h\in\Gr_G .
+\end{equation}
+The evaluation of the kernel uses its two positive loop equivariances. This and the following integrals define objects on each bounded part, compatibly under restriction.
+
+\begin{proposition}\label[proposition]{CS}
+For every dominant $\lambda$ the complex $\mathcal I_\lambda$ is the extension by zero from $S^\lambda$ of $\chi_\lambda$ tensored with the pullback of an invertible object on the base.
+\end{proposition}
+
+
+For a dominant cocharacter $\gamma$ the same integral starting with $\chi_\gamma$ on $S^\gamma$ has value at $[t^\nu]$
+\begin{equation}\label{step}
+ E_{\gamma,\lambda}^{\nu}
+  =\int_{n\in N(K_x)/H_\gamma}
+      \chi(n)\otimes\Sat_\lambda(t^{-\gamma} n^{-1}t^\nu).
+\end{equation}
+Translation equivariance implies that it is zero for nondominant $\nu$, since then $H_\nu$ contains the simple poles of a simple root. In more detail, the isomorphism on translating by $H_\nu$ has the character as multiplier. Restrict to the root subgroup with poles at most one, where it factors through the line of principal parts. One can pass to this quotient by the trivialization on integral elements and cohomological contractibility of the integral root group. For dominant $\nu$ the restriction to $S^\nu$ is $\chi_\nu$ times~\eqref{step}.
+
+All these assertions can be checked on bounded parts. For $h$ in such a part, a contributing input lattice is bounded by the composition with the inverse Schubert bound of the kernel. There are finitely many semi-infinite strata meeting such a bound. In each one the representatives $n$ may be taken with bounded poles. For example, for $n t^\gamma$ this follows by using a faithful representation and the polynomial coordinates on the closed unipotent group, since both the matrix and its inverse have bounded poles. These bounds work relatively. One can therefore make each integration using
+\[
+ N_r=t^{-r\,2\rho_G^\vee}N(O)t^{r\,2\rho_G^\vee}
+\]
+for $r$ sufficiently large. In $N_r$ divide by a sufficiently deep congruence kernel, normal in $N_r$ and contained in all the finitely many stabilizers in use. It acts trivially on the bounded lattices and on the character. The resulting quotients by the stabilizers are towers of additive jet spaces by the height filtration on the roots. We can pass through the congruence kernels by~\cite[Lemma 4.4.1]{HM}, whose proof also gives full faithfulness of pullback along the towers of integral root groups. Thus translation and the quotient integral can be computed with finite levels. On increasing $r$ the support condition on the bounded output leaves the same integral. These descriptions prove the equivariance assertions by change of variables and descent, and also permit iterating the integral using convolution and the finite stratification of each intermediate bounded part.
+
+Suppose now $\nu$ dominant, put $\delta=\nu-\gamma$ and substitute $m=t^{-\gamma}n^{-1}t^\gamma$ in~\eqref{step}. We obtain the left quotient by $N(O)$ of the integrand
+\[
+ \chi(t^\gamma m^{-1}t^{-\gamma})\otimes\Sat_\lambda(mt^\delta).
+\]
+It also descends for the right action of $H_\delta$, by dominance of $\nu$. On the right quotient it gives the integral over
+\[
+ \mathrm{MV}_{\lambda,\delta}:=S^\delta\cap\Gr_{G,\le\lambda}
+\]
+of $\Sat_\lambda$ twisted by the indicated character. The left quotient integral is the latter integral shifted by $[2d_\delta](d_\delta)$. Indeed at a common finite level as above the dimensions of $N(O)$ and $H_\delta$ modulo the common kernel differ by $\sum_{\alpha>0}\la\alpha,\delta\ra=d_\delta$. The two integrations along the groups use affine torsors with compactly supported cohomology $\one[-2a](-a)$ in dimension $a$. This proves the formula, also when the difference is negative.
+
+For $\delta=\lambda$ the intersection is $N(O)[t^\lambda]$. To see this, use a strictly dominant highest weight representation and its lowest vector. The bound on $mt^\lambda$ implies that $m$ takes the lowest vector to an integral vector with lowest coordinate $1$. The big cell of its flag recovers $m$ integrally. The converse is immediate. Thus on the left quotient the answer is the restriction of $\Sat_\lambda$ at $[t^\lambda]$, an invertible object. In particular~\eqref{whitint} has the asserted value there.
+
+\subsection{Minuscule and quasi-minuscule modifications}
+
+For an object on the splitting cover of $X$, let $\dim_{\rm tot}$ denote the sum of the dimensions of the cohomology groups of its realization at a geometric point, using~\cite[Propositions 4.1.9 and 4.3.4]{HM}. We apply realization to the values of the integrals, after performing the operations in $D_{\rm rel}$.
+
+\begin{lemma}\label[lemma]{csstep}
+Let $\gamma,\nu$ be dominant. Suppose that $\lambda$ is minuscule or that $\lambda=\vartheta^\vee$ for the highest long root $\vartheta$ of one simple factor. At each geometric point we have
+\begin{equation}\label{stepbound}
+ \dim_{\rm tot} E_{\gamma,\lambda}^{\nu}
+   \ \le\ \dim\Hom_{\GG}(V_\nu,V_\gamma\otimes V_\lambda).
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+For a minuscule step the Schubert variety is the flag variety of the parabolic $P^-_\lambda$ with roots of nonpositive pairing with $\lambda$. Its $N$-cells are the intersections with $S^{w\lambda}$, with representatives in $N(O)t^{w\lambda}$. Thus the twist is trivial, and each such intersection contributes one by the Satake weight functor. We allow a central step, where the flag is a point.
+
+Consider next the quasi-minuscule step $\lambda=\vartheta^\vee$. Write $d=d_\lambda$, an even integer. The Schubert variety consists of the open orbit and the origin. Its open orbit maps by reduction to
+\[
+ F_\lambda=G/P^-_\lambda
+\]
+over the untilt of the leg. We use flag varieties over the residue ring $O/(t)$ in these formulas. The map is an affine line torsor, since $\vartheta$ is the sole positive root with pairing $2$, and all others have pairing $0$ or $1$. More explicitly let $P_0\subset G(O)$ be the inverse image of $P^-_\lambda$. Then
+\[
+ P_0/(G(O)\cap t^\lambda G(O)t^{-\lambda})
+\]
+has coordinate $x_\vartheta(at)$ modulo $t^2$ in that root. Here $x_\alpha$ denotes a root homomorphism. The first congruence subgroup acts by translations via the degree-two quotient of the $\lambda$-grading of the Lie algebra, and $P^-_\lambda(O)$ acts on that quotient by $\vartheta$. Together they give an affine action of $P_0$. This gives a relative projective-line bundle $\widetilde Y$ by adjoining infinity, and a proper map
+\[
+ f:\widetilde Y\longrightarrow\Gr_{G,\le\lambda}
+\]
+collapsing the infinity section to the origin. In fact the second chart is given, in the fibre above the identity, by
+\[
+ b\longmapsto x_{-\vartheta}(b/t)G(O),\qquad b=1/a
+\]
+on the overlap, by the root $\mathrm{SL}_2$ identity with compatible root coordinates. Changing lifts of $a,b$ does not change the lattices. These maps glue equivariantly since they respect the affine action on the overlap and send the entire added section to the standard lattice. Equality extends over the section by separatedness, or directly by the two charts. The source is proper over the base and the target separated. The normal bundle of the section on $F_\lambda$ is the line of character $-\vartheta$ tensored with a line from the base. In particular on the flag it is anti-ample.
+
+We first split off the contribution of the exceptional fibre of $f$. Suppressing the common half twist, let $E=f_*\one[d]$, $i_0$ the origin and $p:F_\lambda\to X$ the projection, still over the splitting cover. By purity of the section and proper base change the map $i_0^!E\to i_0^*E$ is
+\begin{equation}\label{euler}
+ p_*\one[d-2](-1)\longrightarrow p_*\one[d]
+\end{equation}
+given by the Euler class of the normal line. Here the affine line torsor need only be locally trivial for the v-topology. To see the self-intersection formula, first work over the flag, before applying $p_*$. The compactified torsor is smooth in the cohomological sense with relative dualizing sheaf $\one[2](1)$, as is seen on trivializations by the invariant orientation of the projective line. The !-restriction at its section is thus $\one[-2](-1)$ before shifting. Pull back along the affine line torsor itself. This is a cohomologically smooth change of base with fully faithful pullback, by affine line invariance and descent. It gives an origin in the finite chart. The other chart is now the normal line bundle, with infinity its zero section. Thus the map is the zero-section self-intersection, as claimed.
+
+The calculation can be made integrally. On the split flag $p_*\one$ decomposes as a sum of the Tate complexes of its cohomology groups. Maps giving the splitting are provided by the proper images of the fundamental classes of the Bott--Samelson resolutions of the Schubert varieties, defined using smooth orientations and trace. The flag and these resolutions are ordinary smooth projective varieties over the untilt, varying by base change. Modulo $\ell^n$ the splitting follows from the Schubert basis on the geometric fibres. The same reduction identifies the zero-section calculation with the usual first Chern class of the normal line, by the projective bundle formula. Indeed for the zero section one uses only the smooth orientation of the line, the identity for its composite with the projection, and the trace, all preserved by change of coefficients. The proper images of the smooth families and the Tate complexes are dualizable and complete by~\cite[Lemma 4.3.2]{HM}, so these calculations pass to the limit on the leg. In particular after rationalization the maps in each cohomological degree of~\eqref{euler} are those of multiplication by the class of the anti-ample homogeneous line on the geometric flag. They are injective in degrees $\le0$ and surjective in degrees $\ge0$, by hard Lefschetz on the projective flag of dimension $d-1$.
+
+For each degree choose Tate subspaces in the source mapping isomorphically to the image on that degree, and projections of the target onto those images. For the resulting sum $D_0$, the composite
+\[
+ D_0\to i_0^!E\to i_0^*E\to D_0
+\]
+is invertible. Indeed, any class of positive cohomological degree from the base contributes a strictly triangular entry in the splitting by degree. The diagonal consists of the chosen isomorphisms. Thus by the two adjunctions $i_{0*}D_0$ splits off $E$. The complement restricts to $\one[d]$ on the open orbit, and has strictly negative $*$-restriction and strictly positive !-restriction at the origin, with the bounds understood after realization on the base.
+
+We identify the complement with $\Sat_\lambda$, still suppressing the normalization on the open orbit. Denote the open immersion by $j_\lambda$ and use an integral coefficient ring $\Lambda$ finite flat over $\ZZ_\ell$. The standard and costandard Satake objects of~\cite[Propositions VI.7.5 and VI.7.9]{FS} lift by~\cite[Theorem 4.5.4]{HM} and become isomorphic after inverting $\ell$. This last assertion follows from the uniform torsion bound of~\cite[Proposition VI.7.5]{FS} on applying the integral fibre functor. Their rationalization gives the highest weight $\lambda$ object by~\cite[p.~236]{FS}. Let $C_!$ denote the integral standard object on the Grassmannian. Its restriction $i_0^*C_!$ is dualizable over the leg. Indeed $j_{\lambda!}\Lambda[d]$ is the fibre of the map from the proper image of the resolution to the proper image of the exceptional flag, with the same shift. Both images are ULA over the leg. The localization triangle for $C_!$, followed by proper pushforward to the leg, now gives dualizability. This argument also applies to the costandard object.
+
+In particular $i_0^*C_!$ has perfect underlying complex under~\cite[Proposition 4.3.4]{HM}. Its reduction modulo $\ell$ can be computed in the torsion category. There $A'=j_{\lambda!}(\Lambda/\ell)[d]$ is in $\,{}^pD^{\le0}$ and $C_!/\ell={}^{p}H^0 A'$. Applying $i_0^*$ to the perverse truncation triangle gives
+\[
+ i_0^*(C_!/\ell)\simeq (i_0^*{}^p\tau_{\le-1}A')[1].
+\]
+The right side is in degrees $\le-2$ on geometric fibres, by right t-exactness of closed pullback and~\cite[Corollary VI.7.6]{FS}. Consequently the perfect complex for $i_0^*C_!$ is in strictly negative degrees. For the rational Satake object the strictly positive !-bound follows by relative duality, which takes the standard to the costandard up to a twist. This duality calculation commutes with change of coefficients by ULA and dualizability of the restrictions. The strict bounds give uniqueness. For two such extensions $C_1,C_2$ the obstruction to extending a map on the open lies in
+\[
+ \Hom(i_0^*C_1,i_0^!C_2[1])=0 ,
+\]
+and the ambiguity in $\Hom(i_0^*C_1,i_0^!C_2)$ is also zero. These vanishings take place on the leg by the fully faithful functor of~\cite[Proposition 4.3.4]{HM}. Extending the open isomorphism in both directions proves the identification.
+
+It remains to calculate the effect of the twist. Over the cell $NwP^-_\lambda/P^-_\lambda$ choose representatives in $N(O)w$. For $w\vartheta>0$ the affine chart belongs to $S^{w\lambda}$, with integral unipotent representatives, and only the infinity section belongs to $S^0$. For $w\vartheta<0$ the point $a=0$ belongs to $S^{w\lambda}$ and the whole $b$-line belongs to $S^0$. This follows immediately from the two displayed coordinates on the resolution. In the second case the stabilizer in $N(O)$ has no translation in the negative $w\vartheta$ direction, so the zero of the $a$-chart is independent of the lift of the positive unipotent representative. The complementary line is given by the $b$-coordinate, up to the unit from the choice of root and parameter. In particular all nonzero weights have trivial twist on their intersections, and contribute one each by Satake.
+
+Over $S^0$ the pulled back character on a $b$-line is trivial unless
+\begin{equation}\label{lost}
+ -w\vartheta=\alpha\ \text{ is simple},\qquad \la\alpha,\gamma\ra=0.
+\end{equation}
+In this case its compact integral is zero by~\eqref{boundary}. In fact its simple coordinate is a unit times $t^{\la\alpha,\gamma\ra}b/t$. There is one such cell for each simple root in the orbit of $\vartheta$ satisfying the pairing condition. The dimension of the flag cell is the number of positive roots pairing positively with $w\lambda$, hence is
+\[
+ \frac{d+d_{w\lambda}}2-\mathbf 1_{w\vartheta>0}.
+\]
+In~\eqref{lost} it is $d/2-1$. Thus each omitted affine line over a cell removes exactly one contribution in cohomological degree zero after shift by $d$. All remaining cells contribute in even degrees, so the dimensions in each degree add along the cell filtration. The point summand $D_0$ is unaffected, since the twist is trivial at the origin. Comparing with the untwisted weight functor for $\Sat_\lambda$ leaves total dimension
+\[
+ \dim (V_\lambda)_0-
+ \#\{\alpha\text{ simple in }W\vartheta:\la\alpha,\gamma\ra=0\}
+\]
+for $\delta=0$, where the subscript $0$ here denotes the torus weight.
+
+These are exactly the multiplicities in~\eqref{stepbound}. To verify this directly multiply the alternating numerator for $V_\gamma$ in the Weyl character formula by the character of $V_\lambda$. A weight $\delta$ with $\gamma+\delta$ dominant contributes with its multiplicity. Otherwise $\gamma+\delta+\rho_{\GG}$ is singular and contributes zero, except possibly for a pairing $-2$ of $\delta$ with a simple root of $G$. This can occur only for $\delta=-\alpha^\vee$ as in~\eqref{lost}. Reflection then gives $\gamma+\rho_{\GG}$ with sign $-1$. This proves~\eqref{stepbound}.
+
+\end{proof}
+
+\begin{proof}[Proof of \cref{CS}]
+First suppose $G$ is adjoint. The representations of $\GG$ are generated under tensor product and direct summands by the minuscule and quasi-minuscule representations on the simple factors. Indeed the nonzero minuscule weights represent all nonzero classes modulo the root lattice for the simply connected dual, and the quasi-minuscule representation is nontrivial on the simple Lie algebra. Thus their sum is faithful. The set is closed under duality, so the assertion follows by matrix coefficients.
+
+For a word $\lambda_1,\ldots,\lambda_b$ of such steps from $\gamma=0$, stratify by the intermediate semi-infinite orbits. The contribution of a sequence of dominant orbits $\nu_0=0,\nu_1,\ldots,\nu_b=\nu$ is the tensor product of the corresponding integrals~\eqref{step}, by translation equivariance and base change. The nondominant orbits contribute zero. Subadditivity for the filtration and \cref{csstep} therefore bound the total dimension at $[t^\nu]$ by
+\[
+ \sum_{\nu_1,\ldots,\nu_{b-1}}
+ \prod_{j=1}^b \dim\Hom_{\GG}(V_{\nu_j},V_{\nu_{j-1}}\otimes V_{\lambda_j})
+   =\dim\Hom_{\GG}\left(V_\nu,\bigotimes_{j=1}^b V_{\lambda_j}\right).
+\]
+In the Satake decomposition of the convolution, the copies of $\Sat_\nu$ alone attain this bound by the calculation for $\delta=\lambda$. All the other simple summands must therefore contribute zero at $[t^\nu]$. Every $\lambda$ occurs as a summand in some word. The values at $[t^\nu]$ for the initial orbit $S^0$ are defined on the finite splitting cover of $X$ without a choice of $t$. On this cover geometric realization detects zero by~\cite[Proposition 4.3.4]{HM}, applied to the splitting field. Hence the required vanishing holds in $D_{\rm rel}$ before arbitrary base change.
+
+For a general split root datum use the central isogeny $G\to G_{\rm ad}\times G^{\ab}$. On each component mapping to a fixed component this identifies the affine Grassmannians with the corresponding target component. Indeed over the split $B_{\dR}^+$-ring, root subgroups agree and the only obstruction to lifting a torus element modulo integral elements is its cocharacter class. The kernel is finite \'etale and integral, and units lift after an \'etale cover. Equivalently the map is proper on corresponding Schubert bounds, with unique geometric lifts there by Cartan decomposition and the isomorphism on root groups, so the induced map of v-sheaves on the indicated components is an isomorphism. The same comparison carries the Satake sheaves to one another by the open orbit and intermediate extension characterization, or by functoriality for central isogenies in~\cite[\S VI.11]{FS}. The torus coordinate is fixed in a convolution. This reduces the assertion to the adjoint case. Finally on arbitrary bounded parts the stratum restrictions determine the claimed extension by zero by localization, since just one stratum remains.
+\end{proof}
+
+\section{The global space with projections retained}\label{sec:geometry}
+
+We now return to $G/F$. On the curve an $N$-bundle is a $B$-bundle with a trivialization of its $T$-bundle. The stack of such bundles is $\BG N(F)$ by the central series of $N$, since $\cO$ has vanishing first cohomology as a v-sheaf and sections $\underline F$. Write $\cL$ for the local system of $\psi^{-1}$ on this stack. The !-image of $\cL$ on $\Bun_G$ is $\cW_G$. Indeed, the map factors through the trivial stratum, where pullback along the atlas computes compact induction by compactly supported sections on $G(F)/N(F)$. We use the same convention for $M$.
+
+In the finite labels of \cref{sec:integrate} take $\mu_0$ in the coroot lattice, for instance the sum of the positive coroots outside $M$. To reduce the geometric calculation to a group with simply connected derived subgroup we use a $z$-extension $\widetilde G\to G$ with induced central torus kernel and lift the ray via the coroots. The $N$-bundles in the preceding paragraph are unchanged and $\cW_G$ is the !-image of $\cW_{\widetilde G}$. The square of parabolic bundles over the two stacks of reductive bundles is cartesian, and the modulus characters and dimensions pull back. Thus $\cK$ commutes with this !-image, with !-image on the corresponding Levi side. The bundle maps are !-able since locally their fibres are stacks of bundles for the central torus, cf.~\cite[\S6.3]{HHS}.
+
+The same comparison holds for the finite Hecke diagrams. Given the lifted input, the modification with the prescribed bound lifts uniquely in the indicated components. At a split point the only change in a lift is by a central lattice and its cocharacter injects into $\pi_1(\widetilde G)$. The bound fixes that class. A cocharacter in the old bound lifts in the new bound by subtracting the same coroots. Consequently the map of bounded Grassmannians is a proper surjection, hence a v-cover. Two lifts coincide on all geometric fibres, so agree as lattices by the bounded-pole test in \cref{filtration}. This gives an isomorphism. The same proof works with colliding points by adding the bounds at each point. By gluing, the ordered global modification diagrams upstairs are obtained by specifying a lift of the initial bundle downstairs.
+
+We detail the compatibility of the arrows in this reduction. On the indicated components the Grassmannian identification preserves Schubert strata, their dimensions and the root subgroups. Pulling back with the lifted frames preserves the integral standard objects. Indeed, modulo $\ell^n$ one has the same perverse extension on the same stratified Grassmannian, and one passes to the limit as in \cref{filtration}. This gives the identification on a single label, since the two highest weights are given by the same coroot sum, and the pinned action on the highest line and the half twist agree. For products one uses the same convolution spaces, and the comparisons for fusion and permutations agree on disjoint points, hence everywhere by~\cite[Proposition VI.9.3]{FS}. The central translations on the Levi side correspond by the chosen lift. On the extreme piece we identify the lines by the open of \cref{filtration}. The modulus and the correction on components pull back since the two sets of roots agree. This normalization identifies Cartan projections because their restrictions to the tensor of the extreme lines determine them, and the comparison on these tensors is multiplicative by~\eqref{insert}. Thus the open maps and the Cartan projections giving the finite diagrams below agree for all strings of changes of labels and legs. The degree of the output is preserved using the pullback of $\lambda_*$. We may therefore prove the support assertions of \cref{reduction} for these diagrams upstairs and take !-image.
+
+\subsection{The open reductions and the nongeneric positions}
+
+We describe the geometric terms with finite labels. Use distinct indices $r\in R$ for the positions, allowing their points $x_r$ to coincide. Take labels $\mu_a$, $a\in D$, over these indices and write
+\[
+ \boldsymbol\mu=\sum_a\mu_a x_{\bar a}.
+\]
+For the labeling $D\to R$ of~\eqref{partitions} we integrate over the following data.
+\begin{enumerate}[label=(\alph*)]
+ \item a bundle $\cE$ with an $N$-reduction,
+ \item a modification $\cE\dashrightarrow\cF$ at the $x_r$, with the lattice of $\cF$ in $\cE$ bounded by $\boldsymbol\mu$,
+ \item a $P^-$-reduction of $\cF$ with Levi bundle $m'=m(-\boldsymbol\mu)$.
+\end{enumerate}
+The image variable is $(m,(x_r))$. Indeed the label on $G$ is $\bigotimes V_{\mu_a}^\vee$ with factors at the indicated positions. In the lattice coordinate of (b) let $\mathcal S$ denote its interchanged Satake kernel. For one label per distinct point it is $\boxtimes\Sat_{\mu_a}$ up to invertible factors from the points. Indeed $\sw_G^*\Sat_G(V^\vee)\simeq\DD_{\rm rel}\Sat_G(V)$ by tensor duality, and the normalized intersection complex is relatively self-dual~\cite[Propositions VI.7.5 and VI.8.2]{FS}. Here the relative dual is taken over the classifying stack of the positive loop group, or over the legs on passing to the Grassmannian. The $M$ label makes the indicated central translation. Suppressing only pullbacks, the integrand is
+\begin{equation}\label{integrand}
+ \cL\otimes\mathcal S\otimes J_-(m').
+\end{equation}
+This description also applies to no positions and no labels, giving $K$.
+
+We may restrict to the locus where the two reductions are generically transverse, meaning over the generic point of each geometric curve. We give the vanishing argument. On the complement of the marked points the relative position is in $N\backslash G/P^-$, with generic strata indexed by minimal representatives $w$ in $W/W_M$. The condition that the generic image lie in a closed union of Bruhat cells is the vanishing of its defining equations along the curve. Clearing the bounded poles and applying~\cite[Proposition 4.1.3]{HHS} gives a closed condition, hence the relative positions give a finite locally closed stratification. On a stratum there is a fibrewise dense open of the curve on which the position is exactly $w$. Only invariant $w$ occur since the position is that of the generic flags over the function field, and the geometric Fargues--Fontaine curve remains integral on extension of the coefficient field. Use the pinned representatives of the invariant Weyl elements.
+
+If $w\ne1$, put
+\[
+ H=N\cap{}^w P^-,\qquad H_0=N\cap{}^w U^- .
+\]
+There is a simple root $\alpha$ with $w^{-1}\alpha<0$, and this negative root is outside $M$ by minimality. Hence $H_0$ contains that simple root group and its conjugates under Galois. Choose an extra moving point $y$ in the indicated dense open, away from the legs. The data there reduce the bundle to $H$, the stabilizer of the pair. Modify this torsor at $y$ in the directions $H_0$, allowing poles of order $2r\,\mathrm{ht}(\beta)$ in each root $\beta$ of $H_0$, for $r>0$. More precisely, in a trivialization on the disc the fibre of the correspondence over the source is
+\[
+ (H_0(K_y)\cap N_r)/H_0(O_y)
+\]
+with $N_r$ as in the local calculation. The subgroup allowing poles is normalized by $H(O_y)$, so this definition descends. Equivalently it parametrizes new lattices in the common reduction with the prescribed bound, with the quotient by $H_0$ fixed. Reversal preserves the bound, since the allowing subgroup is a group and is normalized by integral frame changes. Thus both projections are smooth towers of affine spaces of the same relative dimension, as is seen on successive root heights. Here and below smoothness of such towers means cohomological smoothness with dualizing factor $\one[2a](a)$ in relative dimension $a$, by purity for affine spaces over the untilt.
+
+Denote the projections by $s,t$. They have the same image in the output variables and the same Satake and Levi factors. The pullback by $t$ of the character is the pullback by $s$ times the character of the principal parts at $y$, by~\eqref{boundary}. Projection to the simple root coordinates in $H_0$ is an affine tower and includes the full principal parts of $\alpha$, so the character of the principal parts integrates to zero along $s$. Consequently $s_!t^*$ of~\eqref{integrand} vanishes, whereas $t_!t^*$ gives the original object up to an invertible shift and twist. Pushing to the output proves vanishing with $y$ retained or forgotten. This argument also works with arbitrarily many such extra points, modifying at the first one, since the common reduction remains of position $w$ throughout the ordinary locus, including at the modification. To remove the choice, use the \v Cech nerve of the cohomologically smooth surjection choosing $y$. Its terms integrate the pullback with the relative dualizing factors of the extra points, unchanged under the modification. The !-pushforwards of the !-pullbacks resolve the original object by descent (equivalently use the conservative pullback and the smooth adjunction). This proves the assertion on each stratum and hence by localization. The transverse locus is open and the equivalence is given by its extension by zero.
+
+\subsection{Clean extension on the Whittaker side}
+
+Use the Drinfeld compactifications of~\cite[\S4.2]{HHS}. For $B$ the two compactifications agree since its Levi is a torus. Write $\bN$ for the fibre of $\bB\to\Bun_T$ over the trivial torsor with its trivialization, and $j_N:\BG N(F)\hookrightarrow\bN$ for the genuine reduction locus. The other compactification we use is $j_-:\Bun_{P^-}\hookrightarrow\bP$, retaining the full Levi bundle.
+
+\begin{lemma}\label[lemma]{clean}
+For either nondegenerate character and any parameter stack $Z$ with $L\in D(Z)$, the natural map
+\[
+ (j_N\times\id)_!(\cL\boxtimes L)
+      \longrightarrow (j_N\times\id)_*(\cL\boxtimes L)
+\]
+is an equivalence.
+\end{lemma}
+
+\begin{proof}
+Again choose a moving point $y$ away from the defect and use the modification correspondence with $H=H_0=N$. On the open locus the two pullbacks differ by the character of the principal parts. This remains true on the $*$-extension by smooth base change for both projections. We will restrict this equivariance to stabilizers on a boundary stratum.
+
+By~\cite[Proposition 4.2.8]{HHS}, saturation gives a true $B$-bundle $\cE'_B$ with $T$-bundle $T'$ obtained from the trivial one by the effective defect in the positive coroot cone. For nonzero defect there is an orbit of simple roots $\alpha$ for which the associated root line $L_\alpha$ on the curve for $F_\alpha$ has strictly positive degree. Indeed the slope vector of $T'$ in bundle conventions is the invariant average of a nonzero sum of positive simple coroots. Its scalar product with itself for an invariant inner product is positive, so it pairs positively with some simple root. The sign agrees with the increase of the degrees of the highest lines on saturation.
+
+Consider the Lie bundle of the unipotent radical of $\cE'_B$, enlarging it at $y$ by allowing the same poles by root height as above. This is well defined since the change of trivialization is integral there. Its height filtration has root lines twisted by $2r\,\mathrm{ht}(\beta)y$ on the corresponding curves. Take the inverse image of just the orbit of $\alpha$ in the simple quotient. For large $r$ all the higher pieces have positive slopes. Sections therefore surject as a v-sheaf onto the sections of the enlarged simple root line. Projection of the latter onto the allowed principal parts at $y$ is surjective with kernel the sections of $L_\alpha$, since $L_\alpha$ has positive degree. Thus the composite onto those principal parts is a tower of torsors under positive Banach--Colmez spaces and has cohomologically contractible fibres. These assertions hold relatively on the stratum, by the height filtration and the relative vanishing of $H^1$ in positive slopes. Over a splitting cover at $y$ one may retain only the principal parts at one chosen lift, since the map to all the lifts is surjective.
+
+Exponentiating the sections gives automorphisms of the saturated unipotent data off $y$ with the allowed poles at $y$. They preserve the generalized highest vectors there, including at the defect, since they act trivially on the saturated highest lines. In particular they give arrows of the modification correspondence with target identified with source. Explicitly glue by the value of the meromorphic automorphism on the punctured disc and use that same automorphism to identify the result with the original object. The simple principal part of this arrow is the prescribed one, since exponentiation in the abelianization is the identity. The equivariance of the $*$-extension now identifies the pullback of its boundary restriction with its twist by that character. Pullback along the contractible tower to the stabilizers is fully faithful. By~\eqref{boundary} the restriction is zero. Choosing $y$ is a cover and the defect stratification is locally finite by the bounds on torsion lengths, so localization gives the assertion. The auxiliary factor $L$ was unchanged throughout.
+\end{proof}
+
+\subsection{A proper map}
+
+For an absolute dominant weight $\lambda$ of $G$ use compatible highest vectors $v_\lambda$ in $V_G(\lambda)$ and put $W_\lambda=V_G(\lambda)^U$, identified with $V_G(\lambda)_{U^-}$ by projection. All highest-vector formulas are written over a splitting field with the pinned descent data, or, equivalently, applied to the direct sums over Galois orbits. The generalized $N$-reduction is given by maps $s_\lambda:\cO\to V_G(\lambda)(\cE)$ and the generalized $P^-$-reduction by maps $b_\lambda:V_G(\lambda)(\cF)\to W_\lambda(m')$, with the tensor relations and generic nondegeneracy of~\cite[Definitions 4.2.1--4.2.2]{HHS} (using the dual form for $P^-$). Define
+\begin{equation}\label{tau}
+ \tau_\lambda:\cO\xrightarrow{s_\lambda}V_G(\lambda)(\cE)
+  \dashrightarrow V_G(\lambda)(\cF)
+  \xrightarrow{b_\lambda}W_\lambda(m')\dashrightarrow W_\lambda(m).
+\end{equation}
+This is regular. Indeed in passing from $\cE$ to $\cF$ the pole order is at most $\la\lambda,\boldsymbol\mu\ra$, and $W_\lambda(m')=W_\lambda(m)(-\la\lambda,\boldsymbol\mu\ra)$. The bound follows for the entire Schubert closure by the lattice inequalities in representations. The last arrow uses the canonical rational trivialization of the twist.
+
+The central projection $\tau_{\lambda_*}$ is a section of the line $\lambda_*(m)$. Its fibrewise generic nonvanishing is exactly generic transversality. Put $\mathfrak d=\mathrm{div}(\tau_{\lambda_*})$, of degree
+\[
+ d=\la\eta,\kappa(m)\ra .
+\]
+In particular the nongeneric vanishing with no legs shows that $K$ has no negative degrees. For $d=0$ the section is nowhere zero, so the genuine reductions with no legs give opposite $P$- and $P^-$-bundles everywhere. Their intersection identifies $m$ with the bundle induced by the $N_M$-reduction of the Levi of the first. In particular it is trivial. In families the transverse pair is precisely a reduction to $N\cap P^-=N_M$, because the homogeneous space of opposite pairs with the first decoration has this stabilizer. Thus the stack being integrated in degree zero is $\BG N_M(F)$. The restriction of $J_-$ to it is trivial, since the degree of the trivial bundle is zero and the modulus is trivial on $N_M(F)$. The character restricts to $\psi_M^{-1}$, and compact induction gives $\cW_M$. This is the geometric form of the identification in~\cite[Corollary 2.2.1(4)]{HHS} and~\cite[(2.2.1)]{BH}. We have proved
+\begin{equation}\label{zero}
+ K_{[0]}\simeq\cW_M,\qquad K_{[d]}=0\quad(d<0).
+\end{equation}
+
+Let $Y_d$ be the stack of $m$ with the sections $\tau_\lambda$ of~\eqref{tau}, subject to the relations of the tuple of highest vectors acted on by $M$, with $\tau_{\lambda_*}$ fibrewise nonzero of degree $d$ and the tuple generically in the actual $M$-orbit. More precisely the affine variety of tuples is the closure of
+\[
+ M/N_M\longrightarrow\prod_\lambda W_\lambda,\qquad
+ h\longmapsto (hv_\lambda)_\lambda .
+\]
+One may take just a finite set of generators of the dominant weight monoid, adding $\lambda_*$. All other components are recovered by Cartan products. Differences of these weights generate the character lattice, so the stabilizer is $N_M$. We use the generic orbit condition also when there are defects in the $M$-directions. This is a stack of sections cut out by finitely many equations with an open generic condition. It is !-able over $\Bun_M$ by the Banach--Colmez description of spaces of sections of vector bundles, cf.~\cite[Proposition 4.1.3]{HHS} and~\cite[\S2]{Sch}. Explicitly, locally one can twist the bundles by a large effective divisor to give positive slopes, and cut out the original sections by vanishing on the divisor. The zero conditions are closed partially proper conditions, and fibrewise generic nonvanishing is a partially proper open condition.
+
+Allow both generalized reductions in (a) and (c), retaining the generic transversality condition. Write $\cT_{\boldsymbol\mu}$ for this space. Equation~\eqref{tau} gives a map
+\[
+ u_{\boldsymbol\mu}:\cT_{\boldsymbol\mu}\to Y_d\times X^R
+\]
+on the indicated components. In fact at the generic point, opposite parabolics identify the $G$-bundle with the extension of its Levi bundle, and the projected vectors are exactly a tuple from $M/N_M$. Every such tuple is allowed to have zeroes on the curve.
+
+\begin{lemma}\label[lemma]{proper}
+The map $u_{\boldsymbol\mu}$ is proper, representable in locally spatial diamonds and of finite cohomological dimension on fixed bounds.
+\end{lemma}
+
+\begin{proof}
+The key to properness is a uniform pole bound for a canonical change of frame. Away from $\mathfrak d$ and the legs the data give canonical identifications
+\[
+ \cE=\cF=m\times^M G .
+\]
+In these identifications $s_\lambda$ are the vectors $\tau_\lambda$ in $W_\lambda\subset V_G(\lambda)$ and $b_\lambda$ are the standard projections. This statement does not require the $N$-decoration to be genuine in the $M$-directions.
+
+Indeed the nonzero vector $s_{\lambda_*}$ gives a $P$-flag and the nonzero covector $b_{\lambda_*}$ the opposite flag. On that locus the full $b$-decoration gives a genuine $P^-$-reduction with specified Levi frame in a frame of $m$. To verify this last assertion use the affine closure of $U^-\backslash G$ with its matrix coefficients, as in~\cite[\S4.2]{HHS}. On the nonvanishing of any one big-cell coordinate of $b_{\lambda_*}$ the closure agrees with the homogeneous space. Indeed the inverse image of the corresponding affine open in $P^-\backslash G$ is an affine $M$-torsor and localization gives its functions, as in the argument after~\eqref{coend}. The opposite flags and the Levi frame now give the unique identification claimed. The description of all $s_\lambda$ holds on the genuine locus and extends by the equations of the affine closure. Conversely a tuple in $Y_d$ in these coordinates gives the indicated decorations on this open.
+
+For uniformity work with a faithful representation of $G$ and its dual. On the product of the two affine spaces of decorations (the affine closures with their relations), entries of this canonical frame change and of its inverse are regular on the principal open $b_{\lambda_*}s_{\lambda_*}\ne0$. Hence they are polynomials in finitely many decoration coordinates divided by powers of that single pairing. Transport $b$ to $\cE$ by the modification, using the rational identification of $m'$ with $m$. In local frames its entries have poles at the legs bounded solely by the finite labels, and its pairing is $\tau_{\lambda_*}$. This gives a uniform lattice bound for $\cE$ relative to $m\times^M G$ along a fixed multiple of $\mathfrak d$ plus a bounded sum of the legs. It gives one for $\cF$ as well, by (b). These are bounds on the family, since they follow from identities of regular functions after localization.
+
+We can now use two successive bounded Grassmannians over $Y_d\times X^R$. First choose $\cE$ as a modification of $m\times^M G$ at the sum of $\mathfrak d$ and the legs within the bound just proved. Then choose $\cF$ as a modification of this $\cE$ at the legs alone within the given Hecke bound. In particular, when part of $\mathfrak d$ moves into a leg there is still just the prescribed second modification. Both spaces are proper of finite cohomological dimension over the preceding base, by~\cite[Propositions VI.2.3 and VI.2.7]{FS} and~\cite[\S2]{Sch}. For the first bound one can order $\mathfrak d$ on a v-cover. Bounded poles in a faithful representation and its dual give finitely many possibilities for the Cartan type at each point, since the weights span the rational character space. One can take a finite union of bounds on the ordered divisors, allowing a point of multiple support to carry its whole bound at one of its indices. For the second bound one uses the given ordered Schubert condition, equivalently the image of the proper iterated modification with one bound at a time. The latter description follows on geometric fibres by the Cartan decomposition and the Schubert closure relation. The relative versions follow by trivializing the bundle on the formal neighbourhood, or just to the finite order of~\cite[Proposition VI.2.8]{FS}.
+
+On this proper space the extensions of the prescribed rational vectors and projections, if they exist, are unique. Existence is the vanishing of their bounded principal parts, a closed condition, for which it suffices to use finitely many generators of the two affine closures. All tensor relations hold off the divisors and hence throughout. The required generic nondegeneracy follows from $Y_d$. Beauville--Laszlo gluing and the unique identification away from the sum of divisors give inverse functors between this closed subspace and our fibre product, compatibly with descent.
+\end{proof}
+
+Let $\cH_{\boldsymbol\mu}$ be the extension by zero in $\cT_{\boldsymbol\mu}$ of~\eqref{integrand} from the locus of genuine reductions, using the indicated Satake labels, and set
+\[
+ \mathcal B_R(D)=u_{\boldsymbol\mu!}\cH_{\boldsymbol\mu}.
+\]
+It depends on the distribution of the labels at a position, in addition to the sum $\boldsymbol\mu$. Write $L$ for the same !-image with no labels and no positions. By the nongeneric vanishing, !-image from $Y_d$ to $\Bun_M$ recovers precisely the degree-$d$ terms in \cref{sec:integrate}.
+
+\begin{lemma}\label[lemma]{liftmaps}
+These terms lift the finite diagrams of~\eqref{corrected}, including their transitions on increasing labels. Where all the positions avoid $\mathfrak d$, the unit maps from the pullback of $L$ are equivalences.
+\end{lemma}
+
+\begin{proof}
+We construct the diagrams over $Y_d$ before taking !-image to $\Bun_M$. The issue is to carry the simplices for adding labels through the changes in the bound. We first work on the splitting cover of the legs.
+
+Let $\mathcal V_R$ be the additive category of pairs $A'=(V,\boldsymbol\nu)$, with $\boldsymbol\nu=(\nu_r)_{r\in R}$ on the chosen ray, such that the interchanged Satake coefficient of $V$ is supported in the bound $\boldsymbol\nu$. Thus the constituents of $V^\vee$ have highest weights $\le\boldsymbol\nu$ in dominance order. Maps preserve the bound and we allow direct sums across bounds. The tensor product adds bounds. Use the external translation by $\boldsymbol\nu$ on the Levi side and write
+\[
+ t_R(A')=V_{\sum_r\la\lambda_*,\nu_r\ra}\otimes k_{\boldsymbol\nu}.
+\]
+This is a vector space with trivial $\MM^R$-action. Indeed a dominant weight $\nu'\le\nu_r$ with $\la\lambda_*,\nu_r-\nu'\ra=0$ differs from $\nu_r$ by a sum of simple coroots in $M$. Dominance of $\nu'$ and centrality of $\nu_r$ in $M$ force that sum to be zero, by pairing with the sum itself in an invariant inner product. The assertion follows from the extreme line description. The upper bound gives $t_R$ a symmetric monoidal structure.
+
+For $A'$ define $\mathcal B(A')$ just as for $\mathcal B_R(D)$, using the specified coefficient and translation. This is a functor on $\mathcal V_R$. There are natural insertion maps
+\begin{equation}\label{overY}
+ t_R(Z)\otimes\mathcal B(A')\longrightarrow\mathcal B(Z\otimes A')
+\end{equation}
+with the word simplices of \cref{filtration}. In fact work on the genuine transverse locus, whose !-image is the stated object by extension by zero. Inserting $Z$ puts an extreme block next to the constant term. Removing the block undoes its central modification of the Levi bundle, so the final $m$ is unchanged. All the projected sections~\eqref{tau} agree, as they agree on the common complement of the legs. More generally on the entire bounded convolution space the projection is computed from the first and last bundles and the composite modification. For every retained cut the identification removing the final extreme blocks preserves this projection. Thus the inclusions of opens, contractions of words and identifications of vertices in the proof of \cref{filtration} are defined over $Y_d$. They give~\eqref{overY} and its coherences there. The map to the unrestricted integrals induced by the transverse open, after forgetting $Y_d$, respects these word diagrams and is an equivalence by the nongeneric vanishing.
+
+To see explicitly how multiplication combines with~\eqref{overY}, use the category with the objects of $\mathcal V_R$ and morphisms
+\begin{equation}\label{extendedHom}
+ \int^{Z\in\mathcal V_R}
+ t_R(Z)\otimes\Hom_{\mathcal V_R}(Z\otimes A',A'').
+\end{equation}
+Composition tensors the added objects in order and composes the maps, with unit given by the tensor unit. This is an ordinary linear category since $\mathcal V_R$ is semisimple. The functor $\mathcal B$ extends to it. Indeed, viewing~\eqref{extendedHom} as a bimodule over $\mathcal V_R$, its $n$-fold relative tensor product has the same formula with $n$ variables, $t_R(Z_n)\otimes\cdots\otimes t_R(Z_1)$ and $Z_n\otimes\cdots\otimes Z_1\otimes A'$ in the Hom, by the co-Yoneda identity. In the bar description of a functor on this category the structure operations are therefore exactly~\eqref{overY} with their word coherences. The same description with $A'$ sent to $(V|_{(\PP^-)^R})\otimes k_{\boldsymbol\nu}$, with the character inflated from the Levi, uses the inclusions of top spaces. After forgetting $Y_d$ the extension of $\mathcal B$ agrees with applying $\Phi_R$ to this representation diagram and evaluating at $\cW_G$ in degree $d$. Indeed on the bar terms just described this comparison is the word of extreme insertions of \cref{flag}, with the final representation map applied. Transposition there by tensor evaluation and its inverse cancel by the unit-counit identities.
+
+Multiplication of labels is the ordinary Cartan map. To increase labels, take for $Z$ the tensor of the added labels with their bounds, use the tensor of the distinguished extreme vectors in $t_R(Z)$, and apply Cartan projection at each increased label. These prescriptions define the desired arrows in~\eqref{extendedHom}. For a composite the Cartan maps on all increments going to the same final label send the chosen tensor of extreme vectors to the chosen vector for the sum. Dinaturality in $Z$ and associativity of Cartan multiplication therefore identify the composite with the single prescription. This includes permutations of increments.
+
+Under a map of sets of positions one tensors the factors in each fibre and adds the bounds. This preserves $t_R$ by the upper bound and hence acts on~\eqref{extendedHom}. Geometrically, for the diagonals used here the formation of $\cT_{\boldsymbol\nu}$ commutes with change of positions, the coefficients commute with $*$-pullback by fusion, and the same is true of the word diagrams over $Y_d$. Thus the construction commutes with the diagonals and their composites. Applying~\eqref{gysin} gives the trace arrows. The construction is equivariant for the pinned descent data, with the chosen highest vectors fixed, so gives the asserted diagrams on $X^R$.
+
+At a position off $\mathfrak d$, the central projection of the vector $s_{\lambda_*}$ generates the line after allowing the prescribed pole. Hence the colength measuring the failure of the maximal condition in \cref{filtration} is zero there. If all positions avoid the divisor the entire modification is extreme. Its removal is canonical, and the extreme Levi piece for each $V_{\mu_a}^\vee$ is just the line $k_{-\mu_a}$, cancelled by the external translation. The Cartan maps on these lines are isomorphisms. This proves the assertion, including for coinciding points.
+\end{proof}
+
+\section{Simultaneous local charts and duality}\label{sec:charts}
+
+In \cref{sec:geometry} both reductions and the Hecke modification involve the same pair of bundles. To dualize their product we separate the three factors by a smooth correspondence. We allow poles in the positive root directions at a point where the $N$-reduction is genuine. At other points we use opposite flags for the negative root directions and move the points themselves to supply the torus directions. The determinant of this tangent enlargement will depend only on the auxiliary points. The resulting duality formula will hold on a whole fibre of~\eqref{tau} with a fixed sheaf on the $P^-$ side.
+
+\subsection{Dualizing factors for spaces of sections}
+
+We use the Jacobian criterion of~\cite[Theorem IV.4.2]{FS} and~\cite[Theorem 2.7]{Sch}. For a smooth quasi-projective space $Z\to\cX_S$ write $h:\mathcal M\to S$ for the open in its space of sections on which the pullback $V$ of the relative tangent bundle has strictly positive slopes. Then $h$ is cohomologically smooth. We will use this for spaces given by smooth quasi-projective schemes on the algebraic curve, with their associated analytic spaces. For an affinoid perfectoid base a relative projective embedding in a projective bundle suffices by ampleness of $\cO(1)$, see~\cite[\S II.2.3 and Remark IV.4.6]{FS}. The Zariski opens used in these embeddings are partially proper.
+
+\begin{lemma}\label[lemma]{orientation}
+On the above open the relative dualizing object $\omega_h$ is isomorphic to the pullback to the zero section of the relative dualizing object of $\BC(V)\to\mathcal M$, where $V$ is taken at the universal section. The latter depends only on the determinant bundle and the rank of $V$. This statement holds as well on an open in the space of sections and after an \'etale labeling of simple intersection points.
+\end{lemma}
+
+\begin{proof}
+For a positive vector bundle $V$ of rank $l$ over a family of curves, the stack $\BG\BC(V)$ is the pullback of the stack of bundles for the block parabolic of type $(l,1)$ in $\GL_{l+1}$ along the Levi bundle $(V,\cO)$. Indeed the extension stack has the split object and the sheaf of extension classes vanishes. By~\cite[Corollary 2.1.6]{HHS} its relative dualizing object is the pullback of the modulus line at $\det V$, with shift $[-2\deg V]$. Passing to the trivial torsor section and base changing that section along itself gives the inverse line with shift $[2\deg V]$ for $\BC(V)$ at zero. In particular scalar multiplication by a fixed $\varpi\in F^\times$ acts there by a constant scalar depending only on $l$ and $\varpi$. This calculation is equivariant since the modulus line in~\cite[Definition 2.1.4]{HHS} is a sheaf on the stack of line bundles.
+
+We prove the comparison with $\omega_h$. Base change to the space of sections, retaining the tautological section as centre. Deform $Z$ over the curve to the normal bundle of this section. Thus in the blowup along the section at parameter zero take the chart on which the exceptional ideal is generated by the parameter. The family is smooth over the curve times the parameter line, with a distinguished section and special fibre $V$, by the description in smooth coordinates. It is quasi-projective, since the centre is a finitely presented closed immersion and the construction is an open in a blowup. Pull this family back to the curve over
+\[
+ \mathcal M\times\underline{T_\infty},\qquad
+ T_\infty=\mathbb N\cup\{\infty\},
+\]
+where $T_\infty$ has the one-point compactification topology and the parameter is the continuous function $\varpi^n$, with value zero at infinity, for a uniformizer $\varpi$ of $F$. Such a function is a section of $\cO$ on the relative curve. Along the distinguished section the tangent bundles have positive slopes on every fibre. Applying the Jacobian criterion to the family and restricting the relative dualizing object to the distinguished section gives an invertible object $D$ on this product. All operations with the universal section can be performed after pullback to perfectoid test objects and descend, by the base change property of a smooth dualizing object. At finite $n$ the restriction $D_n$ is $\omega_h$, and $D_\infty$ is the object $Y$ computed in the first paragraph. For the shift $\sigma:n\mapsto n+1$, fixing $\infty$, there is an isomorphism $\sigma^*D\simeq D$. It is the identity in the finite-fibre identifications and a scalar $a\in k^\times$ at infinity. In fact multiplying the parameter by $\varpi$ acts on the normal bundle by inverse scalar multiplication, as is seen by dividing the ideal of the section by the parameter.
+
+To compare the finite fibres with the fibre at infinity, we take invariants under the shift. For $p:\mathcal M\times\underline{T_\infty}\to\mathcal M$ and an object $H$ there is a triangle
+\[
+ \bigoplus_{n\ge0}H_n\longrightarrow p_*H\longrightarrow H_\infty .
+\]
+This is localization and properness of the projection of the profinite set. Take $H=p^*Y^\vee\otimes D$ with the shift isomorphism multiplied by $a^{-1}$. The induced endomorphism $T$ of the triangle is the identity on the last term and a weighted left shift on the first. The endomorphism $1-T$ on the first term is invertible by the geometric series, finite on each summand. Hence taking the fibre of $1-T$ on the middle term gives the fibre on the last term. The identity of $Y$ lifts to a shift-invariant morphism $p^*Y\to D$. Doing the same with the dual gives the reverse morphism. Their composites are invariant endomorphisms of the corresponding lines, equal to the identity at infinity. For the unit the displayed triangle has the shift-equivariant splitting by constant sections, so any such endomorphism is the identity. Restriction at $n=0$ proves the comparison. The construction is unchanged on restricting to an open around the section or passing to an \'etale marking there.
+\end{proof}
+
+\subsection{A smooth partial compactification of the group}
+
+We use a group embedding to allow an auxiliary modification point to move in a section space. For a prescribed finite collection of primitive strictly dominant cocharacters $\xi$ there is a smooth quasi-projective $G\times G$-space containing $G$ with disjoint smooth boundary divisors indexed by these directions. We include their Galois conjugates. Over a split valuation ring a section meets the divisor for $\xi$ with order one precisely for a matrix of the form
+\begin{equation}\label{toric}
+ g=g_1t^{-\xi}g_2,\qquad g_1,g_2\in G(O).
+\end{equation}
+In right logarithmic coordinates the lattice of relative tangents along this section is
+\begin{equation}\label{tang}
+ \g(O)+\Ad_g\g(O)+O\cdot\Ad_{g_1}(\xi)/t ,
+\end{equation}
+identifying a cocharacter with its differential.
+
+For the construction choose a Weyl and Galois invariant rational polytope in the character space with $0$ in its interior and the prescribed rays among its facet normals. Each prescribed facet can be required to meet the strictly dominant chamber in its relative interior. Indeed take a rational invariant inner product, use supporting planes of its unit ball in these directions and their translates under the finite group, and add enough directions to make the intersection bounded. The points of tangency have the required property. Small invariant rational perturbations of the support numbers preserve it. After a large integral dilation there is on each such facet a strictly dominant weight $\lambda_0$, together with $\lambda_0$ plus and minus a basis of the kernel lattice of $\xi$ on the facet, and a weight of height one less in the polytope, all strictly dominant. Here we used primitivity for the height-one condition.
+
+Take the closure of the map
+\[
+ G\longrightarrow\mathbb P\left(\bigoplus_{\lambda}\End(V_G(\lambda))\right)
+\]
+given by the representation matrices for the dominant lattice points of the polytope. Include the trivial representation and take the dilation large enough to include a faithful sum with its dual. Work in the chart where the highest matrix coefficients for the chosen facet weights at height $\la\lambda_0,\xi\ra$ are nonzero. On $G$ these are big-cell coordinates. In the factorization $n^- t_0 n$ on the big cell, the coordinates of both unipotent factors are regular in the chart, from the highest column and row for $\lambda_0$ divided by its highest coefficient. Indeed the flag embeddings for a regular weight identify the two affine cells with closed subvarieties in the corresponding affine charts. Removing these factors leaves diagonal entries with exponents $\lambda'-\lambda_0$, where $\lambda'$ runs through the weights in the representations used. They all pair nonpositively with $\xi$, by Weyl invariance and convexity. They generate the whole monoid of such exponents, since we have the kernel lattice in both directions and a weight at height one less. This proves that the closure in the chart is the product of the two unipotent groups and the torus embedding with coordinate ring
+\[
+ k'[\,\chi\in X^*(T):\la\chi,\xi\ra\le0\,]
+\]
+over a splitting field $k'$ of $F$. The latter embedding has one smooth boundary coordinate. Take the union of these charts and their double translates together with $G$. This construction descends, using sums of conjugate representations. The different boundary orbits are disjoint since a transverse trait through an intersection in two charts would give two distinct Cartan types in~\eqref{toric}. The chart gives~\eqref{toric} in both directions, since integral left and right changes act on the embedding. The unipotent and torus orbit directions give the first two terms of~\eqref{tang}, and the transverse coordinate adds $\xi/t$ at the torus point. This proves~\eqref{tang} by translation. The coordinate of the trivial representation is a section of $\cO(1)$ trivializing it on $G$ and vanishing precisely on the boundary, since $0$ is interior.
+
+\subsection{The correspondence}
+
+Write $\cT=\cT_{\boldsymbol\mu}$, and let $\mathcal G$ be the bounded Grassmannian over $X^R$ of (b) in \cref{sec:geometry}, using a frame of $\cE$. We construct, locally on $\cT$, a correspondence
+\begin{equation}\label{charts}
+ \cT \xleftarrow{\ l\ } \mathcal U
+  \xrightarrow{\ h\ }\bN\times\bP\times\mathcal G\times X_y .
+\end{equation}
+Here $X_y$ is one extra copy of $X$. An ordinary point means a point off the legs where the two decorations are genuine and opposite in the sense that the $P$-flag of the first is opposite the $P^-$-flag of the second.
+
+Choose a basis of the rational cocharacter space consisting of primitive integral strictly dominant vectors $\xi_1,\dots,\xi_b$. Such vectors are obtained by taking independent rational points in the open chamber. We use sufficiently many copies of each, labeling the resulting list by $j$. For a nonsplit group one chooses lifts of the auxiliary points to the splitting cover, so the absolute cocharacters can be used there. The choices for $\mathcal U$ over $\cT$ are as follows.
+\begin{enumerate}[label=(\roman*)]
+ \item Choose an ordinary point $y$ and modify $\cE$ there by the $N_r$-correspondence of \cref{clean}, obtaining $\cE_a$ with its generalized $N$-decoration.
+ \item At new, pairwise distinct ordinary points $z_j$, disjoint from $y$, modify $\cF$ to $\cF_a$ by the lattices
+ \[
+ k_j t^{\xi_j}G(O),\qquad k_j\in P^-(O),
+ \]
+ in a frame adapted to $P^-$. Use the extended $P^-$-reduction with its new Levi bundle. Require the flag $k_j B^-$ modulo $t$ to be opposite the $B$-flag of $\cE$ there.
+ \item Choose a finite jet frame of $\cE$ along the divisor of the legs, sufficiently deep to identify the bounded modification with a point of $\mathcal G$.
+\end{enumerate}
+The letter $a$ as a subscript on a bundle here denotes an auxiliary bundle. The right map of~\eqref{charts} remembers the auxiliary decorations, the point of $\mathcal G$ and $y$. We will take an open in this correspondence.
+
+The left projection is cohomologically smooth. For (ii) this follows since the orbit is the Schubert cell for $M$, by $U^-(O)\subset t^{\xi_j}U^-(O)t^{-\xi_j}$. The flag condition is a nonempty open since the two parabolics are opposite. For (iii) jet frames suffice by~\cite[Proposition VI.2.8]{FS} and~\cite[Lemma 4.4.1]{HM}, including for the descent of the coefficient. One can use a fixed multiple of the sum of the legs. The groups of frames are cohomologically smooth by the argument of~\cite[Propositions VI.1.11--VI.1.12]{FS}. Indeed for affine space the filtration of the structure sheaf of the divisor by successive point ideals gives a tower of affine bundles over untilts, and one passes to $G$ by \'etale coordinates around the finitely many images of a geometric divisor. These operations give smoothness also in our coefficients, by~\cite[\S2]{Sch}. We keep the dualizing factor of this frame map on both sides of~\eqref{charts}.
+
+We describe the fibres on the right. With $\cE_a,\cF_a$ and the Grassmannian point given, choose the jet frame of $\cE_a$ and use that point to modify it to $\cE_a^*$ at the legs. The remaining variable is a meromorphic isomorphism
+\[
+ g:\cE_a^*\dashrightarrow\cF_a .
+\]
+It is an isomorphism except at $y$ and the moving $z_j$. Away from $y$ use the preceding partial compactification of the isomorphism bundle, requiring simple transverse intersections with the indicated boundary divisors, with the multiplicities and labels of the chosen list. The boundary pullbacks are effective divisors of locally constant degrees on the proper intersection locus. Distinctness of the points is open. Thus these conditions give an open in the space of sections followed by an \'etale labeling. At $z_j$ require the position of $g$ in the auxiliary target frame to belong to
+\[
+ P^-(O)t^{-\xi_j}G(O).
+\]
+This is open in the Schubert cell in~\eqref{toric}, by reduction to the big cell and the inclusion of the positive integral root groups in the stabilizer of $[t^{-\xi_j}]$. It restores the original $P^-$-structure by extending the one off $z_j$ to the new lattice. Indeed in a factorization $g=p_a t^{-\xi_j}k_j^{-1}$, with $p_a\in P^-(O)$ and $k_j\in G(O)$, the restored flag is $k_j P^-$ and the full flag in (ii) is $k_j B^-$. Both are independent of choices, the latter taken modulo $t$. The conditions of being ordinary and of opposite full flags are open.
+
+Near $y$ use $g^{-1}$ with the smooth model
+\begin{equation}\label{ymodel}
+ N[r]\times^N G,\qquad (n,h_1)\longmapsto nh_1
+ \quad\text{off }y.
+\end{equation}
+This is written in frames adapted to the true $N$-reduction of $\cE_a$ there. The group $N[r]$ is the twist of $N$ in which a root of height $e$ is allowed a pole of order $2re$ at $y$, obtained from the torus modification by $2r\rho_G^\vee y$. There is a homomorphism from the integral model $N$ into this model. In the contracted product the action on the $G$ factor is free. Thus it is a smooth bundle over $N\backslash G$ with fibre $N[r]$. Left changes of the $N$-frame and right changes of the other frame act on the model, so it makes sense on the curve. The original lattice at $y$ is $(g^{-1})\cF_a$, with the $N$-decoration coming from the factor $n$ in~\eqref{ymodel}. This recovers the first choice, including the bound, in both directions. These constructions are inverse on families by gluing along the discs. In particular the map to sections imposes no condition of equality between singular decorations at an unrecorded point.
+
+We check quasi-projectivity for this application of the Jacobian criterion. The construction can be made on the algebraic relative curve over an affinoid perfectoid base. Bundles and the section maps used to specify the genuine open there are algebraic by~\cite[\S II.2.3]{FS}. Glue~\eqref{ymodel} on this neighbourhood to the group embedding away from $y$ along the isomorphism locus over their overlap. The result is separated because on the mixed product of the two charts the diagonal is a graph into the separated group embedding. The line $\cO(1)$ glues to the trivial line in~\eqref{ymodel} via the trivial representation coefficient, giving a line with a section $a$ whose nonzero locus near $y$ is precisely the model~\eqref{ymodel}. This model is relatively quasi-affine, being affine over the associated quasi-affine $N\backslash G$-bundle (which has its usual equivariant affine closure). Thus on an affine base open at $y$, affine principal neighbourhoods in this chart are cut out by functions that extend after multiplication by a power of $a$. Off $y$ the line is already relatively ample, and local sections on the complement of $y$ extend after multiplication by powers of a local equation for $y$. These extension assertions are the localization formula for sections on the nonvanishing of a section of a line bundle on a quasi-compact separated scheme. They show, by the affine-open criterion for ampleness, that the glued line is relatively ample. After twisting from the curve and using its ample line bundle this gives a projective-space embedding as a locally closed subscheme, as required. In particular the moving-boundary description uses a smooth model on the curve, even at the two different kinds of auxiliary points.
+
+\begin{lemma}\label[lemma]{chartlemma}
+The open of~\eqref{charts} with positive tangent slopes for the section variable is cohomologically smooth over both sides. These opens cover $\cT$ as the auxiliary choices vary. On them the ratio $\omega_h\otimes\omega_l^{-1}$ is pulled back from the auxiliary points, up to shifts and twists. Moreover, locally on $Y_d\times X^R$ in the v-topology, one can choose $y,z_j$, the identity modification at $y$ and the lattices in (ii) uniformly over the whole inverse image under $u_{\boldsymbol\mu}$. Only the jet frame in (iii) need still be chosen.
+\end{lemma}
+
+\begin{proof}
+It remains to show positivity and the assertion about dualizing objects. Use right logarithmic derivatives and identify the tangent at the generic point with $\Ad(\cF)$, the adjoint bundle of the \emph{original} target. The pulled back tangent bundle $V$ contains $\Ad(\cF)$ with the following changes of lattices.
+\begin{enumerate}[label=(\alph*)]
+ \item At $y$ add the Lie lattice of $N_r$ in a frame adapted to the original $N$-structure.
+ \item At $z_j$ add
+ \[
+ \Ad_{k_j t^{\xi_j}}\g(O)
+      + O\cdot\Ad_{k_j}(\xi_j)/t .
+ \]
+\end{enumerate}
+For (a) differentiate $g^{-1}=nh_1$. The extra term in target coordinates is $\Ad_{h_1^{-1}}(n^{-1}dn)$ up to sign, and $h_1$ identifies the original integral $N$-frame. For (b) apply~\eqref{tang}, changing from the auxiliary lattice to the original one. In particular the last term of (b) is furnished by motion of $z_j$.
+
+Extend the generic $B$-flag of the first decoration to $\cF$ on a geometric curve. This filters $\Ad(\cF)$ with terms of type $\n$, $\bb/\n$ and $\g/\bb$. Filter $V$ by the same generic subspaces with saturation. At $y$ the first subbundle gains at least a twist by $2r\,y$. At each $z_j$ the negative root spaces for $k_j B^-$ admit simple poles and their span projects isomorphically to $\g/\bb$ modulo $t$ by the opposite flag condition. Thus the last quotient gains at least a twist by $z_j$. For the middle quotient, canonically the constant torus Lie algebra before enlargement, the pole in direction $\xi_j$ is available. In fact take the original $B$-frame and write $k_j=b b^-$ with $b\in B(O)$, $b^-\in B^-(O)$, possible by oppositeness. Then $\Ad_{k_j}(\xi_j)-\Ad_b(\xi_j)$ is in $\Ad_{k_j}\n^-(O)$ and a simple pole in this subspace was already available. The image of $\Ad_b(\xi_j)$ modulo $\n$ is $\xi_j$. These inclusions of lattices give full-rank subbundles of the three successive quotients, up to torsion cokernels. Repeating each basis direction sufficiently often and taking $r$ large makes all three have strictly positive slopes. For the middle quotient one uses the direct sum of the lines in the basis directions twisted by their respective point divisors. One can check this after the finite splitting extension of the curve, keeping one chosen lift of each $z_j$ and ignoring any extra poles at its other lifts. A full-rank enlargement of a positive bundle has positive slopes, by testing maps to semistable bundles of nonpositive slope. Extensions preserve positivity. This proves the required inequality for $V$.
+
+It follows from~\cite[Theorem 2.7]{Sch} and smoothness of the jet-frame choices that the right projection is cohomologically smooth on the indicated open. To obtain the assertion on the entire inverse image of given projected data, note first that away from the legs and the divisor, both bundles, the projections and the highest vectors are given by the same data for every lattice by \cref{proper}. Choose the auxiliary points there, also avoiding the zeroes of the highest vectors needed for a genuine $N$-reduction. The latter is a fibrewise finite excluded set. The flag choices in (ii) are now common choices. These choices can be made on a cover of the base by the open spaces of ordinary points and flags. There is a uniform bound on the initial slopes used above locally on this base. Indeed the original target lattices are bounded relative to $m\times^M G$ by \cref{proper}, so the associated bundles in any fixed finite list of representations are bounded above and below in slope. The saturated highest lines in $\cF$ have degrees bounded below by the negative of the pole bound of their meromorphic vectors, and above by the maximal slopes of these bundles. Taking finitely many weights spanning the character space bounds the degrees of every root line of the extended $B$-flag. The associated filtrations by roots then bound the initial slopes in the argument. Thus the choices of $r$ and of the number of extra points can be made uniformly. We can take the identity modification at $y$.
+
+Finally the determinant of $\Ad(\cF)$ is canonically constant up to the fixed line $\det\g$, and (a), (b) give
+\begin{equation}\label{determinant}
+ \det V\simeq(\det\g)\otimes
+  \cO\left(\sum_{\alpha>0}2r\,\mathrm{ht}(\alpha)y+
+       \sum_j(1+\la 2\rho_G,\xi_j\ra)z_j\right).
+\end{equation}
+Indeed the negative root directions at $z_j$ contribute their orders and the transverse coordinate contributes one. The equality is of lattices in the determinant line with its given punctured identification, so it holds in families. Apply \cref{orientation}. The modification at $y$ identifies the two bundles along the whole jet divisor. Both jet-frame maps are therefore pullbacks of the same frame torsor on the independent source bundle and the legs. Smooth base change identifies their dualizing factors. The remaining smooth factors on the left have the pure shifts and twists already described and the dualizing objects for the auxiliary points. This proves the assertion about the ratio.
+\end{proof}
+
+\subsection{Duality on the common space}
+
+Put $\mathcal J=j_{-*}\one$ on $\bP$. We include the pullback of $\omega_{X^R}$ in the coefficient to account for the trace maps in~\eqref{gysin}.
+\begin{proposition}\label[proposition]{transverse}
+Let $H=\cH_{\boldsymbol\mu}\otimes\omega_{X^R}$ on $\cT_{\boldsymbol\mu}$.
+\begin{enumerate}[label=(\roman*)]
+ \item $H$ is Verdier reflexive. For a diagonal of positions the map~\eqref{gysin} on its proper image gives the equivalence in \cref{criterion}(i).
+ \item On the inverse image of projected data, v-locally on $Y_d\times X^R$, $\DD H$ is, up to a common invertible factor from these data, the extension by zero from the genuine $N$-locus of
+ \begin{equation}\label{dualformula}
+   \cL^{-1}\otimes\DD_{\mathcal G/X^R}\mathcal S\otimes\mathcal J(\cF,m').
+ \end{equation}
+ The middle factor means the relative dual Satake coefficient in the modification coordinate. In particular for one label per distinct point it is $\boxtimes\Sat_{\mu_a}$ up to invertible factors from the positions.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Pull back to~\eqref{charts}. The two character factors for the original and auxiliary source bundles differ by the character of the principal parts at $y$, an invertible object on the whole correspondence. Indeed the $N$-reduction is genuine at $y$ throughout. The quotient of the two modulus factors for the targets is also invertible on the correspondence, pulled back from the $z_j$ and component data by the line-bundle modification for $\xi_-$. The open loci of genuine reductions coincide for the two sets of data. We have therefore expressed $l^*H$ up to an invertible tensor factor as the pullback by $h$ of
+\begin{equation}\label{independent}
+ j_{N!}\cL\ \boxtimes\ j_{-!}J_-\ \boxtimes\
+     (\mathcal S\otimes\omega_{X^R})\ \boxtimes\ \one_{X_y}.
+\end{equation}
+On the genuine $N$-locus the dual of this product is the product of the duals. In fact the second factor is ULA over $\Bun_M$ by~\cite[Theorem 6.2.1]{HHS}, hence over the point by smoothness of $\Bun_M$. The third is ULA over the point by relative Satake ULA and smoothness of $X^R$. The first and fourth factors are invertible on cohomologically smooth stacks. For the first factor, $\BG N(F)$ is the base change of $\Bun_B\to\Bun_T$ by the trivial $T$-bundle with its frame. Its dualizing object is a constant line in degree zero by~\cite[Proposition 2.1.2 and Corollary 2.1.6]{HHS}, which we trivialize by fixing Haar measure. The ULA duality and exterior product identities apply, and the second factor has dual $j_{-*}J_-$ by~\cite[Theorem 2.1.5]{HHS}. For the third factor the dualizing line on $X^R$ cancels, leaving just relative duality. Now \cref{clean}, including its assertion with parameters, extends this dual by zero across the first boundary, and gives the double-dual identity by the same argument for the inverse character. This proves reflexivity of~\eqref{independent}. For a cohomologically smooth map $v$ one has $\DD v^*=v^*\DD\otimes\omega_v$ by the smooth adjunction and projection formula. Applying this on the two sides proves reflexivity of $H$ by descent and gives the factor $\omega_h\otimes\omega_l^{-1}$ in $l^*\DD H$.
+
+The correspondence pulls back to a correspondence of the same kind when positions coincide, using the same divisor for jet frames. For~\eqref{independent} the map adjoint to~\eqref{gysin} along such a diagonal is an equivalence. On the Grassmannian factor this is the identity
+\[
+ \Delta^!(\mathcal S\otimes\omega_{X^R})
+ \simeq \DD\big(\Delta^*\DD_{\mathcal G/X^R}\mathcal S\big)
+ \simeq \Delta^*\mathcal S\otimes\omega_{X^{R'}}
+\]
+for the base changed diagonal with source over $X^{R'}$, by relative duality and ULA. These identifications give the adjoint of the trace map by the defining evaluation pairing. The exterior factors are unchanged, using \cref{clean} on both sides for the first one. Smooth base change for !-restriction, and the projection formula for the invertible tensor factors, give the same assertion on the common space and then on $\cT$. Proper base change along $u_{\boldsymbol\mu}$ proves (i).
+
+To identify the second factor on the original target, consider the ordinary $P^-$-modifications at $z_j$ alone, with both generalized decorations remembered and genuine at those points. At a fixed point the fibre in one direction is a Levi Schubert cell. In the other direction it is the open $P^-(O)t^{-\xi_j}G(O)/G(O)$ of the inverse Schubert cell, with reduction restored as above. Thus both projections of this correspondence to $\bP$ are cohomologically smooth. The inverse images of the genuine locus agree. Smooth base change gives an identification of the two pullbacks of $j_{-*}\one$. This identification can then be pulled back to our diagram, without requiring any additional smoothness there.
+
+Use now the last assertion of \cref{chartlemma}. On this choice of auxiliary data the source bundle is unchanged, the extra character at $y$ is trivial, and the ratio of dualizing factors comes from the base. So do $J_-(m')$ and its change. On the genuine $N$-locus of the inverse image we may use $N$-adapted jet frames. Their torsor is a tower of affine spaces, so pullback is fully faithful, also for arbitrary objects pulled back from this locus. In these frames the middle factor of~\eqref{dualformula} is the indicated relative dual, with its equivariance under jet frame changes given by Satake duality. The isomorphism therefore holds without the frame. The extension by zero across the $N$ boundary was already proved on the smooth cover, so it persists under arbitrary pullback. This proves (ii).
+\end{proof}
+
+\section{The costalk at an incident point}\label{sec:incidence}
+
+We prove \cref{criterion}(ii) by two integrations at an incident point. The local Whittaker integral will restrict the second integration to a Zastava fibre with fixed Levi modification. We first identify the sheaf on that fibre by applying contraction while the Levi modification is still allowed to vary. For a point $x$ as in \cref{sec:cs}, take an $M$-lattice $m_0$ in a frame of the standard Levi bundle such that
+\begin{equation}\label{modbound}
+ W_\lambda(m_0)\subset W_\lambda(O)
+    \quad\text{for every dominant $\lambda$ of $G$}.
+\end{equation}
+In formulas with lattices the same symbol denotes a representative of a lattice. The degree at $x$ of the induced map on the line of $\lambda_*$ will be denoted by $e$, that is, its image is $t^e O$. Let
+\begin{equation}\label{localZ}
+ \cZ(m_0)=
+ \{\,h_0=u m_0G(O):u\in U(K_x),\
+      \operatorname{pr}_\lambda V_G(\lambda)(h_0)
+           \subset W_\lambda(O)\ \text{for all }\lambda\,\},
+\end{equation}
+where $\operatorname{pr}_\lambda:V_G(\lambda)\to W_\lambda$ is the $U^-$-coinvariant projection. These are the local Zastava data for a genuine $P$ and generalized $P^-$. We give the bounds and the precise restriction of the sheaf to be integrated.
+
+\begin{lemma}\label[lemma]{localbound}
+For $0\le e\le d$ the $M$-lattices in~\eqref{modbound} and $G$-lattices in~\eqref{localZ} lie in bounded parts of their Grassmannians depending only on $d$ and the group data. If $h_0=n_1 t^\theta G(O)$ with $n_1\in N(K_x)$, $m_0=n_M t^\theta M(O)$ and $n_M$ the image of $n_1$ in $N_M$, the possible $\theta$ and the poles of representatives $n_1$ are bounded in terms of the same data.
+\end{lemma}
+
+\begin{proof}
+Each irreducible representation of $M$ becomes a $W_\lambda$ after a sufficiently high twist by $\lambda_*$, by dominance. Apply~\eqref{modbound} to a faithful representation of $M$ and its dual after such twists. This bounds both matrices of $m_0$ by fixed multiples of $e$. For the second assertion supply the lattice $h_0$ with its true $P$-reduction of Levi $m_0$ and the prescribed generalized $P^-$-maps. In the generic opposite identification with the standard lattice space, their composite on $W_\lambda$ is the lattice map in~\eqref{modbound}. In particular the central pairing has order $e$. Applying the principal-open calculation of \cref{proper} to the $P$ highest line and the $P^-$ projections bounds the poles of the frame change and its inverse by a fixed power of the central pairing. More explicitly, in a frame of $m_0$ the $P$-flag is represented by its highest line with the chosen generator. On the nonvanishing of its pairing with the $P^-$-covector, the frame of the specified $P^-$ Levi and that flag recover the opposite splitting. The coordinate functions extend after multiplication by powers of the pairing. This proves the $G$-bound. The last assertion follows from the boundedness of the semi-infinite strata and representatives used in~\eqref{step}.
+\end{proof}
+
+\subsection{The restriction of the star extension}
+
+Let a family of generalized $P^-$-bundles be given off $x$, with a specified target Levi bundle and, on the punctured disc, an identification with the split datum. In a target Levi frame put at $x$ the lattice $h_0$ of~\eqref{localZ} and the indicated projections. Thus there is a map
+\[
+ b:\cZ(m_0)\to\bP
+\]
+by gluing. The outside data, $x$ and the lattice modification~\eqref{modbound} may all vary over the base. No condition of genuineness is imposed on the other points.
+
+\begin{lemma}\label[lemma]{contract}
+If $e>0$, the relative !-integral of $b^*\mathcal J$ over $\cZ(m_0)$ is zero.
+\end{lemma}
+
+\begin{proof}
+We first describe the calculation on a smooth chart with an extra $P$-reduction. We use~\cite[\S5]{HHS} with its parabolic equal to $P^-$, in the dual vector-bundle description. Thus condition (5) of Definition 5.1.1 there gives a true $P$-reduction and condition (4) gives the generalized $P^-$-projections. We describe the two Levi lattices in that definition. In the common rational frame $\mathcal F_M^1$ is the Levi of the genuine $P$-reduction, with lattice $m_0M(O)$, and $\mathcal F_M^2$ is the target of the generalized projections, with lattice $M(O)$. The rational identification $\beta_M:\mathcal F_M^2\dashrightarrow\mathcal F_M^1$ on $(V_G(\lambda)^\vee)^{U^-}=W_\lambda^\vee$ is the dual of~\eqref{modbound}. Thus it meets precisely the condition of~\cite[Definition 4.2.11]{HHS}. Its order on the character $-\lambda_*$ is $e$. With the true reduction and this identification fixed, the $G$-lattice is $u m_0G(O)$, and condition (4) on the same dual representations is exactly the remaining integrality in~\eqref{localZ}. The deepest section is $u=1$.
+
+Take the open where the additional $P$-reduction is generically opposite and has Levi with strictly positive slopes on $\uu^-$. The forgetful map to $\bP$ is cohomologically smooth by~\cite[Lemma 5.1.4 and Proposition 5.1.6]{HHS}. On it $\mathcal J$ pulls back to the $*$-extension of the constant sheaf from the genuine locus. Split the colored divisor of the Levi modification into two disjoint parts of types $\zeta$ and $\zeta'$, the first of positive type. This is an \'etale change of base. By~\cite[Proposition 5.2.1 and Lemma 5.4.1]{HHS}, after smooth base change on the Levi data we have the product of the two compactified Zastava spaces over the disjoint locus, base changed by the trivializing chart of the Levi modifications. Indeed, the gluing in Proposition 5.2.1 uses the full conditions (4) and (5) separately at each divisor and thus allows both factors to be compactified. The smoothness condition is on the Levi bundle and is kept on the base of this product. The pullback of $\mathcal J$ is still the $*$-extension from the locus of genuine projections.
+
+Project to the Levi modifications and the whole second factor, forgetting only the first Zastava variable. Denote this projection by $\pi$ and its deepest section by $s$. We recall the properties of the first factor needed for the contraction. Use the divisor $D_1$ of the first modification on the line of $\lambda_*$, so that all colors at a common point occur at the same place of this divisor. The construction of~\cite[pp.~48--49]{HHS} can be made by lifting $D_1$ to the Frobenius cover of the curve, on the locus where no distinct lifted points are Frobenius translates. This is an \'etale cover of the divisor space, pulled back to our base. In particular the formal completions on the two curves agree along the whole support, even if different colors meet.
+
+In a frame of the Levi of the true reduction this first factor is the closed subspace of the unipotent Grassmannian given by the integrality in condition (4) of~\cite[Definition 5.1.1]{HHS}. It is bounded over the modifications. Indeed the proof of \cref{localbound} gives the same lattice inequalities with poles along a fixed multiple of $D_1$, using the pairing as denominator. They apply to every point of its support and are identities of localized coordinate rings. In these coordinates the unipotent representative has bounded poles as well, since $U$ is closed in $G$. More explicitly one can take the quotient by integral $U$ of the group allowing poles along $r\la\alpha,\mu_0\ra D_1$ in each root $\alpha$ of $U$, for $r$ sufficiently large. This quotient is a tower of additive principal parts by the central filtration, using that $\mu_0$ is central in $M$. The integrality conditions cut out a closed subspace of the tower. This gives partial properness, !-ability and representability in locally spatial diamonds, also after retaining the compactified second factor, as in~\cite[Corollary 5.4.5(3)]{HHS}.
+
+Conjugation by $\mu_0$ of the Teichm\"uller lift gives the action of~\cite[Proposition 5.3.1 and Corollary 5.3.2]{HHS}. It acts trivially on the modifications and the second factor, and contracts all the unipotent directions of the first factor to $s$. The action preserves the genuine open $j$, so the $*$-extension is equivariant by smooth base change. At the split lattice the image of the central projection has divisor $D_1$, so $\zeta>0$ puts the section outside the open, cf.~\cite[Lemma 5.1.9]{HHS}. Consequently we have
+\begin{equation}\label{contraction}
+ \pi_!j_*\one\simeq s^!j_*\one=0
+\end{equation}
+by~\cite[Lemma 6.1.1]{HHS}. In particular we can now fix all the data on its base by arbitrary pullback, by base change for $\pi_!$. We have applied contraction before restricting the $*$-extension to any specified Levi modification or to a stratum of the second factor.
+
+We show that the given \emph{entire} family~\eqref{localZ}, v-locally on its base, is such a first factor with the remaining data fixed. Form the bundle $\cF_0$ by using the lattice $m_0G(O)$ at $x$ and the given data elsewhere. In the frame of this lattice the family of modifications is by
+\[
+ w=m_0^{-1}u m_0\in U(K_x),\quad\text{modulo }U(O).
+\]
+By \cref{localbound}, the lattices $wG(O)$ are bounded. A sufficiently high congruence subgroup therefore fixes them all. We will find an auxiliary genuine $P$-reduction on $\cF_0$ satisfying the smoothness condition above whose local flag is $v^-P$, with $v^-$ in this congruence subgroup of $U^-(O)$.
+
+For this purpose first change the lattice of $\cF_0$ in its chosen frame to $t^{-L\mu_0}G(O)$, where $L$ is large enough that conjugation by $t^{-L\mu_0}$ sends $U^-(O)$ into that congruence subgroup. On the changed bundle choose a $B$-reduction arbitrarily deep in the sense that the degrees of the simple root lines are all sufficiently negative (on their fields of definition). It can be required that its induced $P$-flag at $x$, in the changed frame, be opposite the standard $P^-$-flag.
+
+We justify the choice. Existence with arbitrarily negative simple degrees is the argument of~\cite[proof of Proposition 5.1.6, pp.~43--44]{HHS} for a Borel. On the trivial bundle one can work on the simply connected cover of the derived group, induce from a sufficiently antidominant torus bundle in bundle slopes, and use the open image of the smooth locus of reductions, which meets the unique basic open stratum. A fixed modification relating the given bundle to the trivial one transfers the flags by properness. The poles of that modification and its inverse bound the changes in the degrees of the saturated highest lines. These lines for a spanning list bound the change of the simple degrees. To impose the flag condition, evaluation at $x$ on this deep open is cohomologically smooth. Indeed the sections with prescribed value are sections of the dilatation of the flag bundle along that value on the divisor. In smooth coordinates centred at the value one divides the coordinates by the equation of the divisor. Thus the model is smooth quasi-projective over the curve and the pulled back tangent bundle is the old tangent bundle twisted by $-x$. Its slopes are still positive by the filtration of $\g/\bb$ by negative roots and the choice of depths. The Jacobian criterion proves the assertion. In particular the image on a geometric curve is open in the flag variety, hence meets the dense big cell. Here one may use the \'etale Jacobian criterion~\cite[Theorem IV.4.2]{FS} for openness. The locus of choices over the family is a cover, by smoothness and the fibrewise existence just proved.
+
+In the changed frame the $P$-flag thus has the form $v_1^-P$ with $v_1^-\in U^-(O)$. Returning to the original lattice gives the required flag with
+\[
+ v^-=t^{-L\mu_0}v_1^-t^{L\mu_0}.
+\]
+The change on the induced Levi is a fixed central modification. We chose the simple degrees sufficiently negative after fixing $L$, so the condition on $\uu^-$ persists. The flag is generically opposite since it is opposite the split rational $P^-$-flag near $x$.
+
+In the $m_0$-frame use $v^-w$ at each $wG(O)$. It defines the same lattice since $v^-$ fixes that lattice. Its $P$-flag on the punctured disc equals $v^-P$, and $w$ induces the identity on the Levi of $P$. More explicitly, in the original rational frame the composite on $W_\lambda$ is
+\[
+ W_\lambda(O)\ \lhook\joinrel\longrightarrow V_G(\lambda)(O)
+ \xrightarrow{\ V_G(\lambda)(m_0v^-w)\ }
+ V_G(\lambda)(K_x)\xrightarrow{\ \operatorname{pr}_\lambda\ } W_\lambda(K_x).
+\]
+It is $W_\lambda(m_0)$, because $w$ fixes $W_\lambda$ and $v^-$ acts trivially on the coinvariants. This proves constancy of the auxiliary Levi bundle, the Levi modification and the outside Zastava data across the whole family. The change to the opposite identification defined by the auxiliary flag is $v^-$ in the frame of $m_0$. Since it fixes every lattice in the bounded family, the local Zastava coordinate in this identification is exactly $wG(O)$. Conversely gluing any first-factor coordinate gives precisely this construction. The central order $e>0$ ensures that the colored divisor supported at $x$ has positive type. Its complementary part is disjoint. One may stratify by the type at $x$ and the total type, since the vanishing of a !-image can be checked by $*$-base change on each such stratum. Trivializing the auxiliary Levi in the smooth chart of~\cite[Lemma 5.4.1]{HHS} involves only these fixed base data. A different trivialization just identifies the same fibre by change of frame. The result now follows from~\eqref{contraction}.
+\end{proof}
+
+\subsection{Vanishing on the incidence locus}
+
+\begin{proposition}\label[proposition]{incidence}
+For $d>0$ and sufficiently large finite labels on the ray, the !-restriction of $\mathcal B_R(D)\otimes\omega_{X^R}$ to the locus of distinct positions with at least one position in $\mathfrak d$ vanishes when there is one label per position. The required depth can be chosen in terms of $d$ alone for the fixed ray.
+\end{proposition}
+
+\begin{proof}
+With $H$ as in \cref{transverse}, its image $u_{\boldsymbol\mu!}H$ is reflexive by properness and (i) of that proposition. If $a$ denotes the inclusion of the locus in question, it suffices to prove
+\[
+ a^* u_{\boldsymbol\mu!}\DD H=0 ,
+\]
+since $a^!\DD=\DD a^*$. We may use ordinary pullback on the base, stratification, and !-base change. Choose one incident point $x$ on a stratum and let $\mu$ be its label. We work after the splitting cover and use local frames at $x$. In particular (ii) of \cref{transverse} applies, so we can drop common invertible factors and work on the genuine $N$-locus.
+
+In an $M$-frame for $m$ on the disc we may write
+\begin{equation}\label{contact}
+ \tau_\lambda=t^{\la\lambda,\theta\ra}v_\lambda
+\end{equation}
+for a cocharacter $\theta$ of $T$. To see this in families, stratify by the orders of the finite list of generating vectors at $x$. These orders are locally bounded since the vectors are fibrewise generically nonzero. On a fixed stratum divide out the powers of the parameter. The resulting primitive lines give a flag for $M$ by the closed flag equations, using a regular weight for $M$ in the list. Trivialize the flag on the disc. The orders are additive by the Cartan relations, since products of the primitive highest vectors are primitive in the Cartan normalization. They therefore define $\theta$, and the remaining units define a change of torus frame, since the dominant monoid generates the character lattice. This proves~\eqref{contact} v-locally. Equivalently one can use the saturated flag and the orders of the torus modification. We have
+\[
+ 0<\la\lambda_*,\theta\ra=e\le d .
+\]
+
+Use the rational opposite identification with $m\times^M G$ from \cref{proper}. In it the lattices of the source and target at $x$ take the form
+\[
+ \cE_x=t^\theta nG(O),\quad n\in N(K_x)/N(O),
+ \qquad
+ \cF_x=hG(O),\quad h=t^\mu h_0 .
+\]
+The first assertion follows because a frame sending all the genuine highest vectors $v_\lambda$ to~\eqref{contact} differs from $t^\theta$ on the right by $N(K_x)$. In the second assertion the generalized projections require precisely
+\[
+ \operatorname{pr}_\lambda V_G(\lambda)(h_0)\subset W_\lambda(O),
+\]
+since the target Levi is $m(-\boldsymbol\mu)$. Temporarily fix all the data away from $x$ as well as $h$. The only remaining restriction on $n$ is the Satake support. Indeed Beauville--Laszlo gluing gives the data for every such lattice, and the chosen punctured identification fixes all projections. The character in~\eqref{dualformula} is a factor independent of $n$ times $\chi(n)$ for one of the two conventions of~\eqref{boundary}. This follows by comparing with the $N$-bundle glued using $t^\theta$ and passing to the abelianization. The generalized $P^-$-factor is unchanged. Thus the !-integral in $n$ is, apart from those fixed factors,
+\begin{equation}\label{firstint}
+ \int_{N(K_x)/N(O)}
+       \chi(n)\otimes\Sat_\mu(n^{-1}t^{-\theta}h).
+\end{equation}
+All these calculations can be made on bounded Grassmannians. The bounds before this integration are supplied by \cref{proper}, and for fixed bounded $h$ the Satake bound itself bounds the input. One may enlarge the bounds at will, extending by zero.
+
+By \cref{CS} the integral~\eqref{firstint} is supported on $t^{-\theta}h\in S^\mu$. In terms of the translated lattice this says
+\[
+ h_0=n_1 t^\theta G(O),\qquad n_1\in N(K_x).
+\]
+The character on this locus is
+\begin{equation}\label{lastcharacter}
+ \chi(t^{\mu-\theta} n_1 t^{\theta-\mu}).
+\end{equation}
+Let $m_0=n_M t^\theta M(O)$ be the Levi lattice, $n_M$ denoting the projection of $n_1$. The $P$-reduction of $h_0$ gives inclusions of $W_\lambda(m_0)$ into $V_G(\lambda)(h_0)$ whose composites with the projections are the natural inclusions in the common rational space. Thus $m_0$ satisfies~\eqref{modbound}. Its central order is $e$. For fixed $m_0$ the remaining lattices $h_0$ are exactly~\eqref{localZ}. In particular all of them occur, since the condition on the $N_M$-coordinate is already a condition on $m_0$. This also shows that the bounds for $h$ can be chosen to include this whole fibre.
+
+By \cref{localbound}, for every simple root outside $M$ the corresponding principal part in~\eqref{lastcharacter} is zero once $\mu$ is sufficiently large in terms of $d$. For the simple roots of $M$ replacing $n_M$ by $n_M t^\theta n' t^{-\theta}$ with $n'\in N_M(O)$ preserves the character, since $\mu$ is central in $M$. Hence~\eqref{lastcharacter} is pulled back from the Levi data. This descent also follows from the trivialization of $\chi$ on $N(O)$.
+
+The only factor still varying over~\eqref{localZ} is $\mathcal J$. Multiplication by $t^\mu$ changes both the target lattice and the target Levi frame. Thus in the translated frame at $x$ the restriction is exactly the sheaf $b^*\mathcal J$ of \cref{contract}. All other points and their modifications can be retained as parameters. The lemma gives zero. Integrating over the remaining variables proves the proposition.
+\end{proof}
+
+\clearpage
+\section{Proof of the compatibility}\label{sec:end}
+
+\begin{proof}[Proof of \cref{main}]
+We have proved~\eqref{zero}. By \cref{reduction} it remains to show that the !-images integrated in \cref{integration} have colimit supported in degree zero. No term has negative degree, by the nonnegative Levi weights of the splitting algebra in the degree convention of \cref{sec:hecke} and the filtration by those weights.
+
+Fix $d>0$. Use the finite labels of \cref{sec:integrate} and the lift to $Y_d$ of \cref{liftmaps}. Take $\mathfrak d=\operatorname{div}(\tau_{\lambda_*})$ on the curve over $Y_d$. For this divisor the three hypotheses of \cref{criterion} follow respectively from \cref{transverse}(i), \cref{incidence} and the last assertion of \cref{liftmaps}. Thus the integral is zero already over $Y_d$. Since !-image to $\Bun_M$ commutes with colimits, this proves vanishing in degree $d$. The argument with the central extension in \cref{sec:geometry} gives the assertion for the original group. Thus \cref{reduction} supplies~\eqref{beta} on all of $\QC(Z_G)$. Duality as in~\cite[Proposition 5.4.2]{HM} gives~\eqref{alpha}.
+\end{proof}
+
+\subsection*{AI Declaration}
+The proof was discovered by OpenAI's GPT-6 under the direction of the author. The author takes full responsibility for the content.
+
+
+\begingroup
+\small
+\begin{thebibliography}{CCGR24}
+\raggedright
+
+\bibitem[BH03]{BH}
+C.~J. Bushnell and G.~Henniart,
+\emph{Generalized Whittaker models and the Bernstein center},
+Amer. J. Math. \textbf{125} (2003), 513--547.
+\href{https://doi.org/10.1353/ajm.2003.0015}{doi:10.1353/ajm.2003.0015}.
+
+\bibitem[CCGR24]{CCGR}
+J.~Campbell, L.~Chen, D.~Gaitsgory and S.~Raskin,
+\emph{Proof of the geometric Langlands conjecture III: Compatibility with parabolic induction},
+\href{https://arxiv.org/abs/2409.07051}{arXiv:2409.07051}.
+
+\bibitem[FH25]{FH}
+J.~F{\ae}rgeman and A.~Hayash,
+\emph{Parabolic geometric Eisenstein series and constant term functors},
+\href{https://arxiv.org/abs/2507.13930v2}{arXiv:2507.13930v2}.
+
+\bibitem[FS21]{FS}
+L.~Fargues and P.~Scholze,
+\emph{Geometrization of the local Langlands correspondence},
+\href{https://arxiv.org/abs/2102.13459v4}{arXiv:2102.13459v4}.
+
+\bibitem[GR25]{GR}
+D.~Gaitsgory and S.~Raskin,
+\emph{Geometric Langlands in positive characteristic from characteristic zero},
+\href{https://arxiv.org/abs/2508.02237}{arXiv:2508.02237}.
+
+\bibitem[Ham22]{Ham}
+L.~Hamann, with an appendix by A.~Bertoloni-Meli,
+\emph{Geometric Eisenstein series, intertwining operators, and Shin's averaging formula},
+\href{https://arxiv.org/abs/2209.08175v8}{arXiv:2209.08175v8}.
+
+\bibitem[HHS24]{HHS}
+L.~Hamann, D.~Hansen and P.~Scholze,
+\emph{Geometric Eisenstein series I: Finiteness theorems},
+\href{https://arxiv.org/abs/2409.07363}{arXiv:2409.07363}.
+
+\bibitem[HM26]{HM}
+D.~Hansen and L.~Mann,
+\emph{The categorical local Langlands conjecture},
+\href{https://arxiv.org/abs/2606.00983v2}{arXiv:2606.00983v2}.
+
+\bibitem[ILZ24]{ILZ}
+A.~Iyengar, M.~Lin and K.~Zou,
+\emph{Geometric Casselman--Shalika in mixed characteristic},
+\href{https://arxiv.org/abs/2408.07953}{arXiv:2408.07953}.
+
+\bibitem[Sch25]{Sch}
+P.~Scholze,
+\emph{Geometrization of the local Langlands correspondence, motivically},
+\href{https://arxiv.org/abs/2501.07944v2}{arXiv:2501.07944v2}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
+
