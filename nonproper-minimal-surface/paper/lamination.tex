@@ -1,0 +1,1277 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite,enumitem,graphicx,needspace}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{pdftitle={The Calabi–Yau problem for embedded surfaces: a nontrivial minimal lamination of ℝ³ with two limit planes},pdfauthor={Qiyuan Gu}}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{section}{Section}{Sections}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\ex}{e_1}
+\newcommand{\ez}{e_3}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ang}[2]{\left\langle#1,#2\right\rangle}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1em}
+\title{The Calabi--Yau problem for embedded surfaces:\\
+a nontrivial minimal lamination of $\R^3$\\
+with two limit planes}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a minimal lamination of $\R^3$ consisting of two parallel planes and a complete nonplanar surface properly embedded in the open slab between them. Both planes are limit leaves, as conjectured by Mart\'in, Meeks, Nadirashvili, P\'erez and Ros. The nonplanar leaf has one end and is invariant under a horizontal translation. In the quotient we join nearly horizontal sheets by rows of catenoidal necks. We distribute the vertical flux among an increasing number of sheets and move the first neck of each new sheet farther out along the slab. A uniform estimate for the low Fourier modes of the matching equations allows the number of necks per period to grow without bound.
+\end{abstract}
+
+\section{Introduction}
+
+Can a minimal lamination of $\R^3$ contain both a plane and a nonflat leaf? The half-space theorem of Hoffman and Meeks~\cite[Theorem~1]{HM} rules this out if the nonflat leaf is proper in $\R^3$. Meeks and Rosenberg~\cite[Lemmas~1.1 and~1.3]{MR} showed that a complete connected embedded minimal surface with locally bounded curvature in $\R^3$, if nonproper, is proper in an open half-space or slab and has the boundary of that region as its limit set. Its curvature is then unbounded in every strip of positive width along a limit plane.
+
+Mart\'in, Meeks, Nadirashvili, P\'erez and Ros conjectured that the slab case occurs~\cite[Conjecture~17.0.35(2)]{MP}. We prove their conjecture. Write $\Pi_t=\{x_3=t\}$.
+
+\begin{theorem}\label{th:main}
+For every $H>0$ the open slab $-H<x_3<H$ contains a connected, complete, nonplanar minimal surface $M$ without boundary. The surface is smoothly and properly embedded in the slab, and its closure in $\R^3$ is
+\[
+ \overline M=\Pi_{-H}\,\dot\cup\, M\,\dot\cup\,\Pi_H .
+\]
+These three surfaces are the leaves of a smooth minimal lamination of $\R^3$. Both planes are limit leaves of $M$. The surface $M$ has one end and is invariant under a nonzero horizontal translation.
+\end{theorem}
+
+The lamination is nontrivial and its nonplanar leaf $M$ is nonproper in $\R^3$. This answers both existence questions in P\'erez's survey~\cite[\S4, pp.~15--16, and \S7, p.~25]{Perez}. By Meeks, P\'erez and Ros~\cite[Corollary~1]{MPR}, $M$ has infinite genus.
+
+Calabi asked whether a complete nonflat minimal surface in $\R^3$ can lie in a slab and Yau whether it can lie in a ball~\cite[\S0]{CM}. Jorge and Xavier~\cite{JX} constructed an immersion in a slab and Nadirashvili~\cite{Nad} one in a ball. For embeddings, properness holds under finite topology by Colding and Minicozzi~\cite[Corollary~0.13]{CM} and under positive injectivity radius by Meeks and Rosenberg~\cite[Theorem~2]{MRclosure}.
+
+In higher dimensions Aryan and McWeeney~\cite[Theorem~2]{AM} constructed complete nonproperly embedded minimal hypersurfaces in $\R^{n+1}$ for every $n\ge3$. The catenoid in these dimensions has ends of finite height. In dimension two its logarithmic growth ties the separation of the sheets to the flux through the necks.
+
+The half-space example in~\cite[Theorem~1.1]{Gu} has two independent horizontal periods. Its curvature is unbounded near every point of the boundary plane. To obtain a lamination we need bounded curvature on each compact set, however close it lies to a limit plane. A second horizontal period would then give a global curvature bound by compactness of a fundamental region in the closed slab. We keep one period and use the other horizontal direction to separate the necks from the limit planes on compact sets.
+
+In the quotient, a column of $m$ rows of necks joins $m+1$ nearly horizontal sheets. The lowest sheet descends from the column to meet its reflection in $\Pi_0$ and then rises to the next column. Each such turn contributes to the upward flux on the higher sheets. Since the flux of each sheet has length close to one, a fixed number of sheets could carry only a bounded total flux. In the $j$th column we take $m_j$ proportional to $(j+1)^4$. The total flux grows linearly in $j$, while the rise of a high sheet between columns is of order $(j+1)/m_j$ and hence summable. The number $n_j$ of necks in each row controls a different quantity, the height occupied by the column itself. Taking $n_j$ of order $m_j^2$ makes this height smaller than the rise between columns.
+
+For a fixed finite collection of rows, Chen, Connor and Li~\cite[\S1.2 and Theorem~9]{CCL} relate the positions and sizes of the necks to the directions of Scherk ends. Morabito and Traizet~\cite[Remark~2.5]{MT} explain why an increasing number of necks can prevent uniform invertibility in the supremum norm for nonperiodic Riemann examples. Here even the number of ends of an isolated column tends to infinity. A perturbation of period one can pass through arbitrarily many columns, although the distance between successive necks in a row tends to zero.
+
+We first explain how the disposition of the necks gives the topology and the two limit planes (\Cref{sec:geometry}). We then determine the flux distribution and construct a single column (\Cref{sec:mean,sec:isolated}). The main estimate, \Cref{pr:response}, bounds the change of its low Fourier modes independently of the number of rows. We prove it in \Cref{sec:incident,sec:character,sec:inverse}. Allowing the horizontal flux at each neck to vary produces a quadratic term which controls displacements concentrated near the lowest row. At intermediate frequencies one scalar equation has a simple zero. In \Cref{sec:assembly} we choose the integers $n_j$ so that no frequency meets this zero, even after all columns have been joined. We prove conformality and embeddedness in \Cref{sec:finish}.
+
+\section{The sheets and the limit planes}\label{sec:geometry}
+
+We work in $(\R/\Z)\times\R^2$, with the first coordinate periodic. Reflection in each of the three coordinate planes will preserve the surface. Above $\Pi_0$ we take cylinders $S_1,S_2,\ldots$ in order of increasing height, with parameters $(x,y)\in(\R/\Z)\times\R$. A neck between two cylinders replaces one disk on each cylinder by an annulus joining their boundary circles. The disks on any one cylinder have disjoint closures and form a locally finite family. We call a cylinder with the disks removed a sheet, keeping its boundary circles.
+
+The column centers occur in the order
+\[
+ 0=Y_0<Z_0<Y_1<Z_1<\cdots
+\]
+along the $x_2$-axis. At $Y_j$ the first $N_j$ sheets are joined by $m_j$ rows of necks, where
+\begin{equation}\label{eq:counts}
+ m_j=M_0(j+1)^4,\qquad N_j=m_j+1.
+\end{equation}
+Here $M_0$ is a large integer. Row $i$ joins $S_i$ to $S_{i+1}$. At $Z_j$ a single row joins $S_1$ to its reflection in $\Pi_0$. The first column $Y_j$ to meet $S_l$ has index
+\[
+ j(l)=\min\{j:l\le N_j\}.
+\]
+If $j(l)>0$, the sheet extends from $-Y_{j(l)}$ to $Y_{j(l)}$ without meeting a neck. This central part of $S_l$ gives a plaque near the upper limit plane $\Pi_{H_*}$, where $H_*$ is the height before dilation (\Cref{fig:sheets}). The lower half of the construction is its reflection.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.97\linewidth]{figures/sheets.pdf}
+ \caption{A schematic view of the upper sheets, with the periodic direction suppressed. Vertical segments at $Y_j$ represent rows of necks. Only $S_1$ meets its reflection at $Z_j$. The heavy line marks a sheet $S_l$ with $j(l)=2$. It passes over all the columns between $-Y_2$ and $Y_2$.}
+ \label{fig:sheets}
+\end{figure}
+
+In each row at $Y_j$ or $Z_j$ there are $n_j$ necks in one horizontal period. The reference positions have spacing $d_j=1/n_j$, with consecutive rows offset by $d_j/2$. We call a sequence of positive integers $(n_j)$ admissible if $n_j=1$ on a fixed finite initial interval and thereafter
+\begin{equation}\label{eq:mesh}
+ c_* m_j^2/2\le n_j\le 2c_*m_j^2
+\end{equation}
+for a small fixed $c_*>0$. Local lengths at either column of index $j$ will be measured in units of $d_j$. In these units the horizontal period has length $n_j$, and the reference spacing is one.
+
+We shall prove the following proposition in \Cref{sec:finish}.
+
+\Needspace{4\baselineskip}
+\begin{proposition}\label[proposition]{pr:surface}
+For suitable choices of $M_0$, the $n_j$ and the column positions, the surface just described admits an injective conformal harmonic immersion $X$ in $(\R/\Z)\times\R^2$, with the three reflection symmetries. On the plane covering each cylinder, with the lifted disks removed, $X$ lifts to a map with period vector $(1,0,0)$. In the quotient each sheet has proper horizontal projection. Only finitely many neck annuli meet any strip $|x_2|\le B$ in the quotient.
+
+There are strictly increasing heights $h_l$ for all sufficiently large $l$, with finite positive limit $H_*$, such that
+\begin{equation}\label{eq:tailgap}
+ h_{l+1}-h_l\ge c(1+j(l))^{-12}.
+\end{equation}
+For each fixed $B$, the part of $X(S_l)$ over $|x_2|\le B$ is a single graph $h_l+f_l$ for all sufficiently large $l$, and
+\begin{equation}\label{eq:tailgraphs}
+ \|f_l\|_{C^k((\R/\Z)\times[-B,B])}\le C_{B,k}\exp(-c j(l))
+ \qquad (k\ge0).
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of \Cref{th:main} from \Cref{pr:surface}]
+The annuli at $Y_j$ connect every sheet to $S_1$ or its reflection, and those at $Z_j$ connect the two halves. A period circle on $S_1$ between columns represents a generator of the ambient fundamental group. The full lift to $\R^3$ is therefore connected. Harmonicity and conformality give a minimal immersion without boundary.
+
+In the parameter surface join a point of height zero to an arbitrary point by a compact path. By local finiteness the path meets only finitely many sheets. Its image lies over a strip on which all sufficiently high sheets are graphs. By \eqref{eq:tailgap} and \eqref{eq:tailgraphs} these graphs lie below $H_*$ and above zero. The path cannot cross them by injectivity, so its endpoint has height strictly below $H_*$. Reflection gives the lower bound $-H_*$. By \eqref{eq:tailgraphs} only finitely many sheets meet a compact subset of the open slab, and each has proper horizontal projection there. This proves properness in the open slab of the quotient, hence embeddedness. Both properties pass to the full lift. The graphs converge on compact sets to the two planes, which therefore exhaust the additional points of the closure.
+
+A path of finite length has bounded horizontal projection. In the quotient it can change sheets only through the finitely many annuli over this bounded region. Properness on each of the finitely many sheets it visits confines it to a compact set. This proves completeness in the quotient and hence on the cover.
+
+To see that the lift has one end, cut it at the boundary circles of the annuli. Each sheet lifts to a plane with a locally finite family of disjoint open disks removed. A compact set meets finitely many sheets and annuli. In each of these sheets its intersection can be enclosed by a simple closed curve avoiding the disks, by detouring around the finitely many disks met by a large circle. The exterior in each such sheet is connected, as paths can likewise be detoured along the boundary circles. These exteriors and the untouched sheets all belong to the same component of the complement of the compact set, since every pair of adjacent sheets is still joined by translates of a neck arbitrarily far in the periodic direction. All other components lie in the union of the compact pieces enclosed by the curves and the finitely many annuli meeting the compact set.
+
+Finally, on a fixed horizontal disk take disjoint intervals about the $h_l$ of radii $\varrho_l=c_0(1+j(l))^{-12}$ for $l$ sufficiently large. This is possible by \eqref{eq:tailgap}. For $\psi\in C_c^\infty(-1,1)$ with $\psi(0)=1$, the change of coordinates
+\[
+ (x_1,x_2,t)\ \longmapsto\
+ \left(x_1,x_2,t+\sum_l\psi\left(\frac{t-h_l}{\varrho_l}\right)f_l(x_1,x_2)\right)
+\]
+takes the horizontal plaques to the graphs. Every derivative of the correction tends to zero at $H_*$ by \eqref{eq:tailgraphs}, since differentiating the cutoffs costs only powers of $1+j(l)$. The map extends smoothly by the identity and is a diffeomorphism near the plane. Outside the two families of graphs only finitely many sheets and annuli meet the closed disk in projection. Their portions over it are compact and thus stay a positive distance from the planes. This gives the lamination charts at $\Pi_{H_*}$ and, by reflection, at $\Pi_{-H_*}$. Dilation by $H/H_*$ concludes the proof.
+\end{proof}
+
+\section{Flux balance and the distribution of the neck sizes}\label{sec:mean}
+
+The direction of each sheet between columns enters two equations. Its vertical component determines the flux through each row of necks, whereas its slope determines whether its two ends meet at the same height. We solve for the directions first, allowing a small change of slope on each sheet. The heights will determine this change in \Cref{sec:assembly}.
+
+\subsection{Balance at a column}
+
+Let $e_1,e_2,e_3$ be the coordinate vectors. In physical units the affine part of a harmonic parametrization between columns has derivatives $\ex$ and $\bvec=(0,c,s)$ with $c>0$. The latter is the flux per period in the direction of increasing $y$. The constant Fourier coefficient of the conformality equation is
+\begin{equation}\label{eq:meanHopf}
+ c^2+s^2=1+\mathfrak e .
+\end{equation}
+Here $\mathfrak e$ comes from the product of the nonconstant terms on the two ends, as computed in \eqref{eq:sendmean}. For now it is a parameter. We suppress the first coordinate of $\bvec$ when writing the flux in the $(x_2,x_3)$-plane.
+
+The two successive fluxes on $S_1$ between $Y_j$ and $Y_{j+1}$ are
+\[
+ (C_j,-P_j^-),\quad (C_j,P_j^+),\qquad
+ P_j^\pm=(1+\mathfrak e_j^\pm-C_j^2)^{1/2}.
+\]
+Their horizontal components agree by reflection across $\Pi_0$ at $Z_j$. The flux on $S_l$, $2\le l\le N_j$, is $(c_{l,j},s_{l,j})$. On the central interval of $S_l$ for $l>N_0$ it is $(c_l^*,0)$ with $c_l^*>0$ given by \eqref{eq:meanHopf}. For $2\le l\le N_0$ set $c_l^*=1$.
+
+Fix $a>0$ small and put $L=\log(1/a)$. The total upward flux on the higher sheets, $T_j=\sum_{l=2}^{N_j}s_{l,j}$, satisfies
+\begin{align}
+ T_0&=P_0^-,& T_j&=T_{j-1}+P_j^-+P_{j-1}^+ \quad(j\ge1),\label{eq:vertical}\\
+ C_j+\sum_{l=2}^{N_j}(c_{l,j}-c_l^*)&=\sqrt{1-a^2} .&&\label{eq:horizontal}
+\end{align}
+Indeed, the vertical flux lost by $S_1$ at $Y_j$ is gained by the higher sheets. In the horizontal equation the subtraction of $c_l^*$ accounts for the incoming flux of each new sheet. The resulting sum is constant, and we choose its value to be $\sqrt{1-a^2}$. At $Y_0$ reflection in $x_2=0$ gives the first vertical equation and automatic horizontal balance.
+
+Consider a column in its local units. Let $\bvec_l^\pm$ be the fluxes on the right $(+)$ and left $(-)$ of sheet $l$, both oriented towards increasing $y$. The mean logarithmic residue per neck in row $i$ is the flux crossing that row divided by $2\pi$. Thus
+\begin{equation}\label{eq:residues}
+ F_i=\frac1{2\pi}\sum_{l=i+1}^{m+1}(\bvec_l^+-\bvec_l^-)=(0,r_i,q_i),
+ \qquad F_0=F_{m+1}=0.
+\end{equation}
+Here $m$ denotes the number of rows in this column. We have $\bvec_l^+-\bvec_l^-=2\pi(F_{l-1}-F_l)$, with residue $+F_i$ on the upper cylinder and $-F_i$ on the lower one. The rescaling multiplies the flux by $n_j$ and the row contains $n_j$ necks. At $Z_j$ the two local labels $1,2$ refer to the lower and upper sheets, respectively.
+
+\subsection{The inclinations of the sheets}
+
+Write
+\[
+ \frac{s_{l,j}}{c_{l,j}}=\Lambda_j+\lambda_{l,j},\qquad
+ \sum_{l=2}^{N_j}\lambda_{l,j}=0.
+\]
+Both the size of $\lambda$ and its first difference enter the estimates for the residues. We use
+\begin{equation}\label{eq:lambdanorm}
+ \|\lambda\|_{\#}=\sup_{j\ge0}\left(
+ \frac{m_j}a\max_{2\le l\le N_j}|\lambda_{l,j}|+
+ \frac{m_j^2}a\max_{2\le l<N_j}|\lambda_{l+1,j}-\lambda_{l,j}|\right).
+\end{equation}
+Let $\mathfrak e[j]$ consist of the errors on all intervals from $Y_j$ to $Y_{j+1}$, including the two segments through $Z_j$, and on the central intervals of sheets with $j(l)=j>0$. Our assumptions are
+\begin{equation}\label{eq:meanball}
+ \|\lambda\|_{\#}\le\ve,\qquad
+ \|\mathfrak e\|_{\rm m}:=\sup_{j\ge0}m_j\exp(j+1)\max |\mathfrak e[j]|\le\epsilon_0 .
+\end{equation}
+Here $\ve$ is small, $M_0$ is large, and $\epsilon_0$ is small depending on $a,M_0,\ve$. In comparing two sets of data we put
+\[
+ \kappa=\|\Delta\lambda\|_{\#}/\ve+\|\Delta \mathfrak e\|_{\rm m}/\epsilon_0 .
+\]
+A difference estimate for a bound means the same upper bound on the change, multiplied by $\kappa$. For an expansion this convention applies to the remainder. Constants $C,c>0$ may change from line to line and are independent of the column. We indicate dependence on fixed parameters by subscripts when needed. We write $f\lesssim g$ for $|f|\le Cg$, and $f\asymp g$ for two-sided comparability of positive quantities.
+
+\Needspace{4\baselineskip}
+\begin{lemma}\label[lemma]{le:macro}
+Under \eqref{eq:meanball}, equations \eqref{eq:meanHopf}--\eqref{eq:horizontal} have a solution with $C_j,c_{l,j},P_j^\pm>0$ and
+\begin{align}
+ P_j^\pm&=a\big(1+O((j+1)^2/m_j+\epsilon_0/a^2)\big),\qquad
+ |P_j^--P_{j-1}^+|\lesssim a(j+1)/m_j,\label{eq:Pbounds}\\
+ T_j&\asymp a(j+1),\quad \Lambda_j\asymp a(j+1)/m_j,\qquad
+ |s_{l,j}-T_j/m_j|\le C\ve a/m_j,\notag\\
+ |s_{l+1,j}-s_{l,j}|&\le C\ve a/m_j^2 .\label{eq:sbounds}
+\end{align}
+The bound involving $j-1$ holds for $j\ge1$. All bounds hold in differences, with $|\Delta P_j^\pm|\lesssim a\kappa$.
+\end{lemma}
+
+\begin{proof}
+Fix $j$ and prescribe $0\le T\le4a(j+1)$. Suppressing $j$, we recover $\Lambda$ from
+\[
+ s_l=\sqrt{1+\mathfrak e_l}\,\frac{\Lambda+\lambda_l}{\sqrt{1+(\Lambda+\lambda_l)^2}},
+ \qquad \sum_{l=2}^{m+1}s_l=T,\qquad
+ c_l=\frac{\sqrt{1+\mathfrak e_l}}{\sqrt{1+(\Lambda+\lambda_l)^2}} .
+\]
+The sum has derivative between $m/2$ and $2m$ for the small slopes in question. Subtracting the mean, then taking first differences, gives the last two bounds in \eqref{eq:sbounds}. We may take $\epsilon_0$ so small that $\max|\mathfrak e[j]|\le \ve a^4/m_j^{10}$ throughout, by the exponential weight in \eqref{eq:meanball}.
+
+Since the sum of squares of the deviations $s_l-T/m$ is $O(\ve^2a^2/m)$, expansion of the horizontal equation gives
+\begin{equation}\label{eq:Cexp}
+ C_j=\sqrt{1-a^2}+\sum_{l=2}^{N_j}(c_l^*-1)+
+       \frac{T^2}{2m_j}
+       +O\left(\frac{\ve^2 a^2}{m_j}
+                +\frac{a^4(j+1)^4}{m_j^3}+m_j\max |\mathfrak e[j]|\right).
+\end{equation}
+The sum of $|c_l^*-1|$ is at most $C\sum_{k=1}^j m_k\max|\mathfrak e[k]|\lesssim\epsilon_0$. It follows that $a/2\le P_j^\pm(T)\le3a/2$ and $|\partial_T P_j^\pm|\lesssim(j+1)/m_j$. Each equation in \eqref{eq:vertical} is consequently a contraction in $T_j$, preserving the prescribed interval. This gives the expansion of $P_j^\pm$ and the orders of $T_j,\Lambda_j$.
+
+On subtracting consecutive instances of \eqref{eq:Cexp}, only the new sheets contribute to the difference of the sums of $c_l^*-1$. The inequalities $|T_j-T_{j-1}|\le3a$ and $m_j/m_{j-1}=1+O(1/j)$ now give $|C_j-C_{j-1}|\lesssim a^2(j+1)/m_j$, hence the second bound in \eqref{eq:Pbounds}. For differences of solutions, the coefficient on the preceding $T$ in this recursion is at most
+\[
+ 1+C(j+1)/m_j+Cj/m_{j-1}.
+\]
+Their product is bounded, since $\sum (j+1)/m_j=O(1/M_0)$. The direct change of an increment is $O(a\kappa)$, giving $|\Delta T_j|\lesssim a(j+1)\kappa$ and $|\Delta(T_j-T_{j-1})|\lesssim a\kappa$. Subtracting \eqref{eq:Cexp} again, with the quadratic error estimated by differentiating the sum of squared deviations, gives the remaining difference bounds.
+\end{proof}
+
+\subsection{The residues of an isolated column}\label{sec:profile}
+
+Before joining a column to its neighbors we replace its fluxes by balanced unit vectors. At $Y_j$ we keep the vertical components on $S_l$, $l\ge2$, and take the positive horizontal components that restore unit length. The two unit vectors on $S_1$ are then determined locally by their prescribed difference. The determinant of the derivative of this difference with respect to the two angles has absolute value comparable to $a$ by \eqref{eq:Pbounds}. At $Y_0$ the choice respects reflection. At $Z_j$ the common vertical magnitude becomes $\sqrt{1-C_j^2}$. Thus the correction to each vector is bounded by
+\begin{equation}\label{eq:unitcorrection}
+ C_a(1+m_j)^C\max_{|k-j|\le1}|\mathfrak e[k]|.
+\end{equation}
+For its difference the maximum in \eqref{eq:unitcorrection} is replaced by $\max_{|k-j|\le1}(|\Delta \mathfrak e[k]|+\kappa|\mathfrak e[k]|)$, by smooth dependence on the two angles.
+
+We now use $\bvec_l^\pm$ and $F_i$ for the unit directions and their residues in \eqref{eq:residues}. Put
+\[
+ m=m_j,\quad \delta=(j+1)/m,\quad
+ \mathbf B_l=\tfrac12(\bvec_l^-+\bvec_l^+)=(0,\beta_l,\beta_l\gamma_l).
+\]
+For $j\ge1$ write $m'=m_{j-1}$, $b=m'+1$ and $\ell_0=m+1-b$. Thus the last $\ell_0\asymp m/(j+1)$ sheets are new at $Y_j$. In particular $b\asymp m$. Summing the vertical fluxes above row $i$ gives
+\begin{equation}\label{eq:ramp}
+ 2\pi q_i=(m+1-i)\frac{T_j}{m}
+         -(b-i)_+\frac{T_{j-1}}{m'}+O(\ve a).
+\end{equation}
+Here $u_+=\max(u,0)$. For $i\ge b$ the error is $O(\ve a(m+1-i)/m)$. The incoming term disappears just where the last group of sheets begins (\Cref{fig:profile}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{figures/residues.pdf}
+\caption{Vertical flux above row $i$ in \eqref{eq:ramp}, omitting the errors. On the left the outgoing flux (solid) and the incoming flux (dashed) are plotted against $i$. Their difference on the right increases up to $b$ and then decreases to zero. The interval of decrease has relative length $\ell_0/m\to0$.}
+\label{fig:profile}
+\end{figure}
+
+\Needspace{4\baselineskip}
+\begin{lemma}\label[lemma]{le:profile}
+For $j\ge1$ the residues at $Y_j$ satisfy
+\begin{align}
+ q_i&\asymp a\quad (1\le i\le b),&
+ q_i&\asymp a(m+1-i)/\ell_0\quad (b\le i\le m),\label{eq:qsize}\\
+ |q_{i+1}-q_i|&\le Ca/m\quad(i<b),&
+ |q_{i+1}-q_i|&\le Ca/\ell_0\quad(i\ge b).\label{eq:qdiff}
+\end{align}
+With $q_0=q_{m+1}=0$ and $\Delta^2q_i=q_{i-1}-2q_i+q_{i+1}$ we have
+\begin{align}
+ q_2/q_1-1&\ge c/m,\qquad
+ |\Delta^2 q_i|\le C\ve a/m^2\quad(2\le i\le m,\ i\ne b),\label{eq:qsecond}\\
+ \sup_{1\le i\le b}\left|q_i/q_1-1-3i/m\right|&\le C\ve+o(1)
+ \qquad(j\longrightarrow\infty).\label{eq:qprofile}
+\end{align}
+On a cylinder $l$ incident to row $i$, $\beta_l=1+O(a^2)$ and
+\begin{equation}\label{eq:tilts}
+ |r_i|\le Ca\delta q_i,\qquad |\gamma_l|\le Ca\delta,\qquad
+ |\gamma_l-\gamma_{m+1}|\le C\delta q_i .
+\end{equation}
+On each cylinder $2\le i\le m$,
+\begin{equation}\label{eq:reltilt}
+ |F_i\cdot \mathbf B_i|\le C\delta q_i q_{i-1}.
+\end{equation}
+These bounds hold in differences, using $O(\kappa)$ in \eqref{eq:qprofile} and $O(\kappa/m)$ for the change of $q_2/q_1-1$.
+\end{lemma}
+
+\begin{proof}
+Up to row $b$ the first difference of $2\pi q_i$ is $T_{j-1}/m'-T_j/m+O(\ve a/m)$. The leading term is comparable to $a/m$. Indeed, \eqref{eq:Pbounds} gives
+\[
+ T_j-T_{j-1}=2a(1+O(M_0^{-1}+\epsilon_0/a^2)),\qquad
+ T_{j-1}=(2j-1)a(1+O(M_0^{-1}+\epsilon_0/a^2)),
+\]
+and $(2j-1)((1+1/j)^4-1)-2\ge2$ for $j\ge1$. From $b$ onwards the difference is $-s_{i+1,j}$. This proves \eqref{eq:qsize} and \eqref{eq:qdiff}, and the adjacent differences in \eqref{eq:sbounds} give \eqref{eq:qsecond}.
+
+The sequence $C_j$ converges by \eqref{eq:Cexp}, so $P_j^\pm$ have a common positive limit $P_\infty$ and $T_j/(2j+1)\to P_\infty$. The estimates give uniform convergence over the allowed data. In particular,
+\[
+ m\left(\frac{T_{j-1}}{m'}-\frac{T_j}m\right)
+ =\left(\frac m{m'}-1\right)T_{j-1}-(T_j-T_{j-1})
+ \longrightarrow (8-2)P_\infty .
+\]
+Since $2\pi q_1=P_j^-+P_{j-1}^+$, division by $q_1$ gives the coefficient $3$ in \eqref{eq:qprofile}.
+
+For $i\le b$ the horizontal residue in \eqref{eq:residues} involves two sums. On the old higher sheets the two vertical components are $O(a\delta)$ and differ by $O(a/m)$. On the $\ell_0$ new ones the horizontal components differ from one by $O(a^2\delta^2)$. Thus $|r_i|\lesssim a^2\delta$. For $i\ge b$ the bound follows termwise from $1-\sqrt{1-s^2}\le s^2$. On the lowest sheet \eqref{eq:Pbounds} bounds $\gamma_1$ by cancellation of the two slopes. On sheets $l>b$ the incoming slope is zero, so $|\gamma_l-\gamma_{m+1}|\lesssim\ve a(m+1-l)/m^2$. This proves \eqref{eq:tilts}, since elsewhere the neighboring residues are comparable to $a$.
+
+For $i\le b$, \eqref{eq:reltilt} follows directly. For $i>b$ we use the equal lengths of the two end vectors on each sheet to write
+\[
+  2\pi F_i\cdot \mathbf B_i
+   =\sum_{l>i}(\bvec_l^+-\bvec_l^-)\cdot(\mathbf B_i-\mathbf B_l).
+\]
+Now $|\mathbf B_i-\mathbf B_l|\lesssim\ve a(l-i)/m^2$ and $q_{i-1}\asymp a(m+2-i)/\ell_0$. This gives \eqref{eq:reltilt}. The difference estimates follow from \Cref{le:macro} in the same identities, using the increment of $T$ in the first difference of \eqref{eq:ramp}.
+\end{proof}
+
+At $Y_0$ the residues decrease with $q_i\asymp a(m+1-i)/m$ by reflection and \eqref{eq:sbounds}. Here $r_i=\gamma_l=0$. At $Z_j$ we use $m=1$, $\delta=0$, $q_1\asymp a$ and $r_1=\gamma_l=0$. In all columns neighboring nonzero $q_i$ are comparable. We will also use that the vertical components of $\bvec_i^\pm$ and $\bvec_{i+1}^\pm$ differ by $O(a/m^2)$ except at $i=1$ and, for $j\ge1$ at $Y_j$, at $i=b$, where the respective bounds are $O(a)$ and $O(a\delta)$. These follow from \eqref{eq:sbounds}.
+
+\section{Harmonic parametrizations of the columns}\label{sec:isolated}
+
+We want to prescribe the fluxes on the ends of a column and read off the heights at which these ends leave it. On a cylinder the fluxes first determine the logarithmic terms of the map. The regular parts at the punctures then determine both the shape of the necks and the vertical translations of the cylinders.
+
+\subsection{Matching across a neck}\label{sec:maps}
+
+In local units consider $m+1$ cylinders of circumference $n$, with complex coordinate $z=x+\ii y$. At each of the $n$ sites of a row we identify punctured disks on the two incident cylinders. If $z_+,z_-$ denote their centers on the upper and lower cylinders and $w_\pm=z-z_\pm$, the identification is
+\begin{equation}\label{eq:plumb}
+ w_-=\tau/\overline w_+,\qquad |\tau|/r_*<|w_\pm|<r_* .
+\end{equation}
+Here $0<r_*<1/64$ is fixed and $0<|\tau|<r_*^2$. The closed inner disks are deleted. The coordinates on adjacent sheets have opposite orientations. An index $e$ refers to a site. We write $e\in l$ if it is incident to cylinder $l$, and $z_{le}$ for the center there. The sign $\sigma_{le}$ is $+1$ on the upper side and $-1$ on the lower. Each site has its own vector $F_e$, with mean $F_i$ over row $i$.
+
+The periodic logarithm and its derivatives are
+\[
+ G_n(z)=\log|2\sin(\pi z/n)|,\qquad
+ P_{n,k}=\frac{2(-1)^{k-1}}{(k-1)!}\partial_z^k G_n \quad(k\ge1).
+\]
+The principal part of $P_{n,k}$ is $z^{-k}$. Up to a translation, the harmonic map on cylinder $l$ is
+\begin{equation}\label{eq:X}\begin{aligned}
+ X_l&=X_l^0+\sum_{e\in l}\left(\sigma_{le} F_e G_n(z-z_{le})
+ +\re\sum_{k\ge1} b_{le,k}P_{n,k}(z-z_{le})\right),\\
+ X_l^0&=\ex x+\mathbf B_l y+I_l.
+\end{aligned}
+\end{equation}
+Here $\mathbf B_l=(\bvec_l^-+\bvec_l^+)/2$ and $F_i$ is given by \eqref{eq:residues} for the prescribed fluxes, also when these differ from the isolated unit directions. The periodic harmonic function $I_l$ has zero horizontal mean and represents the contribution from neighboring columns. For an isolated column $I_l=0$. Since $G_n$ has limiting slopes $\pm\pi/n$, \eqref{eq:residues} gives precisely the prescribed affine derivatives on both ends.
+
+At a puncture the expansion of the map, including its translation, is
+\[
+ X_l=\sigma_{le} F_e\log|w|+A_{le}
+     +\re\sum_{k\ge1}(a_{le,k}w^k+b_{le,k}w^{-k}).
+\]
+Substitution of \eqref{eq:plumb} gives the matching equations
+\begin{align}
+ b_{+,k}&=\overline\tau^{\,k}\overline{a_{-,k}},\qquad
+ b_{-,k}=\tau^k\overline{a_{+,k}},\label{eq:principal}\\
+ A_+-A_-+F\log|\tau|&=0 .\label{eq:constants}
+\end{align}
+In the constant equation $F$ denotes the vector at the site. For conformality, put $\cH_l=(2\partial_z X_l)\cdot(2\partial_z X_l)$, using the complex bilinear dot product. Half the coefficients of $w^{-2}$ and $w^{-1}$ in the Hopf differential $\cH_l\,dz^2$ are, respectively,
+\begin{equation}\label{eq:Hopfpoles}
+ \tfrac12 F^2-\sum_{k\ge1} k^2 b_{le,k}\cdot a_{le,k},
+ \qquad
+ \sigma_{le} F\cdot a_{le,1}-\sum_{k\ge1}k(k+1)b_{le,k}\cdot a_{le,k+1}.
+\end{equation}
+The two double coefficients are conjugate by \eqref{eq:plumb}. We prescribe the upper one to be zero. Once the simple coefficients have also vanished, the terms of higher order can be controlled on the entire surface, as we show in \Cref{sec:finish}.
+
+The reflection in $x_1=0$ is represented by $z\mapsto-\bar z$. It fixes the reference rows at real parts $i/2$ modulo one, as in \Cref{fig:necks}. In a perturbation of period $n$ it forces the mean first component of $F_e$ and the mean real displacement on each row to vanish. The mean simple coefficient is purely imaginary. To fix parameter translations along the cylinder we give the two incident rows opposite mean imaginary coordinates, or give the single incident row mean imaginary coordinate zero.
+
+We solve for the part of each simple coefficient with zero row mean. On a cylinder with two rows we also impose the mean equation on the outgoing row, the row joining it to the sheet above. This suffices because the sum of the simple coefficients on a cylinder is proportional to the difference of the horizontal means of $\cH_l$ on its two ends, by the residue theorem. These means will both be zero. Similarly we first impose \eqref{eq:constants} modulo the row mean. Its means determine the cylinder translations successively up to a common translation. At $Y_j$ we set the translation of the lowest cylinder to zero. At $Z_j$ we center the two cylinders by reflection across $\Pi_0$, with common second coordinate of the translations zero. We retain reflection across $x_2=0$ at $Y_0$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/necks.pdf}
+\caption{Two rows incident to the same cylinder $S_i$. On the left the centers in the parameter plane are staggered by half a period. Their signed vertical residues on $S_i$ are $q_{i-1}$ and $-q_i$. The difference of their imaginary coordinates is $\upsilon_i$. On the right the leading catenoidal profiles show how the offset separates adjacent necks in horizontal projection. Vertical distances are exaggerated.}
+\label{fig:necks}
+\end{figure}
+
+\subsection{One neck per row in a period}
+
+For the unit end directions of \Cref{sec:profile} we first solve the problem with $n=1$. Repeating this solution gives the reference column for any $n$, since the sine product formula~\cite[Eq.~4.21.35]{DLMF} gives
+\[
+ \sum_{\nu=0}^{n-1}G_n(z-\nu)=G_1(z).
+\]
+To compare affine ends we use their intercepts in space. If $(\zeta,\zeta_3)$ are the second and third constant terms in local units and the flux is $(0,c,s)$, the intercept at the center of the column is $\zeta_3-(s/c)\zeta$. Write $H_{l,j}^\pm$ for these local intercepts at $Y_j$ and $K_j^\pm$ for those on the upper cylinder at $Z_j$. We use $L_i=\log(1/q_i)$.
+
+\Needspace{4\baselineskip}
+\begin{proposition}\label[proposition]{pr:single}
+For $a$ sufficiently small and $M_0$ sufficiently large the isolated column has a solution of the matching and pole equations with the stated symmetries. Its sites have imaginary coordinates $O(\delta)$ and its parameters $\tau_i$ are real, with
+\[
+ \tau_i=\tfrac14 q_i^2(1+O(a^2)).
+\]
+The intercepts at $Y_j$ satisfy
+\begin{equation}\label{eq:intercept}
+ H_{1,j}^\pm=O(a),\qquad H_{i+1,j}^\pm-H_{i,j}^\pm=2q_i L_i+O(q_i).
+\end{equation}
+At $Z_j$ one has $K_j^\pm=q_1 L_1+O(q_1)$. The constants in the second coordinate are $O(1+m\delta)$, and all intercepts are $O(aLm)$. These estimates hold in differences.
+\end{proposition}
+
+\begin{proof}
+The equations for the nonconstant Laurent coefficients and the double pole can be solved at fixed punctures. The simple pole then determines the relative position of two rows, and the constant equation yields the intercepts. We give the estimates with the weight $q_i$ at each row, since $\min_i q_i$ tends to zero.
+
+Fix $r_*<r<1/32$. On each disk use the norm $\sum_{k\ge1}|a_{le,k}|r^k$ on the positive Taylor coefficients. The two sites on one cylinder are separated by at least $1/2$ in real coordinate. By Cauchy's formula the contribution from $b_kP_{1,k}$ to the regular expansion on either disk, including the constant, has norm at most $C^k|b_k|$. At the same site we first subtract the pole. For $|\tau_i|\le q_i^2$, substitution of \eqref{eq:principal} in the positive coefficients is therefore a contraction of norm $O(a^2)$ in the supremum over the disks.
+
+The horizontal part of $a_{le,1}$ is $(1,-\ii)+O(a^2)$ and its vertical part is $O(q_i)$, since $a\delta\lesssim q_i$ and adjacent residues are comparable. For $k\ge2$, the bounds are $C^ka q_i$ horizontally and $C^k q_i$ vertically. The logarithms have these bounds by \eqref{eq:tilts}, and the principal parts contribute at most $C^kq_i^2$. In particular,
+\begin{equation}\label{eq:laurentbounds}
+ |b_{le,k}|\le (Cq_i^2)^k .
+\end{equation}
+The upper double equation has leading terms $|F_i|^2/2-2\overline{\tau_i}$. After division by $q_i^2$ the error and its derivative in the variables $\tau_h/q_h^2$ are $O(a^2)$ in supremum norm. A second contraction gives the claimed value of $\tau_i$, real by reflection in $x_1=0$. Differentiating both contractions gives the same bounds for the derivatives in the imaginary positions and for differences of data.
+
+On cylinder $i$, $2\le i\le m$, let $\upsilon_i$ denote the imaginary coordinate of the outgoing site minus that of the incoming one. Since $\partial_yG_1(1/2+\ii y)=\pi\tanh(\pi y)$, the outgoing simple expression in \eqref{eq:Hopfpoles} divided by $\ii$ is
+\begin{equation}\label{eq:rowforce}
+ F_i\cdot \mathbf B_i+\pi F_i\cdot F_{i-1}\tanh(\pi \upsilon_i)+E_i .
+\end{equation}
+The derivative of $E_i/(q_iq_{i-1})$ with respect to $\upsilon=(\upsilon_i)_{2\le i\le m}$ is $O(a^2)$ in supremum norm. At $\upsilon=0$ this quotient is $O(a^2\delta)$. Indeed it vanishes by reflection in $y=0$ when $r_i$ and $\gamma_l$ are all zero. Restoring these coefficients changes the horizontal logarithmic vectors by $O(a\delta q_i)$ and the vertical affine coefficients by $O(a\delta)$. The correction to $a_1$ from the principal parts contains a factor $q_i^2$. In $b_1\cdot a_2$ the horizontal product is $O(q_i^2 a q_i)$ and the vertical one is $O(q_i^4)$, with the change of the vertical part of $b_1$ bounded by $Cq_i^2a\delta$. Higher orders form a geometric series. The same bounds apply in differences.
+
+Since $F_i\cdot F_{i-1}\asymp q_iq_{i-1}$, \eqref{eq:reltilt} permits inversion of the hyperbolic tangent in \eqref{eq:rowforce} on a fixed neighborhood of zero. The error is contractive and gives $\upsilon_i=O(\delta)$. On cylinders with one row there is no relative position to determine. The remaining simple equations follow because the end fluxes have unit length, so the means of $\cH_l$ vanish at infinity.
+
+In \eqref{eq:constants} the regular third components before translation are $O(q_i)$, and the corresponding second components are $O(\delta)$ by the same reflection. The increments of the translations in height and in the second coordinate are consequently
+\[
+ -q_i\log|\tau_i|+O(q_i)=2q_iL_i+O(q_i),\qquad
+ O(\delta)+O(|r_i|L_i)=O(\delta).
+\]
+On the two ends the logarithms contribute $\mp\pi\sum_{e\in l}\sigma_{le}F_e\im z_{le}$ to the constants, and only $P_{1,1}$ among the principal parts has nonzero limiting values. In passing to a difference of intercepts we must also multiply the accumulated horizontal translation by the change of slope. The product is $O(a m^{-2}m\delta)$ except at row $b$, where it is $O(a m\delta^2)$, and at the first row, where the initial translation is zero. In each case it is $O(q_i)$. This proves \eqref{eq:intercept}. At $Z_j$ reflection halves the increment of height. Finally $\max q_iL_i\lesssim aL$, and differentiation of $q\log(1/q)$ gives the stated difference estimates.
+\end{proof}
+
+\section{Perturbations of a column}\label{sec:incident}
+
+The spacing $d_j$ is a period of the isolated column. The adjacent columns need not have this period. We must therefore allow perturbations on the full cylinder, and in particular estimate the effect of an incoming harmonic of wavelength one as $d_j\to0$.
+
+\subsection{Harmonic functions on the ends}
+
+In physical units, with $y=0$ at the parameter origin of the column, incoming and outgoing terms on its right and left ends have the respective forms
+\begin{equation}\label{eq:waves}
+ I_k^\pm e^{2\pi\ii kx\pm2\pi|k|y},\qquad
+ O_k^\pm e^{2\pi\ii kx\mp2\pi|k|y},\qquad k\in\Z\setminus\{0\}.
+\end{equation}
+The two incoming series together give $I_l$ in \eqref{eq:X} after the change to local units. Let $J_k^\pm$ denote the decaying coefficients on the two ends produced by the logarithms and principal parts. The full outgoing coefficients are
+\begin{equation}\label{eq:through}
+ O_k^+=J_k^++I_k^-,\qquad O_k^-=J_k^-+I_k^+ .
+\end{equation}
+Indeed, the incoming term on the left already decays on the right, and conversely. This contribution will enter both the matching of the maps and the mean conformality equation.
+
+For a fixed $k$ the norm of an array of coefficients is Euclidean over all ends and components. We use the weighted norms
+\[
+ \|I\|_+=\sum_{k\ne0}e^{8\pi d_j |k|}\|I_k\|,\qquad
+ \|O\|_-=\sum_{k\ne0}e^{-8\pi d_j |k|}\|O_k\|.
+\]
+A polynomial bound means a bound $C(1+m_j)^C$, where $C$ may depend on the fixed parameters but is independent of $j$ and of the allowed choice of $n_j$. At $Z_j$ we use the same $m_j$ for these bounds, although the column has only one row. We call a column repeated if its index is beyond the initial interval with $n_j=1$.
+
+\Needspace{4\baselineskip}
+\begin{proposition}\label[proposition]{pr:response}
+For $a,\ve,c_*$ sufficiently small, $M_0$ sufficiently large and a sufficiently long initial interval, the following holds. Each repeated $Y_j$ has a number $\rho_j$ in a fixed compact subinterval of $(0,\infty)$, determined by its isolated unit directions and independent of $n_j$. Its change under a change of these data is at most $C_a\kappa$.
+
+Suppose the prescribed end vectors satisfy total balance and differ by at most $\epsilon_b$ per end from the unit directions. Impose the symmetries of \Cref{sec:maps}. For $\|I\|_++\epsilon_b$ smaller than the reciprocal of a polynomial, one can choose column parameters with the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item The parameters, translations and intercepts change from the isolated values by at most a polynomial times $\|I\|_++\epsilon_b$. They solve the equations of \Cref{sec:maps} with the indicated simple pole conditions at all $Z$ columns and all initial $Y$ columns. At a repeated $Y_j$ they solve them provided
+\begin{equation}\label{eq:dist}
+ \dist\left(\frac{n_j\rho_j}{2m_j},\Z\right)\ge\frac18 .
+\end{equation}
+\item The outgoing coefficients have the expansion
+\begin{equation}\label{eq:expansion}
+ O=O^{(0)}+\mathcal T I+\mathcal R,
+\end{equation}
+where $O^{(0)}$ is supported on multiples of $n_j$. Both $\|O^{(0)}\|_-$ and the operator norm of $\mathcal T$ from $\|\cdot\|_+$ to $\|\cdot\|_-$ have polynomial bounds, and $\|\mathcal R\|_-$ is bounded by a polynomial times $\epsilon_b+\|I\|_+^2$.
+\item For some fixed $\alpha>0$, the restriction of $\mathcal T$ to inputs and outputs with $0<|k|\le\alpha m_j$ at a repeated column is diagonal in $k$. Each diagonal operator has norm at most $C_a$.
+\end{enumerate}
+The polynomial estimates hold locally in differences, including the dependence of $\mathcal T$ on the unit directions. For $\mathcal R$ the Lipschitz bounds in $I$, the end perturbation and the unit directions are polynomial multiples of $\epsilon_b+\|I\|_+$, $1$ and $\epsilon_b+\|I\|_+^2$, respectively. For the changes in \textup{(i)} the corresponding factors are $1$, $1$ and $\epsilon_b+\|I\|_+$.
+\end{proposition}
+
+Only the uniform bound in \textup{(iii)} can be used for the repeated passage of a low frequency from one column to the next. A polynomial loss is harmless for the remaining terms because their frequencies are high or they are at least quadratic in the small data. The freedom to choose parameters even when \eqref{eq:dist} fails will allow us to determine the $n_j$ after solving the equations between columns.
+
+\subsection{A variational formula for the matching equations}
+
+The linearized equations must allow variations of the horizontal residues and independent motions of the two punctures at a neck. We retain all of these variables in a single symmetric form. For a harmonic test function $f$ at $z_{le}$ with Taylor coefficients $a_k(f)=2\partial_z^k f(z_{le})/k!$, set
+\[
+ \mathcal D_{le} f=\sigma_{le} F_e\cdot f(z_{le})
+ -\sum_{k\ge1} k\,\re\big(b_{le,k}\cdot a_k(f)\big).
+\]
+When applied to a scalar kernel, $\mathcal D_{le}$ has vector values, and in a product we contract the vector indices. We extend this real distribution complex-linearly, so its term of order $k$ acts by
+\[
+ -\frac{b_{le,k}\cdot\partial_z^k+
+       \overline b_{le,k}\cdot\partial_{\overline z}^k}{(k-1)!}.
+\]
+Let $G_n^\circ(z-z')$ denote the kernel $G_n(z-z')$ with $\log|z-z'|$ subtracted on the diagonal before taking any derivatives. With the means of the residues fixed, consider
+\begin{align}
+ \cA={}&\sum_{l,e}\mathcal D_{le} X_l^0+
+ \frac12\sum_l\sum_{e,f\in l}\mathcal D_{le}\mathcal D_{lf}G_n^\circ
+ \notag\\
+ &+\sum_e\left(\tfrac12 |F_e|^2\log|\tau_e|
+ +\sum_{k\ge1} k\,\re\frac{b_{+,k}\cdot\overline b_{-,k}}{\overline{\tau_e}^{\,k}}\right).
+ \label{eq:action}
+\end{align}
+At the two incidences of a site we use representatives of the real coordinates near the same reference point. A constant translation of a cylinder contributes a fixed term, so $X_l^0$ may be used without these translations.
+
+Applying $\mathcal D_{lf}$ in the second variable of $G_n$ gives the summand of \eqref{eq:X} at $f$. Symmetry therefore cancels the factor $1/2$ on varying the double sum. Stationarity in $b$ gives \eqref{eq:principal}. After this substitution the coefficient of $\dd\log\bar\tau$ under the real part is the double expression in \eqref{eq:Hopfpoles}. Moving a puncture contributes $(k+1)a_{k+1}\dd z_{le}$ to $a_k$, giving the simple expression as the coefficient of $\dd z_{le}$. Finally, variations of the residues with zero row mean give \eqref{eq:constants} modulo its mean. Thus on every nonconstant character the desired linear operator is the Hessian of \eqref{eq:action}.
+
+For convergence one can first vary finite sums. At a stationary point use $b_{+,k}/\bar\tau^k$ and $b_{-,k}/\tau^k$ as the unknowns for the principal parts. They are conjugates of positive Taylor coefficients by \eqref{eq:principal}. On a set where these variables are bounded by $C^k$, the last series in \eqref{eq:action} is dominated by $\sum k(C^2|\tau|)^k$, and derivatives in the logarithmic parameters cost powers of $k$. The Taylor estimates in \Cref{pr:single} give geometric bounds for the kernel terms. The normalized equations have a bounded inverse in the Taylor norms after cancellation of the nonzero scalar factors at each order. In computing the Hessian we may use the original variables and substitute their stationary variations, since the first derivatives in $b$ vanish.
+
+\subsection{Horizontal Fourier modes}
+
+At the repeated solution, translation by one local unit commutes with the linearized equations before restriction by reflection in $x_1=0$. We choose $\alpha_i\in\{0,1/2\}$ congruent to $i/2$ modulo one. At the site with real coordinate $\alpha_i+\nu$ an amplitude $u_i$ stands for the variation $e^{\ii p(\alpha_i+\nu)}u_i$, where
+\[
+  p=2\pi k/n,\quad 0<p\le\pi,\qquad \theta=p/\pi,\qquad r=1-\theta .
+\]
+Conjugation gives the other half of the characters. We complexify the real Hessian, treating the real and imaginary parts of the original variables as independent real coordinates first. Its form is normalized per local period of length one, and inner products of amplitudes are Hermitian, conjugate-linear in the first argument. We use the convention that $x^2/2$ has Hessian one.
+
+For estimates as $p\to0$, we continue the kernel to all $0<p\le\pi$. Fourier expansion of the periodic logarithm with phase $p$ gives
+\begin{equation}\label{eq:Gphase}
+ \mathcal G_p(x,y)=-\pi\sum_{\nu\in\Z}
+ \frac{\exp(\ii(2\pi\nu+p)x-|2\pi\nu+p||y|)}{|2\pi\nu+p|}.
+\end{equation}
+Indeed each Fourier coefficient solves the one-dimensional equation with source $2\pi\delta_0$ and decays at both ends. At an allowed phase this is the sum of translates of $G_n$ weighted by the character. The diagonal subtraction is the one in \eqref{eq:action}.
+
+The term with $\nu=0$ is singular as $\theta\to0$. Define
+\[
+ C_p=e^{-\ii p x}\cosh(py),\qquad S_p=e^{-\ii p x}\sinh(py),
+ \qquad \mathcal D_l=\sum_{e\in l}\mathcal D_{le}.
+\]
+In the Hessian term pairing first variations of $\mathcal D_l$ we split off
+\begin{equation}\label{eq:pole}
+ -\theta^{-1}|\dot{\mathcal D}_l C_p|^2+
+  \theta^{-1}|\dot{\mathcal D}_l S_p|^2 .
+\end{equation}
+The phase $e^{\ii p \alpha_i}$ is included in the variation at each incident row, with one representative per row. These reference phases are held fixed when differentiating in the positions. The two squares come from $-\theta^{-1}e^{\ii p(x-x')}\cosh(p(y-y'))$. In particular the remaining kernel in the difference coordinate $z=x+\ii y$ is
+\[
+ \mathcal G_p^{\rm reg}(z)=\mathcal G_p(z)+\theta^{-1}e^{\ii p x}\cosh(py).
+\]
+Its derivatives are
+\begin{equation}\label{eq:regder}
+ \partial_z\mathcal G_p^{\rm reg}=\frac{\pi}{2}e^{\ii p z}\cot(\pi z),
+ \qquad
+ \partial_{\bar z}\mathcal G_p^{\rm reg}=\frac{\pi}{2}e^{\ii p\bar z}\cot(\pi\bar z).
+\end{equation}
+For $y>0$ the positive frequencies give $-\pi\ii e^{\ii p z}/(1-e^{2\pi\ii z})$ before the addition of $\pi\ii e^{\ii p z}/2$. The negative frequencies for $y<0$ give the same derivative, and the other two geometric series give the second identity. At $z=\ii$ the terms with $\nu\ne0$ and the term $\sinh(p)/\theta$ are smooth in signed $p$ through zero. Hence \eqref{eq:regder} gives a smooth family with value $G_1$ at zero, including on the diagonal after subtraction. On the disks in use the Taylor coefficients of order $k$ are bounded by $C^k$, also after a fixed number of derivatives in $p$.
+
+For each sheet we express the negative square of \eqref{eq:pole} as the stationary value in a three-vector $U_l$ of
+\begin{equation}\label{eq:auxpole}
+ \theta |U_l|^2+2\re\ang{U_l}{\dot{\mathcal D}_l C_p}.
+\end{equation}
+At small $p$ its horizontal components must be combined with translations of the parameter cylinder. Let $\xi_i,\eta_i$ be the common displacements of the two sides of a neck in physical horizontal coordinates expressed in local units, and let $\mathbf d_i=(\mathbf d_i^x,\mathbf d_i^y)$ be half their difference. Denote by $\eta_l^0$ the mean of the adjacent $\eta_i$'s on cylinder $l$. With a horizontal translation $\mathbf R_l$ and a scalar $t_l$ we make the invertible substitution
+\begin{align}
+ U_l&=(\mathbf R_l^x,\mathbf R_l^y,t_l+\gamma_l \mathbf R_l^y-(\gamma_l-\gamma_{m+1})\eta_l^0),\label{eq:U}\\
+ \dot z_{le}&=\left(\xi_i+\sigma_{le}\mathbf d_i^x-\mathbf R_l^x,\
+                (\eta_i+\sigma_{le}\mathbf d_i^y-\mathbf R_l^y)/\beta_l\right).
+ \label{eq:positions}
+\end{align}
+Here $\dot z_{le}$ is written as a pair of real coordinates before complexification. Translation by $\mathbf R_l$ at zero frequency has no effect on the equations. The last term in \eqref{eq:U} accounts for the change of height when an inclined cylinder moves in the second coordinate. Subtracting the inclination of the top sheet uses the small slope differences on the last $\ell_0$ sheets in \eqref{eq:tilts}.
+
+\section{The second variation}\label{sec:character}
+
+The motion of an entire column in the periodic direction costs very little at long wavelengths. The derivative estimates must distinguish such a motion from a displacement of the bottom row relative to the other rows. In the second direction, allowing the two punctures of a neck to move separately will produce the extra square in \eqref{eq:mainform} below.
+
+On arrays indexed by the rows let $(\nabla W)_l=W_{l-1}-W_l$, $1\le l\le m+1$, with $W_0=W_{m+1}=0$, and put $A=\nabla^*\nabla$. For a displacement $u$ write $W=qu$, that is, $W_i=q_i u_i$. Define
+\begin{align}
+ D(u)^2&=\sum_{i=1}^{m-1}q_iq_{i+1}|u_{i+1}-u_i|^2,&
+ E(u)^2&=D(u)^2+\theta^2\|W\|^2,\notag\\
+ J(u)^2&=E(u)^2+\theta|W_1|^2,&
+ H_0(u)&=E(u)^2-\theta\|\nabla W\|^2 .\label{eq:norms}
+\end{align}
+We use $W_x=q\xi$ and $W_y=q\eta$. For the residue variation $(h^x,h^y,v)$ put $h=(h^x,h^y)$. The norm for the vertical component $v$ and the auxiliary variable $t$ is
+\begin{equation}\label{eq:Znorm}
+ \mathcal V(v,t)^2=\sum_i L_i |v_i|^2+\theta\|t\|^2+
+                  \sum_i |(\nabla^*t)_i|^2/L_i .
+\end{equation}
+The first difference operator arising from the relative displacements is
+\begin{equation}\label{eq:Kop}
+ (\cL_\theta W)_i=(q_{i-1}-q_{i+1})W_i/q_i+r(W_{i+1}-W_{i-1}).
+\end{equation}
+
+Unless stated otherwise, the estimates in this section concern repeated $Y_j$ with $m^{-2}\le\theta\le1$, and the single-row columns at $Z_j$ with $0<\theta\le1$. We may take $j$ sufficiently large in the repeated portion, depending on $a$, so that $\delta\sqrt m$ is as small as required. On the other $Y$ columns there are no nonconstant characters.
+
+\Needspace{4\baselineskip}
+\begin{proposition}\label[proposition]{pr:form}
+The stationary equations in $b,\tau,\mathbf d,h,\mathbf R$ are invertible. Their elimination gives the form
+\begin{align}
+ \cQ={}&\pi^2 E(\xi)^2 -\pi^2 H_0(\eta)
+ -\frac{\pi^4}{2}\sum_i L_i q_i^2 |(\cL_\theta W_y)_i|^2 \notag\\
+ &+4\re\big(\ii\pi\theta\ang{W_x}{v}\big)
+ -2\sum_i L_i|v_i|^2+\ang{v}{K_\theta v}
+ +\theta\|t\|^2+2\re\ang{t}{\nabla(v-\ii p W_x)}
+ +\mathcal E .\label{eq:mainform}
+\end{align}
+The Hermitian operator $K_\theta$ has bounded norm. With $\mathcal X=E(\xi)+\mathcal V(v,t)$ and $\mathcal Y=J(\eta)$, the restrictions and the mixed part of the error on $(\xi,v,t)$ and $\eta$ satisfy
+\begin{equation}\label{eq:formerror}
+ |\mathcal E_{xx}|\le Ca \mathcal X^2,\qquad
+ |\mathcal E_{yy}|\le Ca^2 \mathcal Y^2,\qquad
+ |\mathcal E_{xy}|\le Ca^4 \mathcal X\mathcal Y .
+\end{equation}
+The bounds on $K_\theta,\mathcal E$ hold also for $\theta\partial_\theta$ of their coefficients in the same norms, and in differences.
+
+An incident field $e^{\ii p x}(I_l^c\cosh(py)+I_l^s\sinh(py))$ in local units induces a linear functional of norm at most $C\sqrt\theta\,\|(I^c,I^s)\|$ in the dual of $\mathcal X+\mathcal Y$. At a solution of the linearized equations the outgoing coefficients at this frequency satisfy
+\begin{equation}\label{eq:outcontrol}
+ \sqrt{\theta}\,\|O\|\le C\left(\mathcal X+\mathcal Y+\sqrt{\theta}\,\|(I^c,I^s)\|\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first bound the contributions of the principal parts. Next we compute the singular part of the kernel using the two moments in \eqref{eq:pole} and the regular part using \eqref{eq:regder}. This leaves a uniformly invertible system for the relative displacements, horizontal fluxes and translations. In the estimates for $\xi$ we must avoid even a small multiple of $\theta|(W_x)_1|^2$, since $E(\xi)$ does not control this term uniformly at the lowest frequencies.
+
+We use the inequalities
+\begin{align}
+ \max_i |W_i|^2&\lesssim m^{-1}\|W\|^2+D(u)\|W\|,\qquad
+ \|W\|^2\lesssim m|W_1|^2+m^2D(u)^2,\label{eq:trace}\\
+ \sqrt\theta\,\|\nabla W\|&\lesssim J(u),\qquad
+ \|\cL_\theta W\|\lesssim E(u).\label{eq:diffcontrol}
+\end{align}
+For the first, each $i$ lies in an interval of length at least $cm$ on which $q_k\ge c q_i$. Telescoping $|u|^2$ there proves the estimate. For $k\le i$ we also have $q_k\ge c q_i$, giving the second estimate by summing first differences. By \eqref{eq:qsize} and \eqref{eq:qdiff} the sum of $|(q_{i+1}-q_i)/q_i|^2$ is bounded. Hence $\|\nabla W\|^2\lesssim D(u)^2+\max|W_i|^2$, and \eqref{eq:trace} gives the bound for $\sqrt\theta\|\nabla W\|$ in the ranges $\theta m\ge1$ and $\theta m\le1$. At $r=1$ the terms of $\cL_\theta W$ reduce to weighted differences of $u$. This proves \eqref{eq:diffcontrol}, also valid for one row.
+
+\medskip\noindent
+\emph{The principal parts.}
+After \eqref{eq:auxpole} the Taylor coefficients of the regular part come from $\mathcal G_p^{\rm reg}$, the positive square in \eqref{eq:pole} and the field $U_l e^{\ii p x}\cosh(py)$. The first two kernels have uniform Taylor bounds. Write $f=(h,v)$, $u=(\xi,\eta)$ and
+\[
+ \mathcal N=E(\xi)+E(\eta)+\|q \mathbf d\|+\|f\|+\theta(\|\mathbf R\|+\|t\|).
+\]
+We take the square sum over incidences with a fixed Taylor weight. At fixed $b,\tau$ the variations of the positive coefficients at the moving punctures have norm $O(\mathcal N)$. Indeed, at $p=0$ a common displacement on one cylinder leaves these coefficients unchanged, so only differences multiplied by adjacent residues occur. Changing $p$ changes their coefficients by $O(\theta)$. Differentiating the field costs $O(\theta |U_l|)$, where $|\gamma_l-\gamma_{m+1}|\le C\delta q_i$. Fixed principal parts have the extra factor $O(a)$ by \eqref{eq:laurentbounds}.
+
+The equations \eqref{eq:principal} and the double equation give
+\begin{equation}\label{eq:germbounds}
+ \norm{\dot\tau/q^2}\lesssim \|f/q\|+\mathcal N,\qquad
+ \norm{\dot b_k/q^{2k-1}}\le C^k(\|f\|+a\mathcal N).
+\end{equation}
+To see the weight in the second estimate, let $V$ be the norm of the variation of the positive coefficients. Substitution of \eqref{eq:principal} in the double equation gives an invertible diagonal leading term for $\dot\tau/q^2$. Multiplication by $q$ before taking norms yields
+\[
+ \|q\dot\tau/\tau\|\lesssim\|f\|+aV,\qquad
+ \|\dot b_k/q^{2k-1}\|\le C^k(\|q\dot\tau/\tau\|+aV).
+\]
+On the other hand $V\le C\mathcal N+C\sum_{k\ge1}C^k\|\dot b_k\|$. The coefficient on $V$ after substitution is $O(a^2)$, proving \eqref{eq:germbounds} and invertibility in these variables.
+
+In the second derivative of the kernel term of \eqref{eq:action}, $\dot{\mathcal D}\dot{\mathcal D}$ acts on $\mathcal G_p$ while $\ddot{\mathcal D}$ pairs with the unperturbed potential. The latter uses $G_1$, since the two conjugate phases cancel at one site. The logarithm of $|\tau|$ contributes $-2\sum L_i|f_i|^2$ up to a bounded form on $f$. The correction from taking stationary values in $b,\tau$ is bounded by
+\begin{equation}\label{eq:principalerror}
+ C\big(\|f\|^2+a\|f\|\mathcal N+a^2\mathcal N^2\big).
+\end{equation}
+Indeed the Schur complement pairs the stationary variations with the mixed derivatives. If $a_k'$ denotes the variation of the regular coefficient at fixed $b,\tau$, the two pairings from the kernel and the logarithmic term are bounded by
+\[
+ C\sum_{k\ge1}k\|\dot b_k\|\,\|a_k'\|+
+ C\|f\|\|q\dot\tau/\tau\|.
+\]
+The assertion follows from \eqref{eq:germbounds} and $\|a_k'\|\le C^k\mathcal N$. We use the corresponding polarized bounds for mixed terms.
+
+At fixed principal parts, consider a pair of distributions on one cylinder, with displacements $P$ and $P+D'$ after removal of the reference phases. The coefficient of $P^*P$ in the regular position form vanishes to second order at $p=0$. Translation invariance gives the constant term. In the two orders of the pair the linear terms are $\ii p H$ and $-\ii p H^\mathsf T$ with $H$ real symmetric, by conjugation at $-p$ and commutation of the spatial derivatives in the difference coordinate. This also applies to a self-interaction after diagonal subtraction. The coefficient of $P^*D'$ vanishes to first order, and $\mathbf R_l$ cancels in $D'$ by \eqref{eq:positions}. Thus pair coefficients bounded by $C\mu q_iq_k$ contribute in total at most
+\[
+ C\mu\left(D(u)^2+\|q \mathbf d\|^2+
+          \theta^2(\|qu\|^2+a^2\|\mathbf R\|^2)\right),
+\]
+where $D(u)^2=D(\xi)^2+D(\eta)^2$. For pairs involving a fixed principal part one may take $\mu=a^2$. Indeed the horizontal part of the logarithmic vector is $O(a q_i)$ and the vertical part of $b_{i,1}$ is $O(a q_i^2)$. Two first principal parts have product $O(q_i^2q_k^2)$ and higher products sum geometrically. A term involving $f$ and a fixed principal part is bounded by $Ca\|f\|\mathcal N$ by the same translation argument.
+
+\medskip\noindent
+\emph{The singular Fourier coefficient.}
+At $p=0$ the terms from the affine map and \eqref{eq:auxpole} add to
+\begin{align}
+ 4\re\ang{\mathbf d}{h}+2\re\ang{t}{\nabla v}
+ +2\re\sum_{l,i\sim l}\overline v_i
+ \left(\sigma_{li}(\gamma_l-\gamma_{m+1})(\eta_i-\eta_l^0)+\gamma_l \mathbf d_i^y\right).
+ \label{eq:affinecancel}
+\end{align}
+Here $i\sim l$ means that row $i$ is incident to cylinder $l$, and $\sigma_{li}$ is its sign on this cylinder. The terms in $\mathbf R$ cancel, as do the two terms containing $\gamma_{m+1}\eta_i$. The two coefficients of $\bar v_i$ in parentheses are bounded in square sum norm by $C\delta D(\eta)$ and $Ca\delta\|\mathbf d\|$, respectively.
+
+Write $(P_{li}^x,P_{li}^y)$ for the pair in \eqref{eq:positions}. Expansion of the two moments gives
+\begin{align}
+ \dot{\mathcal D}_l C_p
+ &=\sum_{i\sim l}\sigma_{li} f_i-\ii p\sum_{i\sim l}\sigma_{li} F_i P_{li}^x+\mathcal R_l^c,\notag\\
+ \dot{\mathcal D}_l S_p
+ &=p\sum_{i\sim l}\sigma_{li} F_i P_{li}^y+\mathcal R_l^s .\label{eq:moments}
+\end{align}
+For the logarithms the remainders use $\cosh(py)-1=O(p^2\delta^2)$, $\sinh(py)=O(p\delta)$ and their derivatives. For the principal parts, moving a point differentiates the test function at least twice, and varying a coefficient differentiates it at least once. Consequently
+\begin{equation}\label{eq:momerror}
+ \|\mathcal R^c\|+\|\mathcal R^s\|
+ \le C\theta\big((a+\delta)\|f\|+(a+\delta)\mathcal N
+                   +(a+\delta)\theta a\|\mathbf R\|\big).
+\end{equation}
+For example the position terms of order $p^2$ are bounded by $Cp^2\sum_{i\sim l}(\delta q_i+q_i^2)|P_{li}|$ and the varying principal parts satisfy \eqref{eq:germbounds}. For $\eta$ alone the factor $a+\delta$ can be replaced by $C(a^2+\delta)$ in the vertical component of $\mathcal R^s$, since the fixed principal vector has vertical component $O(a q_i^2)$ and $\|\dot b_1\|\lesssim a^2\mathcal N$ when $f=0$.
+
+At $\mathbf d=\mathbf R=0$ the term of order $p$ in $\dot{\mathcal D}_l C_p$ paired with $t$ gives $-2\re\ang{t}{\ii p\nabla W_x}$. Pairing with $\ex\mathbf R_l^x+(\mathbf B_l/\beta_l)\mathbf R_l^y$ would also give a term linear in $p$ on a common displacement. This term vanishes exactly, since
+\begin{equation}\label{eq:perp}
+ \sum_{i\sim l}\sigma_{li} F_i=(\bvec_l^+-\bvec_l^-)/(2\pi)
+                  \ \perp\ \ex,\mathbf B_l .
+\end{equation}
+The orthogonality is the identity $(\bvec_l^+-\bvec_l^-)\cdot(\bvec_l^++\bvec_l^-)=0$ for the two unit end directions. The remaining displacement differences pair with $\mathbf R$ with norm at most $Ca\theta(D(\xi)+\|q\mathbf d\|)$ by \eqref{eq:tilts}.
+
+For $g_l=(\gamma_l-\gamma_{m+1})\eta_l^0$ we claim
+\begin{equation}\label{eq:gcontrol}
+ \sqrt\theta\|g\|\lesssim\delta\sqrt m\,J(\eta),\qquad
+ \theta|\ang{g}{\nabla W_x}|\lesssim\delta\sqrt m\,J(\eta)E(\xi).
+\end{equation}
+The first estimate uses \eqref{eq:trace} when $\theta m\le1$ and $\sqrt\theta\le\sqrt m\,\theta$ otherwise. For the second, differences of $\xi$ cost at most $C\delta\theta\|W_y\|D(\xi)$. Up to $b$, differences of $q$ also give a term bounded by $C\delta\theta\max|W_x|\max|W_y|$ since the relative variation there is bounded. On the last interval write $\xi_i=\xi_b+(\xi_i-\xi_b)$. The constant part has the same bound, using $\sum_{i=b}^{m-1}|q_{i+1}-q_i|\lesssim a$. The remaining part uses
+\begin{equation}\label{eq:hardy}
+ (a/\ell_0)^2\sum_{i=b}^m|\xi_i-\xi_b|^2\lesssim D(\xi)^2 .
+\end{equation}
+The dual form of the discrete Hardy inequality~\cite[preprint, Eq.~(0.1)]{Hardy} is
+\[
+ \sum_{k\ge1}\left|\sum_{h\ge k}a_h/h\right|^2\le4\sum_{h\ge1}|a_h|^2 .
+\]
+With $z_h=\xi_{m+1-h}-\xi_b$ for $1\le h\le\ell_0$ and $a_h=h(z_h-z_{h+1})$ for $h<\ell_0$ (zero otherwise), \eqref{eq:qsize} gives \eqref{eq:hardy}. Thus the cost is at most $C\delta\theta\|W_y\|D(\xi)$. Finally \eqref{eq:trace} and $\theta\ge m^{-2}$ imply $\sqrt\theta\max|W_y|\lesssim J(\eta)$ and $\sqrt\theta\max|W_x|\lesssim\sqrt m E(\xi)$. For one row $g=0$.
+
+At $\mathbf d=\mathbf R=0$ the positive square in \eqref{eq:pole} has leading term $\pi^2\theta\|\nabla W_y\|^2$. Replacing $\beta_l$ by one costs $Ca^2J(\eta)^2$. The horizontal residues contribute at most $Ca\delta\sqrt m\,J(\eta)$ to the weighted norm by \eqref{eq:tilts} and \eqref{eq:trace}. Including the remaining variables, \eqref{eq:momerror} gives
+\begin{equation}\label{eq:sinbound}
+ \theta^{-1/2}\|\dot{\mathcal D} S_p\|
+ \lesssim J(\eta)+E(\xi)+\|f\|+\|q \mathbf d\|+
+                          a\sqrt\theta(\|\mathbf R\|+\|t\|).
+\end{equation}
+
+\medskip\noindent
+\emph{The regular logarithmic terms.}
+We first place the sites on $y=0$, take $F_i=q_i\ez$, $\beta_l=1$ and omit the principal parts. By \eqref{eq:regder} and the cotangent expansion~\cite[Eq.~4.19.6]{DLMF},
+\[
+ \partial_x\mathcal G_p^{\rm reg}(x)=
+ \pi e^{\ii p x}\cot(\pi x)
+ = x^{-1}+\ii p-(\pi^2/3+p^2/2)x+O(x^2).
+\]
+At a half-period the first derivative vanishes, and the second derivative after removal of the reference phase is $-\pi^2$. At a diagonal point the difference of second derivatives between the unperturbed and regular potentials is $p^2/2$. Opposite signs on the two rows of a cylinder, harmonicity and the vanishing mixed spatial derivative give $\mathcal W_p(P^x)-\mathcal W_p(P^y)$ for the position form, where
+\begin{equation}\label{eq:bared}
+ \mathcal W_p(P)=
+ \pi^2\sum_{i=1}^{m-1}q_iq_{i+1}|P_{i+1,i}-P_{i+1,i+1}|^2
+ +\frac{p^2}{2}\sum_l\sum_{i\sim l}q_i^2 |P_{li}|^2 .
+\end{equation}
+For the mixed position and residue terms the first derivative at a diagonal point is $\ii p$ after subtraction, giving $2\re(\ii p\sum_{l,i\sim l}\overline{P^x_{li}}q_i v_i)$. At $\mathbf d=\mathbf R=0$ the regular terms in $\xi,v$ are therefore
+\[
+ \pi^2 E(\xi)^2+4\re(\ii\pi\theta\ang{W_x}{v})+\ang{v}{K_\theta^{\,0}v}
+\]
+with $\|K_\theta^{\,0}\|\le C$. The positive square in \eqref{eq:pole} changes $-\pi^2 E(\eta)^2$ to $-\pi^2 H_0(\eta)$.
+
+We also need the term linear in the relative displacement $\mathbf d^y$. In $-\mathcal W_p(P^y)$ its coefficient, after division by $2\pi^2q_i$, is
+\[
+ (q_{i-1}-q_{i+1})\eta_i+(W_y)_{i+1}-(W_y)_{i-1}.
+\]
+The upper and lower diagonal terms cancel. The positive square contributes $\theta((W_y)_{i-1}-(W_y)_{i+1})$ with the same normalization. Together these give
+\begin{equation}\label{eq:dhleading}
+ 2\pi^2\re\ang{\mathbf d^y}{q\cL_\theta W_y}.
+\end{equation}
+In particular \eqref{eq:diffcontrol} bounds this coupling using $E(\eta)$ alone.
+
+On restoring the actual positions and fluxes, the common translation estimate above bounds the change of the regular position form by
+\[
+ C(a^2+\delta)\big(E(\xi)+E(\eta)+\|q\mathbf d\|+
+                                 a\theta\|\mathbf R\|\big)^2,
+\]
+since $|\beta_l-1|\lesssim a^2$ and the change of relative positions is $O(\delta)$. The terms mixing residues and positions pair $f$ with differences at zero and with $\theta$ times the positions in the remainder. The vertical residue is exactly $q_i$, so the change in the $\xi,v$ pairing is $O(\delta)\|v\| E(\xi)$. Horizontal residues cost $O(a\delta)\|h\|(E(\xi)+E(\eta))$. Translations in the regular terms carry at least one factor $\theta$ and a neighboring residue. In particular the $v,\mathbf R$ pairing costs $Ca\theta\|v\|\|\mathbf R\|$, and the regular form on $v$ remains bounded. These estimates and \eqref{eq:perp} exclude a term of order $\theta$ times the square of a common displacement in $x$.
+
+\medskip\noindent
+\emph{Eliminating the horizontal residues and translations.}
+The remaining auxiliary variables are measured by the Euclidean norm of
+\begin{equation}\label{eq:fastnorm}
+ (\mathbf d/\sqrt{L_i},\sqrt{L_i}h,\sqrt\theta \mathbf R).
+\end{equation}
+Their leading form is
+\[
+ 4\re\ang{\mathbf d}{h}-2\sum_i L_i|h_i|^2+\theta\|\mathbf R\|^2 .
+\]
+It has a bounded inverse in \eqref{eq:fastnorm}. To bound the error by $O(1/L+a\sqrt L)$ we use that a bounded form on $h$ costs $C/L$, $\|q\mathbf d\|\le Ca\sqrt L\|\mathbf d/\sqrt{L_i}\|$, and \eqref{eq:affinecancel}--\eqref{eq:sinbound} control the terms in $\mathbf R$. For the last term in \eqref{eq:affinecancel} we use $|\gamma_l|\sqrt{L_i}\lesssim a\delta\sqrt{\log(1/(c a\delta))}$ on the repeated $Y$ columns. For one row $\gamma_l=0$.
+
+In the $\eta$ block, the leading coupling \eqref{eq:dhleading} has norm at most $Ca\sqrt L\,\mathcal Y$. The error paired with $\mathbf d/\sqrt{L_i}$ or $\sqrt{L_i}h$ is $O(a\mathcal Y/\sqrt L)$ since the regular position error contributes $O((a^2+\delta)a\sqrt L\,\mathcal Y)$ and \eqref{eq:principalerror} contributes $O(a\mathcal Y/\sqrt L)$. The $O(a\mathcal Y)$ error paired with $\sqrt\theta\mathbf R$ comes from the two squares and the difference estimates. The leading auxiliary form decouples $\mathbf R$ from $\mathbf d,h$. Its stationary equation in $\mathbf d^y$ fixes
+\[
+ h^y=-\tfrac{\pi^2}2 q\cL_\theta W_y .
+\]
+Consequently $-2\sum L_i|h_i^y|^2$ gives the negative square in \eqref{eq:mainform}. The error in this stationary value is $O(a^2\mathcal Y^2)$, using $(1/L+a\sqrt L)a^2L=O(a^2)$. The direct error has the same bound by the vertical estimate after \eqref{eq:momerror}.
+
+In the $(\xi,v,t)$ block the direct error is $O(a\mathcal X^2)$ after allowing a bounded form on $v$. The auxiliary coupling costs $O(a\sqrt L \mathcal X)$ apart from bounded $v,h$ pairings and the $\mathbf d,v$ term of \eqref{eq:affinecancel}. A bounded $v,h$ pairing has norm $O(\|v\|/\sqrt L)$ against \eqref{eq:fastnorm}. Its cross term with $a\sqrt L \mathcal X$ is $O(a\mathcal X^2)$ and its own quadratic contribution can be included in $K_\theta$.
+
+For the mixed estimate, first set all imaginary positions, $\gamma_l$ and $r_i$ to zero. Reflection in $y=0$ separates $\eta,\mathbf d^y,h^y,\mathbf R^y$ from $\xi,v,t,\mathbf d^x,h^x,\mathbf R^x$. Restoring the odd data changes this separation by at most $C_a\delta\sqrt m$ in the indicated norms. Indeed the regular terms change by $O(\delta)$ in the difference estimates, and the two larger products from the singular term have the bounds in \eqref{eq:gcontrol} and the estimate preceding \eqref{eq:sinbound}. Scaling the odd data by the same factor while keeping $\beta_l$ fixed preserves \eqref{eq:perp}. Along this path the equations for $b,\tau$ have the same derivative bounds. The mixed estimate thus holds before and after taking stationary values. Starting the repeated columns sufficiently far out gives $C_a\delta\sqrt m\le a^4$. At $Z_j$ the symmetry is exact.
+
+The preceding Taylor estimates use the cancellations of the constant and linear terms at zero. One additional kernel derivative gives the same estimates for $\theta\partial_\theta$. For changes of data we differentiate the contractions and take differences in the pairings, using \eqref{eq:perp} at both data sets and the difference bounds for the odd data in the mixed term.
+
+\medskip\noindent
+\emph{The incoming and outgoing coefficients.}
+The incident function enters \eqref{eq:action} linearly via $\mathcal D_l$. Translating the variable $U$ in \eqref{eq:auxpole} replaces $\theta\|U\|^2$ by $\theta\|U-I^c\|^2$ for the cosine term, while the sine term adds $2\re\ang{I^s}{\dot{\mathcal D}S_p}$. In taking stationary values in the principal parts, the mixed derivatives with respect to the incident data are computed on the unforced variations. The second derivatives in the incident data at fixed remaining variables are $O(\theta)$ because the differentiated incident coefficients are $O(\theta)$. The dual estimate follows from \eqref{eq:gcontrol}, \eqref{eq:sinbound} and the bounded auxiliary inverse.
+
+At the stationary point $U-I^c=-\dot{\mathcal D} C_p/\theta$. Adding the decaying part of the incident function on each side to the contribution of the sites in \eqref{eq:Gphase} gives
+\begin{equation}\label{eq:outmoments}
+ O^\pm=\tfrac12(I^c\mp I^s)-\dot{\mathcal D}(C_p\pm S_p)/\theta .
+\end{equation}
+The variation of $\dot{\mathcal D}S_p$ induced directly by $I^s$ through the principal coefficients costs $O(\theta^2\|I^s\|)$, since the changes in the positive coefficients and the derivative of $S_p$ each carry a factor $\theta$. This proves \eqref{eq:outcontrol}.
+\end{proof}
+
+\section{The inverse on a column}\label{sec:inverse}
+
+There are two different length scales in \eqref{eq:mainform}. Near the bottom of a large column, a displacement proportional to $(1-\theta)^{i-1}$ nearly annuls the leading form. For $\theta m$ large, the term coming from the horizontal residues controls this displacement. When $\theta m$ is bounded, the displacement can extend through the whole column. Fixing the first entry then reduces the question of invertibility to a scalar function of $\rho=m\theta$.
+
+\Needspace{15\baselineskip}
+\begin{proposition}\label[proposition]{pr:inverse}
+For sufficiently small $a,\ve$ there are constants $D_0>0$ and $0<\rho_0<\rho_+$, independent of $j$, with the following properties. The inverse of \eqref{eq:mainform} is measured from the dual of $E(\xi)+J(\eta)+\mathcal V(v,t)$ to this norm.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item At $Z_j$ the inverse has norm at most $C_a$ for $0<\theta\le1$.
+\item At repeated $Y_j$ take $D_0 L/m^2\le\theta\le1$. There is a single simple zero $\rho_j$ of a one-dimensional Schur complement in $(\rho_0,\rho_+)$. For $\rho\ne\rho_j$ the inverse has norm at most
+\[
+ C_a(1+|\rho-\rho_j|^{-1}).
+\]
+The $\rho_j$ lie in a compact subinterval of $(\rho_0,\rho_+)$ and satisfy $|\Delta\rho_j|\le C_a\kappa$. In particular the inverse is uniformly bounded for $\rho\le\rho_0$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{The fluxes and the displacement in the periodic direction}
+
+We begin the proof of \Cref{pr:inverse} with the block $(\xi,v,t)$, temporarily omitting $\mathcal E$. Since $2\diag(L_i)-K_\theta$ is comparable to $\diag(L_i)$, taking the stationary value of the $(v,t)$ block in $v$ gives a positive form equivalent to
+\[
+ \theta\|t\|^2+\|L_i^{-1/2}\nabla^*t\|^2 .
+\]
+Thus this block has bounded inverse in \eqref{eq:Znorm} by completion of squares.
+
+First suppose $D_0 L/m^2\le\theta\le c_0/L$. The coupling of $v$ to $\xi$ is bounded by $CE(\xi)\mathcal V(v,t)/\sqrt L$. For $t$ the required estimate is
+\begin{equation}\label{eq:tx}
+ \theta|\ang{t}{\nabla W_x}|\le
+ C\left(\sqrt\theta+\frac1{m\sqrt\theta}+
+          (L\theta)^{1/4}+\frac{L^{1/4}}{\sqrt m\,\theta^{1/4}}\right)
+ E(\xi)\mathcal V(v,t).
+\end{equation}
+Assume $\mathcal V(v,t)\le1$ and take an integer $k\asymp (L\theta)^{-1/2}$ with $1\le k\le m/4$. Over the first $k$ rows, and over the last $k$ if $k\ge\ell_0$, the sum of the $L_i$ is at most $CLk$ by \eqref{eq:qsize} and $\sum_{i=1}^{\ell_0}\log(\ell_0/i)\le \ell_0$. Comparison with the mean on these $k$ sheets gives
+\[
+ |t_1|+\frac1{\ell_0}\sum_{l=b+1}^{m+1}|t_l|\lesssim (L/\theta)^{1/4}.
+\]
+Indeed the mean is bounded by $1/\sqrt{\theta k}$ and the differences by $C\sqrt{Lk}$ using Cauchy--Schwarz with weights $L_i$. If $\ell_0\ge k$, the direct bound $1/\sqrt{\theta\ell_0}$ suffices for the last average.
+
+As in the proof of \eqref{eq:gcontrol}, separate the first entry of $\nabla W_x$ and, on the last $\ell_0$ sheets, the contribution of $\xi_b$. This contribution is bounded pointwise by $C|(W_x)_b|/\ell_0$. The remaining vector has norm at most $C(D(\xi)+\|W_x\|/m)$ by \eqref{eq:hardy} and \eqref{eq:qdiff}. Multiplying by $\theta$ and applying \eqref{eq:trace} proves \eqref{eq:tx}. The coefficient in parentheses is as small as required for $c_0$ small and $D_0$ large. The stationary form in $\xi$ therefore controls $E(\xi)^2$. The lower bound on $\theta$ in this argument is the reason for the upper bound on $n_j$ in \eqref{eq:mesh}.
+
+Expanding \eqref{eq:norms} in two ways gives
+\begin{align}
+ H_0(u)&=rD(u)^2+\theta^2\|W\|^2+
+           \theta\sum_{i=1}^m \frac{\Delta^2 q_i}{q_i}|W_i|^2,
+                        \label{eq:Hdiff}\\
+ H_0(u)&=\sum_{i=1}^m|W_{i+1}-r W_i|^2+
+ \left(\frac{q_2}{q_1}-1\right)|W_1|^2+
+              \sum_{i=2}^m\frac{\Delta^2 q_i}{q_i}|W_i|^2 .
+                        \label{eq:Hsquare}
+\end{align}
+The change in slope of the residue sequence at $b$ contributes $O(1/\ell_0)$ to the bound
+\begin{equation}\label{eq:smallcurv}
+ \sum_{i=2}^m|\Delta^2 q_i|/q_i\lesssim
+  \ell_0^{-1}+\ve m^{-1}+\ve \ell_0(1+\log \ell_0)/m^2=o(1).
+\end{equation}
+The other terms follow from \eqref{eq:qsecond}, using $q_i\asymp a(m+1-i)/\ell_0$ beyond $b$. In \eqref{eq:Hdiff} the first entry contributes $-\theta(1+O(m^{-1}))|W_1|^2$. The rest of the sum costs $o(1)J(u)^2$ by \eqref{eq:trace}. The first two terms are comparable to $E(u)^2$, since $D(u)\lesssim\|W\|$ even when $r$ is small. In particular,
+\begin{equation}\label{eq:fixed}
+ H_0(u)\ge c E(u)^2 \qquad (u_1=0).
+\end{equation}
+
+For $\theta m\ge\rho_+$ with $\rho_+$ sufficiently large, write
+\begin{equation}\label{eq:boundarymode}
+ W=W_1 f+q u^0,\qquad f_i=\chi(i/m)r^{i-1},
+\end{equation}
+where $\chi$ is smooth, equal to one on $[0,1/4]$ and zero on $[1/2,1]$. We set $f_1=1$ also when $r=0$. For $j$ large, $b>3m/4$ and $E(f/q)^2\lesssim\theta$. The middle term of \eqref{eq:Hsquare} on $f$ is at least $c/m$ by \eqref{eq:qsecond}, and the last sum has absolute value at most $C\ve/(m^2\theta)$.
+
+The square in \eqref{eq:Hsquare} pairs $f$ with $qu^0$ only where $\chi$ varies, giving at most $C\sqrt\theta\exp(-cm\theta)E(u^0)$ since the differences of $qu^0$ there have norm $O(E(u^0))$. The remaining mixed term is at most $C\ve E(u^0)/(m^2\theta^{3/2})$. Squaring and using \eqref{eq:fixed} gives
+\begin{equation}\label{eq:decomp}
+ H_0(u)\ge c\left(E(u^0)^2+m^{-1}|W_1|^2\right)
+ \qquad(\theta m\ge \rho_+).
+\end{equation}
+The coefficient $m^{-1}$ here is smaller than the order $\theta$ needed for uniform control of the first summand.
+
+When $\theta\ge c_0/L$ we may assume $\theta m\ge\rho_+$. Eliminating $t$ restores $-\|\nabla(v-\ii p W_x)\|^2/\theta$. Eliminating $v$ and dividing by $\pi^2$ gives the form
+\begin{equation}\label{eq:xeffective}
+ H_0(\xi)+
+ \ang{(A-2\theta)W_x}{(2\diag(L_i)-K_\theta+A/\theta)^{-1}(A-2\theta)W_x}.
+\end{equation}
+Testing on the first two coordinates bounds the second term below by $c/L$ times the sum of squares of the first two entries of $(A-2\theta)W_x$. On $f$ these entries are $r$ and $-(1-r^2)$, whose squares have sum bounded away from zero. The contribution of $q u^0$ is at most $CE(u^0)/\theta$. Combining \eqref{eq:decomp} and \eqref{eq:xeffective} therefore bounds $E(\xi)^2$ by a fixed power of $L$ times the form. The estimate $\sqrt\theta\|\nabla W_x\|\lesssim E(\xi)$ from \eqref{eq:trace} and \eqref{eq:diffcontrol} in this range extends the inverse bound to the full $(\xi,v,t)$ block. In both ranges the error $\mathcal E_{xx}$ is absorbed for small $a$, with inverse norm at most $CL^C$.
+
+At $Z_j$ we have $m=1$. The coefficient of $|(W_x)_1|^2$ in \eqref{eq:xeffective} is
+\[
+ -2\theta+\theta^2+\frac{4(1-\theta)^2}{2L_1-K_\theta+2/\theta}.
+\]
+This is at most $-c\theta^2$ since $2L_1-K_\theta>0$. Before elimination the $t$ coupling costs at most $C\sqrt{L_1}E(\xi)\mathcal V(v,t)$ by using $(\nabla^*t)_1$. As $\cL_\theta=0$ and $-H_0(\eta)=(2\theta-\theta^2)|(W_y)_1|^2$ in this case, \eqref{eq:formerror} gives \Cref{pr:inverse}\textup{(i)}.
+
+\subsection{The first row and the simple zero}
+
+At $Y_j$ take the stationary value in $(\xi,v,t)$, reverse the sign and divide by $\pi^2$. By \Cref{pr:form} we obtain
+\begin{equation}\label{eq:yeffective}
+ H_0(\eta)+\frac{\pi^2}2\sum_i L_i q_i^2|(\cL_\theta W_y)_i|^2
+                       + O(a^2)J(\eta)^2 .
+\end{equation}
+Indeed the mixed contribution is bounded by $Ca^8 L^C J(\eta)^2$. The error estimate also holds in differences and after applying $\theta\partial_\theta$. For the latter, the inverse identity applies since $\ang{t}{\nabla v}$ is independent of $\theta$ and the other couplings and their scaled derivatives are bounded by \eqref{eq:tx} and \eqref{eq:diffcontrol}.
+
+For $\theta m\ge\rho_+$ the extra square controls the first summand of \eqref{eq:boundarymode}. More precisely,
+\begin{equation}\label{eq:lifting}
+ \sum_i L_i q_i^2|(\cL_\theta f)_i|^2\ge c a^2 L\theta.
+\end{equation}
+Where $f$ and its neighbors are uncut, the entries of $\cL_\theta f$ are $-(1-r^2)r^{i-1}+O(m^{-1}r^{i-1})$, including the first by $q_2/q_1=1+O(m^{-1})$. Summing over the first $\max(1,\lfloor 1/(4\theta)\rfloor)$ entries gives \eqref{eq:lifting}. On $qu^0$ the square root of the left side is bounded by $Ca\sqrt L E(u^0)$ by \eqref{eq:diffcontrol}. Consequently \eqref{eq:decomp} and \eqref{eq:lifting} give a lower bound $ca^2 LJ(\eta)^2$ for the two displayed terms of \eqref{eq:yeffective}. The factor $L$ allows us to absorb the $O(a^2)J(\eta)^2$ error.
+
+For $\rho=m\theta\le\rho_+$ the form is uniformly coercive with $\eta_1=0$ by \eqref{eq:fixed}. Define $\mathfrak F_j(\rho)$ by minimizing the full form \eqref{eq:yeffective} with $\eta_1=1$ and multiplying its value by $m/q_1^2$. The trial vector $\eta_i=1$ has $mJ(\eta)^2/q_1^2\lesssim\rho+\rho^2$. Equations \eqref{eq:Hdiff}, \eqref{eq:smallcurv} and \eqref{eq:diffcontrol} give
+\[
+ \mathfrak F_j(\rho)\le-c\rho\quad(0<\rho\le\rho_0)
+\]
+for small fixed $\rho_0$. In this range the constant extension of a first entry has squared norm at most $C\theta|(W_y)_1|^2$, so elimination of this scalar leaves a uniformly bounded inverse in $J$. For $\rho\in[\rho_0,\rho_+]$ the inverse norm is bounded by $C(1+|\mathfrak F_j(\rho)|^{-1})$.
+
+The coefficient $1+3x$ in the limiting problem comes from the rising part of the graph in \Cref{fig:profile}. Set
+\begin{equation}\label{eq:F}
+ \mathfrak F(\rho)=\min_{u(0)=1}\int_0^1(1+3x)^2\big(|u'|^2+\rho^2|u|^2\big)\,\dd x-\rho,
+ \qquad u\in H^1([0,1]).
+\end{equation}
+On $[\rho_0,\rho_+]$ we claim
+\begin{equation}\label{eq:flimit}
+ \|\mathfrak F_j-\mathfrak F\|_{C^1}\le C\big(a^2 L+\ve\big)+o(1).
+\end{equation}
+In the norm with square $mJ^2/q_1^2$, we can replace the scaled form, up to an error of $O(a^2L)+o(1)$ in both the form and its $\rho$ derivative, by
+\[
+ \sum_{i=1}^{m-1}m\frac{q_iq_{i+1}}{q_1^2}|u_{i+1}-u_i|^2
+       +\frac{\rho^2}{m}\sum_{i=1}^m\frac{q_i^2}{q_1^2}|u_i|^2
+       -\rho |u_1|^2 .
+\]
+This follows from \eqref{eq:Hdiff}, \eqref{eq:smallcurv} and \eqref{eq:diffcontrol}. Coercivity on the variations with $u_1=0$ bounds the minimizer in the scaled norm by comparison with the constant vector. A perturbation of operator norm $\epsilon'$ therefore changes the minimizer by $O(\epsilon')$, and the derivative of the minimum is the partial derivative of the form at the minimizer.
+
+For fixed $u_b$ the minimum over the last $\ell_0$ entries of the positive terms there lies between zero and $C(\ell_0/m)|u_b|^2$, by constant extension. Its derivative has the same bound since the derivative of the mass term is at most $2/\rho$ times the energy. By the trace estimate \eqref{eq:trace} this interval costs $o(1)$. On the first interval \eqref{eq:qprofile} now permits replacement of $q_i/q_1$ by $1+3(i-1)/m$ at cost $O(\ve)+o(1)$.
+
+Piecewise linear interpolation at the points $(i-1)/m$ gives the derivative integral in \eqref{eq:F} up to relative error $O(1/m)$. The mass integral differs by $O(1/m)$ times the squared $H^1$ norm. Extending by a constant on the omitted interval changes this estimate by $O(\ell_0/m)$ times the same norm. Conversely, sampling the continuous minimizer gives uniform convergence of the minima on the compact $\rho$ interval, since the minimizers have uniformly bounded second derivatives. Coercivity on variations yields convergence in $H^1$ of the extended interpolants. Their mass integrals then give convergence of the derivatives. This proves \eqref{eq:flimit}. Applying the same fixed-entry argument before taking limits, with the first and second difference bounds of \Cref{le:profile} in \eqref{eq:Hdiff}, gives the Lipschitz bound $C_a\kappa$ for $\mathfrak F_j$.
+
+For the minimizer in \eqref{eq:F}, $W=(1+3x)u$ satisfies
+\[
+ W''=\rho^2 W,\qquad W(0)=1,\qquad W'(1)=3W(1)/4.
+\]
+Integration by parts gives $\mathfrak F(\rho)=3-W'(0)-\rho$. At a zero the initial values force $W=e^{-\rho x}+3\sinh(\rho x)/\rho$. Substitution in the right boundary condition and multiplication by $2\rho e^\rho$ give
+\begin{equation}\label{eq:rootfunction}
+ 3(\rho-3/4)e^{2\rho}+(3-2\rho)(\rho+3/4)=0.
+\end{equation}
+The left side is $2\rho e^\rho(\cosh\rho-\frac{3}{4\rho}\sinh\rho)\mathfrak F(\rho)$, with positive prefactor for $\rho>0$. It and its first derivative vanish at zero, its second derivative there is $-1$, and its third derivative is positive on the positive axis. Thus it has exactly one positive zero, which is simple. With $\rho_0$ small and $\rho_+$ large, \eqref{eq:flimit} gives a unique simple zero $\rho_j$ in this interval and a uniform lower bound for $|\mathfrak F_j|$ outside a fixed neighborhood of the zero. Inside that neighborhood a positive lower bound for the derivative gives $|\Delta\rho_j|\le C_a\kappa$. This completes the proof of \Cref{pr:inverse}.
+
+\subsection{From the linear estimate to the perturbed column}
+
+\begin{proof}[Proof of \Cref{pr:response}]
+We first define a bounded operator on all choices of the integers, including choices for which one of the scalar equations is singular. Take $c_*$ sufficiently small that \eqref{eq:mesh} gives $2/n_j\ge D_0L/m_j^2$. At a repeated $Y_j$ the allowed values of $\rho$ are $2m_j k/n_j$ with $1\le k\le n_j/2$. If \eqref{eq:dist} holds, then
+\[
+ |\rho-\rho_j|\ge \frac{m_j}{4n_j}\ge\frac{1}{8c_*m_j}.
+\]
+The derivative bound at the simple zero and the bound away from it imply $|\mathfrak F_j(\rho)|\ge c_1/m_j$ throughout the allowed values in $[\rho_0,\rho_+]$. Fix $0<\omega<c_1$. In the scalar elimination on this interval replace the reciprocal by
+\begin{equation}\label{eq:cut}
+ \frac{\mathfrak F_j(\rho)}{\max\{\mathfrak F_j(\rho)^2,(\omega/m_j)^2\}} .
+\end{equation}
+This is Lipschitz with a polynomial bound, agrees with the reciprocal near the endpoints and leaves the inverse unchanged whenever \eqref{eq:dist} holds. No change is made at the other frequencies.
+
+We next justify polynomial estimates for the nonlinear equations near an isolated solution. The punctures remain uniformly separated on each cylinder in local units. The partial fraction expansion of $\csc^2 z$~\cite[Eq.~4.22.4]{DLMF} gives
+\[
+ -\partial_x^2G_n(z)=\re\sum_{\nu\in\Z}(z-n\nu)^{-2}.
+\]
+After diagonal subtraction the derivatives of order at least two are absolutely summable over the sites on a row. Cauchy's formula bounds the contribution of a pole of order $h$ to a Taylor coefficient of positive order $k$ by $C^{k+h}$ times its size, in the row sum norm. The first derivatives of the logarithms have absolute row sum $O(1+\log n)$, so on a ball of inverse polynomial radius the linear Taylor coefficients stay close to their isolated values. In the contraction for the positive coefficients and normalized $\tau_e/q_i^2$ all kernel derivatives have order at least two. The proof of \Cref{pr:single} thus eliminates $b,\tau$ with the same small contraction constant. The constants of the regular parts have polynomial bounds, as do $n,m,1/\min q_i$. The norm $\|\cdot\|_+$ controls incident derivatives after scaling. Differentiation of the contractions gives polynomial bounds for every fixed finite order of differentiation. On the ends the outgoing series have polynomial supremum bounds at $y=\pm2d_j$ by \eqref{eq:X}, yielding the weighted coefficient estimates at $\pm4d_j$, also with any fixed number of derivatives.
+
+The remaining unknowns are the positions and the deviations of the residues from their row means. On the constant character, reflection eliminates the real displacements and \eqref{eq:rowforce} has an inverse with polynomial bound. On the other characters we pull back the right hand side by \eqref{eq:positions}, solve the stationary equations and project back. All changes of norm cost at most a polynomial, by $p\ge2\pi/n$, $q_i\gtrsim a/m$ and \eqref{eq:germbounds}, \eqref{eq:fastnorm}. The elimination at fixed first entry in \Cref{pr:inverse} is uniformly bounded in its scaled norms.
+
+The auxiliary equation in $U$ at fixed original variables has coefficient $\theta$ times the identity. Eliminating $U$ first gives the original Hessian, and eliminating $b,\tau$ first in the augmented system gives the inverse of \Cref{pr:form}. The two orders give the same solution when the scalar reciprocal is unchanged. With \eqref{eq:cut} we use the order of \Cref{sec:character}. Denote the resulting operator for the remaining equations by $\mathcal B$. It respects conjugation and reflection. At $p=\pi$ the identification of $\pi$ and $-\pi$ includes the reference phases of the sites. The modification is confined to conjugate pairs with small $p$.
+
+Write the remaining equations as $f(z,I,\Delta\bvec)=0$, with $z$ the change from the isolated solution and $\Delta\bvec$ the perturbation of the end vectors. Set $\mathcal P=f_z(0,0,0)$. The map
+\[
+ z\longmapsto-\mathcal B\big(f(z,I,\Delta\bvec)-\mathcal P z\big)
+\]
+is a contraction on a ball of radius a polynomial times $\|I\|_++\epsilon_b$ for sufficiently small data, by the derivative bounds above. Whenever $\mathcal B=\mathcal P^{-1}$ the fixed point solves the matching equations. Summing the means in \eqref{eq:constants} recovers the translations. This proves \textup{(i)}. Taylor expansion in $I$ at the isolated column gives \eqref{eq:expansion}. The difference estimates follow by subtracting the fixed point equations, first at zero input and then after removing the term linear in $I$. Only Lipschitz dependence of $\mathcal B$ on the isolated data is used here. The isolated output has period $d_j$ in physical units, which proves the support assertion in \textup{(ii)}.
+
+Finally, a change of period from $d_j$ to one couples only Fourier indices congruent modulo $n_j$, since translation by $d_j$ commutes with the linearized equations before restriction by reflection. Choose $\alpha>0$ such that
+\[
+ 2\alpha m_j<n_j,\qquad 2\alpha m_j^2/n_j<\rho_0
+\]
+on every repeated column. No two distinct frequencies in \textup{(iii)} are then coupled. For each one the uniform bound of \Cref{pr:inverse} and the dual estimate of \Cref{pr:form} bound the solution norm in local units by $C_a\sqrt\theta\,\|(I^c,I^s)\|$. Equation \eqref{eq:outcontrol} cancels this factor $\sqrt\theta$ in the outgoing coefficient. Both input and output scale by the same factor on returning to physical units. This proves \textup{(iii)}.
+\end{proof}
+
+\section{Joining the columns}\label{sec:assembly}
+
+The affine parts fix the distances between consecutive columns. Those distances in turn determine both the incoming harmonics and the correction $\mathfrak e$ to the affine conformality equation. We solve these equations together, first for arbitrary admissible integers $n_j$ using \eqref{eq:cut}. We then change the integers successively and show that the modification of the inverse disappears everywhere.
+
+\subsection{The heights and the distances between columns}
+
+Choose $a$ small, then $\ve$ small and $M_0$ large, as in \Cref{le:macro,pr:single,pr:inverse}. Fix $\epsilon_0,c_*$, the initial interval and $\omega$ as in the proofs of \Cref{le:macro,pr:response}. By \eqref{eq:mesh} there is a constant $K_*$ independent of the remaining choices of integers such that
+\begin{equation}\label{eq:nall}
+ m_j^2 d_j\le K_* .
+\end{equation}
+We take $R$ large. Constants $C_*$ may depend on the preceding choices, but are uniform in $R$ and in the integers $n_j$.
+
+Let $V_j$ be the reference height on $S_1$ at $Y_j$. At $Z_j$ reflection fixes the reference height at zero. In physical units the intercepts of the affine ends at the respective column centers are
+\[
+ V_j+d_j H_{l,j}^\pm\quad\text{at }Y_j,\qquad
+ d_jK_j^\pm\quad\text{on the upper sheet at }Z_j .
+\]
+For the two segments of $S_1$, meeting at $Z_j$, matching the affine lines requires
+\begin{align}
+ Z_j-Y_j&=\frac{C_j}{P_j^-}(V_j+d_j H_{1,j}^+-d_j K_j^-),\label{eq:length1}\\
+ Y_{j+1}-Z_j&=\frac{C_j}{P_j^+}(V_{j+1}+d_{j+1}H_{1,j+1}^- -d_j K_j^+).\label{eq:length2}
+\end{align}
+For $2\le l\le N_j$ put
+\begin{equation}\label{eq:sep}
+ B_j=Y_{j+1}-Y_j,\qquad D_{l,j}=d_{j+1}H_{l,j+1}^- - d_j H_{l,j}^+ .
+\end{equation}
+A bar denotes the mean over these $m_j$ labels. Separating the mean and the differences in the height equations gives
+\begin{equation}\label{eq:heights}
+ V_{j+1}-V_j=\Lambda_j B_j-\overline D_j,\qquad
+ \lambda_{l,j}=(D_{l,j}-\overline D_j)/B_j .
+\end{equation}
+The central intervals of new sheets match by reflection.
+
+Suppose for now that the intercepts and second coordinate translations differ from the isolated ones by at most $a/m_j^4$ in local units. Equations \eqref{eq:nall}, \eqref{eq:intercept} and $q_i L_i\lesssim aL$ give
+\begin{equation}\label{eq:Dsize}
+ |D_{l,j}|\le C K_* a L/m_j,\qquad
+ |D_{l+1,j}-D_{l,j}|\le C K_* a L/m_j^2 .
+\end{equation}
+Here consecutive $m_j$ have bounded ratio. The corrections $d_j H_{1,j}^\pm,d_j K_j^\pm$ are at most $CK_* aL/m_j^2$ in absolute value.
+
+Take $V_0=aR$. Adding \eqref{eq:length1} and \eqref{eq:length2} gives
+\[
+ B_j=A_j^- V_j+A_j^+ V_{j+1}+G_j,\quad
+ A_j^\pm=C_j/P_j^\pm,\qquad |G_j|\lesssim K_* L/m_j^2 .
+\]
+Hence the first equation of \eqref{eq:heights} reads
+\begin{equation}\label{eq:Vrec}
+ (1-\Lambda_j A_j^+)V_{j+1}=(1+\Lambda_j A_j^-)V_j+\Lambda_jG_j-\overline D_j .
+\end{equation}
+Since $\Lambda_j A_j^\pm\lesssim (j+1)/m_j$, the homogeneous factors have product at most $\exp(C/M_0)$ and the errors sum to $O(K_*aL/M_0)$. For $R$ sufficiently large it follows that
+\begin{equation}\label{eq:large}
+ V_j\asymp aR,\quad Z_j-Y_j\asymp Y_{j+1}-Z_j\asymp R,\qquad
+ V_{j+1}-V_j\asymp aR(j+1)/m_j .
+\end{equation}
+In particular the positive increments are summable. For their lower bound we use \eqref{eq:Dsize} and take $K_*L/R$ small.
+
+Subtraction of the recurrence gives uniform Lipschitz bounds for $V_j/(aR)$ and the lengths divided by $R$, using the summable difference bounds on $\Lambda_j A_j^\pm$ and the corresponding bounds for the intercepts. By \eqref{eq:Dsize} the second equation of \eqref{eq:heights} maps the data to a new $\lambda$ of norm at most $CK_*L/R$ in \eqref{eq:lambdanorm}. Its Lipschitz constant is at most $C_*/R$ when the difference bounds for the intercepts are fixed.
+
+\subsection{Matching the Fourier coefficients}
+
+Consider an interval whose ends belong to columns with centers at $y_L,y_R$ in physical space. Write $\zeta_L,\zeta_R$ for the second coordinates of the affine translations in local units, and $d_L,d_R$ for the two mesh sizes. The separation of the parameter origins is
+\begin{equation}\label{eq:actualdistance}
+ \ell=\frac{y_R+d_R\zeta_R-y_L-d_L\zeta_L}{c},
+\end{equation}
+where $c$ is the horizontal component of the flux. We need no translation of the first coordinate by symmetry. By \eqref{eq:large} and \Cref{pr:single}, $\ell\asymp R$ on ordinary intervals and $\ell\asymp jR$ on the central interval from $-Y_j$ to $Y_j$, with the same upper bounds for differences. Formula \eqref{eq:actualdistance} uses only the second coordinates and so is defined even before the heights have been matched.
+
+Let $u$ be the parameter measured from the left origin and put $\nu_k=2\pi|k|$. The common nonconstant coefficient on this interval is
+\begin{equation}\label{eq:middle}
+ O_{L,k}^+ e^{-\nu_k u}+O_{R,k}^- e^{-\nu_k(\ell-u)} .
+\end{equation}
+Expansion at $u=0$ and $u=\ell$ gives
+\begin{equation}\label{eq:send}
+ I_{R,k}^-=e^{-\nu_k\ell} O_{L,k}^+,\qquad
+ I_{L,k}^+=e^{-\nu_k\ell} O_{R,k}^- .
+\end{equation}
+The terms transmitted through the two columns in \eqref{eq:through} are included in $O_{L,k}^+$ and $O_{R,k}^-$. The distinction between the two distances in \Cref{fig:transfer} is needed in the exponent in \eqref{eq:send}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/transfer.pdf}
+\caption{Matching between two $Y$ columns. The affine line meets the column centers at the open circles. The filled circles are the images of the parameter origins, shown for $\zeta_L>0>\zeta_R$. Their horizontal separation is $c\ell$. The two Fourier terms in \eqref{eq:middle} decay in opposite directions.}
+\label{fig:transfer}
+\end{figure}
+
+Write $\Phi_L,\Phi_R$ for the two outgoing series in the same physical parameters. For $D_x=\partial_x-\ii\partial_u$ the series $D_x\Phi_L$ and $D_x\Phi_R$ have opposite signs of Fourier frequency, so their squares have zero horizontal mean. As $(\ex-\ii\bvec)^2=1-c^2-s^2$, the constant coefficient of the Hopf equation vanishes precisely when
+\begin{equation}\label{eq:sendmean}
+ \mathfrak e=2\int_0^1 D_x\Phi_L\cdot D_x\Phi_R\,\dd x .
+\end{equation}
+The integral is independent of $u$ and real by reflection in $x_1=0$. Its modulus is at most
+\[
+ C\sum_{k\ne0} k^2e^{-\nu_k\ell}|O_{L,k}^+|\,|O_{R,-k}^-|.
+\]
+We use this formula at each iteration, even before \eqref{eq:send} holds.
+
+\subsection{The simultaneous equations}
+
+\Needspace{4\baselineskip}
+\begin{proposition}\label[proposition]{pr:global}
+For every admissible sequence of integers the equations \eqref{eq:vertical}--\eqref{eq:horizontal}, \eqref{eq:length1}--\eqref{eq:heights}, \eqref{eq:send} and \eqref{eq:sendmean} have a simultaneous solution with the column parameters of \Cref{pr:response}. The incoming coefficients and the changes of the local parameters from the isolated columns with the corresponding unit directions are $O(C_* e^{-c'R(j+1)})$, also after any of the polynomial factors in \Cref{pr:response}.
+
+Suppose $j$ is in the repeated portion and two sequences agree for $i<j$. Put
+\[
+ \mu=\sup_{i\ge j}\frac{|n_i'-n_i|}{n_i}.
+\]
+The change of the mean data, measured by $\kappa$ in \Cref{sec:mean}, satisfies
+\begin{equation}\label{eq:tail}
+ \kappa\le \frac{C_*}R\mu+C_* \exp(-c'R(j+1)).
+\end{equation}
+The constants are uniform in the integers and in large $R$.
+\end{proposition}
+
+\begin{proof}
+The unknowns are $\lambda,\mathfrak e,I$ with the prescribed symmetries. A high frequency entering one column can contribute to a low frequency leaving it. To control this change as well as the decay with the column index, we use two weights. For small $\sigma>0$ put
+\begin{align}
+ \|\mathfrak e\|_{\rm w,\sigma}&=\sup_j e^{2\sigma R(j+1)}\max |\mathfrak e[j]|,\qquad
+ \|I\|_{\rm w,\sigma}=\sup_j e^{\sigma R(j+1)}\|I[j]\|_{+,\sigma},
+ \label{eq:weights}\\
+ \|I[j]\|_{+,\sigma}&=\sum_{k\ne0}e^{8\pi d_j|k|+\sigma R|k|}\|I[j]_k\|.
+ \label{eq:strongnorm}
+\end{align}
+The array $I[j]$ refers to $Y_j$ and $Z_j$ together. We impose $\|\lambda\|_{\#}\le\ve$ and $\|\mathfrak e\|_{\rm w,2\sigma},\|I\|_{\rm w,2\sigma}\le1$, and use the metric with rate $\sigma$ together with $\|\cdot\|_{\#}/\ve$. This set is complete in the weaker metric by coordinatewise convergence and finite partial sums.
+
+For large $R$ these data satisfy \eqref{eq:meanball}. \Cref{le:macro} determines the end directions, and \eqref{eq:unitcorrection} bounds the changes needed to obtain the unit directions. \Cref{pr:response} now gives the translations, intercepts and outgoing coefficients, with the smallness required in \eqref{eq:Dsize}. The recurrence \eqref{eq:Vrec} followed by \eqref{eq:length1} and \eqref{eq:length2} determines the heights and the column positions. We update $\lambda$ by \eqref{eq:heights} and $\mathfrak e,I$ by \eqref{eq:sendmean} and \eqref{eq:send}.
+
+To estimate one transfer, set $b'=1$ on ordinary intervals and $b'=j$ on central intervals joining $-Y_j$ to $Y_j$. After converting the outgoing norm to the incoming one, the factor in \eqref{eq:send} is bounded by
+\begin{equation}\label{eq:expdecay}
+ C_* e^{-c' b' R|k|}.
+\end{equation}
+The estimate holds also after one derivative in $\ell$ and multiplication by its difference bound $C_*b'R$. Indeed, $\ell\ge cb'R$, the two Fourier weights cost at most $e^{16\pi|k|}$ and the derivative costs $2\pi|k|$. The bilinear expression \eqref{eq:sendmean} obeys the same estimate with the two outgoing weights. We choose $\sigma$ small enough that the estimates that follow apply with both $\sigma$ and $2\sigma$.
+
+Consider first the terms in \eqref{eq:expansion} separately. In one transfer the indices of the two columns differ by at most one. On a repeated column the isolated term has $|k|\ge n_j\gtrsim m_j^2$, so \eqref{eq:expdecay} absorbs both index weights and any polynomial factor $C_*(1+j)^{C_*}$. On the finite initial interval we decrease $\sigma$ so that this holds even for $|k|=1$. The factor $e^{\sigma R|k|}$ in \eqref{eq:strongnorm} uses only a fixed fraction of the exponent in \eqref{eq:expdecay}.
+
+For the linear term with $0<|k|\le\alpha m_j$ at both input and output, \Cref{pr:response}\textup{(iii)} gives a uniform bound. The frequency weights cancel and the ratio of index weights is at most $e^{\sigma R}$. For an input with $|k|>\alpha m_j$, passing from \eqref{eq:strongnorm} to $\|\cdot\|_+$ gains $e^{-\sigma R\alpha m_j}$, absorbing the polynomial bound even for a low output. A high output is controlled directly by \eqref{eq:expdecay}. Since transfer at fixed frequency is a partial permutation followed by diagonal multiplication, these bounds hold for the Euclidean norms over the ends.
+
+For the remainder, the two terms $\|I[j]\|_+^2$ and the local mean correction \eqref{eq:unitcorrection} supply the respective factors $e^{-2\sigma R(j+1)}$ and $e^{-2\sigma R\max(1,j)}$. After multiplication by the new weight $e^{\sigma R(i+1)}$ with $|i-j|\le1$, the factors are at most $e^{2\sigma R}$ and decay exponentially in $Rj$ for large $j$. In the bilinear update of $\mathfrak e$, an isolated contribution again forces a high frequency outside the initial interval. For two linear terms, the product $e^{-\sigma R(i+1)}e^{-\sigma R(j+1)}$ cancels the new mean weight up to $e^{2\sigma R}$. Here a polynomial bound for both operators would be insufficient. We again use \Cref{pr:response}\textup{(iii)} on the low frequencies and \eqref{eq:strongnorm} or \eqref{eq:expdecay} for the others. Each remainder supplies the stronger decay just proved. These estimates give invariance of the ball at rate $2\sigma$ for large $R$.
+
+In differences of the linear terms write
+\[
+ \mathcal T I-\mathcal T'I'=\mathcal T(I-I')+(\mathcal T-\mathcal T')I'.
+\]
+The second term contains an extra factor $e^{-\sigma R(j+1)}$ in the weaker metric because $I'$ satisfies the stronger bound. This absorbs the polynomial dependence of $\mathcal T$ on the end directions. The same argument applies to differences of the lengths, the mean update and the remainders. At fixed integers the frequency support of the isolated term is unchanged. Thus the updates of $\mathfrak e,I$ have Lipschitz constant at most $C_*e^{-c'R}$ in the weaker metric. The update of $\lambda$ has norm and Lipschitz constant at most $C_*/R$ by \eqref{eq:Dsize}--\eqref{eq:large}. The fixed point theorem gives the simultaneous solution.
+
+Finally compare the two fixed points for different integers. In the region $i\ge j$ the weaker norms of their incident fields and mean errors are $O(e^{-\sigma R(j+1)})$. An interval touching the first changed column also has exponentially small data by the stronger estimate at $j-1$. On the common part we have the preceding contraction estimates. At fixed mean data the isolated intercepts in local units do not depend on $n_i$. Their physical factors $d_i$ change relatively by at most $4\mu$ by \eqref{eq:mesh}. All other changes in local intercepts at fixed mean data are bounded by a polynomial times the small corrections from the isolated values. Inserting these bounds in \eqref{eq:Vrec} and \eqref{eq:heights} gives a direct change at most $C_*\mu/R+C_* e^{-c'R(j+1)}$ in the $\lambda$ update. Absorption of the contraction terms proves \eqref{eq:tail}.
+\end{proof}
+
+\subsection{Choice of the periods}
+
+We now choose $n_j$ to meet \eqref{eq:dist} simultaneously. Initially let each $n_j$ in the repeated portion be the closest integer to $c_*m_j^2$. At step $j$ use the fixed point of \Cref{pr:global} for the current sequence and its value of $\rho_j$. Choose an integer $h$ with $h+1/2$ closest to $n_j\rho_j/(2m_j)$, and replace $n_j$ by the nearest integer to
+\[
+ \frac{2m_j}{\rho_j}\left(h+\frac12\right).
+\]
+The change is $O(m_j)$ and the rounding error in the half-integer condition is at most $\rho_j/(4m_j)$. Thus the distance from $\Z$ is at least $3/8$ for this value of $\rho_j$. By the compact bounds on $\rho_j$, all these choices satisfy \eqref{eq:mesh} once the initial interval is sufficiently long.
+
+Each integer is changed just once. Comparing the sequence immediately before step $j$ to the final sequence, we have $\mu\lesssim 1/m_j$ in \eqref{eq:tail}. The change in $\rho_j$ is therefore at most
+\[
+ C_* /(R m_j)+C_* e^{-c'R(j+1)}
+\]
+by \Cref{pr:inverse}. Multiplication by the new $n_j/(2m_j)=O(m_j)$ gives less than $1/8$ for large $R$, uniformly in $j$. The final sequence satisfies \eqref{eq:dist}, so the fixed point for this sequence uses the actual inverse in every column. In particular the affine matching, the nonconstant harmonic matching and the pole equations of \Cref{sec:maps} all hold for the same maps.
+
+\section{Conformality and embeddedness}\label{sec:finish}
+
+We finish the proof of \Cref{pr:surface}. On a given sheet the parameter origins in successive columns are at least a fixed multiple of $R$ apart and extend to infinity in both directions. Joining the parameter domains by the translations in \eqref{eq:actualdistance} therefore gives one cylinder of circumference one in physical units. Scaling by $d_j$ in both domain and image leaves the first derivatives unchanged. Beyond parameter distance $2d_j$ the end expansions without the incoming terms converge. Equation \eqref{eq:send} continues the incoming series to the corresponding end region of the next column, and \eqref{eq:middle} gives the same map from either side. The affine parts agree by \eqref{eq:length1}--\eqref{eq:heights}. At the necks, \eqref{eq:principal} and \eqref{eq:constants} give a harmonic map across the annuli.
+
+\subsection{The Hopf differential}
+
+The horizontal mean of $\cH$ on every interval between columns is zero by \eqref{eq:sendmean}. The residue theorem now gives the omitted simple pole equations of \Cref{sec:maps}. To control the higher Laurent coefficients we compare them with the regular parts on the opposite sides of the necks.
+
+Choose a small fixed $r_0$ in local units with $4r_0<r_*$ so that the disks of radius $4r_0$ about sites on the same sheet are disjoint. Let $S$ be the supremum of $|\cH|$ on all sheets outside the disks of radius $r_0$. It is finite by \eqref{eq:X}, \Cref{pr:single,pr:response} and the exponential estimates of \Cref{pr:global}. Across \eqref{eq:plumb} the coefficient of the quadratic differential transforms by
+\[
+ \cH_+(w)=\frac{\bar\tau^{\,2}}{w^4}
+                  \overline{\cH_-(\tau/\bar w)}.
+\]
+In particular the cubic pole vanishes by the opposite simple equation. For $k\ge4$ the coefficient of the pole of order $k$ in local coordinates is bounded by
+\[
+ S|\tau|^{k-2}(2r_0)^{4-k}
+\]
+by the Laurent integral on the opposite circle. In physical coordinates the coefficient acquires the additional factor $d_j^k$.
+
+On the covering plane of a sheet subtract all the resulting principal parts, including their real translates. Outside the disks the absolute sum is bounded by $C_{r_0}a^4 S$. In fact the sum over one row of inverse fourth powers of the distances in local units is bounded off the disks, and at physical longitudinal distance $D\ge1$ it is bounded by $Cd_j^3/D^3$ by integral comparison. There are at most two rows per sheet per column, successive columns are separated by order $R$ or more, and the sum over $k$ is geometric since $|\tau|\lesssim a^2$. The remainder is entire and bounded, by the maximum principle also inside the disks. Its constant value is zero since each periodized pole has zero horizontal mean between columns by integration along a horizontal line. We have proved $S\le C_{r_0}a^4S$. Fixing $r_0$ first and taking $a$ small gives $\cH=0$ everywhere.
+
+\subsection{The graphs and their necks}
+
+We use local units in each column and the isolated $q_i$ as the reference sizes. Since $q_i\gtrsim a/m_j$, the exponentially small changes of \Cref{pr:global}, even multiplied by fixed powers of $m_j$, can be made smaller than any prescribed fixed power of $\min q_i$ by increasing $R$.
+
+Outside disks of radius $r_0/8$ the horizontal derivative differs from the identity by $O_{r_0}(a^2)$ on every sheet, by \eqref{eq:X}, \eqref{eq:tilts} and \eqref{eq:laurentbounds}. Between columns the affine horizontal derivative is $\diag(1,c)$ with $c=1+O(a^2)$ and the remaining derivatives decay exponentially away from the rows. On either sheet incident to row $i$ the vertical derivative near the row outside the disks is $O_{r_0}(q_i)$, by comparability of adjacent residues and the bounds on the end slopes.
+
+It follows that each exterior piece is a graph. Indeed, on the covering plane extend the horizontal displacement from the identity into each deleted disk. After subtraction of its value at one boundary point, radial linear extension has derivative $O_{r_0}(a^2)$ there. Restoring the constant gives a periodic displacement of Lipschitz constant less than one, so the extended map is a bi-Lipschitz homeomorphism of the plane commuting with the period. In particular the horizontal projection of the exterior of each sheet is proper.
+
+Near site $e$, let $X_e$ be the common value of $A_{le}+\sigma_{le}F_e\log|\tau_e|/2$. In the upper coordinate set
+\[
+ w=\sqrt{|\tau_e|}\exp(t+\ii\phi),\qquad w'=\tau_e/\overline w .
+\]
+When $|w|,|w'|\le2r_0$, the map minus $X_e$ is $F_e t$ plus the two positive Taylor series in $w,w'$ by \eqref{eq:principal}. Its horizontal component, written as a complex number, and its height are
+\begin{equation}\label{eq:neck}
+\begin{aligned}
+ X^1+\ii X^2-(X_e^1+\ii X_e^2)
+   &=w+w'+(F_e^x+\ii F_e^y)t+O(a^2)(|w|+|w'|),\\
+ X^3-X_e^3&=F_e^z t+O(q_i)(|w|+|w'|).
+\end{aligned}
+\end{equation}
+The same error bounds hold after one derivative in $t,\phi$. Uniformly as $R$ increases, $F_e^z/q_i=1+o(1)$, $|F_e^x|+|F_e^y|\lesssim a q_i$ and $|\arg\tau_e|=o(1)$. The leading horizontal term is $2\sqrt{|\tau_e|}\cosh t\,e^{\ii\phi}$ up to relative error $o(1)$. Since $|t|/\cosh t$ is bounded, the horizontal argument about $X_e$ together with $(X^3-X_e^3)/F_e^z$ has derivative within $C(a+r_0)+o(1)$ of that of $(\phi,t)$. Lifting the argument to the strip gives injectivity by the Lipschitz estimate, and its degree one gives an embedding of the annulus.
+
+The portion with $|w|,|w'|\le r_0/4$ projects inside the disk of radius $3r_0/4$ about the horizontal component of $X_e$. On either side the exterior beyond radius $r_0$ in the parameter lies outside this disk by the horizontal derivative estimate and \eqref{eq:neck} on the circle. In the intervening annulus the two descriptions agree by \eqref{eq:plumb}, and whenever one of the radii is at least $r_0/4$ its exterior graph is available. Thus the annulus is immersed through its waist and does not intersect its own two exterior pieces except in the common charts.
+
+\subsection{Vertical separation}
+
+At $Y_j$ let $y_i$ denote the physical second coordinate of the center of a neck in row $i$. Differences between the sites of a row in this coordinate and in height are exponentially small in local units. After the translation of either incident map the parameter origin differs in the second coordinate from the row center by $O(\delta+a^2)$ in local units, by \Cref{pr:single} and the regular constants. Hence within $4d_j$ of $y_i$ the exterior height differs from the sheet's translation in height by $O_{r_0}(d_j q_i)$. This estimate holds at both rows of a sheet with two rows. The vertical gap between consecutive exterior pieces is therefore
+\begin{equation}\label{eq:localgap}
+ d_j\big(2q_i L_i+O_{r_0}(q_i)\big).
+\end{equation}
+By \eqref{eq:neck} and the range of $t$, the neck stays between the two sheet heights up to $O_{r_0}(d_j q_i)$. Two necks sharing a sheet have disjoint small projections by the half-period shift in \Cref{fig:necks}. At $Z_j$ the same argument separates the lowest sheets from their common neck outside its charts.
+
+The affine lines of consecutive sheets on either side of $Y_j$ also have the gap \eqref{eq:localgap} at $y_i$. Moving the point of evaluation from $Y_j$ to $y_i$ costs the change of slope times the accumulated second coordinate translation, estimated in the proof of \Cref{pr:single}. Moving a further $4d_j$ costs only $O(d_j q_i)$. Beyond this neighborhood, expansion of $G_1$ and its derivatives on the end and \eqref{eq:laurentbounds} bound the difference between the isolated graph height and its affine line at the same horizontal point by
+\begin{equation}\label{eq:enderror}
+ C d_j q_i \exp(-c\,|x_2-y_i|/d_j).
+\end{equation}
+The horizontal errors are multiplied by the slope when computing the height. The perturbation from that end at distance at least $4d_j$ is at most $d_j$ times a polynomial in $m_j$ times $e^{-cR(j+1)}$, with exponential decay in the additional physical distance, by \eqref{eq:waves} and \Cref{pr:global}. The fixed factor $4$ can be enlarged to pass from parameter to physical distances, changing the constants in the local estimates.
+
+For $2\le i<N_j$, the sheets $S_i,S_{i+1}$ continue from $Y_j$ to $Y_{j+1}$. Their affine gap interpolates between the two positive endpoint gaps. On the half of the interval nearer each endpoint it is at least half the gap there. The nearby error in \eqref{eq:enderror} is absorbed by taking $L$ large. At the distant end the error decays in units of its own mesh and $(d_jq_i)^{-1}$ grows at most polynomially in $m_j$. Thus the distant error and the perturbations are absorbed uniformly for large $R$. On a central interval between two reflected first columns the comparison is between horizontal lines.
+
+The comparison of $S_1$ with $S_2$ changes at $Z_j$. The gap increases from $Y_j$ towards $Z_j$ and from $Y_{j+1}$ back towards $Z_j$, because the magnitude of the slope of $S_1$ dominates that of $S_2$ by \Cref{le:macro}. Near $Z_j$ the higher sheet is at height comparable to $aR$ while the middle neck is within $O(aLd_j)$ of $\Pi_0$. Away from its necks $S_1$ stays above $\Pi_0$ since $K_j^\pm=q_1L_1+O(q_1)$ and the slopes point upwards from $Z_j$.
+
+At the top of the column $S_{N_j+1}$ is still horizontal to leading order. Its affine height at $Y_j$ is $V_{j+1}+O(C_*a/m_{j+1})$. The part of the column meeting the rows at $Y_j$ lies within $C_*a/m_j$ of $V_j$, including the effect of their spread $O((1+m_j\delta)d_j)$ in the second coordinate. The rise in \eqref{eq:large} puts the new sheet above all these rows. Towards $Y_{j+1}$ the affine gap from $S_{N_j}$ to this sheet decreases to the positive gap at their first common row. The preceding endpoint estimates apply, with a left gap comparable to $aR(j+1)/m_j$. All still higher sheets either have the same first column and are ordered there, or begin at a later column with a larger reference height.
+
+To compare heights over the deleted disks, extend the height of each exterior graph continuously across the projected holes of parameter radius $r_0d_j$, keeping it in the range of the boundary values. The horizontal homeomorphism above permits this extension, and \eqref{eq:localgap} still holds. Over a fixed horizontal point the extended heights are now ordered. A neck between sheets $i$ and $i+1$ stays in the interval between their height translations enlarged by $C_{r_0}d_j q_i$ at both ends. The neighboring heights are outside this interval by \eqref{eq:localgap} and comparability of adjacent residues. The same gaps separate necks on disjoint pairs of sheets, even over a point in several projected holes. For necks sharing a sheet the projections are disjoint, and the overlap with the neck's own exterior graphs was treated in \eqref{eq:neck}. This proves injectivity in the quotient.
+
+\subsection{The central intervals}
+
+We cut off each neck annulus at parameter radius $r_0$ on both sides in local units. Each of the resulting sheets has the proper horizontal projection established above. The necks of index $j$ lie within $C_*(1+m_j\delta)d_j$ of $Y_j$ or $Z_j$ in the second coordinate, or of their reflections. Since this bound tends to zero and the column positions tend to infinity, only finitely many such annuli meet a bounded strip in the quotient.
+
+For a sheet $S_l$ first meeting a column at $Y_j$ with $j>0$, the interval from $-Y_j$ to $Y_j$ has zero vertical slope. Write
+\[
+ h_l=V_j+d_jH_{l,j}^- .
+\]
+Then $h_l=V_j+O(C_*a/m_j)$ and $H_*=\lim_jV_j$ exists and is positive by \eqref{eq:large}. For two consecutive labels with the same first column the gap between the constants is bounded below by $c d_j q_l L_l$ by \eqref{eq:intercept} and \Cref{pr:global}. Since $d_j\gtrsim m_j^{-2}$ and $q_l\gtrsim a/m_j$, this is at least $c'(1+j)^{-12}$. For consecutive labels with different first columns the larger gap follows from \eqref{eq:large} and the bounds on the intercepts. This proves \eqref{eq:tailgap}.
+
+Over $|x_2|\le B$ and for large $j$, the central interval is at parameter distance at least $cRj$ from both end columns throughout the strip. Each differentiated series in \eqref{eq:middle} is bounded there by $C_{B,k} e^{-cRj}$, since a fixed number of derivatives costs only powers of the frequency and the outgoing norms grow at most polynomially in $m_j$. The uniform horizontal inverse bound gives the same estimates in graph coordinates. The projected holes are outside the strip, so the whole graph is present. This is \eqref{eq:tailgraphs}. Reflection gives the corresponding estimates at the lower plane and completes the proof of \Cref{pr:surface}.
+
+\Needspace{5\baselineskip}
+\pdfbookmark[1]{AI Declaration}{declaration}
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\clearpage
+\pdfbookmark[1]{References}{references}
+\begingroup
+\begin{thebibliography}{MPR04}
+\raggedright
+\bibitem[AM26]{AM}
+S.~Aryan and A.~D. McWeeney.
+On the Calabi--Yau conjectures for minimal hypersurfaces in higher dimensions.
+\href{https://arxiv.org/abs/2602.16048v3}{arXiv:2602.16048v3}, 2026.
+
+\bibitem[CCL23]{CCL}
+H.~Chen, P.~Connor and K.~Li.
+\href{https://doi.org/10.2140/pjm.2023.325.11}{Catenoid limits of singly periodic minimal surfaces with Scherk-type ends}.
+\emph{Pacific J. Math.} \textbf{325} (2023), 11--46.
+
+\bibitem[CM08]{CM}
+T.~H. Colding and W.~P. Minicozzi II.
+\href{https://doi.org/10.4007/annals.2008.167.211}{The Calabi--Yau conjectures for embedded surfaces}.
+\emph{Ann. of Math.} \textbf{167} (2008), 211--243.
+
+\bibitem[DLMF]{DLMF}
+F.~W.~J. Olver et al., eds.
+\emph{NIST Digital Library of Mathematical Functions}.
+National Institute of Standards and Technology.
+\href{https://dlmf.nist.gov/4.19.E6}{4.19.6},
+\href{https://dlmf.nist.gov/4.21.E35}{4.21.35} and
+\href{https://dlmf.nist.gov/4.22.E4}{4.22.4}.
+
+\bibitem[G26]{Gu}
+Q.~Gu.
+\href{https://doi.org/10.5281/zenodo.25660372}{A complete nonproperly embedded minimal surface in three-space}.
+Zenodo, 2026.
+
+\bibitem[HM90]{HM}
+D.~Hoffman and W.~H. Meeks III.
+\href{https://doi.org/10.1007/BF01231506}{The strong halfspace theorem for minimal surfaces}.
+\emph{Invent. Math.} \textbf{101} (1990), 373--377.
+
+\bibitem[JX80]{JX}
+L.~P. de M. Jorge and F.~Xavier.
+\href{https://doi.org/10.2307/1971325}{A complete minimal surface in $\R^3$ between two parallel planes}.
+\emph{Ann. of Math.} \textbf{112} (1980), 203--206.
+
+\bibitem[KPP18]{Hardy}
+M.~Keller, Y.~Pinchover and F.~Pogorzelski.
+\href{https://doi.org/10.1080/00029890.2018.1420995}{An improved discrete Hardy inequality}.
+\emph{Amer. Math. Monthly} \textbf{125} (2018), 347--350.
+\href{https://arxiv.org/abs/1612.05913v1}{arXiv:1612.05913v1}.
+
+\bibitem[MP12]{MP}
+W.~H. Meeks III and J.~P\'erez.
+\href{https://doi.org/10.1090/ulect/060}{\emph{A Survey on Classical Minimal Surface Theory}}.
+University Lecture Series \textbf{60}, American Mathematical Society, Providence, RI, 2012. Conjecture~17.0.35(2) in the authors' version, pp.~163--164.
+
+\bibitem[MPR04]{MPR}
+W.~H. Meeks III, J.~P\'erez and A.~Ros.
+\href{https://doi.org/10.4310/jdg/1090415028}{The geometry of minimal surfaces of finite genus I: curvature estimates and quasiperiodicity}.
+\emph{J. Differential Geom.} \textbf{66} (2004), 1--45.
+
+\bibitem[MR05]{MR}
+W.~H. Meeks III and H.~Rosenberg.
+\href{https://doi.org/10.4007/annals.2005.161.727}{The uniqueness of the helicoid}.
+\emph{Ann. of Math.} \textbf{161} (2005), 727--758.
+
+\bibitem[MR06]{MRclosure}
+W.~H. Meeks III and H.~Rosenberg.
+\href{https://doi.org/10.1215/S0012-7094-06-13332-X}{The minimal lamination closure theorem}.
+\emph{Duke Math. J.} \textbf{133} (2006), 467--497.
+
+\bibitem[MT12]{MT}
+F.~Morabito and M.~Traizet.
+\href{https://doi.org/10.1016/j.aim.2011.09.001}{Non-periodic Riemann examples with handles}.
+\emph{Adv. Math.} \textbf{229} (2012), 26--53.
+\href{https://arxiv.org/abs/1011.6539v1}{arXiv:1011.6539v1}.
+
+\bibitem[N96]{Nad}
+N.~Nadirashvili.
+\href{https://doi.org/10.1007/s002220050106}{Hadamard's and Calabi--Yau's conjectures on negatively curved and minimal surfaces}.
+\emph{Invent. Math.} \textbf{126} (1996), 457--465.
+
+\bibitem[P25]{Perez}
+J.~P\'erez.
+Minimal surfaces of finite genus: classification, dynamics and laminations.
+\href{https://arxiv.org/abs/2510.12319v1}{arXiv:2510.12319v1}, 2025.
+\end{thebibliography}
+\endgroup
+\end{document}

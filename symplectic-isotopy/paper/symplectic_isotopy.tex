@@ -4,20 +4,24 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{graphicx,cite,url}
-\usepackage[hidelinks,pdfauthor={Qiyuan Gu},pdftitle={Symplectic isotopy and the holomorphicity of hyperelliptic Lefschetz fibrations}]{hyperref}
+\usepackage{cite,graphicx,needspace}
+\usepackage[section]{placeins}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Symplectic Isotopy in All Degrees and the Siebert–Tian Conjecture},pdfauthor={Qiyuan Gu}}
+\usepackage[figure]{hypcap}
 \usepackage[nameinlink,noabbrev,capitalise]{cleveref}
 \urlstyle{same}
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
 \Crefname{theorem}{Theorem}{Theorems}
+\Crefname{corollary}{Corollary}{Corollaries}
 \Crefname{proposition}{Proposition}{Propositions}
 \Crefname{lemma}{Lemma}{Lemmas}
-\Crefname{corollary}{Corollary}{Corollaries}
 \Crefname{section}{Section}{Sections}
 \Crefname{figure}{Figure}{Figures}
+\numberwithin{equation}{section}
 \newcommand{\R}{\mathbb R}
 \newcommand{\C}{\mathbb C}
 \newcommand{\Z}{\mathbb Z}
@@ -30,14 +34,13 @@
 \newcommand{\cK}{\mathcal K}
 \newcommand{\Sinfty}{S_\infty}
 \newcommand{\Xo}{X^\circ}
-\newcommand{\PD}{\operatorname{PD}}
 \DeclareMathOperator{\Sym}{Sym}
 \DeclareMathOperator{\Jac}{Jac}
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\Mod}{Mod}
 \DeclareMathOperator{\Pic}{Pic}
 
-\title{Symplectic isotopy and the holomorphicity of\\ hyperelliptic Lefschetz fibrations}
+\title{Symplectic Isotopy in All Degrees\\and the Siebert--Tian Conjecture}
 \author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
 \date{}
 
@@ -45,650 +48,609 @@
 \maketitle
 
 \begin{abstract}
-We prove that every smooth closed symplectic surface in the complex projective plane is symplectically isotopic to a nonsingular algebraic curve of the same degree. We also prove the isotopy theorem for connected surfaces in rational ruled surfaces in all degrees over the base. Our proof counts curves in each isotopy class separately, using a bounded lift of the Abel--Jacobi map on intersection divisors. A relative version keeps a negative section fixed. We deduce the conjecture of Siebert and Tian that every positive hyperelliptic Lefschetz fibration of genus $g\geq2$ over the sphere with irreducible singular fibers and distinct critical values is isomorphic to a holomorphic fibration. For each $g\geq2$ we construct a holomorphic and a nonholomorphic fibration with the same permutation monodromy that become isomorphic on separating their critical values.
+Every closed embedded symplectic surface in the complex projective plane is symplectically isotopic to a nonsingular algebraic curve of the same degree. We prove a general isotopy theorem for symplectic four-manifolds by counting curves through points separately in each isotopy class. A bounded lift of the Abel--Jacobi map on intersection divisors determines the parity of the count. On rational ruled surfaces the theorem applies in all degrees over the base. A relative version for the complement of a negative section allows us to treat disconnected branch surfaces. We deduce the Siebert--Tian conjecture for positive hyperelliptic Lefschetz fibrations of genus $g\geq2$ over the sphere with distinct critical values and irreducible singular fibers. For each such genus we also construct two fibrations with two-node fibers, one holomorphic and one nonholomorphic, which become isomorphic on separating the critical values.
 \end{abstract}
 
 \section{Introduction}
 
-Two nonsingular plane curves of the same degree can be joined in their pencil by a path avoiding the singular members. For a smooth symplectic surface in the plane, the degree still determines the genus by adjunction. The symplectic isotopy problem asks whether the degree determines the embedding up to isotopy through symplectic surfaces~\cite[Question~1.1]{GS}.
+Two nonsingular plane curves of the same degree are isotopic through complex curves, since their pencil has only finitely many singular members. For a closed connected symplectic surface in $\PP^2$ the degree still determines the genus by adjunction. Does it also determine the embedding up to symplectic isotopy? This is the symplectic isotopy problem~\cite[Question~1.1]{GS}.
 
 \begin{theorem}\label{thm:plane}
-Let $\ell$ be the line class in $\PP^2$ with its Fubini--Study form. For every integer $d\geq 1$, every closed embedded symplectic surface representing $d\ell$ is symplectically isotopic to any nonsingular algebraic curve of degree $d$.
+Let $\ell$ be the line class in $\PP^2$ with the Fubini--Study form. For every integer $d\geq1$, each closed embedded symplectic surface representing $d\ell$ is symplectically isotopic to every nonsingular algebraic curve of degree $d$.
 \end{theorem}
 
-In each degree the Hamiltonian diffeomorphism group therefore acts transitively on these surfaces, by the extension theorem of Siebert and Tian~\cite[Proposition~0.3]{ST}. Starkston's characterization~\cite[Theorem~1.2]{Sta} gives $\binom d2$ disjoint embedded Lagrangian disks with boundaries on the surface and interiors disjoint from it. Cutting along their boundaries gives $d$ genus-zero surfaces, each pair joined along one circle.
+Gromov treated lines and conics, using uniqueness through five general points for conics~\cite[p.~338]{Gro}. Sikorav proved the result for cubics~\cite[Theorem~3]{Sik}, Shevchishin through degree six~\cite[Theorem~1]{She}, and Siebert and Tian through degree seventeen~\cite[Theorem~C]{ST}. The degree bound in the latter proof enters in deforming limits with multiple components. Their lectures~\cite{STLect} survey this approach. In his work on braid monodromy of cubics, Datta announced a proof in all degrees in a sequel listed as in preparation~\cite[p.~6 and reference~4]{Dat}.
 
-Gromov treated lines and conics by pseudoholomorphic curves. For conics he used uniqueness through five general points and discussed the analogous count in degree $d$ through $d(d+3)/2$ points~\cite[p.~338]{Gro}. Sikorav treated cubics~\cite[Theorem~3]{Sik}, Shevchishin proved the result through degree six~\cite[Theorem~1]{She}, and Siebert and Tian through degree seventeen~\cite[Theorem~C]{ST}. Their lectures~\cite{STLect} describe the role of degenerations of pseudoholomorphic curves in the problem. In his work on braid monodromy of cubics, Datta announced a result in all degrees, assigning the proof to a sequel listed there as in preparation~\cite[p.~6]{Dat}.
+By \Cref{thm:plane} and symplectic isotopy extension~\cite[Proposition~0.3]{ST}, the Hamiltonian diffeomorphism group of $\PP^2$ acts transitively on these surfaces in each degree. Starkston's criterion~\cite[Theorem~1.2]{Sta} gives $\binom d2$ disjoint embedded Lagrangian disks with boundary on the surface and interiors disjoint from it. Cutting along their boundary circles gives $d$ surfaces of genus zero, each pair joined along one circle.
 
-For singular curves the corresponding question has a different answer. Moishezon constructed infinitely many smoothly nonisotopic symplectic plane curves with the same degree and the same numbers of nodes and cusps~\cite[Theorem~1.1]{ADK}. In higher dimensions Auroux proved isotopy for the zero sets of uniformly transverse asymptotically holomorphic sections of a bundle twisted by sufficiently high powers of a prequantum line bundle~\cite[Corollary~2]{AurAH}.
+Moishezon constructed infinite families of singular symplectic plane curves with the same degree and the same numbers of nodes and cusps, no two of them smoothly isotopic~\cite[Theorem~1.1]{ADK}. In higher dimensions Auroux proved symplectic isotopy for the zero sets of uniformly transverse asymptotically holomorphic sections of a vector bundle twisted by sufficiently high powers of a prequantum line bundle~\cite[Corollary~2]{AurAH}.
 
-The argument will compare two surfaces by counting curves through points on each of them. It applies in a symplectic four-manifold without a preferred complex structure. We call the class of a symplectically embedded sphere of square $-1$ an \emph{exceptional class}.
+Gromov also considered curves of degree $d$ through $n=d(d+3)/2$ points~\cite[p.~338]{Gro}. A unique algebraic curve of degree $d$ passes through $n$ general points. Even if the total count stays odd as the almost complex structure varies, a second isotopy class could contribute an even number of curves. We compute the parity separately in each class.
+
+For an arbitrary symplectic surface $C$ of degree $d$ and genus $h$, we choose an almost complex structure making $C$ holomorphic and choose $n$ distinct points on $C$. The curve $C$ contributes one. Any other solution has $d^2$ intersections with $C$, counted with multiplicity, and
+\[
+                  d^2-n=\frac{(d-1)(d-2)}{2}-1=h-1.
+\]
+In genus zero there can be no other solution. In positive genus the $h-1$ remaining intersections lead to an incidence problem on the symmetric product of $C$.
+
+The argument applies to an arbitrary closed symplectic four-manifold with vanishing first Betti number. We call the class of an embedded symplectic sphere of square $-1$ an \emph{exceptional class}.
 
 \begin{theorem}\label{thm:isotopy}
 Let $(X,\omega)$ be a closed connected symplectic four-manifold with $b_1(X)=0$. Suppose $A\in H_2(X;\Z)$ satisfies
 \[
-  A^2>0,\qquad c_1(TX,\omega)\cdot A>0,\qquad
-  A\cdot E\geq 0\quad\text{for every exceptional class }E.
+ A^2>0,\qquad c_1(TX,\omega)\cdot A>0,\qquad
+ A\cdot E\geq 0\quad\text{for every exceptional class } E.
 \]
-Any two connected closed embedded symplectic surfaces in class $A$ are symplectically isotopic.
-
-If $X$ has no exceptional classes and both surfaces are disjoint from a fixed embedded symplectic sphere $\Sinfty$ of negative square, the isotopy can be taken in $X\setminus\Sinfty$.
+Any two connected closed embedded symplectic surfaces in class $A$ are symplectically isotopic. If $X$ has no exceptional classes and both surfaces are disjoint from a fixed embedded symplectic sphere $\Sinfty$ of negative square, the isotopy can be taken in $X\setminus\Sinfty$.
 \end{theorem}
 
-\begin{proof}[Proof of \Cref{thm:plane} from \Cref{thm:isotopy}]
-Each component has positive degree by symplectic area, so any two components would have positive intersection. The class $d\ell$ has square $d^2$ and first Chern number $3d$, and there are no exceptional classes in $\PP^2$.
-\end{proof}
+In $\PP^2$ each component of a symplectic surface has positive degree by area, so two components would have positive intersection. The surface is therefore connected. Since $(d\ell)^2=d^2$, $c_1\cdot d\ell=3d$ and the plane has no exceptional classes, \Cref{thm:isotopy} implies \Cref{thm:plane}.
 
 \begin{corollary}\label[corollary]{cor:ruled}
 On a symplectic $S^2$-bundle over $S^2$, every connected closed embedded symplectic surface is symplectically isotopic to a holomorphic curve for some complex structure on the bundle.
 \end{corollary}
 
-Siebert and Tian proved this for degree at most seven over the base~\cite[Theorem~B]{ST}. The degree relevant to a hyperelliptic fibration of genus $g$ is $2g+2$, the number of branch points of the double cover of a sphere by a regular fiber. In genus two their isotopy theorem led to a holomorphicity theorem for Lefschetz fibrations~\cite[Theorem~A]{ST}. Siebert and Tian conjectured that in every genus hyperelliptic Lefschetz fibrations over the sphere with only irreducible singular fibers are holomorphic up to isomorphism~\cite[Remark~2.2]{STcover}, \cite[p.~960]{ST}. Auroux~\cite[final remark]{AurFS} pointed out the role of the higher genus question in the classification of fiber sums.
+Siebert and Tian proved \Cref{cor:ruled} through degree seven over the base~\cite[Theorem~B]{ST}. Their motivation was the classification of Lefschetz fibrations. A hyperelliptic curve of genus $g$ is a double cover of a sphere branched at $2g+2$ points. For a hyperelliptic Lefschetz fibration with irreducible singular fibers these points trace out a smooth surface in a sphere bundle~\cite[Theorem~1.2]{STcover}. Its degree over the base is six in genus two and exceeds seven in every higher genus.
 
-A positive Lefschetz fibration $p\colon M\to S^2$ on a closed oriented four-manifold has connected regular fiber $\Sigma_g$, finitely many critical points and local model $(z,w)\mapsto zw$ at each critical point in orientation-preserving coordinates. We specify separately whether critical values must be distinct. A singular fiber is irreducible if its normalization is connected. Isomorphisms are given by orientation-preserving diffeomorphisms of the total spaces and bases intertwining the maps.
+We use the convention of Siebert and Tian~\cite[Introduction]{STcover}. A positive Lefschetz fibration $p\colon M\to S^2$ on a closed oriented four-manifold has connected regular fiber $\Sigma_g$ and finitely many critical points in distinct fibers, with local model $(z,w)\mapsto zw$ in orientation-preserving coordinates. We indicate explicitly when we allow several critical points in a fiber. A singular fiber is irreducible if its normalization is connected. An isomorphism consists of orientation-preserving diffeomorphisms of the total spaces and of the bases intertwining the maps.
 
-For $g\geq 2$ we fix a double cover $\Sigma_g\to S^2$ branched over a set $S$ of $2g+2$ points. A fibration is hyperelliptic if, for some marking of a regular fiber, its monodromy lies in the centralizer in $\Mod(\Sigma_g)$ of the covering involution. Descent to the quotient sphere gives the permutation action on $S$, identified with the Weierstrass points. We call this action transitive when it has one orbit, as in the preprint formulation of~\cite[Theorem~A]{STpre}. The published formulation~\cite[p.~960]{ST} uses generation of the mapping class group.
+For $g\geq2$ we fix a double cover $\Sigma_g\to S^2$ branched at a set $S$ of $2g+2$ points. The fibration is hyperelliptic if, for some marking of a regular fiber, the monodromy lies in the centralizer of the covering involution in $\Mod(\Sigma_g)$. Descent to the quotient sphere gives a permutation action on $S$, or equivalently on the Weierstrass points. Transitivity below refers to this action.
 
-\begin{theorem}\label{thm:hol}
-Let $p\colon M\to S^2$ be a positive hyperelliptic Lefschetz fibration of genus $g\geq 2$ with distinct critical values and only irreducible singular fibers. Then $p$ is isomorphic to a holomorphic fibration. It admits a model as a double cover of a Hirzebruch surface branched over a smooth algebraic curve, followed by the ruling. If the action on the Weierstrass points is transitive, the ruled surface can be taken to be $\F_0$ or $\F_1$.
+\begin{theorem}[Siebert--Tian conjecture]\label{thm:hol}
+Every positive hyperelliptic Lefschetz fibration $p\colon M\to S^2$ of genus $g\geq 2$ with distinct critical values and only irreducible singular fibers is isomorphic to a holomorphic fibration. It admits a model as a double cover of a Hirzebruch surface branched over a smooth algebraic curve, followed by the ruling. If the action on the Weierstrass points is transitive, the ruled surface can be taken to be $\F_0$ or $\F_1$.
 \end{theorem}
 
-In the double cover description of Siebert and Tian~\cite{STcover}, transitivity means that the branch surface is connected. In the nontransitive case with singular fibers one component is a section of square $-e$ for an even $e>0$~\cite[Proposition~2.3]{STcover}. Its real index $2(1-e)$ is negative, the difficulty pointed out in~\cite[p.~962]{ST}. We keep this section holomorphic and count curves in its complement. If the section occurs with multiplicity $s$ in a limit, the sum of the indices of the remaining simple images drops by at least $2s$ by~\eqref{eq:fixed}. Thus \Cref{thm:hol} proves the case of~\cite[Conjecture~5.2]{STLect} with no reducible fibers for $g\geq2$.
+Siebert and Tian proposed this statement in~\cite[Remark~2.2]{STcover} and proved the genus-two theorem under a transitivity hypothesis~\cite[Theorem~A]{ST}. Their preprint~\cite[Theorem~A]{STpre} uses transitivity on the branch points, while the published statement requires generation of the mapping class group. The conjecture is the case without reducible fibers of their more general question about the proportion of reducible fibers~\cite[Conjecture~5.2]{STLect}. Auroux explained its relevance to fiber sums in higher genus~\cite[final remark]{AurFS}.
 
-The convention on critical values in \Cref{thm:hol} is the one in~\cite[Introduction]{STcover} and~\cite[\S5.1]{STLect}. Several nodes can occur on a single fiber if one requires only the local model at each point. The distinction affects holomorphicity even when the permutation monodromy is kept fixed.
+In the nontransitive case with singular fibers, one component of the branch surface is a section of square $-e$ for some positive even $e$~\cite[Proposition~2.3]{STcover}. Its negative real index $2(1-e)$ obstructs the use of generic almost complex structures~\cite[p.~962]{ST}. We keep the section holomorphic and apply the relative assertion of \Cref{thm:isotopy} to the other component. When the section occurs with multiplicity $s$ in a limit, the expected number of point conditions on the remaining class drops by $s+\binom{s}{2}e$ by~\eqref{eq:fixed}.
+
+If two nodes occur in one fiber, separating them changes the classification even when one keeps track of the permutation monodromy.
 
 \begin{theorem}\label{thm:pair}
-For every $g\geq 2$ there are two positive hyperelliptic Lefschetz fibrations of genus $g$ over $S^2$ on the same oriented four-manifold with the same transitive permutation monodromy on the Weierstrass points. All their singular fibers are irreducible, four with one node and $4g$ with two nodes. One fibration is holomorphic and the other is not isomorphic to any holomorphic fibration. Arbitrarily small separations of their critical values can be chosen so that the resulting fibrations are isomorphic.
+For every $g\geq 2$ there are two positive hyperelliptic Lefschetz fibrations of genus $g$ over $S^2$ on the same oriented four-manifold with the same transitive permutation monodromy on the Weierstrass points. All their singular fibers are irreducible, four with one node and $4g$ with two nodes. One fibration is holomorphic and the other is not isomorphic to any holomorphic fibration. Arbitrarily small separations of the critical values can be chosen so that the resulting fibrations are isomorphic.
 \end{theorem}
 
-\medskip
+The proof of \Cref{thm:isotopy} uses two cobordisms. The first, in \Cref{sec:count}, makes the count in each isotopy class independent of the almost complex structure and point conditions. In \Cref{sec:div} we choose a holomorphic normal bundle $L$ of $C$ and points on $C$ at which no nonzero section of $L$ vanishes simultaneously. Another curve in the same homology class can cut out a divisor on $C$ outside the linear system $|L|$. For the second cobordism we deform all these divisors into $|L|$, where none contains the prescribed points.
 
-The point count in the plane suggests how to prove \Cref{thm:isotopy}. Through $d(d+3)/2$ general points there is just one algebraic curve of degree $d$. If the count in each isotopy class is invariant modulo two, at most one class can contribute an odd number. For a given symplectic surface $C$ we can make $C$ holomorphic for a suitable almost complex structure and place the points on $C$. This gives one solution. The problem is to account for all the others.
+In \Cref{sec:lift} we construct this deformation by intersecting a three-chain between homologous curves with $C$. The result is a relative one-cycle on $C$ whose boundary is the difference of the intersection divisors. Since $H_3(X;\Z)=0$, its relative class is independent of the bounding chain. Its periods lift the Abel--Jacobi images to the universal cover of the Jacobian and stay bounded even when the curves degenerate. We contract this cover to a point and lift the contraction to the family of linear systems. Thus the other solutions occur in even numbers in each class, and the class of $C$ is distinguished by its odd count.
 
-For a surface $C$ of genus $h$ and square $m$, we impose $m+1-h$ points. In positive genus this leaves $h-1$ further intersections with $C$, counted with multiplicity. We follow the entire intersection divisor on $C$. Its Abel--Jacobi image lifts to a bounded subset of the universal cover of the Jacobian. Intersecting a three-chain between homologous curves with $C$ gives a relative one-cycle on $C$ whose boundary is the difference of their intersection divisors. Since $H_3(X;\Z)=0$, this class has no ambiguity from closed three-cycles. Its periods remain bounded even as the curves degenerate. We use the lift to move all the divisors into the linear system of the normal bundle, where none contains the prescribed points. All other curves therefore contribute an even number in each class. Only the class of $C$ has odd count.
+For \Cref{thm:hol} we must also control the projection of the branch surface. In \Cref{sec:ruling,sec:hol} we move the ruling with the surface and use normal deformations to separate its branch values. The two fibrations of \Cref{thm:pair} differ by a full twist in a sphere with marked points. In \Cref{sec:twist,sec:obstruction} we show that a holomorphic model would force a symmetry of the branch curve whose action on integral homology is incompatible with the twist.
 
-\Cref{sec:count,sec:div,sec:lift} give the two cobordisms, first to establish invariance of the count and then to compute it at $C$. For \Cref{thm:hol} we must also recover the ruling. In \Cref{sec:ruling,sec:hol} we vary the ruling with the branch surface and use normal deformations to keep the branch values distinct. The examples in \Cref{sec:twist,sec:obstruction} differ by a single full twist. A holomorphic model would have a symmetry of its branch curve forced by a second projection of degree two. The twist obstructs the action of this symmetry on the integral homology of a regular fiber.
+\section{Counting curves in a symplectic isotopy class}\label{sec:count}
 
-\section{Counting curves in an isotopy class}\label{sec:count}
+We work under the hypotheses of \Cref{thm:isotopy}, writing $\Sinfty=\varnothing$ in the absolute case and $\Sinfty^2=-e$ in the relative case. Isotopies take place in $\Xo=X\setminus\Sinfty$, whereas limits of curves are taken in $X$. We use $\omega$-compatible almost complex structures $J$ with a prescribed restriction to $TX|_{\Sinfty}$ preserving $T\Sinfty$.
 
-We prove both assertions of \Cref{thm:isotopy} together. In the absolute case put $\Sinfty=\varnothing$. In the relative case let $\Sinfty$ be the given sphere of square $-e<0$, so $A\cdot\Sinfty=0$ and $X$ has no exceptional classes. Write $\Xo=X\setminus\Sinfty$. We consider isotopies in $\Xo$ and take limits in $X$. Throughout the count, $J$ denotes an $\omega$-compatible almost complex structure on $X$. In the relative case we prescribe its restriction to $TX|_{\Sinfty}$ once and for all, choosing it to preserve $T\Sinfty$.
-
-Suppose $A$ has a connected embedded symplectic representative in $\Xo$. With $c_1=c_1(TX,\omega)$ we write
+Suppose $A$ has a connected embedded symplectic representative in $\Xo$. With $c_1=c_1(TX,\omega)$ we write $h$ for its genus and $n$ for the number of point conditions, so that
 \begin{equation}\label{eq:invariants}
- m=A^2,\qquad c=c_1\cdot A,\qquad 2h-2=m-c,\qquad
- n=m+1-h=c+h-1 .
+ m=A^2,\qquad 2h-2=m-c_1\cdot A,\qquad n=m+1-h=c_1\cdot A+h-1.
 \end{equation}
-Adjunction gives the genus $h$ of any such representative. The real index of an unparametrized embedded curve in class $A$ is $2n$. In the plane these numbers are
+For a simple curve of class $D$ and domain genus $k$ the real Fredholm index modulo reparametrization is $2\lambda(D,k)$, where
 \[
- m=d^2,\qquad h=\frac{(d-1)(d-2)}2,\qquad n=\frac{d(d+3)}2.
+ \lambda(D,k)=c_1\cdot D+k-1,\qquad
+ \nu(D)=\tfrac12(D^2+c_1\cdot D).
 \]
+By adjunction $\lambda(D,k)\leq\nu(D)$, with equality precisely for an embedding~\cite[Proposition~2.5]{McD}. In particular $\lambda(A,h)=\nu(A)=n$.
 
-A cycle is a positive integral combination of distinct simple $J$-holomorphic images with closed connected domains. We separate out the fixed sphere, writing
-\[
-                Z=s\Sinfty+\sum_i r_iB_i ,
-\]
-where $s\geq0$ is zero if the sphere is absent and each $B_i$ meets $\Xo$. We call $Z$ connected if its support is connected. A point condition in $\Xo$ constrains a simple image regardless of its multiplicity, and the fixed sphere cannot carry any such point. We therefore need a bound on the sum of the indices of the distinct $B_i$.
+For an ordered tuple $\mathbf q=(q_1,\ldots,q_n)$ of distinct points of $\Xo$ and a symplectic isotopy class $\cK$ of connected representatives of $A$ in $\Xo$, let $N_{\cK}(J,\mathbf q)$ count modulo two the embedded $J$-holomorphic curves in $\cK$ through $\mathbf q$ when this set is finite. We first show that the count cannot change by degeneration to a curve with several components.
 
-For a class $D$ and domain genus $k$, put
-\[
-  \lambda(D,k)=c_1\cdot D+k-1,\qquad \nu(D)=\tfrac12(D^2+c_1\cdot D).
-\]
-The simple moduli problem, with varying complex structure on the domain and modulo reparametrization, has real index $2\lambda(D,k)$. Adjunction for simple curves~\cite[Proposition~2.5]{McD} gives
-\begin{equation}\label{eq:adj}
-  D^2\geq c_1\cdot D+2k-2,\qquad \lambda(D,k)\leq \nu(D),
+A connected $J$-holomorphic cycle in class $A$ is a sum
+\begin{equation}\label{eq:cycle}
+ Z=s\Sinfty+\sum_i r_i B_i,\qquad [Z]=A,
 \end{equation}
-with equality exactly for embeddings. We write $D_i=[B_i]$, $k_i$ for the genus of the simple domain of $B_i$, and $\lambda_i=\lambda(D_i,k_i)$.
+with connected support. The $B_i$ are distinct images of simple maps from closed connected domains, each image meeting $\Xo$. The $r_i$ are positive integers and $s$ is a nonnegative integer, zero if the sphere is absent. Write $A_i=[B_i]$ and $\lambda_i=\lambda(A_i,h_i)$, with $h_i$ the genus of the simple domain. The number of point conditions a component can carry depends on the simple image alone.
 
 \begin{lemma}\label[lemma]{lem:index}
-If $Z$ is connected, $[Z]=A$ and all $\lambda_i\geq 0$, then
-\[
- \sum_i\lambda_i\leq n-1
-\]
-unless $Z$ is an embedded curve of multiplicity one.
+If every $\lambda_i\geq0$, then $\sum_i\lambda_i\leq n-1$ unless $Z$ is a single embedded curve of multiplicity one.
 \end{lemma}
 
 \begin{proof}
-First suppose $s=0$ and all $D_i^2\geq0$. The identity
-\[
- \nu(A)-\sum_i\lambda_i
- =\sum_i\left(r_i\nu(D_i)-\lambda_i+\binom{r_i}2 D_i^2\right)
-   +\sum_{i<j}r_i r_j D_i\cdot D_j
-\]
-has nonnegative terms by~\eqref{eq:adj} and positivity of intersections~\cite[Theorem~2.123]{Wen}. If there is more than one image, two of them intersect by connectedness. If there is just one, its square is positive since $m>0$. Thus equality requires one image with multiplicity one, embedded by~\eqref{eq:adj}.
+The calculation in the proof of~\cite[Lemma~2.7]{McD} uses genericity only to ensure $\lambda_i\geq0$. It gives $\nu(r_i A_i)\geq\lambda_i$ when $A_i^2\geq0$, with equality only for a multiplicity-one embedding or a multiple of an embedded torus of square zero. A negative-square image must be an exceptional sphere and has $\lambda_i=0$.
 
-If one of the $B_i$ has negative square, then
+Let $R$ be the class of the sum of the nonnegative-square terms. By positivity of intersections~\cite[Theorem~2.123]{Wen},
 \[
- 0>D_i^2\geq c_1\cdot D_i+2k_i-2\geq k_i-1 .
+ \sum_i\lambda_i\leq\sum_{A_i^2\geq0}\nu(r_i A_i)\leq\nu(R).
 \]
-It follows that $k_i=0$, $D_i^2=-1$ and $c_1\cdot D_i=1$, so $B_i$ is an exceptional sphere and $\lambda_i=0$. This is possible only in the absolute case. If there are exceptional components, write $A=R+\sum_j r_j E_j$ with all such components in the sum. For the remaining images the preceding calculation gives $\sum_i\lambda_i\leq\nu(R)$ even if their union is disconnected. Taking the exceptional components together gives
-\begin{equation}\label{eq:exceptional}
+If $R=A$, equality throughout requires the distinct images to be disjoint. Connectedness then leaves a single image, and $A^2>0$ excludes a multiple torus of square zero.
+
+In the absolute case the remaining terms have classes $r_jE_j$ for exceptional classes $E_j$. If there is at least one such term, then
+\[
  2\bigl(\nu(A)-\nu(R)\bigr)
-  =(A-R)\cdot(A+R)+c_1\cdot(A-R)
-  =\sum_j r_j(1+A\cdot E_j+R\cdot E_j).
-\end{equation}
-Each summand is positive by the hypothesis on $A$ and positivity of intersections with the remaining images.
-
-Finally, if $s>0$, all $D_i^2$ are nonnegative since $X$ has no exceptional classes. The estimate for their sum gives $\sum_i\lambda_i\leq\nu(A-s\Sinfty)$. Adjunction gives $c_1\cdot\Sinfty=2-e$, and $A\cdot\Sinfty=0$ yields
+ = (A-R)\cdot(A+R)+c_1\cdot(A-R)
+ = \sum_j r_j(1+A\cdot E_j+R\cdot E_j)>0.
+\]
+Here $A\cdot E_j\geq0$ by hypothesis and $R\cdot E_j\geq0$ by positivity. In the relative case there are no exceptional classes, so $R=A-s[\Sinfty]$. Since $A\cdot\Sinfty=0$ and $c_1\cdot\Sinfty=2-e$,
 \begin{equation}\label{eq:fixed}
-              \nu(A)-\nu(A-s\Sinfty)=s+\binom{s}{2}e>0 .
+ \nu(A)-\nu(R)=s+\binom{s}{2}e .
 \end{equation}
-The estimate requires no regularity of $\Sinfty$. Since $\nu(A)=n$ by~\eqref{eq:invariants}, this proves the lemma.
+Thus $\sum_i\lambda_i\leq n-s$ without any regularity assumption on $\Sinfty$.
 \end{proof}
 
-For an ordered tuple $\mathbf q=(q_1,\ldots,q_n)$ of distinct points of $\Xo$ and a symplectic isotopy class $\cK$ in $\Xo$ of connected representatives of $A$, we denote by $\mathfrak n_{\cK}(J,\mathbf q)$ the number modulo two of embedded $J$-holomorphic curves in $\cK$ through $\mathbf q$, whenever the set is finite.
-
 \begin{proposition}\label[proposition]{prop:parity}
-Suppose every connected $J$-holomorphic cycle of class $A$ through $\mathbf q$ is a regular multiplicity-one embedding and that evaluation with $n$ marked points is transverse to $\mathbf q$ there. Then the count is finite, and $\mathfrak n_{\cK}(J,\mathbf q)$ is independent of the pair satisfying these conditions.
+Suppose that every connected $J$-holomorphic cycle in class $A$ through $\mathbf q$ is a regular multiplicity-one embedding, with marked evaluation transverse to $\mathbf q$. There are then finitely many solutions. For each $\cK$ the count $N_{\cK}(J,\mathbf q)$ is independent of the pair satisfying these conditions.
 \end{proposition}
 
 \begin{proof}
-First consider a sequence of embedded curves in class $A$ for almost complex structures converging in $C^\infty$. We take an \emph{unmarked} stable limit in $X$ by Gromov compactness~\cite[Definition~1.6 and Theorem~1.1]{IS}. Factoring the nonconstant components through simple maps~\cite[Theorem~2.120]{Wen} and adding the covering degrees for coincident images gives a connected cycle $Z$ of class $A$. The images converge to its support in Hausdorff distance. In particular, the limit retains all point conditions for converging tuples.
+Consider a sequence of embedded curves in class $A$ for almost complex structures converging in $C^\infty$. Gromov compactness applied without markings gives a stable limit after passage to a subsequence~\cite[Definition~1.6 and Theorem~1.1]{IS}. Factoring its nonconstant maps through simple curves~\cite[Theorem~2.120]{Wen} and adding the covering degrees over each image gives a cycle~\eqref{eq:cycle}. Hausdorff convergence to its support preserves the incidence conditions for converging tuples.
 
-We will also use the following consequence of stable convergence. For every open neighborhood $W$ of $\supp Z$, the curves eventually represent $[Z]$ in $H_2(W;\Z)$. Indeed, on a common smooth domain the maps converge uniformly to the limiting map composed with a collapse of circles to nodes. The collapse sends the fundamental class to the sum of the component classes, and short geodesics give a homotopy inside $W$.
+We will also use the homology of this convergence. For any open neighborhood $W$ of $\supp Z$, the curves $B^{(j)}$ in the subsequence satisfy
+\begin{equation}\label{eq:localclass}
+       [B^{(j)}]=[Z]\quad\text{in }H_2(W;\Z)\quad\text{for all sufficiently large }j .
+\end{equation}
+Indeed, on a common smooth domain the maps converge uniformly to the limiting map composed with a collapse of circles to nodes. The collapse sends the fundamental class to the sum of the component classes, and short geodesics give a homotopy in $W$.
 
-If $Z$ is a multiplicity-one embedding, it is disjoint from $\Sinfty$ by positivity and $A\cdot\Sinfty=0$ in the relative case. It already has genus $h$. Any further components would form trees of constant spheres, impossible by stability at a leaf. Convergence is then smooth up to reparametrization. A sufficiently small normal graph is symplectically isotopic to the limiting embedding in $\Xo$ by scaling the graph.
+If $Z$ is a multiplicity-one embedding, it is disjoint from $\Sinfty$ by positivity in the relative case. It already accounts for the full genus $h$. The remaining components would be trees of constant spheres, impossible by stability at a leaf. Convergence is then smooth up to reparametrization. Small normal graphs are symplectically isotopic to the limit in $\Xo$ by scaling the graph.
 
-Under the stated hypotheses the constrained moduli space is consequently compact and zero-dimensional, since each embedding has unique markings above the given points. The constrained linearization on a local slice is an isomorphism. By the implicit function theorem every solution continues uniquely for nearby data, and by compactness these account for all nearby embedded solutions. In particular we may perturb the structures at the two ends of the desired cobordism to generic ones without changing either count in any class.
+At the specified pair the constrained moduli space is thus compact. Each embedding has unique markings over $\mathbf q$, and the constrained linearization on a local slice is an isomorphism. There are finitely many solutions, each of which continues uniquely for nearby data. Compactness excludes any other nearby solutions. We can therefore perturb both endpoint structures to generic ones without changing any of the counts.
 
-We recall the precise genericity used here and below. Varying $J$ on an open set $V\subset\Xo$ suffices for regularity of all simple curves meeting $V$ and transversality of marked evaluation to each prescribed subtuple of $\mathbf q$~\cite[Theorems~4.8, 4.48 and 4.60]{Wen}. Indeed every such curve has injective points in $V$, even when the marks lie outside $V$. Imposing $j$ points on a simple image gives real dimension $2(\lambda_i-j)$. Taking $V=\Xo$ at the perturbed ends, we have $\lambda_i\geq 0$ and each $B_i$ contains at most $\lambda_i$ points. By \Cref{lem:index} only multiplicity-one embeddings can contain all $n$ points as connected cycles in class $A$.
+For later use we state the localized form of transversality. Varying $J$ only on an open set $V\subset\Xo$ suffices for regularity of simple curves meeting $V$ and transversality of marked evaluation to each prescribed subtuple of $\mathbf q$~\cite[Theorems~4.8, 4.48 and 4.60]{Wen}. Indeed, each such curve has an injective point in $V$ even if all the markings lie outside $V$. Imposing $j$ points gives real dimension $2(\lambda_i-j)$. With $V=\Xo$ at the perturbed ends, every $B_i$ thus has $\lambda_i\geq0$ and carries at most $\lambda_i$ prescribed points.
 
-The space of compatible structures with the prescribed restriction along $\Sinfty$ is connected by interpolation of metrics and polar decomposition. Along a generic path $J_t$ between the perturbed ends the parametrized simple moduli spaces with $j$ marks for curves meeting $\Xo$ are regular of dimension $2\lambda_i+2j+1$~\cite[Theorem~4.12 and Remark~4.15]{Wen}. Here variations supported away from $\Sinfty$ suffice since every $B_i$ has an injective point in $\Xo$.
+The compatible structures with our restriction along $\Sinfty$ form a connected space, by interpolation of metrics and polar decomposition. For a generic path $J_t$ joining the perturbed ends, the parametrized simple moduli spaces for curves meeting $\Xo$ with $j$ marks are regular of dimension $2\lambda_i+2j+1$~\cite[Theorem~4.12 and Remark~4.15]{Wen}. We join the point tuples in the ordered configuration space of $\Xo$, which is connected. Evaluation can be made transverse to each moving subtuple in the interior by perturbing the path of points. Flows of finitely many vector fields supported in $\Xo$ and spanning $TX$ along the paths suffice. Their times can be chosen independently at the different marks and multiplied by $t(1-t)$ to fix the endpoints. Parametric transversality applies simultaneously to the countably many classes, genera and subtuples.
 
-We join the tuples by a smooth path in the ordered configuration space of $\Xo$, which is connected since a surface has codimension two in $X$. In the interior, evaluation can be made transverse to every moving subtuple by perturbing this path. Indeed, flows of finitely many vector fields supported in $\Xo$ and spanning $TX$ along the compact paths can be applied independently at each point with times multiplied by $t(1-t)$. The parameter derivatives span at each interior time, and transversality at the ends is already given. Parametric transversality applies simultaneously to the countably many choices of class, genus and subtuple.
-
-The dimension after imposing $j$ points is now $2(\lambda_i-j)+1$, still negative for $j>\lambda_i$. Thus \Cref{lem:index} excludes every degeneration of the constrained embeddings. They form a compact one-manifold with boundary the two endpoint sets. The isotopy class is locally constant on this manifold, so its boundary count is even in each class.
+The dimension after imposing $j$ moving points is $2(\lambda_i-j)+1$, still negative when $j>\lambda_i$. Thus every component other than $\Sinfty$ carries at most $\lambda_i$ points throughout the path, and $\Sinfty$ carries none. By \Cref{lem:index} only multiplicity-one embeddings can occur in a limit through all $n$ points. The constrained family is a compact one-manifold with boundary the two endpoint sets. The isotopy class is locally constant on it, so its boundary has even cardinality in each class.
 \end{proof}
 
 \section{Intersection divisors on a fixed surface}\label{sec:div}
 
-Let $C$ be an arbitrary connected embedded symplectic representative of $A$ in $\Xo$. We will choose the data in \Cref{prop:parity} so that $C$ is the only solution in a tube about it. The same choice singles out a linear system on $C$ which will determine the parity of the solutions leaving the tube.
-
-Give $C$ a complex structure inducing its orientation and equip its symplectic normal line bundle $L$ with a holomorphic structure. The inequality $\deg L=m>2h-2$ gives $H^1(C,L)=0$ and $h^0(C,L)=n$ by Serre duality and Riemann--Roch. There are $n$ distinct points $\mathbf q$ on $C$ such that evaluation is an isomorphism
-\begin{equation}\label{eq:ev}
-   H^0(C,L)\ \xrightarrow{\ \sim\ }\ \bigoplus_{j=1}^n L_{q_j}.
+Fix a connected embedded symplectic representative $C$ of $A$ in $\Xo$. We shall choose $J$ making $C$ holomorphic and impose all $n$ point conditions on $C$. For this choice we will prove the formula
+\begin{equation}\label{eq:parity}
+ N_{\cK}(J,\mathbf q)=
+ \begin{cases}
+  1 & \text{if } C\in\cK,\\
+  0 & \text{otherwise.}
+ \end{cases}
 \end{equation}
-Indeed at each step one can pick a new point away from the zeros of a nonzero section in the remaining space. Writing $Q=\sum_j q_j$, we have $H^0(C,L(-Q))=0$.
+There are two uses for the holomorphic normal bundle of $C$. Its sections describe all solutions close to $C$, and their zero divisors give a linear system into which we will deform the intersection divisors of the other curves.
 
-Near the zero section, the total space of $L$ has a K\"ahler form
+Give $C$ a complex structure inducing its orientation and the normal bundle $L$ a holomorphic structure. Since $\deg L=m>2h-2$, Serre duality and Riemann--Roch give $H^1(C,L)=0$ and $h^0(C,L)=n$. We can choose distinct points $q_1,\ldots,q_n$ of $C$ for which
+\begin{equation}\label{eq:ev}
+ H^0(C,L)\longrightarrow\bigoplus_{j=1}^n L_{q_j}
+\end{equation}
+is an isomorphism. At each step a point outside the zeros of a nonzero section in the remaining space lowers the dimension by one. For $Q=\sum_j q_j$ this gives $H^0(C,L(-Q))=0$.
+
+A neighborhood of $C$ can be identified symplectically with a neighborhood of the zero section in $L$ with the K\"ahler form
 \[
-  \pi^*(\omega|_C)+\mathrm i\,\partial\bar\partial\|w\|^2,
+ \pi^*(\omega|_C)+\mathrm i\,\partial\bar\partial\|w\|^2 ,
 \]
-where $\pi$ is the projection and $w$ the fiber vector. We choose the Hermitian metric to match the vertical form along $C$. In symplectically orthogonal tubular coordinates the two forms agree along $C$ as bilinear forms, so relative Moser~\cite[Theorem~7.4]{CdS} identifies their germs by a diffeomorphism fixing $C$. Fix a disk bundle $U$ whose closure lies inside this model in $\Xo$. The complex structure near $\overline U$ and the prescribed structure along $\Sinfty$ extend to a compatible almost complex structure on $X$ by extending metrics and using polar decomposition. We take $J$ generic subject to agreement on $\overline U$, applying the local transversality in the proof of \Cref{prop:parity} with $V=\Xo\setminus\overline U$ and all subtuples of $\mathbf q$.
+where $\pi$ denotes projection and $w$ the fiber vector. Indeed, in symplectically orthogonal normal coordinates a choice of Hermitian metric makes the forms agree along $C$ as bilinear forms, so relative Moser applies~\cite[Theorem~7.4]{CdS}. We fix an open disk bundle $U$ with closure in this neighborhood in $\Xo$. Extending metrics and taking polar decompositions gives compatible structures on $X$ agreeing with the model on $\overline U$ and with the prescribed structure along $\Sinfty$. We vary $J$ on $V=\Xo\setminus\overline U$ to obtain transversality for every subtuple of $\mathbf q$ as in the proof of \Cref{prop:parity}.
 
 \begin{lemma}\label[lemma]{lem:tube}
-The pair $(J,\mathbf q)$ satisfies the hypotheses of \Cref{prop:parity}. The only connected cycle of class $A$ through $\mathbf q$ with a component contained in $\overline U$ is $C$.
+The pair $(J,\mathbf q)$ satisfies the hypotheses of \Cref{prop:parity}. Among the solutions only $C$ lies in $\overline U$.
 \end{lemma}
 
 \begin{proof}
-A nonconstant closed curve in $\overline U$ projects holomorphically to $C$, necessarily with positive degree since a fiber disk admits no nonconstant closed curve. Retraction onto $C$ shows that its area is this degree times $\omega(A)$. In a cycle of class $A$ such a component exhausts the area and projects with degree one. It is the graph of a holomorphic section of $L$, hence the zero section if it passes through $\mathbf q$, by~\eqref{eq:ev}.
+A closed nonconstant curve in $\overline U$ projects holomorphically to $C$ with positive degree, since a fiber disk contains no such curve. Its area equals this degree times $\omega(A)$ by retraction onto $C$. If it occurs in a cycle of class $A$, it accounts for the entire cycle and projects with degree one. It is therefore the graph of a holomorphic section of $L$. The only such graph through $\mathbf q$ is $C$ by~\eqref{eq:ev}. At $C$ the normal operator $\bar\partial_L$ is onto. Moving the marks supplies the tangent directions at the $q_j$ and~\eqref{eq:ev} supplies the normal directions.
 
-The normal operator at $C$ is $\bar\partial_L$ and has zero cokernel. Moving the marks accounts for the tangent directions at the points, and~\eqref{eq:ev} supplies the normal directions. In a cycle without components contained in $\overline U$, every $B_i$ meets $V$ and carries at most $\lambda_i$ points. The fixed sphere carries none. By \Cref{lem:index} the only such connected cycles of class $A$ through $\mathbf q$ are multiplicity-one embeddings, regular and transverse by the choice of $J$.
+In every other cycle through $\mathbf q$ each $B_i$ of~\eqref{eq:cycle} meets $V$ and contains at most $\lambda_i$ of the points. By \Cref{lem:index} a connected such cycle is a multiplicity-one embedding, regular and transverse by our choice of $J$.
 \end{proof}
 
-Fix any symplectic isotopy class $\cK$ in $\Xo$ representing $A$. Let $\M$ be the space of embedded $J$-holomorphic curves in $\cK$ meeting $V$. Both conditions are open among embeddings, so $\M$ is a smooth manifold without boundary of real dimension $2n$. A simple image $B\ne C$ cuts out an effective divisor $I(B)$ on $C$. Each preimage of $C$ on the smooth domain contributes the vanishing order of a local holomorphic defining function of $C$. These zeros are isolated by unique continuation and their orders give the oriented intersection multiplicities. Thus $\deg I(B)=[B]\cdot A$. We extend $I$ additively to cycles without component $C$, with $I(\Sinfty)=0$ in the relative case.
+For a fixed class $\cK$ let $\M$ denote the space of embedded $J$-holomorphic curves in $\cK$ meeting $V$. The conditions on the isotopy class and on meeting $V$ are open, so $\M$ is a smooth manifold of real dimension $2n$ without boundary. To prove~\eqref{eq:parity} it remains to show that an even number of curves in $\M$ pass through $\mathbf q$.
 
-If $h=0$, then $m<n$ and no $B\in\M$ can pass through $\mathbf q$. For the rest of the divisor argument we suppose $h\geq 1$. The condition on $B$ is now
+Each simple image $B\ne C$ determines an effective divisor $I(B)$ on $C$. At each preimage of $C$ on the smooth domain we count the vanishing order of a local holomorphic defining function of $C$ and place this multiplicity at the image point. The intersections are isolated by unique continuation, and their local degrees give $\deg I(B)=[B]\cdot A$. We extend $I$ additively to cycles without component $C$, with $I(\Sinfty)=0$ in the relative case.
+
+For $B\in\M$ the degree is $m=n+h-1$ by~\eqref{eq:invariants}. If $h=0$, this proves~\eqref{eq:parity} since $m<n$. For the remainder of the divisor argument suppose $h\geq1$. The condition that $B$ contain $\mathbf q$ now reads
 \begin{equation}\label{eq:inc}
- I(B)\in\Lambda:=Q+\Sym^{h-1}C\ \subset\ Y:=\Sym^m C .
+ I(B)\in\Lambda=Q+\Sym^{h-1}C\ \subset\ Y=\Sym^m C .
 \end{equation}
-Here $\Sym^0 C$ is a point. In disjoint coordinate disks on $C$, the coefficients of the monic polynomials with roots at the points of a divisor give holomorphic coordinates on $Y$~\cite[\S3]{DS}. Addition of $Q$ multiplies these polynomials by fixed factors. Thus $\Lambda$ is a closed complex submanifold of codimension $n$, also at divisors with repeated points. By~\eqref{eq:ev},
+Here $\Sym^0 C$ is a point. Near any divisor the coefficients of the monic polynomials with the given roots in disjoint coordinate disks give holomorphic coordinates on $Y$~\cite[\S3]{DS}.
+
+Adding $Q$ multiplies these polynomials by fixed factors. Thus $\Lambda$ is a closed complex submanifold of codimension $n$, including at repeated roots. By~\eqref{eq:ev},
 \begin{equation}\label{eq:miss}
-                   |L|\cap\Lambda=\varnothing .
+                  \Lambda\cap |L|=\varnothing .
 \end{equation}
 
 \begin{lemma}\label[lemma]{lem:div}
-The intersection divisor varies smoothly on each simple moduli space of curves meeting $V$. The map $I\colon\M\to Y$ is transverse to the incidence submanifold $\Lambda$ of~\eqref{eq:inc}.
+The intersection divisor varies smoothly on each simple moduli space of curves meeting $V$. On $\M$ the divisor map $I$ is transverse to the incidence submanifold $\Lambda$ of~\eqref{eq:inc}.
 \end{lemma}
 
 \begin{proof}
-Take smooth local representatives $u_s$ on a fixed differentiable domain~\cite[\S4.3]{Wen}. Around each preimage of $C$ under $u_0$ we take a small closed disk $\Delta$ mapping into holomorphic coordinates $(z,w)$ in which $C=\{w=0\}$. We may take the disks disjoint with boundaries avoiding $C$. For $s$ small all intersections occur inside these disks. With $z_s=z\circ u_s$ and $w_s=w\circ u_s$, the power sums of the roots contributed by $\Delta$ are
+For smooth local representatives $u_s$ on a fixed differentiable domain~\cite[\S4.3]{Wen}, take disjoint closed disks around the preimages of $C$ under $u_0$ with boundaries missing the intersections. Each disk $\Delta$ maps into a holomorphic chart $(z,w)$ with $C=\{w=0\}$. For small $s$ all intersections still lie in the interiors of the disks. With $z_s=z\circ u_s$ and $w_s=w\circ u_s$, the power sums of the points contributed by $\Delta$ are
 \[
-          \frac{1}{2\pi\mathrm i}\int_{\partial\Delta}
-                 z_s^{\,j}\frac{dw_s}{w_s},\qquad j\geq 1 .
+ \frac{1}{2\pi\mathrm i}\int_{\partial\Delta} z_s^{\,k}\frac{dw_s}{w_s},
+ \qquad k\geq1 .
 \]
-The residue theorem applies in the varying complex structure on the domain. The integrals on the fixed boundary are smooth in $s$, hence so are the polynomial coefficients by Newton's identities.
+The residue theorem applies for each complex structure on the domain. The integrals along the fixed boundary are smooth in $s$, hence so are the coefficients by Newton's identities.
 
-At an embedding through $q_j$ choose coordinates centered there with $z$ a coordinate on both curves. Nearby embeddings are graphs $w=f_s(z)$. On a small disk we have $f_s=P_s h_s$, where $P_s$ is the monic intersection polynomial and $h_s$ is a holomorphic unit depending smoothly on $s$ by Cauchy's formula for $f_s/P_s$ on the boundary. Incidence with $q_j$ is the equation $P_s(0)=0$, regardless of the multiplicity of the root (\Cref{fig:inc}). At a solution,
+Near an embedding through $q_j$ we choose the coordinates centered at $q_j$ so that $z$ is a coordinate on both curves. Nearby embeddings have equations $w=f_s(z)$. On a small disk $f_s=P_s h_s$ for the monic intersection polynomial $P_s$ and a holomorphic unit $h_s$ depending smoothly on $s$ by Cauchy's formula applied to $f_s/P_s$ on the boundary. Incidence is the vanishing of the constant term of $P_s$, even at a multiple root (\Cref{fig:inc}). At a solution,
 \[
-         d_s P_s(0)=h_s(0)^{-1}\,d_s f_s(0).
+             d_s P_s(0)=h_s(0)^{-1}\,d_s f_s(0).
 \]
-The right-hand side is normal evaluation in the graph coordinates up to an invertible factor. Marked evaluation is transverse to $\mathbf q$, and the marks supply precisely the tangent directions. Hence these normal evaluations are simultaneously onto.
+These differentials are normal evaluations up to invertible factors. Transversality of marked evaluation to $\mathbf q$ implies their simultaneous surjectivity, since the marks account for precisely the tangent directions.
 \end{proof}
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=.84\linewidth]{figures/incidence.pdf}
-\caption{Intersections of $w=z^2+az+b$ with $w=0$. For $a=0$ the roots move from the filled points to the open ones as $b$ increases from $-\varepsilon$ to $\varepsilon$. In the real coefficient plane the incidence line $b=0$ is smooth at its tangency to the discriminant $4b=a^2$.}
+\caption{For $w=z^2+az+b$ the two intersections with $w=0$ coalesce as $b$ passes through zero with $a=0$ (left). In the real coefficient plane (right) the incidence line $b=0$ is smooth even at its tangency to the discriminant $4b=a^2$.}
 \label{fig:inc}
 \end{figure}
 
 \section{A bounded lift of the Abel--Jacobi map}\label{sec:lift}
 
-We translate the Abel--Jacobi map by $L$ and write
+The translated Abel--Jacobi map
 \[
  a\colon Y\longrightarrow\Jac C=\Pic^0(C),\qquad
- a(D)=[\cO_C(D)\otimes L^{-1}].
+ D\longmapsto [\cO_C(D)\otimes L^{-1}]
 \]
-Its fiber over zero is $|L|$. Since $m>2h-2$, the map is a submersion. Indeed the differential at $D$ is the connecting homomorphism
-\[
- H^0(D,\cO_D(D))\longrightarrow H^1(C,\cO_C)
-\]
-from the divisor sequence, surjective since $H^1(C,\cO_C(D))=0$. This description uses the full divisor scheme at a repeated point. We identify the underlying real torus of $\Jac C$ with $\R^{2h}/\Z^{2h}$ by choosing harmonic representatives $\alpha_1,\ldots,\alpha_{2h}$ of an integral basis of $H^1(C;\Z)$. For $D_*\in |L|$ the coordinates of $a(D)$ are the integrals of these forms along a chain from $D_*$ to $D$, modulo integral periods~\cite[\S3]{DS}.
+has fiber $|L|$ over zero. The annihilator of the image of $da_D$ is $H^0(C,K_C(-D))$~\cite[\S3]{DS}, which vanishes since $m>2h-2$. Thus $a$ is a proper submersion with projective spaces as fibers. Over the universal cover of $\Jac C$ we can contract the base to zero and so move every divisor into $|L|$. To apply this deformation to $I$ we need a lift of $a\circ I$. Since $\M$ need not be compact, we must also control the lift along degenerating families.
 
-Moving a divisor into $|L|$ amounts to lifting a path from its Abel--Jacobi image to zero. To do this simultaneously for all curves in $\M$ we must choose the paths coherently. The choice must also be controlled as the curves leave compact subsets of $\M$.
+Choose harmonic representatives $\alpha_1,\ldots,\alpha_{2h}$ of an integral basis of $H^1(C;\Z)$. They identify the underlying real torus of $\Jac C$ with $\R^{2h}/\Z^{2h}$. For $D_*\in|L|$, integration of these forms over a chain with boundary $D-D_*$ gives $a(D)$ modulo integral periods~\cite[\S3]{DS}.
 
 \begin{proposition}\label[proposition]{prop:lift}
-The map $a\circ I\colon\M\to\Jac C$ has a smooth bounded lift $v\colon\M\to\R^{2h}$. More precisely, for each cycle $Z$ of class $A$ without component $C$ there is a lift $v(Z)$ of $a(I(Z))$ such that if curves $B_j\in\M$ converge stably with image cycle $Z$, then
+The map $a\circ I\colon\M\to\Jac C$ has a smooth bounded lift $v\colon\M\to\R^{2h}$. For every cycle $Z$ of class $A$ without component $C$ one can choose a lift $v(Z)$ of $a(I(Z))$ so that whenever $B^{(j)}\in\M$ converge stably with image cycle $Z$,
 \[
-           (I(B_j),v(B_j))\ \longrightarrow\ (I(Z),v(Z)).
+        (I(B^{(j)}),v(B^{(j)}))\longrightarrow (I(Z),v(Z)).
 \]
 \end{proposition}
 
 \begin{proof}
-A sufficiently small nonzero holomorphic section of $L$ has graph $B_*\subset U$. We take $D_*=I(B_*)$. The difference $Z-B_*$ bounds in $X$. To intersect a bounding chain with $C$ in the presence of tangencies and singular images we use relative homology.
+A small nonzero holomorphic section of $L$ has graph $B_*\subset U$. We take $D_*=I(B_*)$. The difference $Z-B_*$ bounds a three-chain in $X$. Its intersection with $C$ gives a chain from $D_*$ to $I(Z)$. We construct the relative class of this intersection directly, so that singular branches and tangencies enter with their multiplicities.
 
-All homology in this proof has integral coefficients. Let $F_Z=\supp(I(Z)+D_*)$. Choose disjoint open disks about the points of $F_Z$, one per point, and denote their union by $S$. Both cycles are contained in $W_S=X\setminus(C\setminus S)$. By Poincar\'e duality and the universal coefficient theorem, $H_3(X)=H^1(X)=0$ since $b_1(X)=0$. Thus the exact sequence
+We use integral homology. Let $F_Z=\supp(I(Z)+D_*)$ and let $\Omega$ be a union of disjoint open disks in $C$, one about each point of $F_Z$. Both cycles lie in $W_\Omega=X\setminus(C\setminus\Omega)$. The hypothesis $b_1(X)=0$ gives $H_3(X)\simeq H^1(X)=0$. Hence the exact sequence
 \[
-  0\longrightarrow H_3(X,W_S)\xrightarrow{\ \partial\ }
-          H_2(W_S)\longrightarrow H_2(X)
+ 0\longrightarrow H_3(X,W_\Omega)\xrightarrow{\ \partial\ }
+ H_2(W_\Omega)\longrightarrow H_2(X)
 \]
-gives a unique class $b_S$ with $\partial b_S=[Z]-[B_*]$ in $H_2(W_S)$.
+determines a unique $b_\Omega$ with $\partial b_\Omega=[Z]-[B_*]$ in $H_2(W_\Omega)$.
 
-Let $T$ be an open normal tube of $C$ with projection $\pi$, let $T^\times=T\setminus C$, and write $\tau\in H^2(T,T^\times)$ for the oriented Thom class. Excision, the relative cap product and projection give the map
+Let $\pi\colon T\to C$ be an open normal disk bundle, $T^\times=T\setminus C$, and $\tau\in H^2(T,T^\times)$ its oriented Thom class. Excision, cap product and projection give
 \begin{equation}\label{eq:thom}
 \begin{aligned}
- H_3(X,W_S)&\ \simeq\ H_3(T,T^\times\cup\pi^{-1}S)\\
-           &\ \xrightarrow{\ \frown\,\tau\ }\ H_1(T,\pi^{-1}S)
-                   \ \xrightarrow{\ \pi_*\ }\ H_1(C,S).
+ H_3(X,W_\Omega)&\simeq H_3(T,T^\times\cup\pi^{-1}\Omega)\\
+ &\xrightarrow{\ \frown\,\tau\ } H_1(T,\pi^{-1}\Omega)
+       \xrightarrow{\ \pi_*\ } H_1(C,\Omega).
 \end{aligned}
 \end{equation}
-The two sets in the union are open. The boundary formula for the relative cap product has positive sign for the degree-two cocycle $\tau$~\cite[\S3.3 and Theorem~4D.10]{Hat}. More explicitly, the boundary of the image of $b_S$ in $H_0(S)$ is obtained by taking $[Z]-[B_*]$ under
+The relative cap product applies since the two sets in the union are open. Its boundary formula has positive sign in degree two~\cite[\S3.3 and Theorem~4D.10]{Hat}. Thus the boundary in $H_0(\Omega)$ is obtained by mapping $[Z]-[B_*]$ under
 \[
- H_2(W_S)\longrightarrow H_2(W_S,X\setminus C)
-   \simeq H_2(\pi^{-1}S,\pi^{-1}S\setminus C)
+ H_2(W_\Omega)\longrightarrow H_2(W_\Omega,X\setminus C)
+ \simeq H_2(\pi^{-1}\Omega,\pi^{-1}\Omega\setminus C)
 \]
-and capping with $\tau$ before projection. On each smooth domain this evaluates the local degrees in a normal disk. These degrees are exactly the vanishing orders defining $I$, counted with the weights of the branches.
+and capping with $\tau$ before projection. On each smooth domain this computes the local degrees in normal disks, exactly the vanishing orders counted by $I$ with the weights of the branches.
 
-The inclusion $F_Z\subset S$ induces an isomorphism $H_1(C,F_Z)\simeq H_1(C,S)$. Consequently~\eqref{eq:thom} gives a class
+The inclusion $F_Z\subset\Omega$ induces an isomorphism $H_1(C,F_Z)\simeq H_1(C,\Omega)$. The image of $b_\Omega$ under~\eqref{eq:thom} therefore specifies a class
 \[
  \gamma_Z\in H_1(C,F_Z),\qquad \partial\gamma_Z=I(Z)-D_* .
 \]
-Shrinking the disks gives the same class by uniqueness of $b_S$ and naturality of~\eqref{eq:thom}. Any two choices admit a common refinement. We set
+By uniqueness of $b_\Omega$ and naturality, shrinking the disks leaves $\gamma_Z$ unchanged. Any two choices admit a common refinement. Since $F_Z$ is finite, the integrals
 \begin{equation}\label{eq:periods}
-           v(Z)=\left(\int_{\gamma_Z}\alpha_i\right)_{1\leq i\leq 2h}.
+                v(Z)=\left(\int_{\gamma_Z}\alpha_i\right)_{i=1}^{2h}
 \end{equation}
-The integrals depend only on the relative class since $F_Z$ is finite, and their reductions modulo integers are the coordinates of $a(I(Z))$.
+depend only on the relative class and give a lift of $a(I(Z))$.
 
-Now suppose $B_j$ converges stably to a map with cycle $Z$. If $C$ were a component of $Z$, it would exhaust its area. Hausdorff convergence would then put $B_j$ inside $U$ for large $j$, contrary to $B_j\cap V\ne\varnothing$. For fixed disks as above, eventually $B_j\subset W_S$ and $[B_j]=[Z]$ in $H_2(W_S)$ by the neighborhood assertion in the proof of \Cref{prop:parity}. Hence $\gamma_{B_j}$ and $\gamma_Z$ have the same image in $H_1(C,S)$, using smaller disks inside $S$ to define the former. Taking boundaries shows that each disk receives exactly the multiplicity of its center in $I(Z)$. As the disks can be arbitrarily small, $I(B_j)\to I(Z)$.
+Suppose now that $B^{(j)}\in\M$ converge stably with cycle $Z$. If $C$ were a component of $Z$, it would exhaust the area and Hausdorff convergence would put $B^{(j)}$ inside $U$ for large $j$. This contradicts $B^{(j)}\cap V\ne\varnothing$. For fixed disks $\Omega$ we have $[B^{(j)}]=[Z]$ in $H_2(W_\Omega)$ for large $j$ by~\eqref{eq:localclass}. We may use smaller disks inside $\Omega$ to define $\gamma_{B^{(j)}}$. Naturality of~\eqref{eq:thom} then gives equality of the images of $\gamma_{B^{(j)}}$ and $\gamma_Z$ in $H_1(C,\Omega)$. Their boundaries show that each disk contains precisely as many points of $I(B^{(j)})$, counted with multiplicity, as the multiplicity of its center in $I(Z)$. We can take the disks arbitrarily small, so $I(B^{(j)})\to I(Z)$.
 
-Join the centers to these nearby points with multiplicity by short paths in the disks, giving a chain $\delta_j$ with boundary $I(B_j)-I(Z)$. The absolute cycle
+Short paths from the centers to the nearby points, repeated with multiplicity, give a chain $\delta_j$ in $\Omega$ with boundary $I(B^{(j)})-I(Z)$ (\Cref{fig:periods}). For any choice of chain representatives, $\gamma_{B^{(j)}}-\gamma_Z-\delta_j$ is an absolute cycle mapping to zero in $H_1(C,\Omega)$. The map $H_1(C)\to H_1(C,\Omega)$ is injective since $H_1(\Omega)=0$. Thus~\eqref{eq:periods} gives
 \[
-                    \gamma_{B_j}-\gamma_Z-\delta_j
+       v(B^{(j)})-v(Z)=\left(\int_{\delta_j}\alpha_i\right)_{i=1}^{2h}
+                        \longrightarrow 0
 \]
-written using chain representatives maps to zero in $H_1(C,S)$. Since $H_1(S)=0$, the map $H_1(C)\to H_1(C,S)$ is injective. The difference in~\eqref{eq:periods} is therefore exactly the vector of integrals over $\delta_j$, which tends to zero. This excludes a change by an integral period when intersections coalesce.
+in $\R^{2h}$, with no ambiguity by an integral period.
 
-Every sequence in $\M$ has a stably converging subsequence, so the lift is bounded. On $\M$ it is continuous by the same argument, and hence smooth as a lift of the smooth map $a\circ I$ through a covering.
+Every sequence in $\M$ has a stably convergent subsequence, which proves boundedness. On $\M$ the same argument gives continuity, hence smoothness since $a\circ I$ is smooth and the covering is a local diffeomorphism.
 \end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.91\linewidth]{figures/periods.pdf}
+\caption{In an annulus on $C$ two arcs of $\gamma_Z$ run from $d_1,d_2\in\supp D_*$ to a double point $p$ of $I(Z)$. When $p$ splits into $p_1,p_2$, the change is represented by the dashed arcs of $\delta_j$ in the disk $\Omega_p$ about $p$. Equality in $H_1(C,\Omega)$ rules out an extra turn around the annulus.}
+\label{fig:periods}
+\end{figure}
+
+It remains to control the limiting divisors during the deformation into $|L|$.
 
 \begin{lemma}\label[lemma]{lem:ends}
-There are countably many smooth maps $f_j\colon T_j\to Y$, with $\dim_\R T_j\leq 2n-2$ and $f_j(T_j)\cap\Lambda=\varnothing$, such that every sequence in $\M$ without a convergent subsequence in $\M$ has a subsequence whose divisors converge into one of these images.
+There are countably many smooth maps $f_j\colon T_j\to Y$ with $\dim_\R T_j\leq 2n-2$ and $f_j(T_j)\cap\Lambda=\varnothing$ such that every sequence in $\M$ without a convergent subsequence in $\M$ has a subsequence whose divisors converge to a point of some $f_j(T_j)$.
 \end{lemma}
 
 \begin{proof}
-Take a stable limit with cycle $Z$. By \Cref{prop:lift} the limiting divisor is $I(Z)$. If one component lies in $\overline U$, the proof of \Cref{lem:tube} identifies $Z$ with the graph of a nonzero holomorphic section. The divisor then belongs to $|L|$, of complex dimension $n-1$ and disjoint from $\Lambda$.
+For a stable limit with cycle $Z$ the limiting divisor is $I(Z)$ by \Cref{prop:lift}. If a component lies in $\overline U$, the area argument of \Cref{lem:tube} identifies $Z$ with the graph of a nonzero holomorphic section. Scaling this section does not change its divisor. Thus even for graphs touching $\partial U$ the divisors lie in $|L|$, of complex dimension $n-1$ and disjoint from $\Lambda$.
 
-Otherwise every $B_i$ meets $V$. A single embedded curve of multiplicity one would give smooth convergence to a member of $\M$, since small normal graphs preserve the isotopy class. For the remaining cycles, \Cref{lem:index} gives $\sum_i\lambda_i\leq n-1$. For each choice of classes, genera and weights arising here we take the product of the simple moduli spaces for the $B_i$ meeting $V$. We impose no conditions on intersections between different images. The fixed sphere has no parameters and is disjoint from $C$. The map
-\[
-           (B_1,\ldots,B_k)\longmapsto\sum_{i=1}^k r_i I(B_i)
-\]
-is smooth by \Cref{lem:div} and has source of dimension $2\sum_i\lambda_i$. Its entire image misses $\Lambda$, since the $i$th simple image carries at most $\lambda_i$ distinct prescribed points. These products and $|L|$ give the required maps.
+Otherwise every $B_i$ meets $V$. A single multiplicity-one embedding would give smooth convergence in $\M$, since small normal graphs preserve the isotopy class. Thus $\sum_i\lambda_i\leq n-1$ by \Cref{lem:index}. For each choice of classes, genera and weights arising in these limits we take the product of the simple moduli spaces meeting $V$ and map $(B_1,\ldots,B_k)$ to $\sum_i r_i I(B_i)$. The fixed sphere contributes no parameters or intersections. By \Cref{lem:div} the map is smooth, with source of real dimension $2\sum_i\lambda_i$. On the whole product the $i$th simple image contains at most $\lambda_i$ prescribed points regardless of its multiplicity. Thus the image misses $\Lambda$. These maps and the inclusion of $|L|$ suffice.
 \end{proof}
 
+\Needspace{6\baselineskip}
 \begin{proof}[Proof of \Cref{thm:isotopy}]
-For $h\geq 1$ consider the covering
+For $h\geq1$ we pull $a$ back to the universal cover of the Jacobian, obtaining
 \[
- \widetilde Y=\{(D,u)\in Y\times\R^{2h}\mid a(D)=[u]\}\longrightarrow Y.
+ \widetilde Y=\{(D,u)\in Y\times\R^{2h}\mid a(D)=[u]\}.
 \]
-The lift $\widetilde I=(I,v)$ has relatively compact image by \Cref{prop:lift}. Pulling the covering back by each $f_j$ in \Cref{lem:ends} gives a map $\widetilde f_j$ to $\widetilde Y$ with the same source dimension as $f_j$. Along any sequence leaving compact subsets of $\M$, a subsequence of the lifted divisors thus converges to a point in the image of some $\widetilde f_j$.
+The map $\widetilde I=(I,v)\colon\M\to\widetilde Y$ has relatively compact image by \Cref{prop:lift}. Pulling the covering $\widetilde Y\to Y$ back by $f_j$ gives maps $\widetilde f_j\colon\widetilde T_j\to\widetilde Y$ with $\dim\widetilde T_j=\dim T_j$. By \Cref{lem:ends}, any sequence escaping compact subsets of $\M$ admits a subsequence whose lifted divisors converge into one of these images.
 
-Choose a horizontal distribution for the submersion $a$. For fixed $u$ the horizontal lift of the constant vector field $-u$ on the torus is complete on the compact manifold $Y$. Its time-$t$ flow starting at $D$ defines $K(t,D,u)$, with
+As a pullback of the proper submersion $a$, the map $\widetilde Y\to\R^{2h}$ is a smooth fiber bundle by Ehresmann's theorem. We trivialize it over the contractible base with fiber $|L|$ at zero. In the resulting coordinates $(u,D')\in\R^{2h}\times|L|$, sending $(u,D')$ to $((1-t)u,D')$ and projecting to $Y$ defines a homotopy
 \[
-        K(0,D,u)=D,\qquad a(K(t,D,u))=[(1-t)u].
+ K\colon[0,1]\times\widetilde Y\longrightarrow Y,\quad
+ K(0,D,u)=D,\qquad K(1,D,u)\in|L|.
 \]
-In particular $K(1,D,u)\in |L|$. We perturb $K$ relative to $t=0,1$ so that its compositions with $\widetilde I$ and all $\widetilde f_j$, with time included as a variable, are transverse to $\Lambda$ on $0<t<1$. As in \Cref{prop:parity}, postcomposition by flows spanning $TY$ with times scaled by $t(1-t)$ suffices. The maps from the covers of the $T_j$ now have source dimension at most $2n-1$ including time. They miss $\Lambda$ throughout, also at the ends by \Cref{lem:ends} and~\eqref{eq:miss}.
+We perturb $K$ relative to the endpoints so that its compositions with $\widetilde I$ and all $\widetilde f_j$, with time included, are transverse to $\Lambda$ on $0<t<1$. As in \Cref{prop:parity}, postcomposition by flows of finitely many vector fields spanning $TY$ with times multiplied by $t(1-t)$ suffices. The maps on $[0,1]\times\widetilde T_j$ now miss $\Lambda$ in the interior by dimension, since $2n-1<\operatorname{codim}_\R\Lambda$. They miss it at the ends by \Cref{lem:ends} and~\eqref{eq:miss}.
 
-For this perturbed $K$, the inverse image of $\Lambda$ under $(t,B)\mapsto K(t,\widetilde I(B))$ is a compact one-manifold. Indeed, an escaping sequence would give an incidence on one of the excluded images by passage to a lifted limit. Its boundary is just $\{0\}\times I^{-1}(\Lambda)$, by \Cref{lem:div} and~\eqref{eq:miss}. The number of solutions in $\M$ is even.
-
-For $h=0$ this number was zero by intersection. Adding the unique solution in $\overline U$ from \Cref{lem:tube} gives, in all genera,
+For this perturbed homotopy the set
 \[
-    \mathfrak n_{\cK}(J,\mathbf q)=
-    \begin{cases}1&\text{if }C\in\cK,\\0&\text{otherwise.}\end{cases}
+       \{(t,B)\in[0,1]\times\M\mid K(t,\widetilde I(B))\in\Lambda\}
 \]
-For any two representatives of $A$ in $\Xo$ we may use the data adapted to each in turn. By \Cref{prop:parity} the class with odd count is the same for both.
+is a compact one-manifold. Indeed, an escaping sequence would give an incidence on one of the excluded images by passage to a lifted limit. By \Cref{lem:div} and~\eqref{eq:miss} its boundary is exactly $\{0\}\times I^{-1}(\Lambda)$. The number of solutions in $\M$ is therefore even. Together with \Cref{lem:tube} this proves~\eqref{eq:parity}, already proved by intersection for $h=0$.
+
+For any two representatives of $A$ in $\Xo$ we choose the data adapted to each in turn. By \Cref{prop:parity} the class with odd count is the same for both.
 \end{proof}
 
-\section{From symplectic surfaces to branched coverings}\label{sec:ruling}
+\section{Rulings and simple ramification}\label{sec:ruling}
 
-The branch surface of a hyperelliptic fibration comes with a projection to the base. A symplectic isotopy to an algebraic curve can develop folds under a fixed projection. We will move the ruling as well as the curve. When both are holomorphic for the same almost complex structure, critical points of the projection are tangencies of complex lines. We will need to control the order of a tangency and the positions of two tangencies relative to one another.
-
-\subsection{Curves on rational ruled surfaces}\label{sec:ruled}
-
-On the Hirzebruch surface $q\colon\F_e=\PP(\cO\oplus\cO(e))\to\Pone$ for $e\geq0$, let $F$ be a fiber and $H$ the section class of square $e$. Thus $F^2=0$ and $H\cdot F=1$. For $e>0$ the negative section $\Sinfty$ has class $H-eF$. It is the exceptional section $E$ when $e=1$. A curve of degree $d$ over the base has class $A=dH+bF$.
+On the Hirzebruch surface $q\colon\F_e=\PP(\cO\oplus\cO(e))\to\Pone$, $e\geq0$, let $F$ be the fiber class and $H$ a section class with $H^2=e$. Thus $F^2=0$ and $H\cdot F=1$. For $e>0$ the negative section $\Sinfty$ represents $H-eF$, the exceptional class $E$ when $e=1$. A surface of degree $d$ over the base has class $dH+bF$.
 
 \begin{lemma}\label[lemma]{lem:linear}
-If $d\geq2$, $b\geq0$ and $(dH+bF)^2>0$, a general member of $|dH+bF|$ is smooth and irreducible and projects with simple ramification at distinct values. When $e>0$ and $b=0$ it is disjoint from $\Sinfty$.
+If $d\geq2$, $b\geq0$ and $(dH+bF)^2>0$, a general member of $|dH+bF|$ is smooth and irreducible and its projection has only simple ramification with distinct branch values. For $e>0$ and $b=0$ it is disjoint from $\Sinfty$.
 \end{lemma}
 
 \begin{proof}
-The coefficients of a fiberwise homogeneous polynomial are sections on the base of degrees $b+ie$ for $0\leq i\leq d$. These degrees are nonnegative, so the system is base point free and restricts to the complete system on each fiber. Its image has dimension two by the positive square. A general member is therefore smooth and irreducible by Bertini. On a fixed fiber, having a triple root or two distinct double roots imposes at least two conditions even after varying the roots. The zero polynomial has codimension $d+1$. Varying the fiber adds just one parameter. Finally $(dH+bF)\cdot\Sinfty=b$ for $e>0$, which gives disjointness for $b=0$.
+The coefficients of the fiberwise homogeneous polynomial are sections on the base of degrees $b+ie$, $0\leq i\leq d$. These degrees are nonnegative, so the system is base point free and restricts to the complete system on every fiber. Its image has dimension two by the positive square. Bertini's theorem gives smoothness and irreducibility. On one fiber the condition of a triple root or two distinct double roots has codimension at least two, allowing the roots to vary. The zero polynomial has codimension $d+1$. Varying the fiber adds just one parameter. Finally $(dH+bF)\cdot\Sinfty=b$ when $e>0$.
 \end{proof}
 
+\Needspace{7\baselineskip}
 \begin{proof}[Proof of \Cref{cor:ruled}]
-Up to rescaling and symplectomorphism, a symplectic form on a rational ruled surface has one of the standard K\"ahler models on $\F_0$ and $\F_1$~\cite[\S1]{AM}. We normalize the fiber area to one. The section $H$ has area at least one for $e=0$, and $E$ has positive area for $e=1$. If $d\leq 1$ the assertion follows from~\cite[Theorem~B]{ST}.
+Up to rescaling and symplectomorphism, a rational ruled symplectic surface has a standard K\"ahler model on $\F_0$ or $\F_1$~\cite[\S1]{AM}. We take the fiber area to be one, with $H$ of area at least one in the product and $E$ of positive area in $\F_1$. Write $A=dH+bF$ for the class of the given surface. For $d\leq1$ the result follows from~\cite[Theorem~B]{ST}.
 
-Suppose $d\geq 2$. In the product, adjunction gives genus $(d-1)(b-1)$, so $b\geq 1$. In $\F_1$ we choose a compatible almost complex structure preserving the given surface. By~\cite[Proposition~2.2(iii)]{AM} it admits a holomorphic sphere in class $E-kF$ for some $k\geq 0$. This sphere has degree one, so positivity of intersections gives $b-kd\geq 0$. Also $E$ is the only possible exceptional class, since the only integral classes of square $-1$ in the orthogonal basis $H,E$ are $\pm E$ and area selects $E$. In the product the intersection form is even. In either case
+Suppose $d\geq2$. In the product the genus is $(d-1)(b-1)$ by adjunction, so $b\geq1$. In $\F_1$ a compatible almost complex structure preserving the surface admits a holomorphic sphere in class $E-kF$ for some $k\geq0$~\cite[Proposition~2.2(iii)]{AM}. This sphere has degree one, so positivity of intersections gives $b-kd\geq0$. The only classes of square $-1$ in the orthogonal basis $H,E$ are $\pm E$, and area selects $E$. The product has even intersection form. Thus $A$ pairs nonnegatively with every exceptional class, and in both cases
 \begin{equation}\label{eq:ruled}
-   A^2=ed^2+2db>0,\qquad c_1\cdot A=(2+e)d+2b>4 .
+ A^2=ed^2+2db>0,\qquad c_1\cdot A=(2+e)d+2b>4 .
 \end{equation}
-
-The given surface is thus symplectically isotopic to a general algebraic member of its class by \Cref{thm:isotopy} and \Cref{lem:linear}.
+By \Cref{thm:isotopy} the surface is symplectically isotopic to a general member of the system in \Cref{lem:linear}.
 \end{proof}
 
-\subsection{Normal deformations and the ruling}
-
-At a tangency, projection along the ruling identifies the normal line of the curve with the tangent plane of the base. To remove higher order contact we will use a normal deformation with prescribed second derivative at a point. To move the critical values of two tangencies independently we will prescribe first jets at both points. These are the two interpolation problems that account for the bound on the first Chern number below.
-
-The normal linearization of an embedded $J$-holomorphic curve $B$ in an almost complex four-manifold $P$ is a real-linear Cauchy--Riemann operator on the complex line bundle $TP|_B/TB$, of degree $B^2$. When this operator is onto, the embedded images form a smooth local moduli space with tangent space its kernel. For a smooth family of structures the parametrized space projects submersively to the parameter near such a curve~\cite[Theorem~3]{WenN}, \cite[\S4.3]{Wen}.
-
-\begin{lemma}\label[lemma]{lem:jets}
-Let $D$ be a smooth real-linear Cauchy--Riemann operator on a line bundle $L$ of degree $m$ over a closed connected Riemann surface of genus $h$. At distinct points $z_i$ choose smooth frames and real coordinates $(x_i,y_i)$. For positive integers $a_i$ with sum $s$ and $m-s>2h-2$, the map
-\[
-  \ker D\longrightarrow\prod_i\C^{a_i},\qquad
-  \xi\longmapsto \bigl(\partial_{x_i}^{\,j}\xi(z_i)\bigr)_{i,\,0\leq j<a_i}
-\]
-is onto. The operator $D$ itself is onto for $m>2h-2$.
-\end{lemma}
-
-\begin{proof}
-Give $L$ a holomorphic structure and put $Z=\sum_i a_i z_i$. Conjugating $D$ away from the specified points by the inclusion $L(-Z)\to L$ gives an operator $D_Z$. In a holomorphic coordinate centered at a point of multiplicity $a$ the local formulas in holomorphic frames are
-\[
- D\xi=\bar\partial\xi+b\xi+e\bar\xi,\qquad
- D_Z u=\bar\partial u+bu+e\,\frac{\bar z^a}{z^a}\bar u .
-\]
-The last coefficient is bounded. As an operator $W^{1,4}\to L^4$, $D_Z$ is a compact perturbation of a Dolbeault operator, of real index $2(m-s+1-h)$.
-
-We give the bounded-coefficient step of the line bundle regularity argument~\cite[Theorem~3.23]{Wen}. Under the real part of the integration pairing a cokernel element is a weak solution of a Cauchy--Riemann equation with bounded lower order terms on $K_C\otimes L(-Z)^*$, where $C$ is the domain. Starting in $L^{4/3}$, it belongs locally to $W^{1,4/3}$ by the interior $\bar\partial$ estimates, hence to $L^4$ and then to $W^{1,4}$. A nonzero solution has isolated positive zeros by the similarity principle~\cite[Theorem~2.78]{Wen}. The degree $2h-2-m+s$ is negative, proving surjectivity, also for $Z=0$.
-
-Multiplication by $z^a$ takes a kernel element of $D_Z$ to a weak solution of $D$, smooth by elliptic regularity and vanishing to order at least $a$. Conversely, the first nonzero homogeneous Taylor term of a solution of $D$ is holomorphic by its equation. A term of degree $j<a$ would have nonzero $j$th derivative in every nonzero real direction. Thus vanishing of the indicated jets gives a Taylor polynomial through degree $a$ of the form $c_0z^a$, possibly zero. After division by $z^a$ the remainder is $O(|z|)$ with bounded first derivatives off zero. The quotient belongs to $W^{1,4}$ and solves the equation for $D_Z$. Hence $\ker D_Z$ identifies with the kernel of the jet map. The two Fredholm indices differ by $2s$, the real dimension of its target.
-\end{proof}
+For the branch surface of a double cover we need to control the projection throughout the isotopy. Under a fixed ruling a symplectic surface can develop folds. Siebert and Tian vary the ruling so that its fibers and the surface are holomorphic for the same almost complex structure~\cite[Proposition~1.7]{ST}. Every critical point is then a tangency of complex lines. Here the two endpoint rulings are prescribed, and the contacts must remain quadratic with distinct images. We achieve this by varying the surface in the normal directions.
 
 \begin{proposition}\label[proposition]{prop:relative}
-Let $q\colon P\to S^2$ be an oriented sphere bundle with an integral symplectic form $\omega$ of fiber area one. Let $C_t$, $0\leq t\leq 1$, be a symplectic isotopy of connected closed surfaces in a class $A$ with $A\cdot F>0$ and $c_1(TP,\omega)\cdot A>4$. At each end suppose an $\omega$-tame structure makes the surface and all ruling fibers holomorphic, and $q$ on the surface is simply branched with distinct branch values. There are rulings $q_t$ and a symplectic isotopy $B_t$ with
+Let $q\colon P\to S^2$ be an oriented sphere bundle with an integral symplectic form $\omega$ of fiber area one. Suppose $C_t$, $0\leq t\leq1$, is a symplectic isotopy of connected closed surfaces in class $A$ with $A\cdot F>0$ and $c_1(TP,\omega)\cdot A>4$. At each end suppose that an $\omega$-tame structure makes the surface and all fibers holomorphic, and the surface projects with simple ramification at distinct values. There are rulings $q_t$ and a symplectic isotopy $B_t$ with
 \[
-           q_0=q_1=q,\qquad B_0=C_0,\qquad B_1=C_1
+       q_0=q_1=q,\qquad B_0=C_0,\qquad B_1=C_1
 \]
 such that all critical points of $q_t|_{B_t}$ are simple and their values distinct. Here a simple critical point has zero differential and quadratic part equivalent to $z\mapsto z^2$ in oriented coordinates.
 
-If a symplectic section $\Sinfty$ of $q$ is disjoint from all $C_t$ and holomorphic for both endpoint structures, we can also arrange that $\Sinfty$ is a section of every $q_t$ and disjoint from every $B_t$.
+If a symplectic section $\Sinfty$ of $q$ is disjoint from all $C_t$ and holomorphic for both endpoint structures, it can be kept as a section of every $q_t$ disjoint from every $B_t$.
 \end{proposition}
 
+At a tangency the normal line of the surface maps isomorphically to the tangent plane of the base. Controlling the order of contact requires a second derivative of a normal variation at one point. Separating two critical values requires the values and first derivatives at both points. The latter interpolation accounts for the inequality $c_1\cdot A>4$.
+
+\begin{lemma}\label[lemma]{lem:jets}
+Let $D$ be a smooth real-linear Cauchy--Riemann operator on a complex line bundle $L$ of degree $m$ over a closed Riemann surface of genus $h$. At distinct points $z_i$ choose smooth local frames and real coordinates $(x_i,y_i)$. If the positive integers $a_i$ have sum $s$ and $m-s>2h-2$, the map
+\[
+ \ker D\longrightarrow\prod_i\C^{a_i},\qquad
+ \xi\longmapsto\bigl(\partial_{x_i}^{\,j}\xi(z_i)\bigr)_{i,\,0\leq j<a_i}
+\]
+is onto.
+\end{lemma}
+
 \begin{proof}
-We first construct the leaves of the ruling as holomorphic spheres, then vary the curve in the normal directions of \Cref{lem:jets}. We choose a path of tame structures $J_t$ with the given ends preserving $TC_t$ and, when present, $T\Sinfty$. To see that this can be done, a compatible family is obtained first from the symplectic splitting along the surfaces by extending metrics and taking polar decomposition. For a tame endpoint $J$ and a compatible choice $J_*$ preserving the same tangent planes, the sum $J+J_*$ is invertible by tameness. The endomorphism
+Choose a holomorphic structure on $L$ and put $Z=\sum_i a_i z_i$. Conjugation by the inclusion $L(-Z)\to L$ off the marked points gives an operator $D_Z$. In holomorphic frames near a point of multiplicity $a$, with holomorphic coordinate $z$ centered there, the formulas are
 \[
-         K=(J+J_*)^{-1}(J_*-J)
+ D\xi=\bar\partial\xi+b\xi+c\bar\xi,\qquad
+ D_Z u=\bar\partial u+bu+c\,\frac{\bar z^a}{z^a}\bar u .
 \]
-preserves the planes, anticommutes with $J_*$ and satisfies $J=(1+K)J_*(1+K)^{-1}$. In the metric of $J_*$ we have
+The last coefficient is bounded. The vanishing theorem for real-linear Cauchy--Riemann operators with $L^p$ lower order terms, $p>2$, applies to both operators~\cite[(1.5.4) and Lemma~1.5.2]{She}. They are surjective on $W^{1,p}$ with real kernel dimensions $2(m+1-h)$ and $2(m-s+1-h)$, respectively.
+
+Multiplication by $z^a$ sends a solution of $D_Z$ to a weak solution of $D$, smooth by elliptic regularity and vanishing to order at least $a$. Conversely, the first nonzero homogeneous Taylor term of a solution of $D$ is holomorphic by the equation. A term of degree $j<a$ would have nonzero $j$th derivative in every nonzero real direction. Vanishing of the indicated jets therefore gives a Taylor polynomial through degree $a$ of the form $c_0z^a$, possibly zero. After division by $z^a$ the remainder is $O(|z|)$ with bounded first derivatives off zero. The quotient belongs to $W^{1,p}$ and solves $D_Zu=0$. Thus the kernel of the jet map is $\ker D_Z$, of real codimension $2s$ as required.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{prop:relative}]
+We first find a family of rulings by holomorphic spheres. We then vary the given surfaces through holomorphic curves for this family, keeping both ends fixed.
+
+There is a path of tame structures $J_t$ with the given ends preserving $TC_t$ and, when present, $T\Sinfty$. Indeed, a compatible family preserving these planes is obtained by extending metrics from the symplectic splittings along the surfaces and taking polar decompositions. We may take the isotopy constant near the ends. There the tame structures admit fiberwise convex coordinates about the compatible choice~\cite[Proposition~2.25 and Exercise~2.26]{Wen}. Preservation of a complex subspace for the reference structure is a linear condition on the coordinate endomorphism, so straight segments attach the prescribed ends.
+
+For an embedded holomorphic curve the normal linearization is a real-linear Cauchy--Riemann operator on its normal line, of degree the self-intersection. When this operator is onto, nearby images form a smooth moduli space with tangent space its kernel. In a smooth family of structures the corresponding parametrized space projects submersively to the parameter~\cite[Theorem~3 and Corollary~3.13]{WenN}, \cite[\S4.3]{Wen}.
+
+Consider the $J_t$-holomorphic spheres in class $F$. We have $F^2=0$ and $c_1\cdot F=2$ by the endpoint fibers. Integrality and area one exclude splittings and multiple covers, and adjunction gives embeddedness. The normal operator is onto by~\cite[Lemma~1.5.2]{She}. Its kernel has real dimension two, and evaluation at one point is an isomorphism by \Cref{lem:jets}. Evaluation on the parametrized space of once-marked spheres, with time included, is therefore a local diffeomorphism to $[0,1]\times P$. It is proper by Gromov compactness, since a tree of constant spheres with only one mark and one attachment cannot be stable. Its image is open and closed. At $t=0$ positivity of intersections with the given fibers gives exactly one sphere through each point, so the covering has one sheet.
+
+The unmarked family is a proper submersion onto the interval whose fibers are the spaces of leaves. A trivialization gives rulings $q_t$ with $q_0=q$. At the other end the leaves again coincide with the original fibers. Since $\operatorname{Diff}^+(S^2)$ is connected we can choose the trivialization with $q_1=q$. Each leaf meets $\Sinfty$, when present, transversely in one point by positivity and $F\cdot\Sinfty=1$.
+
+We now fix the rulings. The genus $h$ and square $m$ of $C_t$ satisfy
 \[
-  \omega((1+K)v,J(1+K)v)=\|v\|^2-\|Kv\|^2 .
+                    m-(2h-2)=c_1\cdot A>4.
 \]
-Thus $sK$, for $0\leq s\leq1$, gives the interpolation. We can reparametrize the isotopy to be constant near its ends for these attachments.
+The normal operators along the family are onto. A fiberwise tubular chart along the section $t\mapsto C_t$ of the parametrized moduli space gives a smooth family $C_{t,a}$ of embedded $J_t$-holomorphic curves for $a$ near zero in $\R^{2(m+1-h)}$, with $C_{t,0}=C_t$. Here we have trivialized the vertical tangent bundle along the interval. We parametrize $C_{t,a}$ by graphs $u_{t,a}$ over $C_t$. At every nearby graph the $a$-variations project isomorphically to the kernel of its normal operator.
 
-The $J_t$-holomorphic spheres in class $F$ give a smooth family of rulings. Indeed $F^2=0$ and $c_1\cdot F=2$ by the endpoint fibers. Integrality and area one exclude splittings and multiple covers. Adjunction gives embeddedness. For the degree-zero normal operator, \Cref{lem:jets} gives regularity and evaluation at one point is an isomorphism on its kernel. Evaluation on the parametrized family of once-marked spheres, including $t$ in the target, is therefore a local diffeomorphism to $[0,1]\times P$. It is proper by Gromov compactness, as a tree of constant spheres with just one mark and a single attachment cannot be stable. The image is open and closed. The resulting covering has one sheet by positivity against the given fibers at time zero. The unmarked family is a proper submersion over the interval, with fibers the spaces of leaves. A trivialization gives projections $q_t$ with $q_0=q$. At the other end the leaves again coincide with the original fibers. Connectedness of the orientation-preserving diffeomorphism group of $S^2$ allows the trivialization to be chosen with $q_1=q$. Each leaf meets the $J_t$-holomorphic sphere $\Sinfty$, when present, in one transverse point by positivity and $F\cdot\Sinfty=1$.
-
-We keep these rulings fixed while perturbing the section $t\mapsto C_t$ of the parametrized moduli space. The genus $h$ and square $m$ of $C_t$ satisfy $m-(2h-2)=c_1\cdot A>4$. By \Cref{lem:jets} the space projects submersively near this section. A fiberwise tubular chart and triviality of the vertical tangent bundle along the interval give a smooth family $C_{t,a}$ for $a$ near zero in $\R^{2(m+1-h)}$, with $C_{t,0}=C_t$. We use parametrizations $u_{t,a}$ as graphs in tubular coordinates over $C_t$. At each nearby graph the $a$-variations project isomorphically to the kernel of its normal operator. The pointwise graph directions are complementary to the tangent plane of the graph.
-
-In local coordinates $(x,y)$ on the domain and a chart on the base, write $G=q_t\circ u_{t,a}$. For the induced structure $j$ on the domain and the quotient complex structure $J_Q$ transported by $dq_t$ to the base tangent plane, we have $dG\circ j=J_Q\,dG$. Although $J_Q$ can vary along a leaf, $G_x=0$ characterizes critical points. At such a point differentiation gives
+Write $G=q_t\circ u_{t,a}$ in local coordinates $(x,y)$ on the domain and a chart on the base. The complex structure $j$ induced on the domain and the quotient complex structure $J_Q$ on the base tangent plane induced by $dq_t$ satisfy $dG\circ j=J_Q\,dG$. In particular $G_x=0$ characterizes a critical point. The structure $J_Q$ may vary along a leaf, but all terms involving derivatives of $j$ or $J_Q$ vanish at a critical point. There we have
 \[
-              d^2G(\eta,j\xi)=J_Q\,d^2G(\eta,\xi)
+                 d^2G(\eta,j\xi)=J_Q\,d^2G(\eta,\xi).
 \]
-since the terms involving derivatives of $j$ or $J_Q$ contain $dG=0$. Symmetry makes the second differential complex bilinear. A nonsimple critical point is thus detected by
+By symmetry the Hessian is complex bilinear. Its nonzero values give the positive quadratic model, since the complex orientations agree with the given ones at the ends and vary continuously. The equations for a nonsimple critical point are therefore
 \begin{equation}\label{eq:onejet}
-                    G_x(z)=G_{xx}(z)=0 .
+                       G_x(z)=G_{xx}(z)=0 .
 \end{equation}
-Two critical points with a common value are detected in independent domain charts by
+For distinct critical points with the same value the equations, in separate domain charts, are
 \begin{equation}\label{eq:twojets}
-              G_x(z)=G_x(z')=0,\qquad G(z)=G(z'),\qquad z\ne z'.
+            G_x(z)=G_x(z')=0,\qquad G(z)=G(z'),\qquad z\ne z'.
 \end{equation}
 
-Both systems are submersive in $a$ at their zeros. At a critical point the tangent plane of the graph is the leaf plane, so $dq_t$ induces an isomorphism from the normal line to the base tangent plane. For a kernel element $\xi$ the corresponding variation of $G$ near this point is $M(z)\xi(z)$, where $M$ lifts to the graph complement and applies $dq_t$. Differentiation in $x$ gives a triangular map on jets with the same invertible diagonal $M(z)$ at the point. For~\eqref{eq:onejet} we can prescribe the value and two derivatives at one point by \Cref{lem:jets}, with $s=3$. For~\eqref{eq:twojets} we can prescribe the values and first derivatives at two points, with $s=4$.
+Both systems are submersive in $a$ at their zeros. Indeed, the graph coordinates lift a normal variation $\xi$ to the complement of the tangent plane given by the graph fibers. Applying $dq_t$ gives a variation of $G$ of the form $M(z)\xi(z)$. At a critical point the tangent plane of the graph is the leaf plane, so $M(z)$ is invertible. Differentiation in $x$ gives a triangular map on jets with this same invertible diagonal. By \Cref{lem:jets} we can prescribe the value and two derivatives at one point for~\eqref{eq:onejet}, with $s=3$, and values and first derivatives at two points for~\eqref{eq:twojets}, with $s=4$.
 
-We now put $a=t(1-t)b$ for a small constant vector $b$. In the interior of the interval,~\eqref{eq:onejet} has four real equations in three variables besides $b$, and~\eqref{eq:twojets} has six equations in five such variables. By Sard's theorem their zero sets project to measure-zero subsets of the parameter ball, using countably many charts off the diagonal in the second case. A sufficiently small choice outside these images gives $B_t=C_{t,t(1-t)b}$, still disjoint from $\Sinfty$ in the relative case by compactness. The quadratic terms are positive in the prescribed orientations, since the complex orientations agree with them at the endpoints and vary continuously. At a simple critical point the derivative of $G_x$ in the domain variables is invertible. By the implicit function theorem and compactness the critical points and their distinct values move smoothly over the interval.
+Set $a=t(1-t)b$ for a small constant vector $b$. In the interior of the interval, \eqref{eq:onejet} imposes four real equations on the three variables $(t,z)$ besides $b$, and~\eqref{eq:twojets} imposes six on the five variables $(t,z,z')$. By Sard's theorem both zero sets project to measure-zero subsets of the parameter ball, using countably many charts off the diagonal in the second case. Choosing $b$ outside these images gives $B_t=C_{t,t(1-t)b}$. For $b$ sufficiently small the family remains disjoint from $\Sinfty$ in the relative case. At a simple critical point the derivative of $G_x$ in the domain variables is invertible. The implicit function theorem and compactness now show that the critical points and their distinct values move smoothly over the interval.
 \end{proof}
 
 \section{Holomorphicity for distinct critical values}\label{sec:hol}
 
-We apply \Cref{prop:relative} to double covers. We call a simple tangency to a ruling \emph{positive} if in oriented bundle coordinates $(t,z)$ the ruling is $q(t,z)=t$ and the surface has equation $t=z^2$. Away from the tangencies the projection of the surface is assumed to preserve orientation.
+A branch surface in an oriented sphere bundle $q\colon P\to S^2$ has a positive simple tangency if in oriented bundle coordinates $(t,z)$ the ruling is $q(t,z)=t$ and the surface has equation $t=z^2$. We assume its projection preserves orientation away from the tangencies.
 
-\begin{proposition}\label[proposition]{prop:cover}
-Let $q\colon P\to S^2$ be an oriented sphere bundle. For $i=0,1$ let $\kappa_i\colon M_i\to P$ be a double cover whose smooth branch surface $B_i\sqcup\Sinfty$ has total fiber degree $r=2g+2$, where $g\geq2$. Here $B_0,B_1$ are connected and homologous, and $\Sinfty$ is either empty or a common section of negative even square. Suppose each branch surface projects with only positive simple tangencies at distinct values. If the two compositions $q\circ\kappa_i$ are positive Lefschetz fibrations, they are isomorphic.
-\end{proposition}
-
-\begin{proof}
-When $\Sinfty$ is empty, we identify the bundle with $\F_e$ for $e=0$ or $1$. Otherwise, writing $\Sinfty^2=-e$, we identify the bundle with $\F_e$ carrying $\Sinfty$ to its negative section~\cite[Lemma~2.4]{STcover}. We choose one form making both branch surfaces symplectic. For a K\"ahler form $\omega_0$ in the class dual to $H+F$ and an area form $\sigma$ of total area one on the base we use
+We first describe the symplectic forms used to compare two such branch surfaces. In the absence of a distinguished section we identify $P$ with $\F_e$ for $e=0$ or $1$. Given a section $\Sinfty$ of square $-e<0$, we identify the pair with $\F_e$ and its negative section~\cite[Lemma~2.4]{STcover}. Let $\omega_0$ be a K\"ahler form in the class dual to $H+F$ and $\sigma$ an area form of total area one on the base. We use
 \begin{equation}\label{eq:forms}
                   \omega=\omega_0+kq^*\sigma
 \end{equation}
-with $k$ a sufficiently large integer.
+with $k$ a large positive integer. This is an integral K\"ahler form of fiber area one.
 
-For each branch surface choose complex structures on the base and the vertical bundle which are standard in the tangency charts. On the base this is possible because the branch values are distinct. Almost complex structures on $P$ inducing these choices form an affine bundle. In a splitting the free entry is an antilinear map from the base direction to the vertical one. We prescribe the product structure near each tangency. Elsewhere along the branch surface its tangent plane is complementary to the vertical plane and determines the free entry uniquely by invariance. These prescriptions agree on their overlaps and extend over $P$. Positivity on the vertical bundle and on the quotient shows that~\eqref{eq:forms} tames both structures for large $k$~\cite[Proposition~1.2]{ST}.
+For a smooth branch surface with positive simple tangencies at distinct values, we can make the surface and the fibers holomorphic for an almost complex structure tamed by~\eqref{eq:forms}. Choose positive complex structures on the base and on the vertical bundle standard in the tangency charts. The base charts may be taken disjoint. By~\cite[Lemma~1.5]{ST} the remaining choice is a section of an affine bundle modeled on the antilinear maps from base to vertical directions. We take the product structure in the charts. Elsewhere along the surface its tangent plane complements the vertical plane and determines the choice uniquely by invariance. The prescriptions agree on overlaps and extend over $P$. By~\cite[Proposition~1.2]{ST} a sufficiently large $k$ gives tameness, and we can use the same $k$ for both surfaces.
 
-Let $A=[B_0]=[B_1]$. With no fixed section, the calculation in the proof of \Cref{cor:ruled} applies to this K\"ahler form. Indeed it is cohomologous to the standard model with the same section and fiber areas, and the line segment of K\"ahler forms gives the identification by Moser. In particular~\eqref{eq:ruled} holds and $A$ intersects every exceptional class nonnegatively. With a fixed section, disjointness gives
+\Needspace{8\baselineskip}
+\begin{proposition}\label[proposition]{prop:cover}
+For $i=0,1$ let $\kappa_i\colon M_i\to P$ be double covers with smooth branch surfaces $B_i\sqcup\Sinfty$ of total fiber degree $r=2g+2$, $g\geq2$. Suppose $B_0,B_1$ are connected and homologous, and $\Sinfty$ is either empty or a common section of negative even square. If each branch surface projects with positive simple tangencies at distinct values and the maps $q\circ\kappa_i$ are positive Lefschetz fibrations, the two fibrations are isomorphic.
+\end{proposition}
+
+\begin{proof}
+Let $A=[B_0]=[B_1]$. Without a fixed section the calculation~\eqref{eq:ruled} applies to the form~\eqref{eq:forms}, and $A$ pairs nonnegatively with every exceptional class. Indeed, the segment of K\"ahler forms joining it to the standard model of the same section and fiber areas gives an identification by Moser's theorem. With a fixed section, disjointness gives
 \[
- A=(r-1)H,\qquad A^2=e(r-1)^2>0,\qquad c_1\cdot A=(e+2)(r-1)>4 .
+ A=(r-1)H,\qquad A^2=e(r-1)^2>0,\qquad
+ c_1\cdot A=(e+2)(r-1)>4 .
 \]
-The intersection form is even since $e$ is even, so there are no exceptional classes. By \Cref{thm:isotopy} and \Cref{prop:relative} we obtain an isotopy $B_t$ and rulings $q_t$ with $q_0=q_1=q$ such that $B_t\sqcup\Sinfty$ has simple critical points with distinct values throughout.
+The intersection form is even in this case. Thus \Cref{thm:isotopy} gives a symplectic isotopy, disjoint from $\Sinfty$ when present. By \Cref{prop:relative} we may choose the isotopy $B_t$ and rulings $q_t$ with $q_0=q_1=q$ so that the critical points on $B_t\sqcup\Sinfty$ are simple and their values distinct throughout.
 
-Let $\phi_t$ be an ambient isotopy starting at the identity with $\phi_t(B_0)=B_t$ and fixing $\Sinfty$ pointwise. Over the complement of the moving critical values, the maps
+Let $\phi_t$ be an ambient isotopy starting at the identity, carrying $B_0$ to $B_t$ and fixing $\Sinfty$ pointwise. To compare monodromies we only need the regular fibers of
 \[
-                  p_t=q_t\circ\phi_t\circ\kappa_0
+                        p_t=q_t\circ\phi_t\circ\kappa_0.
 \]
-form a smooth bundle with time included in the base. Indeed along the ramification locus the differential already surjects onto the base in directions tangent to that locus, and elsewhere this follows from the covering. The map including time is proper over this complement. A base isotopy identifies the moving values, so the regular bundles at the two ends have conjugate monodromies.
+Over the complement of the moving critical values the map $(t,x)\mapsto(t,p_t(x))$ is a proper submersion. Along the ramification surface the tangent directions to that surface already project onto the base tangent space. A base isotopy identifies the moving values, so the regular bundles at the two ends have conjugate monodromies.
 
-The covers $\phi_1\circ\kappa_0$ and $\kappa_1$ are topologically equivalent over $P$. Their characters on the complement of $B_1\sqcup\Sinfty$ agree on the meridians of every component, so the difference descends to $H^1(P;\field)=0$. The equivalence extends over the branch surface by the local double cover model. It thus identifies the regular monodromies in the mapping class group, using the agreement of the topological and smooth mapping class groups of a surface. Each local monodromy is a positive Dehn twist about the lift of an arc joining two branch points. This nonseparating curve is determined up to isotopy by the twist. The resulting ordered vanishing cycles for the two endpoint fibrations agree up to a change of marking for corresponding systems of paths. The classification in genus at least two~\cite[Theorem~2.4]{Kas}, \cite[Theorem~1.1]{STcover} gives the isomorphism.
+The covers $\phi_1\circ\kappa_0$ and $\kappa_1$ are topologically equivalent over $P$. Their characters agree on meridians of all components of $B_1\sqcup\Sinfty$, so the difference comes from $H^1(P;\field)=0$. The equivalence extends over the branch surface by the local double cover model. It identifies the monodromies in the mapping class group, since the topological and smooth mapping class groups of a surface agree. The classification of Lefschetz fibrations of genus at least two by their monodromy~\cite[Theorem~2.4]{Kas}, \cite[Theorem~1.1]{STcover} gives the isomorphism.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:hol}]
-If there are no singular fibers, the fibration is a product by the genus-$g$ classification~\cite[Theorem~1.1]{STcover}, and we may use a fixed hyperelliptic curve. Otherwise the double cover theorem of Siebert and Tian~\cite[Theorem~1.2 and Corollary~1.10]{STcover} gives
+With no singular fibers the fibration is a product by~\cite[Theorem~1.1]{STcover}, and a fixed hyperelliptic curve gives the required model. Otherwise the double cover theorem of Siebert and Tian~\cite[Theorem~1.2 and Corollary~1.10]{STcover} gives
 \[
-        M\xrightarrow{\ \kappa\ }P\xrightarrow{\ q\ } S^2 .
+             M\xrightarrow{\ \kappa\ }P\xrightarrow{\ q\ }S^2 .
 \]
-There are no modifications at reducible fibers. Thus $q$ is a sphere bundle and the smooth branch surface of $\kappa$ has fiber degree $r=2g+2$ and positive simple tangencies at distinct values. Its homology class is even. The action on the Weierstrass points is transitive precisely when this surface is connected.
+All singular fibers are irreducible, so no blowups are needed. The map $q$ is a sphere bundle and the smooth branch surface of $\kappa$ has even homology class, degree $r=2g+2$ over the base and positive simple tangencies at distinct values. Its components correspond to the orbits on the Weierstrass points.
 
-In the connected case we take $P=\F_e$, $e=0$ or $1$. The branch surface is symplectic for a form~\eqref{eq:forms} and has class $rH+bF$ with $b\geq0$ and positive square by the proof of \Cref{cor:ruled}. We replace it by a general algebraic member of $|rH+bF|$.
+If the action is transitive we take $P=\F_e$ with $e=0$ or $1$. The branch surface is symplectic for~\eqref{eq:forms}, so its class $rH+bF$ has $b\geq0$ and positive square by the proof of \Cref{cor:ruled}. We replace it by a general member of $|rH+bF|$.
 
-In the disconnected case, \cite[Proposition~2.3]{STcover} identifies $P$ with $\F_e$ for an even $e>0$ and the branch surface with the disjoint union of $\Sinfty$ and a connected surface of class $(r-1)H$. The alternative of disjoint sections only would have no critical values. We keep $\Sinfty$ and replace the other component by a general member of $|(r-1)H|$.
+Otherwise~\cite[Proposition~2.3]{STcover} identifies $P$ with $\F_e$ for some even $e>0$ and the branch surface with $\Sinfty$ and a connected component in class $(r-1)H$. The alternative consisting entirely of disjoint sections would have no critical values. We keep $\Sinfty$ and replace the other component by a general member of $|(r-1)H|$.
 
-In both cases \Cref{lem:linear} gives a smooth connected replacement with simple ramification at distinct values, disjoint from the fixed section when present. As $\Pic(\F_e)=\Z H\oplus\Z F$, the even total branch class gives a square root of the divisor line bundle. The associated holomorphic double cover is smooth, and near a tangency its projection has local form $(v,z)\mapsto v^2+z^2$. Now \Cref{prop:cover} identifies this fibration with $p$.
+By \Cref{lem:linear} each replacement is smooth and connected with simple ramification at distinct values and is disjoint from the fixed section when present. Since $\Pic(\F_e)=\Z H\oplus\Z F$, the even total class gives a square root of the divisor line bundle. The corresponding holomorphic double cover is smooth. At a tangency its projection has local form $(v,z)\mapsto v^2+z^2$. By \Cref{prop:cover} the resulting fibration is isomorphic to $p$.
 \end{proof}
 
-\section{Two fibrations with the same permutation monodromy}\label{sec:twist}
+\Needspace{10\baselineskip}
+\section{Fibrations with two nodes in a fiber}\label{sec:twist}
 
-We construct the two fibrations in \Cref{thm:pair} from one algebraic curve. The curve meets the ruling in pairs of points interchanged by a fixed involution. A full twist along an arc between two points belonging to different pairs preserves the permutation action. Its effect on the lifts of vanishing arcs will prevent the involution from acting on a holomorphic model.
+We construct the fibrations of \Cref{thm:pair}. In the holomorphic example an involution of the ruling sphere interchanges the branch points in pairs. Cutting the sphere bundle along a circle in the base and regluing by a full twist preserves the branched covering of the base by the branch curve. The twist joins points from different pairs. We will see its effect on two vanishing circles in the integral homology of a fiber.
 
-\subsection{The branch curve and the gluing}
+\subsection{The branch curve}
 
-Fix $g\geq 2$ and set $r=2g+2$. Consider the degree-$r$ rational map
+Fix $g\geq2$ and put $r=2g+2$. Consider the degree-$r$ map
 \begin{equation}\label{eq:rational}
- f\colon\Pone_z\to\Pone_\zeta,\qquad f(z)=R(z^2),\qquad
-                  R(w)=w\,\frac{w^g-1}{w^g+1}.
+ f\colon\Pone_z\longrightarrow\Pone_\zeta,\qquad
+ f(z)=R(z^2),\qquad R(u)=u\,\frac{u^g-1}{u^g+1}.
 \end{equation}
-It has one simple ramification point above each of $0,\infty$, and two above each of $2g$ further values. Indeed the numerator of $R'$ in the variable $X=w^g$ is $X^2+2gX-1$, with roots $a=\sqrt{g^2+1}-g$ and $-1/a$. The poles are simple, including the pole at infinity. Each root gives $g$ distinct nonzero critical values by rotation, of modulus less than one for the first root and greater than one for the second. Passing from $w$ to $z$ doubles the ramification points over each of these values.
+It has one simple ramification point over each of $0,\infty$ and two over each of $2g$ further values. Indeed the numerator of $R'$ in the variable $X=u^g$ is $X^2+2gX-1$, with roots $a=\sqrt{g^2+1}-g$ and $-1/a$. The poles of $R$ are simple, including the pole at infinity. Each root gives $g$ distinct critical values by rotation, of modulus less than one for $a$ and greater than one for $-1/a$. The substitution $u=z^2$ doubles the ramification points over these values and adds the two over $0,\infty$.
 
-We choose a regular fiber containing two adjacent real arcs. Put
-\[
- r_0=a^{1/g},\qquad s=r_0/2,\qquad \zeta_0=R(s).
-\]
-On $[0,1]$ the function $R$ decreases to $R(r_0)$ and then increases to zero. There is a unique $u\in(r_0,1)$ with $R(u)=\zeta_0$. With $x=\sqrt s$ and $y=\sqrt u$, the arcs
+On $[0,1]$ the function $R$ decreases to $R(a^{1/g})$ and then increases to zero. Choose $\zeta_0\in(R(a^{1/g}),0)$. The set $S=f^{-1}(\zeta_0)$ contains four real points $-y,-x,x,y$ with $0<x<y<1$. The intervals
 \begin{equation}\label{eq:arcs}
-      \alpha=[-x,x],\qquad \beta=[x,y]
+                 \alpha=[-x,x],\qquad \beta=[x,y]
 \end{equation}
-have endpoints in $S=f^{-1}(\zeta_0)$ and interiors disjoint from $S$. Along the real segment from $\zeta_0$ to zero the two points $\pm x$ approach zero while $\pm y$ approach $\pm1$. Thus $\alpha$ is a vanishing arc for this path.
+have interiors disjoint from $S$. Along the real segment from $\zeta_0$ to zero the two points $\pm x$ approach zero while $\pm y$ approach $\pm1$, so $\alpha$ is a vanishing arc.
 
-Let $\Delta$ be the closed disk centered at $\zeta_0-\epsilon$ of radius $\epsilon=(|R(r_0)|-|\zeta_0|)/4$. It lies in the annulus $0<|\zeta|<|R(r_0)|$ of regular values and meets this segment only at $\zeta_0$. Choose distinct $\zeta_1,\zeta_2$ in its interior. With a new base $\Pone_t$ we form the pullback
+Take a small closed disk $\Delta$ of regular values tangent at $\zeta_0$ to the vertical line through $\zeta_0$ and lying to its left. Let $\chi\colon\Pone_t\to\Pone_\zeta$ be a double cover branched at two distinct interior points of $\Delta$. The curve
 \begin{equation}\label{eq:pullback}
-  \chi(t)=\frac{\zeta_1+\zeta_2t^2}{1+t^2},\qquad
-  B_0=\{(t,z)\in\Pone_t\times\Pone_z\mid \chi(t)=f(z)\}.
+          B_0=\{(t,z)\in\Pone_t\times\Pone_z\mid\chi(t)=f(z)\}
 \end{equation}
-The maps in~\eqref{eq:pullback} have disjoint branch values, so their derivatives never vanish simultaneously on $B_0$ and $B_0$ is smooth. The projection to $z$ is a double cover branched at the $2r$ points over $\zeta_1,\zeta_2$ under $f$. Thus $B_0$ is connected of genus $r-1$. The projection to $t$ has four values with one ramification point and $4g$ values with two. Its class is $rH+2F$.
+is smooth since $\chi$ and $f$ have disjoint branch values. Projection to $z$ is a double cover branched at the $2r$ preimages under $f$ of the two branch values of $\chi$. Thus $B_0$ is connected of genus $r-1$. Its projection to $t$ has four values with one ramification point and $4g$ values with two. With the first factor as base we have $[B_0]=rH+2F$.
 
-The inverse image of $\Delta$ under $\chi$ is an annulus, since it is a double cover of a disk with two simple branch points (\Cref{fig:twist}). The complementary closed disks $D_1,D_2$ each map isomorphically to $\Pone_\zeta\setminus\operatorname{int}\Delta$. Write $t_i\in\partial D_i$ for the points above $\zeta_0$. Over a slightly larger disk of regular values containing $\Delta$, the pair consisting of the sphere and the $r$ points of $f^{-1}(\zeta)$ can be trivialized by isotopy extension, with trivialization the identity at $\zeta_0$. Pulling this back gives a marked trivialization over the annulus and collars of its boundary.
+\subsection{Regluing the sphere bundle}
 
-We cut the bundle along the inverse image of $\partial D_2$ and reglue the sphere fibers in this trivialization by
-\begin{equation}\label{eq:twist}
-               \psi=(\text{positive half twist along }\beta)^2 .
-\end{equation}
-We use a representative supported in a disk around $\beta$ meeting $S$ only at $x,y$. The map fixes every point of $S$, so the marked sections in the collar are still constant and the resulting branch surface $B_\psi$ is smooth. The projection of $B_\psi$ to the base is the very same branched covering as that of $B_0$, under the identification of the marked sections. In particular its permutation monodromy is transitive and commutes with
-\begin{equation}\label{eq:rho}
-                     \rho\colon S\to S,\qquad z\mapsto-z .
-\end{equation}
+The double cover $\chi^{-1}(\Delta)$ of the disk with two simple branch points is an annulus. Its complementary closed disks $D_1,D_2$ each map isomorphically to $\Pone_\zeta\setminus\operatorname{int}\Delta$. Write $t_i\in\partial D_i$ for the points over $\zeta_0$ (\Cref{fig:twist}). Over a slightly larger disk of regular values the pair $(\Pone_z,f^{-1}(\zeta))$ admits a trivialization by isotopy extension, equal to the identity at $\zeta_0$. Pullback gives a marked trivialization over the annulus and collars of its boundary.
 
-The new sphere bundle is again trivial. In product coordinates the clutching loop is conjugate pointwise to the constant $\psi$ by a loop of trivializations extending over $\Delta$, hence is null homotopic. In a product identification $B_\psi$ is symplectic for the sum of a fiber area form and a sufficiently large base area form. Its tangent plane at each tangency is the positive vertical plane, and the projection elsewhere preserves orientation. If $[B_\psi]=rH+bF$, adjunction gives $r-1=(r-1)(b-1)$. Consequently
-\begin{equation}\label{eq:bclass}
-                 [B_\psi]=[B_0]=rH+2F .
-\end{equation}
-
-\begin{figure}[tb]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=.90\linewidth]{figures/gluing.pdf}
-\caption{On the left, the arrows lead to the two points over $0$ and the dashed path joins $t_1$ to $t_2$ across the annulus. On the right, a full twist along $\beta$ replaces the dashed part of $\alpha$ by the solid arc winding through the shaded annulus.}
+\includegraphics[width=.93\linewidth]{figures/gluing.pdf}
+\caption{The two lifts of the segment from $\zeta_0$ to zero start at $t_1,t_2$ on opposite sides of the annulus (left). Crossing $\partial D_2$ changes the vanishing arc by a full twist about $\beta$ (right). The winding portion of $\psi(\alpha)$ replaces the dashed segment of $\alpha$.}
 \label{fig:twist}
 \end{figure}
 
-\subsection{The double covers and their vanishing cycles}
-
-The even class in~\eqref{eq:bclass} gives a holomorphic double cover along $B_0$ and a smooth one along $B_\psi$. For the latter let $P$ be the product sphere bundle and take the complex line bundle $L$ on $P$ with $c_1(L)=\PD((g+1)H+F)$. We use
-\[
-  M=\{\xi\in L\mid \xi^{\otimes 2}=\sigma(\pi_L(\xi))\},
-       \qquad \kappa\colon M\to P ,
-\]
-where $\pi_L$ is projection and $\sigma$ is a transverse section of $L^{\otimes 2}$ with oriented zero set $B_\psi$. The tautological normal coordinate in a tube of $B_\psi$, glued to a nonvanishing section outside the surface, gives such a section since its divisor line has first Chern class $\PD[B_\psi]$. Near the finitely many tangencies we use the centered defining functions $t-z^2$ in disjoint branch charts. These choices of normal coordinates can be made on disjoint disks of the surface.
-
-For either cover the projection has local model $t=\xi^2+z^2$ at the tangencies, and is a submersion elsewhere. Denote the two fibrations by $p_0,p_\psi$. Their regular fibers are double covers of the sphere branched at $r$ points, of genus $g$. Parallel transport can be chosen equivariant for the deck involution, so the monodromy is hyperelliptic. In a fiber with $j=1$ or $2$ nodes the normalization is a double cover of the sphere branched at $r-2j\geq2$ points. In particular it is connected.
-
-The critical values can be separated by arbitrarily small perturbations that keep the total spaces fixed. In each two-node fiber, near one of the two tangencies, translate the base coordinate by a small constant, using a cutoff supported in the branch chart and equal to one on a smaller chart. This gives an ambient diffeomorphism of the ruled surface for a sufficiently small translation. On the compact transition region the projection of the branch surface stays submersive. Composing each covering with the corresponding ambient diffeomorphism preserves~\eqref{eq:bclass} and gives positive simple tangencies at distinct values. By \Cref{prop:cover} the resulting Lefschetz fibrations are isomorphic. In particular their total spaces are orientation-preservingly diffeomorphic, so both original maps can be taken on the same four-manifold.
-
-We now retain the original grouping of the nodes and work with $p_\psi$. Mark the sphere over $t_1$ by $S$. The lifts of the arcs $\alpha,\beta$ in~\eqref{eq:arcs} to the regular fiber are circles meeting transversely in one point over $x$. Orient them arbitrarily and denote their integral homology classes by $v,w$, so $v\cdot w=\pm1$. In $D_1$ take the lift under $\chi$ of the segment from $\zeta_0$ to zero. For the other path first cross the annulus from $t_1$ to $t_2$ and then take the lift in $D_2$. The vanishing circles for these two one-node fibers have classes, up to sign,
-\begin{equation}\label{eq:two}
-                    v,\qquad v'=v\pm2w,\qquad |v\cdot v'|=2 .
+We cut the sphere bundle over $\partial D_2$ and reglue it in this trivialization by
+\begin{equation}\label{eq:twist}
+                     \psi=\tau_\beta^2 ,
 \end{equation}
-Indeed the marked trivialization identifies the two vanishing arcs before the twist. A half twist about $\beta$ lifts to a Dehn twist on its lift up to a deck transformation, by the local double cover model~\cite[\S1]{STcover}. Crossing the seam acts by the lift of~\eqref{eq:twist} or its inverse. The homological transvection along $w$ therefore acts twice on $v$, giving~\eqref{eq:two}.
+where $\tau_\beta$ is a positive half twist supported in a disk about $\beta$ containing only $x,y$ of the marked points. Since $\psi$ fixes $S$ pointwise, the marked sections are still constant in the collar. The new branch surface $B_\psi$ is smooth and its projection is identified with the original branched covering $B_0\to\Pone_t$. Thus its permutation monodromy is transitive and commutes with the involution induced by~\eqref{eq:rational},
+\begin{equation}\label{eq:rho}
+                 \rho\colon S\longrightarrow S,\qquad z\longmapsto-z .
+\end{equation}
+
+In product coordinates the clutching loop is the conjugate of the constant $\psi$ by a loop of trivializations extending over $\Delta$. It is null homotopic, so the sphere bundle is again trivial. In a product identification $B_\psi$ is symplectic for the sum of a fiber area form and a sufficiently large base area form. Its tangent plane at each tangency is the positive vertical plane and the projection elsewhere preserves orientation. Writing $[B_\psi]=rH+bF$, adjunction gives $r-1=(r-1)(b-1)$. Hence
+\begin{equation}\label{eq:bclass}
+                       [B_\psi]=[B_0]=rH+2F .
+\end{equation}
+
+\subsection{Vanishing circles}
+
+The even class~\eqref{eq:bclass} gives a holomorphic double cover along $B_0$ and a smooth double cover along $B_\psi$. In the smooth case we use the line bundle construction of~\cite[construction preceding Proposition~4.4]{STcover}. At the tangencies we take $t-z^2$ as the local defining section in disjoint centered bundle charts. These choices of normal coordinates can be made on disjoint disks of the branch surface.
+
+For both covers the projection to $t$ has local equation $t=\xi^2+z^2$ at every tangency and is submersive elsewhere. Denote the resulting fibrations by $p_0,p_\psi$. Their regular fibers are double covers of the sphere branched at $r$ points and have genus $g$. Parallel transport can be chosen equivariant for the deck involution, so the monodromy is hyperelliptic. In a fiber with $j=1$ or $2$ nodes the normalization is a double cover of the sphere branched at $r-2j\geq2$ points, hence connected.
+
+We can separate the critical values by arbitrarily small perturbations on the same total spaces. Near one tangency in each two-node fiber, translate the base coordinate by a small constant, with a cutoff supported in the branch chart and equal to one on a smaller chart. For small translations this gives an ambient diffeomorphism of the ruled surface. On the compact transition region the branch projection remains submersive. Composing each cover with the corresponding diffeomorphism preserves~\eqref{eq:bclass} and gives positive simple tangencies at distinct values. By \Cref{prop:cover} the perturbed fibrations are isomorphic. In particular their total spaces are orientation-preservingly diffeomorphic, so $p_0$ and $p_\psi$ can be taken on the same four-manifold $M$.
+
+We return to $p_\psi$ with its original critical values. Mark the sphere over $t_1$ by $S$. The lifts of the arcs~\eqref{eq:arcs} to the regular fiber are circles meeting transversely in one point over $x$. Denote their oriented integral homology classes by $v,w$, so $v\cdot w=\pm1$. The first path of \Cref{fig:twist} starts at $t_1$ and follows the lift of the segment to zero in $D_1$. For the second we cross the annulus to $t_2$ and then follow the lift in $D_2$. Before regluing, the marked trivialization identifies the two vanishing arcs. A half twist about $\beta$ lifts, up to the deck transformation, to a Dehn twist about the lift of $\beta$~\cite[\S1]{STcover}. By~\eqref{eq:twist}, crossing the seam acts on $v$ by the square of the transvection along $w$ or its inverse, up to sign. We can therefore orient the vanishing circles of these two one-node fibers so that their classes satisfy
+\begin{equation}\label{eq:two}
+              v,\qquad v'=v\pm2w,\qquad |v\cdot v'|=2 .
+\end{equation}
+The two classes coincide modulo two. Their integral difference determines $w$ up to sign, as seen in \Cref{fig:torus}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.85\linewidth]{figures/torus.pdf}
+\caption{The double cover of a disk about $\alpha\cup\beta$ with just three branch points $-x,x,y$. Identifying opposite sides and removing the shaded disk gives a torus with one boundary component. The lifts $v,w$ meet over $x$ (left). The full twist gives $v'=v+2w$ with the orientations shown, and the two crossings with $v$ have the same sign (right).}
+\label{fig:torus}
+\end{figure}
 
 \section{The obstruction to holomorphicity}\label{sec:obstruction}
 
-By~\eqref{eq:rational}, the involution $(t,z)\mapsto(t,-z)$ preserves $B_0$ and lifts to the double cover. We show that any holomorphic model of $p_\psi$ would likewise realize the permutation $\rho$ by an automorphism over the base. Two issues arise. An isomorphism of fibrations need not come with an identification of their branch points, and a permutation of the sheets of a branch curve need not extend to the surrounding surface. We recover the branch points from the vanishing cycles and the ambient surface from the adjoint system of a fiber.
-
-\subsection{Recognizing the branch points}
-
-For a finite set $S$ of even cardinality, write
-\[
- W(S)=\left\{\epsilon\in\field^S\ \middle|\ \sum_{s\in S}\epsilon_s=0\right\}
-            \big/\langle\mathbf 1\rangle .
-\]
-The dot product induces a symplectic pairing on $W(S)$. A \emph{pair vector} is the class of the characteristic function of a two-element subset.
-
-\begin{lemma}\label[lemma]{lem:pairs}
-For a double cover of a sphere branched at $S$, with $|S|=r=2g+2\geq6$, there is an isometry $H_1(\Sigma_g;\field)\simeq W(S)$ taking the lift of every embedded arc between two branch points, with interior disjoint from $S$, to its endpoint pair vector. An isometry $W(S)\to W(S')$ taking the pair vectors of the edges of a connected graph on $S$ to pair vectors is induced by a unique bijection $S\to S'$.
-\end{lemma}
-
-\begin{proof}
-Intersections in the interiors of arcs lift in pairs. A common endpoint contributes one modulo two after the tangent directions are made distinct. The lifts of $r-1$ arcs from one point to all others thus have Gram matrix with diagonal zero and all off-diagonal entries one. It has rank $r-2=2g$ over $\field$. The corresponding pair vectors have the same matrix. Both sets span and their relations are the kernel of this matrix, giving the isometry. Pairings with the spanning set determine the image of every other lifted arc.
-
-Two pair vectors with dot product one share exactly one endpoint, and their sum is the pair vector of the other endpoints. Along a simple path in the graph we can therefore add successive edge vectors, with dot product one at each step, to obtain the pair of the extremities. The isometry takes every pair to a pair. Distinct pairs give distinct vectors since $r\geq6$. Any family of at least four distinct pairwise intersecting pairs has a common vertex, for otherwise it lies in a triangle. Hence the $r-1$ pairs at each vertex go to the $r-1$ pairs at a vertex of $S'$. Two such stars intersect in a single pair, proving existence and uniqueness of the bijection.
-\end{proof}
-
-Choose paths from $t_1$ to all critical values with associated meridians generating the punctured sphere group. Each node gives an individual vanishing arc transported to the marked sphere. Their endpoint pairs form a connected graph on $S$. In fact each meridian acts by the product of the transpositions for its nodes, and these products preserve the components of the graph. The action is transitive.
-
-In particular the individual vanishing circles span $H_1(\Sigma_g;\field)$, and each bounds a thimble even when two nodes lie in one fiber. We obtain
-\begin{equation}\label{eq:h1}
-                          H_1(M;\field)=0 .
-\end{equation}
-Indeed loops can be moved off the singular fibers by general position. The fundamental group of the regular bundle is generated by the image of the fiber group and lifts of meridians. Over a small disk about a singular value, a local section through a smooth point of the fiber lifts the boundary meridian to a loop bounding a disk in $M$. Conjugating by a lift of the path to the disk gives a based lift trivial in $\pi_1(M)$. Thus the fiber surjects on first homology.
-
-An isomorphism of fibrations preserves the individual vanishing circles along corresponding paths, up to isotopy and orientation. To see this at one node of a two-node fiber, shrink its circle along the path. Its image eventually lies in the local annulus of the corresponding node. It has nonzero homology by \Cref{lem:pairs}, hence is essential in this annulus and represents its core up to sign. Transport back gives the assertion.
-
-Consequently, if the other fibration is given as a double cover branched along a smooth curve with simple tangencies to a ruling, the induced isometry on mod-two homology takes the edge vectors above to pair vectors. The bijection of branch sets in \Cref{lem:pairs} intertwines the permutation monodromies. Indeed the actions on lifts of arcs are natural and permutations act faithfully on pair vectors.
-
-\subsection{The adjoint system of a fiber}
-
-For extremal hyperelliptic fibrations on rational surfaces, Kitagawa~\cite[Corollary~2.4]{Kit} obtains a related double cover description. Here our starting data are the differentiable fibration and the invariants of its total space.
+On $B_0$ the permutation $\rho$ of~\eqref{eq:rho} is induced by $(t,z)\mapsto(t,-z)$. For $B_\psi$ it still commutes with permutation monodromy. We will show that in a holomorphic model it would have to lift to an automorphism of the fibration. To see why, we first determine the branch curve of such a model, and then recover its marked points from the individual vanishing circles.
 
 \begin{lemma}\label[lemma]{lem:adjoint}
 If $p_\psi$ is isomorphic to a holomorphic fibration $p'\colon M'\to\Pone$, there is a holomorphic map $q'\colon M'\to\Pone$ such that
 \[
-          (p',q')\colon M'\longrightarrow\Pone\times\Pone
+                  (p',q')\colon M'\longrightarrow\Pone\times\Pone
 \]
-is a finite flat double cover. Its branch curve $B'$ is smooth and connected of class $rH+2F$ with the first factor as base. In particular $B'$ has genus $r-1$ and its second projection has degree two.
+is a finite flat double cover. Its branch curve $B'$ is smooth and connected of class $rH+2F$ with the first factor as base. Its genus is $r-1$ and its second projection has degree two.
 \end{lemma}
 
 \begin{proof}
-The Euler number of the smooth double cover in \Cref{sec:twist} is
-\[
-          e(M)=2e(P)-e(B_\psi)=4+2r .
-\]
-The equation in the total space of $L$ gives an isomorphism of real bundles
-\[
-      TM\oplus\kappa^*L^{\otimes 2}\ \simeq\ \kappa^*(TP\oplus L),
-\]
-since the normal bundle of the zero set is $\kappa^*L^{\otimes 2}$. We have $p_1(TP)[P]=0$ and $c_1(L)^2[P]=r$, whence $p_1(TM)[M]=-6r$ and $\operatorname{sign}(M)=-2r$. Together with~\eqref{eq:h1} these give $b_1(M)=0$ and $b_2^+(M)=1$.
+The holomorphic double cover branched along $B_0$ in~\eqref{eq:pullback} is a rational surface of Picard number $4g+6$ by the converse in Kitagawa's description of these fibrations~\cite[Corollary~2.4]{Kit}. Separating the critical values in \Cref{sec:twist} showed that $M'$ is diffeomorphic to this surface. Rationality is invariant under diffeomorphism of complex surfaces~\cite[Theorem~4.1]{OT}, so $M'$ is rational. On a smooth rational surface the Picard number equals the second Betti number, so the Picard number of $M'$ is also $4g+6$.
 
-Write $K=K_{M'}$. A nonzero holomorphic two-form would give a positive real two-plane in cohomology spanned by its real and imaginary parts. Thus $h^0(K)=0$. The Chern number and Noether formulas yield
+At a critical point of $p'$ the real second differential is equivalent to that of $(z,w)\mapsto zw$ under real linear changes of coordinates. It has zero radical, so the holomorphic Hessian is nonsingular and the critical point is a node by the holomorphic Morse lemma. Every fiber is reduced since $p'$ is submersive away from finitely many points, and irreducible since its normalization is connected. Thus $p'$ is relatively minimal. Kitagawa's theorem gives a $(-1)$-section and a ruling $q'$ for which $(p',q')$ is a generically finite double cover with branch divisor of class $rH+2F$~\cite[Theorem~2.2 and Corollary~2.4]{Kit}.
+
+Any contracted curve would be a whole fiber of $p'$. The degree of $q'$ on a fiber is two by intersection with a general fiber of $q'$, so there are no such curves. The product map is proper and quasi-finite, hence finite. It is flat by miracle flatness since source and target are smooth of the same dimension. Trace splitting gives an equation $\xi^2=s$ with $s$ a section of the square of a line bundle. Smoothness of $M'$ implies smoothness of $B'=\{s=0\}$. At a tangency to the ruling the equation takes the form $\xi^2=t-\varphi(z)$ after rescaling $\xi$ by a unit. Nondegeneracy of the Hessian gives simple ramification of $\varphi$.
+
+The components of $B'$ have nonnegative bidegrees and are disjoint. Since both total degrees are positive, two or more components would give a pair with positive intersection. Thus $B'$ is connected. Adjunction gives genus $r-1$, and $B'\cdot H=2$ gives the degree of its second projection.
+\end{proof}
+
+An isomorphism of fibrations need not specify any correspondence between the marked spheres of two double cover descriptions. We recover this correspondence using homology modulo two. For a set $S$ of $r=2g+2$ elements put
 \[
- K^2=2e(M)+3\operatorname{sign}(M)=8-2r,\qquad
- \chi(\cO_{M'})=\frac{e(M)+\operatorname{sign}(M)}4=1 .
+ W(S)=\left\{\epsilon\in\field^S\ \middle|\ \sum_{s\in S}\epsilon_s=0\right\}
+                 \big/\langle\mathbf1\rangle,\qquad
+ \eta_{i,j}=[e_i+e_j]\quad(i\ne j),
 \]
-It follows that $H^1(\cO_{M'})=0$, hence $H^1(K)=0$ by Serre duality.
+where $e_i$ denotes the coordinate vector at $i$. The dot product induces a symplectic pairing on $W(S)$.
 
-All fibers $G$ of $p'$ are linearly equivalent. At a critical point the real second differential is equivalent to that of $(z,w)\mapsto zw$ under real linear coordinate changes and has zero radical. Thus the holomorphic Hessian is nonsingular and the holomorphic Morse lemma gives an ordinary node. The fibers are reduced and irreducible since the map is submersive elsewhere and the normalization is connected. By adjunction the sequence
-\[
-          0\longrightarrow K\longrightarrow K(G)
-                       \longrightarrow\omega_G\longrightarrow 0
-\]
-induces an isomorphism $H^0(M',K(G))\simeq H^0(G,\omega_G)$ for every fiber, where $\omega_G$ is its dualizing sheaf.
-
-The system $|K+G|$ is base point free. On a smooth fiber we have the full canonical system. On a nodal fiber the sections of $\omega_G$ are differentials on the normalization with at most simple poles at the pairs over the nodes and opposite residues in each pair. For a given node a differential with simple poles just at its pair and nonzero residues exists by Riemann--Roch. It is nonzero in the dualizing line at that node. At a smooth point we can use a holomorphic differential if the normalization has positive genus. On a rational normalization a differential with just two simple poles has no zeros away from the poles.
-
-Since $K\cdot G=2g-2$ and $G^2=0$, we have
-\begin{equation}\label{eq:adjoint}
-           (K+G)^2=8-2r+4g-4=0 .
+For a double cover of the sphere branched at $S$ we use the natural identification
+\begin{equation}\label{eq:modtwo}
+                    H_1(\Sigma_g;\field)\simeq W(S).
 \end{equation}
-By~\eqref{eq:adjoint} the image of the morphism to $\PP^{g-1}$ has dimension at most one. Its restriction to each smooth fiber is the canonical map, so the image is a curve and every smooth fiber maps onto it. A nonhyperelliptic fiber would map isomorphically onto the image and give a section of the morphism, contradicting $b_1(M')=0$. Thus the common image is a rational normal curve. Identifying it with $\Pone$ gives $q'$.
+Indeed, for a disk containing all the marked points, Arnol'd's description of the homology of its double cover gives the even subspace of $\field^S$ by projection of cycles off the ramification points~\cite[\S2.2]{BM}. Capping the two boundary circles kills their common class $\mathbf1$. The lift of an arc joining $i$ and $j$ represents $\eta_{i,j}$, since it is parallel to a boundary circle over a disk about the arc. Interior crossings of two arcs lift in pairs, and a common endpoint contributes one modulo two. Thus~\eqref{eq:modtwo} respects the pairing, as the classes $\eta_{i,j}$ span.
 
-The product map has degree two by restriction to a smooth fiber. It contracts no curve, since every fiber of $p'$ is irreducible and $(K+G)\cdot G>0$. It is therefore finite, and flat since its source is Cohen--Macaulay and its target is smooth of the same dimension. Trace splitting gives a double cover equation $v^2=s$ for a section of the square of a line bundle. Smoothness of $M'$ implies smoothness of $B'=\{s=0\}$. At a critical point of $p'$ the equation takes the form $v^2=t-\varphi(z)$ after multiplication of $v$ by a unit. Nondegeneracy gives simple ramification of $\varphi$. A vertical component of $B'$ would give a nonreduced fiber.
+\begin{lemma}\label[lemma]{lem:pairs}
+Let $|S|=|S'|=r\geq6$. Suppose an isometry $W(S)\to W(S')$ takes $\eta_{i,j}$ to a class $\eta_{i',j'}$ for every edge $\{i,j\}$ of a connected graph on $S$. Then it is induced by a unique bijection $S\to S'$.
+\end{lemma}
 
-A regular ruling fiber meets $B'$ in $r$ points, so $[B']=rH+b'F$. Using $e(B')=8-e(M)=4-2r$, adjunction gives
-\[
-                        4-2r=2r+2b'-2rb',
-\]
-hence $b'=2$. All components have nonnegative bidegrees. If there were several disjoint components, two with positive degrees in complementary directions would have to meet, since both total degrees are positive. Thus $B'$ is connected, and the genus and degree assertions follow.
+\begin{proof}
+Two classes of this form have pairing one precisely when their pairs share a single endpoint. Their sum is then the class of the other two endpoints. Along a simple path in the graph we can add successive edge classes, with pairing one at each step, so the isometry takes the class of every pair to the class of a pair.
+
+Distinct pairs give distinct classes since $r\geq6$. A family of at least four distinct pairwise intersecting pairs has a common vertex, since otherwise it lies in a triangle. Thus the $r-1$ pairs at each vertex go to the $r-1$ pairs at a vertex of $S'$. Two such stars intersect in a single pair, proving both assertions.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:pair}]
-It remains to exclude a holomorphic model of $p_\psi$. Suppose one exists and take its double cover from \Cref{lem:adjoint}. By \Cref{lem:pairs} and the recognition of the vanishing circles above, $\rho$ from~\eqref{eq:rho} gives a permutation of a regular fiber of $B'\to\Pone$ centralizing its monodromy. It determines a deck transformation $\delta$ of the unbranched part of this covering. It is holomorphic by local inversion and extends over the branch values by the local power maps, since it identifies cycles of equal length.
+It remains to rule out a holomorphic model of $p_\psi$. Suppose one exists and use the double cover of \Cref{lem:adjoint}. Identify the bases by the given isomorphism of fibrations and denote by $S'$ the branch set of the covering of the ruling sphere over $t_1$ in this model.
 
-The second projection $B'\to\Pone$ is unique up to a M\"obius transformation among maps of degree two. Indeed two inequivalent such maps would give a birational map to a curve of bidegree $(2,2)$. Otherwise their product would have degree two onto a curve projecting with degree one to each factor, making them equivalent. A curve of bidegree $(2,2)$ has arithmetic genus one, whereas $B'$ has genus $r-1$. Applying uniqueness to the second projection composed with $\delta$, we see that $\delta$ is the restriction of an automorphism
+Choose paths from $t_1$ to the critical values whose meridians generate the fundamental group of the punctured base. Each node of $p_\psi$ gives a vanishing arc transported to the marked sphere. The endpoint pairs form a connected graph on $S$. Indeed each meridian acts by the product of the transpositions for its nodes and hence preserves every component of this graph, while the action is transitive.
+
+The isomorphism preserves the individual vanishing circles along these paths, including those in a two-node fiber. As one circle shrinks to a node its image lies eventually in the local annulus at the corresponding node. Its class modulo two is nonzero by~\eqref{eq:modtwo}, so it is essential in the annulus and represents the core up to sign. Transport back along the path gives the assertion. The induced isometry $W(S)\to W(S')$ therefore satisfies \Cref{lem:pairs}. The resulting bijection intertwines the permutation monodromies by naturality of~\eqref{eq:modtwo} and faithfulness of the action on the classes $\eta_{i,j}$.
+
+It follows that $\rho$ induces a permutation of $S'$ commuting with the monodromy of $B'\to\Pone$. This permutation defines a deck transformation $\delta$ over the regular values. It is holomorphic by local inversion and extends over the branch values by the local power maps, since it identifies cycles of equal length. The second projection $B'\to\Pone$ has degree two and $B'$ has genus $r-1\geq2$. The canonical map of $B'$ is this projection followed by an embedding~\cite[Theorem~2.8.7(i)]{Poo}. Since $\delta$ acts on the canonical image, it descends under the second projection to a M\"obius transformation $\mu$. Thus $\delta$ is the restriction of the product automorphism
 \[
-                     (t,z)\longmapsto(t,\mu(z))
+                            (t,z)\longmapsto(t,\mu(z)).
 \]
-of the product. This automorphism lifts to $M'$ over the base. It acts trivially on the Picard group and so preserves the line bundle of the double cover. Under such an identification the section defining the branch curve changes by a nonzero constant, absorbed by rescaling the square-root coordinate.
+This automorphism acts trivially on the Picard group and preserves the line bundle of the double cover. The section defining $B'$ changes by a nonzero constant, absorbed by rescaling the square-root coordinate. Hence the automorphism lifts to $M'$ over the base.
 
-Transport the action of this lift to the integral homology of the marked regular fiber of $p_\psi$, and denote it by $T$. It preserves the intersection form and commutes with every monodromy operator since the lift acts over the identity on the base. In particular it commutes with the two transvections in~\eqref{eq:two}. For a primitive class the image of its transvection minus the identity is the cyclic group it generates. Hence
+Transport the action of the lift to $H_1(\Sigma_g;\Z)$ for the marked regular fiber of $p_\psi$, and call it $T$. It preserves the intersection form and commutes with every monodromy operator since the lift acts over the identity on the base. In particular it commutes with the two transvections along $v,v'$ in~\eqref{eq:two}. For a primitive class the image of its transvection minus the identity is the cyclic group generated by that class. Consequently
 \[
-                  Tv=\epsilon_1v,\qquad Tv'=\epsilon_2v',
-                  \qquad \epsilon_1,\epsilon_2\in\{1,-1\}.
+               Tv=\epsilon_1 v,\qquad Tv'=\epsilon_2 v',
+               \qquad \epsilon_1,\epsilon_2\in\{1,-1\}.
 \]
-Since $v\cdot v'\ne0$, preservation of the pairing gives $\epsilon_1=\epsilon_2$. By~\eqref{eq:two} and torsion freeness, $Tw=\epsilon_1 w$.
+Since $v\cdot v'\ne0$, preservation of the pairing gives $\epsilon_1=\epsilon_2$. The equality $v'-v=\pm2w$ and torsion freeness now give $Tw=\epsilon_1w$.
 
-Modulo two the lift acts on pair vectors by $\rho$. It must take the pair $\{x,y\}$ to $\{-x,-y\}$. These give distinct vectors for $r\geq6$, whereas the first is the reduction of $w$ and is fixed by $T$. This contradiction proves the theorem.
+Modulo two, $T$ must therefore fix $\eta_{x,y}$, the class of the lift of $\beta$. Its action is induced by $\rho$, which sends $\eta_{x,y}$ to $\eta_{-x,-y}$. These classes are distinct for $r\geq6$, a contradiction.
 \end{proof}
 
 \subsection*{AI Declaration}

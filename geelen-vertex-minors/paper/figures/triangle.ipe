@@ -1,0 +1,581 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<preamble>\usepackage{amsmath,amssymb}\usepackage[T1]{fontenc}\usepackage{lmodern}</preamble>
+<ipestyle name="basic">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fptarc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="mark/circle(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</symbol>
+<symbol name="mark/disk(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+</path>
+</symbol>
+<symbol name="mark/fdisk(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+0.5 0 0 0.5 0 0 e
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</group>
+</symbol>
+<symbol name="mark/box(sx)" transformations="translations">
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</symbol>
+<symbol name="mark/square(sx)" transformations="translations">
+<path fill="sym-stroke">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+</path>
+</symbol>
+<symbol name="mark/fsquare(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+-0.5 -0.5 m
+0.5 -0.5 l
+0.5 0.5 l
+-0.5 0.5 l
+h
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="mark/cross(sx)" transformations="translations">
+<group>
+<path fill="sym-stroke">
+-0.43 -0.57 m
+0.57 0.43 l
+0.43 0.57 l
+-0.57 -0.43 l
+h
+</path>
+<path fill="sym-stroke">
+-0.43 0.57 m
+0.57 -0.43 l
+0.43 -0.57 l
+-0.57 0.43 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="arrow/fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/pointed(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fpointed(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/linear(spx)">
+<path stroke="sym-stroke" pen="sym-pen">
+-1 0.333 m
+0 0 l
+-1 -0.333 l
+</path>
+</symbol>
+<symbol name="arrow/fdouble(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-pointed(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.3 0 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fpointed(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.3 0 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+1 0 m
+0 0.333 l
+0 -0.333 l
+h
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fdouble(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+1 0 m
+0 0.333 l
+0 -0.333 l
+h
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="22.5 deg" value="22.5"/>
+<anglesize name="30 deg" value="30"/>
+<anglesize name="45 deg" value="45"/>
+<anglesize name="60 deg" value="60"/>
+<anglesize name="90 deg" value="90"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="darkgray" value="0.663"/>
+<color name="gray" value="0.745"/>
+<color name="lightgray" value="0.827"/>
+<dashstyle name="dash dot dotted" value="[4 2 1 2 1 2] 0"/>
+<dashstyle name="dash dotted" value="[4 2 1 2] 0"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="10 pts (~3.5 mm)" value="10"/>
+<gridsize name="14 pts (~5 mm)" value="14"/>
+<gridsize name="16 pts (~6 mm)" value="16"/>
+<gridsize name="20 pts (~7 mm)" value="20"/>
+<gridsize name="28 pts (~10 mm)" value="28"/>
+<gridsize name="32 pts (~12 mm)" value="32"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="56 pts (~20 mm)" value="56"/>
+<gridsize name="8 pts (~3 mm)" value="8"/>
+<opacity name="10%" value="0.1"/>
+<opacity name="30%" value="0.3"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="75%" value="0.75"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="ultrafat" value="2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Huge" value="\Huge"/>
+<textsize name="LARGE" value="\LARGE"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="huge" value="\huge"/>
+<textsize name="large" value="\large"/>
+<textsize name="script" value="\scriptsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="center" begin="\begin{center}" end="\end{center}"/>
+<textstyle name="item" begin="\begin{itemize}\item{}" end="\end{itemize}"/>
+<textstyle name="itemize" begin="\begin{itemize}" end="\end{itemize}"/>
+<layout paper="467 145" origin="0 0" frame="467 145"/>
+<tiling name="falling" angle="-60" step="4" width="1"/>
+<tiling name="rising" angle="30" step="4" width="1"/>
+</ipestyle>
+<page>
+<layer name="triangles"/>
+<layer name="ends"/>
+<layer name="transitions"/>
+<layer name="pairs"/>
+<layer name="labels"/>
+<view layers="triangles ends transitions pairs labels" active="labels"/>
+<path layer="triangles" stroke=".49" pen=".52" fill=".96">
+9.6 0 0 9.6 77 108 e
+</path>
+<path layer="triangles" stroke=".49" pen=".52" fill=".96">
+9.6 0 0 9.6 109 52.574 e
+</path>
+<path layer="triangles" stroke=".49" pen=".52" fill=".96">
+9.6 0 0 9.6 45 52.574 e
+</path>
+<path layer="triangles" stroke="black" pen=".94" cap="1">
+81.8 99.686 m
+104.2 60.888 l
+</path>
+<path layer="triangles" stroke="black" pen=".94" cap="1">
+72.2 99.686 m
+49.8 60.888 l
+</path>
+<path layer="triangles" stroke="black" pen=".94" cap="1">
+99.4 52.574 m
+54.6 52.574 l
+</path>
+<path layer="triangles" stroke=".49" pen=".52" fill=".96">
+9.6 0 0 9.6 233 108 e
+</path>
+<path layer="triangles" stroke=".49" pen=".52" fill=".96">
+9.6 0 0 9.6 265 52.574 e
+</path>
+<path layer="triangles" stroke=".49" pen=".52" fill=".96">
+9.6 0 0 9.6 201 52.574 e
+</path>
+<path layer="triangles" stroke="black" pen=".94" cap="1">
+237.8 99.686 m
+260.2 60.888 l
+</path>
+<path layer="triangles" stroke="black" pen=".94" cap="1">
+228.2 99.686 m
+205.8 60.888 l
+</path>
+<path layer="triangles" stroke="black" pen=".94" cap="1">
+255.4 52.574 m
+210.6 52.574 l
+</path>
+<path layer="triangles" stroke=".49" pen=".52" fill=".96">
+9.6 0 0 9.6 389 108 e
+</path>
+<path layer="triangles" stroke=".49" pen=".52" fill=".96">
+9.6 0 0 9.6 421 52.574 e
+</path>
+<path layer="triangles" stroke=".49" pen=".52" fill=".96">
+9.6 0 0 9.6 357 52.574 e
+</path>
+<path layer="triangles" stroke="black" pen=".94" cap="1">
+393.8 99.686 m
+416.2 60.888 l
+</path>
+<path layer="triangles" stroke="black" pen=".94" cap="1">
+384.2 99.686 m
+361.8 60.888 l
+</path>
+<path layer="triangles" stroke="black" pen=".94" cap="1">
+411.4 52.574 m
+366.6 52.574 l
+</path>
+<path layer="ends" stroke="black" pen=".94" cap="1">
+71.494 115.864 m
+64.095 126.431 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 64.095 126.431 e
+</path>
+<path layer="ends" stroke="black" pen=".94" cap="1">
+82.506 115.864 m
+89.905 126.431 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 89.905 126.431 e
+</path>
+<path layer="ends" stroke="black" pen=".94" cap="1">
+118.13 55.541 m
+130.399 59.527 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 130.399 59.527 e
+</path>
+<path layer="ends" stroke="black" pen=".94" cap="1">
+114.506 44.711 m
+121.905 34.143 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 121.905 34.143 e
+</path>
+<path layer="ends" stroke="black" pen=".94" cap="1">
+39.494 44.711 m
+32.095 34.143 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 32.095 34.143 e
+</path>
+<path layer="ends" stroke="black" pen=".94" cap="1">
+35.87 55.541 m
+23.601 59.527 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 23.601 59.527 e
+</path>
+<path layer="ends" stroke="black" pen=".95" dash="[2.6 1.75] 0" cap="1">
+227.494 115.864 m
+220.095 126.431 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 220.095 126.431 e
+</path>
+<path layer="ends" stroke="black" pen=".95" dash="[2.6 1.75] 0" cap="1">
+238.506 115.864 m
+245.905 126.431 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 245.905 126.431 e
+</path>
+<path layer="ends" stroke="black" pen=".94" cap="1">
+274.13 55.541 m
+286.399 59.527 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 286.399 59.527 e
+</path>
+<path layer="ends" stroke="black" pen=".94" cap="1">
+270.506 44.711 m
+277.905 34.143 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 277.905 34.143 e
+</path>
+<path layer="ends" stroke="black" pen=".94" cap="1">
+195.494 44.711 m
+188.095 34.143 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 188.095 34.143 e
+</path>
+<path layer="ends" stroke="black" pen=".94" cap="1">
+191.87 55.541 m
+179.601 59.527 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 179.601 59.527 e
+</path>
+<path layer="ends" stroke="black" pen=".94" cap="1">
+383.494 115.864 m
+376.095 126.431 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 376.095 126.431 e
+</path>
+<path layer="ends" stroke="black" pen=".94" cap="1">
+394.506 115.864 m
+401.905 126.431 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 401.905 126.431 e
+</path>
+<path layer="ends" stroke="black" pen=".95" dash="[2.6 1.75] 0" cap="1">
+430.13 55.541 m
+442.399 59.527 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 442.399 59.527 e
+</path>
+<path layer="ends" stroke="black" pen=".95" dash="[2.6 1.75] 0" cap="1">
+426.506 44.711 m
+433.905 34.143 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 433.905 34.143 e
+</path>
+<path layer="ends" stroke="black" pen=".95" dash="[2.6 1.75] 0" cap="1">
+351.494 44.711 m
+344.095 34.143 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 344.095 34.143 e
+</path>
+<path layer="ends" stroke="black" pen=".95" dash="[2.6 1.75] 0" cap="1">
+347.87 55.541 m
+335.601 59.527 l
+</path>
+<path layer="ends" pen=".72" fill="black">
+1.48 0 0 1.48 335.601 59.527 e
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+71.494 115.864 m
+75.238 110.516 75.464 105.34 72.2 99.686 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+82.506 115.864 m
+78.762 110.516 78.536 105.34 81.8 99.686 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+49.8 60.888 m
+46.536 55.235 42.078 53.524 35.87 55.541 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+39.494 44.711 m
+43.238 50.058 48.072 52.574 54.6 52.574 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+104.2 60.888 m
+107.464 55.235 111.922 53.524 118.13 55.541 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+99.4 52.574 m
+105.928 52.574 110.762 50.058 114.506 44.711 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+228.2 99.686 m
+231.464 105.34 234.536 105.34 237.8 99.686 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+205.8 60.888 m
+202.536 55.235 198.078 53.524 191.87 55.541 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+195.494 44.711 m
+199.238 50.058 204.072 52.574 210.6 52.574 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+260.2 60.888 m
+263.464 55.235 267.922 53.524 274.13 55.541 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+255.4 52.574 m
+261.928 52.574 266.762 50.058 270.506 44.711 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+383.494 115.864 m
+387.238 110.516 387.464 105.34 384.2 99.686 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+394.506 115.864 m
+390.762 110.516 390.536 105.34 393.8 99.686 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+361.8 60.888 m
+358.536 55.235 360.072 52.574 366.6 52.574 c
+</path>
+<path layer="transitions" stroke="black" pen=".94" cap="1">
+411.4 52.574 m
+417.928 52.574 419.464 55.235 416.2 60.888 c
+</path>
+<path layer="pairs" stroke="black" pen=".95" dash="[2.6 1.75] 0" cap="1">
+227.494 115.864 m
+231.238 110.516 234.762 110.516 238.506 115.864 c
+</path>
+<path layer="pairs" stroke="black" pen=".95" dash="[2.6 1.75] 0" cap="1">
+351.494 44.711 m
+355.238 50.058 354.078 53.524 347.87 55.541 c
+</path>
+<path layer="pairs" stroke="black" pen=".95" dash="[2.6 1.75] 0" cap="1">
+426.506 44.711 m
+422.762 50.058 423.922 53.524 430.13 55.541 c
+</path>
+<text layer="labels" transformations="translations" pos="59.219 133.394" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">1</text>
+<text layer="labels" transformations="translations" pos="94.781 133.394" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">2</text>
+<text layer="labels" transformations="translations" pos="138.483 62.154" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">3</text>
+<text layer="labels" transformations="translations" pos="126.781 27.181" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">4</text>
+<text layer="labels" transformations="translations" pos="27.219 27.181" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">5</text>
+<text layer="labels" transformations="translations" pos="15.517 62.154" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">6</text>
+<text layer="labels" transformations="translations" pos="77 14" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">(1,6)\ (2,3)\ (4,5)</text>
+<text layer="labels" transformations="translations" pos="215.219 133.394" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">1</text>
+<text layer="labels" transformations="translations" pos="250.781 133.394" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">2</text>
+<text layer="labels" transformations="translations" pos="294.483 62.154" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">3</text>
+<text layer="labels" transformations="translations" pos="282.781 27.181" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">4</text>
+<text layer="labels" transformations="translations" pos="183.219 27.181" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">5</text>
+<text layer="labels" transformations="translations" pos="171.517 62.154" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">6</text>
+<text layer="labels" transformations="translations" pos="233 14" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">(1,2)\ (3,6)\ (4,5)</text>
+<text layer="labels" transformations="translations" pos="371.219 133.394" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">1</text>
+<text layer="labels" transformations="translations" pos="406.781 133.394" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">2</text>
+<text layer="labels" transformations="translations" pos="450.483 62.154" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">3</text>
+<text layer="labels" transformations="translations" pos="438.781 27.181" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">4</text>
+<text layer="labels" transformations="translations" pos="339.219 27.181" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">5</text>
+<text layer="labels" transformations="translations" pos="327.517 62.154" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">6</text>
+<text layer="labels" transformations="translations" pos="389 14" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">(1,2)\ (3,4)\ (5,6)</text>
+</page>
+</ipe>
