@@ -1,0 +1,739 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite,graphicx}
+\usepackage[hidelinks,pdftitle={Positive measure of oscillatory motions in the spatial three-body problem},pdfauthor={Qiyuan Gu}]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\Crefname{section}{Section}{Sections}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{proposition}{Proposition}{Propositions}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\osc}{\mathrm{OS}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\D}{\mathrm D}
+
+\title{Positive measure of oscillatory motions\\ in the spatial three-body problem}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that for every choice of three positive masses the set of solutions of the spatial Newtonian three-body problem which are oscillatory in both time directions has positive Lebesgue measure. The construction uses the small sections and scattering maps of OpenAI. Between successive excursions, a trajectory visits an almost full packing of a previous section domain. We deform the members of the packing by polynomial symplectic maps so that the first variations of the accumulated errors cancel to high order. The packing fractions have positive infinite product. To retain volume when the angular momentum varies, we use compact three-body returns to recover increasingly precise values of the parameters during the motion.
+\end{abstract}
+
+\section{Introduction}
+
+A solution of the three-body problem can make arbitrarily large excursions and return infinitely often to a bounded region. This possibility, the last type of final motion in Chazy's classification to be realized, raises a question about the size of a set of initial conditions. In his address at the Nice Congress, Alexeyev asked whether the set of oscillatory motions has positive or zero measure in the twelve-dimensional phase space \cite[p.~898]{AlexNice}. See also \cite[Table~2 and p.~187]{AlexSurvey}. Arnol'd emphasized the question at the conference in honor of Alexeyev's seventieth anniversary \cite[p.~3]{GK}. The zero-measure conjecture for motions oscillatory at both ends is stated explicitly in \cite[Conjecture~1.2]{GLS}.
+
+Let $m_1,m_2,m_3>0$ and use units in which the gravitational constant is one. Write
+\[
+ \mathcal M=\left\{(q,p)\in(\R^3)^6:
+     \sum_i m_iq_i=0,\quad \sum_i p_i=0,\quad q_i\ne q_j\ \text{for }i\ne j\right\}.
+\]
+The Hamiltonian and the diameter are
+\[
+ \mathcal H(q,p)=\sum_i\frac{|p_i|^2}{2m_i}
+       -\sum_{i<j}\frac{m_im_j}{|q_i-q_j|},
+ \qquad D(t)=\max_{i<j}|q_i(t)-q_j(t)|.
+\]
+We use ordinary solutions, with no continuation through collisions. Let $\osc^\pm$ consist of initial conditions whose solutions exist throughout the corresponding half-line and satisfy
+\[
+ \limsup_{t\to\pm\infty} D(t)=\infty,\qquad
+ \liminf_{t\to\pm\infty} D(t)<\infty.
+\]
+
+\begin{theorem}\label{thm:main}
+For all $m_1,m_2,m_3>0$, $\osc^-\cap\osc^+$ has positive Lebesgue measure in $\mathcal M$.
+\end{theorem}
+
+In fact, in units of total mass one and energy $-1/2$, the construction gives positive section measure at a positive-measure set of magnitudes of the angular momentum. These magnitudes can be taken arbitrarily small and positive.
+
+Symbolic dynamics gives a way to specify large excursions in an orbit. In the unrestricted problem, examples of this approach include the constructions of Alexeyev \cite{AlexSurvey} and Guardia, Mart\'in, Paradela and Seara \cite{GMPS}. For the Sitnikov problem and the planar circular restricted problem, Gorodetski and Kaloshin \cite{GK} obtained sets of oscillatory motions of full Hausdorff dimension for suitable parameters. A difficulty with the measure question is that the set of section points carrying out even one specified long excursion can have very small volume. We use many different visits of the same family of trajectories to a bounded part of the section. All of these visits contribute initial conditions.
+
+We construct passages between pairs of boxes whose maps in local coordinates are close to the identity. To construct the next passage we use the preceding one $n^6$ times, once in each member of a packing of its six-dimensional input cube. The new passage starts and ends with long excursions. Each visit has linear scale nearly $1/n$ in the preceding cube. The fraction of the cube occupied by all the visits will tend to one fast enough that the product of these fractions is positive.
+
+The main difficulty with this procedure is the accumulation of errors. Without cancellation, a translation error is magnified by a factor of order $n$ on each visit, and its $n^6$ contributions can add with the same sign. Even a complete average over linear rotations leaves a quadratic Hamiltonian such as $|x|^2$ unchanged. In \cref{sec:packing} we construct nearly cubical symplectic images that fill the required volume and cancel polynomial Hamiltonians modulo constants. The first variation of a sum of polynomial evaluations with respect to the shapes of the images has a right inverse. This permits the construction with deformations much smaller than the spaces left between the cubes.
+
+The dynamical input is the construction of small sections in the three-body problem in \cite{OII}. It gives arbitrarily accurate copies of a \emph{fixed finite} collection of maps, together with routes between successive sections. It also supplies compact passages sensitive to the system parameters. We use the results of \cite{OIII} on the isolated three-body dynamics, in particular the returning passages with a prescribed number of binary apocenter steps and the reversible operations on section coordinates. We describe the inputs in \cref{sec:sections,sec:operations}. Two issues arise in using them. First, the number of small cubes grows, and the relative separation available for distinguishing them tends to zero. Second, to return to the correct very small box after an excursion we need more and more precise information about the angular momentum and the masses. In \cref{sec:parameters} we prescribe the entire first-order response to the three parameters by combining finitely many compact passages. This allows us both to read the parameters and to cancel the displacement due to an error in their values. In \cref{sec:construction} we give the recursive construction, including the selection of the next cube from the position of the trajectory. In \cref{sec:volume} we count disjoint sets on a single section and restore the phase variables.
+
+\section{Symplectic packings with cancellation}\label{sec:packing}
+
+Put $Q=[-1/2,1/2]^6$ and use three canonical pairs $(q_j,p_j)$ on $\R^6$. Our convention is
+\[
+ J=\begin{pmatrix}0&I_3\\-I_3&0\end{pmatrix},\qquad
+ X_H=J\nabla H.
+\]
+For a polynomial $H$ we denote its class modulo constants by $[H]$. In bounded degree we use the maximum of the absolute values of its nonconstant coefficients as the norm of $[H]$. All constants in this section may depend on the fixed differentiation and polynomial orders.
+
+\subsection{Averages over a block of cubes}
+
+Consider the $b^6$ points
+\[
+ c_v=\frac{v+\frac12\mathbf 1}{b}-\frac12\mathbf 1,
+ \qquad v\in\{0,\ldots,b-1\}^6.
+\]
+We want the pullbacks of a Hamiltonian field by the small charts to sum to a small field. The jet cancellation of \cite[Lemma~22.3]{OII} is on a neighborhood of a point that is shrunk to make the charts disjoint. For a packing of nearly full volume we start with a prescribed lattice of centers and need an estimate on a whole cube. We can afford to shrink the linear size only by a factor $\lambda$ tending to one. For a linear form $\ell$, a Hamiltonian $a\ell^d$ gives the polynomial shear
+\[
+ x\longmapsto x+ad\ell(x)^{d-1}J\nabla\ell.
+\]
+This formula includes translations for $d=1$.
+
+\begin{lemma}\label[lemma]{lem:average}
+Fix positive integers $h,K$. For sufficiently large powers of two $b$ and $1/2\le\lambda\le1$ there are polynomial symplectic automorphisms $g_v$ of $\R^6$ such that
+\begin{equation}\label{eq:average}
+ \left\|\left[b^{-6}\sum_v H\left(c_v+\frac{\lambda}{b}g_v(x)\right)\right]\right\|
+ \le C b^{-K}\|[H]\|\qquad(\deg H\le h).
+\end{equation}
+Each $g_v$ is a symplectic signed permutation $R_v$ of the coordinates followed or preceded by a bounded number of polynomial shears. We have $g_v(x)=R_vx+O(b^{-1})$ in coefficients, and all degrees are bounded. The same assertions hold for the inverses with $R_v^{-1}$. The permutations and lists of linear forms depend on $v$ only through $v_1$ modulo a fixed power of two. The shear coefficients are polynomials with rational coefficients in $c_v,b^{-1},\lambda,\lambda^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Identify the three pairs with $\C^3$ by $z_j=q_j+\mathrm i p_j$. Take all permutations of the complex coordinates with independent multipliers in $\{1,-1,\mathrm i,-\mathrm i\}$. Complete this list to length $s$ a power of two by adding pairs $I,-I$. Denote the list by $(R_\nu)_{0\le\nu<s}$, using $\nu=v_1\bmod s$. Its sum is zero and its real linear span is $M_3(\C)$ acting on $\R^6$. Indeed, changing just one multiplier and taking a difference isolates a matrix entry.
+
+We first show that the vector polynomials
+\begin{equation}\label{eq:span}
+ \sum_{\nu=0}^{s-1} R_\nu J\nabla_x F_\nu(x)
+\end{equation}
+exhaust all real polynomial vector fields. In a single complex output component we can take arbitrary complex linear combinations of $(\partial_{q_j}+\mathrm i\partial_{p_j})F$ for real polynomial potentials $F$. Taking two potentials gives the same derivative of any complex polynomial. This derivative is $2\partial_{\bar z_j}$, which is surjective on polynomials, by integration of monomials in $z,\bar z$. All these operations preserve rationality of real and imaginary coefficients. Extra polynomial variables can be treated as scalar coefficients.
+
+Put $u=1/b$. For any polynomial in $c_v$ with coefficients depending on $\nu$, its average over the grid is a polynomial in $u$ for $s\mid b$. This follows by summing powers on each arithmetic progression. Its constant term is the mean over $\nu$ of the integrals over $Q$. The same holds with polynomial dependence on $x,u$, using the value at $u=0$ for the constant term.
+
+Starting with $g_v=R_\nu$, consider the left hand side inside the brackets in \eqref{eq:average} as a polynomial in $u$. The terms of orders zero and one are constant in $x$, since the $R_\nu$ sum to zero. Suppose we have removed the nonconstant terms through order $r$, with $r\ge1$. Precompose the current $g_v$ by a map
+\[
+ x\longmapsto x+u^r J\nabla_x F_\nu(c_v,x)+O(u^{2r}).
+\]
+It suffices to decompose the polynomial $F_\nu$ in $x$ into powers of rational linear forms by polarization, and compose the shears of the summands, each with coefficient multiplied by $u^r$. The change at order $r+1$ in the average is
+\begin{equation}\label{eq:variation}
+ \frac{\lambda}{s}\sum_{\nu=0}^{s-1}
+ \int_Q \nabla H(c)\cdot R_\nu J\nabla_x F_\nu(c,x)\dd c .
+\end{equation}
+There is no change at lower orders.
+
+Let $H_1,\dots,H_e$ be the nonconstant monomials of degree at most $h$. The matrix with entries $\int_Q\nabla H_i\cdot\nabla H_j$ is positive definite, since a polynomial with zero gradient is constant. Thus there are rational vector polynomials $W_j(c)$ satisfying
+\[
+ \int_Q\nabla H_i(c)\cdot W_j(c)\dd c=\delta_{ij}.
+\]
+For arbitrary prescribed polynomials $A_j(x)$, use \eqref{eq:span} with coefficients depending on $c$ to represent $(s/\lambda)\sum_j W_j(c)A_j(x)$. Then \eqref{eq:variation} gives $A_i(x)$ for $H_i$. In particular we can cancel the nonconstant part of the coefficient of order $r+1$ simultaneously for all the $H_i$.
+
+The iteration stops after removing the orders below $K$. It uses only rational linear operations and Laurent polynomials in $\lambda$. The resulting averages are polynomials in $u$ of fixed bounded degree with coefficients uniformly bounded for the indicated $\lambda$, for each $H_i$. This proves \eqref{eq:average}. The bounds for $g_v$ follow from the positive powers of $u$ in every correction. Reversing the shears gives the bounds for the inverse.
+\end{proof}
+
+\subsection{Composition along a packing}
+
+We now fix $h=K=48$. Let $n$ be a large power of four, $b=\sqrt n$ and $\delta=b/n$. Divide $Q$ into $b^6$ blocks of side $\delta$, each consisting of $b^6$ cubes of side $1/n$. Denote the center of a block by $c$ and number the cubes in that block by $v$ as above. In any fixed order of all $m=n^6$ cubes let
+\begin{equation}\label{eq:T}
+ T_a(x)=c+\delta c_v+r g_v(x),\qquad
+ r=\lambda/n,\qquad 0\le a<m,
+\end{equation}
+using the appropriate $c,v$ for $a$. In this subsection suppose
+\begin{equation}\label{eq:gap}
+ \tfrac14 n^{-1/4}\le 1-\lambda\le 2 n^{-1/4}.
+\end{equation}
+Define
+\[
+ Q_n=(1+n^{-1/2})Q,\qquad X_n=(1+2n^{-1/2})Q.
+\]
+The maps $T_a$ have constant symplectic ratio $r^2$, meaning that $T_a^*\omega=r^2\omega$ for the canonical form $\omega$. Since $R_v Q=Q$ and $g_v-R_v=O(b^{-1})$ on $2Q$, $T_a(X_n)$ is inside its cube at distance at least $c_0n^{-5/4}$ from every face for some $c_0>0$. The images $T_a(Q)$ together have volume $mr^6=\lambda^6$.
+
+\begin{lemma}\label[lemma]{lem:compose}
+Let $P$ be symplectic on a neighborhood of $Q_n$, with $E=\|P-\id\|_{C^h(Q_n)}\le n^{-32}$. Put $G_a=T_a^{-1}PT_a$. Suppose the maps $B_0,\ldots,B_m$ are defined on $X_n$ and satisfy $\|B_a-\id\|_{C^h(X_n)}\le d\le n^{-100}$. Then
+\[
+ \mathcal F=B_mG_{m-1}B_{m-1}\cdots G_1B_1G_0B_0
+\]
+acts on $Q_n$, all its intermediate arguments lie in $X_n$, and
+\begin{equation}\label{eq:contract}
+ \|\mathcal F-\id\|_{C^h(Q_n)}\le C\big(n^{-16}E+n^{14}E^2+n^6d\big).
+\end{equation}
+Each prefix, ending after any of the $B_a$ or $G_a$, differs from the identity in $C^h(Q_n)$ by at most $C(n^7E+n^6d)$.
+\end{lemma}
+
+\begin{proof}
+Write $P=\id+e$. Since $g_v^{-1}$ is a polynomial with uniformly bounded coefficients and degree, Taylor expansion in the increment $e(T_a)/r$ gives
+\begin{equation}\label{eq:firstvar}
+ G_a=\id+(\D T_a)^{-1}e(T_a)+O_{C^h}(n^2 E^2).
+\end{equation}
+In particular $G_a-\id=O_{C^h}(nE)$. The sum of the norms of the increments is $O(n^7E+n^6d)=o(n^{-1/2})$. As long as a prefix differs from $\id$ by at most one in $C^h$, composing an increment with it costs a bounded factor by the chain rule. Summing first in $C^0$ and then in $C^h$ proves the domain and prefix assertions by induction.
+
+We approximate $e$ by a Hamiltonian field separately in each block. The symplectic identity gives
+\[
+ J\D e+(\D e)^tJ=-(\D e)^tJ\D e.
+\]
+Let $w(y)$ be the Taylor polynomial of degree $h-1$ of $-Je(c+y)$ at $y=0$. All coefficients of $\D w-(\D w)^t$ are $O(E^2)$. The polynomial
+\[
+ H_c(y)=\int_0^1 w(ty)\cdot y\dd t
+\]
+has coefficients $O(E)$, and $\nabla H_c-w$ has coefficients $O(E^2)$ by differentiation of the integral. The Taylor remainder of order $h-1$ for $e$ has derivatives of orders $j\le h$ bounded by $CE\delta^{h-j}$ in the block. For any prefix $V$ immediately before $G_a$ we consequently have
+\begin{equation}\label{eq:tay}
+ e(T_a V)=J\nabla H_c(T_a V-c)+O_{C^h}(\delta^h E+E^2).
+\end{equation}
+Indeed every positive order derivative of $T_a V$ up to order $h$ is $O(1/n)$. This estimate uses only $h$ derivatives of $P$.
+
+For the polynomial contribution in \eqref{eq:firstvar}, the symplectic ratio gives
+\[
+ (\D T_a)^{-1}J\nabla H_c(T_a-c)
+       =r^{-2}J\nabla_x\big(H_c(T_a(x)-c)\big).
+\]
+Its $C^{h+1}$ norm is $O(nE)$. Replacing $V$ by the identity in this contribution costs $O(nE(n^7E+n^6d))$ in $C^h$ for each $a$. Summing the remaining polynomial terms in each block uses \cref{lem:average} with $H(y)=H_c(\delta y)$. The nonconstant coefficients of this polynomial are $O(E)$, so the total $C^h$ norm after summing over all blocks is at most $C n^8 b^{-K} E$. Here the passage from coefficients to $C^{h+1}$ costs a fixed constant since the degrees are bounded.
+
+Finally, the difference of the product from $\id$ is the sum of its increments evaluated at the corresponding prefixes. The $B_a$ contribute $O(n^6d)$. Summing \eqref{eq:firstvar}, \eqref{eq:tay} and the errors of replacing the prefixes gives the bound
+\[
+ C\big(n^8 b^{-K}E+n^7\delta^h E+n^{14}E^2+n^6d\big),
+\]
+which implies \eqref{eq:contract}.
+\end{proof}
+
+\section{Sections of the three-body flow}\label{sec:sections}
+
+We normalize the total mass to one, write $\mu_i$ for the mass fractions, and fix the energy at $-1/2$. This amounts to a change of units and, for the energy, Newtonian similarity. We use the angular momentum magnitude $j>0$ in these units and set
+\[
+ \alpha=(j,\mu_1,\mu_2),\qquad \mu_3=1-\mu_1-\mu_2.
+\]
+The masses are fixed throughout an orbit. Nearby masses will be used to calculate section maps. The labels are put in nondecreasing order at the given masses, with any fixed choice at a tie, and are kept in that order in all such calculations.
+
+\subsection{Small sections and the maps between them}
+
+We give the precise properties of \cite{OII,OIII} used below. In the notation of \cite[(4.1)]{OIII} we put $\delta_c=0$, so the exterior interaction term vanishes. The internal equations are then exactly the equations of the isolated triple. We work modulo rotations, so we can discard the elapsed times and longitude increments of its section maps. All passages used to move a trajectory are in forward time.
+
+At fixed $\alpha$ the reduced section has three canonical pairs. By \cite[Theorems~1.2 and~22.1, \S\S23.5 and~26.1--26.2]{OII}, one may prescribe a finite cyclic list of elementary maps on this section. A slot can have different versions on disjoint compact boxes with disjoint images. Both separations must hold for small fixed enlargements of the boxes. The maps include dyadic translations, linear symplectic shears and shears adding a multiple of the square of one coordinate to its conjugate, with signed dyadic coefficients. The mixed linear shears are available between pairs. Finite compositions can use additional slots, with the other boxes waiting in separate places. In particular a finite system of transitions on boxes can be performed repeatedly, by placing the control states at distinct dyadic translates. We use a cut denoted by $W$ in the cyclic list, as in \cite[Proposition~4.2]{OIII}.
+
+For a given finite prescription, differentiation order and exponent $P_0$, a sufficiently large dyadic radix $M=2^m$ can be chosen, with any fixed divisibility imposed on $m$. One then obtains a reference $j$ as small and positive as desired and a common construction valid on a neighborhood of the reference parameters. At depth $k$ write
+\[
+       \tau=M^{-k},\qquad W_k=\text{the copy of }W\text{ at depth }k.
+\]
+The following facts will be used.
+\begin{enumerate}
+\item On the enlarged boxes, an ordinary operation at $W_k$ has error $O(\tau^{P_0})$ in the prescribed $C^h$ norm in level coordinates. The section form is $S_k\omega$, where
+\begin{equation}\label{eq:action}
+ S_k=\tau^2(\chi_0+o(1)),\qquad \chi_0>0 .
+\end{equation}
+The factor $S_k$ is constant on a level at fixed parameters. The copies are realized inside the same bounded root section. By \cite[\S26.2]{OII} the latter can be taken inside a collision-free patch away from relative equilibria.
+\item In addition to passages at the same level, there is a pair of ordinary auxiliary links. In centered coordinates the sending passage from $k+1$ to $k$ is $z\mapsto M^{-1}z+O(M^{-P_0 k})$. The receiving passage from $k$ to $k+1$ has the same description for its inverse. The estimates include derivatives. On a smaller box in the deeper coordinates, the forward receiving map on the corresponding small box has error $O_M(M^{-P_0 k})$ from multiplication by $M$. This follows by inversion at fixed $M$. Both links have the exact form ratios dictated by the two section factors. The two sites in the shallower level are in separate ordinary regions, with translations to and from prescribed paths, as described in \cite[p.~216]{OII}. We use one route adjoining each site.
+\item A second pair of reserved boxes leads to the root by the outer links of \cite{OII}. One can reserve finitely many disjoint bands in the wide coordinates on either side. They are separate from the auxiliary links and from the central band used in the continuation of an outer link. An orbit can go from a sending band to the root, follow a physical passage, and come back through a receiving band to $W_k$. We include the short transfers to and from the bands in the associated map, as in \cite[\S\S4.3--4.4]{OIII}.
+\end{enumerate}
+For the second item we use the ordinary auxiliary option in \cite[Theorem~22.1]{OII}. In the construction of the third item the auxiliary box is left free \cite[p.~25]{OIII}. At the interrupted slot we reserve one ordinary site to receive the image of the deeper sending link and another for the start of the forward passage to the deeper receiving site. The former has its outgoing path in the shallower list and the latter its incoming path there. No other transition is routed into the former or out of the latter at that slot. The translations in the adjacent slots of \cite[\S23.5]{OII} connect these paths to separate places at $W$. Common elapsed-time or longitude shifts are immaterial on the reduced section. Thus all three items use one finite list. The maps on the list need not be first returns to the section. All computations on the reduced coordinates can ignore the orientation of the triple at the next visit, by rotation equivariance.
+
+\subsection{Compact and long passages}\label{ssec:long}
+
+Use coordinates $(u,v)$ of three wide positions and three signed narrow momenta at each outer band. In the corresponding root units the variables are $Y=\tau^3u,\ X=v/\tau$. Write $s$ for the sending end and $r$ for the receiving end. For each passage below we use its direct map $F_\alpha$ and its crossed description
+\begin{align}
+  (u^r,v^r)&=F_\alpha(u^s,v^s), \label{eq:direc}\\
+  (v^s,v^r)&=\mathcal V_\alpha(u^s,u^r).\label{eq:cross}
+\end{align}
+Thus we may specify wide positions at both ends, and the passage determines the momenta. The charts at the two ends have the same form factor. In particular $\D F_\alpha$ is symplectic in these coordinates.
+
+The compact passages are the transverse transmissions of \cite[Theorem~1.2(4)]{OII}. The long passages use \cite[Proposition~6.1]{OIII}. For the latter, take body one as the outer body and the other two as the binary. Between two fixed distant cuts at binary apocenter prescribe an integer $N_R$ of apocenter steps with
+\begin{equation}\label{eq:count}
+ N_R\sim 2\pi\,2^{-3/2} R^{3/2}/T_0(\mu),\qquad
+ T_0(\mu)=2\pi(\mu_2\mu_3)^{3/2}/\sqrt{\mu_2+\mu_3}.
+\end{equation}
+We use the rounding rule of that proposition with masses tending to the given masses. The integer is held fixed in all local maps and derivatives. Both $u^s$ and $u^r$ may be specified in fixed smaller bands. We have $v^s,v^r=O(\tau)$ for both kinds of passages. As $R$ tends to infinity the long passage reaches diameter at least $cR$ for a fixed $c>0$. For example, this follows from the nonzero second position moment in \cite[(6.2)]{OIII} and the $O(R^{3/2})$ duration between the cuts. It also follows from the convergence on the middle arc in the proof of that proposition. These estimates hold on the smaller parameter patches, with the apocenter count as in \eqref{eq:count}.
+
+For later use we record the bounds of \cite[Propositions~5.2, 5.3 and~6.1]{OIII}. At the matched states the direct, inverse and crossed descriptions admit analytic bounds and reciprocal neighborhood radii at most a fixed power of $R/\tau$ times a constant, with $R=1$ for a compact passage. They include variations in $\alpha$. The subpassage bounds allow the same estimate on perturbations during the excursion, in the scaled coordinates there. The exponents for the radii and first derivatives can be taken independently of the requested accuracy of the small sections. These results refer to the actual finite-depth maps. They will be used with a large power of two $L$, $k=O(\log L)$ and $R$ at most a fixed power of $L$. The maps and their fixed jets are evaluable on the specified branches to error $O(L^{-P})$, for every fixed $P$, in uniform NC in the bit length $\log_2 L$. This includes the crossed solution and direct evaluation within a neighborhood smaller than its analytic radius by a power of $L$. The finite data are the choices of branches, section descriptions and rational initial hints of \cite[\S\S26.2 and~30]{OII}. Numerical parameters are supplied as strings. In particular, evaluating at rational approximations to the parameters does not require access to the exact masses. The full finite-depth maps are used in these evaluations, since replacing a column by its limiting plaque need not give sufficient accuracy for centering a passage.
+
+\subsection{Uniform independent readings}\label{ssec:rank}
+
+We need several triples of compact passages. For each triple, one scalar component of $v^s/\tau$ or $v^r/\tau$ in \eqref{eq:cross} is selected on each passage. The derivatives of these three readings in $\alpha$, at fixed wide positions, must be independent. We explain the uniformity in $j$ needed here.
+
+\begin{lemma}\label[lemma]{lem:rank}
+Any fixed finite number of triples can be arranged on disjoint bands, with a closed interval $I$ of positive length of admissible spins, such that on every triple the determinant of the three reading derivatives has absolute value at least $c\tau^9$. The estimate holds for large $k$, positions tending uniformly to the selected nodes, and parameters within $o(\tau^9)$ of the fixed masses and a spin in $I$.
+\end{lemma}
+
+\begin{proof}
+Use the independent lists of nodes in \cite[Proposition~4.3]{OIII}. They are reserved before $M$ and the root are chosen. The proof of that proposition gives a determinant of three rows of derivatives of the limiting crossed graphs as a function of all six wide arguments $Y^s,Y^r$ of the three passages. Each argument is a three-vector. Some Taylor coefficient of total order at most three at zero is nonzero at the reference parameters. The nodes in the variables $u$ determine polynomials of degree at most three, and the finite determinant is the limiting one at $Y=\tau^3u$ up to $o(\tau^9)$, with the orders of reproduction chosen there.
+
+Keep the masses fixed. In an open spin interval where at least one such coefficient is nonzero, let $d$ be the lowest degree at which the homogeneous Taylor part is not identically zero as a function of spin and of the wide arguments. All lower parts vanish throughout the interval. At one of the reserved nodes the degree-$d$ part is nonzero for some spin. Restrict to a smaller interval with its closure in the first, on which the absolute value at this node is bounded below. The determinant at positions tending to the node is then bounded below in absolute value by $c\tau^{3d}$. This argument can be repeated for the other triples, since the initial interval can be chosen to have some nonzero coefficient for each triple at every spin. The parameter derivatives of the limiting rows are bounded on the smaller patches. Hence parameter changes $o(\tau^9)$ preserve the asserted lower bound. Taking a closed subinterval proves the lemma.
+\end{proof}
+
+\section{Reversible operations on the sections}\label{sec:operations}
+
+At a given depth we shall have a small box of continuous data and a record of digits in the very same six coordinates. The digits determine a finite sequence of operations on the box. The available elementary maps have fixed buffers, so a branch depending on a digit must separate the corresponding sets by a fixed distance at the instant of the test. A second requirement concerns the images of different branches. For example, when two paths join, a visible digit at the join must distinguish their origins. We describe the operations with both requirements in mind.
+
+\subsection{Scales, digits and control}
+
+Write $M=2^m$. At depth $k$ use
+\begin{equation}\label{eq:L}
+ H=Bmk,\qquad L=2^H,\qquad \tau=L^{-1/B},\qquad
+ t=L^{-\gamma},\qquad \gamma=10^{-5}.
+\end{equation}
+Here $B$ is a large fixed positive integer. We take $R=2^{\lfloor\rho H\rfloor}$ in \cref{ssec:long} for a small fixed $\rho>0$. All size statements below are for $H$ sufficiently large. We use $\eta=10^{-7}$. By first making $\rho$ small and $B$ large we may bound the analytic sizes, inverse radii and first derivatives in \cref{ssec:long}, on smaller neighborhoods, by $L^\eta$. We will also use smaller exponents than $\eta$ for a fixed finite number of operations on these data. The order of the choices is detailed in \cref{ssec:orders}.
+
+We recall the rules in \cite[Lemmas~7.1--7.3 and \S8.1]{OIII}, in reduced coordinates. In the scales there, $L$ in \eqref{eq:L} plays the role of $L_{\rm III}^{A}$. A short record, the header, uses two position stacks. A stack on a pair has placement
+\begin{equation}\label{eq:header}
+   (q,p)\longmapsto (a+q/D,Dp),\qquad
+   a=\sum_{j=1}^l e_j r_0^{-j},\qquad D=r_0^l ,
+\end{equation}
+with a fixed small alphabet and a fixed power of two $r_0$ large enough for separated digits. The coordinates before this placement have size $O(t)$. The total number of header symbols is a sufficiently small fixed multiple of $H$, so the product of the aspects $D$ is much smaller than $1/t$. Moving a symbol from one stack to another is a dyadic affine symplectic operation. The symbol being popped distinguishes the input and the one pushed distinguishes the output. One stack can hold the whole header. On that pair a sweep can put symbols temporarily on the momentum axis, leaving the other pairs free.
+
+In addition to fixed data and counters, the header can hold $o(H)$ bits of changing data. There is a fixed finite set of rules for counted loops, reversible bit operations and queries to read-only operands. In particular a bit of a uniform NC computation on the operands can be added modulo two to a target bit with the work space restored. Indeed an evaluation from the output gate downwards uses space polynomial in $\log H$ and time $2^{o(H)}$ before the reversible implementation. We use the uniformity convention of \cite[\S30]{OII}. A read of an operand outside the header must restore the position of the data, and only readable addresses are exposed to such a query. The program and fixed rational hints may themselves be read-only strings. This permits the use of finite choices made after the rules have been installed.
+
+In the coordinates before header placement, the long strings of digits are stored as follows. Put $a_s=4096$, $\sigma=2^{a_s}$ and
+\[
+       l(p)=\lfloor pH/a_s\rfloor,\qquad h_s=l(.80).
+\]
+We take $m$ divisible by $10^5 a_s$. At the usual cuts between operations write the six coordinates as
+\begin{equation}\label{eq:static}
+       t C+U,\qquad
+       C_j=\sum_{i=1}^{h_s} d_{ji}\sigma^{-i},
+ \qquad -2^{a_s-7}\le d_{ji}<2^{a_s-7},\quad d_{ji}\in\Z .
+\end{equation}
+Here $U$ is the continuous displacement. A digit carries $a_s-6$ bits, with the all-zero string represented by zero. A string through depth $p$ occupies the first $l(p)$ digits. We shall normally have $|U|\le L^{-.90}$. The unused places at the ends of the strings are then zeros, with a margin even at the last digit.
+
+In the coordinates divided by $t$, a step exposing the successive digits of a position $Q'$ with conjugate $P'$ takes the form
+\[
+       (Q',P')\longmapsto
+       \big(\sigma Q'-d,(P'+d)/\sigma\big)
+\]
+when the leading position digit is $d$. The formula with the roles reversed is available as well. This is the operation of \cite[(8.2)]{OIII}. The digit bounds leave fixed gaps when the top digit is exposed. A read consists of steps to the required place, a toggle and the inverse steps. A bit can be changed by translating by its change times its weight, and erasing the control from the inverse bit operation. Thus a permutation of digit fields, or addition modulo two of a function of unchanged readable fields, leaves $U$ unchanged. Only fixed finite sets of digit tests are used.
+
+We shall use three further consequences of the rules.
+\begin{enumerate}
+\item Translations of the continuous displacement, linear symplectic shears and one-coordinate cubic Hamiltonians can be executed on $U$ with arbitrary fixed power accuracy, subject to the following size bounds. For a Hamiltonian depending on at most one axis of each pair, all digits of each driving axis are first moved to its partner. Each cleared coordinate is now the corresponding displacement multiplied by $\sigma^{h_s}$. In the Hamiltonian one divides this argument by $\sigma^{h_s}$. The coefficient in the cleared coordinates must be bounded, with size $O(t)$ for a translation, and the final displacements must fit the digit intervals. Reversing the digit transfers is then possible, by considering the clearing operation on the output. These are the offset operations of \cite[pp.~63--64]{OIII}. Coefficients can be issued one binary contribution at a time with a common sign and the strings restored between contributions. A linear symplectic matrix of norm and inverse norm $\le K_0$ can be factored into a bounded number of elementary shears with coefficients and partial products bounded by $C K_0^C$, with bit queries on the entries \cite[Lemma~8.1]{OIII}.
+\item After a pair is freed of the header, a coordinate in separated bands at a known dyadic scale can be magnified to a fixed scale by reciprocal doublings. The band label is copied and the magnification undone. In particular, to test the displacement on an occupied axis one first clears its digits as above and uses the magnified scale of that displacement. The scale and its reciprocal need only be bounded by a fixed power of $L$. The test at the magnified scale must have a fixed margin. This is the exposure operation of \cite[p.~53]{OIII}.
+\item At a reserved outer band the transfer of \cite[\S7.5]{OIII}, with factor $1/t$, takes the form
+\begin{equation}\label{eq:gateway}
+       (tQ',tP')\longmapsto (u_b+t^2Q',P').
+\end{equation}
+Here $u_b$ is the designated position with the contribution of the padded header on one axis. The latter contribution is $o(1)$ and is calculable from the header at the transfer. The requirements are $Q',P'=O(1)$ and $P'=o(1)$ at this transfer. The receiving operation uses the inverse placement. Both take positive physical time.
+\end{enumerate}
+
+The rules apply to nominal operations, with exact coefficients on each selected branch. In the terminology of \cite[\S8.3]{OIII}, small corrections at the ends of the synthesized operations give these exact maps. They can be made smaller than any fixed power $L^{-P}$, including any fixed number of derivatives, using the bounded affine word prefixes of \cite[Lemma~7.2]{OIII}. Fixed pivot and rounding choices are made on deterministic finite approximations, with guard precision in inequalities requiring a margin. All queries for the same number use the same approximation. At a digit read the decision is made on separated bands. We give the error argument for removing the corrections below.
+
+\subsection{Maps at the displacement scale}
+
+We need two operations on a much finer scale than the digit intervals. In the next lemma $n$ is a power of two tending to infinity with $\log n=o(H)$. We use lengths $\zeta$ satisfying
+\begin{equation}\label{eq:zeta}
+       L^{-1}n^{-C}\le\zeta\le L^{-.91}
+\end{equation}
+for a fixed $C$. Coefficients and lengths used in the operations are available by the bit queries just described. The displacement may first be translated by a specified vector of size at most $L^{-.91}n^{O(1)}$.
+
+\begin{lemma}\label[lemma]{lem:fine}
+In $x=U/\zeta$ coordinates the following operations are available.
+\begin{enumerate}
+\item Fixed products of shears generated by powers of fixed linear forms, including their inverses, on boxes of size $n^{O(1)}$, with coefficients bounded by $n^{O(1)}$.
+\item For dyadic $\zeta$, addition of the sign bit of one coordinate to a header bit, restoring the continuous coordinates, when this coordinate has absolute value between $n^{-3}$ and $2$ and the other coordinates are bounded by $2$.
+\end{enumerate}
+Apart from the implementation of the elementary operations, the number of steps and the norms of the first derivatives of prefixes in displacement coordinates are bounded by powers of $n$. The nominal continuous map in the second assertion is the identity on each sign branch.
+\end{lemma}
+
+\begin{proof}
+A Hamiltonian $H_0(x)$ in the rescaled coordinates has Hamiltonian $\zeta^2 H_0(U/\zeta)$ in displacement coordinates. For a cubic this gives a coefficient at most $L n^{O(1)}$ before clearing. The factor $\sigma^{-3h_s}=O(L^{-2.40})$ after clearing makes the coefficient bounded. A linear form can be made a coordinate by a fixed linear symplectic change. The linear and quadratic Hamiltonians satisfy the required bounds as well.
+
+For $d\ge4$ the Hamiltonians $q_1^2 q_2$ and $q_1^{d-2}p_2$ have Poisson bracket $q_1^d$, which commutes with both. Their flow commutator in the appropriate order is the flow of this bracket. Coefficients can be placed in one of the two Hamiltonians. Polarizing the two lower-degree polynomials and using commuting shears within each of them gives the assertion inductively. In each polarization the linear forms use only mutually commuting coordinates. The intermediate maps and their derivatives on these boxes are bounded by fixed powers of $n$, since the list and degrees are fixed. In displacement coordinates this leaves ample room in \eqref{eq:static}.
+
+For the second assertion rotate the tested axis to $x_1$, and write $(x,y)$ for the tested pair in the rescaled coordinates. The flow of $x(1-x^2)y$ is
+\begin{equation}\label{eq:testflow}
+ (x,y)\longmapsto
+ \left(\frac{e^s x}{(1+(e^{2s}-1)x^2)^{1/2}},
+       e^{-s}(1+(e^{2s}-1)x^2)^{3/2}y\right).
+\end{equation}
+At $T=6\log_2 n$ the first coordinate is uniformly $o(1)$ from $1$ or $-1$ on the respective sets. For $0\le s\le T$ the formula and its first two derivatives on any polynomially bounded box have bounds polynomial in $n$.
+
+We need only fixed accuracy for this separation. Express the Hamiltonian as a sum of powers of linear forms, and over a step of length $\Delta=n^{-A_1}$ compose the flows of the summands for time $\Delta$. By the first assertion these steps are available. We justify the polynomial bound on prefixes. Take a box containing the exact trajectories up to $T$ with an additional unit margin and side bounded by a power of $n$. On this box the one-step error in $C^1$ is at most $n^{C_1}\Delta^2$ for large enough $A_1$. This follows by Taylor expansion at $\Delta=0$ of the polynomial step and \eqref{eq:testflow}. For any stopping time on the step grid, telescope by following each approximate prefix with the exact remaining flow. The $C^0$ error is bounded by $T n^{C_2}\Delta$ as long as the prefixes stay in the box. This keeps them there by induction. In $C^1$ the same bound, with an increased $C_2$, is multiplied by at most one plus the largest derivative norm of the approximate prefixes. This follows by using the first two derivatives of the remaining flow on the box enlarged by one. Taking $T n^{C_2}\Delta<1/4$ bounds that largest norm by a polynomial as well. The constants $C_1,C_2$ depend on the box exponent and the exact flow, independently of $A_1$.
+
+After this word we expose the first coordinate at scale $2\zeta$ and use fixed bands about $1/2$ and $-1/2$. We then run the nominal inverse of the word by forward instructions. During the inverse the successive data retrace the previous ones. This proves both the derivative bound and the exact nominal restoration.
+\end{proof}
+
+Repeated comparisons with midpoints read an address. The preceding bits of the address specify the midpoint at the next comparison. We write the bits in a blank field, add them modulo two to the target and repeat the tests in reverse order to clear the field. This uses $O(\log n)$ header bits for a word of this length. The tests do not multiply their derivative bounds, since each completed test restores the continuous coordinates.
+
+\subsection{Transport between levels}\label{ssec:links}
+
+We shall pass through a succession of ordinary auxiliary links while retaining the header. The radix of the section construction is chosen \emph{after} the finite set of rules. Thus the first decision on arriving at a shallower level cannot use a digit test with a gap of order $1/M$.
+
+\begin{lemma}\label[lemma]{lem:link}
+There are fixed rules independent of $m$ which, with $m$ in the header, transmit a header and a vector $z$ of unplaced data of size $O(t)$ one level towards the root. In the nominal description the header is restored and $z$ becomes $z/M$. The other auxiliary link implements the inverse prescription in forward time. For $g$ successive links the transported data can keep the same header length with a counter, provided $g\log M=o(H)$ and the data at the larger end of the transport fit the header placement. The derivatives of nominal prefixes, in level coordinates, are bounded by a fixed power of $L$.
+\end{lemma}
+
+\begin{proof}
+Write $r'=1/M$ and place the entire header on the first position axis by \eqref{eq:header}, with aspect $D$. A fixed positive marker added to that axis puts its value $Q'$ in $[a_0,5a_0/4]$ for a fixed dyadic $a_0>0$. The marker and the size of the digit alphabet in position units can be chosen inside the fixed site of \cref{sec:sections}. The nominal link multiplies all coordinates by $r'$. At the shallower end of this link, add a fixed dyadic $c>0$ to the first momentum. The next operation doubles the first position and halves the first momentum repeatedly, stopping on the marked position band.
+
+There are exactly $m$ doublings. At every earlier step the position is at most $5a_0/8$, and at the end it is at least $a_0$. The two ways of entering the test, from the link and after a doubling, have momenta $c+o(1)$ and at most $c/2+o(1)$, respectively. This separates the inverse branches as well. The loop uses only fixed buffered tests. After subtracting the position marker, the first pair is
+\[
+          (a+q/D,\ c r'+(r')^2Dp).
+\]
+The header is readable. Transfer it to the second pair. At each pop from the first pair the remaining momentum is divided by the digit radix, so all these tests have their usual margins. In unplaced coordinates the first pair is now $(q,c r'/D+(r')^2p)$. On the free pair multiply the momentum by $D/r'$ with reciprocal position scaling, subtract $c$, and undo that scaling. The count $\log_2 D+m$ is known from the header length and $m$. During this operation the first momentum can exceed the usual $O(t)$ range. The other two pairs hold the two control stacks, and the first pair is free throughout, with momentum bounded by $c+o(1)$. The operation leaves the first pair equal to $(q,(r')^2p)$. A final reciprocal scaling by $(r',1/r')$ gives $(r'q,r'p)$. The other unplaced pairs have already undergone the desired change. The header now returns to its prescribed placement.
+
+The reverse word at the second site uses the forward receiving link, which expands in the direction towards the deeper section. The marked tests have the same margins in reverse. A counter distinguishes the initial and final links from the repetitions. Between links the changes of header placement cancel in the unplaced coordinates. During a single link the factors cost fixed powers of $D$ and $M$, and the overall change of scale costs at most $M^g$. This proves the prefix bound.
+\end{proof}
+
+\subsection{Control of errors}\label{ssec:errors}
+
+We shall estimate the ordinary operations between consecutive uses of a previously constructed passage. The following observation is convenient because the time spent inside the previous passage can be very large.
+
+\begin{lemma}\label[lemma]{lem:word}
+Consider a nominal word of at most $L^C$ maps on a branch with all decisions fixed. Suppose along its trajectories that every consecutive product of differentials has norm at most $L^C$. Suppose also that on balls of radius $L^{-C}$ about the intermediate points all step maps have derivatives through order $h+1$ bounded by $L^C$, and all real decisions have the prescribed margins on these balls. If the steps are changed by at most $L^{-P}$ in $C^h$ there, then for any fixed $P'$ all prefix maps change by at most $L^{-P'}$ in $C^h$ for $P$ sufficiently large depending only on $C,h,P'$.
+\end{lemma}
+
+\begin{proof}
+Let $A_i$ be the nominal differentials, and let $v_i$ be the differences in the points after $i$ steps from identical initial data. Then $v_0=0$ and
+\[
+ v_{i+1}=A_i v_i+O(L^C|v_i|^2+L^{-P}).
+\]
+Variation of constants and induction give $\max_i|v_i|\le C' L^{2C-P}$ for large $P$. In particular the decisions are unchanged. A perturbed differential differs from $A_i$ by $O(L^{3C-P})$. Telescoping any product of these differentials, with the nominal suffix and the perturbed prefix, bounds the maximum of the new product norms by $L^C$ plus $O(L^{5C-P})$ times this maximum. Hence all these norms are at most $2L^C$.
+
+For each order $j$ from two through $h$, the derivatives of the prefixes satisfy a linear inhomogeneous recurrence with the same step differentials. The other terms are polynomials in lower derivatives of the prefixes and derivatives of the steps through order $j$. Induction and variation of constants give fixed power bounds. Subtracting the recurrences, each difference of step derivatives is $O(L^{3C-P})$, using the spare derivative, and each difference in a lower derivative of a prefix is $O(L^{C_j-P})$ for a fixed $C_j$. Another application of variation of constants proves the assertion.
+\end{proof}
+
+We explain how the hypotheses will be used. For a symplectic prefix the norm of the inverse differential equals that of the differential. When there are links with constant symplectic ratio the extra factor for inversion is the reciprocal of that ratio. Thus bounds on prefixes suffice, since a consecutive differential product is a prefix differential times an inverse prefix differential at the same initial point. This is the argument of \cite[Lemma~8.4]{OIII}, with derivatives retained here.
+
+For the digit and shear operations all the required bounds are polynomial in $L$. More explicitly, a header sweep costs a fixed power of its aspect, the current static digit transfers cost at most $\sigma^{h_s}$ per axis and a band exposure costs at most the reciprocal of its scale. Completed reads and changes of placements telescope. During a synthesis the prefix bounds of \cite[\S\S7.3--7.6]{OIII} apply, including when a pair is freed by a sweep. During an edit of a center the nominal displacement has identity differential. During a shear issued in binary contributions the drivers are unchanged, and the partial sums of the coefficients are bounded by the full magnitude. Displacements at the ends of these partial operations lie between the endpoint displacements. For \cref{lem:fine} the resulting bounds in displacement coordinates were proved there. For the analog passages of \cref{sec:sections} we take the entire true section map as one step, using the analytic bounds there. There will be only a bounded number of such steps between successive uses of the previous passage.
+
+At the level of the individual instructions, the tests in these procedures are on fixed separated bands. In \eqref{eq:static} the unused tail of an exposed digit has a fixed margin after magnification. In the applications below any additional margins before magnification will be bounded below by an inverse power of $L$. The header operations for a fixed number of nested loops and bit queries cost at most a fixed power of $L$ by \cite[Lemma~7.1 and \S7.4]{OIII}. The extra repetitions of \cref{lem:fine} cost $L^{o(1)}$. The powers bounding the counts and prefixes can be taken independently of the eventual fixed synthesis precision, since increasing that precision changes the lengths of the affine words to at most $2^{O_P(\sqrt H)}$ and the number of coefficient bits to $O_P(H)$. Thus \cref{lem:word} permits both removal of the nominal corrections and replacement of elementary instructions and links by their realizations with any fixed power accuracy. The application to the full recursive passage will instead use \cref{lem:compose}.
+
+\section{Reading and compensating for the parameters}\label{sec:parameters}
+
+It is necessary to return a box of size $L^{-1}$ after a passage that depends on parameters known to less than this accuracy. This will be done by prescribing the first variation in the parameters while restoring the differential in the section variables. We use three independent parameters even for a fixed physical triple. This avoids any assumption about the computation of the digits of its masses.
+
+Let $I$ be as in \cref{lem:rank}, with $0<j<1$. Set
+\begin{equation}\label{eq:beta}
+  \beta=\tfrac14(1+j,\ 1+j+\mu_1,\ 1+j+\mu_2),\qquad
+  A_\beta=\D_\alpha\beta .
+\end{equation}
+Each component is in $(0,1)$ and has the same nonzero derivative with respect to $j$. Write $\beta_*$ for the three binary truncations to $b_*$ places after the binary point, with
+\begin{equation}\label{eq:bits}
+          .915 H\le b_*\le .92 H.
+\end{equation}
+Let $\alpha_*$ be obtained by inverting \eqref{eq:beta} at $\beta_*$. Thus $|\alpha-\alpha_*|=O(L^{-.915})$, and for large $H$ all three resulting mass fractions are positive. In the default placement the bits of each component are divided in two halves between the two axes of the corresponding pair in \eqref{eq:static}, with zero padding. We use the whole capacity $h_s$ for clearing drivers.
+
+\subsection{Passage of the digits through a return}
+
+At a compact or long passage the two wide positions together determine the two momenta. We use the three wide axes at each end to store interlaced parts of the three strings. It is essential that the entire strings be recoverable at either end from the local coordinates. We give the details of the modification of the two-sided placement in \cite[\S9]{OIII}, since here the spin as well as both masses is in the strings, and the accuracy of the strings differs from that of the continuous data.
+
+\begin{lemma}\label[lemma]{lem:carry}
+For each compact or long passage one can choose wide positions tending to the prescribed nodes and complete them to matched centers $z^s,z^r$ by \eqref{eq:cross} at $\alpha_*$. They are determined by the strings and by the header at the passage. There are reversible nominal changes between the default placement with displacement $U$ and $z^s+U$ at departure, and between $z^r+U$ at arrival and the default placement with displacement $U$. They work for $|U|\le L^{-.905}$. The centers and their required derivatives of the passage maps at $\alpha_*$ have bit queries to every fixed power precision. On these changes the bounds described after \cref{lem:word} hold.
+\end{lemma}
+
+\begin{proof}
+We describe decoding at either end. The departure change uses the inverse decoding operations in reverse order. The program, the index of the passage and any short additional strings in the header are fixed throughout that passage. In particular the header centers $u_b$ in \eqref{eq:gateway} at both ends are known before decoding any long string.
+
+\paragraph{Positions and rounded momenta.}
+Use the first $\lfloor .03H\rfloor$ bits of each component of $\beta_*$ as a seed. The remaining bits go in alternating order to the two ends, on the corresponding position axis, most significant first. Each end also receives a copy of the seed, placed after its alternating bits. The length on one axis is at most $.475H+O(1)$ bits. This fits through depth $.50$ in base $\sigma$, including the six bits per digit lost to the gaps. Pad through this depth with zeros. These are the basic position strings. For a long passage the two mass estimates obtained from the three seeds specify the integer in \eqref{eq:count}, using the rounding of \cite[\S6.1]{OIII}. This choice is available on both sides and stays fixed during decoding.
+
+In units of \eqref{eq:gateway} let $Q'$ be the position string and let $P'$ be the matching momentum, so that $u=u_b+t^2Q'$ and $v=P'$. First solve the crossed equations at $\alpha_*$ with the basic positions at both ends. For each momentum take a deterministic dyadic answer $P'_0$ to accuracy $O(L^{-1})$. Put $f=l(.60)$. Round $\sigma^f P'_0$ to an integer and write the result in centered base $\sigma$ so that
+\[
+ P'_0=\sum_{i=1}^f a_i\sigma^{-i}+\eta_0\sigma^{-f},
+ \qquad -\sigma/2\le a_i<\sigma/2,\qquad |\eta_0|\le\tfrac12 .
+\]
+There is no leading overflow since the momenta are $O(\tau)$. Split each $a_i=2^{a_s-6}b_i+c_i$ by centered residues with $-2^{a_s-7}\le c_i<2^{a_s-7}$, and round $\eta_0$ to the nearest multiple $\eta_1$ of $1/1024$. All ties use fixed rules. The $b_i$ use at most eight bits each. On the same position axis record these bits and $\eta_1$ between depths $.65$ and $.67$, which have capacity greater than $8f+O(1)$. Complete the positions by zeros and solve the crossed equations again. This defines $z^s,z^r$.
+
+Write
+\[
+ P_H=\sum_{i=1}^f 2^{a_s-6}b_i\sigma^{-i}+\eta_1\sigma^{-f},
+ \qquad P_D=\sum_{i=1}^f c_i\sigma^{-i}.
+\]
+For the new matched momentum $P'$,
+\begin{equation}\label{eq:pay}
+ |P'-P_H-P_D|<.01\sigma^{-f},\qquad |P_H|<.02 .
+\end{equation}
+Indeed the second solve changes the momentum by $O(L^\eta t^2 L^{-.65})=o(\sigma^{-f})$. The rounding of $\eta_0$ contributes at most $\sigma^{-f}/2048$. Also $|P_D|\le \sigma/(128(\sigma-1))$ and $P'=o(1)$. The position records therefore give a translation by $-P_H$ after which all the digits $c_i$ of the local momenta are readable. In this translation and those below, amounts in digit units are multiplied by $t$ in the unplaced section coordinates.
+
+\paragraph{Recovery from one end.}
+Call the end in hand near and the other far. Assume the far basic positions are known through depth $p$, where $p=0,.01,\ldots,.50$. Use zero for the unknown far digits and for the missing bits of $\beta_*$. In addition to the seeds the first $l(p)$ far digits and the complementary near bits supply at least $1.99pH-O(1)$ successive bits of each remaining string, up to exhaustion. The error in $\alpha_*$ is bounded by
+\begin{equation}\label{eq:missing}
+        O(L^{-.03-1.99p})
+\end{equation}
+until the strings are complete, and is zero thereafter. The far position error in the passage is $O(t^2 L^{-p})$, including omission of the far rounding record.
+
+These data predict the near momenta by the crossed equations to error
+\begin{equation}\label{eq:predictp}
+ C L^\eta\big(t^2 L^{-p}+L^{-.03-1.99p}\big)=o(L^{-p}).
+\end{equation}
+Subtracting the recorded $P_H$ and using \eqref{eq:pay} therefore recovers all near momentum digits $c_i$ through $l(p)$, even if they have been erased. Indeed multiplication by $\sigma^i$ and rounding modulo $\sigma$ isolates the digit, since the following digits contribute less than $.01$ in these units. We now have the entire near momentum to $O(L^{-.60})$ if its remaining digits have been retained. Using the direct map, or the inverse direct map when the near end is the arrival, the error in the far position in digit units is at most
+\begin{equation}\label{eq:predictq}
+ C t^{-2}L^\eta\big(L^{-.60}+L^{-.03-1.99p}\big)=o(L^{-p-.01})
+ \qquad(p\le .49).
+\end{equation}
+This gives all three next blocks of far positions by the digit margins.
+
+For this use of the direct map one can start at the crossed solution for the incomplete inputs. By \eqref{eq:predictp} the required displacement there is at most $O(L^\eta(t^2+L^{-.03}+L^{-.60}))$, smaller by a power than the available analytic radius. Thus the evaluation assertions of \cref{ssec:long} apply. All estimates concern the center encoded in the digits. The actual displacement is kept in the tails and is not part of the numerical input to the solves. There are fifty stages of recovery, a fixed number. Arithmetic on the strings, centered residues and the two solves with deterministic precision are uniform NC operations as in \cite[\S9.4]{OIII}. The same is true of computing a required bit with earlier blocks reconstructed by these formulas.
+
+\paragraph{Reversible changes.}
+Apply the inverse of \eqref{eq:gateway} and subtract the $P_H$ using the position records. The positions can be read throughout, since each momentum stays within $1/8$ in digit units. By the preceding recovery we can now evaluate the full strings and the exact prescribed center to any required power accuracy. Subtract the residual $P'-P_H-P_D$ on each momentum. The same digits stay readable during the subtraction by \eqref{eq:pay}, so its control bits can be erased. This gives the exact nominal digit centers, including blanks through depth $.80$.
+
+We replace the near momentum digits by the far basic positions as in \cite[\S9.5]{OIII}. On each of the three momentum axes keep the far prefix through $l(p)$ followed by the untouched near momentum digits past $l(p)$. By \eqref{eq:predictp} we can reconstruct the erased near prefix. Compute the next far blocks by \eqref{eq:predictq} and add them modulo two in blank locations beyond depth $.60$. With the three enlarged far prefixes, formula \eqref{eq:predictp} at $p+.01$ computes the three old blocks without reading them. Clear these by addition modulo two and swap the new blocks into their places. Each query is restricted to the fields used in that direction of the operation, returning zero on masked addresses. No scratch location being changed is read by the query. At the end we have the basic strings of both sides. One copy of each parameter bit suffices to recompute all other occupied locations, including the rounding choices. After clearing them, a permutation puts the retained bits in the default layout.
+
+All these edits are translations on the selected digit intervals. The inverse transfer at the start acted on the displacement by $(U_q,U_p)\mapsto(U_q/t,tU_p)$. Apply the inverse of this scaling to the displacements at the end, in factor-two steps. Thus decoding has the claimed action on $U$. The displacement in digit units throughout the restored cuts is at most $C L^{-.905}t^{-2}$, which is $o(L^{-.80})$. All the reads, including those in \eqref{eq:pay}, consequently retain their margins. Word lengths and derivative bounds follow from the restored reads, the digit transfers and the single change of scale, as in \cref{ssec:errors}.
+\end{proof}
+
+\subsection{Prescribing the first variation}
+
+At a given passage keep the strings, header and integer choices fixed. In particular the centers in \cref{lem:carry} are computed at $\alpha_*$, irrespective of the true $\alpha$. We now use the rank of the readings to cancel or prescribe the response to $\Delta\alpha=\alpha-\alpha_*$.
+
+\begin{proposition}\label[proposition]{prop:reset}
+For any of a fixed finite list of rational $6$-by-$3$ matrices $T$, there is a passage from the default placement back to it giving
+\begin{equation}\label{eq:reset}
+        U\longmapsto U+T\Delta\alpha+\mathcal E(U,\Delta\alpha).
+\end{equation}
+It may be chosen compact or to include one long passage of \cref{ssec:long}. In the nominal description, for $|U|+|\Delta\alpha|\le L^{-.91}$ the error satisfies
+\begin{equation}\label{eq:reseterr}
+ \|\D_U^a\mathcal E\|\le L^{.001}
+     (|U|+|\Delta\alpha|)^{\max(2-a,0)}
+          \qquad (0\le a\le h).
+\end{equation}
+The through and placement operations implementing this formula can have any prescribed fixed power accuracy in $C^h$. For the long choice the diameter exceeds $cR$ somewhere during the passage, also for the indicated displacements and the implemented motion.
+\end{proposition}
+
+\begin{proof}
+For a single passage define
+\[
+ A=\D_z F_{\alpha_*}(z^s),\qquad
+ B_F=A^{-1}\left.\frac{\partial F_\alpha(z^s)}{\partial\alpha}\right|_{\alpha=\alpha_*}.
+\]
+In the second formula $z^s$ is held fixed. In particular, differentiating the equation for matched centers while moving both centers would give a different matrix. By \cref{lem:carry} and the symplectic linear operation $A^{-1}$, we obtain the centered map
+\begin{equation}\label{eq:corrected}
+ U\longmapsto A^{-1}\big(F_\alpha(z^s+U)-z^r\big)
+   =U+B_F\Delta\alpha+O\big((|U|+|\Delta\alpha|)^2\big).
+\end{equation}
+The implicit constant will be estimated below. Conjugating by a symplectic matrix $P$, with $P^{-1}$ applied before the passage and $P$ after it, replaces $B_F$ by $P B_F$. The differentials in $U$ at zero and $\Delta\alpha=0$ are all the identity, so these responses add under composition.
+
+For each of the six rows $a$ take a different triple of compact passages from \cref{lem:rank}. We need three independent row vectors obtained from the three $B_F$ in that triple. Write the two components of \eqref{eq:direc} as $(U_1,V_1)$ and the direct parameter displacement as $(f_1,g_1)$. The crossed displacement at fixed wides is
+\[
+ \delta v^s=-(\partial_{v^s}U_1)^{-1} f_1,\qquad
+ \delta v^r=g_1+(\partial_{v^s}V_1)\delta v^s .
+\]
+This is the invertible transformation of \cite[(4.8)]{OIII}. To obtain the reading row on $B_F$ one applies $A$, this transformation, the selected component and division by $\tau$. Normalize the resulting covector to length one, calling it $w_F$. All matrix norms and inverse norms used in this conversion are bounded by powers of $\tau^{-1}$. Since $B$ in \eqref{eq:L} is large enough that $L^{-.915}=o(\tau^9)$, the three rows $w_F B_F$ form an invertible matrix with inverse bounded by a fixed power of $\tau^{-1}$ by \cref{lem:rank}. The wide placements tend to the nodes since the padded header displacement is $o(1)$ and the positions in \eqref{eq:gateway} differ from $u_b$ by $O(t^2)$.
+
+Let $\bar a$ denote the canonical partner of $a$. Choose a unitary matrix $P_F$ in the real representation of $\C^3$ with row $\bar a$ equal to $w_F$. This is possible by transitivity on the unit sphere. In the conjugation of \eqref{eq:corrected} we use
+\[
+             (I_6+c_F e_a e_{\bar a}^{\,t})P_F .
+\]
+The first factor is symplectic for either member $a$ of a pair. It adds precisely $c_F w_F B_F$ to row $a$ of the response, without changing the other rows. Let $T_0'$ be the sum with all $c_F=0$, including the response of the optional long passage, for which we use \eqref{eq:corrected} without further conjugation. For each row $a$ solve
+\[
+        \sum_{F\text{ in triple }a} c_F w_F B_F
+                    = e_a^t(T-T_0').
+\]
+The six systems are independent. This prescribes the whole matrix $T$. In particular the first variation of a long excursion, even in directions corresponding to unknown mass digits, can be canceled using only compact passages.
+
+There is no dependence of the centers of these calls on the solutions $c_F$. The header at each transfer contains only its designated data, with the temporary fields cleared. The two outer-band positions are calculated from this layout, the parameter strings and the rounding records of \cref{lem:carry}. In particular the chosen linear maps act on displacements and never enter the recorded centers. Each of the eighteen compact passages and the optional long passage has its own pair of bands. Before the first call all the $B_F$ and all conjugations are calculable from the strings and the prescribed header contents at the respective calls. The unitary matrices can be computed by pivoting on a component of at least half the largest modulus and using two-coordinate unitary rotations, as in \cite[\S10.4]{OIII}. The linear solves, pivots and symplectic factorizations use only a bounded number of extra layers of bit queries and fixed powers of guard accuracy. Where a choice of pivots is needed we keep that of the finite approximation, using the corresponding exact factors in the nominal calculation.
+
+For the bounds, the norms of all conjugations, their inverses and their elementary partial products cost fixed powers of $R/\tau$, by the preceding determinant estimate and \cite[Lemma~8.1]{OIII}. The same is true of the analytic bounds and reciprocal radii of the fixed number of centered maps \eqref{eq:corrected} and their product, in $U$ and $\Delta\alpha$. Indeed at zero each centered map fixes zero, so restricting the common radius by a product of first derivative bounds suffices. The data specifying the maps are frozen in these estimates. The second and higher derivatives through order $h$ cost fixed further powers by Cauchy's estimates. Choosing $\rho$ and $1/B$ sufficiently small gives \eqref{eq:reseterr} by Taylor's theorem. We take these choices small enough that all displacements between complete changes of placement and linear factors are less than $L^{-.905}$ when $|U|+|\Delta\alpha|\le L^{-.91}$. This includes the partial products of the factorizations. The condition in \cref{lem:carry} is thus met, and \cref{lem:word} applies. The long passage at the matched center reaches diameter $\gtrsim R$ on the middle arc. The subpassage estimates of \cite[Proposition~6.1]{OIII} bound the changes there by a fixed power of $R/\tau$ times the perturbation at the call, including the parameter error. This preserves the lower bound after decreasing $c$.
+\end{proof}
+
+\subsection{Refining a parameter string}\label{ssec:refine}
+
+For a return with no change of strings we can use $T=0$ in \cref{prop:reset}. For a read we use the two matrices
+\begin{equation}\label{eq:read}
+       T_+=\binom{A_\beta}{0},\qquad T_-=-T_+ .
+\end{equation}
+The first compact passage displaces the three positions by $\beta-\beta_*$ to first order. The second removes that displacement. They have separate bands, and the permitted additional header fields can differ between the two passages.
+
+For clarity we now fix the sequence of levels. A stage $i$ is at depth $k_i=i^2$. Use the symbols
+\begin{equation}\label{eq:scalei}
+ \begin{split}
+ H_i&=Bmk_i,\qquad L_i=2^{H_i},\qquad b_i^*=\lfloor .92 H_i\rfloor,\\
+ \Delta k_i&=k_{i+1}-k_i=2i+1,\qquad n_i=M^{(B+1)\Delta k_i},\\
+ w_i&=1+n_i^{-1/4},\qquad s_i=L_i^{-1}w_i .
+ \end{split}
+\end{equation}
+Thus $\log n_i=o(H_i)$ and $n_{i+1}/n_i=M^{2(B+1)}$ is fixed. The $b_i^*$ bits will be called the stage $i$ strings. At depth $k_{i+1}$ both $b_i^*$ and $b_{i+1}^*$ satisfy \eqref{eq:bits} for $H=H_{i+1}$ once $i$ is large. The three additional strings have a total of $O(\log n_i)$ bits.
+
+For a sufficiently large first index $i_0$ restrict $j\in I$ by
+\begin{equation}\label{eq:good}
+ \operatorname{dist}(2^{b_i^*}\beta_a,\Z)\ge 2^{-i}
+                 \qquad (i\ge i_0,\ 1\le a\le3).
+\end{equation}
+Each $\beta_a$ has slope $1/4$ in $j$ at the given masses. The length removed from $I$ at stage $i$ is at most $C2^{-i}(|I|+2^{-b_i^*})$. The remaining compact set $I_*$ therefore has positive length for $i_0$ large. We may increase $i_0$ whenever necessary below.
+
+\begin{lemma}\label[lemma]{lem:refine}
+At $k_{i+1}$, for $j\in I_*$, a compact procedure changes the default stage $i$ strings to the stage $i+1$ strings, and another compact procedure makes the reverse change. Both act by $\id+O_{C^h}(L_{i+1}^{-1/2})$ on $U/s_{i+1}$ for $|U|_\infty\le 2s_{i+1}$. The long choice with $T=0$ and either length of strings has the same bound and reaches diameter at least $cR$.
+\end{lemma}
+
+\begin{proof}
+Put $L=L_{i+1}$. Keep the shorter strings in the static positions during both compact passages of \eqref{eq:read}. To increase the length put blank bits in the header. To decrease it first move the additional bits to this field by a reversible permutation, including the rearrangement of the halves of the shorter strings. The header can hold all the additional bits because $\log n_i=o(H)$.
+
+After the $T_+$ passage the three position displacements differ from $\beta-\beta_*$ by $O(L^{-1})$, by \eqref{eq:reseterr} and the input bound. The true differences are in $[0,2^{-b_i^*})$. For reading the additional bits their distances from the relevant midpoints are at least $2^{-(i+1)-b_{i+1}^*}$ by \eqref{eq:good}. This quantity is much larger than $L^{-1}$, and on division by $\zeta=2^{-b_i^*}$ it is at least $2n_i^{-3}$ for large $i$. All other displacements at this instant have absolute value at most $2\zeta$. We may therefore use the comparisons of \cref{lem:fine} at this scale to add the additional bits modulo two to the designated header field. The bits are written or erased according to its initial state. No position or momentum is changed in the nominal comparisons. The $T_-$ passage now uses the same short strings and the current known header. It removes the first-order displacement. For the increase of length we finally move the header bits to their static locations. All decisions at fixed parameters are constant on the indicated displacement box.
+
+In the scaled variable $U/s_{i+1}$ the constant error from a term in \eqref{eq:reseterr} is at most $C L^{1+.001-2(.91)}$, the derivative error is at most $C L^{.001-.91}$, and each order $a\ge2$ costs at most $C L^{.001}s_{i+1}^{a-1}$. In the composition the translations cancel. The intermediate displacement is $O(L^{-.915})$, so the chain rule gives the same bounds with changed constants. The long choice follows directly from \cref{prop:reset}. The arbitrary accuracy of \cref{ssec:errors} absorbs the implementation errors and preserves the strict margins in the reads.
+\end{proof}
+
+\section{Construction of the passages}\label{sec:construction}
+
+At each stage $i\ge i_0$ we designate two places of $W_{k_i}$ for entrance and exit. Their placement conventions are identical up to translation. They have the stage $i$ strings, the program, the indices $i_0,i$, the fixed data of the construction, and blank work fields. The displacement at these places is $U=s_i x$. Let $P_i$ denote the map from entrance to exit in $x$ coordinates. We will show that one finite prescription gives, simultaneously at all stages,
+\begin{equation}\label{eq:goal}
+      P_i\text{ symplectic on }Q_{n_i},\qquad
+      \|P_i-\id\|_{C^h(Q_{n_i})}\le n_i^{-32}.
+\end{equation}
+Each passage at stage $i+1$ will contain $n_i^6$ uses of the \emph{same} passage $P_i$. The distinction between the uses is recorded in the displacement at the entrance to $P_i$. There is no copy of a higher-stage index carried through $P_i$.
+
+\subsection{Placement in the smaller cubes}
+
+Use \eqref{eq:T} with
+\begin{equation}\label{eq:ratio}
+     n=n_i,\qquad \lambda_i=w_{i+1}/w_i,\qquad
+     r_i=\lambda_i/n_i=M^{-\Delta k_i}s_{i+1}/s_i .
+\end{equation}
+These values of $\lambda_i$ satisfy \eqref{eq:gap}. Denote the resulting maps by $T_{i,a}$, $0\le a<n_i^6$, taking the small cubes in lexicographic order of their six grid indices. From the address one obtains both the block and the within-block index by splitting the binary indices in halves.
+
+On arrival from the deeper stage we shall have displacements $U=s_i r_i y$ at $W_{k_i}$. The operation for placing the data in cube $a$ takes
+\begin{equation}\label{eq:placement}
+       s_i r_i y \longmapsto s_i(c+\delta c_v)+s_i r_i g_v(y)
+                           =s_i T_{i,a}(y).
+\end{equation}
+This is symplectic in $U$. The change of size in \eqref{eq:ratio} has already occurred on the links. The placement and its inverse are available by \cref{lem:fine}, with $\zeta=s_i r_i$, and a translation of size $O(s_i)$. Their coefficients use only fixed rational expressions in the grid coordinates, $1/\sqrt{n_i}$, $\lambda_i$ and its inverse by \cref{lem:average}. Each bit is obtainable by ordinary arithmetic on $O(H_i)$-bit numbers.
+
+For $y\in X_{n_i}$, the point $T_{i,a}(y)$ is separated from every relevant face by at least $c_0n_i^{-5/4}$ in $x$ coordinates. Reading the six binary grid indices uses comparisons with the dyadic subdivision planes of $Q$ in $x$ coordinates. In $U$ coordinates each comparison translates to the corresponding plane, uses $\zeta=L_i^{-1}$ in \cref{lem:fine} and translates back. The tested coordinate has absolute value at most $2$ in these units, and the distance from the plane is greater than $2n_i^{-3}$ in these units for large $i$. The same statements hold after an error $o(n_i^{-5/4})$ in $x$. Thus we can add $a$ modulo two bit by bit to a field of length $6\log_2 n_i$. This is used both for reading and for erasure.
+
+\subsection{Transport of the strings}
+
+To enter the shallower stage $i$ from $i+1$, first change the strings at $k_{i+1}$ to the stage $i$ strings by \cref{lem:refine}. Use \cref{lem:link} $\Delta k_i$ times in the sending direction. The unplaced data, including their static center, have been multiplied nominally by $M^{-\Delta k_i}$. In the units of the new digit placement the static center is multiplied by
+\begin{equation}\label{eq:shift}
+           M^{-\Delta k_i}t_{i+1}/t_i
+             =2^{-m\Delta k_i(1+\gamma B)},\qquad t_i=L_i^{-\gamma}.
+\end{equation}
+This is a negative power of $\sigma$ by the divisibility of $m$. The significant digits in each half of a string occupy less than depth $.50$. The extra leading zeros in \eqref{eq:shift} have length $O(m\Delta k_i)=o(H_i)$ in bits. In particular all significant digits are still inside depth $.80$ at the new stage. The displacement $M^{-\Delta k_i}U$ is smaller than the last digit interval by a power of $L_i$. A permutation through the blank locations removes the leading zeros without any change of displacement. For the return to $i+1$ the permutation is reversed before taking the links in the receiving direction. The additional parameter bits are acquired after the links.
+
+For these transports the header of the deeper stage is retained throughout the links. At the shallower end it is resized between the two prescribed lengths. Both header lengths are determined by \eqref{eq:scalei}. Their difference is $O(m\Delta k_i)$ symbols for fixed $B$. At a cut with all temporary fields blank, put the permanent fields together and the blank symbols at the top of a stack. A counted sequence of pushes or pops of blanks changes the length, preserving the unplaced data by \eqref{eq:header}. The counter and the permanent fields can be held on the other stack. Repositioning the fields uses ordinary reversible sweeps. Both lengths and the count are functions of the two consecutive indices, so the count can be cleared at the destination. The index change itself is an increment or decrement. In either layout the header aspect bound is a sufficiently small power of $L_i$, since $H_{i+1}/H_i\to1$. The shorter and longer placements therefore have the required margins at the change of length.
+
+\subsection{Order of the operations}\label{ssec:order}
+
+At the first stage $i_0$ take a short ordinary transition from entrance to exit, nominally the identity in displacement coordinates. Put $N_i=n_i^6$ and $R_i=2^{\lfloor\rho H_i\rfloor}$. The order of the $N_i$ visits in a passage at stage $i+1$ is shown in \cref{fig:passages}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.98\textwidth]{passages.pdf}
+  \caption{A passage $P_{i+1}$. The rows index cubes in the order of their visits. Each horizontal arrow between the columns is the same passage $P_i$. A dashed arrow removes the previous placement and makes the next one. The two large excursions bracket every displayed visit.}
+  \label{fig:passages}
+\end{figure}
+
+\begin{enumerate}
+\item Starting at the entrance, use a long passage of \cref{lem:refine} with the stage $i+1$ strings. Change to the shorter strings and transmit the data to $k_i$ as above. Enter the placement operation with address $a=0$.
+\item At $k_i$, place the data by \eqref{eq:placement}. Erase the address from the header by reading the grid indices of the resulting displacement. Go to the entrance of stage $i$.
+\item From the exit of stage $i$ read the address from the displacement into a blank field and undo \eqref{eq:placement} for that address. If $a<n_i^6-1$, increase $a$ by one and return to the placement operation in step~2.
+\item At $a=n_i^6-1$, clear that known address. Transmit the data to $k_{i+1}$, restore the longer strings and use a second long passage there. Go to the exit of stage $i+1$.
+\end{enumerate}
+
+These rules specify a single system of transitions. In particular, step~3 is the unique continuation from a stage exit when the trajectory is followed further. The stopping point in the definition of $P_i$ is just before that continuation. The higher stage does not have to be stored while the lower one runs, since the successor of $i$ and all of its public lengths are known from $i$. Its additional parameter digits are recovered in step~4.
+
+We give some details of the realization by a fixed list, since arbitrary concatenation of separate programs on a section would not suffice. At an entrance the choice between the short transition and a long passage is made by comparing the index with $i_0$. This same test distinguishes the two routes into an exit. At the placement operation the two input routes are distinguished by $a=0$ and $a\ne0$. The choice of a new placement or transmission after undoing a placement is made while the address is present. On each transmission the counter starts at zero, increases at each link, and ends at the specified $\Delta k_i$. At its repeating cut the initial route and the repetitions have distinct zero and nonzero counter flags. The sending and receiving directions have different sites.
+
+More explicitly, at a join with two incoming places one can put a visible bit distinguishing the two places in a blank leading digit and translate to a common place. The two images then occupy separated digit intervals. Addition of the indicated test of the unchanged fields clears the visible bit. The reverse operation splits a route. Within the paths the reversible sweeps, loops, sign reads and transfers have the separated input and output tests described in \cref{sec:operations}. Each actual long or compact call uses a single adjoining route at each of its bands. We use separate sets of bands for the two long procedures and for the two signs in each change of strings. Thus the list of places and local transition rules is finite. Waiting instructions and private translates for the intermediate factors give the separated versions at the slots of \cref{sec:sections}. The number of visits to a rule and the lengths of the digit records do not enter this list.
+
+\subsection{Choice of orders and implementation errors}\label{ssec:orders}
+
+We specify the dependencies of the constants. The polynomial degrees, $h$, the finite repertoire of operations and the number of calls in each use of \cref{prop:reset} are fixed first. The analytic exponents for the maps in \cref{ssec:long} are independent of the reproduction orders by \cite[Propositions~5.2 and~6.1]{OIII}. All additional losses in \cref{lem:carry,prop:reset} for the centered maps are fixed powers of $R/\tau$. This includes the determinant inversion, the fixed number of linear factorizations and the derivatives through order $h+1$. We choose $\rho>0$ small, the fraction of $H$ for the header sufficiently small as in \cite[\S7]{OIII}, and $1/B>0$ sufficiently small so that the bounds used there and in \cref{sec:parameters} hold. All three choices may be rational. For example, any fixed power $(R/\tau)^C$ required to be at most $L^\eta$ is covered by taking $C(\rho+1/B)<\eta$. We include the static and header aspect bounds of \cref{sec:operations} in the required accuracy of implementation.
+
+The operations to be approximated in one application of \cref{lem:word} are those from a stage entrance to the first entrance one stage below, from an exit to the next entrance at that same stage, or from the last such exit to the exit one stage above. No previously constructed passage is expanded in this application. We check the power bounds in the lemma. In addition to the operations in \cref{ssec:errors}, these portions contain at most $\Delta k_i$ links, changing scales by at most $M^{\Delta k_i}=L_i^{o(1)}$. Between tests the extra maps on the displacement are bounded products of the shears of \cref{lem:fine}, the placements and their inverses, and the centered maps of \cref{prop:reset}. All have prefix differentials bounded by powers of $L_i$. The flow estimate in \cref{lem:fine} covers unfinished tests. Each completed test has identity differential. At the intermediate depths the header remains in its transfer layout. The real tests are made in fixed separated places, and the stipulated margins before any exposure are at worst inverse powers of $L_i$. Thus the consecutive products, step norms, radii and length in \cref{lem:word} have fixed power bounds independent of the final requested precision. Normalizing input and output by $s_i$, $s_{i+1}$ or $s_i r_i$ costs at most further fixed powers for derivatives through order $h$.
+
+Choose synthesis precision and reproduction precision to make all implementation errors on these portions at most $L_i^{-2}$ in the normalized coordinates in $C^h$. It suffices to take the exponent $P_0$ in \cref{sec:sections} so that $P_0/B$ exceeds the required word accuracy exponent, since $M^{-P_0 k_i}=L_i^{-P_0/B}$ and all the depths in a portion are at least $k_i$. Use the extra derivatives and orders required for the columns in \cite[(26.1)]{OII}. These choices are possible before fixing $M$ and the root. The finite instruction rules for the header, including the synthesis alphabet, are independent of the precision and of the later finite data. We next choose $M$ with the required divisibility, the root, the compact and long branches, and the interval of \cref{lem:rank}. All fixed numerical descriptions, including $m$ and rational hints for the solves, now enter the program as strings. They fit for large $i_0$. The only dependence of these rules on the lower cutoff $i_0$ is through a stored integer and a comparison. Its $O(\log i_0)$ bits fit at every stage. Increasing $i_0$ absorbs the fixed prefactors in the estimates.
+
+\subsection{The induction}\label{ssec:induct}
+
+Fix $j\in I_*$. Write $n=n_i$ and $T_a=T_{i,a}$ in this subsection. We measure errors in the coordinate $y$ of \eqref{eq:placement}. Let $B_0$ be the actual transition from the entrance of stage $i+1$ to the first entrance of stage $i$, followed in coordinates by $T_0^{-1}$. For $1\le a<N_i$ let $B_a$ be the actual transition from the exit of stage $i$ to the next entrance, with input $T_{a-1}(y)$ and output expressed by $T_a^{-1}$. Finally let $B_{N_i}$ take $T_{N_i-1}(y)$ at the last exit to the exit at stage $i+1$ in its normalized coordinates. The $T_a^{\pm1}$ in these definitions are changes of coordinates.
+
+On $X_n$ the nominal displacement changes in these transitions are the identity in $y$, apart from the errors in \cref{lem:refine}. For the first and last transitions this follows from \eqref{eq:ratio}. For the middle transitions it follows by undoing the placement at one address and applying it at the next. We obtain
+\begin{equation}\label{eq:B}
+       \|B_a-\id\|_{C^h(X_n)}\le L_i^{-1/3}\le n^{-100}
+                         \quad(0\le a\le N_i)
+\end{equation}
+for large $i_0$. In fact the errors in \cref{lem:refine} are $O(L_{i+1}^{-1/2})$, and the changes of grid coordinates cost at most fixed powers of $n=L_i^{o(1)}$. The implementation errors were bounded in \cref{ssec:orders}. At the reading and erasure cuts the nominal position is inside the specified cube by at least $c_0 n^{-5/4}$, up to errors $o(n^{-5/4})$. This verifies the sign margins for the full domain used in \eqref{eq:B}. The earlier digit and parameter margins apply there since $|y|_\infty<1$. Thus each of these maps follows a fixed branch over its entire domain for this $j$.
+
+At $i_0$ the nominal entrance comparison, short transition and exit merge restore the displacement exactly. By \cref{lem:word} the actual normalized error is at most $L_{i_0}^{-2}$, which gives \eqref{eq:goal}. Assume \eqref{eq:goal} at $i$. In the coordinates just chosen, the actual map at $i+1$ is
+\[
+ P_{i+1}= B_{N_i}G_{N_i-1}B_{N_i-1}\cdots G_1B_1G_0B_0,
+                 \qquad G_a=T_a^{-1}P_i T_a.
+\]
+By \cref{lem:compose} every intermediate argument belongs to $X_n$ for input in $Q_{n_{i+1}}\subset Q_n$. Every use of $P_i$ therefore has its input in $T_a(X_n)\subset Q\subset Q_n$. This verifies that the indicated branch is followed throughout the passage. Since the actual maps are section maps at fixed parameters, with the same form factor and the same displacement scale at entrance and exit, $P_{i+1}$ is symplectic. The estimates give
+\[
+ \|P_{i+1}-\id\|_{C^h(Q_{n_{i+1}})}
+       \le C(n^{-48}+n^{-50}+n^{-94})\le n_{i+1}^{-32}.
+\]
+In the last inequality we used the fixed ratio $n_{i+1}/n_i$ and chose $i_0$ large enough. This proves \eqref{eq:goal} for all $i$.
+
+In particular, for fixed $j$ the entire passage at a given stage has a single itinerary on the indicated cube. Each time the entrance is reached with the stated header and strings, the displacement is measured from the same center. Errors in the continuous coordinates of the header placement are included in this displacement by the inverse of \eqref{eq:header}.
+
+We shall need the actual maps to the different entrances inside a passage. For each $a$, the map from $Q_{n_{i+1}}$ at stage $i+1$ to the $a$-th entrance at stage $i$ has the form
+\begin{equation}\label{eq:visit}
+        T_{i,a} V_{i,a},\qquad
+        \|V_{i,a}-\id\|_{C^1(Q_{n_{i+1}})}
+               \le C(n_i^7 n_i^{-32}+n_i^6 n_i^{-100}).
+\end{equation}
+Indeed $V_{i,a}$ is the corresponding prefix in \cref{lem:compose}. It is injective by the derivative bound on the convex cube. The $T_{i,a}$ are injective, and their images of $X_{n_i}$ are pairwise disjoint. In particular \eqref{eq:visit} is a family of injective maps with disjoint images.
+
+\section{Volume of the oscillatory motions}\label{sec:volume}
+
+\begin{proof}[Proof of \cref{thm:main}]
+We first work with the section maps, which include the regularized passages of \cite{OII}. Fix $j\in I_*$. At stage $i>i_0$ start with the cube $Q$ in entrance coordinates and consider all its visits to the entrance at stage $i_0$ during $P_i$. Each sequence of addresses gives a composition of the maps in \eqref{eq:visit}. The images for different sequences are disjoint. Indeed different addresses at the bottom stage give disjoint sets there. For equal bottom addresses the common last map is injective, and we continue at the next stage up. This argument does not require the designated visits to be consecutive intersections with a physical section.
+
+Let $E_i$ be the union of the images on the bottom section. The maps between levels preserve the physical section forms. In particular the volume of the image for each sequence, in physical section measure, is $S_{k_i}^3s_i^6$, since $\vol(Q)=1$ and the header placements are symplectic. Hence
+\begin{align}
+ \vol(E_i)
+    &=\left(\prod_{\ell=i_0}^{i-1} n_\ell^6\right) S_{k_i}^3 s_i^6 \notag\\
+    &=M^{-6(B+1)k_{i_0}}\, w_i^6
+                  \big(M^{2k_i} S_{k_i}\big)^3 .\label{eq:volume}
+\end{align}
+The right hand side has a strictly positive limit by \eqref{eq:action}. Equivalently, relative to $S_{k_{i_0}}^3s_{i_0}^6$ the limiting fraction is
+\[
+    \left(\frac{\chi_0}{M^{2k_{i_0}} S_{k_{i_0}}}\right)^3 w_{i_0}^{-6},
+       \qquad w_{i_0}^{-6}=\prod_{\ell=i_0}^{\infty}\lambda_\ell^6.
+\]
+The volume in \eqref{eq:volume} counts distinct section points, including points on the same orbit. No factor involving the duration of a flight occurs. All $E_i$ lie in the same bottom entrance box, which has finite volume. Continuity of measure from above applied to $\bigcup_{i\ge l} E_i$ shows that $\limsup_i E_i$ has positive volume.
+
+For every point of $E_i$ the visit to the bottom section comes after the first long excursion of $P_i$ and before its last long excursion. In the past and in the future there is therefore a point with $D\ge c 2^{\lfloor \rho H_i\rfloor}$, and farther out in each time direction there is a return to the bounded root region, at the entrance or the exit of $P_i$. All root section coordinates used here belong to a fixed compact region at the given parameters. For a complete collision-free orbit through a point in $\limsup_i E_i$, the times of the indicated large diameters must be unbounded in both directions by continuity on compact time intervals. The bounded visits beyond them give the two finite limit inferiors required in the definition of $\osc^\pm$.
+
+It remains to pass from these sections to ordinary solutions in $\mathcal M$. The family of sets just constructed is measurable in the spin. At each finite stage there are finitely many strings, branches and addresses. On the closed set \eqref{eq:good} each finite collection of truncations is locally constant, and for fixed choices the maps used on $Q$ vary continuously on the parameter patches. Thus the finite unions of images, considered with $j$ retained, are Borel, as is their upper limit. By Fubini and $|I_*|>0$ the latter gives positive volume in the six section variables and $j$.
+
+At fixed pole, spin and energy the rotation about the pole and the time along the orbit restore two variables to the six section variables. The pole contributes two more, and the angular momentum magnitude and energy each contribute one. These are regular local coordinates on the phase space here. In fact at nonzero angular momentum the rotation action has zero infinitesimal stabilizer. Dependence of the energy differential on the angular momentum differentials would give a relative equilibrium, which is excluded on the root patch. The transverse slice and its variation with the integrals are described in \cite[\S26.2]{OII}. The energy can also be varied directly by $(q,p)\mapsto(a^2q,p/a)$, $a>0$, carrying the energy $-1/2$ to $-1/(2a^2)$ and scaling time by $a^3$. Rotations, time shifts and this similarity all preserve the two oscillation conditions. Using small open intervals of rotation, time and scale and an open patch of pole directions in the local charts gives a set of positive twelve-dimensional Lebesgue measure. All these changes of variables are nonsingular, and the charts may be restricted to countably many smaller domains of injectivity.
+
+Almost every initial condition is complete in both directions by \cite[Theorem~1.1(i)]{OI}. The assertion for centered data follows also by separating the free center-of-mass variables. Discarding the null set of incomplete ordinary solutions from the preceding positive-volume set therefore leaves positive volume. On each remaining trajectory the regularized passages agree with the ordinary Newtonian motion by uniqueness. Restoring the original units proves the theorem.
+\end{proof}
+
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{AlexNice}
+V.~M. Alexeyev,
+Sur l'allure finale du mouvement dans le probl\`eme des trois corps,
+in \emph{Actes du Congr\`es International des Math\'ematiciens (Nice, 1970)}, Tome~2, Gauthier-Villars, Paris, 1971, 893--907.
+
+\bibitem{AlexSurvey}
+V.~M. Alekseev,
+Final motions in the three-body problem and symbolic dynamics,
+\emph{Russian Math. Surveys} \textbf{36} (1981), no.~4, 181--200.
+
+\bibitem{GK}
+A.~Gorodetski and V.~Kaloshin,
+On the Hausdorff dimension of oscillatory motions in three-body problems,
+\href{https://arxiv.org/abs/2610.25750}{arXiv:2610.25750} (2026).
+
+\bibitem{GLS}
+M.~Guardia, J.~Lamas and T.~M. Seara,
+Oscillatory motions, parabolic orbits and collision orbits in the planar circular restricted three-body problem,
+\href{https://arxiv.org/abs/2407.17343}{arXiv:2407.17343} (2024).
+
+\bibitem{GMPS}
+M.~Guardia, P.~Mart\'in, J.~Paradela and T.~M. Seara,
+Hyperbolic dynamics and oscillatory motions in the 3 body problem,
+\href{https://arxiv.org/abs/2207.14351}{arXiv:2207.14351} (2022).
+
+\bibitem{OI}
+OpenAI,
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Sharp-phase-volume-thresholds-for-Newtonian-explosion-and-superhyperbolic-escape-December-29-2026/paper.pdf}{Sharp phase-volume thresholds for Newtonian explosion and superhyperbolic escape},
+preprint (2026).
+
+\bibitem{OII}
+OpenAI,
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Symplectic-approximation-and-scattering-in-the-Newtonian-three-body-problem-December-29-2026/paper.pdf}{Symplectic approximation and scattering in the Newtonian three-body problem},
+preprint (2026).
+
+\bibitem{OIII}
+OpenAI,
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026/paper.pdf}{Tidal observation and steering in the Newtonian $N$-body problem},
+preprint (2026).
+
+\end{thebibliography}
+\end{document}
