@@ -1,0 +1,660 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\br}{\mathbf r}
+\newcommand{\cm}{\mathcal C}
+\newcommand{\OS}{\mathrm{OS}}
+\newcommand{\SH}{\mathrm{SH}}
+\newcommand{\dd}{\,\mathrm d}
+\hypersetup{pdftitle={Slow escape in the four-body problem and the Huang--Xue conjectures},pdfauthor={Qiyuan Gu},pdfsubject={Final motions in Newtonian gravitation}}
+\title{Slow escape in the four-body problem\\ and the Huang--Xue conjectures}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct complete collision-free solutions of the spatial Newtonian four-body problem for which the diameter grows comparably to $|t|^\beta$ for any prescribed $0<\beta<2/3$. The masses are positive and can be fixed independently of $\beta$. Two bodies separate permanently while their relative speed has zero lower limit and positive upper limit. Even the relative speed of the centers of any two disjoint groups containing these bodies separately fails to converge. This disproves the exhaustiveness assertions in both final-motion conjectures of Huang and Xue. The construction uses two interlaced sequences of passages through the plane of an eccentric binary. A change of relative coordinates accounts for the recoil of the binary and gives estimates uniform in the lengths and number of excursions.
+\end{abstract}
+
+\section{Introduction}
+
+A body can make arbitrarily long excursions from a binary and still return to it infinitely often. In the spatial three-body problem this is the mechanism of Sitnikov's oscillatory motion~\cite{Sitnikov}. Each return brings the entire system back to bounded size. What happens if a second body makes its own excursions, with the returns of the two bodies far apart in time?
+
+We show that with four positive masses these returns can be arranged so that the whole system escapes at a prescribed rate strictly below the parabolic scale. The distance between the two axial bodies tends to infinity, although its derivative repeatedly changes sign. For each division of the system that separates them, the passages of at least one of the bodies produce recurrent changes in the rate of separation of the two centers of mass.
+
+We use the Newtonian equations with gravitational constant one,
+\begin{equation}\label{eq:newton}
+  \ddot Q_i=\sum_{j\ne i} m_j\,\frac{Q_j-Q_i}{|Q_j-Q_i|^3},
+  \qquad \sum_i m_i Q_i=0 .
+\end{equation}
+Write $D=\max_{i,j}|Q_i-Q_j|$, $I=\sum_i m_i|Q_i|^2$, and, for a nonempty set $A$ of labels, write
+\[
+ M_A=\sum_{i\in A}m_i,\qquad \cm_A=M_A^{-1}\sum_{i\in A}m_iQ_i .
+\]
+For fixed positive masses $D\asymp\sqrt I$, by the identity
+$(\sum_i m_i)I=\sum_{i<j}m_im_j|Q_i-Q_j|^2$.
+Here $\asymp$ denotes two-sided bounds by positive constant multiples.
+
+\begin{theorem}\label{thm:main}
+For every $0<e\le10^{-60}$, every $0<m\le e^4$ and every $0<\beta<2/3$, there is a solution of \eqref{eq:newton} in $\R^3$ with masses
+\[
+       m_1=m_2=\tfrac12,\qquad m_3=m_4=m .
+\]
+It exists on the whole real line, has bounded velocities, and has all mutual distances bounded away from zero. Bodies $3$ and $4$ are at rest at $t=0$. Its energy is $-1/8$ and its angular momentum has norm $\sqrt{1-e^2}/4$. As $t\to\pm\infty$,
+\begin{equation}\label{eq:growth}
+   D(t)\asymp |Q_3(t)-Q_4(t)|\asymp |t|^\beta .
+\end{equation}
+Whenever $3\in A$, $4\in B$ and $A\cap B=\varnothing$, the vector $Z=\cm_A-\cm_B$ and the distance $d_Z=|Z|$ satisfy
+\begin{equation}\label{eq:bad}
+  |Z(t)|\asymp |t|^\beta,\qquad
+  \liminf|\dot d_Z|=0<\limsup|\dot d_Z|,
+  \qquad \liminf|\dot Z|<\limsup|\dot Z|.
+\end{equation}
+These conclusions hold at each end of time. At both ends, $D/|Q_3-Q_4|\to1$ and there are sequences of differentiability points of $D$ with $\dot D>1/2$ and others with $\dot D<-1/2$.
+\end{theorem}
+
+Chazy's classification~\cite[pp.~29--31]{Chazy} describes mixed motions by considering the center of mass of a subsystem relative to the remaining body and then the internal motion of that subsystem. The formulation of Arnold, Kozlov and Neishtadt~\cite[\S 2.4.1, p.~83]{AKN} uses the three mutual position vectors. For $N$ bodies, Marchal and Saari~\cite[Theorem~1]{MS} showed that in the absence of superhyperbolic escape the bodies split into groups of internal diameter $O(t^{2/3})$, with distinct groups separating linearly. Even in a single such group, a bound on the shortest distance at every late time says little about which bodies are close at the same time. Saari's definition of oscillation for $N$ bodies~\cite[pp.~221--223, 239]{Saari} uses ratios of distances among three bodies. A recurrence of relative scales need not be a simultaneous return to bounded size.
+
+Huang and Xue~\cite[p.~2, (1.1) and Conjectures~1 and~2]{HX} propose that for $N\ge4$ the blocks hyperbolic ($H$), parabolic ($P$), bounded ($B$), oscillatory ($\OS$) and superhyperbolic ($\SH$) exhaust the possibilities, and that all logically possible combinations occur. In the range $\sqrt I=O(t^{2/3})$ the proposed list is $P,B,\OS$. For $P$ and $H$ the positions escape and the speeds tend, respectively, to zero and to positive finite limits. The size of an $\OS$ configuration has infinite upper limit and finite lower limit. In $\SH$ the size divided by $t$ tends to infinity.
+
+\begin{corollary}\label{cor:HX}
+The exhaustiveness assertions of Huang and Xue's Conjectures~1 and~2 are false, already for four bodies.
+\end{corollary}
+
+\begin{proof}
+At the future end in \Cref{thm:main}, $\sqrt I\asymp t^\beta=O(t^{2/3})$. Consider first the mutual vector $Q_3-Q_4$. Its length tends to infinity sublinearly, excluding $B,\OS,\SH$. Its speed has no limit, excluding $P,H$. The same holds for the position $Q_3$ in the center-of-mass frame, since it is a positive multiple of $\cm_{\{3\}}-\cm_{\{1,2,4\}}$.
+
+Allow now any successive subdivision into fixed groups, using centers of mass for the external motions. At the first subdivision separating labels $3$ and $4$, the two child centers carrying them satisfy \eqref{eq:bad}. Also, if $A$ is the child containing $3$ and $F$ the parent, then
+\[
+ \cm_A-\cm_F=\frac{M_{F\setminus A}}{M_F}(\cm_A-\cm_{F\setminus A}).
+\]
+Thus the motion relative to the parent itself has the same obstruction. Nor can a group $F$ containing both labels be treated as a single terminal block. Its diameter is between $|Q_3-Q_4|$ and $D$, excluding $B,\OS,\SH$, and the formula with $A=\{3\}$ excludes $P,H$ inside $F$. This rules out a combination in either list.
+\end{proof}
+
+Each axial body makes oscillatory excursions relative to the binary. Both of these observations use the same accelerating origin. They leave out the motion of the two axial bodies relative to each other, which is of the same order as the diameter. In the center-of-mass frame the binary's recoil also affects the leading term of the inertia. We prove a coordinate-independent obstruction in \Cref{prop:squares} below. It covers every fixed system of Jacobi coordinates, even allowing arbitrary linear components whose squared norms recover the leading term of the inertia.
+
+The circular restricted double Sitnikov problem, with two infinitesimal bodies on the same axis, was studied by Jim\'enez P\'erez and Lacomba~\cite{JL}. We use the same spatial symmetry with a moving eccentric binary and mutually attracting bodies of positive mass. We prescribe the phases of crossings only up to a half period. This leaves enough freedom to match the incoming and outgoing velocities. During a passage the force of the passing body on the binary need not be small compared with the force on the distant body. We measure the latter from the center of mass of the other three bodies during the passage, interpolating between the two choices of origin when the axial distances are comparable. After this change, the perturbation of each scalar acceleration decays at least as fast as the inverse square of its own distance.
+
+\Cref{sec:coordinates} derives these equations using the mean anomaly of the binary as time. \Cref{sec:arcs,sec:estimates} establish bounds and a sign change for the mismatch of velocities, uniformly over arbitrarily long excursions. We use the Leray--Schauder degree to realize all the passages simultaneously in \Cref{sec:existence}. The final section deduces the growth and speed assertions.
+
+\section{The moving binary and the axial coordinates}\label{sec:coordinates}
+
+\subsection{Symmetry and energy}
+Identify $\R^3$ with $\R^2\times\R$. Write $\br=r(\cos\varphi,\sin\varphi)$ and set
+\begin{equation}\label{eq:configuration}
+\begin{split}
+ Q_1=(\br,z),\qquad Q_2=(-\br,z),\qquad
+ Q_3=(0,z+x),\qquad Q_4=(0,z-y),\\
+ z=\frac{m(y-x)}{1+2m},\qquad w=x+y>0 .
+\end{split}
+\end{equation}
+Both $x$ and $y$ are signed. Either axial body can cross the plane of the binary. Throughout, dots denote derivatives in physical time $t$.
+For $r>0$ define
+\[
+ V_r(s)=(r^2+s^2)^{-1/2},\qquad f_r(s)=sV_r(s)^3 .
+\]
+The horizontal parts of the two forces exerted by the binary on either axial body cancel. The binary has vertical acceleration $\ddot z=m(f_r(x)-f_r(y))$. Subtracting this acceleration in the axial equations gives
+\begin{align}
+ \ddot x&=-(1+m)f_r(x)+m f_r(y)-m/w^2,\label{eq:x}\\
+ \ddot y&=-(1+m)f_r(y)+m f_r(x)-m/w^2.\label{eq:y}
+\end{align}
+The horizontal forces on each binary member are radial. With $\kappa=1/8$ we have
+\begin{equation}\label{eq:radial}
+ r^2\dot\varphi=h,\qquad
+ \ddot r=\frac{h^2}{r^3}-\frac{\kappa}{r^2}
+             -mr\big(V_r(x)^3+V_r(y)^3\big).
+\end{equation}
+Conversely these equations imply \eqref{eq:newton} for \eqref{eq:configuration}. In particular the equation for $z$ follows from \eqref{eq:x} and \eqref{eq:y}. Put
+\[
+ E=\tfrac12\dot r^2+\frac{h^2}{2r^2}-\frac{\kappa}{r},\qquad
+ H=E+\frac m2(\dot x^2+\dot y^2)
+ -\frac{m^2}{2(1+2m)}(\dot x-\dot y)^2
+ -m\big(V_r(x)+V_r(y)\big)-\frac{m^2}{w}.
+\]
+Here $H$ is the total energy, obtained by substituting \eqref{eq:configuration} in the Newtonian energy. The two binary members have opposite horizontal components of angular momentum and total vertical component $h$. The axial bodies contribute zero. We work on the levels
+\begin{equation}\label{eq:levels}
+ h=\tfrac14\sqrt{1-e^2},\qquad H=E_0=-\tfrac18,\qquad 0<e\le10^{-60},\qquad 0\le m\le e^4.
+\end{equation}
+The value $m=0$ is used for continuation. Equations \eqref{eq:x}--\eqref{eq:radial} are regular at this parameter value.
+
+\subsection{The phase of the binary}
+The reference binary of energy $E_0$ has semimajor axis $a=1/2$ and mean motion one. Let $\theta$ denote the mean anomaly of the Kepler ellipse determined instantaneously by $(r,\dot r)$ at fixed $h$. At energy $E$ the formulas are
+\begin{align}
+ a_E&=-\frac{\kappa}{2E},\qquad
+ \eta_E=\sqrt{1+2Eh^2/\kappa^2},\qquad
+ n_E=\sqrt{\kappa/a_E^3},\nonumber\\
+ U-\eta_E\sin U&=\theta,\qquad
+ r=a_E(1-\eta_E\cos U),\qquad
+ \dot r=\frac{n_Ea_E\eta_E\sin U}{1-\eta_E\cos U}.\label{eq:kepler}
+\end{align}
+We use a real lift of the angle. Let $r_e(\theta)$ and $U_e(\theta)$ denote $r$ and $U$ at $E=E_0$. Differentiation gives the identity
+\begin{equation}\label{eq:radius}
+ r_e r_e'=a^2 e\sin U_e .
+\end{equation}
+Primes denote differentiation in $\theta$ unless another variable is specified.
+
+\begin{lemma}\label[lemma]{lem:phase}
+On $w\ge1$, $\max(|\dot x|,|\dot y|)\le5000$, the energy equation \eqref{eq:levels} in the coordinates \eqref{eq:kepler} has a unique solution in $|E-E_0|\le10^8m$. On this branch
+\begin{equation}\label{eq:clock}
+ \tfrac14\le r\le\tfrac34,\qquad
+ |r-r_e(\theta)|+|\mu-1|\le10^{10}m/e,\qquad
+ \mu=\frac{dt}{d\theta}.
+\end{equation}
+These functions are smooth in the axial state and $2\pi$-periodic in $\theta$. Solutions of the axial equations written in this time on the branch lift to solutions of \eqref{eq:x}--\eqref{eq:radial}.
+\end{lemma}
+
+\begin{proof}
+On the given energy interval,
+$\eta_E^2=e^2+8(1-e^2)(E-E_0)$, so $e/2\le\eta_E\le2e$. Also
+$0.49\le a_E\le0.51$, $0.9\le n_E\le1.1$ and $1/4\le r\le3/4$.
+At fixed angle, the derivatives of $a_E,n_E,\eta_E,U$ with respect to $E$ have absolute values at most $5,13,8/e,9/e$, respectively, by \eqref{eq:kepler}. Hence $|(\partial_E r)_\theta|\le20/e$.
+
+For the inverse angle $\theta=\Theta(r,\dot r)$ modulo $2\pi$ one has
+\begin{equation}\label{eq:angleinverse}
+ \partial_{\dot r}\Theta=-n_E(\partial_E r)_\theta .
+\end{equation}
+Indeed $\eta_E\cos U=1-r/a_E$ and $\eta_E\sin U=r\dot r/(n_E a_E^2)$ determine $U$ modulo $2\pi$. The $\theta$ column of the derivative of $(r,\dot r)$ with respect to $(E,\theta)$ is $(\dot r,h^2/r^3-\kappa/r^2)/n_E$ by Kepler motion. Differentiating the energy along the $E$ column gives one. The determinant is therefore $-1/n_E$, which gives \eqref{eq:angleinverse}.
+
+In these coordinates $|H-E|\le3\cdot10^7m$ by the velocity bound, and $|\partial_E H-1|\le640m/e$ since $r(V_r(x)^3+V_r(y)^3)\le32$. Monotonicity and the endpoint values give the asserted root. By \eqref{eq:radial} the angular speed is
+\[
+ \dot\theta=n_E-mr\big(V_r(x)^3+V_r(y)^3\big)\,\partial_{\dot r}\Theta .
+\]
+Using $n_{E_0}=1$, the derivative bounds and \eqref{eq:angleinverse} in this formula gives \eqref{eq:clock}. The transformation from $(r,\dot r)$ to $(H,\theta)$ at fixed axial state is locally invertible. In these coordinates the Newtonian vector field has $\dot H=0$ and the displayed angular speed. Thus restricting to $H=E_0$ and dividing the axial vector field by $\dot\theta$ gives exactly the reduced equations. Integration of $dt/d\theta=\mu$ and $\dot\varphi=h/r^2$ completes the lift.
+\end{proof}
+
+\subsection{Removing the acceleration of the origin}
+Suppose that $x$ is large and $y$ is close to zero. The term $m f_r(y)$ in \eqref{eq:x} admits no useful decay estimate in $x$. The acceleration of $x+\alpha y$, where $\alpha=m/(1+m)$, has no such term. In fact $x+\alpha y$ measures the height of body $3$ relative to the center of mass of bodies $1,2,4$.
+
+For an explicit interpolation take
+\[
+ \chi(s)=140\int_0^{\min(1,\max(0,3s-1))}\xi^3(1-\xi)^3\dd\xi .
+\]
+This $C^3$ function is zero for $s\le1/3$ and one for $s\ge2/3$, with $|\chi'|\le7$, $|\chi''|\le300$. Set
+\begin{equation}\label{eq:change}
+ s=\frac{x}{w},\qquad u=x+\alpha\chi(s)y,\qquad
+ v=y+\alpha\chi(1-s)x,\qquad p=\dot u,\quad q=\dot v .
+\end{equation}
+Write $\Phi_m(x,y)=(u,v)$. We work on the branch with $-1\le s\le2$. Its image contains
+\begin{equation}\label{eq:cone}
+ u+v\ge 4,\qquad -\tfrac12\le \frac{u}{u+v}\le\tfrac32.
+\end{equation}
+Indeed $|(u+v)/w-1|\le4m$ and $u/(u+v)$ as a function of $s$ differs from $s$ by at most $11m$, with derivative differing from one by at most $200m$. These follow by writing the quotient as
+\[
+ \frac{s+\alpha\chi(s)(1-s)}
+ {1+\alpha(\chi(s)(1-s)+\chi(1-s)s)} .
+\]
+This proves existence and uniqueness of the inverse on the indicated branch. With maximum norms and induced operator norms, differentiation gives
+\begin{equation}\label{eq:derivatives}
+ \|D\Phi_m-\mathrm{Id}\|\le100m,\qquad \|D^2\Phi_m\|\le10^5m/w .
+\end{equation}
+In fact the first and second partial derivatives of $s$ are bounded by $2/w$ and $6/w^2$. The second derivative of $\Phi_m$ vanishes outside $1/3<s<2/3$. We have $|x-u|\le7m|u|$, since the correction to $x$ is supported where $x\ge w/3$ and $|y|\le2w$. In particular $x$ and $u$ have the same sign. The same assertions hold for $y$ and $v$.
+
+\begin{lemma}\label[lemma]{lem:recoil}
+Under \eqref{eq:cone} and
+\begin{equation}\label{eq:speedbox}
+ |p|\le2000(1+|u|)^{-1/2},\qquad |q|\le2000(1+|v|)^{-1/2},
+\end{equation}
+the exact reduced equations are
+\begin{equation}\label{eq:reduced}
+\begin{gathered}
+ u'=\mu p,\qquad p'=\mu\big(-f_{r_e(\theta)}(u)+R_u\big),\\
+ v'=\mu q,\qquad q'=\mu\big(-f_{r_e(\theta)}(v)+R_v\big),\\
+ |\mu-1|\le e^2,\qquad
+ (1+|u|)^2|R_u|\le e^2,\qquad (1+|v|)^2|R_v|\le e^2 .
+\end{gathered}
+\end{equation}
+The remainders are continuously differentiable in the state, continuous in $m$, periodic in $\theta$, and zero for $m=0$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathbf b=(x,y)=\Phi_m^{-1}(u,v)$ and $\mathbf c=(D\Phi_m)^{-1}(p,q)$, using column vectors. By \eqref{eq:derivatives} the components of the physical velocity $\mathbf c=(\dot x,\dot y)$ are bounded by $4000$. Thus \Cref{lem:phase} determines $r$ and $\mu$ from $(\mathbf b,\mathbf c,\theta)$. With $\mathbf a$ denoting the right sides of \eqref{eq:x} and \eqref{eq:y}, the remainders are exactly
+\[
+  (R_u,R_v)=D\Phi_m(\mathbf b)\mathbf a
+  +D^2\Phi_m(\mathbf b)[\mathbf c,\mathbf c]+(f_{r_e}(u),f_{r_e}(v)).
+\]
+For $1/4\le r\le3/4$ we have
+\[
+ V_r(b)\le\frac5{1+|b|},\quad
+ |f_r(b)|\le\frac{25}{(1+|b|)^2},\quad
+ |\partial_b f_r(b)|,\ |\partial_r f_r(b)|\le\frac{500}{(1+|b|)^3}.
+\]
+In particular replacing $r$ by $r_e$ in $f_r(u)$ costs at most $5\cdot10^{12}(m/e)(1+|u|)^{-2}$. We claim that
+\begin{equation}\label{eq:physicalerror}
+ (1+|u|)^2|\ddot u+f_r(u)|\le10^{15}m .
+\end{equation}
+
+For $s\le1/3$ we have $u=x$, $y\ge2w/3$, $|u|\le w$, so \eqref{eq:x} bounds the left side by $40m$. For $s\ge2/3$ the exact cancellation is
+\[
+   \ddot u=-\frac{1+2m}{1+m}\big(f_r(x)+m/w^2\big).
+\]
+We have $1+|u|\le4w$, and replacing $x$ by $u$ in $f_r$ costs at most $3\cdot10^4m(1+|u|)^{-2}$ by the derivative bound and $|x-u|\le7m|u|$. This proves \eqref{eq:physicalerror} in the two exterior regions.
+
+In the transition region $x,y,u,v\ge w/3$, and \eqref{eq:speedbox} gives $|\dot x|,|\dot y|\le7000/\sqrt w$. The term from $D^2\Phi_m$ applied twice to the velocity is bounded by $5\cdot10^{12}m/w^2$. The axial accelerations in \eqref{eq:x}--\eqref{eq:y} are bounded by $20/w^2$. Thus the error from $D\Phi_m-\mathrm{Id}$ is at most $2000m/w^2$, and $|\ddot x+f_r(x)|\le20m/w^2$. Using $1+|u|\le4w$ and the same replacement of $x$ by $u$ proves \eqref{eq:physicalerror} here too. Exchanging $x,y$ proves the other estimate. With \eqref{eq:clock}, $m\le e^4$ and $e\le10^{-60}$ these bounds imply \eqref{eq:reduced}. Using physical velocities in \eqref{eq:change} avoids any derivative of $\mu$.
+\end{proof}
+
+\section{Excursions between crossings}\label{sec:arcs}
+
+An excursion will be specified by its two endpoints in the variable $\theta$ and by its sign. To match consecutive excursions we will vary the endpoints independently in small intervals. We first give the scalar estimates used to control the solutions as the parameters vary.
+
+\subsection{The scalar Dirichlet problem}
+Let
+\[
+ \rho(d)=\frac{d}{(1+d)^{1/3}}\quad(d\ge0).
+\]
+On an interval $[b,b+L]$ write $d=\min(\theta-b,b+L-\theta)$. We will use a direct comparison for an excursion rising from zero to a single maximum $A\ge2$ and falling back to zero. Suppose $X'=\mu P$ with $0.9\le\mu\le1.1$ and
+\begin{equation}\label{eq:two}
+ \frac14\frac{1-X/A}{1+X}\le P^2\le25\frac{1-X/A}{1+X}
+\end{equation}
+on both monotone parts, with $P$ zero only at the maximum. Then
+\begin{equation}\label{eq:bounds}
+ \rho(d)/8\le X\le20\rho(d),\qquad |P|\le15(1+d)^{-1/3}.
+\end{equation}
+Indeed, measuring time from the endpoint on the same side of the maximum, the time to height $X$ lies between $1/5.5$ and $2/0.9$ times
+\[
+ \int_0^X \frac{\sqrt{1+\xi}}{\sqrt{1-\xi/A}}\dd\xi .
+\]
+For the upper bound use $\int_0^X(1-\xi/A)^{-1/2}\dd\xi\le 2X$. For the lower bound integrate on $[X/2,X]$. The time from the opposite endpoint is at least the time from that endpoint to the maximum, hence
+\[
+   X\sqrt{1+X}/20\le d\le 5X\sqrt{1+X}.
+\]
+Since $(1+d)^{2/3}\le1+\rho(d)\le2(1+d)^{2/3}$, this implies the position bounds in \eqref{eq:bounds}. The velocity bound follows from \eqref{eq:two}. The same comparison holds on an increasing half-line with $A=\infty$ and $d$ the time from the initial endpoint.
+
+\begin{lemma}\label[lemma]{lem:scalar}
+If $1/4\le r_*(\theta)\le3/4$ is continuous and $L\ge100$, there is exactly one positive solution of
+\begin{equation}\label{eq:dir}
+ X''=-f_{r_*(\theta)}(X),\qquad X(b)=X(b+L)=0.
+\end{equation}
+It satisfies \eqref{eq:bounds} with $P=X'$. For $0\le\lambda\le1$ the only solution with zero endpoint values of
+\begin{equation}\label{eq:variation}
+  Y''+\lambda\,\partial_X f_{r_*(\theta)}(X)Y=0
+\end{equation}
+is zero.
+\end{lemma}
+
+\begin{proof}
+Minimize $\int_b^{b+L}(\tfrac12 X'^2+V_{r_*(\theta)}(X))\dd\theta$ in $H^1_0$. Existence follows by coercivity and compactness in $C^0$. The first Dirichlet sine gives a negative second variation at zero, since $(\pi/L)^2<\min r_*^{-3}$. The absolute value of a minimizer also minimizes, solves \eqref{eq:dir} and is strictly positive in the interior by uniqueness of the initial value problem.
+
+For any positive solution put $g_X=(r_*^2+X^2)^{-3/2}$. Since $X''+g_X X=0$, the quadratic form
+$\int(Y'^2-g_XY^2)$ is nonnegative on $H^1_0$. For compactly supported smooth functions this is the identity with $\int X^2((Y/X)')^2$, and then one uses density. If $W$ were a second positive solution, testing the two forms on one another's solutions would yield
+\[
+ 0\le \int (g_W-g_X)(W^2-X^2)\le0.
+\]
+Strict decrease in the positive variable gives $W=X$. Also $\lambda\,\partial_X f_{r_*}(X)<g_X$ throughout the interior for $0\le\lambda\le1$. Testing \eqref{eq:variation} against $Y$ proves the last assertion.
+
+By strict concavity there is a unique maximum $A$. We have $A>2$, since otherwise $g_X\ge(4+9/16)^{-3/2}$ would contradict nonnegativity of the form on the first sine. Integrating $X''$ with respect to $X$ on either monotone part gives
+\[
+ V_{3/4}(X)-V_{3/4}(A)\le \tfrac12 X'^2
+    \le V_{1/4}(X)-V_{1/4}(A).
+\]
+For $1/4\le r\le3/4$ the ratio of $V_r(X)-V_r(A)$ to $(1-X/A)/(1+X)$ is
+\[
+ \frac{A(A+X)(1+X)}
+ {\sqrt{A^2+r^2}\sqrt{X^2+r^2}\big(\sqrt{A^2+r^2}+\sqrt{X^2+r^2}\big)} .
+\]
+It is between $1/3$ and $5$, since $\sqrt{A^2+r^2}\le1.1A$ and $1\le(1+X)V_r(X)\le5$. Thus \eqref{eq:two} holds, proving \eqref{eq:bounds}.
+\end{proof}
+
+The reference curve for a passage is the outgoing orbit of zero energy in the field of the circular binary,
+\begin{equation}\label{eq:zero}
+ X_0(0)=0,\qquad X_0'=\sqrt{2 V_a(X_0)},\qquad a=1/2.
+\end{equation}
+It satisfies \eqref{eq:two} with $A=\infty$, hence \eqref{eq:bounds}.
+
+\subsection{Interlacing the excursions}
+For given $e$ let
+\[
+ S=2\pi\lceil e^{-2}\rceil,\qquad G=2\pi\lceil e^{-4}\rceil .
+\]
+Consider a cyclic list of an even number $2N\ge2$ of gaps $g_j\in2\pi\mathbb N$ with $g_j\ge G$. Extend the list periodically to $j\in\Z$. Define $b_0=0$, $b_{j+1}=b_j+g_j$ and $T=\sum_{0\le j<2N}g_j$. The following prescription is made on the circle of length $T$, using real lifts of its intervals. At even $j$ prescribe a negative excursion for $u$, and at odd $j$ one for $v$, on
+\begin{equation}\label{eq:windows}
+ [b_j+\delta_j^-,\,b_j+S+\delta_j^+],\qquad
+ -\pi/2\le\delta_j^\pm\le\pi/2 .
+\end{equation}
+Each coordinate is positive between its negative excursions. The shifts are periodic in $j$ with period $2N$. We call each prescribed interval of one sign an arc. The lengths of the negative arcs are $S+O(1)$, and the intervening positive arc for the same coordinate has length $g_j+g_{j+1}-S+O(1)$. In particular every length is at least $e^{-2}$ under \eqref{eq:levels}.
+
+On an arc of sign $\sigma\in\{1,-1\}$ use the variables
+\[
+ (X,P)=\sigma(u,p)\quad\text{or}\quad (X,P)=\sigma(v,q)
+\]
+for its respective coordinate. The position $X$ vanishes at the endpoints. For now allow independent one-sided velocities at a junction. On each arc take $X,P$ continuous, with
+\begin{equation}\label{eq:box}
+ \rho(d)/100-1\le X\le100\rho(d)+1,\qquad
+ |P|\le100(1+d)^{-1/3}.
+\end{equation}
+Here $d$ is the distance to the nearer endpoint of this arc. It follows that
+\begin{equation}\label{eq:weights}
+ (1+d)^{2/3}/101\le 1+|X|\le102(1+d)^{2/3}.
+\end{equation}
+In particular \eqref{eq:speedbox} holds.
+
+At every $\theta$ there is a positive arc of one coordinate with $d\ge G/4$. Indeed the intervals $[b_j,b_j+S]$ enlarged by $\pi/2+G/4$ on both sides are pairwise disjoint. Outside its own enlarged intervals a coordinate is on just such a positive arc. The other coordinate is bounded below by $-100\rho(S+\pi)-1$. Since $\rho(G/4)\ge e^{-8/3}/2$ and $\rho(S+\pi)\le10e^{-4/3}$, we get
+\begin{equation}\label{eq:separation}
+ u+v\ge 10^{-3}e^{-8/3},\qquad
+ \min(u,v)\ge-10^3 e^{-4/3}-1.
+\end{equation}
+This implies \eqref{eq:cone} even before we impose the differential equations.
+
+\section{Uniform estimates and matching at a crossing}\label{sec:estimates}
+
+We call a collection of arcs a solution on the separate arcs if it satisfies \eqref{eq:box} and the coupled equations \eqref{eq:reduced} on their interiors, without yet matching velocities at their own endpoints. We understand the equations in the integral sense, so a jump of the other velocity is harmless. On each arc \Cref{lem:recoil} gives
+\begin{equation}\label{eq:local}
+ \begin{split}
+ X'&=\mu P,\qquad P'=\mu\big(-f_{r_e(\theta)}(X)+R\big),\\
+ |\mu-1|&\le e^2,\qquad |R|\le e^2(1+|X|)^{-2}.
+ \end{split}
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:strict}
+Every solution on the separate arcs satisfies \eqref{eq:bounds}, hence strict inequalities in \eqref{eq:box}. Each $X$ is positive in the interior, with $P>1$ at the left endpoint and $P<-1$ at the right endpoint.
+\end{lemma}
+
+\begin{proof}
+On each arc define
+\[
+ \mathcal E=\tfrac12 P^2-V_{r_e(\theta)}(X).
+\]
+Because the same $\mu$ occurs in both equations of \eqref{eq:local}, the derivative is
+\begin{equation}\label{eq:work}
+ \mathcal E'=\mu P R+
+          \frac{r_e(\theta) r_e'(\theta)}{(r_e(\theta)^2+X^2)^{3/2}} .
+\end{equation}
+At the midpoint, \eqref{eq:box} and \eqref{eq:weights} yield
+\begin{equation}\label{eq:mid}
+ |\mathcal E|\le5505(1+L/2)^{-2/3}\le 10^4 e^{4/3}.
+\end{equation}
+The identity \eqref{eq:radius} gives
+\begin{equation}\label{eq:integrable}
+ |\mu P R|\le 3\cdot10^6 e^2 (1+d)^{-5/3},\qquad
+ |r_e r_e'| V_{r_e}(X)^3\le 10^8 e (1+d)^{-2}.
+\end{equation}
+Indeed $V_{r_e}(X)\le5/(1+|X|)$ and \eqref{eq:weights} applies. Integration on either half gives $|\mathcal E|\le10^{10} e$ everywhere.
+
+For $|X|\le1$ it follows that $1<P^2<5$, using $0.49\le r_e\le0.51$. For $X\ge1$ we have
+\[
+  \frac{1}{2X^2}\le f_{r_e}(X)-R\le\frac{2}{X^2}.
+\]
+Thus $P$ is strictly decreasing whenever $X\ge1$. The lower bound in \eqref{eq:box} gives $X\ge-1$ throughout and $X>2$ at the midpoint. A zero of $P$ is possible only above height one and there the sign can change only from positive to negative. The endpoints of $X$ are zero. Consequently the arc has exactly one maximum $A>2$, is positive in the interior, and has the indicated endpoint velocities.
+
+On either side of the maximum, $d(P^2/2)/dX=-f_{r_e}(X)+R$ almost everywhere. For $1\le X\le A$, integration up to $A$ gives
+\[
+ \frac{1-X/A}{X}\le P^2\le4\frac{1-X/A}{X}.
+\]
+For $0\le X\le1$ use $1<P^2<5$ and $(1-X/A)/(1+X)\ge1/4$. This proves \eqref{eq:two} and hence \eqref{eq:bounds}.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:sign}
+At any junction of two successive arcs of the same coordinate let $P_-$ be the terminal value from the preceding arc and $P_+$ the initial value on the next arc, in their signed variables. If the shift in \eqref{eq:windows} there is $\delta$, then
+\begin{equation}\label{eq:sign}
+ \left|\frac{P_-^2-P_+^2}{2e}-K_0\sin\delta\right|<\frac1{100},\qquad
+ K_0=2a^2\int_0^\infty\frac{\cos t}{(a^2+X_0(t)^2)^{3/2}}\dd t>\frac14.
+\end{equation}
+In particular $P_-+P_+$ is negative at $\delta=\pi/2$ and positive at $\delta=-\pi/2$.
+\end{lemma}
+
+\begin{proof}
+The potential terms of the two energies at the crossing are equal. Integrating \eqref{eq:work} from the preceding midpoint to the crossing and from the crossing to the next midpoint expresses $(P_-^2-P_+^2)/2$ as the sum of the two integrals plus the difference of the midpoint energies. After division by $e$, the latter difference and both integrals of $\mu P R$ together cost at most
+\[
+ 2\cdot10^4e^{1/3}+9\cdot10^6e<10^{-6}
+\]
+by \eqref{eq:mid} and \eqref{eq:integrable}. It remains to evaluate the work arising from the motion of the binary.
+
+Let $s$ be the phase distance from the crossing, measured backwards on the preceding half-arc and forwards on the next. Both lengths exceed $B_0=10^8$. We first compare $X$ with $X_0(s)$ up to $B_0$. In this range \eqref{eq:bounds} gives $X<10^8$, so $V_a(X)\ge10^{-9}$. Also $|V_{r_e}(X)-V_a(X)|\le 5e$. Therefore
+\[
+ \left|\frac{P^2}{2V_a(X)}-1\right|\le 2\cdot10^{19}e .
+\]
+The speed cannot change sign there. Set $F(b)=\int_0^b(2V_a(\xi))^{-1/2}\dd\xi$. In the direction away from the crossing,
+\[
+ \left|\frac{\mathrm d}{\mathrm ds}F(X)-1\right|
+ =\left|\frac{\mu|P|}{\sqrt{2V_a(X)}}-1\right|\le 10^{21}e.
+\]
+Since $F(X_0(s))=s$ and $F^{-1}$ is $2$-Lipschitz, this proves
+\begin{equation}\label{eq:compare}
+   |X-X_0(s)|\le10^{30}e,\qquad 0\le s\le B_0 .
+\end{equation}
+
+The phase of the junction is $\delta$ modulo $2\pi$. Consequently, in the two work integrals divided by $e$, the integrands
+$a^2\sin U_e(\theta)\, V_{r_e(\theta)}(X)^3$ can be replaced on $[0,B_0]$ by
+\[
+ a^2\sin(\delta-s)V_a(X_0(s))^3,\qquad
+ a^2\sin(\delta+s)V_a(X_0(s))^3,
+\]
+respectively, with error at most $10^{42}e$ in each integral. This follows from \eqref{eq:compare}, $|U_e-\theta|\le e$, $|r_e-a|\le e$, and the bound $10^3$ on both first derivatives of $V_r(X)^3$ for $r\ge1/4$. On the remaining parts, \eqref{eq:bounds} holds for both profiles, so each of the four absolute tails is bounded by
+\[
+   a^2\int_{B_0}^\infty 40^3 (1+s)^{-2}\dd s < 2\cdot10^{-4}.
+\]
+Adding the two sines gives the error bound in \eqref{eq:sign}.
+
+To determine the coefficient, put $\xi=X_0(t)/a$. By \eqref{eq:zero} and $a=1/2$,
+\[
+ t(\xi)=\frac14\int_0^\xi(1+\zeta^2)^{1/4}\dd\zeta,\qquad
+ K_0=\int_0^\infty\cos(t(\xi))(1+\xi^2)^{-5/4}\dd\xi.
+\]
+On $[0,3]$ the cosine is positive since $3\cdot10^{1/4}/4<\pi/2$. The contribution from $[0,1]$ is at least $2^{-5/4}\cos(2^{1/4}/4)$, while the absolute tail from $3$ is at most $\int_3^\infty\xi^{-5/2}\dd\xi=2/(3\sqrt{27})$. Their difference exceeds $1/4$. Finally, $P_-<0<P_+$ by \Cref{lem:strict}. Thus $P_-+P_+$ has the sign opposite to $P_-^2-P_+^2$ whenever the latter is nonzero.
+\end{proof}
+
+\section{Existence for prescribed intervals}\label{sec:existence}
+
+\begin{proposition}\label[proposition]{prop:arcs}
+For $0<e\le10^{-60}$ and $0<m\le e^4$, every doubly infinite choice $g_j\in 2\pi\mathbb N$, $g_j\ge G$, gives a complete solution of \eqref{eq:newton} of the form \eqref{eq:configuration} on the levels \eqref{eq:levels}. In the phase $\theta$, the negative arcs of $u,v$ are given by \eqref{eq:windows} for some shifts in the indicated intervals. The estimates \eqref{eq:box} hold and all crossing speeds $|\dot u|$ at $u=0$ and $|\dot v|$ at $v=0$ are at least one. The velocities are bounded and the mutual distances are bounded away from zero. If $g_{-j-1}=g_j$ for all $j$, we may also arrange that
+\begin{equation}\label{eq:reflection}
+ (u,v,p,q)(S-\theta)=(u,v,-p,-q)(\theta).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first solve the cyclic problem. For a fixed list of gaps, parametrize each arc by $\xi\in[0,1]$ via $\theta=b+L\xi$, where $b$ and $L$ are its actual left endpoint and length, depending on the shifts. Use the product Banach space of the following variables:
+\begin{itemize}[leftmargin=2em]
+ \item the real shifts at all junctions,
+ \item on each arc, $X\in C([0,1])$ vanishing at $0$ and $1$, and $P\in C([0,1])$, with the supremum norms.
+\end{itemize}
+Let $\mathcal U$ be the bounded open set defined by the strict phase inequalities in \eqref{eq:windows} and strict bounds \eqref{eq:box} at all points, using $d=L\min(\xi,1-\xi)$. The dependence of $d$ on the shifts is continuous. We use a compact map $\mathcal K_m$ on the closure.
+
+For an input on all arcs, form $u,p,v,q$ from the signed functions evaluated at the same $\theta$ modulo $T$. At the finitely many endpoints either one-sided value may be used in integrals. The formulas of \Cref{lem:recoil} apply by \eqref{eq:separation} and \eqref{eq:speedbox}. On one arc denote the input values of $\mu$ and of the right side of the $P'$ equation in \eqref{eq:local} by $M(\xi)$ and $F(\xi)$, respectively. Define the outputs
+\begin{equation}\label{eq:map}
+ \widetilde P(\xi)=B+L\int_0^\xi F(\zeta)\dd\zeta,\qquad
+ \widetilde X(\xi)=L\int_0^\xi M(\zeta)\widetilde P(\zeta)\dd\zeta ,
+\end{equation}
+choosing the unique constant $B$ such that $\int_0^1 M\widetilde P=0$. This is possible since $M$ is bounded away from zero. For each junction of each coordinate the shift output is
+\begin{equation}\label{eq:shift}
+   \widetilde\delta=\delta+P_-+P_+,
+\end{equation}
+using the input endpoint values. The signs of the adjacent arcs are opposite, so the shift equation at a fixed point is continuity of the physical velocity of the corrected coordinate.
+
+For fixed $e$ and fixed finite list, the integrands are uniformly bounded on the closure for $0\le m\le e^4$. If the shifts and functions converge, the integrands converge pointwise except possibly at the limiting junctions. This follows from affine parametrization on each arc and the continuity of the input functions there. Dominated convergence gives uniform convergence of their primitives and convergence of $B$. The output functions are uniformly Lipschitz for this list. Hence \eqref{eq:map}--\eqref{eq:shift} give a continuous compact homotopy, by Arzel\`a--Ascoli. The compactness argument is for a fixed list. Uniformity in the choice of list enters through \Cref{lem:strict,lem:sign}.
+
+At a fixed point of the function components alone, the input is a solution on the separate arcs. By \Cref{lem:strict} none of the function bounds can be attained. By \Cref{lem:sign} no shift at a boundary value can satisfy \eqref{eq:shift}. Therefore the Leray--Schauder degree of $\mathrm{Id}-\mathcal K_m$ at zero in $\mathcal U$ is defined and is independent of $m$~\cite[\S\S 5--11]{LS}. The bounds on $e,m$ used here are independent of the list.
+
+To compute the degree at $m=0$, keep \eqref{eq:map} and deform \eqref{eq:shift} to the zero output by multiplying its right side by $1-\lambda$, $0\le\lambda\le1$. The shift increment becomes
+\[
+       (1-\lambda)(P_-+P_+)-\lambda\delta .
+\]
+It still points strictly inwards on the two boundary faces by \Cref{lem:sign}. The function bounds remain strict at every possible fixed point. At the end of this homotopy all shifts at a fixed point vanish. Each arc then solves \eqref{eq:dir} with $r_*=r_e$, independently of the others. A positive solution lies strictly in the bounds by \Cref{lem:scalar}, and every solution in the closure is positive by \Cref{lem:strict}. There is just one fixed point.
+
+For clarity, the local degree of this point is $+1$. The final map is differentiable there, since at $m=0$ the two coordinates are decoupled, $M=1$, and the only dependence on the shifts in each integral is through $b,L$. Let $A$ be its compact derivative. For $0\le\lambda\le1$ a vector in the kernel of $\mathrm{Id}-\lambda A$ has zero shift components. On each arc its position component solves \eqref{eq:variation}, in the original interval variable, by differentiating the Dirichlet integral operator in \eqref{eq:map}. This component is zero, and the velocity component is then zero as well. By compactness of $A$, $\mathrm{Id}-\lambda A$ is invertible for every $\lambda$ in the interval. The local index equals that of the linearization, which deforms to the identity along these operators. This gives the asserted degree, and thus a fixed point for each $0<m\le e^4$.
+
+For a symmetric list $g_{-j-1}=g_j$ we can carry out this argument on a closed linear subspace. Indeed $b_{-j}=-b_j$, so $\theta\mapsto S-\theta$ exchanges the negative arcs indexed by $j$ and $-j$, preserving their coordinate. On the product space the reflection exchanges $\delta_j^-$ with $-\delta_{-j}^+$ and sends each arc to its reflected arc by
+\[
+    (X(\xi),P(\xi))\longmapsto(X(1-\xi),-P(1-\xi)).
+\]
+It preserves $\mathcal U$. The radius in \eqref{eq:kepler} is even under this reflection at fixed $E$, since $S$ is a multiple of $2\pi$. The energy equation is unchanged by reversal of both axial velocities, so its unique root is unchanged. Formula \eqref{eq:angleinverse} shows that $\mu$ is unchanged as well. The acceleration terms are even under velocity reversal, including the quadratic term from $D^2\Phi_m$. Thus the reflected integrands in \eqref{eq:map} are $M(1-\xi)$ and $F(1-\xi)$. The zero integral condition for $M\widetilde P$ gives precisely the reflected output above. In \eqref{eq:shift} the two endpoint velocities exchange places and change signs.
+
+Both homotopies therefore commute with the reflection. On its fixed subspace the relative boundary is still excluded by \Cref{lem:strict,lem:sign}. The unique fixed point at the end of the second homotopy belongs to that subspace by uniqueness, and $\mathrm{Id}-\lambda A$ restricted to it still has zero kernel. The same local degree calculation gives degree $+1$ there. This proves existence with \eqref{eq:reflection} for a symmetric cyclic list.
+
+At a fixed point the two corrected velocities are continuous through every junction. The integral equations consequently give a classical solution of \eqref{eq:reduced} on the entire phase circle. Its periodic lift to the real $\theta$-axis suffices. No periodicity of the orientation $\varphi$ is needed.
+
+Finally, fix a doubly infinite list, and for each $N$ repeat the gaps indexed by $-N,\ldots,N-1$ periodically with $b_0=0$. The period is a multiple of $2\pi$, and the even number of gaps preserves the alternation. A symmetric list gives symmetric periodic lists, for which we choose the fixed points satisfying \eqref{eq:reflection}. On every fixed compact phase interval the surrounding prescribed lengths are eventually fixed. The shifts lie in compact intervals, so we may take a subsequence along which all of them converge, by diagonal extraction. The bounds \eqref{eq:box} and \eqref{eq:reduced} give local uniform bounds and equicontinuity of the four corrected state variables. A further diagonal subsequence converges locally uniformly. The lower bound \eqref{eq:separation} persists, as does \eqref{eq:reflection} when imposed. Passing to the limit in the integral equations gives an entire solution with the prescribed zeros and bounds. The bounds \eqref{eq:bounds} pass to the limit even with the moving endpoints, since the shifts converge. They give strict positivity of $X$ inside each arc. All the estimates of \Cref{lem:strict} also apply directly to this solution, since their proof uses only the given arc and the uniform bounds on the other coordinate.
+
+The time change is bounded above and below by positive constants. With $t=0$ and $\varphi=0$ at $\theta=S/2$, \Cref{lem:phase} now gives the required physical solution. The velocity bounds follow from \eqref{eq:box}, the inverse of \eqref{eq:change} and \eqref{eq:kepler}. The binary separation is $2r$, each distance from an axial body to a binary member is at least $r\ge1/4$, and the distance between the axial bodies is $w\asymp u+v$, bounded below by \eqref{eq:separation}.
+\end{proof}
+
+\section{Growth and the failure of the speed limits}\label{sec:conclusion}
+
+\subsection{Separation and crossings}
+\begin{proof}[Proof of \Cref{thm:main}]
+Given $0<\beta<2/3$, put
+\[
+ \gamma=\frac{3\beta}{2-3\beta},\qquad
+ g_j=G\left\lceil(1+j)^\gamma\right\rceil,\qquad
+ g_{-j-1}=g_j\quad(j\ge0).
+\]
+Choose the solution of \Cref{prop:arcs} satisfying \eqref{eq:reflection}. At $\theta=S/2$, $p=q=0$, so $\dot x=\dot y=\dot z=0$. Since $S/2$ is an integer multiple of $\pi$, \eqref{eq:kepler} also gives $\dot r=0$. This proves the assertion about the initial velocities.
+
+Consecutive gaps are comparable and tend to infinity at both ends of the list. For $\theta\in[b_j,b_{j+1}]$ each coordinate lies on an arc of length $O(g_j)$. At least one lies on a positive arc at distance $\gtrsim g_j$ from both endpoints for large $|j|$. In fact, on the first half of $[b_j,b_{j+1}]$ use the coordinate whose negative intervals are indexed by $j-1$ and $j+1$, and on the second half use the other coordinate. Here $S$ and the possible shifts are bounded independently of $j$. By \eqref{eq:box},
+\begin{equation}\label{eq:travel}
+  u+v\asymp g_j^{2/3},\qquad |u|+|v|=O(g_j^{2/3}).
+\end{equation}
+The negative parts of $u,v$ are uniformly bounded, by their bounds on the negative arcs. This is also true of $x,y$. The inverse of \eqref{eq:change} and \eqref{eq:configuration} give $D\asymp w\asymp g_j^{2/3}$. Since $|t|\asymp|\theta|\asymp |j|^{1+\gamma}$ there for large $|j|$, this proves \eqref{eq:growth}.
+
+We record two kinds of times. On the middle third of $[b_j,b_{j+1}]$ both arc distances $d$ tend uniformly to infinity, and
+\begin{equation}\label{eq:middle}
+ x,y\longrightarrow+\infty,\qquad
+ \dot x,\dot y\longrightarrow0,\qquad E\longrightarrow E_0 .
+\end{equation}
+This follows from \eqref{eq:box}, \eqref{eq:change} and the energy equation. On the other hand, at the crossings $x=0$ the other coordinate is far from both its endpoints. Thus $q=o(1)$ there, and \eqref{eq:change} gives
+\begin{equation}\label{eq:pulses}
+\begin{array}{lll}
+ x=0: & |\dot x|\ge1, & \dot y=-\alpha\dot x+o(1),\\
+ y=0: & |\dot y|\ge1, & \dot x=-\alpha\dot y+o(1).
+\end{array}
+\end{equation}
+The second line follows in exactly the same way. The coefficient $\alpha$ is strictly less than one.
+
+In fact $w\le D\le w+O(1)$ since the negative parts of $x,y$ are bounded and $r$ is bounded. To see the changes in $\dot D$, consider the two times at height $u=1$ on each long positive arc of $u$. By \eqref{eq:bounds} these are within bounded phase distance of the two crossings. At both times $y\to+\infty$, $q=o(1)$, $x=u$ and $v=y+\alpha x$ locally. By the energy bound in the proof of \Cref{lem:strict}, $\dot x>1$ at the first time and $\dot x<-1$ at the second. At either time $w$ strictly exceeds $2r,\sqrt{x^2+r^2},\sqrt{y^2+r^2}$, so $D=w$ locally and $\dot D=(1-\alpha)\dot x+o(1)$. This gives both asserted inequalities.
+
+To treat arbitrary centers consider
+\begin{equation}\label{eq:linear}
+ Z=(\lambda\br,\,A_1 x+A_2 y),\qquad A_1,A_2>0,\quad\lambda\in\R.
+\end{equation}
+The axial component is comparable to $w$ at late times at either end, because the negative parts are bounded. The horizontal component and its derivative are bounded. Consequently
+\[
+ \frac{\mathrm d}{\mathrm dt}|Z|=A_1\dot x+A_2\dot y+o(1).
+\]
+This tends to zero on \eqref{eq:middle}. On at least one sequence in \eqref{eq:pulses} its absolute value is bounded away from zero, since $A_1-\alpha A_2$ and $A_2-\alpha A_1$ cannot both vanish.
+
+This also proves nonconvergence of $|\dot Z|$ when $\lambda=0$. If $\lambda\ne0$, use the middle thirds in \eqref{eq:middle}. Each eventually contains phases congruent to $0$ and $\pi$ modulo $2\pi$. At these phases $r$ tends respectively to $a(1-e)$ and $a(1+e)$ by \eqref{eq:kepler}. The identity
+\[
+ |\dot{\br}|^2=2(E+\kappa/r)
+\]
+gives two different limits for $|\dot Z|^2$ since the axial velocity tends to zero there. Finally, for $\cm_A-\cm_B$ in the theorem, \eqref{eq:configuration} gives precisely \eqref{eq:linear} with $A_1=m/M_A$, $A_2=m/M_B$ and some constant $\lambda$. This proves \eqref{eq:bad}.
+\end{proof}
+
+\subsection{A specified initial state}
+For a single example take
+\begin{equation}\label{eq:fixed}
+ e=10^{-60},\qquad m=10^{-240},\qquad \beta=1/3,\qquad
+ g_j=g_{-j-1}=2\pi\,10^{240}(1+j)\quad(j\ge0).
+\end{equation}
+One can fix the initial state uniquely even though the degree argument does not give uniqueness. Let $\mathcal A$ be the set of pairs $(x,y)$ at $\theta=S/2$ obtained by inverting \eqref{eq:change} on entire solutions of \eqref{eq:reduced} satisfying the reflection \eqref{eq:reflection}, the crossing prescription \eqref{eq:windows} and the closed bounds \eqref{eq:bounds} on every arc. This set is nonempty by \Cref{prop:arcs} and its proof. It is compact: the same local bounds and diagonal argument as in that proof apply to any sequence with this fixed list, and the bounds and reflection are preserved in the limit.
+
+Take the pair $(x_*,y_*)$ minimizing the first coordinate in $\mathcal A$ and then the second among the minimizers. Put $z_*=m(y_*-x_*)/(1+2m)$. Let $r_*$ be the radius given by the unique energy root of \Cref{lem:phase} at these positions with $\dot x=\dot y=0$ and $\theta=S/2$. The initial data are
+\[
+\begin{array}{ll}
+  Q_1=(r_*,0,z_*),&\dot Q_1=(0,h/r_*,0),\\
+  Q_2=(-r_*,0,z_*),&\dot Q_2=(0,-h/r_*,0),\\
+  Q_3=(0,0,z_*+x_*),&\dot Q_3=0,\\
+  Q_4=(0,0,z_*-y_*),&\dot Q_4=0 .
+\end{array}
+\]
+By uniqueness for \eqref{eq:newton} off collisions, these data specify one complete orbit. The proof of \Cref{thm:main} applies to every choice in $\mathcal A$.
+
+\subsection{Linear coordinates}
+The argument so far distinguishes all fixed groups of physical bodies. There is also an obstruction to separating the motion by a linear change of coordinates. For example, the usual identity for the inertia of a system of groups expresses it as the inertia of the centers and the sum of the internal inertias. Iteration gives an exact sum of squares in mass-normalized Jacobi coordinates. We allow even the following asymptotic version.
+
+\begin{proposition}\label[proposition]{prop:squares}
+For the solutions just constructed, let $Z_j$ be any finite collection of fixed real linear images of $(Q_1,Q_2,Q_3,Q_4)$ in Euclidean spaces, of possibly different dimensions. Suppose that at one end of time
+\begin{equation}\label{eq:squares}
+  \sum_j|Z_j|^2=I+o(I).
+\end{equation}
+Then for some $j$, $|Z_j|\asymp |t|^\beta$ and $|\dot Z_j|$ has no limit at that end.
+\end{proposition}
+
+\begin{proof}
+Write $Z_j=A_j x+B_j y+C_j\br$ with constant vectors $A_j,B_j$ and a constant matrix $C_j$. Substitution in the inertia gives
+\begin{equation}\label{eq:inertia}
+ I=r^2+\frac m{1+2m}\big((1+m)(x^2+y^2)+2mxy\big).
+\end{equation}
+Along the two crossing sequences, the ratios $x/w,y/w$ equal $0,1$ and $1,0$, respectively. In between there are times with $x=y=w/2$ by continuity. Divide \eqref{eq:squares} by $w^2$ along these three sequences. The terms involving $\br$ disappear, and comparison of the three values of the quadratic forms gives
+\[
+    \sum_j A_j\cdot B_j=\frac{m^2}{1+2m}>0 .
+\]
+Fix an index with $A_j\cdot B_j>0$, dropping the subscript. Because $x,y$ have bounded negative parts, $|Ax+By+C\br|\asymp w$. If $C=0$, use \eqref{eq:middle} and \eqref{eq:pulses}, since the vectors $A-\alpha B$ and $B-\alpha A$ cannot both be zero.
+
+Suppose $C\ne0$. Take instants in the middle thirds of \eqref{eq:middle} with phase $0$ modulo $2\pi$ and distance to the ends of those thirds tending to infinity. Along a subsequence the directions of $\br$ there converge. On the next fixed interval of physical time of length $2\pi$ the horizontal motions converge in $C^1$ to a full Kepler revolution of eccentricity $e$. Indeed \eqref{eq:middle} and \eqref{eq:kepler} give the limiting initial data, and the additional force in \eqref{eq:radial} tends uniformly to zero. In axes oriented along the limiting ellipse, its velocity as a function of true anomaly $\nu$ is
+\[
+     \frac{\kappa}{h}(-\sin\nu,\,e+\cos\nu),
+\]
+as follows by differentiating $r=h^2/(\kappa(1+e\cos\nu))$ with $r^2\dot\nu=h$. Absorb the fixed rotation of axes into $C$. The norm of the image of this velocity under $C$ cannot be constant. In its squared norm, vanishing of both second harmonics would force $C^{\mathsf T}C$ to be a scalar matrix. The first harmonic would then force that scalar to vanish since $e>0$. This contradicts $C\ne0$. The axial velocities vanish uniformly on the chosen intervals, proving the assertion.
+\end{proof}
+
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{AKN}
+V.~I.~Arnold, V.~V.~Kozlov and A.~I.~Neishtadt,
+\emph{Mathematical Aspects of Classical and Celestial Mechanics},
+3rd ed., Encyclopaedia of Mathematical Sciences, vol.~3, Springer, Berlin, 2006.
+\href{https://doi.org/10.1007/978-3-540-48926-9}{doi:10.1007/978-3-540-48926-9}.
+
+\bibitem{Chazy}
+J.~Chazy,
+Sur l'allure du mouvement dans le probl\`eme des trois corps quand le temps cro\^{\i}t ind\'efiniment,
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (3) \textbf{39} (1922), 29--130.
+\href{https://doi.org/10.24033/asens.739}{doi:10.24033/asens.739}.
+
+\bibitem{HX}
+G.~Huang and J.~Xue,
+Super-hyperbolic orbits and non-collision singularities in a four-body problem,
+\href{https://arxiv.org/abs/2302.12410}{arXiv:2302.12410} (2023).
+
+\bibitem{JL}
+H.~Jim\'enez P\'erez and E.~A.~Lacomba,
+On the periodic orbits of the circular double Sitnikov problem,
+\emph{C. R. Math. Acad. Sci. Paris} \textbf{347} (2009), 333--336.
+\href{https://doi.org/10.1016/j.crma.2009.01.011}{doi:10.1016/j.crma.2009.01.011}.
+
+\bibitem{LS}
+J.~Leray and J.~Schauder,
+Topologie et \'equations fonctionnelles,
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (3) \textbf{51} (1934), 45--78.
+\href{https://doi.org/10.24033/asens.836}{doi:10.24033/asens.836}.
+
+\bibitem{MS}
+C.~Marchal and D.~G.~Saari,
+On the final evolution of the $n$-body problem,
+\emph{J. Differential Equations} \textbf{20} (1976), 150--186.
+\href{https://doi.org/10.1016/0022-0396(76)90101-7}{doi:10.1016/0022-0396(76)90101-7}.
+
+\bibitem{Saari}
+D.~G.~Saari,
+Expanding gravitational systems,
+\emph{Trans. Amer. Math. Soc.} \textbf{156} (1971), 219--240.
+\href{https://doi.org/10.1090/S0002-9947-1971-0275729-5}{doi:10.1090/S0002-9947-1971-0275729-5}.
+
+\bibitem{Sitnikov}
+K.~Sitnikov,
+The existence of oscillatory motions in the three-body problems,
+\emph{Dokl. Akad. Nauk SSSR} \textbf{133} (1960), 303--306 (Russian).
+\href{https://www.mathnet.ru/eng/dan23819}{Math-Net.Ru: dan23819}.
+\end{thebibliography}
+\endgroup
+\end{document}

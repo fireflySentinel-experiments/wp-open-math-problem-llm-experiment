@@ -1,0 +1,1362 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Optimal recovery in the sparse symmetric stochastic block model},pdfauthor={Qiyuan Gu},pdfsubject={Probability and mathematical statistics}}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\one}{\mathbf1}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Opt}{\mathcal O}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\D}{\mathrm D}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\title{Optimal recovery in the sparse symmetric stochastic block model}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the limiting optimal fraction of correctly classified vertices, up to one permutation of the classes, in the symmetric stochastic block model with fixed positive connection rates. The formula uses the laws of posterior probability vectors that maximize the Bethe functional among fixed points of belief propagation. When several laws attain the same maximum, the choice among them is made by a centered Gaussian process indexed by the maximizing laws. Its covariance is specified by a root experiment and two Galton--Watson trees. We obtain this selection rule from a fluctuation formula for the log marginal likelihood. The matrix of conditional probabilities that pairs of vertices belong to the same class determines the accuracy up to a vanishing error. For five or more classes and unequal connection rates we also show that the weak recovery threshold is strictly below the Kesten--Stigum bound and that the limiting expected accuracy exceeds random guessing at the threshold itself.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\sigma_1,\ldots,\sigma_n$ be independent uniform elements of $[q]=\{1,\ldots,q\}$. Conditional on the labels, the graph $G$ has independent edges, with probabilities $a/n$ within a class and $b/n$ between classes. For estimators with values in $[q]^n$ the best expected accuracy is
+\begin{equation}\label{eq:acc}
+ A_n=\sup_{\widehat\sigma(G)}\E\max_{\tau\in S_q}\frac1n
+ \sum_{i=1}^n\ind\{\widehat\sigma_i(G)=\tau(\sigma_i)\}.
+\end{equation}
+The permutation is common to all vertices. Even if the classes can be distinguished with high accuracy, the posterior of any one label given $G$ is uniform.
+
+Gu and Polyanskiy~\cite[(3)]{GP} ask for the value of \eqref{eq:acc} in the sparse limit. The prediction of Decelle, Krzakala, Moore and Zdeborov\'a~\cite{DKMZ} involves choosing a state of the posterior and taking the most likely label separately at each vertex. On a tree the marginal probabilities can be found by belief propagation. To use this recursion on a graph, one needs to orient the labels consistently across neighborhoods and determine which solution of the recursion describes the graph. Chin and Sly~\cite[Theorem 1.4 and Corollary 1.5]{CS} give optimal algorithms in a high signal regime. Gu and Polyanskiy~\cite[Theorem 5]{GP} prove a tree formula under conditions on the signal, the tree recursion and an initial recovery algorithm.
+
+The question of whether there is any advantage over random guessing can also be studied through overlaps and mutual information~\cite{MSS}. We use weak recovery to mean an advantage bounded away from zero in expected accuracy. Coja-Oghlan, Krzakala, Perkins and Zdeborov\'a~\cite[Theorem 1.3]{COKPZ} give a variational threshold in the disassortative model. For the entropy of general sparse block models, Erichsen~\cite[Theorem 5]{Eri} proves a variational formula that allows more than one maximizing fixed point. At a crossing of two values the leading entropy leaves open the relative frequencies with which the two predictions for the accuracy should be used.
+
+We give a formula that applies also at such a crossing. Put
+\[
+ d=\frac{a+(q-1)b}{q},\qquad t=\frac d2,\qquad
+ \lambda=\frac{a-b}{qd},\qquad \pi=q^{-1}\one .
+\]
+Write $\Delta$ for the probability simplex on $[q]$ and $\M$ for the laws on $\Delta$ with mean $\pi$. With $p,r\in\Delta$, put
+\[
+ v(p)=(1-\lambda)\one+q\lambda p,\qquad
+ W(r,p)=r\cdot v(p),\qquad W_{ij}=W(e_i,e_j),\qquad
+ \Lambda(z)=z\log z-z+1 .
+\]
+Here $e_i$ is a unit vector. In particular $dW_{ii}=a$ and $dW_{ij}=b$ for $i\ne j$.
+
+For $\mu\in\M$ consider a root of uniform color $c$. Conditional on $c$, its reports form a Poisson process on $\Delta$ of intensity $d v_c(p)\mu(dp)$. For the resulting list $\mathcal R$ define
+\[
+ L_j(\mathcal R)=\prod_{p\in\mathcal R}v_j(p),\qquad
+ S(\mathcal R)=q^{-1}\sum_j L_j(\mathcal R),\qquad
+ P_j(\mathcal R)=L_j(\mathcal R)/(qS(\mathcal R)).
+\]
+The total intensity is $d$ for each color, so $P$ is the posterior vector of the root. Define
+\begin{align}
+ B(\mu)&=\Law(P),&
+ H(\mu)&=\iint\Lambda(W(p,r))\,\mu(dp)\mu(dr),\nonumber\\
+ J(\mu)&=\E\log S-tH(\mu),&
+ \Opt&=\argmax_{\mu\in\M,\ B(\mu)=\mu} J(\mu).
+ \label{eq:object}
+\end{align}
+The set $\Opt$ is nonempty and compact. It is a singleton at every positive point of differentiability of the limiting graph divergence as a function of $t$ at fixed $\lambda\ne0$~\cite[Theorem 18]{Eri}.
+
+\subsection*{The Gaussian process}
+The covariance has contributions from the random numbers of vertices in each class and from the random edges. For the first, let $\varphi$ run through an orthonormal basis of the mean-zero functions on $[q]$ in $L^2(\pi)$. Set
+\begin{equation}\label{eq:colorV}
+ V_\varphi(\mu)=\E[\varphi(c)\log S(\mathcal R)] .
+\end{equation}
+A second term in the covariance measures the effect of adding an edge. It uses the following pair of rooted trees. Pick their root colors $(i,j)$ with probabilities $W_{ij}/q^2$. Conditional on these root colors, the two trees grow independently. In each tree, a vertex of color $a$ has independent Poisson numbers of children of each color $b$, of respective means $dW_{ab}/q$. Branching at different vertices is independent.
+
+For a solution of $B(\mu)=\mu$ write $\mu_i(dp)=q p_i\mu(dp)$. On each tree use messages with the following joint distribution. Up to any given depth, assign independent messages of laws $\mu_i$ to the vertices of color $i$ at that depth, conditionally on the truncated tree and its colors. Each earlier vertex sends the normalized product of the vectors $v(p)$ from its children's messages $p$, with the empty product giving $\pi$ after normalization. These finite-dimensional distributions are consistent. Indeed at color $a$ the children's messages have intensity
+\[
+ \sum_b (dW_{ab}/q)\mu_b(dp)=d v_a(p)\mu(dp).
+\]
+The outgoing message therefore has law $\mu_a$, by $B(\mu)=\mu$ and the posterior identity. This specifies the law jointly with the entire tree, including on infinite trees. Write $P^{\rm L},P^{\rm R}$ for the messages at the two roots, using independent constructions given the root colors.
+
+Choose $r$ uniformly on $[0,1]$, independently. Conditional on $r$, retain each tree edge independently with probability $r$ and observe only $r$ and the two resulting root components, including their colors. Let $\omega$ denote this observation, and set
+\begin{equation}\label{eq:treeobs}
+ G_\mu(\omega)=\E_\mu[\log W(P^{\rm L},P^{\rm R})\mid\omega].
+\end{equation}
+The law of $\omega$ is the same for all $\mu$. Our selection rule uses a centered Gaussian process $(\mathcal G_\mu)_{\mu\in\Opt}$ with covariance
+\begin{equation}\label{eq:cov}
+ \E[\mathcal G_\mu\mathcal G_\nu]
+ =\sum_\varphi V_\varphi(\mu)V_\varphi(\nu)+t\,\E_\omega[G_\mu(\omega)G_\nu(\omega)] .
+\end{equation}
+Both terms are inner products of square-integrable functions.
+
+\begin{theorem}\label{th:main}
+For every fixed $q\ge3$ and $a,b>0$ with $a\ne b$, the process in \eqref{eq:cov} has a continuous version for the weak topology on $\Opt$. In this version there is almost surely a unique law $\mu_Z$ maximizing $\mathcal G_\mu$ over $\mu\in\Opt$, and
+\begin{equation}\label{eq:answer}
+ \lim_{n\to\infty}A_n=\E\int_\Delta \max_{1\le c\le q}p_c\,\mu_Z(dp).
+\end{equation}
+For $a=b$ the limit is $1/q$.
+\end{theorem}
+
+In particular, at a unique maximizing law the answer is the accuracy of just one root experiment. If there are exactly two maximizing laws, each is chosen with probability $1/2$. For a larger set the joint covariance matters.
+
+The formula also gives a criterion for weak recovery at the transition itself. At fixed $\lambda\ne0$ let $\mathcal C(t,0)$ denote the maximum in \eqref{eq:object}, and put $d_*=\inf\{d>0:\mathcal C(d/2,0)>0\}$. Erichsen~\cite[Corollary 3]{Eri} identifies $d_*$ as the weak recovery threshold, with the cases of strict inequality on either side. The Kesten--Stigum value is $\lambda^{-2}$. Abbe and Sandon~\cite{AS} and Banks, Moore, Neeman and Netrapalli~\cite{BMNN} give regimes of weak recovery below this value.
+
+\begin{corollary}\label[corollary]{co:threshold}
+For $a\ne b$, the limiting accuracy is strictly greater than $1/q$ if and only if $\Opt$ contains a law other than $\delta_\pi$, equivalently if $\partial_t^+ \mathcal C(t,0)>0$. In particular, if $0<d_*<\lambda^{-2}$ then the limiting accuracy at $d=d_*$ is strictly greater than $1/q$. For every $q\ge5$ and $-1/(q-1)<\lambda<1$, $\lambda\ne0$, one has $0<d_*<\lambda^{-2}$.
+\end{corollary}
+
+The last assertion follows from the cubic variation of the Bethe functional at the uninformative law. Its use requires an estimate on the value at a trial law which need not solve the fixed point equation. We prove the corollary after the proof of \cref{th:main}.
+
+\subsection*{Outline of the proof}
+A graph can distinguish two posterior vectors through the probability that their labels agree. After a small number of noisy observations, the resulting matrix of probabilities is close to a Gram matrix. The fixed point equation determines the convex hull of the vectors and reduces the orthogonal ambiguity of this matrix to one permutation. This accounts for the maximization in \eqref{eq:acc}.
+
+The main difficulty is identifying the law on a given graph. For example, let $L_n(t')$ be the log marginal likelihood ratio of the Poisson graph with means $2t'W_{\sigma_i\sigma_j}/n$ against the independent Poisson graph with means $2t'/n$, evaluated under the model at $t'$. Writing $\mathcal C=\max_{B\mu=\mu}J(\mu)$ at time $t$, we will prove
+\[
+ \lim_{n\to\infty}\frac{\E L_n(t+h/\sqrt n)-n\mathcal C}{\sqrt n}
+ =\E\max_{\mu\in\Opt}\{\mathcal G_\mu+hH(\mu)\}.
+\]
+The version with additional observations at individual vertices, \cref{pr:window}, distinguishes laws by all their moments.  We first prove a quadratic bound on the Bethe functional near its fixed points and show that $H(\mu-\nu)>0$ for distinct optimizing laws, extending $H$ as a quadratic form. Global convexity of $H$ can fail for positive $\lambda$. The proof uses the derivative of the posterior update on the simplex and an experiment with two observed groups of vertices.
+
+The finite graph argument compares the cost of adding a vertex with the gain from adding observations. A joint comparison in the number of vertices and the intensities controls the centering on the scale $\sqrt n$. At this scale the random part can be described using colored forests. We identify its derivatives by inserting edges and by changing the color of a vertex. Finally the strict inequality on optimizing laws makes it possible to follow a direction selecting any one of them. The resulting formula for the mean log likelihood in the window is an expected Gaussian maximum. Its directional derivatives give \eqref{eq:answer}.
+
+\section{Poisson observations and the Bethe functional}\label{sec:exp}
+
+Throughout the proof $-1/(q-1)<\lambda<1$ and $\lambda\ne0$. All multipliers $v_i(p)$ lie in a fixed interval $[b_-,b_+]$ with $b_->0$. Constants may depend on $q,\lambda$ and upper bounds on the intensities. A finite positive measure $x$ on $\Delta$ is called balanced if $\int p\,x(dp)=|x|\pi$, where $|x|$ is its mass. The cone of these measures is denoted by $\XX$. A site of color $c$ with exposure $x$ receives reports of intensity $v_c(p)x(dp)$, independently of all other observations conditional on the labels. For the one-site experiment let $F_0(x)=\E\log S$ and $\PP(x)=\Law(P)$ with the notation of the introduction. The null intensity is $x$.
+
+We use the symmetric bilinear form
+\[
+ H(\rho,\eta)=\iint \Lambda(W(p,r))\,\rho(dp)\eta(dr),
+ \qquad H(\rho)=H(\rho,\rho),\qquad g_x(\rho)=H(x,\rho).
+\]
+In particular $g_{\delta_z}(\rho)$ is defined even when $\delta_z$ is unbalanced. For a fixed contrast $\lambda$ and parameters $(t,x)$ with $t\ge0$, write
+\begin{align}
+ B_{t,x}(\nu)&=\PP(x+2t\nu),&
+ J_{t,x}(\nu)&=F_0(x+2t\nu)-tH(\nu),\label{eq:bj}\\
+ \mathcal C(t,x)&=\max_{B_{t,x}(\nu)=\nu} J_{t,x}(\nu),&
+ \Opt(t,x)&=\{\nu:B_{t,x}(\nu)=\nu,\ J_{t,x}(\nu)=\mathcal C(t,x)\}.\nonumber
+\end{align}
+For fixed parameters we suppress subscripts and arguments, writing $\mathcal C$ for the maximum. We use $C$ for a finite constant which may change between estimates. Expressions in the introduction use $x=0$.
+
+In the Poisson graph experiment the counts on unordered pairs of distinct vertices have means $2tW_{\sigma_i\sigma_j}/n$. We also give every vertex exposure $x$. Write $Y$ for the data, $Q$ for the law with all multipliers replaced by one, and
+\[
+ L_n(t,x)=\log\frac{d\Law(Y)}{dQ}(Y),\qquad
+ f_n(t,x)=\frac1n\E L_n(t,x),\qquad p_i=\Prob(\sigma_i=\cdot\mid Y),\quad
+ \widehat\nu=\frac1n\sum_i\delta_{p_i}.
+\]
+A bracket denotes conditional expectation given $Y$, and $\widehat W_{ij}=\la W_{\sigma_i\sigma_j}\ra$. We use the following consequences of the Poisson experiment.
+\begin{equation}\label{eq:slopes}
+ \partial_t f_n=\frac1{n^2}\sum_{i\ne j}\E\Lambda(\widehat W_{ij}),
+ \qquad \partial_z f_n=\E g_z(\widehat\nu),\quad z\in\XX .
+\end{equation}
+Here $\partial_z$ increases $x$ in direction $z$. The one-site formula is $\partial_z F_0(x)=g_z(\PP(x))$. These identities follow by inserting an infinitesimal Poisson increment~\cite[(6), (18)]{Eri}. Each derivative increases weakly with any of the observation intensities, since the new posterior has conditional mean equal to the old one. In particular the functions are convex separately along the time direction and all positive exposure directions. More generally, adding a fixed experiment has a greater or equal gain in marginal divergence after another independent experiment, where independence is conditional on the hidden variables. The difference is a conditional mutual information.
+
+By~\cite[Theorem 5]{Eri},
+\begin{equation}\label{eq:leading}
+ f_n(t,x)\ \longrightarrow\ \mathcal C(t,x).
+\end{equation}
+The two orientations in that theorem can be pooled, and deleting the loops costs $O(1/n)$ per site. The convergence is uniform on bounded sets of parameters in the weak topology. Indeed, the time and mass derivatives are bounded, and moving the reports through a coupling costs at most a constant times its integrated distance by \eqref{eq:slopes}, applied along the segment between the two exposures. The same argument will be used for signed derivatives along feasible segments. Bounded sets with closed mass bounds are compact. The one-site functions and their derivatives against any fixed finite list of smooth tests are continuous, by summing over the Poisson number of reports.
+
+\subsection{Comparison of experiments}
+
+For $\rho,\nu\in\M$ write $\rho\preceq\nu$ if there is a coupling $(p,p')$ with these laws and $\E[p'\mid p]=p$. An increase in this order is a refinement of the information in a report. We use monotonicity of $B$ in the input, time and added exposure, and the following ascent inequality~\cite[Lemmas 6--8]{Eri}. If $\nu$ and $B\nu$ are comparable, then
+\begin{equation}\label{eq:asc}
+ J(\nu)+t H(B\nu-\nu)\ \le\ J(B\nu)\ \le\ \mathcal C(t,x).
+\end{equation}
+Here and below two laws are comparable when one precedes the other in $\preceq$. The same reasoning works for iteration from a comparable pair. In fact a monotone sequence of laws converges, since the order is closed and
+\[
+ A(\nu)-A(\rho)=\E|p'-p|^2,\qquad A(\rho)=\int |p|^2\,\rho(dp).
+\]
+In particular all fixed-point sets in \eqref{eq:bj} are nonempty. We record a quantitative form of strictness for this model.
+
+\begin{lemma}\label[lemma]{le:ordered}
+There is $c>0$ such that $H(\nu-\rho)\ge c(A(\nu)-A(\rho))^2$ whenever $\rho\preceq\nu$. For any twice continuously differentiable $f$,
+\[
+ |(\nu-\rho)f|\le \tfrac12\|\D^2 f\|_\infty (A(\nu)-A(\rho)).
+\]
+\end{lemma}
+\begin{proof}
+The second assertion follows by Taylor expansion in the coupling. For the first take two independent copies $(p,p')$, $(r,r')$ and put $a=p'-p$, $b=r'-r$. Conditional on $p,r$, the mixed difference of $\Lambda(W)$ is the divergence between the densities $W(p',r')$ and $W(p',r)W(p,r')/W(p,r)$ of equal mass. All quantities are bounded above and away from zero. Thus it bounds from below a positive constant times the conditional mean square of
+\[
+ q\lambda\left(a\cdot b-\frac{q\lambda(a\cdot r)(p\cdot b)}{W(p,r)}\right).
+\]
+With $a,b$ replaced by unit tangent vectors, the expression in parentheses is strictly positive on the diagonal $p=r,\ a=b$, since $W(p,p)=1+q\lambda|p-\pi|^2$. A finite cover of the compact space of points and unit directions gives a partition into finitely many sets on each of which two such arguments have a uniform positive lower bound. Summing the squares of the masses weighted by $|a|^2$ proves the assertion.
+\end{proof}
+
+For a fixed law $\mu$, group two colors together if $p_i=p_j$ almost surely under $\mu$. Let $P_\mu$ be the subset of $\Delta$ defined by these equalities, and let $\Pi$ be orthogonal projection onto it, given by averaging in each group. We call these sets groups of colors only in describing the fixed law.
+
+\begin{lemma}\label[lemma]{le:support}
+The support of a fixed law at $t>0$ is $P_\mu$. Every report supplied by $x$ is constant within each group, up to an $x$-null set.
+\end{lemma}
+\begin{proof}
+We use the log likelihood coordinates of~\cite[Section 9.2]{Eri}, allowing a partition into groups of unequal sizes. The empty list gives $\pi$. A single report at $p$ gives $\pi+\lambda(p-\pi)$, so the assertion about $x$ follows. Every finite product of likelihood vectors of reports in the support, normalized to sum one, is in the support. This follows by taking neighborhoods in the positive-probability event of the indicated number of reports.
+
+The measures $v_i(p)\mu(dp)$ are probability laws and are distinct for different groups. Repeating independent reports typical for one of them sends the likelihood ratio against each other group to infinity, by the strict positivity of the corresponding relative entropies. Thus the uniform vector on each group is in the support. In log likelihood coordinates modulo constants the allowed finite products give an additive semigroup. Iterating the single-report map gives, for each of these uniform vectors $p$, increments $\log(\one+\lambda^{2j}(qp-\one))$ componentwise. Taking $\lfloor s/\lambda^{2j}\rfloor$ copies gives every ray $s(qp-\one)$, $s\ge0$, in the closure. These directions span the group-constant tangent space and have a strictly positive linear dependence. Exponentiating and normalizing gives the relative interior of $P_\mu$ and hence its closure.
+\end{proof}
+
+\subsection{Two estimates on the variational problem}
+
+We will need information at a finer scale than \eqref{eq:leading}. For a signed measure $\eta$ on $\Delta$ use $\|\eta\|_k=\sup_{\|f\|_{C^k}\le1}|\eta f|$, in affine coordinates. On probabilities this norm metrizes weak convergence for $k\ge1$. Write
+\[
+ R_{t,x}(\nu)=B_{t,x}(\nu)-\nu .
+\]
+
+\begin{proposition}\label[proposition]{pr:quadratic}
+On any bounded set of parameters, for every sufficiently large fixed integer $k$ there is a finite $K$ such that, for all $\nu\in\M$ and $\alpha\in\Opt(t,x)$,
+\begin{align}
+ J_{t,x}(\nu)&\le \mathcal C(t,x)+K\|R_{t,x}(\nu)\|_k^2,\label{eq:upperJ}\\
+ H(\nu-\alpha)&\ge-K\big(\|R_{t,x}(\nu)\|_k^2+(\mathcal C(t,x)-J_{t,x}(\nu))_+\big).
+ \label{eq:lowerH}
+\end{align}
+For distinct $\alpha,\beta\in\Opt(t,x)$ we have $H(\alpha-\beta)>0$.
+\end{proposition}
+
+We prove \cref{pr:quadratic} in the next two sections. The first bound controls points that are only approximately fixed. For example, a random empirical distribution need not be comparable to its update. The second estimates the cost of using the supporting direction of an optimizer at such an empirical distribution.
+
+\section{The derivative at a maximizing law}\label{sec:spectrum}
+
+The possible degeneracy of a maximum is relevant in \eqref{eq:upperJ}. We will show that all directions with eigenvalue one for the linearized update have positive quadratic form $H$. The proof distinguishes changes on $P_\mu$ from changes that separate colors within a group.
+
+\subsection{Differentiating the update}
+
+Write $E=\{h\in\R^q:\sum_i h_i=0\}$ and let $\mathcal E_k$ be the completion for $\|\cdot\|_k$ of signed measures of mass and first moment zero. The pairing $H$ is continuous on this space by smoothness of its kernel, including mixed derivatives. For $r,p\in\Delta$ put
+\[
+ \Phi_r(p)=\frac{r\circ v(p)}{W(r,p)},\qquad
+ (\mathcal D_\nu\eta) f=d\iint W(r,p) f(\Phi_r(p))\,\eta(dp)\,(B\nu)(dr),
+\]
+where $\circ$ denotes componentwise multiplication. The second expression is the derivative of $B$ in a mass- and mean-preserving direction $\eta$. Indeed an extra report $p$ changes a posterior $r$ to $\Phi_r(p)$ with multiplier $W(r,p)$. The subtracted term for the original posterior vanishes on integration against $\eta$. In particular
+\begin{align}
+ B\nu'-B\nu&=\int_0^1\mathcal D_{(1-s)\nu+s\nu'}(\nu'-\nu)\dd s,
+ & \D J(\nu)[\eta]&=d H(R(\nu),\eta).
+ \label{eq:linear}
+\end{align}
+The operators are uniformly bounded on $\mathcal E_k$. The integral formula first holds on smooth tests and then in the completion. For fixed smooth $f$, the higher derivatives of $(B\nu)f$ in $j$ directions are obtained by adding $j$ reports to $r$ with weight
+\[
+ M=\sum_i r_i\prod_{l=1}^j v_i(p_l)
+\]
+and applying $f$ to the normalized summands, with factor $d^j$. Along feasible segments this gives Taylor bounds of order $j$ by a constant times the product of the $j$ dual norms, using $k$ derivatives in each report. We use such bounds for smooth tests, without asserting differentiability in operator norm.
+
+For $\eta\in\mathcal E_k$ put $g^\eta(p)=H(\delta_p,\eta)$ and
+\[
+ \Gamma_\eta(p)=\D^2g^\eta(p),\qquad
+ \Gamma_\eta(p)[h,h]=(q\lambda)^2\int\frac{(h\cdot z)^2}{W(p,z)}\,\eta(dz).
+\]
+Integrals against elements of the completion mean evaluation on the indicated tests. The map $\eta\mapsto\Gamma_\eta$ is injective. In fact if $g^\eta$ is affine, expansion around $\pi$ gives all moments of order at least two by polarization. Polynomials are dense in $C^k$ on a simplex, for instance by the Bernstein polynomials. The value and differential at $\pi$ vanish by the zero moments.
+
+Symmetry of $H(\eta,\mathcal D_\nu\xi)$ in $\eta,\xi$ follows from the identity
+\[
+ W(r,p) W(\Phi_r(p),z)=\sum_i r_i v_i(p)v_i(z).
+\]
+After multiplying $\Lambda(W(\Phi_r(p),z))$ by $W(r,p)$, the terms in addition to $\Lambda$ of the right side are affine in $z$. Differentiating twice gives the intertwining identity
+\begin{align}
+ \Gamma_{\mathcal D_\nu\eta}&=\mathcal L_{B\nu}\Gamma_\eta,\label{eq:intertwine}\\
+ (\mathcal L_\xi U)(p)[h,h]
+ &=d\int W(r,p)\,U(\Phi_r(p))[\D\Phi_r(p)h,\D\Phi_r(p)h]\,\xi(dr).\nonumber
+\end{align}
+Consequently $B$ preserves the order $\Gamma_{\nu'-\nu}\ge0$ of positive semidefinite fields, by \eqref{eq:linear}. When a group-constant simplex is preserved by $B$, this argument applies also to inputs supported on that simplex, testing the fields there on its own tangent space. This order contains the information order, since $(h\cdot z)^2/W(p,z)$ is convex in $z$.
+
+We spell out one operator approximation used below. At a fixed law $\mu$ write
+\[
+ D_*=\mathcal D_\mu,\qquad S_*=(\Id+D_*)/2,\qquad T(\nu)=(\nu+B\nu)/2 .
+\]
+An operator carrying a difference of two inputs to the difference of their $T$-updates is the segment average of $(\Id+\mathcal D_\nu)/2$ in \eqref{eq:linear}.
+
+\begin{lemma}\label[lemma]{le:approx}
+For sufficiently large $k$, the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item The part of the spectrum of $S_*$ outside a disk of radius strictly smaller than one consists of isolated eigenvalues of finite multiplicity, with no accumulation outside the disk.
+\item For any $\epsilon>0$ and any sufficiently large fixed $m$, a product of $m$ difference operators for $T$, with all parameters sufficiently close to $(t,x)$ and inputs sufficiently close to $\mu$, differs from $S_*^m$ by at most $\epsilon$ in operator norm. For a fixed number of factors the convergence on each fixed vector holds without a lower bound on the number of factors.
+\end{enumerate}
+The same statements hold for a finite product of independent systems at the base point when, in the perturbed system, the input laws in $B$ are replaced by convex mixtures tending to their respective inputs.
+\end{lemma}
+
+\begin{proof}
+The adjoint of a product of $l$ undamped derivatives averages functions of the form
+\[
+ d^l Z(p) f(\phi(p)),\qquad
+ Z(p)=\one^\top M p,\qquad \phi(p)=M p/Z(p),
+\]
+where $M$ is the product of the $l$ matrices $\diag(r) (W_{ij})$ for the successive reports $r$. With varying times one uses the product of the degrees instead. For $l\ge1$, $Z(p)/Z(p')$ lies between $b_-/b_+$ and $b_+/b_-$, by the first matrix. The average of $Z(p)$ is one, since every report law has mean $\pi$. There are $c<\infty$ and $\gamma<1$, independent of the reports, such that
+\begin{equation}\label{eq:projective}
+ \sup_p\|\D\phi(p)\|\le c\gamma^{l-1}.
+\end{equation}
+Indeed the first step bounds the oscillation of the logarithmic derivative on the nonzero coordinates by a constant times the length of the initial direction. At each subsequent step the logarithmic derivatives before normalization are row averages of the preceding ones. Each row of averaging weights dominates $b_-/b_+$ times the current probability vector. Their oscillation therefore contracts by the factor $1-b_-/b_+$. Normalization subtracts a constant, and zero output entries can simply be omitted. This also bounds the ordinary derivative. Higher derivatives of the fractional linear map are bounded at every fixed order, by the bound on the ratios of $Z$.
+
+In the $C^k$ norm the coefficient of the highest derivative of $f$ is thus bounded by $c_k d_{\max}^l\gamma^{k(l-1)}$, for a common upper bound $d_{\max}$. The remaining terms are bounded by $c_{k,l}\|f\|_{C^{k-1}}$. Choose $k$ with $d_{\max}\gamma^k<1$. For the damped products the binomial average of the highest-order bounds tends to zero, including the identity term of weight $2^{-m}$. A Bernstein polynomial operator of degree $N$ on tests has bounded $C^k$ norm uniformly in $N$ and converges to the identity in norm from $C^k$ to $C^{k-1}$. These two assertions follow by writing its derivatives as averages of scaled finite differences and using the multinomial variance for the derivatives of order at most $k-1$. It preserves affine functions.
+
+It follows that a sufficiently long fixed product is within any prescribed positive error of its finite-rank approximation obtained by applying this polynomial operator to the test first. For fixed $m,N$ the latter operators are continuous in the parameters and laws in operator norm. Indeed only finitely many polynomials are involved, and the integrands and their derivatives in $p$ are continuous on compact sets. This proves the product assertion, including mixtures by expanding over the successive choices of the input index. Strong convergence for a fixed length follows first on finite sums of point masses by weak convergence of bounded measures and then by density and uniform boundedness. For (i), some power of $S_*$ is a finite-rank operator plus an operator of norm less than one. Outside the latter disk the resolvent question reduces, by factoring out the invertible part, to a finite determinant analytic there and nonzero at infinity. The assertion follows by spectral mapping.
+\end{proof}
+
+\subsection{Positive operators on the simplex}
+
+Suppose $t>0$. Write $P=P_\mu$ and decompose $E$ orthogonally as
+\[
+ E=E_0\oplus\bigoplus_I E_I ,
+\]
+where $E_0$ is the tangent space of $P$, and $E_I$ consists of zero-sum vectors supported on a group $I$ of size at least two. The projections onto $E_I$ are denoted by $Q_I$. For $r,p\in P$, the derivative of $\Phi_r$ preserves this decomposition and acts on $E_I$ by the scalar $q\lambda r_i/W(r,p)$ for $i\in I$. The diagonal blocks of $\mathcal L_\mu$ on $P$ are the operator $\mathcal L_0$ of \eqref{eq:intertwine} restricted to $E_0$, when nonzero, and copies of
+\begin{equation}\label{eq:split}
+ (\mathcal L_I f)(p)=d(q\lambda)^2\int \frac{r_i^2}{W(r,p)} f(\Phi_r(p))\,\mu(dr),\qquad i\in I.
+\end{equation}
+All operators here act on continuous fields.
+
+\begin{lemma}\label[lemma]{le:perron}
+Each diagonal operator has a positive spectral radius $\rho_j$ and a strictly positive eigenfunction at this radius, positive definite for $\mathcal L_0$. The eigenspace there is simple. For $\mathcal L_0$ there is a positive semidefinite matrix measure $\Xi$ on $P$ of total trace one such that
+\[
+ e_0 f=\int_P \tr(\D^2_{E_0} f(r)\,\Xi(dr)),\qquad D_*e_0=\rho_0 e_0 .
+\]
+For each $I$ there is a probability $\xi_I$ on $P$ such that for every symmetric matrix $U$ on $E_I$,
+\[
+ e_I^U f=\int_P \tr(U\D^2_{E_I} f(r))\,\xi_I(dr),\qquad D_*e_I^U=\rho_I e_I^U.
+\]
+These elements belong to $\mathcal E_k$. The function $g^{e_0}$ depends only on $\Pi p$ and is strongly convex on $P$, and
+\begin{equation}\label{eq:splitg}
+ g^{e_I^U}(p)=(q\lambda)^2 (Q_I p)^\top U(Q_I p)\int_P\frac{\xi_I(dz)}{W(z,p)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The scalar operator maps a nonzero nonnegative continuous function to a strictly positive function, since the support is $P$ and $r\mapsto\Phi_r(p)$ maps its relative interior onto itself. The square of $\mathcal L_0$ maps every nonzero positive semidefinite field to a positive definite one. To see this, fix $p$ and a nonzero direction $h\in E_0$. At a possible first output $z$ the direction is
+\[
+ q\lambda z\circ (w-(w\cdot z)\one),\qquad w_i=h_i/v_i(p).
+\]
+At a prescribed interior second output $y$, the second direction is obtained by dividing the first direction by $v(z)$ componentwise and applying $q\lambda(\diag(y)-yy^\top)$. These directions span $E_0$. In fact on an edge between any two groups on which $w$ differs, the first direction runs through nonzero multiples of the difference of the two group barycenters. Division by $v(z)$ varies the ratio of their coefficients, since $\lambda\ne0$. Such pairs meet every group, since $w$ is nonconstant. Interior approximations to the edges suffice. Full support now proves the assertion.
+
+The adjoint of each positive operator has a positive eigenmeasure by the Schauder fixed point theorem, normalizing the image to have total trace one. The denominator is bounded below by the contribution of the atom $\pi$ of $\mu$. For the matrix operator the compact convex set used here consists of positive semidefinite matrix measures of total trace one in the weak topology. The Hessian of $W(r,p)f(\Phi_r(p))$ is the weighted pullback of the Hessian of $f$, since the multiplier and the unnormalized map are affine. For example, if $\mathcal L_0^*\Xi=\rho_0\Xi$, then
+\[
+ (D_*e_0)f
+ =\int_P\tr\!\left(\mathcal L_0(\D^2_{E_0}f)\dd\Xi\right)
+ =\rho_0 e_0 f .
+\]
+The scalar adjoints give the $e_I^U$ by the same Hessian identity. Second derivative evaluations are in the completion for $k\ge3$, by approximation from the interior and second differences.
+
+For $e_0$, the field $\Gamma_{e_0}$ on $P$ is positive semidefinite by convexity of the perspective of a square, and nonzero by injectivity on the smaller simplex. By \eqref{eq:intertwine} and the preceding strict positivity it is positive definite. Formula \eqref{eq:splitg} follows by differentiation and similarly gives a strictly positive eigenfunction of $\mathcal L_I$. Order comparison with multiples of a strictly positive field bounds the powers of each operator divided by its eigenvalue to the corresponding power. This proves the spectral radius assertion. Subtracting a largest possible multiple of the positive eigenfunction from any real eigenfunction at the same eigenvalue, and using strict positivity once more, proves simplicity.
+\end{proof}
+
+\subsection{Stability and equality cases}
+
+The following observation will be used several times. Starting at an optimizer $\mu$, increase $t$ by $\epsilon$ or add exposure $\epsilon z$, with $z$ fixed. Iterate the new update from $\mu$. The iterations are increasing, and each step changes $A$ by at most $O(\sqrt\epsilon)$ by \eqref{eq:asc}, \cref{le:ordered} and the Lipschitz bounds on $\mathcal C,J$. The analogous assertion holds on decreasing $t$. At every step the new value of $J$ differs from the old optimum by $O(\epsilon)$. If the limiting laws of these iterations do not tend to $\mu$ as $\epsilon\downarrow0$, the intermediate steps, along a subsequence, give ordered optimizers of the original problem arbitrarily close to $\mu$ on that side. Indeed one can prescribe an intermediate value of $A$, take the first step crossing it and use compactness and the bound on step size. If the limiting laws do tend to $\mu$, they are upper solutions $B\nu\preceq\nu$ for an increase, or lower solutions $\nu\preceq B\nu$ for a decrease. Symmetries preserved by the iterations hold in either case.
+
+\begin{lemma}\label[lemma]{le:stability}
+At a maximizing law all the radii of \cref{le:perron} are at most one. The powers of $S_*$ converge in operator norm to a projection $P_*$ onto $\ker(\Id-D_*)$. This kernel is the direct sum of the spaces in \cref{le:perron} with $\rho_j=1$, and $H$ is positive definite on it.
+\end{lemma}
+\begin{proof}
+When $E_0$ is nonzero, varying $t$ upwards gives distinct upper solutions arbitrarily close to $\mu$ supported in $P$, by the preceding observation. An additional report is strictly informative since the posterior is in the relative interior almost surely and $\mu\ne\delta_\pi$. For $\eta=\nu-\mu$ with such an upper solution,
+\[
+ 0\ge R(\nu)g^{e_0}
+   =(\rho_0-1)\eta g^{e_0}+O(\|\eta\|_k^2).
+\]
+Here and below we use symmetry of $H(\cdot,D_*\cdot)$. The positive term $\eta g^{e_0}$ is at least a constant times $\|\eta\|_k$ by strong convexity on $P$ and \cref{le:ordered}. Thus $\rho_0\le1$.
+
+For a group $I$, add a balanced exposure $\epsilon z$ whose reports vary only by deviations in $E_I$, symmetrically under permutations within $I$. One can use the uniform mixture of $\pi+\delta(e_i-|I|^{-1}\ind_I)$, $i\in I$, with small $\delta>0$. All iterates $\nu$ are invariant under these permutations and retain the other equalities. Put $g=g^{e_I^{\Id}}$, $w(\nu)=\nu g$. By symmetry $\Pi_\#\nu\preceq\nu$ and $\|\nu-\Pi_\#\nu\|_k\le Cw(\nu)$, by \eqref{eq:splitg}. The update at $\Pi_\#\nu$ stays on $P$. For $\nu$ close to $\mu$,
+\[
+ (B\nu)g=(\rho_I+o(1))w(\nu).
+\]
+This follows by integrating the derivative between $\Pi_\#\nu$ and $\nu$, using continuity in $C^k$ of the adjoint on the fixed smooth test $g$. The extra exposure adds at least $c\epsilon$ to this expression by the one-report formula at $\mu$, uniformly nearby. If $\rho_I>1$, until a fixed small neighborhood is left each step would increase $w$ to at least $(1+c')w+c\epsilon$ for some $c'>0$. Thus an exit would occur in $O(\log(1/\epsilon))$ steps. On the other hand, after this many steps the change in $A$ is $O(\sqrt\epsilon\log(1/\epsilon))$ and by the order of the iterates the squared displacement in a martingale coupling is equally small. This precludes the exit.
+
+On $P$, use the positive eigenfields from \cref{le:perron} as metrics on $E_0$ and the $E_I$. The mixed blocks of $\mathcal L_\mu$ have norm at most the geometric mean of the two radii by Cauchy--Schwarz. The inequality is strict when both radii are one. For unit vectors in the two metrics equality would require proportional lengths of their images for all $r$ in the support. At the barycenter of one of the two groups the corresponding within-group derivative is nonzero, whereas the other derivative vanishes. The same argument works for a group and $E_0$. Compactness gives strictness in norm.
+
+On the full simplex the powers of $\mathcal L_\mu$ remain bounded. In the notation of \cref{le:approx}, a product starting in $P$ stays in $P$, and $\phi(p)$ is within $O(\gamma^{l-1})$ of $P$. If $p_0=\Pi p$, the derivative at $p$ is the derivative at $p_0$ applied to
+\[
+ \frac{Z(p_0)}{Z(p)}
+ \left(h-\frac{Z(h)}{Z(p)}(p-p_0)\right).
+\]
+The operator inside this expression is uniformly bounded. Hence the norm of the averaged pullback at $p$ is bounded by a constant times the trace of the pullback of the identity at $p_0$, times the supremum norm of the field within $O(\gamma^{l-1})$ of $P$. In particular the powers send fields vanishing on $P$ to zero.
+
+By \eqref{eq:intertwine}, there can be no eigenvalue of $D_*$ of modulus greater than one, and no nontrivial Jordan chain at one. For an eigenvector at one, the field restricted to $P$ is a sum of the diagonal eigenfields just described. They are realized by the $e_0,e_I^U$ and determine the vector by the preceding paragraph and injectivity. The form $H$ on these spaces is positive definite by \cref{le:perron} and \eqref{eq:splitg}, with different spaces orthogonal. Finally \cref{le:approx}(i) applied to $S_*$ yields the norm convergence, since $(1+z)/2$ lies strictly inside the unit disk for $|z|\le1$, $z\ne1$.
+\end{proof}
+
+We next need strictness when a fixed law becomes more informative. A useful feature of the Poisson recursion is that two ordinary reports may occur with no others.
+
+\begin{lemma}\label[lemma]{le:refine}
+Suppose $\mu\prec\zeta$ are distinct ordered fixed laws at $t>0$. Then $\Gamma_{\zeta-\mu}$ is positive definite in the tangent space of $P_\zeta$ at every point of $P_\zeta$. If a group $I$ of $\mu$ remains undivided in $\zeta$, its radius in \eqref{eq:split} strictly increases. The first assertion holds also if the finer law has additional exposure or larger time, with both times positive.
+\end{lemma}
+\begin{proof}
+The equalities defining $P_\zeta$ also hold on $P_\mu$, by conditional expectation. Couple the two inputs by a martingale and use the report coupling of~\cite[Lemma 6]{Eri} at the root. More explicitly, each pair of reports $(r,r')$ has the coupled reference law tilted by $v_c(r')$ under color $c$. Dropping the finer component gives multiplier $v_c(r)$. Extra reports can be discarded. The two posterior vectors are consequently a martingale pair.
+
+For any positive vector $\ell$ and vector $h$ giving a nonconstant ratio on $P_\zeta$, the convex function $(h\cdot p)^2/(\ell\cdot p)$ has a strictly positive Jensen difference in this pair. Otherwise the ratio would be constant conditional on the entire coarse report list. Consider two ordinary reports, no other reports, and a coarse value of the first report for which there are two different possible fine values $r',r''$. Such conditional variation occurs on a set of positive measure. Given the second fine value $z$, equality of the two ratios for the posterior proportional to $v(r')\circ v(z)$ and that proportional to $v(r'')\circ v(z)$ holds for almost all $z$, hence for $z\in P_\zeta$. This reasoning is valid conditionally on the two coarse reports by independence under the reference law and strict positivity of the likelihoods. Aggregate $h,\ell$ by summing in each group of $\zeta$. Cross multiplication gives a homogeneous quadratic polynomial in the group entries of $v(z)$, zero on a relatively open subset of the normalizing hyperplane, hence identically zero. For every pair of groups with unequal ratios of the aggregated entries of $h,\ell$, the ratio of their entries in $v(r')$ and $v(r'')$ must therefore be the same. These pairs connect all the groups. Normalization forces $r'=r''$, a contradiction. This proves the first assertion.
+
+For the radius comparison, \eqref{eq:splitg} gives the positive eigenfunction
+\[
+ f(p)=\int W(z,p)^{-1}\xi_I(dz)
+\]
+of the old operator in \eqref{eq:split}. Its eigenfunction identity extends to $P_\zeta$ for the old operator, since on the right hand side of the identity only $\Pi p$ matters. In applying the new operator to $f$ one integrates against $\zeta$ in place of $\mu$ the functions
+\[
+ r\ \longmapsto\ \frac{r_i^2}{\sum_j r_j v_j(p)v_j(z)},\qquad i\in I .
+\]
+Their Jensen differences are strictly positive by the same argument, as $P_\zeta$ has at least two groups and $I$ is still a group. By compactness the ratio of the new output to $f$ is strictly larger than the old radius uniformly. Iteration proves the claim.
+\end{proof}
+
+\begin{lemma}\label[lemma]{le:notboth}
+At an optimizer with $E_0\ne0$, $\rho_0=1$ and $\rho_I=1$ cannot hold simultaneously.
+\end{lemma}
+\begin{proof}
+For three directions of zero mass and mean define
+\begin{align}
+ \mathcal B(u_1,u_2,u_3)
+ &=H(u_1,\D^2B(\mu)[u_2,u_3])\nonumber\\
+ &=d^2\int\Lambda\left(\sum_i r_i\prod_{j=1}^3v_i(p_j)\right)
+       \mu(dr)\prod_{j=1}^3u_j(dp_j).
+ \label{eq:third}
+\end{align}
+The identity is a scalar differentiation on a smooth test, as in \eqref{eq:intertwine}. In particular this form is symmetric. In the next expansions the linear term of $R(\mu+\eta)g^a$ vanishes whenever $D_*a=a$, since
+\[
+ H(a,(D_*-\Id)\eta)=H((D_*-\Id)a,\eta)=0 .
+\]
+
+Suppose both radii are one. For brevity write $e=e_0$, $b=e_I^{\Id}$ in this proof. First vary time on either side in the original group-constant simplex. This gives upper solutions above $\mu$ and lower solutions below $\mu$ arbitrarily close to it, allowing equality with their updates. For $\nu$ on either of these sequences, put $\eta=\nu-\mu$, $r_*=\|\eta\|_k$. By the left eigenfunction identity and strong convexity,
+\[
+ \|R(\nu)\|_k\le C|R(\nu)g^e|=O(r_*^2).
+\]
+The normalized differences approach the kernel in \cref{le:stability}. Indeed for fixed $m$, $\|T^m\nu-\nu\|_k=O_m(\|R(\nu)\|_k)$, and the difference $T^m\nu-T^m\mu$ is arbitrarily well approximated relative to $r_*$ by $P_*\eta$ on taking $m$ large and then $r_*$ small. Thus these normalized differences approach opposite nonzero multiples of $e$, since the other eigenvectors act on normal derivatives. Applying the two signs of $R(\nu)g^e$ to the second order Taylor expansion gives
+\[
+ \mathcal B(e,e,e)=0 .
+\]
+
+Now add the symmetric exposure separating $I$ from the proof of \cref{le:stability}. We obtain upper solutions $\nu\succ\mu$ arbitrarily close to $\mu$ with $w=\int |Q_I p|^2\nu(dp)>0$. If the iteration has a jump as the exposure tends to zero, the intermediate optimizers must separate $I$ by \cref{le:refine} and \cref{le:stability}. The other groups remain undivided. On this enlarged simplex $g^e+g^b$ is strongly convex. This follows from \eqref{eq:splitg}, as $g^e$ controls the projection on $E_0$ and the Hessian of $g^b$ is positive definite on $E_I$. Hence again $\|R(\nu)\|_k=O(r_*^2)$. Every sequence of $\eta/r_*$ has a subsequence converging into the kernel, by the long product argument above. Support in the enlarged simplex rules out components on other groups. Invariance under the permutations of $I$ makes the remaining within-group matrix scalar on $E_I$, since an invariant matrix has constant diagonal and constant off-diagonal entries. Thus a limit is a combination of $e,b$. Its two coefficients are nonnegative by applying the information order to $|\Pi p|^2$ and $|Q_I p|^2$, respectively.
+
+We have $\mathcal B(e,e,b)=0$ since the kernel with two arguments in $P$ ignores the remaining within-group coordinates. Furthermore
+\begin{equation}\label{eq:strictmixed}
+ \mathcal B(e,b,b)>0,\qquad
+ \mathcal B(e,b,\nu-\Pi_\#\nu)\ge c w .
+\end{equation}
+For the second inequality apply $b$ in \eqref{eq:third} by differentiating in its argument $z\in P$. For the remaining argument $y$ of $\nu-\Pi_\#\nu$, the integrand for the $e$ evaluation in $p$ becomes
+\[
+ d^2(q\lambda)^4 |Q_I y|^2 r_i^2
+ \frac{v_i(p)^2}{\sum_j r_j v_j(z)v_j(y)v_j(p)},\qquad i\in I .
+\]
+It vanishes on projected $y$. The last quotient has positive semidefinite Hessian in $p$. Its average with the factor $r_i^2$ is positive definite on $E_0$. Indeed equality in a direction would require the logarithmic derivative of $v_i(p)$ to equal that of the denominator for all interior $r$ in $P$. Varying the group masses gives the same logarithmic derivative for every group, so the direction is zero. Compactness and the positive trace of $\Xi$ give the uniform bound. Applying $b$ instead in $y$ gives the first inequality.
+
+Expanding $R(\nu)g^e\le0$ now shows by \eqref{eq:strictmixed} that $\eta/r_*$ tends to a strictly positive multiple of $e$. Write $\eta_0=\Pi_\#\nu-\mu$ and $\chi=\nu-\Pi_\#\nu$. Then $w=o(r_*)$ and $\|\chi\|_k=O(w)$ by permutation symmetry. The identity $R(\Pi_\#\nu)g^b=0$ and expansion in $\chi$ give
+\[
+ R(\nu)g^b=\mathcal B(b,\eta_0,\chi)+O(w^2+r_*^2w).
+\]
+By \eqref{eq:strictmixed} the right side is strictly positive for small $r_*$. This contradicts the upper solution inequality, since $g^b$ is convex.
+\end{proof}
+
+\section{Quadratic control and separation of maximizers}\label{sec:separation}
+
+\subsection{Iteration near the maximizing set}
+
+We first prove \eqref{eq:upperJ} for fixed parameters. At $t=0$ the assertion is immediate. The following estimates for an iteration are also valid with nearby parameters. Proximity is in the usual topology for $t$ and the weak topology for the bounded exposures.
+
+\begin{lemma}\label[lemma]{le:loss}
+For each optimizer there is a neighborhood of it and of the parameters, and a constant $B_0$, such that an orbit $\nu_j=T^j\nu$ remaining in the neighborhood up to step $l$ satisfies
+\begin{equation}\label{eq:prefix}
+ J(\nu_l)\ge J(\nu)-B_0\|R(\nu)\|_k^2 .
+\end{equation}
+For an orbit staying there forever, $\liminf_j\|R(\nu_j)\|_k=0$.
+\end{lemma}
+\begin{proof}
+Put $z_j=R(\nu_j)$. Since $z_j=2(\nu_{j+1}-\nu_j)$, these vectors evolve by the difference operators of \cref{le:approx}. One step changes $J$ by at most $C\|z_j\|_k^2$ by \eqref{eq:linear}. If $P_*\ne0$ and $z_j$ is sufficiently close in relative norm to the range of $P_*$, this change is at least $c\|z_j\|_k^2$ for some $c>0$. Indeed
+\[
+ J(\nu_{j+1})-J(\nu_j)=d\int_0^{1/2}H(R(\nu_j+s z_j),z_j)\dd s.
+\]
+For normalized vectors approaching that finite dimensional space, the first argument divided by $\|z_j\|_k$ approaches the same vector as the second divided by $\|z_j\|_k$, by strong convergence on the space and $D_*P_*=P_*$. Apply \cref{le:stability}.
+
+Here are details ensuring that the lower bound can be summed. In a sufficiently small neighborhood all products of lengths up to any chosen finite $m$ are bounded by a constant $M_0$ independent of the choice of $m$, after shrinking the neighborhood depending on $m$. This follows from \cref{le:approx} for the longer lengths and uniform boundedness for the finitely many shorter ones, since $S_*^j$ is bounded. Fix $\delta>0$ so small that if $\|z-P_*z\|_k\le\delta\|z\|_k$, errors of size $2M_0\delta\|z\|_k$ about $P_*z$ stay in the region of positive one-step gain. Take $m$ large and the neighborhood small so that the product of length $m$ is within $\epsilon$ of $P_*$, with $\epsilon$ arbitrarily small compared with $\delta/(1+\|P_*\|)$. Shorter products up to length $m$ act within $\delta$ of the identity on the unit ball of the range of $P_*$, by strong convergence there. Thus a block starting in the indicated cone has positive gains throughout and ends in the cone, unless the iteration has already stopped at a fixed point. Any block ending outside the cone must satisfy
+\[
+ \delta\|z_{j+m}\|_k\le(1+\|P_*\|)\epsilon\|z_j\|_k ,
+\]
+so the norm at least halves. When $P_*=0$ only the contraction estimate is needed. Summing the bounded losses on initial blocks, including a possible partial block and the block first entering the cone, proves \eqref{eq:prefix}. In an infinite orbit, either the contraction continues or the positive gains are summable because $J$ is bounded.
+\end{proof}
+
+\begin{lemma}\label[lemma]{le:local}
+For fixed $t,x$ there is $K_0$ such that $J(\nu)\le \mathcal C+K_0\|R(\nu)\|_k^2$ for all $\nu\in\M$.
+\end{lemma}
+\begin{proof}
+It suffices to prove the assertion near an optimizer $\mu$, by compactness. Retain the equalities within every group with $\rho_I<1$ and allow all other groups to split. Denote by $P'$ the resulting simplex, by $Q$ the operation on measures of projecting to $P'$, and use the same notation on the completion. The update preserves this simplex by \cref{le:support}. Since $(\Id-Q)P_*=0$, for a sufficiently large fixed $m$ and $\nu$ near $\mu$,
+\[
+ \|(\Id-Q)T^m\nu\|_k
+   =\|(\Id-Q)(T^m\nu-T^m Q\nu)\|_k\le\tfrac12\|\nu-Q\nu\|_k .
+\]
+As $\|T^m\nu-\nu\|_k=O_m(\|R(\nu)\|_k)$, replacing $\nu$ by $Q\nu$ costs $O(\|R(\nu)\|_k)$ in distance and $O(\|R(\nu)\|_k^2)$ in value by \eqref{eq:linear}. We may work on $P'$.
+
+If the kernel in \cref{le:stability} is zero, a sufficiently long fixed iterate contracts distances to $\mu$ locally, and \cref{le:loss} applies. If only $E_0$ contributes, $P'=P$. Increasing and decreasing $t$ gives upper and lower solutions arbitrarily close to $\mu$, respectively strictly above and below it in information order, as in \cref{le:stability}. By \cref{le:refine} their $\Gamma$ fields strictly bound $\Gamma_\mu$ on $P$. Every sufficiently close input is therefore between them in the $\Gamma$ order, as are all its iterates. Taking the bounds close enough to $\mu$ keeps the orbit in any prescribed neighborhood by compactness and injectivity of $\Gamma$ on $P$.
+
+By \cref{le:notboth} it remains to consider a kernel consisting only of within-group directions. There are upper solutions $\zeta$ arbitrarily close to $\mu$ on $P'$ with $P_\zeta=P'$ and $\Gamma_{\zeta-\mu}$ strictly positive on the tangent space of $P'$. Indeed, add an arbitrarily small exposure separating every retained critical group, invariant under permutations inside each of them. If the limiting iterates tend to $\mu$, they have the required support and \cref{le:refine} applies. If they jump, take the intermediate optimizers described before \cref{le:stability}. Any group with radius one remaining undivided would have radius greater than one at the larger optimizer. Invariance under all permutations in a group implies that it either remains undivided or all its colors separate.
+
+These upper solutions alone suffice to keep the iteration nearby. Otherwise there would be trajectories starting arbitrarily close to $\mu$ leaving some fixed neighborhood. Take $r\downarrow0$ and first choose the upper solution within $r^2$ of $\mu$, then a starting law within $r^2$ of $\mu$ below it in the $\Gamma$ order whose trajectory leaves the neighborhood. At the first exit from the ball of radius $r$, the norm of $\nu_j-\mu$ lies between $r$ and $C r$, and $j\to\infty$. Applied to the last $m$ steps, \cref{le:approx} and \cref{le:stability} show that $(\nu_j-\mu)/r$ approaches the finite dimensional kernel in distance. A subsequential limit $z$ is nonzero and has $\Gamma_z\le0$ on $P'$. But $\Gamma_z(\pi)$ on each $E_I$ is positive semidefinite, since $\mu$ has zero second moment there and the other law is a probability. By \eqref{eq:splitg} this forces every matrix in the representation of $z$ to vanish. This contradiction proves the asserted confinement.
+
+In each case, \cref{le:loss} and a subsequence converging to a fixed law give the desired local bound.
+\end{proof}
+
+We give the argument making the constant uniform, since the dimensions of the kernels can change. It will also apply to the following two-population experiment. With equal weights for two populations, let each use the other population's reports with probability $s$ and its own with probability $1-s$. For $\boldsymbol\nu=(\nu_1,\nu_2)$ put $\nu_i^s=(1-s)\nu_i+s\nu_{3-i}$, and write
+\begin{align}
+ B_s(\boldsymbol\nu)_i&=B(\nu_i^s),\nonumber\\
+ J_s(\boldsymbol\nu)&=\frac12\sum_{i=1}^2
+   \big[F_0(x+2t\nu_i^s)-tH(\nu_i,\nu_i^s)\big].
+ \label{eq:two}
+\end{align}
+The norm on the product is the square root of the mean of the squared norms. Write $\mathcal C_s$ for the maximum over fixed pairs. The derivative formula in \eqref{eq:linear} holds with the symmetric form $\frac12\sum_iH(\eta_i,\xi_i^s)$ and the pair residual. At $s=0$ the two systems are independent.
+
+\begin{lemma}\label[lemma]{le:uniform}
+The bound \eqref{eq:upperJ} holds locally uniformly in $t,x$. For \eqref{eq:two} it holds with $\mathcal C_s$ locally uniformly at $s=0$.
+\end{lemma}
+\begin{proof}
+In the second case the base estimate of \cref{le:local} holds by addition, and the spectrum at a maximizing pair is the direct sum of the two spectra. The prefix estimate \eqref{eq:prefix} with nearby parameters holds by its proof, using the last assertion of \cref{le:approx}. We give the common argument. The maximum over fixed laws is continuous at the base parameters. For the pair case this follows from compactness for the upper limit and the equal pair of any optimizer for the lower limit.
+
+By a finite cover of the compact base maximizing set we can bound the loss constant in \eqref{eq:prefix} by one number $B_0$ for paths staying in a member of this cover. Fix $K>\max(K_0,B_0)+3$, and set
+\[
+ U(\nu)=J(\nu)-K\|R(\nu)\|_k^2
+\]
+using the parameters in force. At the base parameters, $U$ attains $\mathcal C$ precisely on the maximizing set. For each base optimizer, some fixed iterate increases $U$ by at least $\|R(\nu)\|_k^2$ for all nearby parameters and initial points. To verify this, work inside a member of the cover containing the optimizer. Write $z=R(\nu)$ and use its projection $P_*z$ at this optimizer. After sufficiently many steps, any prescribed finite number $l$ of consecutive residuals, including the terminal one, are within $\epsilon\|z\|_k$ of $P_*z$ by \cref{le:approx}. All these steps stay in the chosen neighborhood by continuity for the fixed finite length. Each of the last $l-1$ changes of $J$ is at least
+\[
+ c\|P_*z\|_k^2-O(\epsilon)\|z\|_k^2
+\]
+by the integral in the proof of \cref{le:loss}, for $c>0$ if the projection is nonzero. The earlier loss is at most $B_0\|z\|_k^2$. Indeed the terminal penalty is at most $2K\|P_*z\|_k^2+2K\epsilon^2\|z\|_k^2$, whereas the initial penalty adds $K\|z\|_k^2$ to the difference. Taking $l$ large compared with $K/c$, then $\epsilon$ small, proves the increase. If the projection is zero the earlier loss and the small terminal residual suffice.
+
+If the estimate failed at parameters tending to the base point, a maximum of $U$ strictly exceeding the corresponding fixed-point maximum would have to approach the base maximizing set. The strict increase just proved is impossible there, since this maximum has nonzero residual. This proves both assertions. Compactness now gives the uniformity in \eqref{eq:upperJ}.
+\end{proof}
+
+\subsection{The effect of mixing two populations}
+
+\begin{lemma}\label[lemma]{le:equalpair}
+For $0\le s\le1$, $\mathcal C_s=\mathcal C(t,x)$. Consequently $H(\mu-\nu)\ge0$ for $\mu,\nu\in\Opt(t,x)$.
+\end{lemma}
+\begin{proof}
+The lower bound uses equal inputs. For the other direction, consider the model in~\cite[Theorem 5]{Eri} with uniform prior on pairs $(i,c)\in[2]\times[q]$ and interaction
+\[
+ \widetilde W((i,c),(j,c'))=2m_{ij} W_{cc'},\qquad
+ m_{ii}=1-s,\quad m_{i,3-i}=s .
+\]
+Keep the color exposure $x$ and add a Poisson number of mean $M$ of observations revealing the population, using two reference marks of equal mass $M/2$ and multipliers $2\ind_{\{i=j\}}$. At finite $M$ there is a maximizing law invariant under exchange of the populations. We recall the argument from~\cite[Section 9.1]{Eri}. Each additional positive probe has a supporting slope given by its gain at any optimizer, by the ascent inequality after adding the probe. For a finite list of probes, the sum of their individual gains in the limiting divergence is at most the gain on adding them together by conditional mutual information. Conversely the joint gain is at most the intensity increment times the sum of the gains evaluated at an optimizer after the increment, by removing the probes and using ascent and convexity on the exposure ray. Taking the increment to zero and using compactness gives a simultaneous maximizer of all probe gains. It is unique since the Taylor series of $\int\Lambda((\one+zu)\cdot p)\,\mu(dp)$ at zero determines all moments. The argument applies with the fixed base observations included, also for zero multipliers by~\cite[Sections 3--4, 8]{Eri}. Symmetry implies invariance.
+
+With the population fully revealed, the posterior law is supported on the two population faces and is specified by the conditional laws $\nu_i$ of the color posterior. Its update is \eqref{eq:two}. Its value, apart from the additive term
+\[
+ M\log 2-\log 2+t\sum_j m_{1j}\log(2m_{1j}),
+\]
+is $J_s(\boldsymbol\nu)$ in the limit of full revelation. Indeed conditioning the root on its population gives the extra interaction divergence $2t\sum_j m_{1j}\log(2m_{1j})$ in the site term and half that in the correction. More explicitly, given population $i$ the site law has neighbor intensity $2t m_{ij}v_c(p)\nu_j(dp)$ in population $j$, against reference intensity $t\nu_j(dp)$. Removing the factors $2m_{ij}$ from the likelihood leaves $F_0(x+2t\nu_i^s)$. The revelation contributes $M\log 2$ conditionally on $i$. The divergence chain rule then subtracts the mutual information about the population, which differs from $\log2$ by at most $e^{-M}\log2$. More generally this limiting calculation is continuous for input laws tending to laws supported on the two faces, by boundedness of the interaction multipliers and continuity of the finite-list expressions. Any limit of the invariant optimizers has this support, since a revelation fails to occur with probability $e^{-M}$. Its two conditional laws are equal and fixed under the common update. Conversely, any fixed pair embedded on the two faces dominates its finite-$M$ update, which forgets the population when no revelation occurs. Ascent therefore bounds its finite-$M$ trial value by the finite-$M$ optimum. Subtracting the displayed term and passing to the limit gives $\mathcal C_s\le \mathcal C(t,x)$.
+
+For the pair $(\mu,\nu)$ at $s=0$ the residual at small $s$ is $O(s)$ in dual norm. By \cref{le:uniform}, $J_s(\mu,\nu)\le \mathcal C(t,x)+O(s^2)$. Its derivative at zero is $-tH(\mu-\nu)/2$ by \eqref{eq:two}. This proves nonnegativity for $t>0$, and at time zero the fixed law is unique.
+\end{proof}
+
+\subsection{Exposed laws}
+
+For $y=(h,z)\in\R\times\XX$ define
+\[
+ l_\mu(y)=h H(\mu)+g_z(\mu),\qquad D(y)=\max_{\mu\in\Opt(t,x)} l_\mu(y),
+ \qquad d_\mu=(-1,2\mu).
+\]
+When $t>0$,
+\begin{equation}\label{eq:envelope}
+ \mathcal C(t+\delta h,x+\delta z)=\mathcal C(t,x)+\delta D(y)+o(\delta)
+ \qquad(\delta\downarrow0).
+\end{equation}
+In fact the old optimizer has residual $O(\delta)$ at the perturbed parameters and its value changes by $\delta l_\mu(y)+O(\delta^2)$. This gives the lower bound by \eqref{eq:upperJ}. Applying the same comparison to the new optimizer at the old parameters gives the upper bound. Every limit of new optimizers belongs to the maximizing face for $y$, meaning the subset of $\Opt(t,x)$ attaining $D(y)$. These statements persist for converging bounded directions, by compactness and the uniform Lipschitz bounds. We use $D$ for the directional derivative only, with $\D$ denoting a differential.
+
+We give two details on selecting laws by exposures. First, the gains of balanced exposures determine a law of mean $\pi$, and domination of all these gains implies domination of the individual functions $p\mapsto\Lambda(W(p,r))$, integrated against the laws. Indeed one may compensate a unit atom at $r$ by a mass $M$ at $\pi-(r-\pi)/M$, whose gain is $O(1/M)$. Taylor expansion near $\pi$ then recovers all moments and, in the case of domination, orders the covariance matrices. In particular if a fixed law $\beta$ dominates the gains of another law $\alpha$ and $H(\beta)=H(\alpha)$, then $\beta=\alpha$ at positive time. The covariance order places $\alpha$ on $P_\beta$. The two nonnegative terms in
+\[
+ H(\beta)-H(\alpha)=H(\beta-\alpha,\beta)+H(\beta-\alpha,\alpha)
+\]
+vanish. The first gives equality of the gains for reports throughout $P_\beta$ by \cref{le:support}, which determines the laws there.
+
+Second, at any two positive times one can make the same arbitrarily small addition to the exposure so that there are ordered optimizers at these times. To see this, add a summable sequence of positive multiples of a countable dense set of balanced probability measures, with independent coefficients having densities on small intervals. Almost surely all the corresponding directional derivatives of $\mathcal C$ exist on both sides at both parameters, by separate convexity. Ascent after adding or removing a probe along its ray shows that these derivatives are $g_z(\mu)$ at every optimizer. By convexity and \eqref{eq:leading}, the finite derivatives converge to them, so $\E\widehat\nu$ converges weakly to that unique optimizer. The two mean laws are ordered at finite $n$ by adding edges and using a common uniformly chosen vertex, and order passes to the limit.
+
+\begin{lemma}\label[lemma]{le:strict}
+For each $\mu\in\Opt(t,x)$, the maximizing face for $d_\mu$ consists only of $\mu$.
+\end{lemma}
+\begin{proof}
+We can assume $t>0$. By \cref{le:equalpair} and the identity
+\begin{equation}\label{eq:speed}
+ l_\nu(d_\mu)=H(\mu)-H(\nu-\mu)
+\end{equation}
+the face consists of the laws for which $H(\nu-\mu)=0$. On any such face there is a law $\beta$ simultaneously maximizing all the balanced probe gains. Indeed the inequality for adding independent experiments passes from $\mathcal C$ to $D$ by \eqref{eq:envelope}. The derivative of $D$ in a further positive direction is the maximum of that linear functional on the face. For any finite list the derivative in the sum direction is at least the sum of the derivatives and the reverse inequality follows from maximization. Compactness gives the assertion for all directions. By the first selection observation, $\beta$ is the unique maximizer of $H$ on this face.
+
+The face for $(d_\mu+d_\beta)/2$ is the intersection of the two faces and contains both $\mu$ and $\beta$. It has a minimizer of $H$ below $\beta$ in information order. Indeed perturb this last direction by $(\pm r,0)$ for small $r>0$. Realize the two directions in \eqref{eq:envelope} with the same additional exposure of mass $o(\delta)$ chosen by the second selection observation. First send $\delta$ to zero and then $r$ to zero along subsequences. The two ordered limits minimize and maximize $H$ on the intersection, respectively. Its maximum is attained uniquely at $\beta$. Since every member of the intersection has difference of quadratic form zero from $\beta$, the minimum below it must coincide with it by \cref{le:ordered}. Thus $\mu=\beta$. This argument applies to every optimizer, so each is the unique $H$-maximizer on its own face. Two different members whose difference has quadratic form zero would each have strictly larger $H$ than the other.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{pr:quadratic}]
+Only \eqref{eq:lowerH} remains. If it fails for arbitrarily large constants, take a converging sequence of parameters and pairs violating it. Both limiting laws are optimizers and their difference has nonpositive quadratic form. Thus they are the same by \cref{le:strict}. Write $r=\|\nu-\alpha\|_k$ along the sequence. Since $|H(\nu-\alpha)|\le Cr^2$, we have $\|R(\nu)\|_k=o(r)$. For fixed $m$, $T^m\nu-\nu=o(r)$ and $T^m\alpha=\alpha$. The long product estimate of \cref{le:approx} at the common limit implies that $(\nu-\alpha)/r$ approaches the limiting kernel in distance. This contradicts positivity there in \cref{le:stability}. At limiting time zero the same argument uses $S_*=\Id/2$.
+\end{proof}
+
+\section{Finite graphs and the insertion of a vertex}\label{sec:finite}
+
+We return to the Poisson graph. In this section we include a small additional site experiment. Put
+\[
+ z_0=q^{-1}\sum_{c=1}^q\delta_{e_c},\qquad
+ x_w=x+\frac{mw}{n}z_0 .
+\]
+Here $w$ is known and has a continuous density supported on $[1,2]$, vanishing at the endpoints and positive in the interior, and $m=\epsilon\sqrt n$ for a fixed $\epsilon>0$. All estimates with $O$ or $o$ below include averaging over $w$, except where indicated. We refer to the additional reports as the auxiliary observations. Their origin can be retained, since conditional on the pooled reports the origin gives no information on the labels. Write $\nu=\widehat\nu$ for the empirical law for this experiment and put
+\begin{equation}\label{eq:U}
+ u=\frac1n\sum_{i=1}^n(e_{\sigma_i}-p_i)\delta_{p_i}.
+\end{equation}
+Thus $u$ is a vector of signed measures and $\E[u\mid Y,w]=0$. The empirical mean of $\nu$ need not be exactly $\pi$. For its use in \eqref{eq:bj} we write $\nu^\circ$ for a correction to mean $\pi$, obtained by mixing with a point mass in proportion at most $q\abs{\int p\,\nu(dp)-\pi}$. This is possible by the definition of the simplex. The mixing proportion and $|u(\Delta)|$ are $O(n^{-1/2})$ in each fixed $L^j$, by conditional Jensen and the independent colors. We use $\|\cdot\|_k$ also for measures without zero moments, taking the Euclidean norm of the component norms for a vector of measures.
+
+The following estimates distinguish a general sequence of parameters in a compact set from one satisfying
+\begin{equation}\label{eq:constant}
+ (t,x)\to(t_*,x_*),\qquad \nu\ \longrightarrow\ \mu\ \text{in probability},\qquad
+ \mu\in\Opt(t_*,x_*)\ \text{deterministic}.
+\end{equation}
+The convergence here includes the choice of $w$.
+
+\begin{proposition}\label[proposition]{pr:finite}
+For $k$ sufficiently large the following quantities are $O(n^{-1/2})$, and are $o(n^{-1/2})$ under \eqref{eq:constant}.
+\begin{enumerate}[label=(\roman*)]
+\item $\E\|R_{t,x_w}(\nu^\circ)\|_k^2$ and $\E\|u\|_k^2$,
+\item $\big|\E_w\partial_t f_n(t,x_w)-\E H(\nu)\big|$,
+\item the positive part of
+\[
+ \E_w\big[(n+1)f_{n+1}(t,x_w)-nf_n(t,x_w)\big]
+                   -\E J_{t,x_w}(\nu^\circ).
+\]
+\end{enumerate}
+In (iii) the same exposure per vertex is used in both experiments. The assertions for fixed $\epsilon$ are uniform on compact parameter sets in the sequential sense of \eqref{eq:constant}.
+\end{proposition}
+
+\subsection{Random tuples and deletion estimates}
+
+The extra observations have two uses. Their intensity derivative controls correlations of posteriors, and their marks allow us to estimate averages weighted by the unknown true colors. These estimates have different roles when a vertex is added. Squared errors of product predictions enter the second-order term of the divergence. The linear term requires the weighted color estimates.
+
+A pinning bound of order $1/m$ on the average relative entropy of a random tuple, as in~\cite[Lemma 3.3]{PP}, has exactly the scale of the correction to the divergence per site when $m$ is of order $\sqrt n$. We need to improve the corresponding squared errors at a deterministic limiting law, including when comparing two experiments differing by one vertex.
+
+For an independent uniform ordered $j$-tuple $I$ of sites, sampled with replacement, let $P_I$ denote its joint posterior. At fixed $w$ put $A_j(w)=\E[\|P_I\|_2^2\mid w]$. The derivative in $w$ satisfies
+\begin{equation}\label{eq:pind}
+ A'_j(w)\ \ge\ c m\,\E\big[\|P_{I,i}-P_I\otimes p_i\|_2^2\mid w\big]
+\end{equation}
+for another uniform site $i$. Indeed one additional report of value $e_c$ at $i$ changes $P_I(a)$ by
+\[
+ \frac{q\lambda(P_{I,i}(a,c)-P_I(a)p_i(c))}{v_c(p_i)}.
+\]
+The gain in expected squared norm is the expected squared change by the martingale property. The total auxiliary rate is label independent. Telescoping over the slots and using $\|\cdot\|_1\le q^{j/2}\|\cdot\|_2$ gives
+\begin{equation}\label{eq:tuple}
+ \E\|P_I-\textstyle\bigotimes_{i\in I}p_i\|_1^2=O(C_1^j/m)
+\end{equation}
+for a constant $C_1$. Under \eqref{eq:constant} this is $o(1/m)$ for each fixed $j$. In fact $A_j(w)$ differs in integrated absolute value from $\E[A(\nu)^j\mid w]$ by $o(1)$ by the coarse bound, so monotonicity gives convergence to $A(\mu)^j$ at every interior point of the interval. The density of $w$ vanishes at the endpoints, so the integral of $A'_j$ against this density near the endpoints is arbitrarily small, uniformly in $n$.
+
+We use $\eta_n$ in estimates for a nonnegative error of order $O(n^{-1/2})$, improved to $o(n^{-1/2})$ under \eqref{eq:constant}, formed from \eqref{eq:tuple}, $O(1/n)$ and their constant multiples and sums. In particular we may sum the tuple bounds over a Poisson number of sites with any fixed exponential weights and polynomial factors in the number, by dominated convergence. We give the deletion details justifying this convention.
+
+In a graph with one site removed, retain the original denominator $n$ and the same exposure per vertex. Conditional on the old data, adding the site uses its independent prior, its site observations and a list of uniform old vertices at reference rate $2t(n-1)/n$. Given the labels, the multipliers on this list are $W_{c\sigma_i}$ at root color $c$. For a root of color $c$ the compensator factor is
+\[
+ \exp\left\{-\frac{2t}{n}\sum_{i\ \mathrm{old}}(W_{c\sigma_i}-1)\right\}.
+\]
+It differs from one by at most $C$ times the deviation of the empirical old color frequencies from $\pi$. This deviation has squared mean $O(1/n)$. For lists of length $j$ and site report lists of length $l$, likelihoods and their reciprocals are bounded by $C^{1+j+l}$. Replacing the joint posterior of the endpoints by their product in the unnormalized weights therefore has squared error bounded, after integration against the reference experiment, by a weighted sum of \eqref{eq:tuple} and $O(1/n)$. The same bound holds for normalized posteriors by the lower likelihood bound, and for integration under the true law by the upper bound. Including a further uniform old site in the tuple shows that its posterior changes by squared mean at most $\eta_n$. In particular the new posterior at the root may be computed, to this squared error, by normalizing the products of the site multipliers and the vectors $v(p_i^{-})$ at the endpoints, where the superscript indicates the old experiment. To make explicit the averaging used here, for a reference list of endpoints $I=(i_1,\ldots,i_j)$ and fixed root color $c$, the difference without the exponential is
+\[
+ \sum_{a\in[q]^j}
+ \left(P_I(a)-\prod_{k=1}^j p_{i_k}^{-}(a_k)\right)
+ \prod_{k=1}^j W_{ca_k}.
+\]
+Its square is bounded by $b_+^{2j}$ times the squared tuple error. Inserting an indicator of the color at a further old site uses the identical bound with $j+1$ sites. The exponential error before averaging over the posterior is bounded by the old frequency deviation times $C b_+^j$, so Jensen's inequality gives the stated squared mean bound also after averaging.
+
+These arguments first give the coarse estimates for any fixed number of deletions, since \eqref{eq:pind} also holds in the smaller systems with $m$ changed by a factor $1+O(1/n)$. The changes of old posteriors just proved imply that \eqref{eq:constant} then holds also for the smaller systems. Hence their refined tuple bounds apply. The same reasoning covers changes of time by $O(1/n)$, by coupling through an independent Poisson increment of bounded expected size. A single forced additional site report at a uniform site, or a fixed number of such reports, changes a further uniform posterior by squared mean at most $\eta_n$ by the same tuple argument. All these assertions allow uniform indices to be weighted by bounded functions of the true colors. When lists are sampled conditionally on colors, their bounded likelihoods give exactly such weights.
+
+\subsection{Estimating weighted color frequencies}
+
+\begin{lemma}\label[lemma]{le:calibrate}
+For bounded Lipschitz $f$ and $a\in[q]$,
+\begin{align}
+ \E|u_a(f)|^2&\le \frac{C}{m}\E\nu(f^2)+O_f(\eta_n),\label{eq:ucal}\\
+ \E|u_a(f)|^4&=O_f(m^{-2}+\eta_n).\label{eq:u4}
+\end{align}
+In \eqref{eq:ucal} one may also multiply $f(p_i)$ by any bounded Lipschitz function of $\nu$ in the dual Lipschitz metric, including on the right. The constants in the error terms grow at most as the corresponding powers of the bounded Lipschitz norms.
+\end{lemma}
+\begin{proof}
+The matrix $(W_{ac}/q)$ is invertible. Take weights $b_c$ with $\sum_c b_c W_{jc}/q=\ind_{\{j=a\}}$. Write $F_i(Y)=f(p_i)$, allowing the extra factor in the statement. Our target and its observable estimate are, respectively,
+\[
+ \frac1n\sum_i\ind_{\{\sigma_i=a\}} F_i(Y),\qquad
+ \frac1{mw}\sum_{(i,c)\ \mathrm{auxiliary}} b_c F_i(Y-\delta_{(i,c)}).
+\]
+If $D$ denotes the difference of the two displayed quantities, then $D-\E[D\mid Y,w]=u_a(f)$, so it suffices to bound moments of $D$ up to constant factors. Given the labels and the other data, the error is, up to sign, a Poisson integral minus its compensator, with the point of evaluation removed from the integrand of the sum.
+
+For clarity, let $N$ denote this Poisson process, $\xi$ its intensity, and $F_z$ include the weight $b_c$. Before division by $mw$ the expression is
+\[
+ \int F_z(N-\delta_z)N(dz)-\int F_z(N)\xi(dz).
+\]
+In its second moment the diagonal contributes $\int\E F_z^2\,\xi(dz)$. In the term with two distinct point indices, Poisson insertion gives the product of the two differences $F_z(N+\delta_{z'})-F_z(N)$ and $F_{z'}(N+\delta_z)-F_{z'}(N)$. This proves \eqref{eq:ucal} by the deletion bounds. Point indices here distinguish occurrences even at the same atom.
+
+In the fourth moment group equal point indices in the sums. Each group of size at least two must be an observed point. For the remaining singleton indices, expand the choices between sum and compensator by insertion. With four singletons the result is the alternating sum over subsets of the four inserted points of the product of four integrands, each evaluated with its own point omitted. Expand each integrand into its finite differences about the unshifted configuration. Only terms in which the union of the difference indices covers all four survive. At least two factors have nonempty differences, since no factor depends on its own index. Each has squared mean $O_f(\eta_n)$ by the preceding bounds and the triangle inequality. With a double index and two singletons the same argument requires at least one nonempty difference, at cost $O_f(\sqrt{\eta_n}/m)$ after normalization. Terms with at most two distinct indices cost $O_f(m^{-2})$. Cauchy--Schwarz gives the claimed estimate.
+\end{proof}
+
+We will use moment estimates for tests also in dual norm. Here is the elementary passage we use throughout. A $C^k$ test on the simplex can be extended with bounded $C^k$ norm to a fixed larger box and made periodic, with constant depending only on $k,q$. For example, near each face intersection the active affine inequalities are independent coordinates. A partition of unity and the one-dimensional extensions $\sum_{j=1}^{k+1}a_j f(-js)$ across $s=0$, with $\sum_j a_j(-j)^l=1$ for $0\le l\le k$, give the assertion. Fourier coefficients in the box are bounded by $C\|f\|_{C^k}(1+|l|)^{-k}$. Thus bounds in $L^j$ on the evaluation of a random measure on each test, growing at most as a fixed $C^b$ norm, give the corresponding bound for the dual norm by Minkowski for $k>b+q$. Little-oh estimates pass by domination. We first take such a norm in \cref{le:calibrate} and can take a larger fixed $k$ in the later estimates. In particular
+\begin{equation}\label{eq:umom}
+ \E\|u\|_k^2=O(1/m+\eta_n),\qquad \E\|u\|_k^4=O(1/n+\eta_n).
+\end{equation}
+
+\subsection{The joint root and color equations}
+
+For an index $i$ write $Y^{-i}$ for the experiment deleting it, and $\sigma_{-i}$ for the other colors. For a bounded random variable $X_i$ to be specified, let
+\[
+ D_i=X_i-\E[X_i\mid \sigma_{-i},Y^{-i},w].
+\]
+Define $D_i^{-j}$ by the same rule in the experiment also missing $j$. Then for $i\ne j$
+\begin{equation}\label{eq:delete}
+ \E D_i D_j=\E(D_i-D_i^{-j})(D_j-D_j^{-i}).
+\end{equation}
+Indeed $D_j^{-i}$ is measurable in the conditioning data for $D_i$, and the two deleted variables are conditionally independent and centered given the colors and data off both sites.
+
+We use $X_i=f(p_i)$ or $\ind_{\{\sigma_i=c\}} f(p_i)$, and also
+\begin{equation}\label{eq:starstat}
+ X_i=\ind_{\{\deg(i)=j\}}\prod_{l\text{ incident to }i} f(p_l^{-i}),
+\end{equation}
+with neighbors counted with multiplicity. In each case the squared mean of $n^{-1}\sum_iD_i$ is $O_f(\eta_n)$. Indeed the squared changes of the $X_i$ after deleting another uniform site have this bound. For \eqref{eq:starstat}, an edge to the deleted site occurs with probability $O(1/n)$, and at the remaining endpoints the deletion bound applies with the bounded likelihood weights for the incident list. The conditional centers satisfy the same estimate by Jensen, since the center of $X_i^{-j}$ conditional on $\sigma_{-i},Y^{-i},w$ is the one used in $D_i^{-j}$. Now use \eqref{eq:delete}.
+
+For a smooth scalar test $f$, the choice involving the true color $c$ gives
+\begin{align}
+ \nu(p_c f)+u_c(f)
+ &= (B\nu^\circ)(p_c f)
+  +dq\lambda\iint r_c f(\Phi_r(p))\,u_c(dp)\,(B\nu^\circ)(dr)
+  +\mathcal E_f,\qquad \E|\mathcal E_f|^2=O_f(\eta_n).
+ \label{eq:colorupdate}
+\end{align}
+In this section $B=B_{t,x_w}$. We justify this expansion. Conditional on the colors off the root, the deleted data and the root color $c$, the neighbors give a Poisson list of reports $p_l^{-i}$ with respective rates $dW_{c\sigma_l}/n$. The root estimate is given by the product rule to the squared error already proved. Replacing the deleted reports by the full ones in this conditional formula costs $O_f(\eta_n)$ in squared mean, by the uniform-site bound and the Lipschitz dependence of the normalized product on each input. The latter follows by dividing by a multiplier bounded below by $b_-$. Adding the omitted index costs $O(1/n)$ in the conditional expectation. The resulting intensity of neighbor reports is exactly
+\[
+ d\,v_c(p)\nu(dp)+dq\lambda\,u_c(dp).
+\]
+The root's own site process has intensity $v_c x_w$. Expand the conditional expectation of the product-rule test in the neighbor intensity about $d\,v_c(p)\nu(dp)$, first keeping $\nu$ unchanged. The linear derivative inserts one point and subtracts the unmodified test. The subtraction costs $O_f(|u_c(\Delta)|)$. The second derivative inserts two points with the corresponding subtractions. Its integral against two copies of $u_c$ is bounded by $C_f\|u\|_{k_0}^2$, where $k_0$ is a fixed norm for which \eqref{eq:umom} holds. Indeed the derivatives through order $k_0$ in each of the two inserted reports are bounded uniformly over the other list, since all multipliers are positive and the previous posterior is a probability vector. The interpolation is between nonnegative intensities. Replacing the base $\nu$ by $\nu^\circ$ in the constant and linear terms costs $O_f(n^{-1/2})$ in $L^2$ by total variation and the bounded total variation of $u$. Under the balanced base law, the joint law of color $c$ and the original root posterior $r$ is $r_c(B\nu^\circ)(dr)$. This proves \eqref{eq:colorupdate} using \eqref{eq:umom}. In particular, the second-order term has squared mean at most $C_f^2\E\|u\|_{k_0}^4=O_f(\eta_n)$, which explains the use of the fourth moment. The estimates on tests are linear in the $C^{2k_0}$ norm for the root mean error in $L^2$, so for the dual norm we can use any $k>2k_0+q$ satisfying \cref{le:approx}.
+
+Sum \eqref{eq:colorupdate} over $c$ and condition on the data. The linear terms in $u$ vanish. We conclude, by the dual norm argument above, that
+\begin{equation}\label{eq:res}
+ \E\|R(\nu^\circ)\|_k^2=O(\eta_n)
+\end{equation}
+for $k$ sufficiently large. In particular subsequential empirical limits are fixed laws. The same qualitative assertion holds if $m\to\infty$, $m=o(n)$, since the preceding proof then only needs the errors to tend to zero. In particular the bounds coming from \eqref{eq:tuple} are then $O(C_1^j/m)$ and the fourth moment error in \eqref{eq:umom} includes $O(m^{-2})$.
+
+\begin{lemma}\label[lemma]{le:smallu}
+Under \eqref{eq:constant}, $\E\|u\|_k^2=o(n^{-1/2})$.
+\end{lemma}
+\begin{proof}
+Consider a subsequential limit of the bilinear forms $\sqrt n\,\E[u_a(f)u_b(g)]$ on smooth tests. Such limits can be taken on a countable dense set and extended using \cref{le:calibrate}. By \eqref{eq:ucal} the limiting forms are bounded by $C_\epsilon\|f\|_{L^2(\mu)}\|g\|_{L^2(\mu)}$. Holding $b,g$ fixed, each row in the first variable is thus integration against a signed measure $U_a$ supported on $P_\mu$. We have $U_a(1)=0$ from the color count bound.
+
+We can replace coefficients depending smoothly on $\nu$ in such pairings by their values at $\mu$. Indeed, for any neighborhood $O$ of $\mu$, applying \eqref{eq:ucal} with a Lipschitz cutoff gives
+\[
+ \sqrt n\,\E[|u_a(f)|^2\ind_{\{\nu\notin O\}}]\longrightarrow0 .
+\] The same holds in dual norm by the Fourier argument. Inside the neighborhood one uses continuity in the appropriate smooth norm and \eqref{eq:umom}. Pairing \eqref{eq:colorupdate} with $u_b(g)$, the data-measurable terms vanish and the squared error is $o(n^{-1/2})$. We obtain
+\begin{equation}\label{eq:row}
+ U_a(f)=2t_* q\lambda\iint r_a f(\Phi_r(p))\,U_a(dp)\,\mu(dr).
+\end{equation}
+This suffices if $t_*=0$.
+
+For $t_*>0$ use \eqref{eq:starstat}. Its conditional center, averaged over roots, equals up to squared error $O_f(\eta_n)$
+\[
+ \frac{e^{-d}d^j}{qj!}\sum_c
+   \left(\int v_c(p) f(p)\,\nu(dp)+q\lambda u_c(f)\right)^j .
+\]
+Here the exponential can be replaced by $e^{-d}$ by the true frequency bound, and the change of reports is justified as in \eqref{eq:colorupdate}. The statistic itself is observable. Pairing with $u_b(g)$ as before, terms of order two and higher in $u$ disappear by \eqref{eq:umom}. Thus for $j\ge1$,
+\[
+ \sum_c\left(\int v_c(p) f(p)\,\mu(dp)\right)^{j-1} U_c(f)=0 .
+\]
+For a dense set of $f$ the numbers in parentheses are distinct for distinct groups, since $\lambda\ne0$. Vandermonde inversion and continuity give $\sum_{c\in I}U_c=0$ in every group, including singletons.
+
+It remains to show that a within-group row vanishes. On $P_\mu$ the operator on $f$ in \eqref{eq:row} is
+\[
+ K_a f(p)=2t_*q\lambda\int r_a f(\Phi_r(p))\,\mu(dr).
+\]
+On constants it is constant. If $E_0=0$ we are done. Otherwise the norm of its derivative on functions modulo constants contracts by a factor at most $\sqrt{\rho_0\rho_I}<1$ in a weighted gradient norm. Explicitly, use the positive eigenfields $G_0,G_I$ of \cref{le:perron} and the norm
+\[
+ \sup_{p\in P_\mu,\ h\in E_0\setminus\{0\}}
+ \frac{|\D f(p)h|}{\sqrt{G_0(p)[h,h]\,G_I(p)}} .
+\]
+Differentiating under the integral and applying Cauchy--Schwarz with factors $\sqrt{W(r,p)}$ and its reciprocal gives this bound by \eqref{eq:intertwine} and \eqref{eq:split}. Strictness follows from \cref{le:stability,le:notboth}. As $U_a$ has mass zero, iteration of \eqref{eq:row} gives $U_a=0$. Every covariance limit therefore vanishes. Passing to the dual norm proves the assertion.
+\end{proof}
+
+\subsection{Divergence increments}
+
+\begin{proof}[Proof of \cref{pr:finite}]
+Part (i) follows from \eqref{eq:res}, \eqref{eq:umom} and \cref{le:smallu}. In \eqref{eq:slopes}, Taylor expansion about $W(p_i,p_j)$ has remainder $O(\eta_n)$ after averaging, by \eqref{eq:tuple}. Up to an $O(1/n)$ diagonal correction, the linear term is
+\[
+ q\lambda\,\E\iint \log W(p,r)\, u(dp)\cdot u(dr).
+\]
+It is bounded by $C\E\|u\|_k^2$, proving (ii).
+
+For (iii) start the old graph at $s=tn/(n+1)$, so old edge rates are those of the enlarged graph. Write $P_{\rm old}$ for the posterior on its labels. Given the old data, let $S_1$ be the likelihood of the new star and the new site's observations relative to the reference law. The star has reference intensity $2s$ on independent uniform old indices. Define $S_0$ using multipliers $v_c(p_i)$ in place of $W_{c\sigma_i}$ at each endpoint, including the corresponding no-event exponent, and mixing over the uniform root color $c$. The relative entropy increment conditional on the old data is
+\begin{equation}\label{eq:starent}
+ \int S_0\log S_0\,dQ_{\rm new}+
+ \int (S_1-S_0)\log S_0\,dQ_{\rm new}+
+ \KL(S_1Q_{\rm new}\,\|\,S_0Q_{\rm new}).
+\end{equation}
+The last term is at most $\int(S_1-S_0)^2/S_0\,dQ_{\rm new}$, whose expectation is $O(\eta_n)$ by the tuple and likelihood bounds in the deletion argument. For the middle term, condition further on the old true labels. The distribution of the reported vectors at root color $c$ is the Poisson experiment of intensity $2s(v_c\nu+q\lambda u_c)$, whereas for $S_0$ the intensity is $2s v_c\nu$. The first-order insertion term in the expansion of the expectation of $\log S_0$ vanishes on averaging $u$ conditionally on the old data. The remainder is bounded by $C\E\|u\|_k^2$, as in \eqref{eq:colorupdate}. In this case the mixed derivatives in two inserted reports are uniformly bounded since the log of the mixture is the log of a positive weighted sum of products, and the constant log term cancels in the difference.
+
+The first term in \eqref{eq:starent} is the one-site divergence with exposure $x_w+2s\nu$, allowing an unbalanced measure here. Indeed the endpoint index given the vector provides no further information. For this calculation with a general exposure $y$ the product $L_c$ includes $\exp\int(1-v_c)\,dy$. The same derivative formula for $F_0$ applies, and its second derivative along segments is bounded by a constant times the squared total variation of the direction by the one-report formula. This gives
+\begin{equation}\label{eq:meanadjust}
+ F_0(x_w+2s\nu)-sH(\nu)=J_{s,x_w}(\nu^\circ)
+  +O\big(\|\nu-\nu^\circ\|_{\rm TV}\|R_{s,x_w}(\nu^\circ)\|_k+
+                \|\nu-\nu^\circ\|_{\rm TV}^2\big).
+\end{equation}
+The expectation of the error is $o(n^{-1/2})$ by Cauchy--Schwarz. Convexity in graph time subtracts at least $n(t-s)\partial_s f_n(s,x_w)=s\partial_s f_n(s,x_w)$ for the correction of the old time, which supplies the term $-s\E H(\nu)$ after averaging by (ii).
+
+Finally the change back to $t$ in the trial functional at fixed input costs $O(1/n)$. For the empirical input, we need to compare the values at two posteriors, which can depend on the parameter even for the same data. In the present model their unnormalized masses at fixed data differ, apart from a common factor, by
+\[
+ \exp\left(-\frac{t-s}{n}\sum_{i\ne j}(W_{\sigma_i\sigma_j}-1)\right).
+\]
+The exponent is uniformly bounded and its expected absolute value is $O(1/n)$ under the joint law, since the sum is $q\lambda|\sum_i(e_{\sigma_i}-\pi)|^2+O(n)$. Thus the expected total variation change of the posterior is $O(1/n)$. For the change in data law, the squared $L^2$ distance of the likelihood ratio from one is $O(1/n)$ by the elementary Poisson formula, first conditional on the labels, then by Jensen. This costs $O(n^{-1/2})$ for a bounded statistic and $o(n^{-1/2})$ for a statistic converging to a constant by centering. One can use \eqref{eq:meanadjust} on both sides to avoid any dependence on the choice of mean correction. These comparisons prove (iii).
+\end{proof}
+
+\section{Centering at the fluctuation scale}\label{sec:mean}
+
+For the next steps it is essential to control the mean on both sides of a possible change of optimizer. We first prove a one-sided estimate with vanishing error on the fluctuation scale, without any assumption on the number of optimizers.
+
+\begin{proposition}\label[proposition]{pr:mean}
+Uniformly on bounded sets of parameters,
+\begin{equation}\label{eq:mean}
+ -o(n^{-1/2})\ \le\ f_n(t,x)-\mathcal C(t,x)\ \le\ O(n^{-1/2}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the exposures $x_w=x+\epsilon w z_0/\sqrt n$ of \cref{pr:finite} and write $\bar f_n(t,x)=\E_w f_n(t,x_w)$. For fixed $\epsilon>0$ we have
+\begin{align}
+ (n+1)\bar f_{n+1}-n\bar f_n
+ &\le \E J_{t,x}(\nu^\circ)+C_2\epsilon/\sqrt n+e_n,\label{eq:size}\\
+ \E\|R_{t,x}(\nu^\circ)\|_k^2&=O(n^{-1/2}).
+ \label{eq:resold}
+\end{align}
+Here $e_n=O(n^{-1/2})$. Both this error and the bound in \eqref{eq:resold} are $o(n^{-1/2})$ under \eqref{eq:constant}. These follow since the next size has smaller extra exposure per site, and removing the extra exposure from $J$ at fixed input costs at most $C_2\epsilon/\sqrt n$ with $C_2$ independent of $\epsilon$. The change of $B$ is $O(\epsilon/\sqrt n)$ for the same input, so its square costs only $O(\epsilon^2/n)$ in \eqref{eq:resold}. Taking $\epsilon=1$, applying \eqref{eq:upperJ} and summing \eqref{eq:size} proves the upper bound as $\bar f_n\ge f_n$.
+
+For the other bound suppose there is a sequence with $\mathcal C-f_n\ge c/\sqrt n$ for some $c>0$ in a bounded set. Enlarge this set to $0\le t\le T$, $R_0=M-|x|-3t\ge0$ with $R_0\ge1$ on the original set. For a constant $B_1$ to be chosen, maximize
+\begin{equation}\label{eq:contact}
+ e^{-B_1t} R_0\,D_j(t,x),\qquad D_j=\mathcal C-\bar f_j ,
+\end{equation}
+over this larger set and all integers $j\ge n$. For sufficiently small fixed $\epsilon$ the maximum is positive and attained by compactness and uniform convergence. At the maximizing points $R_0>0$, $t>0$ since $D_j(0,x)\le0$, and $D_j\ge c_1/\sqrt j$ with $c_1>0$ independent of sufficiently small $\epsilon$, once $B_1$ has been fixed. All expectations below use this size $j$.
+
+Comparison to $j+1$ in \eqref{eq:contact} gives, by \eqref{eq:size},
+\begin{equation}\label{eq:supportsize}
+ \E(\mathcal C-J_{t,x}(\nu^\circ))\le D_j+C_2\epsilon/\sqrt j+e_j.
+\end{equation}
+Consequently, along any subsequence of converging parameters, every limit of the empirical laws is supported on the limiting optimizing set, by \eqref{eq:resold}, \eqref{eq:leading} and continuity.
+
+Choose $\alpha\in\Opt(t,x)$ at the maximizing parameters. In the direction $(-1,2\alpha)$, $\alpha$ stays fixed and its value increases at rate $H(\alpha)$, exactly. In the same direction $R_0$ increases at rate one. Differentiating only the finite function in the resulting comparison at \eqref{eq:contact}, and using \eqref{eq:slopes} and \cref{pr:finite}(ii), gives
+\begin{equation}\label{eq:supportray}
+ (B_1+1/R_0)D_j+\E H(\nu-\alpha)\le O(j^{-1/2}).
+\end{equation}
+The right side is $o(j^{-1/2})$ under \eqref{eq:constant}. In any converging subsequence of the parameters and $\alpha$, the preceding support assertion and \cref{le:strict} force $\nu$ to converge in probability to the limit of $\alpha$. Thus all the improved error estimates apply. In \eqref{eq:supportray} replacing $\nu$ by $\nu^\circ$ now costs $o(j^{-1/2})$, by bilinearity and the squared mean bound on the correction.
+
+Use \eqref{eq:upperJ} to bound the negative part on the left of \eqref{eq:supportsize} by $o(j^{-1/2})$ in expectation. Estimate \eqref{eq:lowerH} in \eqref{eq:supportray} then gives
+\[
+ B_1 D_j\le K(D_j+C_2\epsilon/\sqrt j)+o(j^{-1/2}).
+\]
+Choose $B_1>K+1$ and then $\epsilon$ so small that $K C_2\epsilon<c_1/2$. This contradicts the lower bound for $D_j$. The order of these choices is allowed since the small error terms were taken at fixed $\epsilon$.
+\end{proof}
+
+We henceforth fix $(t,0)$ with $t>0$, put $\mathcal C=\mathcal C(t,0)$ and use $\Opt=\Opt(t,0)$. For $y=(h,x)\in\R\times\XX$ let
+\begin{equation}\label{eq:window}
+ X_n(y)=\frac{L_n(t+h/\sqrt n,x/\sqrt n)-n\mathcal C}{\sqrt n},
+ \qquad U_n(y)=\E X_n(y).
+\end{equation}
+These fields need only be used on fixed bounded sets once $n$ is large. By \eqref{eq:slopes} the $U_n$ are equicontinuous with a common Lipschitz constant for the sum of the ordinary and bounded Lipschitz distances, and are bounded on compact sets by \cref{pr:mean}. We will identify all subsequential limits. We use the variance bound
+\begin{equation}\label{eq:var}
+ \Var L_n(t',x')\le C_3 n
+\end{equation}
+on compact parameter sets, as in~\cite[(21)]{Eri}. Conditional on labels an inserted observation changes the log likelihood by a bounded amount, and changing one label can be coupled by resampling only its incident observations, of bounded second moment in number.
+
+\begin{lemma}\label[lemma]{le:raymean}
+For any locally uniform limit $U$ of $U_n$, any $\mu\in\Opt$ and any fixed $y$,
+\[
+ \lim_{s\to\infty}\big[U(y+s d_\mu)-sH(\mu)\big]=l_\mu(y).
+\]
+\end{lemma}
+\begin{proof}
+By \cref{le:strict}, $d_\mu$ has unique maximizing law $\mu$. Thus $D(y+s d_\mu)-sH(\mu)\to l_\mu(y)$ by compactness. The lower bound follows from \eqref{eq:envelope} and \cref{pr:mean}. We prove the mean upper estimate needed for the converse.
+
+Let $\theta_n=(t,0)+\delta_n y_n$ with $y_n\to d_\mu$, $\delta_n\downarrow0$, $\delta_n\sqrt n\to\infty$. Then
+\begin{equation}\label{eq:far}
+ f_n(\theta_n)-\mathcal C(\theta_n)=o(n^{-1/2}).
+\end{equation}
+First we show that for any sizes $j$ with $j/n$ bounded away from zero and $j\le n$, the experiment at $\theta_n$ with auxiliary exposure $\epsilon w z_0/\sqrt j$ satisfies \eqref{eq:constant} with limit $\mu$. For any fixed $z\in\XX$, the conditional mean increment in $L_j/j$ on adding $r\delta_n z$ is at least $r\delta_n g_z(\nu)$ by the tangent inequality for the predictive experiment given the current data. By \eqref{eq:var}, the increment and its conditional mean differ from the deterministic mean increment by $O_{L^1}(j^{-1/2})$ at fixed $w$. By \eqref{eq:mean} and \eqref{eq:envelope}, dividing by $r\delta_n$ gives in the limit an upper bound on $g_z(\nu)$ of
+\[
+ \frac{D(d_\mu+(0,rz))-D(d_\mu)}{r}.
+\]
+Letting $r\downarrow0$ gives $g_z(\mu)$, simultaneously on a countable dense set in any subsequential law. In the time direction the two secants similarly squeeze the mean derivative to $H(\mu)$. By \cref{pr:finite}(ii), the empirical limits consequently have expected quadratic form $H(\mu)$. Domination by $\mu$ of the integrated probe gains gives $H(\nu)\le H(\mu)$, with equality only at $\mu$ by the first selection observation in \cref{sec:separation}. This proves the concentration.
+
+Sum \eqref{eq:size} at the \emph{same} parameters $\theta_n$ for all $j\le n$, applying \eqref{eq:upperJ}. For $j\ge r n$ the refined errors are uniform by the sequential assertion just proved. The portion $j<r n$ costs $O_\epsilon(\sqrt{r n})$ by the general bounds. Dividing the total excess by $\sqrt n$, sending $n\to\infty$, then $r\downarrow0$, then $\epsilon\downarrow0$, proves \eqref{eq:far}. Now along any sequence $s\to\infty$ choose $n$ sufficiently large in the subsequence defining $U$ for both the locally uniform approximation and the first-order expansion \eqref{eq:envelope} at this fixed $s$ to have error tending to zero in \eqref{eq:window}. Apply \eqref{eq:far} with $\delta_n=s/\sqrt n$ to conclude.
+\end{proof}
+
+\subsection{A choice of sizes}
+
+The next observation permits us to use the fixed-point estimates in a typical size before returning to every $n$. We describe the auxiliary distributions on the parameter space that will be used. Take a countable weakly dense list of balanced probability measures, including $z_0$ and a dense list of the laws in $\Opt$. For a fixed base exposure add a sum of these measures with independent positive coefficients in $[a_i,2a_i]$ of continuous densities vanishing at the endpoints, where $a_i>0$ and $\sum_i a_i<\infty$. We allow countably many choices of such perturbations, including ones with $\sum_i a_i$ tending to zero. The time coordinate $h$ is integrated over intervals $(-l,l)$ of arbitrary positive integer radius, with a density positive in the interior. We also include any finite list of extra independent coefficients in the listed directions, with densities positive on $(0,l)$ for arbitrary positive integers $l$. All distributions used below form one countable family, with base exposures from a countable dense set including zero. Denote them by $\zeta_l$.
+
+\begin{lemma}\label[lemma]{le:sizes}
+From any sequence $N\to\infty$ one can choose subsequences and sizes $n_-\le N\le n_+$ with $n_\pm/N\to1$ so that the following assertions hold on each of the two sequences.
+\begin{enumerate}[label=(\roman*)]
+\item For almost every $y$ under every $\zeta_l$, the distance of $\nu$ in the experiment \eqref{eq:window} to $\Opt$ tends to zero in probability, the tuple errors in \eqref{eq:tuple} tend to zero for each fixed length, and $u(f)\to0$ in probability for every continuous test. The same qualitative tuple and calibration estimates hold for the experiments deleting a fixed number of vertices.
+\item For each fixed $y$,
+\[
+ U_{n_+}(y)-o(1)\ \le\ U_N(y)\ \le\ U_{n_-}(y)+o(1).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use intervals on the two sides of $N$ of integer length $\lfloor N^{3/4}\rfloor$. Integrating over any fixed $\zeta_l$ includes the auxiliary dose at scale $\epsilon\sqrt n$, so the general estimates of \cref{pr:finite} apply. At size $j$ apply the upper size increment with parameters $(t+h/\sqrt j,x/\sqrt j)$. Changing the next parameters to their values with $j+1$ changes the total divergence by $O_l(j^{-1/2})$ by \eqref{eq:slopes}. The perturbed and unperturbed $J$ differ uniformly by $O_l(j^{-1/2})$, and the negative part of $\mathcal C-J(\nu^\circ)$ in expectation is $O_l(j^{-1/2})$ by \eqref{eq:upperJ}. Summing over either interval and using \cref{pr:mean} at the ends bounds the sum of the expected positive parts by $O_l(\sqrt N)$. The average therefore tends to zero. The remaining errors have vanishing averages by the tuple estimates, \eqref{eq:res} and \eqref{eq:umom}. Choosing sizes on which these nonnegative errors tend to zero for a growing finite list, then a subsequence with summable errors for every fixed list member, proves (i) by Fubini and compactness.
+
+For (ii) use \eqref{eq:size} and \eqref{eq:upperJ} with an extra fixed $\epsilon w z_0/\sqrt j$ along the interval. The total upper excess over the length times $\mathcal C$ is $O_{y,\epsilon}(N^{3/4}/\sqrt N)$. Removing the extra exposures at the endpoints costs at most $O(\epsilon\sqrt N)$. Divide by $\sqrt N$, use boundedness of the $U_j(y)$ and let $\epsilon\downarrow0$.
+\end{proof}
+
+\section{Gaussian coordinates of the log likelihood}\label{sec:forest}
+
+Work on either sequence of \cref{le:sizes}. Realize the data using common labels and Poisson processes for the edges, so larger times include smaller times. For a countable collection of one-site exposures we may use pairwise couplings when comparing two of them. We shall see that the limiting fields are functions of the same Gaussian coordinates, independent of these choices of couplings.
+
+\subsection{Coordinates for the covariance}
+
+We first relate \eqref{eq:cov} to the finite edge insertions that occur in the graph. The color coordinates of $V(\mu)$ are those in \eqref{eq:colorV}. The other coordinates are indexed by the isomorphism classes of finite trees $T$ with at least one edge and a specified color $c_i\in[q]$ at every vertex. Isomorphisms must preserve colors. With $E(T)$ and $\mathcal V(T)$ denoting the edge and vertex sets, put
+\begin{equation}\label{eq:alpha}
+ \alpha_T=\frac{\prod_{ij\in E(T)}dW_{c_i c_j}}{q^{|\mathcal V(T)|}|\Aut(T)|}.
+\end{equation}
+Independently at each vertex $i$ draw $p_i$ from the probability law with density $q p_{c_i}$ at $p$ with respect to $\mu(dp)$. For $D\subseteq E(T)$ let
+\[
+ R_D(p)=\sum_{\ell: \mathcal V(T)\to[q]}\prod_{i\in \mathcal V(T)}p_{i,\ell_i}
+                         \prod_{ij\in D} W_{\ell_i\ell_j}.
+\]
+The tree coordinate is
+\begin{equation}\label{eq:treeV}
+ V_T(\mu)=\sqrt{\alpha_T}\ \E\sum_{D\subseteq E(T)}
+             (-1)^{|E(T)|-|D|}\log R_D(p).
+\end{equation}
+All subgraphs in the difference use the same reports.
+
+\begin{lemma}\label[lemma]{le:treecov}
+For fixed laws of $B_{t,0}$,
+\[
+ \sum_T V_T(\mu)V_T(\nu)=t\,\E_\omega[G_\mu G_\nu],\qquad
+ \sum_T |E(T)| V_T(\mu)^2\le t\sup_{p,p'\in\Delta}|\log W(p,p')|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+We describe an orthonormal basis of functions of one rooted colored tree, conditional on its root color $a$. The index $S$ is a finite rooted colored tree of that root color. The one-vertex index gives the constant one. Put
+\[
+ \beta(S)=\frac{\prod_{i\to j\text{ in }S}(d W_{c_i c_j}/q)}{|\Aut_{\rm root}(S)|},
+\]
+where edges are directed away from the root and automorphisms preserve the colors.
+
+For the recursion, the unordered child trees form a Poisson process $N$ of intensity $\xi$ which at child color $b$ is $dW_{ab}/q$ times the tree law at $b$. If $\psi_R$ denotes the basis function of a child tree with root color $b$, extend it by zero on other colors and set $\phi_R=\psi_R/\sqrt{dW_{ab}/q}$. For the multiset of branches of $S$, with multiplicities $m_R$, define $\psi_S$ by taking the coefficient of $\prod_R z_R^{m_R}$ in
+\begin{equation}\label{eq:poistree}
+ \exp\left(-\int f\,d\xi\right)\prod_{A\in N}(1+f(A)),
+ \qquad f=\sum_R z_R\phi_R ,
+\end{equation}
+and multiplying it by $\sqrt{\prod_R m_R!}$. Only finitely many variables are used at a time. The second moment pairing of two such generating functions of $f,g$ is $\exp\int fg\,d\xi$, proving orthonormality by induction on height. The coefficients have dense linear span at each height. Indeed the generating function for a finite linear combination of the $\phi_R$ is in this closed span, since the pairing formula gives convergence of its power series in $L^2$. The same formula gives continuity in $f$ in $L^2$, and the $\phi_R$ have dense span in the mark space by induction. For simple $f$ the generating functions are complete on the counts of each finite partition, by uniqueness of power series for their Poisson laws. This proves completeness. The finite-height bases agree on earlier indices, and finite truncations generate the whole tree.
+
+Conditional expectation of $\psi_S$ given the retained root component at retention probability $r>0$ is
+\begin{equation}\label{eq:thintree}
+ r^{|E(S)|/2}\psi_S^{(r)},
+\end{equation}
+where the latter basis uses degree $rd$. Indeed in \eqref{eq:poistree} the deleted children integrate out by Poisson independence, leaving the exponential with intensity $r\xi$. At each retained child, conditional expectation on its retained descendants multiplies its basis by $r^{|E(R)|/2}$ by induction. The intensity normalization in $\phi_R$ gives the further factor $\sqrt r$. These factors also give the exponential at the new intensity, since all nonconstant child basis elements have mean zero.
+
+To compute the coefficients of a function of the message, assign to the vertices of $S$ independent vectors $p_i$ of laws $\mu_{c_i}$. For $D\subseteq E(S)$, define $P_S(D)$ by passing messages towards the root using just $D$, multiplying at each vertex by its own $p_i$ before normalizing. For any bounded test $f_0$ of the outgoing message $P$ we have
+\begin{equation}\label{eq:treeinsert}
+ \E_\mu[f_0(P)\psi_S\mid a]=\sqrt{\beta(S)}
+       \sum_{D\subseteq E(S)}(-1)^{|E(S)|-|D|}\E f_0(P_S(D)).
+\end{equation}
+For the one-vertex tree this is the fixed law identity. In general, taking coefficients of \eqref{eq:poistree} inside the expectation inserts the listed branches and takes the mixed difference in their presence. In detail, if $R_1,\ldots,R_k$ is the list of branches, the result is
+\[
+ \frac{1}{\sqrt{\prod_R m_R!}}\int
+ \E[\Delta_{A_1}\cdots\Delta_{A_k} f_0(P)]
+       \prod_{\ell=1}^k\phi_{R_\ell}(A_\ell)\,\xi(dA_\ell),
+\]
+where $\Delta_A$ adds the child $A$ and subtracts the value without it. Here each child tree is given its message according to the joint law, also in the inserted terms. This identity follows by expanding the exponential and the product, using Poisson insertion on the selected points. The original children give the independent root vector of law $\mu_a$. Applying \eqref{eq:treeinsert} to the inserted branches gives exactly the differences on their internal edges, also when the function is constant in a branch because its attaching edge is absent. The factors are $\prod_\ell\sqrt{(d W_{a c_\ell}/q)\beta(R_\ell)}$ divided by $\sqrt{\prod_R m_R!}$, with $c_\ell$ the root color of $R_\ell$. This equals $\sqrt{\beta(S)}$, proving the induction.
+
+Now join the roots of two indices $S,S'$ by an edge $e$, giving an unrooted tree $T$. For $D\subseteq E(T)\setminus\{e\}$ the log of $W$ of the two root messages computed using $D$ is $\log R_{D\cup\{e\}}-\log R_D$, by summing the weights over each component. By \eqref{eq:treeinsert} the coefficient of $\log W(P^{\rm L},P^{\rm R})$ against $\psi_S\psi_{S'}$, conditional on the root colors, is
+\[
+ \sqrt{\beta(S)\beta(S')}\,V_T(\mu)/\sqrt{\alpha_T}.
+\]
+We first project onto the two full colored trees, since retention is independent of the messages given these trees. This step leaves the displayed coefficient unchanged, whether or not the messages are determined by the trees. The projection onto the two retained root components then multiplies this coefficient by $r^{(|E(T)|-1)/2}$ in the new basis by \eqref{eq:thintree}. For fixed $T$, ordered pairs $(S,S')$ giving $T$ correspond to orbits of oriented edges under $\Aut(T)$. The stabilizer is the product of the two rooted automorphism groups. Consequently the sum of $t(W_{ab}/q^2)\beta(S)\beta(S')/\alpha_T$ over these pairs, with respective root colors $a,b$, is half the number of oriented edges, namely $|E(T)|$. Parseval at $r=1$ gives the asserted bound. Integrating the inner product at retention $r$ uses $\int_0^1 |E(T)|r^{|E(T)|-1}\,dr=1$, giving the covariance identity.
+\end{proof}
+
+Thus we may take $\mathcal G_\mu=Z(V(\mu))$ for a standard isonormal Gaussian process $Z$ on the real Hilbert space with the indicated color and tree coordinates. In particular $V(\mu)$ has uniformly square-summable tails on $\Opt$ when the trees are enumerated in order of size. Each coordinate is continuous by \eqref{eq:colorV} and \eqref{eq:treeV}, so the map into this Hilbert space is continuous.
+
+\subsection{Forests}
+
+Condition on the labels. At time $t'=t+h/\sqrt n$ write $m_{ij}=2t'W_{\sigma_i\sigma_j}/n$, $Y_{ij}$ for the edge counts, and $Y_{ij}^0=Y_{ij}-m_{ij}$. For a colored forest $F$ without isolated vertices let $m_T(F)$ be the number of components of type $T$, and let $b(F)$ be the total number of components. Put
+\[
+ a_F=\prod_T\frac{\alpha_T^{m_T(F)}}{m_T(F)!},\qquad
+ I_F=\frac1{\sqrt{n^{b(F)}a_F}}
+       \sum_{\iota:F\hookrightarrow[n]}
+       \prod_{ij\in E(F)}Y_{\iota i,\iota j}^0 .
+\]
+The embeddings always preserve the specified colors and are counted modulo the color-preserving automorphisms of the forest. Set $I_\varnothing=1$. The coefficients $\alpha_T$ use the fixed $t$ of the window. For $\varphi$ in the basis of \eqref{eq:colorV} put $Z_{n,\varphi}=n^{-1/2}\sum_i \varphi(\sigma_i)$. Denote by $Z_n$ these variables and the $I_T$ of connected trees at time $t$. Write $Z_j$ for the independent standard normal coordinates of $Z$. For a forest let $\Psi_F(Z)$ be the product over $T$ of the normalized probabilists' Hermite polynomials of degrees $m_T(F)$ in $Z_T$.
+
+\begin{lemma}\label[lemma]{le:compact}
+After passage to a subsequence, there is a random field $X(Z,y)$, measurable in $Z$ and Lipschitz in $y$ with a deterministic Lipschitz constant, such that the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item On each finite list, $(Z_n,I_F,X_n(y))$ converges jointly in law to $(Z,\Psi_F(Z),X(Z,y))$, with convergence of second moments. The conclusion is valid using the edge variables at the respective window times.
+\item $\E X(Z,y)=U(y)$ for a locally uniform limit of $U_n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We first justify the forest limits. Conditional on color counts $N_a$ with $N_a/n\to1/q$, the variance of $I_F$ for nonempty $F$ tends to one by the distinct edge sets in the sum. In any fixed product of forest sums, an edge occurring just once gives zero expectation. A union with $v$ vertices and $e$ distinct edges contributes $O(n^{v-e})$ before normalization, since every positive moment of order at least two of a centered edge count is $O(1/n)$. Each connected part contains at least two component trees from the product. Thus $v-e$ is at most half the total number of component trees. Equality requires identical pairs on disjoint vertex sets, with no pair from within one forest. Each pair of type $T$ contributes the factor $n\alpha_T$ before the component factorials. These are precisely the Gaussian pairings for the products of $\Psi_F$. In particular the connected sums converge to independent Gaussians by moments, and the difference of $I_F$ from the corresponding normalized Hermite product in the connected sums tends to zero in $L^2$, by the same moment calculation. All fixed moments are bounded uniformly in the color counts. The label count central limit theorem gives joint convergence with the independent color coordinates. The covariance of two coupled normalized sums of the same tree at times tending to $t$ tends to one, by using the smaller edge means on shared edges. This proves the assertion on times.
+
+We detail why these coordinates exhaust the fluctuations of $X_n$. Conditional on the labels, replacing $X_n$ by its conditional mean given the edges and labels costs $O_y(n^{-1/2})$ in squared mean by Poisson variance for the site observations. For the independent Poisson edge counts use the orthonormal polynomial expansion. For one count of mean $m$ the polynomials given by
+\[
+ e^{-mz}(1+z)^Y=\sum_{r\ge0} P_r(Y)\frac{z^r}{r!}
+\]
+are orthogonal with squared norms $r!m^r$, by multiplying two such generating functions and averaging. Completeness follows from the same generating function by uniqueness of power series. Insertion of a point gives the forward difference $\Delta_e$ in the count on edge $e$. For a multi-index $k=(k_e)$ the normalized coefficient is
+\[
+ \prod_e(m_e^{k_e}/k_e!)^{1/2}\ \E[\Delta^k X_n\mid\sigma].
+\]
+This follows by expanding the generating function or by Poisson insertion. In particular, if $\widetilde X_n$ is the conditional expectation given the edges and labels and $c_k$ denotes this coefficient, applying Parseval to the one-edge differences gives
+\[
+ \sum_k \left(\sum_e k_e\right)c_k^2
+   =\sum_e m_e\E[(\Delta_e\widetilde X_n)^2\mid\sigma]
+   \le\sum_e m_e\E[(\Delta_e X_n)^2\mid\sigma]\le C .
+\]
+The last bound holds since a single edge changes $X_n$ by at most $C/\sqrt n$. This argument also proves the Poisson variance bound used above, by finite partitions and approximation for general marks. The squared tail above degree $l$ is at most $C/l$.
+
+At bounded degree, contributions containing a cycle, including a double edge, tend to zero in squared mean. In fact for any prescribed connected such part $D$ of a multi-index, the squared coefficients of all indices containing it are bounded in sum by
+\[
+ \prod_e\frac{m_e^{D_e}}{D_e!}\,\E[(\Delta^D X_n)^2\mid\sigma].
+\]
+This is Parseval applied after differencing, with the binomial multiplicities at least one. The difference is $O_D(n^{-1/2})$, so summing over embeddings costs $O_D(n^{|V(D)|-|E(D)|-1})$, counting edge multiplicities. What remains at bounded degree, by invariance under permutations preserving the labels, is a linear combination of $I_F$, including the constant, with coefficients depending only on the color counts.
+
+For compactness of these coefficients, couple a change of one label by keeping the other labels and their observations fixed. The number of observations that need to be resampled has bounded second moment, so the change of $X_n$ is $O(n^{-1/2})$ in conditional $L^2$. For $I_F$ the corresponding bound follows by summing the variances of the embeddings meeting the changed vertex. The conditional mean of $X_n$ is bounded on bounded sets of the normalized counts, since it is $O(n^{-1/2})$-Lipschitz per label change and the unconditional mean is bounded. The conditional variance is bounded by the insertion estimates. On those sets $\E[I_F^2\mid\sigma]$ tends uniformly to one and is $O(1/n)$-Lipschitz per change by counting embeddings. Therefore the projection coefficients are equicontinuous on the rescaled lattices of counts. On the complement of large compact sets the conditional second moments of $X_n$ are bounded by a constant times one plus the squared normalized counts, giving uniform integrability there. Successive subsequences give continuous limiting coefficients on compact sets. Taking the degree cutoff to infinity with the tail bound proves the joint conclusion for any countable list of parameters, by approximation in $L^2$. It also gives convergence of expectations against the forest products and polynomials in the normalized counts, by the moment bounds.
+
+For the extension to all parameters, couple site reports at $x,x'$ using a transport of their common mass and leaving the difference unmatched. The integrated distance plus unmatched mass may be taken bounded by a constant times the bounded Lipschitz distance. Conditional on a color, split the two multipliers into their common part and their remainders. A matched observation moved from $p$ to $p'$ changes $L_n$ by at most $C|p-p'|$, and an unmatched one by at most $C$. The compensators have the same Lipschitz bound. The total bound after dividing by $\sqrt n$ has conditional mean at most the asserted Lipschitz bound and variance tending to zero, by Poisson variance. The coupling in time works identically. These pairwise bounds pass to the joint limits on a countable dense set since both limits are functions of the same $Z$. Continuity gives the extension and the approximation argument gives (i) at every further point.
+\end{proof}
+
+\subsection{Identifying the derivatives}
+
+For almost all parameters of the mixed families in \cref{le:sizes}, the law of the reports in a sample can be read from $X$. We give the details because the derivatives with respect to the Gaussian variables and the observation intensities must use the same law.
+
+\begin{lemma}\label[lemma]{le:gradient}
+For almost every $y$ in each of the mixed families, the joint limit of $\nu$ with the variables of \cref{le:compact} is a random law $\nu(Z,y)\in\Opt$ measurable in $Z$. Almost surely, for each of the countably many exposure coordinates $z$ varied in the family,
+\begin{align}
+ \partial_h X(Z,y)&=H(\nu(Z,y)),&
+ \partial_z X(Z,y)&=g_z(\nu(Z,y)).\label{eq:gradx}
+\end{align}
+On finite sets of the varying coordinates, including $h$, the field is almost surely separately convex. In each Gaussian coordinate $j$ it has weak derivative
+\begin{equation}\label{eq:gradz}
+ \partial_{Z_j}X(Z,y)=V_j(\nu(Z,y)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For an increment $r>0$ of one exposure coordinate in the window, test the conditional likelihood of the new observations by the product of the predictions from the old site posteriors. Given the old data the true log likelihood of this increment is below the test log likelihood by more than $b$ with probability at most $e^{-b}$, by integration of the test density. The conditional variance of the test log likelihood given old data and true labels is $O_r(\sqrt n)$. Its conditional mean divided by $\sqrt n$ differs from $r g_z(\nu)$ by $o_{\Prob}(1)$ by \eqref{eq:U} and \cref{le:sizes}. In detail, for a multiplier $v(p)$ the difference in the integrand is the average of
+\[
+ (v(p)\cdot(e_{\sigma_i}-p_i))\log(v(p)\cdot p_i).
+\]
+Uniformity in $p$ follows by compactness. For an increase in time use independent predictions $W(p_i,p_j)$ for the added edges. The difference in the corresponding integrand, averaged over pairs, tends to zero by the same calibration applied twice, since $W$ is bilinear and $\log W$ is continuous. Omitting the diagonal costs $O(1/n)$. Thus in any joint subsequential limit with $\nu$ one has
+\begin{equation}\label{eq:tangent}
+ X(Z,y+r e)-X(Z,y)\ge r\, l_\nu(e)
+\end{equation}
+for the respective coordinate directions $e=(0,z)$ or $(1,0)$, simultaneously for positive rational $r$.
+
+At almost every parameter the partial derivatives of $X$ exist almost surely by Lipschitz continuity and Fubini, and those of $U$ equal their means. At those parameters the derivatives of $U_n$ converge by separate convexity of the finite means. By \eqref{eq:slopes} and the tuple bound they converge to $\E l_\nu(e)$. Therefore the inequality of derivatives in \eqref{eq:tangent} is equality almost surely. The gains on the dense list determine $\nu$. Indeed their map on $\Opt$ is continuous and injective, so has a continuous inverse on its image. Applying the inverse to the partial derivatives proves uniqueness of the joint limit and gives a jointly measurable choice of $\nu(Z,y)$ on the full-measure set. For a Lipschitz function of one variable, a right supporting tangent at almost every point implies convexity. Indeed, for an interval ending at $b$, the secant slope to $b$ has nonnegative derivative almost everywhere as its left endpoint increases. This proves the separate convexity on the varying coordinates by continuity. In using the mixed families, small variations in any listed coefficient are allowed on the interior of its interval. Arbitrarily long positive intervals are supplied by the additional finite list of coefficients.
+
+For the Gaussian derivatives we test against $\psi$, a product of a polynomial in the color counts, normalized as above, and a normalized forest $I_F$. We give the calculation first for a tree $T$. In $I_{F+T}$ mark one component of type $T$, so there are $m_T(F)+1$ choices. For any embedding $\iota$ of the marked component, the remaining forest uses no vertex of the embedding. Conditional Poisson insertion replaces the product of its centered edge counts by
+\[
+ \prod_{ij\in E(T)} m_{\iota i,\iota j}\ \Delta_{\iota T} X_n,
+ \qquad \Delta_{\iota T}=\prod_{ij\in E(T)}\Delta_{\iota i,\iota j}
+\]
+inside the expectation, with the remaining forest and the polynomial unchanged. Restoring the forbidden vertices in the remaining normalized forest costs $O(n^{-1/2})$ in $L^2$ for each embedding. The difference $\sqrt n\Delta_{\iota T}X_n$ is bounded by a constant depending only on the tree. The number of embeddings times the product of the means is asymptotic to $n\alpha_T$ for typical counts, uniformly bounded by $C_T n$ for all counts.
+
+For a set of inserted edges the ratio of marginal likelihoods is the posterior expectation of the product of the corresponding $W_{\sigma_i\sigma_j}$. Thus $\sqrt n\Delta_{\iota T} X_n$ is the alternating sum of the logs of these expectations. Averaged over embeddings it can be evaluated to $o_{L^1}(1)$ with product posteriors, by the tuple bound and positivity. Restricting to the specified colors is harmless since their frequencies tend to $1/q$. The empirical distribution of reports at sites of color $a$ differs weakly from $q p_a\nu(dp)$ by $o_{\Prob}(1)$ by calibration. For a fixed number of vertices sampling without replacement now gives exactly the limiting expression in \eqref{eq:treeV}. Boundedness and the moment bounds on the tests allow these replacements also in the tested expectations.
+
+With $\psi_0$ denoting just the color polynomial, the normalizations give
+\begin{equation}\label{eq:IBP}
+ \sqrt{m_T(F)+1}\ \E[X(Z,y)\psi_0(Z)\Psi_{F+T}(Z)]
+       =\E[V_T(\nu(Z,y))\,\psi_0(Z)\Psi_F(Z)] .
+\end{equation}
+Indeed $a_{F+T}/a_F=\alpha_T/(m_T(F)+1)$. This is Gaussian integration by parts in $Z_T$.
+
+For a color coordinate $\varphi$ take the sum over vertices $i$ of $\varphi(\sigma_i)/\sqrt n$ times $X_n$ tested by the polynomial excluding the contribution of $i$ to the normalized counts and the forest excluding $i$. Its limit is
+\[
+ \E[X(Z,y)\,(Z_\varphi\psi_0-\partial_{Z_\varphi}\psi_0)\Psi_F].
+\]
+To check this, Taylor expand the polynomial to first order, using the empirical covariance of the basis functions. The forest terms lost in the constant polynomial term sum to $I_F\sum_{j\in\mathcal V(F)}\varphi(c_j)/\sqrt n$ before multiplication by the polynomial, since every embedding has the same colors. The remaining deletion errors tend to zero by the forest second moment estimate and the polynomial moment bounds.
+
+The old graph likelihood with vertex $i$ deleted, at unchanged pair rates, makes zero contribution to this sum by independence of $\sigma_i$. The difference of log likelihoods is exactly the log of the predictive density of the new star and its site reports. Conditional on the deleted data and colors, together with $\sigma_i=c$, its expectation differs in $L^2$ by $o(1)$ from the expectation of $\log S$ in the root experiment of \eqref{eq:colorV} with input $\nu^\circ$ and color $c$. To see this, first replace the density by the product prediction as in \eqref{eq:starent}, using the likelihood lower bound for the log. Then replace the intensity of neighbor reports by $d\,v_c\nu^\circ$ using the deleted-system calibration, as in \eqref{eq:colorupdate}. The extra site intensity tends to zero. The empirical laws before and after deletion differ by $o_{\Prob}(1)$ by the same tuple bounds. The test excluding $i$ is measurable in the old colors and data. Averaging over $c$ thus gives $\E[V_\varphi(\nu(Z,y))\,\psi_0\Psi_F]$.
+
+These polynomial identities give \eqref{eq:gradz}. For instance, expanding in normalized Hermite polynomials, \eqref{eq:IBP} identifies the coefficients of the weak partial derivative, and its right side is evaluation against a bounded function for each fixed coordinate. Finite polynomial truncations converge in the corresponding one-coordinate Sobolev norm. In particular on almost every line in that Gaussian coordinate the field has an absolutely continuous representative.
+\end{proof}
+
+\section{Selection at a crossing}\label{sec:selection}
+
+The gradients in \eqref{eq:gradx} specify a first order equation. In fact \eqref{eq:speed} and \cref{le:strict} give
+\begin{equation}\label{eq:HJ}
+ \partial_h X=\sup_{\mu\in\Opt}\big(\partial_{2\mu} X-H(\mu)\big),
+\end{equation}
+at almost all the mixed parameters. In fact the difference quotients along exposure directions are uniformly Lipschitz in the direction, so the right derivatives on a countable dense list extend to all directions at the same points. We prove the needed comparison directly. This also deals with possible nonsmoothness in the window.
+
+\begin{lemma}\label[lemma]{le:control}
+Almost surely, for $s\ge0$ and all $y$,
+\begin{equation}\label{eq:control}
+ X(Z,y)=\sup_{\rho\in\mathcal P(\Opt)}
+ \left\{X\left(Z,y+s\int d_\mu\,\rho(d\mu)\right)-s\int H(\mu)\rho(d\mu)\right\}.
+\end{equation}
+For each fixed mixture $\rho$ the expression in braces decreases with $s$, at rate at least
+\[
+ m(\rho)=\min_{\nu\in\Opt}\int H(\nu-\mu)\,\rho(d\mu)\ge0 .
+\]
+In particular $m(\rho)>0$ unless $\rho$ is a point mass.
+\end{lemma}
+\begin{proof}
+First use finitely many $\mu_j$ from the dense list, writing $r_j$ for the coefficient of $2\mu_j$ in the exposure. On these variables and the time coordinate the derivative formula holds almost everywhere, with the other coordinates chosen by the mixed families. For almost all such choices and $Z$ the functions are Lipschitz and separately convex on the interior. The derivative in a fixed direction $(-1,2\int\mu\,\rho(d\mu))$ for mixtures from the list is at most $\int H(\mu)\rho(d\mu)-m(\rho)$ by \eqref{eq:speed}. Integrating along lines gives the decreasing assertion, first for almost all starting points and then by continuity. Finite mixtures from the dense list and continuity suffice for all $\rho$.
+
+For the reverse bound take a finite list so fine that, for all $\nu\in\Opt$, $\min_j H(\nu-\mu_j)<\delta$. On the variables $(h',r)$ the field $F(h',r)=X(Z,(h',x+\sum_j2r_j\mu_j))$ satisfies
+\[
+ F_{h'}\le\max_j(F_{r_j}-H(\mu_j))+\delta
+\]
+almost everywhere. This inequality holds for the derivatives at any interior point with a smooth upper supporting function. Indeed a convex function of one variable with an upper support differentiable at the contact point is differentiable there. Each nearby partial derivative at a differentiability point is between two coordinate secants. Passing to the contact point and then shrinking the secants gives convergence to the corresponding partial derivative there. This proves the assertion by approach through the full-measure set.
+
+Fix $h$ and $s>0$. For positive $\xi$ and large $M$ maximize
+\[
+ F(h',r)-\sum_j r_j H(\mu_j)+2\delta\sum_j r_j+
+       \xi\sum_j\log r_j-M(h'+\textstyle\sum_jr_j-h)^2
+\]
+on $r_j>0$, $\sum_j r_j\le s$ and $h'$ in a compact interval containing $[h-s,h]$ in its interior. For large $M$ the time coordinate is interior, by the uniform Lipschitz bound. If $\sum r_j<s$, the upper support just described gives
+\[
+ F_{r_j}-H(\mu_j)=F_{h'}-2\delta-\xi/r_j
+\]
+for all $j$, a contradiction. Thus the sum equals $s$. Sending $M$ to infinity and then $\xi$ to zero, and comparing with interior vectors $r$ tending to zero, bounds $F(h,0)$ by the right hand side of \eqref{eq:control} plus $2\delta s$.
+
+For these arguments the random base exposure can be taken with arbitrarily small added mass around every member of a countable dense set. The finite variables $r_j$ range over any prescribed bounded positive intervals by the choice of families. Fubini, continuity up to their endpoints, and the deterministic Lipschitz bound therefore give the estimates simultaneously for the original parameters by a countable approximation. Now let $\delta\downarrow0$. The last assertion follows from compactness and \cref{le:strict}.
+\end{proof}
+
+For fixed $y$ put
+\[
+ k_s(\mu,Z)=X(Z,y+s d_\mu)-sH(\mu),\qquad
+ k_\infty(\mu,Z)=\inf_{s\ge0} k_s(\mu,Z).
+\]
+For every finite $s$, $k_s$ is continuous in $\mu$. The limit is upper semicontinuous. The functions of $\rho$ in \eqref{eq:control} are continuous on a compact set and decrease in $s$. The supremum therefore commutes with the decreasing limit, by the nested closed superlevel sets. Only point masses can contribute. We have proved
+\begin{equation}\label{eq:kinfmax}
+ X(Z,y)=\max_{\mu\in\Opt} k_\infty(\mu,Z).
+\end{equation}
+The next step takes care of the simultaneous interpretation of this maximum over a possibly uncountable set.
+
+\begin{lemma}\label[lemma]{le:translation}
+For each $\mu\in\Opt$, $k_\infty(\mu,Z)=l_\mu(y)+Z(V(\mu))$ almost surely. For each translation $z$ in finitely many Gaussian coordinates, almost surely
+\begin{equation}\label{eq:translate}
+ k_\infty(\mu,Z+z)=k_\infty(\mu,Z)+\la V(\mu),z\ra
+ \quad\text{for all }\mu\in\Opt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed $\mu$ the limit is integrable with mean $l_\mu(y)$ by \cref{le:raymean} and monotone convergence, and has bounded second moment by \eqref{eq:var}. To identify its random part, fix a coordinate $j$ and $\eta>0$. By continuity of $V_j$ and \cref{le:strict} there is $c_\eta$ such that
+\[
+ |V_j(\nu)-V_j(\mu)|\le \eta+c_\eta H(\nu-\mu)\quad (\mu,\nu\in\Opt).
+\]
+At differentiability points of the mixed families, \eqref{eq:gradx}, \eqref{eq:gradz} and \eqref{eq:speed} thus give
+\begin{equation}\label{eq:slant}
+ |\partial_{Z_j} k_s -V_j(\mu)|\le \eta-c_\eta\partial_s k_s .
+\end{equation}
+We describe the integration of this inequality precisely. First fix a listed $\mu$ and vary its exposure coefficient and time over intervals, also varying the one Gaussian coordinate. The field has a locally Lipschitz representative in these three variables for almost all other coordinates, because its weak partial derivatives are bounded. The bound in the Gaussian coordinate depends on $j$ only. For a positive translation $a$, integrate along a line increasing the Gaussian coordinate by $a$ and $s$ by $c_\eta a$. This gives
+\[
+ k_{s+c_\eta a}(\mu,Z+a e_j)
+ \le k_s(\mu,Z)+a V_j(\mu)+a\eta .
+\]
+The same estimate holds with a negative translation, using its absolute value for the increment of $s$ and for the error. Integration first holds on almost every line and extends by continuity. As in \cref{le:control}, approximation of the bases extends these finite-parameter inequalities to fixed $y$, simultaneously for all $s$ and all $\mu$ by continuity at finite $s$. Translated null sets are null for finite Gaussian shifts. Sending $s\to\infty$ and then $\eta\downarrow0$, and using the reverse translation, gives \eqref{eq:translate}, including at values $-\infty$.
+
+For any fixed $\mu$, this translation law shows that the conditional expectation of $k_\infty$ given the first $m$ Gaussian coordinates equals $l_\mu(y)+\sum_{j\le m}V_j(\mu)Z_j$. For example, after subtracting the linear function the conditional expectation is translation invariant and hence constant. Martingale convergence in $L^2$ proves the first assertion. The Gaussian series here has the covariance \eqref{eq:cov} by \cref{le:treecov}.
+\end{proof}
+
+\begin{proposition}\label[proposition]{pr:window}
+The Gaussian process on $\Opt$ has a continuous version, and for every $y$,
+\begin{equation}\label{eq:windowmean}
+ \lim_n U_n(y)=U(y)=\E\max_{\mu\in\Opt}\{Z(V(\mu))+l_\mu(y)\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+We first work on the subsequence of \cref{le:compact}. For a nonempty compact set $K\subseteq\Opt$, let
+\[
+ B_m(K)=\max_{\mu\in K}\left(k_\infty(\mu,Z)-l_\mu(y)
+                                    -\sum_{j\le m}V_j(\mu)Z_j\right),
+ \qquad b_m(K)=\E B_m(K).
+\]
+Measurability follows by taking decreasing limits of the continuous finite-$s$ maxima. These random variables are square integrable by the upper bound $X(Z,y)$ on $k_\infty$ and the lower bound from any fixed member of $K$. In particular $b_m(K)\ge0$.
+
+By \eqref{eq:translate}, varying the first $m$ coordinates leaves $B_m(K)$ invariant almost surely. Integrating this assertion over translations with a positive density shows, by Fubini, that for almost every tail it is constant for almost every choice of the initial coordinates. Thus $B_m(K)$ is independent of the first $m$ coordinates. Further, $b_m(K)$ is nonincreasing in $m$. To see the latter, for a fixed remaining configuration take the conditional mean of the maximum defining $B_m$ over coordinate $m+1$. The dependence is the maximum of affine functions with slopes $V_{m+1}(\mu)$, and the value at zero is $B_{m+1}$ with the linear term removed. More formally \eqref{eq:translate} holds between almost every pair of values of that coordinate, simultaneously in $\mu$, by Fubini. Jensen's inequality applies to this representative.
+
+Gaussian variance gives
+\begin{equation}\label{eq:tailvar}
+ \Var B_m(K)\le\sup_{\mu\in K}\sum_{j>m} V_j(\mu)^2\longrightarrow0 .
+\end{equation}
+Indeed conditioning on a larger finite initial segment gives a Lipschitz function of the coordinates after $m$ with this squared Lipschitz bound by \eqref{eq:translate}. Apply the finite dimensional Gaussian Poincar\'e inequality and then martingale convergence. The uniform tail estimate follows from \cref{le:treecov}. Thus $b_\infty(K)=\lim_m b_m(K)$ takes the maximum on finite unions. If $b_\infty(\Opt)>0$, successive finite closed covers would give nested compact sets with diameters tending to zero and this same positive value. But on such sets $B_0$ decreases to its value at the intersection by upper semicontinuity, and the expectation there is zero by \cref{le:translation}. This is impossible. Hence $b_m(\Opt)\to0$.
+
+On a countable dense subset of $\Opt$ the first equality of \cref{le:translation} holds simultaneously. The expected supremum on this subset of the Gaussian tail after $m$ is at most $b_m(\Opt)$. Its expected supremum in absolute value tends to zero as well, by symmetry and comparison with the value at one fixed member, whose expected absolute tail tends to zero. The continuous finite sums therefore form a Cauchy sequence in $L^1$ of the uniform norm, giving a continuous version. By \eqref{eq:kinfmax} the expected maximum of this version plus $l_\mu(y)$ is at most $\E X(Z,y)$ using the countable set. The reverse inequality follows by bounding $X(Z,y)$ by the maximum of the first $m$ terms plus $l_\mu(y)$ and $B_m(\Opt)$, and letting $m\to\infty$.
+
+Finally every sequence admits the two sequences of \cref{le:sizes}. After subsequence extraction both give the same right hand side. The inequalities in that lemma prove \eqref{eq:windowmean} for the full sequence.
+\end{proof}
+
+\section{From the log likelihood to optimal accuracy}\label{sec:accuracy}
+
+\subsection{The edge count and the posterior Gram matrix}
+
+For the single-edge colored trees take coefficients $a_T=\sqrt{\alpha_T/t}$ and set all other coefficients to zero. This is a unit vector $a_*$, since $\sum_{|E(T)|=1}\alpha_T=t$. The automorphism factors in \eqref{eq:alpha} give
+\begin{equation}\label{eq:count}
+ \la a_*,V(\mu)\ra
+ =\sqrt t\iint W(p,r)\log W(p,r)\,\mu(dp)\mu(dr)
+ =\sqrt t\, H(\mu).
+\end{equation}
+Indeed weighting the two report laws by the true colors and summing the single-edge intensities gives the multiplier $W(p,r)$. The last equality uses the mean $\pi$. Thus in \eqref{eq:windowmean} the variation in $h$ translates a single independent normal by $h/\sqrt t$. Gaussian convolution of a Lipschitz function shows that $U$ is differentiable in $h$ everywhere.
+
+Let $x_n\in\XX$ have mass $o(1/\sqrt n)$ per vertex. By convexity in $h$, \eqref{eq:windowmean} and the uniform Lipschitz bound in the exposure,
+\begin{equation}\label{eq:zerowindow}
+ \partial_t f_n(t,x_n)\ \longrightarrow\ \partial_h U(0,0).
+\end{equation}
+Use the coupling by adding the observations to the original Poisson graph $G_{\rm P}$. Write
+\[
+ K_{ij}(\mathcal F)=\Prob(\sigma_i=\sigma_j\mid\mathcal F)
+\]
+for any observed data $\mathcal F$. By \eqref{eq:slopes}, the uniform strict convexity of $\Lambda$ on the multiplier interval and the conditional expectation identity for nested observations, \eqref{eq:zerowindow} implies
+\begin{equation}\label{eq:K}
+ \E\frac1{n^2}\sum_{ij}
+ \left|K_{ij}(G_{\rm P},x_n\text{ observations})-K_{ij}(G_{\rm P})\right|^2\longrightarrow0 .
+\end{equation}
+Here we used $\widehat W_{ij}=1-\lambda+q\lambda K_{ij}$. The assertion is uniform over masses at most any specified $o(1/\sqrt n)$ and allows independent random choices of the exposures within such a bound.
+
+\begin{lemma}\label[lemma]{le:gram}
+Take two lists of posterior vectors $(p_i)$ and $(r_i)$ whose empirical laws have only fixed laws of $B_{t,0}$ as subsequential limits in distribution, almost surely. If $n^{-2}\sum_{ij}|p_i\cdot p_j-r_i\cdot r_j|^2$ tends to zero in probability, then
+\begin{equation}\label{eq:align}
+ \min_{\tau\in S_q}\frac1n\sum_i|p_i-\tau r_i|^2\ \longrightarrow\ 0
+\end{equation}
+in probability, where $\tau$ acts on coordinates.
+\end{lemma}
+\begin{proof}
+Pass to any limit in law of the empirical distribution of the pairs. Almost surely for every two pairs $(p,r),(p',r')$ in its support, $p\cdot p'=r\cdot r'$, by continuity and the assumed squared mean convergence. The rule $r\mapsto p$ on the support extends to a linear isometry of the spans, since the norm of every linear combination is preserved. It carries one marginal support onto the other. By \cref{le:support}, the vertices of each support simplex are the uniform vectors on the respective groups of colors. They are matched by the isometry, and their norms determine their group sizes. Bijections of colors inside the matched groups therefore give a common permutation inducing this isometry. The minimum in \eqref{eq:align} is continuous as a function of the joint empirical measure, proving the assertion.
+\end{proof}
+
+\subsection{Uniqueness of the Gaussian choice}
+
+Give the graph auxiliary observations of exposure $w m_n z_0/n$ with $m_n\to\infty$, $m_n=o(\sqrt n)$, and $w$ as in \cref{sec:finite}. Write $p_i^0,\nu^0$ for the resulting posteriors and empirical law. Add a further exposure $s_n z/\sqrt n$ for fixed $z\in\XX$ and $s_n\downarrow0$, obtaining $p_i^+,\nu^+$. By \eqref{eq:tuple} and the qualitative assertion after \eqref{eq:res}, both lists have only fixed laws as limits and their Gram matrices approximate their respective $K$ in mean square on a uniform pair. They therefore satisfy \cref{le:gram} by \eqref{eq:K}. In particular $\E A(\nu^+)-\E A(\nu^0)\to0$. As the observations are nested, this difference is precisely
+\[
+ \frac1n\sum_i\E|p_i^+-p_i^0|^2.
+\]
+This removes the permutation even in the comparison of gains for nonsymmetric $z$.
+
+We claim that
+\begin{equation}\label{eq:gainacc}
+ \lim_n \E g_z(\nu^0)=\partial^+_z U(0,0).
+\end{equation}
+Indeed the functions
+\[
+ s\ \longmapsto\ \E_w U_n(0,s z+w m_n z_0/\sqrt n)
+\]
+are convex in $s\ge0$ and converge to $U(0,s z)$. Their derivatives at positive differentiability points of the limit converge to the corresponding derivative, and by \eqref{eq:slopes} these derivatives are expected gains. Taking a diagonal sequence of such points decreasing to zero gives $\E g_z(\nu^+)\to\partial^+_z U(0,0)$. The preceding squared mean comparison proves \eqref{eq:gainacc}.
+
+Let $\mathcal K_Z$ be the compact nonempty set of maximizers of $Z(V(\mu))$ on $\Opt$. Differentiating a maximum of continuous affine functions from the right in \eqref{eq:windowmean} gives
+\[
+ \partial^+_z U(0,0)=\E\max_{\mu\in\mathcal K_Z} g_z(\mu).
+\]
+The left hand side is additive in $z$ by \eqref{eq:gainacc}. Thus for each finite list of exposures, almost surely all their maxima on $\mathcal K_Z$ are attained simultaneously, by equality between the maximum of the sum and the sum of the maxima. This fact alone gives a dominating member. We also know from differentiability in $h$ that the maximum and minimum of $H$ on $\mathcal K_Z$ coincide almost surely. Taking the countable dense list, compactness gives a simultaneous maximizer of all gains in $\mathcal K_Z$. The first selection observation in \cref{sec:separation} now gives uniqueness. Denote the resulting law by $\mu_Z$. Since the balanced gains determine a law of mean $\pi$, \eqref{eq:gainacc} yields weak convergence of the mean laws
+\begin{equation}\label{eq:meanlaw}
+ \E\nu^0\ \longrightarrow\ \E\mu_Z.
+\end{equation}
+
+\subsection{Deleting repeated edges}
+
+Write $G_{\rm S}$ for the simple graph recording the nonzero counts of $G_{\rm P}$. We show that \eqref{eq:K} holds also between $G_{\rm S}$ and $G_{\rm P}$. Let $f_n^{\rm S}$ be the divergence per vertex of the simple graph from its corresponding null experiment, without any site information. In a compact interval about the fixed positive $t$,
+\begin{equation}\label{eq:simpled}
+ |\partial_t f_n(t,0)-\partial_t f_n^{\rm S}(t)|=O(n^{-1/2}).
+\end{equation}
+Indeed $n(f_n-f_n^{\rm S})$ is the mean log likelihood ratio of the counts conditional on the indicators. For a nonzero count $k$ the log ratio for a given pair of labels, relative to the null conditional count law, is $(k-1)\log W_{\sigma_i\sigma_j}+O(1/n)$, uniformly in $k$. The same sum of absolute bounds bounds the log ratio of the mixture. Its second moment is bounded, since the total number of occurrences after the first ones has bounded second moment and the number of nonzero pairs divided by $n$ does also. Differentiation of the expectation pairs this log ratio with the full data score, whose squared mean is $O(n)$. The derivative of the conditional log density in the numerator has mean zero, and that of the null conditional log density contributes $O(1)$ in expectation by the bound $C(k-1+1/n)$ on nonzero pairs. This proves \eqref{eq:simpled}.
+
+For the simple graph differentiate one edge channel at a time, conditioning on the other indicators. If $\bar W$ is the prediction without that edge, the probabilities of a one under the conditional and null laws are $2t\bar W/n+O(n^{-2})$ and $2t/n+O(n^{-2})$. Their derivatives in that channel have the corresponding expansions with $t$ replaced by one. Differentiating the Bernoulli divergence gives $(2/n)\Lambda(\bar W)+O(n^{-2})$. Restoring the indicator changes the prediction by $O(1/n)$ in mean absolute value, by the probability of a one and the bounded multipliers. Thus
+\[
+ \partial_t f_n^{\rm S}(t)=\frac1{n^2}\sum_{i\ne j}
+ \E\Lambda(1-\lambda+q\lambda K_{ij}(G_{\rm S}))+O(1/n).
+\]
+As in \eqref{eq:K}, \eqref{eq:simpled} and strict convexity now give the required squared mean comparison.
+
+\begin{proof}[Proof of \cref{th:main}]
+For an upper bound on the simple graph accuracy, condition on the full Poisson graph and the auxiliary observations used for $\nu^0$. For any given output, the agreement score at each permutation differs from its conditional mean by $o(1)$ in $L^1$, uniformly in the output rule. Indeed the conditional variance is bounded by the average on pairs of the total absolute difference between the joint posterior and the product of the two posteriors. This tends to zero in expectation by \eqref{eq:tuple}. Summing the errors over the fixed $q!$ permutations bounds the expected maximum by
+\[
+ \E\frac1n\sum_i\max_c p_i^0(c)+o(1).
+\]
+
+For the lower bound, given only $G_{\rm S}$, simulate the counts and auxiliary observations from their joint conditional law, independently of the true completion. Output a most likely color at each vertex under the simulated posteriors. This is a randomized rule using the simple graph. Its posterior Gram matrix and the one for the true completion both approximate $K(G_{\rm S})$ by \eqref{eq:K}, the deletion comparison and \eqref{eq:tuple}. The two lists satisfy \cref{le:gram}. Conditional on the two completions the true labels have the posterior of the true completion. Choosing the permutation aligning the two lists in \eqref{eq:align} shows that the conditional expected score for that permutation differs from the preceding upper bound's integrand by $o(1)$ in mean, since the loss in each coordinate maximum is at most twice the vector discrepancy. The expected maximum is at least this large. A deterministic choice for each graph attains at least the randomized performance. Now apply \eqref{eq:meanlaw}.
+
+Finally, conditional on the labels, the simple graph edge probabilities are $1-e^{-dW_{\sigma_i\sigma_j}/n}$ in place of $dW_{\sigma_i\sigma_j}/n$. Their differences are $O(n^{-2})$, so the divergence of the joint laws of labels and graphs is $O(1/n)$ by the Bernoulli divergence bound. Total variation tends to zero, uniformly controlling the change of the expected bounded score for every rule. This proves \eqref{eq:answer}. If $a=b$, the labels are independent of the graph and each permutation score has conditional mean $1/q$ and variance at most $1/n$. The finite maximum has limiting mean $1/q$.
+\end{proof}
+
+\subsection{Weak recovery at the threshold}
+
+\begin{proof}[Proof of \cref{co:threshold}]
+Put $\mu_0=\delta_\pi$. We have $H(\mu)>0$ for $\mu\ne\mu_0$ by \cref{le:ordered}, since $\mu_0\preceq\mu$ and $H(\mu,\mu_0)=0$. Also $\int\max_i p_i\,\mu(dp)>1/q$ precisely for these laws. If $\mu_0$ is among the maximizers, its Gaussian value is identically zero. Any other maximizing law has Gaussian variance at least $tH(\mu)^2$ by \eqref{eq:count}, and hence has positive value with probability $1/2$. Thus with positive probability a nontrivial law is selected whenever one is available, giving strict advantage in \eqref{eq:answer}. The derivative assertion follows from \eqref{eq:envelope}.
+
+For $d\le1$ the trees of the introduction are finite almost surely, so all messages equal $\pi$ by recursion from the leaves. In particular $d_*\ge1$. Suppose $d_*<\lambda^{-2}$. By continuity and monotonicity, $\mathcal C(d_*/2,0)=0$ and $\mathcal C(d/2,0)>0$ for all $d>d_*$. The law $\mu_0$ is therefore optimal at $d_*$. At $\mu_0$ there is just one group, with radius $d_*\lambda^2<1$ in \eqref{eq:split}. By \cref{le:stability,le:approx}, a fixed power of the damped update contracts distances to $\mu_0$ locally, uniformly for degrees close to $d_*$. Here $\mu_0$ remains fixed at every degree. Hence optimizers at degrees decreasing to $d_*$ from above stay outside a neighborhood of $\mu_0$. Any limit of them is a second optimizer at $d_*$.
+
+Finally take $d=\lambda^{-2}$. Let $b_\pi f=\tr\D_E^2 f(\pi)$ and choose $\nu_s$ uniform on the $2(q-1)$ points
+\[
+ \pi\pm\sqrt{2(q-1)s}\,h_j,\qquad 1\le j\le q-1 ,
+\]
+for an orthonormal basis $(h_j)$ of $E$ and sufficiently small $s>0$. Write $\eta_s=\nu_s-\mu_0$. Then $\|\eta_s\|_2=O(s)$ and $\eta_s=s b_\pi+O(s^2)$ in $\|\cdot\|_k$ for $k\ge4$. At the fixed law $\mu_0$ we have $D_*b_\pi=d\lambda^2 b_\pi=b_\pi$. Consequently $\|R(\nu_s)\|_k=O(s^2)$. Indeed the second-order remainder in the update against a $C^k$ test is bounded by $C\|f\|_{C^k}\|\eta_s\|_2^2$, using two derivatives in each of two inserted reports in \cref{sec:spectrum}. By \eqref{eq:linear} the quadratic term of $J$ is $(d/2) H(\eta_s,(D_*-\Id)\eta_s)$. The two terms with $b_\pi$ in either slot vanish by symmetry of $H(\cdot,D_*\cdot)$ and the eigenvector identity, leaving $O(s^4)$. The scalar Taylor expansion with four inserted reports has remainder bounded by $C\|\eta_s\|_2^4$ after the cubic term. Thus \eqref{eq:third} gives
+\[
+ J(\nu_s)=\frac{d s^3}{6}\mathcal B(b_\pi,b_\pi,b_\pi)+O(s^4).
+\]
+In \eqref{eq:third} at $\mu_0$, write the three reports as $\pi+x,\pi+y,\pi+z$. The argument of $\Lambda$ is
+\[
+ 1+q\lambda^2(x\cdot y+y\cdot z+z\cdot x)+q^2\lambda^3\sum_i x_i y_i z_i.
+\]
+The part of its $\Lambda$-value of degree two in each of $x,y,z$ is
+\[
+ \tfrac12 q^4\lambda^6\Big(\sum_i x_i y_i z_i\Big)^2
+   -q^3\lambda^6(x\cdot y)(y\cdot z)(z\cdot x).
+\]
+With $P_E$ the projection onto $E$, the three Laplacians give
+\[
+ \mathcal B(b_\pi,b_\pi,b_\pi)
+ =4d^2 q^4\lambda^6\sum_{i,j}(P_E)_{ij}^3-8d^2 q^3\lambda^6\tr(P_E^3)
+ =4d^2q^3\lambda^6(q-1)(q-4).
+\]
+For $q\ge5$ the cubic term is positive. The cost in \eqref{eq:upperJ} is only $O(s^4)$, so $\mathcal C(\lambda^{-2}/2,0)>0$. Continuity gives $d_*<\lambda^{-2}$.
+\end{proof}
+
+\subsection*{AI Declaration}
+The proof was discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{AS}
+E. Abbe and C. Sandon,
+Detection in the stochastic block model with multiple clusters: proof of the achievability conjectures, acyclic BP, and the information-computation gap,
+\href{https://arxiv.org/abs/1512.09080v4}{arXiv:1512.09080v4}, 2016.
+
+\bibitem{BMNN}
+J. Banks, C. Moore, J. Neeman and P. Netrapalli,
+Information-theoretic thresholds for community detection in sparse networks,
+\href{https://arxiv.org/abs/1607.01760}{arXiv:1607.01760}, 2016.
+
+\bibitem{CS}
+B. Chin and A. Sly,
+Optimal reconstruction of general sparse stochastic block models,
+\href{https://arxiv.org/abs/2111.00697v2}{arXiv:2111.00697v2}, 2023.
+
+\bibitem{COKPZ}
+A. Coja-Oghlan, F. Krzakala, W. Perkins and L. Zdeborov\'a,
+Information-theoretic thresholds from the cavity method,
+\href{https://arxiv.org/abs/1611.00814v4}{arXiv:1611.00814v4}, 2018.
+
+\bibitem{DKMZ}
+A. Decelle, F. Krzakala, C. Moore and L. Zdeborov\'a,
+Asymptotic analysis of the stochastic block model for modular networks and its algorithmic applications,
+\emph{Phys. Rev. E} \textbf{84} (2011), 066106.
+
+\bibitem{Eri}
+A. S. Erichsen,
+Fixed-point selection for the Bethe free energy in sparse inference,
+2026, \href{https://doi.org/10.5281/zenodo.25385660}{doi:10.5281/zenodo.25385660}.
+
+\bibitem{GP}
+Y. Gu and Y. Polyanskiy,
+Uniqueness of BP fixed point for the Potts model and applications to community detection,
+\href{https://arxiv.org/abs/2303.14688v2}{arXiv:2303.14688v2}, 2023.
+
+\bibitem{MSS}
+E. Mossel, A. Sly and Y. Sohn,
+Weak recovery, hypothesis testing, and mutual information in stochastic block models and planted factor graphs,
+\href{https://arxiv.org/abs/2406.15957v2}{arXiv:2406.15957v2}, 2025.
+
+\bibitem{PP}
+K. Panagiotou and M. Pasch,
+Mutual information, information-theoretic thresholds and the condensation phenomenon at positive temperature,
+\href{https://arxiv.org/abs/2207.11002}{arXiv:2207.11002}, 2022.
+
+\end{thebibliography}
+\end{document}
