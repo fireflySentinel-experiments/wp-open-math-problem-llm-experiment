@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe">
+<preamble>\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{amsmath,amssymb,mathtools}</preamble>
+<ipestyle name="paper">
+<symbol name="arrow/normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">0 0 m -1 0.33 l -1 -0.33 l h</path>
+</symbol>
+<pen name="normal" value="0.45"/>
+<arrowsize name="normal" value="4"/>
+<textsize name="normal" value="\normalsize"/>
+<textsize name="small" value="\small"/>
+<textstretch name="normal" value="1"/>
+</ipestyle>
+<page>
+<layer name="tests"/>
+<layer name="guides"/>
+<layer name="pulses"/>
+<layer name="sums"/>
+<layer name="labels"/>
+<view layers="tests guides pulses sums labels" active="labels"/>
+<path layer="tests" fill="0.885">
+59 65 m 77 65 l 77 111 l 59 111 l h
+</path>
+<path layer="tests" fill="0.885">
+317 65 m 335 65 l 335 111 l 317 111 l h
+</path>
+<path layer="tests" fill="0.885">
+188 12 m 206 12 l 206 58 l 188 58 l h
+</path>
+<path layer="tests" fill="0.885">
+446 12 m 464 12 l 464 58 l 446 58 l h
+</path>
+<path layer="guides" stroke="0.59" pen="0.35" dash="[2 2] 0">
+68 9 m 68 177 l
+</path>
+<path layer="guides" stroke="0.59" pen="0.35" dash="[2 2] 0">
+197 9 m 197 177 l
+</path>
+<path layer="guides" stroke="0.59" pen="0.35" dash="[2 2] 0">
+326 9 m 326 177 l
+</path>
+<path layer="guides" stroke="0.59" pen="0.35" dash="[2 2] 0">
+455 9 m 455 177 l
+</path>
+<path layer="pulses" stroke="black" pen="0.95">
+79 137 m 79.56 137 l 80.12 137.0002 l 80.68 137.0112 l 81.24 137.0946 l 81.8 137.3447 l 82.36 137.8195 l 82.92 138.5199 l 83.48 139.4077 l 84.04 140.4315 l 84.6 141.5441 l 85.16 142.709 l 85.72 143.9003 l 86.28 145.0997 l 86.84 146.291 l 87.4 147.4559 l 87.96 148.5685 l 88.52 149.5923 l 89.08 150.4801 l 89.64 151.1805 l 90.2 151.6553 l 90.76 151.9054 l 91.32 151.9888 l 91.88 151.9998 l 92.44 152 l 93 152 l 113 152 l 113.56 152 l 114.12 151.9998 l 114.68 151.9888 l 115.24 151.9054 l 115.8 151.6553 l 116.36 151.1805 l 116.92 150.4801 l 117.48 149.5923 l 118.04 148.5685 l 118.6 147.4559 l 119.16 146.291 l 119.72 145.0997 l 120.28 143.9003 l 120.84 142.709 l 121.4 141.5441 l 121.96 140.4315 l 122.52 139.4077 l 123.08 138.5199 l 123.64 137.8195 l 124.2 137.3447 l 124.76 137.0946 l 125.32 137.0112 l 125.88 137.0002 l 126.44 137 l 127 137 l
+</path>
+<path layer="pulses" stroke="black" pen="0.95">
+138 137 m 138.56 137 l 139.12 137.0002 l 139.68 137.0112 l 140.24 137.0946 l 140.8 137.3447 l 141.36 137.8195 l 141.92 138.5199 l 142.48 139.4077 l 143.04 140.4315 l 143.6 141.5441 l 144.16 142.709 l 144.72 143.9003 l 145.28 145.0997 l 145.84 146.291 l 146.4 147.4559 l 146.96 148.5685 l 147.52 149.5923 l 148.08 150.4801 l 148.64 151.1805 l 149.2 151.6553 l 149.76 151.9054 l 150.32 151.9888 l 150.88 151.9998 l 151.44 152 l 152 152 l 172 152 l 172.56 152 l 173.12 151.9998 l 173.68 151.9888 l 174.24 151.9054 l 174.8 151.6553 l 175.36 151.1805 l 175.92 150.4801 l 176.48 149.5923 l 177.04 148.5685 l 177.6 147.4559 l 178.16 146.291 l 178.72 145.0997 l 179.28 143.9003 l 179.84 142.709 l 180.4 141.5441 l 180.96 140.4315 l 181.52 139.4077 l 182.08 138.5199 l 182.64 137.8195 l 183.2 137.3447 l 183.76 137.0946 l 184.32 137.0112 l 184.88 137.0002 l 185.44 137 l 186 137 l
+</path>
+<path layer="pulses" stroke="black" pen="0.95">
+208 137 m 208.56 137 l 209.12 137.0002 l 209.68 137.0112 l 210.24 137.0946 l 210.8 137.3447 l 211.36 137.8195 l 211.92 138.5199 l 212.48 139.4077 l 213.04 140.4315 l 213.6 141.5441 l 214.16 142.709 l 214.72 143.9003 l 215.28 145.0997 l 215.84 146.291 l 216.4 147.4559 l 216.96 148.5685 l 217.52 149.5923 l 218.08 150.4801 l 218.64 151.1805 l 219.2 151.6553 l 219.76 151.9054 l 220.32 151.9888 l 220.88 151.9998 l 221.44 152 l 222 152 l 242 152 l 242.56 152 l 243.12 151.9998 l 243.68 151.9888 l 244.24 151.9054 l 244.8 151.6553 l 245.36 151.1805 l 245.92 150.4801 l 246.48 149.5923 l 247.04 148.5685 l 247.6 147.4559 l 248.16 146.291 l 248.72 145.0997 l 249.28 143.9003 l 249.84 142.709 l 250.4 141.5441 l 250.96 140.4315 l 251.52 139.4077 l 252.08 138.5199 l 252.64 137.8195 l 253.2 137.3447 l 253.76 137.0946 l 254.32 137.0112 l 254.88 137.0002 l 255.44 137 l 256 137 l
+</path>
+<path layer="pulses" stroke="black" pen="0.95">
+267 137 m 267.56 137 l 268.12 136.9998 l 268.68 136.9888 l 269.24 136.9054 l 269.8 136.6553 l 270.36 136.1805 l 270.92 135.4801 l 271.48 134.5923 l 272.04 133.5685 l 272.6 132.4559 l 273.16 131.291 l 273.72 130.0997 l 274.28 128.9003 l 274.84 127.709 l 275.4 126.5441 l 275.96 125.4315 l 276.52 124.4077 l 277.08 123.5199 l 277.64 122.8195 l 278.2 122.3447 l 278.76 122.0946 l 279.32 122.0112 l 279.88 122.0002 l 280.44 122 l 281 122 l 301 122 l 301.56 122 l 302.12 122.0002 l 302.68 122.0112 l 303.24 122.0946 l 303.8 122.3447 l 304.36 122.8195 l 304.92 123.5199 l 305.48 124.4077 l 306.04 125.4315 l 306.6 126.5441 l 307.16 127.709 l 307.72 128.9003 l 308.28 130.0997 l 308.84 131.291 l 309.4 132.4559 l 309.96 133.5685 l 310.52 134.5923 l 311.08 135.4801 l 311.64 136.1805 l 312.2 136.6553 l 312.76 136.9054 l 313.32 136.9888 l 313.88 136.9998 l 314.44 137 l 315 137 l
+</path>
+<path layer="pulses" stroke="black" pen="0.95">
+337 137 m 337.56 137 l 338.12 136.9998 l 338.68 136.9888 l 339.24 136.9054 l 339.8 136.6553 l 340.36 136.1805 l 340.92 135.4801 l 341.48 134.5923 l 342.04 133.5685 l 342.6 132.4559 l 343.16 131.291 l 343.72 130.0997 l 344.28 128.9003 l 344.84 127.709 l 345.4 126.5441 l 345.96 125.4315 l 346.52 124.4077 l 347.08 123.5199 l 347.64 122.8195 l 348.2 122.3447 l 348.76 122.0946 l 349.32 122.0112 l 349.88 122.0002 l 350.44 122 l 351 122 l 371 122 l 371.56 122 l 372.12 122.0002 l 372.68 122.0112 l 373.24 122.0946 l 373.8 122.3447 l 374.36 122.8195 l 374.92 123.5199 l 375.48 124.4077 l 376.04 125.4315 l 376.6 126.5441 l 377.16 127.709 l 377.72 128.9003 l 378.28 130.0997 l 378.84 131.291 l 379.4 132.4559 l 379.96 133.5685 l 380.52 134.5923 l 381.08 135.4801 l 381.64 136.1805 l 382.2 136.6553 l 382.76 136.9054 l 383.32 136.9888 l 383.88 136.9998 l 384.44 137 l 385 137 l
+</path>
+<path layer="pulses" stroke="black" pen="0.95">
+396 137 m 396.56 137 l 397.12 137.0002 l 397.68 137.0112 l 398.24 137.0946 l 398.8 137.3447 l 399.36 137.8195 l 399.92 138.5199 l 400.48 139.4077 l 401.04 140.4315 l 401.6 141.5441 l 402.16 142.709 l 402.72 143.9003 l 403.28 145.0997 l 403.84 146.291 l 404.4 147.4559 l 404.96 148.5685 l 405.52 149.5923 l 406.08 150.4801 l 406.64 151.1805 l 407.2 151.6553 l 407.76 151.9054 l 408.32 151.9888 l 408.88 151.9998 l 409.44 152 l 410 152 l 430 152 l 430.56 152 l 431.12 151.9998 l 431.68 151.9888 l 432.24 151.9054 l 432.8 151.6553 l 433.36 151.1805 l 433.92 150.4801 l 434.48 149.5923 l 435.04 148.5685 l 435.6 147.4559 l 436.16 146.291 l 436.72 145.0997 l 437.28 143.9003 l 437.84 142.709 l 438.4 141.5441 l 438.96 140.4315 l 439.52 139.4077 l 440.08 138.5199 l 440.64 137.8195 l 441.2 137.3447 l 441.76 137.0946 l 442.32 137.0112 l 442.88 137.0002 l 443.44 137 l 444 137 l
+</path>
+<path layer="guides" stroke="0.31" pen="0.44" arrow="normal/normal">
+53 137 m 473 137 l
+</path>
+<path layer="guides" stroke="0.3" pen="0.43">
+76 181 m 109.5 181 l
+</path>
+<path layer="guides" stroke="0.3" pen="0.43">
+155.5 181 m 189 181 l
+</path>
+<path layer="guides" stroke="0.3" pen="0.43">
+205 181 m 238.5 181 l
+</path>
+<path layer="guides" stroke="0.3" pen="0.43">
+284.5 181 m 318 181 l
+</path>
+<path layer="guides" stroke="0.3" pen="0.43">
+334 181 m 367.5 181 l
+</path>
+<path layer="guides" stroke="0.3" pen="0.43">
+413.5 181 m 447 181 l
+</path>
+<path layer="guides" stroke="0.45" pen="0.42">
+55 73 m 339 73 l
+</path>
+<path layer="guides" stroke="0.62" pen="0.36" dash="[2 2] 0">
+55 89 m 339 89 l
+</path>
+<path layer="guides" stroke="0.62" pen="0.36" dash="[2 2] 0">
+55 105 m 339 105 l
+</path>
+<path layer="sums" stroke="black" pen="1.03">
+55 73 m 94 73 l 94.6923 73 l 95.3846 73.0001 l 96.0769 73.0085 l 96.7692 73.078 l 97.4615 73.2987 l 98.1538 73.7351 l 98.8462 74.3983 l 99.5385 75.2588 l 100.2308 76.2692 l 100.9231 77.3822 l 101.6154 78.5591 l 102.3077 79.7717 l 103 81 l 103.6923 82.2283 l 104.3846 83.4409 l 105.0769 84.6178 l 105.7692 85.7308 l 106.4615 86.7412 l 107.1538 87.6017 l 107.8462 88.2649 l 108.5385 88.7013 l 109.2308 88.922 l 109.9231 88.9915 l 110.6154 88.9999 l 111.3077 89 l 112 89 l 153 89 l 153.6923 89 l 154.3846 89.0001 l 155.0769 89.0085 l 155.7692 89.078 l 156.4615 89.2987 l 157.1538 89.7351 l 157.8462 90.3983 l 158.5385 91.2588 l 159.2308 92.2692 l 159.9231 93.3822 l 160.6154 94.5591 l 161.3077 95.7717 l 162 97 l 162.6923 98.2283 l 163.3846 99.4409 l 164.0769 100.6178 l 164.7692 101.7308 l 165.4615 102.7412 l 166.1538 103.6017 l 166.8462 104.2649 l 167.5385 104.7013 l 168.2308 104.922 l 168.9231 104.9915 l 169.6154 104.9999 l 170.3077 105 l 171 105 l 223 105 l 223.6923 105 l 224.3846 104.9998 l 225.0769 104.9829 l 225.7692 104.8439 l 226.4615 104.4025 l 227.1538 103.5298 l 227.8462 102.2034 l 228.5385 100.4824 l 229.2308 98.4616 l 229.9231 96.2357 l 230.6154 93.8819 l 231.3077 91.4566 l 232 89 l 232.6923 86.5434 l 233.3846 84.1181 l 234.0769 81.7643 l 234.7692 79.5384 l 235.4615 77.5176 l 236.1538 75.7966 l 236.8462 74.4702 l 237.5385 73.5975 l 238.2308 73.1561 l 238.9231 73.0171 l 239.6154 73.0002 l 240.3077 73 l 241 73 l 339 73 l
+</path>
+<path layer="guides" stroke="0.45" pen="0.42">
+184 20 m 468 20 l
+</path>
+<path layer="guides" stroke="0.62" pen="0.36" dash="[2 2] 0">
+184 36 m 468 36 l
+</path>
+<path layer="sums" stroke="black" pen="1.03" dash="[4.5 2.2] 0">
+184 20 m 223 20 l 223.6923 20 l 224.3846 20.0001 l 225.0769 20.0085 l 225.7692 20.078 l 226.4615 20.2987 l 227.1538 20.7351 l 227.8462 21.3983 l 228.5385 22.2588 l 229.2308 23.2692 l 229.9231 24.3822 l 230.6154 25.5591 l 231.3077 26.7717 l 232 28 l 232.6923 29.2283 l 233.3846 30.4409 l 234.0769 31.6178 l 234.7692 32.7308 l 235.4615 33.7412 l 236.1538 34.6017 l 236.8462 35.2649 l 237.5385 35.7013 l 238.2308 35.922 l 238.9231 35.9915 l 239.6154 35.9999 l 240.3077 36 l 241 36 l 411 36 l 411.6923 36 l 412.3846 35.9999 l 413.0769 35.9915 l 413.7692 35.922 l 414.4615 35.7013 l 415.1538 35.2649 l 415.8462 34.6017 l 416.5385 33.7412 l 417.2308 32.7308 l 417.9231 31.6178 l 418.6154 30.4409 l 419.3077 29.2283 l 420 28 l 420.6923 26.7717 l 421.3846 25.5591 l 422.0769 24.3822 l 422.7692 23.2692 l 423.4615 22.2588 l 424.1538 21.3983 l 424.8462 20.7351 l 425.5385 20.2987 l 426.2308 20.078 l 426.9231 20.0085 l 427.6154 20.0001 l 428.3077 20 l 429 20 l 468 20 l
+</path>
+<text layer="labels" type="label" pos="103 168" stroke="black" halign="center" valign="center" size="normal">$x=1$</text>
+<text layer="labels" type="label" pos="162 168" stroke="black" halign="center" valign="center" size="normal">$y=1$</text>
+<text layer="labels" type="label" pos="232 168" stroke="black" halign="center" valign="center" size="normal">$c=1$</text>
+<text layer="labels" type="label" pos="291 168" stroke="black" halign="center" valign="center" size="normal">$d'=0$</text>
+<text layer="labels" type="label" pos="361 168" stroke="black" halign="center" valign="center" size="normal">$x'=0$</text>
+<text layer="labels" type="label" pos="420 168" stroke="black" halign="center" valign="center" size="normal">$y'=1$</text>
+<text layer="labels" type="label" pos="480 137" stroke="black" halign="center" valign="center" size="normal">$t$</text>
+<text layer="labels" type="label" pos="36 137" stroke="black" halign="right" valign="center" size="normal">$r_1$</text>
+<text layer="labels" type="label" pos="132.5 181" stroke="black" halign="center" valign="center" size="normal">row $i$</text>
+<text layer="labels" type="label" pos="261.5 181" stroke="black" halign="center" valign="center" size="normal">row $i+1$</text>
+<text layer="labels" type="label" pos="390.5 181" stroke="black" halign="center" valign="center" size="normal">row $i+2$</text>
+<text layer="labels" type="label" pos="50 73" stroke="black" halign="right" valign="center" size="small">$0$</text>
+<text layer="labels" type="label" pos="50 89" stroke="black" halign="right" valign="center" size="small">$1$</text>
+<text layer="labels" type="label" pos="50 105" stroke="black" halign="right" valign="center" size="small">$2$</text>
+<text layer="labels" type="label" pos="36 89" stroke="black" halign="right" valign="center" size="normal">$4b_1/c_j$</text>
+<text layer="labels" type="label" pos="179 20" stroke="black" halign="right" valign="center" size="small">$0$</text>
+<text layer="labels" type="label" pos="179 36" stroke="black" halign="right" valign="center" size="small">$1$</text>
+<text layer="labels" type="label" pos="36 28" stroke="black" halign="right" valign="center" size="normal">$4b_2/c_j$</text>
+<text layer="labels" type="label" pos="395 89" stroke="black" halign="center" valign="center" size="normal">$x+y=2c+d'$</text>
+<text layer="labels" type="label" pos="123 28" stroke="black" halign="center" valign="center" size="normal">$c+d'=2x'+y'$</text>
+</page>
+</ipe>

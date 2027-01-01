@@ -1,0 +1,274 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe">
+<preamble>\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{amsmath,amssymb,mathtools}</preamble>
+<ipestyle name="paper">
+<symbol name="arrow/normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">0 0 m -1 0.33 l -1 -0.33 l h</path>
+</symbol>
+<pen name="normal" value="0.45"/>
+<arrowsize name="normal" value="4"/>
+<textsize name="normal" value="\normalsize"/>
+<textsize name="small" value="\small"/>
+<textstretch name="normal" value="1"/>
+</ipestyle>
+<page>
+<layer name="compensation"/>
+<layer name="profiles"/>
+<layer name="time"/>
+<layer name="integrals"/>
+<layer name="labels"/>
+<view layers="compensation profiles time integrals labels" active="labels"/>
+
+<path layer="compensation" fill="0.905">
+416 137 m 450 137 l 450 226 l 416 226 l h
+</path>
+<path layer="compensation" stroke="0.62" pen="0.4" dash="[2 2] 0">
+450 138 m 450 224 l
+</path>
+<path layer="compensation" fill="0.925">
+280 137 m 348 137 l 348 226 l 280 226 l h
+</path>
+<path layer="compensation" stroke="0.62" pen="0.4" dash="[2 2] 0">
+144 138 m 144 224 l
+</path>
+<path layer="compensation" stroke="0.62" pen="0.4" dash="[2 2] 0">
+212 138 m 212 224 l
+</path>
+<path layer="compensation" stroke="0.62" pen="0.4" dash="[2 2] 0">
+280 138 m 280 224 l
+</path>
+<path layer="compensation" stroke="0.62" pen="0.4" dash="[2 2] 0">
+348 138 m 348 224 l
+</path>
+<path layer="compensation" stroke="0.62" pen="0.4" dash="[2 2] 0">
+416 138 m 416 224 l
+</path>
+<path layer="compensation" stroke="0.62" pen="0.4" dash="[2 2] 0">
+484 138 m 484 224 l
+</path>
+<path layer="profiles" stroke="0.43" pen="0.44" arrow="normal/normal">
+76 142 m 499 142 l
+</path>
+<path layer="profiles" stroke="0.43" pen="0.44">
+76 139 m 76 177 l
+</path>
+<path layer="profiles" stroke="0.43" pen="0.44">
+73 171 m 76 171 l
+</path>
+<path layer="profiles" stroke="0.43" pen="0.44">
+76 190 m 499 190 l
+</path>
+<path layer="profiles" stroke="0.43" pen="0.44">
+76 187 m 76 225 l
+</path>
+<path layer="profiles" stroke="0.43" pen="0.44">
+73 219 m 76 219 l
+</path>
+<path layer="profiles" stroke="black" pen="1.09">
+76 190 m 144 190 l 145.0625 190 l 146.125 190 l 147.1875 190 l 148.25 190 l 149.3125 190.0002 l 150.375 190.002 l 151.4375 190.0095 l 152.5 190.0305 l 153.5625 190.0756 l 154.625 190.1568 l 155.6875 190.2856 l 156.75 190.4716 l 157.8125 190.7217 l 158.875 191.0401 l 159.9375 191.428 l 161 191.8841 l 162.0625 192.4054 l 163.125 192.9872 l 164.1875 193.6241 l 165.25 194.31 l 166.3125 195.0389 l 167.375 195.8047 l 168.4375 196.6018 l 169.5 197.4251 l 170.5625 198.2698 l 171.625 199.132 l 172.6875 200.008 l 173.75 200.8946 l 174.8125 201.7894 l 175.875 202.6899 l 176.9375 203.594 l 178 204.5 l 179.0625 205.406 l 180.125 206.3101 l 181.1875 207.2106 l 182.25 208.1054 l 183.3125 208.992 l 184.375 209.868 l 185.4375 210.7302 l 186.5 211.5749 l 187.5625 212.3982 l 188.625 213.1953 l 189.6875 213.9611 l 190.75 214.69 l 191.8125 215.3759 l 192.875 216.0128 l 193.9375 216.5946 l 195 217.1159 l 196.0625 217.572 l 197.125 217.9599 l 198.1875 218.2783 l 199.25 218.5284 l 200.3125 218.7144 l 201.375 218.8432 l 202.4375 218.9244 l 203.5 218.9695 l 204.5625 218.9905 l 205.625 218.998 l 206.6875 218.9998 l 207.75 219 l 208.8125 219 l 209.875 219 l 210.9375 219 l 212 219 l 484 219 l
+</path>
+<path layer="profiles" stroke="black" pen="1.12" dash="[4 2.6] 0">
+76 171 m 348 171 l 349.0625 171 l 350.125 171 l 351.1875 171 l 352.25 171 l 353.3125 170.9998 l 354.375 170.998 l 355.4375 170.9905 l 356.5 170.9695 l 357.5625 170.9244 l 358.625 170.8432 l 359.6875 170.7144 l 360.75 170.5284 l 361.8125 170.2783 l 362.875 169.9599 l 363.9375 169.572 l 365 169.1159 l 366.0625 168.5946 l 367.125 168.0128 l 368.1875 167.3759 l 369.25 166.69 l 370.3125 165.9611 l 371.375 165.1953 l 372.4375 164.3982 l 373.5 163.5749 l 374.5625 162.7302 l 375.625 161.868 l 376.6875 160.992 l 377.75 160.1054 l 378.8125 159.2106 l 379.875 158.3101 l 380.9375 157.406 l 382 156.5 l 383.0625 155.594 l 384.125 154.6899 l 385.1875 153.7894 l 386.25 152.8946 l 387.3125 152.008 l 388.375 151.132 l 389.4375 150.2698 l 390.5 149.4251 l 391.5625 148.6018 l 392.625 147.8047 l 393.6875 147.0389 l 394.75 146.31 l 395.8125 145.6241 l 396.875 144.9872 l 397.9375 144.4054 l 399 143.8841 l 400.0625 143.428 l 401.125 143.0401 l 402.1875 142.7217 l 403.25 142.4716 l 404.3125 142.2856 l 405.375 142.1568 l 406.4375 142.0756 l 407.5 142.0305 l 408.5625 142.0095 l 409.625 142.002 l 410.6875 142.0002 l 411.75 142 l 412.8125 142 l 413.875 142 l 414.9375 142 l 416 142 l 484 142 l
+</path>
+<path layer="profiles" stroke="black" pen="0.45">
+76 139 m 76 145 l
+</path>
+<path layer="profiles" stroke="black" pen="0.45">
+144 139 m 144 145 l
+</path>
+<path layer="profiles" stroke="black" pen="0.45">
+212 139 m 212 145 l
+</path>
+<path layer="profiles" stroke="black" pen="0.45">
+280 139 m 280 145 l
+</path>
+<path layer="profiles" stroke="black" pen="0.45">
+348 139 m 348 145 l
+</path>
+<path layer="profiles" stroke="black" pen="0.45">
+416 139 m 416 145 l
+</path>
+<path layer="profiles" stroke="black" pen="0.45">
+484 139 m 484 145 l
+</path>
+<path layer="time" stroke="0.55" pen="0.37" dash="[2 2] 0">
+40 12 m 40 92 l
+</path>
+<path layer="time" stroke="0.55" pen="0.37" dash="[2 2] 0">
+96 12 m 96 92 l
+</path>
+<path layer="time" stroke="0.55" pen="0.37" dash="[2 2] 0">
+156 12 m 156 92 l
+</path>
+<path layer="time" stroke="0.55" pen="0.37" dash="[2 2] 0">
+396 12 m 396 92 l
+</path>
+<path layer="time" stroke="0.55" pen="0.37" dash="[2 2] 0">
+456 12 m 456 92 l
+</path>
+<path layer="time" stroke="0.55" pen="0.37" dash="[2 2] 0">
+512 12 m 512 92 l
+</path>
+<path layer="time" stroke="black" pen="0.5" arrow="normal/normal">
+35 88 m 522 88 l
+</path>
+<path layer="time" stroke="black" pen="0.5">
+40 85 m 40 91 l
+</path>
+<path layer="time" stroke="black" pen="0.5">
+96 85 m 96 91 l
+</path>
+<path layer="time" stroke="black" pen="0.5">
+156 85 m 156 91 l
+</path>
+<path layer="time" stroke="black" pen="0.5">
+396 85 m 396 91 l
+</path>
+<path layer="time" stroke="black" pen="0.5">
+456 85 m 456 91 l
+</path>
+<path layer="time" stroke="black" pen="0.5">
+512 85 m 512 91 l
+</path>
+<path layer="time" stroke="black" pen="0.5" arrow="normal/normal">
+150 72 m 102 72 l
+</path>
+<path layer="time" stroke="black" pen="0.5" arrow="normal/normal">
+402 72 m 450 72 l
+</path>
+<path layer="time" fill="white">
+120 66 m 132 66 l 132 77 l 120 77 l h
+</path>
+<path layer="time" fill="white">
+420 66 m 432 66 l 432 77 l 420 77 l h
+</path>
+<path layer="integrals" stroke="black" pen="0.68">
+96 48 m 456 48 l
+</path>
+<path layer="integrals" stroke="black" pen="0.68">
+96 44 m 96 52 l
+</path>
+<path layer="integrals" stroke="black" pen="0.68">
+456 44 m 456 52 l
+</path>
+<path layer="integrals" fill="white">
+263 41 m 289 41 l 289 55 l 263 55 l h
+</path>
+<path layer="integrals" stroke="black" pen="1.1">
+40 14 m 196 14 l
+</path>
+<path layer="integrals" stroke="black" pen="1.1">
+236 14 m 256 14 l
+</path>
+<path layer="integrals" stroke="black" pen="1.1">
+356 14 m 512 14 l
+</path>
+<path layer="integrals" stroke="black" pen="0.5">
+196 11 m 196 17 l
+</path>
+<path layer="integrals" stroke="black" pen="0.5">
+236 11 m 236 17 l
+</path>
+<path layer="integrals" stroke="black" pen="0.5">
+256 11 m 256 17 l
+</path>
+<path layer="integrals" stroke="black" pen="0.5">
+356 11 m 356 17 l
+</path>
+<path layer="integrals" stroke="0.57" pen="0.4" dash="[2 2] 0">
+196 18 m 196 41 l
+</path>
+<path layer="integrals" stroke="0.57" pen="0.4" dash="[2 2] 0">
+236 18 m 236 41 l
+</path>
+<path layer="integrals" stroke="0.57" pen="0.4" dash="[2 2] 0">
+256 18 m 256 41 l
+</path>
+<path layer="integrals" stroke="0.57" pen="0.4" dash="[2 2] 0">
+356 18 m 356 41 l
+</path>
+<text layer="labels" type="label" pos="76 130" stroke="black" halign="center" valign="center">$0$</text>
+<text layer="labels" type="label" pos="144 130" stroke="black" halign="center" valign="center">$1$</text>
+<text layer="labels" type="label" pos="212 130" stroke="black" halign="center" valign="center">$2$</text>
+<text layer="labels" type="label" pos="280 130" stroke="black" halign="center" valign="center">$3$</text>
+<text layer="labels" type="label" pos="348 130" stroke="black" halign="center" valign="center">$4$</text>
+<text layer="labels" type="label" pos="416 130" stroke="black" halign="center" valign="center">$5$</text>
+<text layer="labels" type="label" pos="484 130" stroke="black" halign="center" valign="center">$6$</text>
+<text layer="labels" type="label" pos="504 142" stroke="black" halign="center" valign="center">$\tau$</text>
+<text layer="labels" type="label" pos="69 142" stroke="black" halign="right" valign="center">$0$</text>
+<text layer="labels" type="label" pos="69 171" stroke="black" halign="right" valign="center">$1$</text>
+<text layer="labels" type="label" pos="69 190" stroke="black" halign="right" valign="center">$0$</text>
+<text layer="labels" type="label" pos="69 219" stroke="black" halign="right" valign="center">$1$</text>
+<text layer="labels" type="label" pos="54 204" stroke="black" halign="right" valign="center">$r=Z A_\pm$</text>
+<text layer="labels" type="label" pos="54 156" stroke="black" halign="right" valign="center">$\alpha_\pm=\beta A_\pm$</text>
+<text layer="labels" type="label" pos="314 201" stroke="black" halign="center" valign="center">$\ell_0$</text>
+<text layer="labels" type="label" pos="527 88" stroke="black" halign="center" valign="center">$t$</text>
+<text layer="labels" type="label" pos="40 99" stroke="black" halign="center" valign="center">$t_-$</text>
+<text layer="labels" type="label" pos="96 99" stroke="black" halign="center" valign="center">$0$</text>
+<text layer="labels" type="label" pos="156 99" stroke="black" halign="center" valign="center">$6$</text>
+<text layer="labels" type="label" pos="396 99" stroke="black" halign="center" valign="center">$18$</text>
+<text layer="labels" type="label" pos="456 99" stroke="black" halign="center" valign="center">$24$</text>
+<text layer="labels" type="label" pos="512 99" stroke="black" halign="center" valign="center">$t_+$</text>
+<text layer="labels" type="label" pos="126 72" stroke="black" halign="center" valign="center">$\tau$</text>
+<text layer="labels" type="label" pos="426 72" stroke="black" halign="center" valign="center">$\tau$</text>
+<text layer="labels" type="label" pos="186 71" stroke="black" halign="center" valign="center" size="small">$-A_-$</text>
+<path layer="labels" stroke="0.32" pen="0.42">
+186 79 m 186 88 l
+</path>
+<text layer="labels" type="label" pos="226 71" stroke="black" halign="center" valign="center" size="small">$s_0$</text>
+<path layer="labels" stroke="0.32" pen="0.42">
+226 79 m 226 88 l
+</path>
+<text layer="labels" type="label" pos="246 71" stroke="black" halign="center" valign="center" size="small">$B$</text>
+<path layer="labels" stroke="0.32" pen="0.42">
+246 79 m 246 88 l
+</path>
+<text layer="labels" type="label" pos="266 71" stroke="black" halign="center" valign="center" size="small">$J_\zeta$</text>
+<path layer="labels" stroke="0.32" pen="0.42">
+266 79 m 266 88 l
+</path>
+<text layer="labels" type="label" pos="286 71" stroke="black" halign="center" valign="center" size="small">$\theta_j$</text>
+<path layer="labels" stroke="0.32" pen="0.42">
+286 79 m 286 88 l
+</path>
+<text layer="labels" type="label" pos="306 71" stroke="black" halign="center" valign="center" size="small">$p,v,F$</text>
+<path layer="labels" stroke="0.32" pen="0.42">
+306 79 m 306 88 l
+</path>
+<text layer="labels" type="label" pos="346 71" stroke="black" halign="center" valign="center" size="small">$+A_+$</text>
+<path layer="labels" stroke="0.32" pen="0.42">
+346 79 m 346 88 l
+</path>
+<text layer="labels" type="label" pos="276 48" stroke="black" halign="center" valign="center">$\mathcal P$</text>
+<text layer="labels" type="label" pos="68 48" stroke="black" halign="center" valign="center">$\lambda_-$</text>
+<text layer="labels" type="label" pos="484 48" stroke="black" halign="center" valign="center">$\lambda_+$</text>
+<text layer="labels" type="label" pos="20 48" stroke="black" halign="center" valign="center">$n$</text>
+<text layer="labels" type="label" pos="20 14" stroke="black" halign="center" valign="center">$R_g$</text>
+<text layer="labels" type="label" pos="116 25" stroke="black" halign="center" valign="center">$u_-$</text>
+<text layer="labels" type="label" pos="246 25" stroke="black" halign="center" valign="center">$B$</text>
+<text layer="labels" type="label" pos="434 25" stroke="black" halign="center" valign="center">$u_+$</text>
+<text layer="labels" type="label" pos="196 4" stroke="black" halign="center" valign="center">$8$</text>
+<text layer="labels" type="label" pos="236 4" stroke="black" halign="center" valign="center">$10$</text>
+<text layer="labels" type="label" pos="256 4" stroke="black" halign="center" valign="center">$11$</text>
+<text layer="labels" type="label" pos="356 4" stroke="black" halign="center" valign="center">$16$</text>
+<path layer="profiles" stroke="black" pen="0.42">
+450 139 m 450 145 l
+</path>
+<text layer="labels" type="label" pos="450 130" stroke="black" halign="center" valign="center" size="normal">$11/2$</text>
+<text layer="labels" type="label" pos="433 158" stroke="black" halign="center" valign="center" size="normal">$|\alpha_\pm|^2$</text>
+<text layer="labels" type="label" pos="382 202" stroke="black" halign="center" valign="center" size="normal">$\mathrm{d}\beta$</text>
+<path layer="labels" stroke="0.32" pen="0.42">
+206 79 m 206 88 l
+</path>
+<text layer="labels" type="label" pos="206 71" stroke="black" halign="center" valign="center" size="small">$\alpha_-$</text>
+<path layer="labels" stroke="0.32" pen="0.42">
+326 79 m 326 88 l
+</path>
+<text layer="labels" type="label" pos="326 71" stroke="black" halign="center" valign="center" size="small">$f$</text>
+<path layer="labels" stroke="0.32" pen="0.42">
+367 79 m 367 88 l
+</path>
+<text layer="labels" type="label" pos="367 71" stroke="black" halign="center" valign="center" size="small">$b$</text>
+</page>
+</ipe>

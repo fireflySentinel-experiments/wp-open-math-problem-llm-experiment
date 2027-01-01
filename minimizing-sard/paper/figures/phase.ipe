@@ -1,0 +1,152 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe">
+<preamble>\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{amsmath,amssymb,mathtools}</preamble>
+<ipestyle name="paper">
+<symbol name="arrow/normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">0 0 m -1 0.33 l -1 -0.33 l h</path>
+</symbol>
+<pen name="normal" value="0.45"/>
+<arrowsize name="normal" value="4"/>
+<textsize name="normal" value="\normalsize"/>
+<textsize name="small" value="\small"/>
+<textstretch name="normal" value="1"/>
+</ipestyle>
+<page>
+<layer name="strip"/>
+<layer name="axes"/>
+<layer name="displacement"/>
+<layer name="period"/>
+<layer name="labels"/>
+<view layers="strip axes displacement period labels" active="labels"/>
+
+<path layer="strip" stroke="0.59" pen="0.5">
+31 29 m 31 149 l
+</path>
+<path layer="strip" stroke="0.59" pen="0.5">
+228 29 m 228 149 l
+</path>
+<path layer="strip" stroke="black" pen="0.5" arrow="normal/normal" rarrow="normal/normal">
+31 17 m 228 17 l
+</path>
+<path layer="strip" fill="white">
+114 13 m 145 13 l 145 22 l 114 22 l h
+</path>
+<path layer="strip" stroke="0.59" pen="0.4">
+31 14 m 31 29 l
+</path>
+<path layer="strip" stroke="0.59" pen="0.4">
+228 14 m 228 29 l
+</path>
+<path layer="axes" stroke="black" pen="0.5" arrow="normal/normal">
+12 33 m 244 33 l
+</path>
+<path layer="axes" stroke="black" pen="0.5" arrow="normal/normal">
+17 28 m 17 153 l
+</path>
+<path layer="axes" stroke="black" pen="0.5" arrow="normal/normal">
+272 33 m 490 33 l
+</path>
+<path layer="axes" stroke="black" pen="0.5" arrow="normal/normal">
+282 28 m 282 153 l
+</path>
+<path layer="displacement" stroke="0.45" pen="0.5" dash="[2 2] 0">
+65 33 m 65 64 l
+</path>
+<path layer="displacement" stroke="0.45" pen="0.5" dash="[2 2] 0">
+166 33 m 166 131 l
+</path>
+<path layer="displacement" stroke="black" pen="0.5" arrow="normal/normal" rarrow="normal/normal">
+65 45 m 166 45 l
+</path>
+<path layer="displacement" fill="white">
+109 40 m 122 40 l 122 50 l 109 50 l h
+</path>
+<path layer="displacement" stroke="black" pen="0.8" dash="[4 3] 0">
+31 56 m 228 102.35 l
+</path>
+<path layer="displacement" stroke="black" pen="1.15">
+65 64 m 166 131 l
+</path>
+<path layer="displacement" stroke="0.36" pen="0.45">
+166 87.765 m 182 87.765 l
+</path>
+<path layer="displacement" stroke="0.36" pen="0.45">
+166 131 m 182 131 l
+</path>
+<path layer="displacement" stroke="black" pen="0.5" arrow="normal/normal" rarrow="normal/normal">
+179 87.765 m 179 131 l
+</path>
+<path layer="displacement" fill="black">
+1.85 0 0 1.85 65 64 e
+</path>
+<path layer="displacement" fill="black">
+1.85 0 0 1.85 166 131 e
+</path>
+<path layer="displacement" stroke="black" pen="0.8" fill="white">
+1.85 0 0 1.85 166 87.765 e
+</path>
+<path layer="period" fill="0.93">
+283 116 m 484 116 l 484 133 l 283 133 l h
+</path>
+<path layer="period" stroke="black" pen="0.5">
+382 30 m 382 36 l
+</path>
+<path layer="period" stroke="black" pen="0.5">
+482 30 m 482 36 l
+</path>
+<path layer="period" stroke="0.41" pen="0.5" dash="[2 2] 0">
+299 33 m 299 116 l
+</path>
+<path layer="period" stroke="0.41" pen="0.5" dash="[2 2] 0">
+347 33 m 347 68 l
+</path>
+<path layer="period" stroke="0.41" pen="0.5" dash="[2 2] 0">
+482 33 m 482 133 l
+</path>
+<path layer="period" stroke="0.42" pen="0.5" dash="[1.8 2.4] 0">
+282 133 m 482 133 l
+</path>
+<path layer="period" stroke="0.3" pen="0.5" dash="[4 2.5] 0">
+282 116 m 483 116 l
+</path>
+<path layer="period" stroke="0.41" pen="0.5" dash="[2 2] 0">
+347 68 m 378 68 l
+</path>
+<path layer="period" stroke="black" pen="0.5" arrow="normal/normal" rarrow="normal/normal">
+375 68 m 375 116 l
+</path>
+<path layer="period" stroke="black" pen="0.5" arrow="normal/normal" rarrow="normal/normal">
+459 116 m 459 133 l
+</path>
+<path layer="period" stroke="black" pen="0.84">
+282 133 m 382 33 l 482 133 l
+</path>
+<path layer="period" stroke="black" pen="1.85">
+299 116 m 347 68 l
+</path>
+<path layer="period" fill="black">
+2.15 0 0 2.15 299 116 e
+</path>
+<path layer="period" fill="black">
+2.15 0 0 2.15 347 68 e
+</path>
+<text layer="labels" type="label" pos="129.5 17" stroke="black" halign="center" valign="center">$P h_j$</text>
+<text layer="labels" type="label" pos="115.5 45" stroke="black" halign="center" valign="center">$h$</text>
+<text layer="labels" type="label" pos="55 72" stroke="black" halign="center" valign="center">$p$</text>
+<text layer="labels" type="label" pos="166 140" stroke="black" halign="center" valign="center">$q$</text>
+<text layer="labels" type="label" pos="185 111" stroke="black" halign="left" valign="center">$h\eta_j R_{j,i}$</text>
+<text layer="labels" type="label" pos="114 66" stroke="black" halign="center" valign="center">$v_{&lt;j}$</text>
+<text layer="labels" type="label" pos="244 23" stroke="black" halign="center" valign="center">$s$</text>
+<text layer="labels" type="label" pos="9 150" stroke="black" halign="center" valign="center">$z_i$</text>
+<text layer="labels" type="label" pos="275 152" stroke="black" halign="right" valign="center">$T$</text>
+<text layer="labels" type="label" pos="276 133" stroke="black" halign="right" valign="center">$\tfrac12$</text>
+<text layer="labels" type="label" pos="276 29" stroke="black" halign="right" valign="center">$0$</text>
+<text layer="labels" type="label" pos="299 22" stroke="black" halign="center" valign="center">$\theta$</text>
+<text layer="labels" type="label" pos="347 22" stroke="black" halign="center" valign="center">$\theta+u$</text>
+<text layer="labels" type="label" pos="382 22" stroke="black" halign="center" valign="center">$\tfrac12$</text>
+<text layer="labels" type="label" pos="482 22" stroke="black" halign="center" valign="center">$1$</text>
+<text layer="labels" type="label" pos="383 92" stroke="black" halign="center" valign="center">$u$</text>
+<text layer="labels" type="label" pos="450 124.5" stroke="black" halign="center" valign="center">$\theta$</text>
+</page>
+</ipe>
