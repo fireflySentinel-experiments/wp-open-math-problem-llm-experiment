@@ -1,0 +1,1018 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{cite,xcolor,enumitem,graphicx}
+\usepackage{thm-restate}
+\usepackage[hidelinks,bookmarksnumbered,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The Kottwitz conjecture and the cohomology of local Shimura varieties},pdfauthor={Qiyuan Gu}}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{section}{Section}{Sections}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{section}{Section}{Sections}
+\Crefname{definition}{Definition}{Definitions}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\RHom}{RHom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Coh}{Coh}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\Bun}{Bun}
+\DeclareMathOperator{\Par}{Par}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\cInd}{c-Ind}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Spd}{Spd}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\GL}{GL}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\DBZ}{\mathbb D_{\rm BZ}}
+\newcommand{\DGS}{\mathbb D_{\rm GS}}
+\newcommand{\lot}{\mathbin{\otimes^{\mathbf L}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\rig}{\mathrm{rig}}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\bk}{\mathfrak k}
+\newcommand{\bh}{\mathfrak h}
+\newcommand{\bu}{\mathfrak u}
+\newcommand{\bm}{\mathfrak m}
+\newcommand{\la}{\lambda}
+\newcommand{\wh}{\widehat}
+\newcommand{\wt}{\widetilde}
+\newcommand{\colimK}{\mathop{\rm colim}\limits_{K}}
+\newcommand{\restr}[2]{\left.#1\right|_{#2}}
+\title{The Kottwitz conjecture and the cohomology\\of local Shimura varieties}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the strong Kottwitz conjecture for local Shimura varieties over $p$-adic fields, with the relative enhancement for arbitrary inner forms. For a general Newton class we decompose each compactly supported cohomology group under the two groups of local points and the Weil group of the reflex field. We determine the action of the base Weil group on the conjugate legs and give an example where it cannot act on a single leg compatibly with descent. The multiplicity modules are covariants for the centralizer of a finite inertia parameter. For two fixed irreducible representations the formula becomes a branching rule for the centralizer of the infinitesimal parameter, with two commuting nilpotent operators. The proof uses two comparisons of the degree of a cuspidal family. Duality reverses this degree, whereas conjugating the coefficient embedding preserves it.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The cohomology of the Lubin--Tate tower realizes the local Langlands and Jacquet--Langlands correspondences in the same representation. For a general group the two smooth representations can each belong to a packet with several members. Kottwitz's conjecture predicts the Weil representation that pairs an individual member of one packet with an individual member of the other. Rapoport and Viehmann formulated the conjecture for local Shimura varieties in \cite[Section~7]{RV}. Hansen, Kaletha and Weinstein \cite[Conjecture~1.0.1 and Theorem~1.0.2]{HKW} gave the formulation for arbitrary inner forms and proved an elliptic character identity. Hansen and Johansson \cite[Conjecture~1.1, Theorem~3.8 and Corollary~3.11]{HJ} separated the Weil factors for generous parameters and, in the elliptic case, obtained finite sums of shifted supercuspidal representations.
+
+Let $F/\Q_p$ be finite, let $q$ be its residue cardinality and let $k=\overline{\Q}_\ell$, where $\ell\ne p$. Fix a square root of $q$ by the positive real convention. A local Shimura datum $(G,b,\{\mu\})$ in the sense of \cite[Definition~5.1]{RV} consists of a connected reductive group over $F$, a geometric minuscule class and an element of $B(G,\mu)$, for which we choose a representative $b$. Write
+\[
+ H=G(F),\qquad J=J_b(F),\qquad E=E(G,\{\mu\}),\qquad d=\langle 2\rho_G,\mu\rangle .
+\]
+Here $2\rho_G$ is the sum of the absolute positive roots and $\mu$ is dominant. For $K\subset H$ compact open, write $X_K$ for the geometric local Shimura variety of level $K$, and $H_c^r(X_\infty)$ for the union under pullback of its compactly supported cohomology groups with coefficients in $k$. We use the left action by pullback from the right action on levels. With the conventions of \cite[Definition~2.4.3]{HKW} put
+\begin{equation}\label{eq:M}
+ \cC_K=R\Gamma_c(X_K,k)[d](d/2),\qquad
+ \cM_\mu(\rho)=\colimK \RHom_J(\cC_K,\rho).
+\end{equation}
+The transition maps in the second formula use trace, with the equivalent averaging convention after rescaling by volumes. On compactly supported cohomology and on \eqref{eq:M} we keep the continuous Weil actions of \cite[Section~IX.3]{FS}, using extension from ordinary modules to condensed coefficients as in \cite[Definition~4.3.1]{HM}.
+
+Let $U=V_\mu$ be the irreducible representation of $\wh G$ of highest weight $\mu$, extended to $\,{}^LG_E$ by fixing the highest weight vector under the pinned Weil action. The centralizer of a parameter $\phi$ in $\wh G$ is denoted by $S_\phi$. For a supercuspidal parameter, that is, a semisimple Weil parameter with $S_\phi/Z(\wh G)^{W_F}$ finite, let $\delta_{\pi,\rho}$ be the relative representation of $S_\phi$ of \cite[Definition~2.3.2]{HKW}. We use the external packet labels of \cite[Sections~4 and~8]{ATtransfer}.
+
+\begin{theorem}[Strong Kottwitz formula]\label{thm:strong}
+Suppose $b$ is basic. For every supercuspidal parameter $\phi$ and every $\rho\in\Pi_\phi(J_b)$ there is an isomorphism of $H\times W_E$-complexes
+\[
+ \cM_\mu(\rho)\ \simeq\
+ \bigoplus_{\pi\in\Pi_\phi(G)}
+ \pi\boxtimes \Hom_{S_\phi}\bigl(\delta_{\pi,\rho},U\circ\phi_E\bigr)[0].
+\]
+Here $(s,w)$ acts on the last argument by $U(s\phi(w))$. In the unshifted tower only $H_c^d$ contributes to this part, and its higher Ext groups against $\rho$ vanish.
+\end{theorem}
+
+For the virtual representation $H^\bullet[\rho]$ of \cite[(6.2)]{RV}, the conversion of \cite[Remark~2.4.4]{HKW} is
+\[
+  H^\bullet[\rho]=(-1)^d\,[\cM_\mu(\rho)](-d/2).
+\]
+Indeed the degree $d$ term has sign $(-1)^d$ and Hom out of the Satake twist contributes the inverse twist. In particular the display in \cite[Conjecture~7.3]{RV} in the cited version needs the factor $(-1)^d$ with its definition (6.2). We use the normalization of \cite[Conjecture~1.0.1]{HKW}, for which the sign is included in the shift.
+
+There are two reasons to look beyond the packet in \cref{thm:strong}. Even a supercuspidal representation of $J$ can have a parameter with nontrivial Deligne group. Also, for a nonbasic $b$ the representation on the $J$ side belongs to an inner form of a Levi subgroup. The full tower need not have finite length or split into irreducibles. For instance, for $\Gm$ with trivial modification, the level $\OO_F^\times$ has the regular module of $\Z$ in degree zero. Multiplication by the lattice generator on $k[t,t^{-1}]$ has no eigenvectors. Our second formula gives the actual modules in families.
+
+Put $d_b=\langle 2\rho_G,\nu_b\rangle$, using the dominant Newton point, and use the modulus character $\delta_b$ of \cite[Definition~3.14]{HI}. We describe the indexing of the formula here. A simultaneous central enlargement as in \cref{sec:markings} puts $H$ and $J$ on two strata of a quasi-split group $D$, with $H$ on a basic stratum. Its extra compact central torus is removed one character at a time. The indices $u,v$ run through Bernstein blocks of $H,J$ with the same character on the finite common subgroup used in the enlargement. Let $P_u,Q_v$ be the induced universal cuspidal projectives of \cref{sec:degrees} and put
+\[
+ A_u=\End_H(P_u),\qquad B_v=\End_J(Q_v),\qquad P_u^\sharp=\DBZ P_u.
+\]
+On projectives $\DBZ$ is the smooth Hecke-algebra dual with inversion. Thus $P_u^\sharp$ is a right $A_u$-module, and $Q_v$ is a left $B_v$-module.
+
+The two cuspidal data determine finite inertia parameters in $\wh D$ up to conjugacy. Pairs with distinct such parameters contribute zero. For a common representative $a$, write $C_a=Z_{\wh D}(a)$. The modules $\Xi_{uv}^n$ of \cref{sec:framed} depend only on the two induced cuspidal families and the parabolic of the Newton point. They are rational $C_a$-modules with commuting left $A_u$ and right $B_v$ actions. Their definition uses the Frobenius transporter of $a$, the equation $\Ad(f)N=qN$ and the two parabolic reductions. In particular the same modules work for all modification weights. In formulas with $D$ we pull $U$ back along $\wh D\to\wh G$.
+
+\begin{theorem}[Cohomology of the tower]\label{thm:tower}
+For every local Shimura datum and every $r$ there is an isomorphism of $H\times J\times W_E$-representations
+\begin{equation}\label{eq:tower}
+ H_c^r(X_\infty)\ \cong\
+ \bigoplus_{u,v} P_u^\sharp\otimes_{A_u}
+ \Hom_{C_a}\bigl(U,\Xi_{uv}^{\,r-d-d_b}\bigr)
+ \otimes_{B_v}\bigl(Q_v\otimes\delta_b^{-1/2}\bigr)(-d/2).
+\end{equation}
+The Weil action in the middle factor is the contragredient evaluation in \eqref{eq:matrix}. The shift satisfies $(-1)^{d+d_b}=e(G)e(J_b)$, where $e$ is the Kottwitz sign. Taking $K$-invariants on the $H$ side gives the formula at level $K$.
+
+Write $V^r$ for the right side of \eqref{eq:tower}. For cohomology without supports, taking sections of the rational coefficient sheaf, one has
+\[
+ H^r(X_K,k)\simeq \bigl((V^{2d-r})^K\bigr)^*(-d),\qquad
+ \colimK H^r(X_K,k)\simeq
+     \bigl((V^{2d-r})^*\bigr)^{H\text{-}\sm}(-d).
+\]
+Here $*$ means the full linear dual with contragredient action and the topology of pointwise convergence, and $H\text{-}\sm$ takes smooth vectors for $H$ alone.
+
+For $E=F$ this gives the $H\times J\times W_F$-module on the single tower. In general the direct sum over the $W_F$-orbit of $\mu$ is the induction of \eqref{eq:tower} from $W_E$ to $W_F$, with transports as in \eqref{eq:legs}. A commuting extension of the given $W_E$-action to $W_F$ on a single tower can fail even in degree zero.
+\end{theorem}
+
+At a fixed infinitesimal parameter on the $J$ side, \cref{cor:raw} gives the individual $\pi^\vee\boxtimes\rho$ multiplicities of the ordinary fiber of \eqref{eq:tower}. In particular, for $b$ basic and $\phi$ supercuspidal the fiber is zero outside degree $d$, and in that degree is
+\begin{equation}\label{eq:rawpacket}
+ \bigoplus_{\pi,\rho}\pi^\vee\boxtimes\rho\boxtimes
+   \Hom_{S_\phi}(\delta_{\pi,\rho},U\circ\phi_E)^*(-d/2),
+\end{equation}
+over the two packets in \cref{thm:strong}. Here $*$ on a Weil representation is the contragredient.
+
+For a finite-length smooth $H$-module $L$ with commuting $W_E$-action, write $[L:\pi]_{W_E}$ for its multiplicity space obtained by testing against a primitive projective cover in the completed block of $\pi$. This exact functor counts all composition factors isomorphic to $\pi$. It retains the action of the commuting group, including extensions between copies. The next formula for these spaces needs only the enhanced labels of $\pi$ and $\rho$ on the smooth side. The entire smooth module is described in \cref{sec:assembly,sec:weil}.
+
+Let $\rho'=\rho\otimes\delta_b^{1/2}$, viewed on the slope Levi with its basic marking. Compare the infinitesimal parameter of $\pi$ with the image of that of $\rho'$ under the ordinary dual Levi inclusion, on a common enlargement. In case of equality, let $\la$ be the common parameter and $H_\la=Z_{\wh D}(\la)$. The action of $\la(W_E)$ on $U$ commutes with $H_\la$.
+
+\begin{theorem}[Individual multiplicities]\label{thm:pair}
+For irreducible $\pi$ of $H$ and $\rho$ of $J$ the multiplicity in $H^i\cM_\mu(\rho)$ vanishes for different central characters on the finite common subgroup or for different infinitesimal parameters as above. In the matching case put $n=-i-d_b$. There are multiplicity spaces $L^n_{\pi,\rho,\tau}$ given in \eqref{eq:L}, independent of $\mu$, such that
+\begin{equation}\label{eq:pair}
+ [H^i\cM_\mu(\rho):\pi]_{W_E}
+   \ \cong\ \bigoplus_{\tau\in\Irr(H_\la)}
+       \Hom_{H_\la}(\tau,U)\otimes (L^n_{\pi,\rho,\tau})^* .
+\end{equation}
+The sum has finite dimension. On this space $w\in W_E$ acts by
+\[
+ \exp(t_\ell(w)\mathcal N)\, U(\la(w))\,\exp(v_F(w)\mathcal Y).
+\]
+Here $v_F$ sends arithmetic Frobenius to $1$, $t_\ell$ is the additive tame coordinate zero on a chosen such Frobenius, and $\mathcal N,\mathcal Y$ are the commuting nilpotent operators of \eqref{eq:nilop}. The summands in \eqref{eq:pair} describe the semisimple Weil action. The two operators may have entries between different summands.
+\end{theorem}
+
+We use the projective and parabolic comparisons of \cite[Theorems~50.1 and~50.2]{ATram}. In that comparison a Hecke operator acts by a vector bundle on the stack of parameters. To get formulas for individual degrees one must identify the images of ordinary projectives with their \emph{integer} shifts. These shifts enter as differences. For pure markings, \cite[Lemma~104.2 and Proposition~105.7]{ATram} give a constant even shift on each block. For the groups treated in \cite[Theorem~60.6 and Proposition~137.2]{ATtower}, the filtered comparison gives vector bundles in degree zero near tempered parameters admitting the specified type-zero realization. Proposition~137.2 there also computes the packet fiber whenever the required local bundle property holds.
+
+We determine the shifts without a filtered realization of the parameter. On a cuspidal block, Bernstein--Zelevinsky duality changes the sign of the shift. Whittaker measurements over the algebraic numbers give a second relation, by changing the coefficient embedding in \cite[Section~59]{ATtower}. Both operations take the block to the same contragredient block. Comparing the two degrees on this block and then changing the center gives the unshifted projectives in every basic degree.
+
+Once the degrees are known, we pass to framed parameters before pairing the projectives. This separates the modification representation from both parabolic inductions. On a fixed infinitesimal fiber the remaining two matrices are the logarithm of the unipotent part of Frobenius and the inertia logarithm. The distinction is essential for \eqref{eq:pair}. In the supercuspidal case the fiber is a gerbe and both matrices vanish. The calculation of the relative enhancement in \cref{sec:markings} then gives the packet formula without any permutation of its members.
+
+\section{The degree of a cuspidal family}\label{sec:degrees}
+
+\subsection{Projectives in an arbitrary basic degree}
+
+Let $L$ be quasi-split, with Whittaker datum $\psi$. Denote by $\cY_L=\Par_L$ the stack of parameters over $k$ and put $J_L^\vee=Z(\wh L)^{W_F}$. For $s\in B(L)_{\rm bas}$ set $\chi_s=-\kappa_L(s)\in X^*(J_L^\vee)$. We use $i_s$ for the stratum in $\Bun_L$ and
+\[
+ c_{\psi,s}=c_\psi i_{s!},\qquad
+ \cW_\psi=i_{1!}\cInd_{N_L(F)}^{L(F)}\psi ,
+\]
+where $N_L$ is the unipotent radical of the chosen Borel. The functor $c_\psi$ is right adjoint to the spectral action on $\cW_\psi$. Write $T_V$ for the normalized Hecke functor and $\cV$ for the evaluation bundle of a label $V$. We use relative coefficients on bundles as in \cite[Section~51]{ATram}. We compare with compact supports in \cref{sec:geometry}.
+
+For a parabolic $P$ with Levi $M$ let
+\[
+ \cY_M \xleftarrow{q_P} \cY_P \xrightarrow{p_P} \cY_L,\qquad
+ E_P=Rp_{P*}Lq_P^* .
+\]
+We use the corresponding dual parabolic on the parameter side. All parabolic inductions of smooth representations are normalized. We recall the following inputs, keeping the conventions on opposites.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item On compact objects $c_\psi$ is an equivalence onto bounded coherent complexes of quasi-compact support. Indeed the comparison on the stratum generators and their thick generation are \cite[Theorem~96.4, Proposition~98.1 and Section~99]{ATram}, with compact generation as in Proposition~51.2 there. This applies to $\psi$ and $\psi^{-1}$. It gives exactly \cite[Conjecture~1.4.6]{HM}, the hypothesis of the duality theorem \cite[Theorem~1.5.5]{HM}. Its ind-completed functor restricts on compacts to $c_\psi$.
+\item The image of the basic stratum under $c_{\psi,s}$ is the basic subcategory of weight $\chi_s$, the right orthogonal to induction from strictly dominant spectral grades. If $s_M$ is basic in $M$ with image $s$, and $P_s$ is the transferred parabolic, then
+\begin{equation}\label{eq:basicInd}
+ c_{\psi,s}\,\mathrm i_{P_s^-}\simeq E_P\,c_{\psi_M,s_M}.
+\end{equation}
+This is an isomorphism on objects and maps by \cite[Theorem~50.1]{ATram}. For the opposite chamber we transport the Levi datum by the rational Tits representative as in \cite[p.~543]{ATram}, preserving the Levi simple root coordinates. Likewise $c_\psi T_V\simeq\cV\otimes c_\psi$ on compact inputs with the Weil action by \cite[Theorem~50.2 and p.~514]{ATram}.
+\end{enumerate}
+
+A cuspidal datum on the spectral side consists of an essentially discrete Weil--Deligne parameter $(\la,N)$ and an irreducible cuspidal representation $\alpha$ of its centralizer in the sense of \cite[Definition~12.1.3]{BMK}. Here $\la$ is Frobenius semisimple and the additive part is specified separately. For the Vogan space
+\[
+ V_\la=\{X\in\Lie\wh L:\Ad(\la(w))X=q^{v_F(w)}X\ \text{for all }w\in W_F\}
+\]
+write $\iota_\la:[V_\la/Z_{\wh L}(\la)]\to\cY_L$ for the inclusion. Bertoloni Meli and Koshikawa \cite[Theorems~12.1.5 and~12.3.2]{BMK} construct a unique cuspidal vector bundle with open fiber $\alpha$. We denote its pushforward by $\cV_\alpha$. The family $\wt\cV_\alpha$ is the pushforward of the same bundle times the structure sheaf of
+\[
+ T_L=(J_L^\vee)^\circ
+\]
+under the map multiplying the Frobenius coordinate by $z\in T_L$. Both sheaves have degree zero. We use distinct notation $\cV_\alpha$ for this cuspidal sheaf and $\cV$ for a Hecke bundle.
+
+\begin{lemma}\label{lem:block}
+For each supercuspidal Bernstein block $\mathfrak s$ of $L_s(F)$, there are a cuspidal family of weight $\chi_s$ and an integer $d_{\psi,\mathfrak s}$ such that $c_{\psi,s}[-d_{\psi,\mathfrak s}]$ carries the finite projectives in the block onto the additive idempotent closure of that family. It takes the irreducibles of the block to the sheaves $\cV_{\alpha'}$ at the individual twists. All the families of weight $\chi_s$ arise.
+\end{lemma}
+
+\begin{proof}
+We explain the passage from the pure markings of \cite[Lemma~104.2]{ATram} to arbitrary $s$. A parabolic type occurs on $L_s$ exactly when there is a basic $s_M$ of that type mapping to $s$. Indeed, over $\breve F$ identify the descended parabolic together with a rational Levi with the standard pair by conjugation. In these coordinates the twisting element for Frobenius normalizes both members of the pair, hence lies in $M$. Its Newton point is central in $L$. Conversely such a representative descends the pair. The conjugation over $\breve F$ uses rational conjugacy of parabolics of a fixed type and transitivity of their radicals on rational Levis.
+
+In terms of invariants, $\kappa_M(s_M)$ must map to $\kappa_L(s)$ and its rational Newton point must be $\nu_s$. These conditions determine it uniquely. The kernel on fundamental groups is freely generated by the omitted simple coroots. Its coinvariants still inject, since they are free and inject rationally by averaging. On this kernel the rational Newton projection for $M$ is injective after taking coinvariants. In particular negating both invariants preserves the matching condition, including when the central slope is nonzero.
+
+By \cite[Corollary~18.2.7]{BMK}, the coherent basic category is generated by the cuspidal subcategory and the inductions of cuspidal subcategories from matching proper Levis. The first is orthogonal in both directions to the others. In our weight the matching just verified is precisely that of \eqref{eq:basicInd}. By induction on semisimple rank the proper inductions generate the nonsupercuspidal blocks, using the Bernstein generators described in \cite[Section~1.1]{BMK} and \cite[Lemma~104.2]{ATram}. Thus the cuspidal subcategory corresponds to the supercuspidal blocks. The argument starts with tori, where there is no proper induction.
+
+The endomorphisms of each cuspidal family form an Azumaya algebra $B$ over a connected torus by \cite[Theorem~12.3.2(3) and Section~13.5]{BMK}. For concentration of derived endomorphisms in degree zero and orthogonality of different inertial classes, apply \cite[Corollary~17.3.2]{BMK} with both Levis equal to $L$. By \cite[Theorem~12.3.2(1)]{BMK} these summands exhaust the cuspidal category. Their connected centers and the connected Bernstein centers identify the indecomposable summands on both sides.
+
+In $\Perf(B)$ a finite projective generator from the smooth side becomes a perfect generator $T$ with endomorphisms in degree zero. At a closed point of the center its derived endomorphisms have no positive cohomology, by perfect base change. In a matrix algebra this forces the nonzero fiber of $T$ to be in a single degree. Locally one can split off invertible entries in a bounded complex of free modules over the center. The remaining complex at the point has zero differential, so only the one degree remains on a neighborhood. Consequently the degree is constant and, up to a shift, $T$ is a projective generator over $B$. Here one can check projectivity after an étale splitting of $B$.
+
+For the assertion on irreducibles, after the shift the equivalence on projectives induces ordinary Morita equivalence with right $B$-modules. Applying it to a finite projective resolution of a simple gives a resolution of a simple right module. Write $R_T=k[T_L]$. The description in \cite[Remark~12.3.3 and Section~13.5]{BMK} is $B=R_T\rtimes_\omega\Delta$, with $\Delta$ a finite group of translations preserving the enhanced datum. In particular the simple right modules are $k_z\otimes_{R_T}B$, one for each $\Delta$-orbit of $z$. Indeed the translations act simply transitively over a point of the quotient and the corresponding matrix algebra has degree $|\Delta|$. Tensoring with the family gives the ordinary specialization at $z$. The universal family is flat for this operation, as can be seen before pushforward on $T_L\times[V_\la/Z_{\wh L}(\la)]$. The pushforward is affine, since the twisted semisimple orbit with twist coordinate retained is closed and the twist map is finite onto its image as in \cite[p.~540]{ATram}. Equivalently, on a framed inertia chart the source after change of frames is affine by reductivity of $Z_{\wh L}(\la)$. This proves the assertion about the sheaves in the block.
+\end{proof}
+
+\subsection{Two changes of a supercuspidal block}
+
+We first treat $L$ with simply connected derived group and induced center. The following measurements will also be useful when changing the center. For a geometric label $V$ and a finite presentation $A$ on the basic stratum put
+\begin{equation}\label{eq:Wtest}
+ \mathcal B_{\psi,V}(A)
+ =\RHom_{L(F)}\bigl(\cInd_{N_L(F)}^{L(F)}\psi,\,i_1^*T_V i_{s!}A\bigr)
+ \simeq R\Gamma(\cY_L,\cV\otimes c_{\psi,s}A).
+\end{equation}
+This is \cite[(97.6)]{ATram}. Geometric here means that we take the underlying fiber of the moving Hecke operation. On an affine quotient by a reductive group over $k$ the functor of sections is exact on quasi-coherent sheaves. Varying $V$ detects every cohomology sheaf, since every rational module is a union of finite dimensional submodules. One may work on a common wild level, which is a finite union of such quotients. An individual label is obtained by inducing its translates under the finite pinning quotient and selecting a sheet. The same argument allows one to use graded labels, by separating the central parities.
+
+\begin{proposition}\label{prop:degreeGood}
+If $L_{\rm der}$ is simply connected and $Z(L)$ is induced, then $d_{\psi,\mathfrak s}=0$ in every basic degree.
+\end{proposition}
+
+\begin{proof}
+Let $\mathfrak s^\vee$ be the contragredient block. Choose a compact open pro-$p$ subgroup $K_0$ such that the $\mathfrak s$-summand $P$ of $k[L_s(F)/K_0]$ is nonzero. Its Bernstein--Zelevinsky dual is the corresponding projective for $\mathfrak s^\vee$. Indeed the permutation projective is self-dual for this duality and the transpose of its block projector is the contragredient block projector, as is seen on the duals of the finite dimensional $K_0$-fixed spaces of simples. On the open basic stratum $\DBZ$ commutes with extension by zero \cite[Proposition~51.2]{ATram}. Thus \cite[Theorem~1.5.5]{HM} gives
+\[
+ c_{\psi^{-1},s}(\DBZ P)\simeq \iota^*\DGS(c_{\psi,s}P)
+\]
+for the Chevalley involution $\iota$ on parameters. By \cite[Proposition~12.3.1]{BMK}, the twisted Grothendieck--Serre dual of a cuspidal family is another such family in degree zero. In particular
+\begin{equation}\label{eq:neg}
+ d_{\psi^{-1},\mathfrak s^\vee}=-d_{\psi,\mathfrak s}.
+\end{equation}
+Using projectives here avoids any shift from specializing the unramified character.
+
+Fix $k_0=\overline{\Q}\subset\mathbb C$ and an embedding $j:k_0\to k$ with the chosen square root. Write $\bar j$ for its composite with complex conjugation on $k_0$. We use $k_0$-forms of the ordinary blocks, their permutation projectors and the compact Whittaker summands. Their scalar extension is justified in \cite[proof of Theorem~59.3, p.~423]{ATtower}. In particular one can first project the permutation representation over $k_0$ and then realize it. Conjugation takes $\psi$ to $\psi^{-1}$, since the values on the root groups are roots of unity. It takes $\mathfrak s$ to $\mathfrak s^\vee$. To see this last assertion, extend scalars to $\mathbb C$ and twist a supercuspidal representative by an unramified character to make its central character unitary. This is possible since the split center spans the valuation lattice up to finite index. A supercuspidal representation with unitary central character has an invariant positive definite form by integrating the product of two matrix coefficients against each other modulo the center, with a fixed nonzero smooth functional. Supercuspidality makes the integral finite and irreducibility makes the form nondegenerate. Its conjugate is therefore its smooth contragredient by admissibility. Undoing the twist does not affect the block.
+
+For some compact ordinary Whittaker summand $W$ and graded label $A$ over $k_0$,
+\[
+ \RHom_{\Bun_L}(T_A^0 W,i_{s!}P)
+\]
+in the $j$-realization is nonzero and concentrated in degree $-d_{\psi,\mathfrak s}$. Indeed \eqref{eq:Wtest} with the dual label detects $c_{\psi,s}P$, which is a sheaf shifted by $d_{\psi,\mathfrak s}$. The Whittaker cutoff is a finite sum of whole ordinary block summands by \cite[Theorem~50.1(2)]{ATram} and \cite[p.~424]{ATtower}. Each summand is a retract of the full test. The argument for concentration applies to every compact Whittaker summand in either realization.
+
+For the geometric operator in this measurement, the graded label over $k_0$ realizes to the ordinary normalized Satake label with its choice of sheet by \cite[pp.~417--418 and~424]{ATtower}. The extra scalar weight changes the Weil twist and has no effect on the degree of the geometric fiber. The positive root of $q$ is preserved by the two embeddings.
+
+To compare these two realizations use the \emph{same} point motive $L_0$ from \cite[Theorem~59.3]{ATtower}, for the chosen $k_0$-block, taking the label on $P$ to be the unit. The point-enriched Hom
+\[
+ [T_A^0 W,i_{s!}P\otimes L_0]
+\]
+is graded Tate over $k_0$. Hence in either point extension its underlying complex, after choosing the Tate bases, is obtained by extension of scalars from the direct sum of the Tate coefficient complexes over $k_0$. The line $L_0$ has degree zero at $j$. It also has degree zero at $\bar j$, by comparing both with a single marked realization in \cite[Lemma~59.2]{ATtower}. Removing this line in both realizations preserves the set of nonzero cohomological degrees. At $\bar j$ the test therefore has the same single degree, which gives
+\begin{equation}\label{eq:pos}
+ d_{\psi^{-1},\mathfrak s^\vee}=d_{\psi,\mathfrak s}.
+\end{equation}
+This comparison only changes embeddings of the algebraic coefficients of the testers. It uses no conjugation of a continuous $\ell$-adic Weil action. Equations \eqref{eq:neg} and \eqref{eq:pos} prove the proposition.
+\end{proof}
+
+\subsection{Changing the center}
+
+We use two central maps of quasi-split groups,
+\[
+ L_2\xleftarrow{v} L_1\xrightarrow{u} L_0=L .
+\]
+First take a $z$-extension $u$ with induced kernel $D_0$ and simply connected derived group. Then embed $Z(L_1)$ into an \emph{induced} torus $T$ and put $L_2=(L_1\times T)/Z(L_1)$, with the antidiagonal embedding. Such a $T$ is obtained by taking a finite free module over the group ring of a splitting group surjecting onto $X^*(Z(L_1))$. This choice gives the hypotheses of \cref{prop:degreeGood} on $L_2$. Unlike the construction of \cite[Lemma~97.1]{ATram}, it need not give an induced quotient $D'=T/Z(L_1)$.
+
+Here and below, for a central map $f:L_1\to L_j$ inducing an isomorphism on adjoint groups, $f\chi$ denotes restriction along $J_{L_j}^\vee\to J_{L_1}^\vee$. All Whittaker characters in a comparison are matched on the common root groups. Let $s_1$ be basic, $s_j=f(s_1)$, and let $A$ be of finite length on $(L_j)_{s_j}(F)$. If $V$ has $J_{L_1}^\vee$-weight $-\chi_{s_1}$ and $V_j$ is its restriction to $\wh L_j$, then for $f=u,v$ we have
+\begin{equation}\label{eq:centest}
+ \mathcal B_{\psi_1,V}(\operatorname{Res}_f A)
+ \simeq \mathcal B_{\psi_j,V_j}(A).
+\end{equation}
+We give the details that permit the above choice of $T$.
+
+In the Hecke correspondence, fixing the target bundle and mapping the modification along $f$ gives
+\begin{equation}\label{eq:pullhecke}
+ T_V f^* X\simeq f^*T_{V_j}X .
+\end{equation}
+The proof of \cite[(97.8)]{ATram} uses only the isomorphism on the root groups and the map of the component lattices. In a positive-loop frame at the target, the Schubert spaces for corresponding positions are identified, with the same dimension and twists. The maps on weight functors and simple root lines give the pinned dual homomorphism. This identifies the pushforward of the label on the first Grassmannian with the restricted label on the second. The frame change commutes with this identification, and the target square gives \eqref{eq:pullhecke} by base change. In particular it works also for other central maps with identical adjoint groups. For $X=i_{s_j!}A$, the restriction to the neutral target selects just grade $\chi_{s_1}$ on the source of the left side. The inverse image of a basic stratum is basic, as can be checked in the adjoint group. In a fixed grade there is only one basic class. Thus the input selected is $i_{s_1!}\operatorname{Res}_f A$. No injectivity of the map on grades is needed here.
+
+Write $W_i$ for the smooth Whittaker induction of $L_i(F)$ and $B=i_1^*T_{V_j}X$. This is compact by \cite[Propositions~51.2 and~51.7]{ATram}. For $u$ the map on rational points, also after twisting, is surjective by Hilbert 90. Integration along $D_0(F)$ identifies the derived coinvariants of $W_1$ with $W_0$. Indeed local sections over the unipotent cosets give regular representations of the kernel on disjoint compact open pieces, and taking compact invariants leaves free modules for the valuation lattice. For $v$, a central subtorus of $T$ maps isogenously onto $D'$ by rational splitting. It contains a subgroup $L'=L'_c\times\Lambda$, with $L'_c$ compact open and $\Lambda$ free abelian, mapping injectively onto an open subgroup of finite index in $D'(F)$. One takes a small open on which the isogeny is injective and lifts a basis of the valuation lattice. Thus $L_1(F)\times L'$ is open, normal and of finite index in $L_2(F)$, and the same holds on the two twisted groups. We have
+\[
+ W_2=\cInd_{L_1(F)\times L'}^{L_2(F)}
+             (W_1\boxtimes C_c^\infty(L',k)).
+\]
+The derived Hom from the second factor into $B$ gives $\operatorname{Res}_v B$. In fact only finitely many $L'_c$-characters occur in $B$, by checking first on compact-open inductions and then on their thick closure. For each of them the regular module has one free $k[\Lambda]$ summand. These two adjunctions are the argument of \cite[(97.9)--(97.10)]{ATram}, and give \eqref{eq:centest}.
+
+\begin{theorem}\label{thm:zeroshift}
+For every quasi-split $L$, every Whittaker datum and every basic $s$, the integer in \cref{lem:block} is zero.
+\end{theorem}
+
+\begin{proof}
+First consider $L_1$. Every irreducible supercuspidal $\sigma_1$ on $(L_1)_{s_1}(F)$ occurs as a summand of the restriction of a supercuspidal $\sigma_2$ on $(L_2)_{s_2}(F)$. Extend $\sigma_1$ trivially over $L'$ and induce from the open normal subgroup above. The restriction is a finite direct sum of conjugates. It is semisimple, and averaging a splitting over the finite quotient gives semisimplicity upstairs. The unipotent radicals of rational parabolics correspond, so all proper Jacquet modules vanish. Take an irreducible summand containing $\sigma_1$ on restriction. For every test of the indicated weight the right side of \eqref{eq:centest} for $\sigma_2$ is concentrated in degree zero by \cref{prop:degreeGood,lem:block}. The same is true for the summand testing $\sigma_1$. Tests in all other weights vanish. Detection in \eqref{eq:Wtest} proves the assertion for $L_1$.
+
+For $L_0$ fix $s_0$, an irreducible supercuspidal $\sigma_0$, and an irreducible test label $V_0$ of weight $-\chi_{s_0}$. It is a summand of the restriction of an irreducible label $V$ of $\wh L_1$ along $\wh L_0\hookrightarrow\wh L_1$. For example the restriction on coordinate rings is onto, and the finite dimensional representations are semisimple. Choose $s_1$ by taking $\chi_{s_1}$ to be the negative of the weight of $V$. Then $u(s_1)=s_0$, and the inflation of $\sigma_0$ is irreducible supercuspidal. Equation \eqref{eq:centest} for $u$ and the result for $L_1$ give degree zero for the test with $V_0$. Detection once more proves the theorem.
+\end{proof}
+
+\subsection{Universal twists and inductions}
+
+For a supercuspidal $\sigma$ of $L_s(F)$ choose an integral basis of the group of $F$-rational characters of $L$ and write $h:L\to C=\Gm^a$ for the resulting map. It is defined also on $L_s$. Put
+\[
+ \Lambda_C=C(F)/C(\OO_F),\qquad
+ P(\sigma)=\sigma\otimes h^* k[\Lambda_C],
+\]
+with the regular action on the second factor. The image of the valuation map from $L_s(F)$ has finite index in $\Lambda_C$ by restriction to the split center. The cosets identify $P(\sigma)$ with a finite sum of Bernstein's universal projective, as in \cite[p.~768]{ATmult}. For a general block use normalized induction of this projective from a cuspidal support on a Levi. These are the projective generators of \cite[Section~1.1]{BMK} and \cite[Proposition~98.4 and Lemma~104.2]{ATram}. One may sum over the finitely many parabolic chambers. We use the same choices on the two sides of \eqref{eq:basicInd}.
+
+\begin{proposition}\label{prop:families}
+If $c_{\psi,s}\sigma=\cV_\alpha$, then $c_{\psi,s}P(\sigma)\simeq\wt\cV_\alpha$. For a generator induced from a matching Levi by $\mathrm i_{P_s^-}$, the coefficient is $E_P\wt\cV_\alpha$ with the cuspidal family taken on that Levi. These identifications induce algebra isomorphisms between the ordinary endomorphisms of the specified projectives and the degree-zero endomorphisms of the indicated families.
+\end{proposition}
+
+\begin{proof}
+The hypothesis on $\sigma$ holds with some $\alpha$ by \cref{lem:block,thm:zeroshift}. Consider on $L\times C$ the product of $\sigma$ at $s$ with $k[\Lambda_C]$ at $h(s)$. The torus coefficient is the structure sheaf on the unramified character torus times the line of band weight $-\kappa_C(h(s))$ on $B\wh C$. For the neutral marking this follows from the Whittaker unit on the torus, projected to trivial compact character by \cite[Lemma~97.5]{ATram}. Translation to the specified marking is the torus modification at a fixed geometric leg. Its spectral label has weight $-\kappa_C(h(s))$, with no shift.
+
+The product coefficient is the exterior product. To see this, the evaluation diagrams of \eqref{eq:Wtest} for exterior labels factor by the product correspondence. For the two Whittaker Homs one may project first to the finite sums of Bernstein blocks supporting the two restrictions, by compactness. On these sums the Whittaker inductions are finite projectives, so Hom commutes with the exterior tensor product even with the Laurent family as torus input. This gives the product comparison of \cite[p.~510]{ATram} for this input, including the maps of labels. In more detail, arbitrary labels with the common pinned action are summands after restriction from the product of the two finite pinning groups. The comparisons on exterior labels commute with exterior maps before pinning descent and hence with all invariant maps. They respect fusion and Weil transport by base change. Thus the evaluation criterion \cite[Proposition~58.2]{ATram} identifies the coefficients.
+
+Pull back along the graph $(1,h)$ in the indicated grade. Both the input and its pullback are compact. The coefficient is the pushforward by multiplication of parameters, by \cite[(97.7)]{ATram}. Indeed the graph has the last torus as complement, so the proof of that formula applies with $C$ here. On cocharacters of $\wh C$ the map $\wh h$ identifies the chosen lattice with $X^*(L)^{W_F}$, hence $\wh C\simeq T_L$. On the unramified locus multiplication twists Frobenius by $z\in T_L$. The extra automorphisms $(\wh h(t)^{-1},t)$ act trivially, since $\chi_s\circ\wh h=-\kappa_C(h(s))$. Taking invariants under this torus leaves exactly the family of \cite[Section~12.3]{BMK}. The pullback on the representation side is $P(\sigma)$. The assertion for inductions follows from \eqref{eq:basicInd}, and the last assertion from full faithfulness.
+\end{proof}
+
+In using this proposition we take the algebra comparison on a basic stratum to be the projective correspondence of \cite[Theorem~50.1]{ATram}. It depends on neither a modification weight nor a second stratum. Changing the isomorphism to the displayed family conjugates the action by an automorphism of that family. In \cref{sec:assembly} these conjugations give isomorphic tensor products. For the individual multiplicities only the labels of simple modules of the endomorphism algebras will be needed.
+
+\section{The geometric tower and its two actions}\label{sec:geometry}
+
+For a finite projective $P$ of $H$ put
+\begin{equation}\label{eq:F}
+ F_\mu(P)=i_b^* T_{U^\vee} i_{1!}P
+\end{equation}
+in the relative category for $G$. We identify a restriction to the $b$-stratum with its pullback to $[*/J]$. This uses \cite[Proposition~51.2]{ATram}, also for nonbasic $b$. We keep the leg over $\operatorname{Div}^1_E$ in taking this restriction.
+
+\subsection{Compact supports in the relative category}
+
+For $P_K=k[H/K]$ the solid-sheaf calculation of \eqref{eq:F} is \cite[Theorem~IX.3.1 and Proposition~IX.3.2]{FS} and \cite[Lemma~6.4.4]{HKW}. We explain the passage to the relative category, since realization does not in general commute with shriek pushforward \cite[Remark~4.1.10]{HM}.
+
+In the convention of \cite[pp.~281 and~289]{ATram}, a torus modification by $t^\gamma$ has spectral weight $-\gamma$. The direction in \eqref{eq:F} goes from the neutral stratum to $b$. In particular the weight on the fixed dual center must be $-\kappa_G(b)$ by \cite[Propositions~5.1.3 and~5.3.6]{HM}. On a split disc, inverting the torus weights and returning to the dominant chamber sends $\mu$ to $-w_0\mu$, with $w_0$ the longest Weyl element. Thus the label called $V_\mu$ in \cite[Lemma~6.4.4]{HKW}, or $W$ in \cite[pp.~7--8]{HJ}, for the forward operation is $U^\vee$ here. The adjoint operation in the Hom into $\rho$ has label $U$. This change on the based root datum preserves the pinned Weil structure on the dual label. The Tits lift of $w_0$ is fixed by pinning automorphisms and carries the chosen highest vector to a fixed lowest vector, whose dual spans the highest line of $U^\vee$.
+
+The minuscule kernel on this smooth Schubert space is the constant sheaf $[d](d/2)$, with the indicated descent. For torsion coefficients use \cite[Remark~2.4.4]{HKW} and the normalized weight functors. The compactly supported integral on the top cell gives $\Lambda[-d](-d/2)$ by the trace, so the normalized extremal line is trivial under its Weil stabilizer. For integral relative coefficients the same identification follows by completeness on bounded Satake supports \cite[Proposition~51.7, in particular p.~286]{ATram}. The shifted constant sheaf is suave there by smoothness. We may throughout work first over $\Z_\ell$ without the common shift and half twist, adjoining $\sqrt q$ for the normalization.
+
+Pull the correspondence back to $[*/J]$ at one end and add the discrete fiber $H/K$ at the neutral end. Denote the resulting projection by
+\[
+ f:\cX_K\longrightarrow [*/J]\times\operatorname{Div}^1_E .
+\]
+Its geometric fiber over the trivial torsor and a geometric leg is $X_K$, smooth and partially proper of dimension $d$. Indeed this is the modification description in \cite[Section~IX.3]{FS}. The period map at finite level is étale over the admissible open of the minuscule flag variety. This description applies over any finite $F/\Q_p$ by the one-leg case of Proposition~IX.3.2 there. Relative base change, including the discrete level fiber, gives $f_!\one[d](d/2)$ in \eqref{eq:F}. Smoothness in the motivic formalism follows on the geometric cover by \cite[Corollary~9.6]{Ber} and \cite[Section~2]{Sch}. Write $\omega=f^!\one$ for its invertible orientation.
+
+\begin{lemma}\label{lem:real}
+With $\mathscr R$ the solid realization of \cite[Lemma~51.4]{ATram}, there is a natural isomorphism
+\begin{equation}\label{eq:mate}
+ f_\natural^{\rm sol}\mathscr R(\omega^{-1})
+       \ \xrightarrow{\ \sim\ }\ \mathscr R f_\sharp^{\rm rel}(\omega^{-1})
+       =\mathscr R f_!^{\rm rel}\one .
+\end{equation}
+It respects the action of $J$, Weil descent, changes of level and translations on the tower.
+\end{lemma}
+
+\begin{proof}
+Both $f_\natural^{\rm sol}$ and $f_\sharp^{\rm rel}$ are left adjoints to pullback in their respective theories. The map is adjoint to the realization of the unit, using compatibility with pullback. The last equality uses \cite[Proposition~51.1]{ATram}.
+
+Put $\Lambda_m=\Z/\ell^m$. On the geometric cover the usual étale orientation $f^!\Lambda_m=\Lambda_m(d)[2d]$ is overconvergent. Hence it also represents the relative right adjoint at $\Lambda_m$. Indeed the torsion embedding is fully faithful and respects lower shriek and pullback by \cite[Proposition~51.1]{ATram} and \cite[p.~5]{Sch}. Applying the two adjunctions to an overconvergent source gives the same Hom into $\Lambda_m$ on the base. This identifies the counits and thus the smooth adjunctions, compatibly with descent and reduction. Modulo $\ell^m$ our map is therefore the comparison of \cite[Proposition~VII.5.2]{FS} for the constant sheaf, which is defined by this adjunction. The left coefficient in \eqref{eq:mate} is the inverse of the ordinary integral orientation, by the inverse-limit assertion of \cite[Lemma~51.4]{ATram} on dualizables.
+
+We check the integral assertion after pullback to the geometric cover. The mate commutes with this base change by the base change identities for the two smooth left adjoints. On the geometric fiber take open subsets coming from relatively compact opens of the associated Berkovich space. These are saturated under passage to maximal generalizations. They exhaust the space and each is contained with compact closure in another. A compact subset of an open lies in a finite union of affinoid domains contained in that open. This follows from local compactness and the affinoid neighborhoods on the smooth boundaryless space. Write $U_0\Subset U_1$ for such an inclusion of opens and $K'$ for an intermediate finite union. Both sides of \eqref{eq:mate} for the whole fiber are filtered colimits of their values for these opens, by open excision and descent.
+
+On the solid side the transition factors through the smooth homology of a quasi-compact open of the adic space between $U_0$ and $U_1$. This is perfect over $\Z_\ell$ by the proof of \cite[Proposition~VII.6.5]{FS}, with the common orientation twist. Quasi-compact adic opens and the saturated opens above interleave, so this colimit also computes the compact supports of \cite[Section~IX.3]{FS}.
+
+On the relative side first work with overconvergent motives before extending point coefficients. For the projection $p_U$ to the geometric point put $A_U=p_{U!}\one$. The transition $A_{U_0}\to A_{U_1}$ factors through a compact motive. Indeed, on maps into a point motive $M$ the reverse map is restriction of sections of $p_{U_1}^!M$ and factors through sections on $K'$. This last functor of $M$ commutes with filtered colimits. Smoothness makes $p_{U_1}^!$ continuous. For an affinoid domain use the colimit property of direct image in \cite[Theorem~9.2]{Ber}, by factoring through a closed immersion and projections of closed discs, using Lemma~5.3 there for the discs. The unit at the algebraically closed point is compact. Finite unions follow by finite descent for the domains, using separatedness for intersections. This is the compact-map argument of \cite[proof of Proposition~10.3]{Ber}. Explicitly, express $A_{U_1}$ as a filtered colimit of compact motives by \cite[Proposition~10.1]{Ber}. Restrict its identity to $K'$ and lift that restriction to one of these compact motives. Restriction to $U_0$ gives the required factorization. The use of $K'$ here is only to restrict sections. We use open shriek maps in the motivic category only for the saturated opens.
+
+Compact motives at the geometric point are dualizable by the same Proposition~10.1. After coefficient extension their realizations are perfect $\Z_\ell$-complexes by \cite[Lemma~51.4 and its proof]{ATram}. Hence the relative transitions after realization also factor through perfect complexes. Both systems at the point take values in the fully faithful colimit-preserving image of ordinary $\Z_\ell$-complexes, by \cite[Propositions~VII.6.4--VII.6.5]{FS} on the solid side and compact generation on the motivic side. In ordinary complexes apply the functor
+\[
+ B\longmapsto \operatorname{cofib}
+       \bigl(B\longrightarrow R\!\varprojlim_m B/\ell^m\bigr)
+\]
+to each system. The transition for $U_0\Subset U_1$ becomes zero since the functor vanishes on perfect complexes. Every term admits such a transition, so the colimit is zero, as is seen on cohomology. Thus completing on each open before taking the union does not change either result. The torsion comparison on each open gives the assertion.
+
+The construction of the mate took place over the quotient and the divisor. For finite étale maps it respects both adjunctions, as is seen locally on a disjoint union of sheets by the diagonal and summation maps. This proves the assertion on levels and translations. Finally \cite[Lemmas~51.5--51.6 and Proposition~51.7]{ATram} identify the descent with the independent Weil action in the spectral comparison. In particular pullback from the Weil classifying stack is fully faithful also with $[*/J]$ as parameter. The smooth $J$-action is the one in \cite[Propositions~VII.7.1 and~IX.3.2]{FS}. Extension of integral coefficients now gives the comparison over $k$.
+\end{proof}
+
+\subsection{From levels to projectives}
+
+Let $\mathcal H_H$ be the smooth Hecke algebra, using a Haar measure on the unimodular group $H$. We realize the dual of a finite projective as $\Hom_{\mathcal H_H}(P,\mathcal H_H)$ with the left action given by inversion. For any smooth $H$-representation $V$ we have naturally
+\[
+ \Hom_H(P^\sharp,V)\simeq (V\otimes P)_H .
+\]
+Indeed the coinvariants are the tensor over $\mathcal H_H$ with $V$ made a right module by inversion. This gives the identity first on idempotent summands of the regular module, then on all finite projectives.
+
+\begin{proposition}\label{prop:level}
+There are natural isomorphisms
+\begin{align}
+ H^n F_\mu(P)&\simeq
+  \Hom_H\bigl(P^\sharp,H_c^{n+d}(X_\infty)(d/2)\bigr),\label{eq:level}\\
+ \RHom_H(P,\cM_\mu(\rho))&\simeq\RHom_J(F_\mu(P),\rho).\label{eq:leveldual}
+\end{align}
+They respect the remaining group actions and the maps of $P$. For finite length $\rho$, the cohomology groups of $\cM_\mu(\rho)$ have finite length.
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:real} and \cite[Proposition~IX.3.2]{FS} we have $F_\mu(P_K)=\cC_K$. Pullback identifies $H_c^r(X_K)$ with $H_c^r(X_\infty)^K$ by finite étale descent and averaging. For $V=H_c^{n+d}(X_\infty)(d/2)$ the map from coinvariants to this fixed space, with the twist understood, is
+\[
+ [v\otimes[gK]]\longmapsto \vol(K)e_Kg^{-1}v,\qquad
+ e_K=\vol(K)^{-1}\one_K .
+\]
+To check naturality, let $D_x:P_K\to P_{K'}$ send $[K]$ to the sum of the distinct $[kxK']$ for $k\in K$. Write $I=K\cap xK'x^{-1}$. The correspondence pulls back from level $K$ to $I$, translates by $x$ and takes trace to $K'$. On the tower it gives
+\[
+ [K':x^{-1}Ix]\, e_{K'}x^{-1}\quad\text{on }V^K .
+\]
+Applying $D_x$ to the coinvariants instead gives $[K:I]$ terms. Since $\vol(K')[K:I]=\vol(K)[K':x^{-1}Ix]$, the maps agree. Such operators span the maps of permutation projectives. Finite sums and retracts give \eqref{eq:level}.
+
+For \eqref{eq:leveldual}, a projection $P_{K'}\to P_K$ for $K'\subset K$ induces trace $\cC_{K'}\to\cC_K$. The opposite sum map gives pullback. In the contravariant Hom into $\rho$ these are the inclusions of level spaces and the corresponding sums over the fibers. For example at a normal sublevel the two composites are the index and the sum over the deck group. This identifies the value at $P_K$ with the $K$-invariants of \eqref{eq:M} and the duals of the above correspondences with precomposition. Equivalently the right adjoint on the smooth side is $i_1^*T_U i_{b*}$ by the two adjunctions. This proves \eqref{eq:leveldual}. The finite length assertion follows from compactness and admissibility in \cite[Section~IX.3]{FS}, or from the finite module calculation in \cref{sec:assembly}.
+\end{proof}
+
+\section{Simultaneous markings}\label{sec:markings}
+
+\subsection{The two strata and the sign}
+
+Fix a quasi-split inner form $G^*$ and a rigid marking $\xi_0$ giving $G$. When $b$ is basic take also the rigid marking $\xi_1$ obtained by composing $\xi_0$ with the rigidification of $b$ as in \cite[Section~2.3]{HKW}. Choose a single finite central subgroup $Z\subset G^*$ containing the bands of the markings in use and $Z(G^*_{\rm der})$. Write $T_0$ for an anisotropic $F$-torus containing $Z$ such that $H^1(F,Z)\to H^1(F,T_0)$ is injective. Its existence and the following pure enlargement are \cite[Lemma~8.1 and pp.~42--43]{ATtransfer}. Put
+\[
+ D=(G^*\times T_0)/Z,\qquad j:G^*\longrightarrow D,\qquad T'=T_0/Z ,
+\]
+where $Z$ is embedded antidiagonally. The center of $D$ is connected, since $Z$ covers the component group of $Z(G^*)$. Choose a rigid torus cocycle $\alpha_0$ for which the image of $(\xi_0,\alpha_0)$ is pure. Let $c$ denote the corresponding basic class together with its marking. Thus $D_c=(G\times T_0)/Z$. Write $j_c$ for the resulting inclusion of $G$ in $D_c$.
+
+Let $t$ be the class of $j_c(b)$ transported from $\Bun_{D_c}$ to $\Bun_D$ by the basic bitorsor of $c$. In isocrystal coordinates this is $j_c(b)c$, with the inner identification understood. Choose the dominant Newton point of $t$, let $M=Z_D(\nu_t)$, let $P_t$ be its dynamic parabolic and let $m$ be the basic reduction in $M$. We have
+\begin{equation}\label{eq:twistedgroups}
+ D_c(F)=(H\times T_0(F))/Z(F),\qquad
+ D_t(F)=M_m(F)=(J\times T_0(F))/Z(F).
+\end{equation}
+For the second equality the slope centralizer and Frobenius descent commute with the central quotient. Surjectivity on points follows in both cases since the obstruction in $H^1(F,Z)$ already dies in $H^1(F,T_0)$. The adjoint Newton points and root actions are unchanged, so $d_t=d_b$ and $\delta_t$ restricts to $\delta_b$ and is trivial on $T_0(F)$.
+
+For each character $\theta$ of $Z(F)$ choose a smooth extension $\eta$ to $T_0(F)$. Such an extension exists by passing to a finite quotient separating $Z(F)$. Sending $P$ to $P_\eta=P\boxtimes\eta$ on the quotient in \eqref{eq:twistedgroups} is an equivalence on the indicated central summands, with inverse restriction. It respects Bernstein blocks, finite projectives and their maps, since the extra torus is compact and the radicals and unramified twists correspond. In each such summand we choose the ordinary generators $P_u,Q_v$ on $H,J$ by restriction of the generators of \cref{prop:families} for $D_c(F),M_m(F)$ having character $\eta$. Denote their extensions by $P_{u,\eta},Q_{v,\eta}$.
+
+\begin{proposition}\label{prop:two}
+For $P$ in the $\theta$-summand there is a natural identification
+\begin{equation}\label{eq:enlargedF}
+ F_\mu(P)_\eta \simeq i_t^*T_{U^\vee}i_{c!}P_\eta
+\end{equation}
+where on the right the label is pulled back along $\wh D\to\wh G$. Moreover,
+\begin{equation}\label{eq:sign}
+ (-1)^{d+d_b}=e(G)e(J_b).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Twisting by the basic bitorsor identifies the two Hecke diagrams for $D_c$ and $D$ \cite[Section~III.4]{FS}. Over the divisor a frame of the bitorsor identifies the Schubert spaces. Frame change is through positive loops and therefore preserves the normalized kernels, with descent. For the inclusion $j_c$ use \eqref{eq:pullhecke} on the fixed target $b$. The label weight selects the neutral grade on the source by $\kappa_G(b)=\mu^\natural$, the image of $\mu$ in $\pi_1(G)_{W_F}$. In this grade the inverse image of the neutral basic stratum is the neutral basic stratum. Hence the restriction of the right side to $J$ is $F_\mu(P)$. A central element of $T_0(F)$ acts on both bundles in a modification by the same automorphism, and acts trivially on the Satake kernel. Its action on the output is therefore $\eta$. This gives \eqref{eq:enlargedF}, including the equality of the two finite central characters in a nonzero test.
+
+Choose cocharacters $\gamma_0,\gamma$ lifting $\kappa_D(c),\kappa_M(m)$ respectively. For a quasi-split group the pairing with its sum of positive roots modulo two factors through the fundamental group coinvariants, since the sum is Galois invariant and pairs to two with each simple coroot. As $\kappa_D(t)-\kappa_D(c)=j(\mu)^\natural$, we have
+\[
+ d\equiv\langle 2\rho_D,\gamma-\gamma_0\rangle\pmod 2,\qquad
+ d_b=\langle 2\rho_D-2\rho_M,\gamma\rangle .
+\]
+The second equality uses the $F$-rational character of $M$ given by the determinant on the radical of $P_t$. Its pairing with $\nu_t$ is its pairing with the Kottwitz invariant of $m$. In particular $d_b$ is integral. Thus $d+d_b$ has the parity of $\langle 2\rho_D,\gamma_0\rangle+\langle 2\rho_M,\gamma\rangle$. Apply \cite[Lemma~A.2.1]{HKW} to $D_c$ and $M_m$, whose adjoint inner forms are those of $G$ and $J_b$, to obtain \eqref{eq:sign}.
+\end{proof}
+
+\subsection{Projective labels away from the pure marking}
+
+Here we specify the simple modules and primitive projective summands used below. For a pure marking $s$ of a quasi-split group $L$, fix an infinitesimal parameter $\la$ and let $H_\la=Z_{\wh L}(\la)$. The labels are $H_\la$-orbits of pairs $(N,\alpha)$, with $N\in V_\la$ and $\alpha$ an irreducible representation of $\pi_0 Z_{H_\la}(N)$ of weight $\chi_s$. Write $\operatorname{IC}_{N,\alpha}$ for the corresponding equivariant intersection complex on $V_\la$. We use the following form of the projective labeling theorem \cite[Theorem~103.4, Lemma~104.3 and Proposition~104.6]{ATram}.
+\begin{itemize}[leftmargin=*]
+\item Complete the endomorphisms of the families of \cref{prop:families} at the coarse point of $\la$ and split idempotents. The individual indecomposables are labeled by the $\operatorname{IC}_{N,\alpha}$. The cuspidal family on a fixed twist branch has its open cuspidal label, and induction on projectives is the constructible parabolic induction on these labels with total morphisms.
+\item For a completed generator, reduce its endomorphism algebra modulo the radical. The matrix factor for $\operatorname{IC}_{N,\alpha}$ gives the simple right module and a rank-one idempotent in that factor gives the corresponding primitive projective, upon lifting. The ordinary \emph{external} enhancement is $\alpha^\vee$ by \cite[Proposition~5.1]{ATtransfer}.
+\end{itemize}
+Indeed, in the product-total Ext algebra of the intersection complexes the positive-degree ideal is the radical. Completion is in the coarse ideal, and the two topologies agree as in \cite[p.~541]{ATram}. We use this description only to label ordinary projectives and simple modules. The cohomological grading of a Hecke test will come from coherent complexes.
+
+\begin{lemma}\label{lem:labels}
+For any basic $s$ the following operations transport the preceding labels to the endomorphism algebras of \cref{prop:families}, including all matrix corners.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Enlarge $L$ to $L^+=(L\times T_1)/Z_1$ as in \eqref{eq:twistedgroups}, using a rigid marking of $L_s$ and including $Z(L_{\rm der})$ in $Z_1$. Extend the central character and the ordinary representation as there. Lift the parameter with the corresponding torus projection.
+\item Use a pure marking $s^\circ$ on $L^+$ with the same adjoint identification as $j(s)$. If $j(s)=z s^\circ$ for the resulting central isocrystal $z$, tensor the pure coefficient by the character line of $-\gamma_z$, where $\gamma_z\in X_*(Z(L^+))$ represents $z$.
+\item Descend from the chosen torus sector by the parameter map $\beta:\cY_{L^+}\to\cY_L$.
+\end{enumerate}
+In particular the open fiber for a supercuspidal simple in \cref{prop:families} is obtained from its pure internal enhancement by the line and descent in (ii)--(iii).
+\end{lemma}
+
+\begin{proof}
+Write $T_1'=T_1/Z_1$ and use $j$ for the inclusion in this construction. By \cite[Section~8.2]{ATtransfer} the chosen lift exists and is unique up to $\wh T_1'$-conjugacy over the original parameter. The key fact is
+\begin{equation}\label{eq:tinj}
+ H^1(W_F,\wh T_1')\longrightarrow H^1(W_F,\wh T_1)
+ \quad\text{is injective},
+\end{equation}
+by torus reciprocity and surjectivity on points. The projection of centralizers is onto, by that same injectivity. The extra Lie algebra is central and has no norm eigenvalue, so the Vogan spaces agree. In particular the claim applies also to stabilizers of $N$.
+
+We record two details of the descent of \cite[(137.1), pp.~809--810]{ATtower} for a general $L$. First, $J_{L^+}^\vee\to J_L^\vee$ is surjective. Indeed an element of the latter has a central lift in $\wh{L^+}$ before taking invariants, by the central quotient with torus kernel. Its Galois defect is a cocycle in $\wh T_1'$ becoming a coboundary in $\wh T_1$ by projection of the lift. Apply \eqref{eq:tinj} to correct it. Thus the map on grades is injective even in the presence of torsion.
+
+Second, on the fixed torus sector $\beta$ is a gerbe over its image locally at every lift, with finite band $(\wh T_1')^{W_F}$. Indeed after identifying the projected frames the ratio of two lifts is a torus cocycle, and \eqref{eq:tinj} gives the assertion on geometric fibers. The relative infinitesimal calculation of \cite[p.~809]{ATtower} uses only anisotropy. Inertia of finite order is rigid up to conjugation by averaging. On inertia invariants in $\Lie\wh T_1'$, Frobenius minus one and Frobenius minus $q$ are both invertible, the first by anisotropy and the second by finite order. These are the two linear complexes for the Frobenius and monodromy coordinates. The same argument for $T_1$ makes the chosen torus sector open and closed. Thus on finite-level charts the map and its relative diagonal are smooth onto their local images, giving the gerbe assertion. In particular this applies in the formal neighborhoods used for the labels.
+
+For any finite projective in the specified central summand, with extension $P_\eta$, the natural comparison is
+\begin{equation}\label{eq:descend}
+ c_{\psi,s}(P)\simeq
+ \bigl(\beta_* c_{\psi^+,j(s)}(P_\eta)\bigr)_{\chi_s}.
+\end{equation}
+The proof of \cite[(137.1)]{ATtower} uses \eqref{eq:pullhecke} and the Whittaker adjunction of \eqref{eq:centest} with a small compact open in $T_1(F)$ as complement. Both apply here. The extra character is fixed by \cite[Lemma~97.5]{ATram}, and the comparison is natural on maps by the evaluation criterion. The band acts trivially by the weight of $j(s)$, and the surjectivity on fixed centers just proved shows that the projection in \eqref{eq:descend} retains the whole descent. Locally on the gerbe this operation is taking the weight zero summand for a finite diagonalizable group. Pullback recovers the coefficient with all of its maps.
+
+For (ii) we spell out the identification of groups. Use the algebraic gerbe cocycle of $s$ and the ordinary Galois cocycle of $s^\circ$ pulled back to the same gerbe. Choose the inner identification so that their images in the adjoint group agree as cocycles. Their quotient then represents $z$ in the connected center. The passage from an isocrystal representative to a cocycle transports an ordinary representation by \cite[(2.3.1)]{HKW}, with ambiguity only by inner conjugation on rational points. Modification by $\gamma_z$ at a fixed splitting leg tensors bundles by this central isocrystal. Its Schubert space is a point, so its operation on the parameter side tensors with the line of weight $-\gamma_z$ without a shift. Choice of an isomorphism of central torsors changes the identification by a central automorphism. This gives the claimed translation including on arrows. In particular, when the original group already has connected center and a pure marking with the required adjoint identification, one can use (ii) alone.
+
+Applying the pure labeling theorem and then \eqref{eq:descend} proves the lemma. In the supercuspidal case the identification on the open fiber follows from the uninduced branch in \cite[(103.7) and pp.~540--541]{ATram} and ordinary specialization in \cref{lem:block}.
+\end{proof}
+
+\subsection{The relative representation of the centralizer}
+
+Suppose $b$ is basic and $\phi$ is supercuspidal. Fix $\pi\in\Pi_\phi(G)$, $\rho\in\Pi_\phi(J_b)$. The character on $Z(F)$ is common to these members by \cite[Section~8.2]{ATtransfer}. Choose its extension $\eta$ as above and the lift $\wt\phi$ with torus projection $\eta$. Write
+\[
+ S=S_\phi,\qquad \wt S=S_{\wt\phi},\qquad p:\wt S\longrightarrow S .
+\]
+This is a surjection. Denote by $T_\pi,T_\rho$ the external labels at $c,t$ in $D$, meaning the duals of the internal fibers for $\pi_\eta,\rho_\eta$ in \cref{lem:labels}. In particular they are algebraic representations of $\wt S$, and their central characters on $J_D^\vee$ are $\kappa_D(c),\kappa_D(t)$.
+
+\begin{proposition}\label{prop:relative}
+For the actual identifications of the two stabilizers in \eqref{eq:twistedgroups} one has
+\[
+ T_\pi^\vee\otimes T_\rho \simeq p^*\delta_{\pi,\rho}.
+\]
+\end{proposition}
+
+\begin{proof}
+The point is to compare the pure marking constructed independently at the second end with the one transported from the first. Let $z_b$ be the basic algebraic cocycle for $b$ and transport $\rho$ with it as in \cite[(2.3.1)]{HKW}. Thus $\xi_1$ is the composition of $\xi_0$ with $(z_b)_{\rig}$, with the latter in the twisted group. Write $\alpha_i$ for the two compensating torus cocycles, $i=0,1$, and $\omega_i$ for their external characters on the inverse image of $\wh T_0^{W_F}$ in $\wh T'$. Denote by $s_i^\circ$ the pure images of $(\xi_i,\alpha_i)$. Then $c=s_0^\circ$ and
+\begin{equation}\label{eq:z}
+ t=z s_1^\circ,\qquad
+ z_{\rig}=\text{image of }\alpha_0\alpha_1^{-1}\text{ in } Z(D).
+\end{equation}
+In fact, write $\psi_0:G^*_{\bar F}\to G_{\bar F}$ for the inner identification and $a_b=\psi_0^{-1}z_b$ for the cochain in the untwisted coordinates. If $c(e)$ denotes the pullback of the pure cocycle to the algebraic gerbe, then
+\[
+ e\longmapsto j(a_b(e))c(e)
+\]
+is a cocycle, since the action on the first factor is twisted by $\Ad(c(e))$. Pulling back along the Weil section of \cite[(2.3.1)]{HKW} identifies its class with $t$. The same change of frame that takes $z_b$ to the isocrystal representative $b$ on the twisted group acts through $j_c$ on the enlarged group. It transports the $J$-action on $\rho$ and fixes the torus character. The adjoint projection of this cocycle equals that of $s_1^\circ$, so their quotient is a cocycle in $Z(D)$. Passing to the rigid gerbe gives the two representatives $(a_{b,\rig}\xi_0,\alpha_0)$ and $(\xi_1,\alpha_1)$, with $\xi_1=a_{b,\rig}\xi_0$. This proves \eqref{eq:z} with the specified transport.
+
+Write $\tau_\pi,\tau_\rho$ for the two original external rigid labels and $\tau_0^\circ,\tau_1^\circ$ for the pure external labels on $\wt S$. We have
+\[
+ T_\pi=\tau_0^\circ,\qquad T_\rho=\tau_1^\circ\otimes\gamma_z
+\]
+by \cref{lem:labels}, where we also write $\gamma_z$ for the character of $\wh D$ defined by the central cocharacter. For a lift of $s\in\wt S$ to $(g,v)\in\wh{G^*/Z}\times\wh T'$, formula (8.1) of \cite{ATtransfer} gives
+\begin{equation}\label{eq:rigidlabels}
+ \tau_0^\circ(s)=\omega_0(v)\tau_\pi(g),\qquad
+ \tau_1^\circ(s)=\omega_1(v)\tau_\rho(g)
+\end{equation}
+under identifications of the representation spaces. Here $v$ projects to a fixed element of $\wh T_0$, and the two factors in each product cancel on the antidiagonal kernel.
+
+To evaluate the line in this formula, use the universal dual cover of \cite[Section~2.3]{HKW}. For a group $L$ write $\epsilon_L$ for \cite[(4.7)]{Kal}. In coordinates on the simply connected derived cover and the inverse system of central tori it is
+\[
+ x=(a,(u_n)_n)\longmapsto
+ \epsilon_L(x)=a_{\rm der}u_1\,
+             \operatorname{Nm}_{K/F}(u_{[K:F]})^{-1}
+\]
+on the preimage of the parameter centralizer, for a sufficiently large finite Galois splitting field $K$. It differs from ordinary projection by a point of $(J_L^\vee)^\circ$, since the norm is the image of a connected torus. This formula commutes with the projections $\wh D\to\wh G$ and $\wh D\to\wh{Z(D)}$. Indeed on the simply connected factor these maps induce the identified derived cover and the trivial map respectively, and on the central towers the induced torus maps commute with powers and norms.
+
+Take $x$ above $s$, projecting at the indicated finite cover to $(g,v)$. On the two pure labels $\epsilon_D(x)$ has the same action as $s$, since they factor through components. On the line, torus duality \cite[Proposition~3.3, formula~(3.15)]{Kal} gives
+\begin{equation}\label{eq:compensating}
+ \gamma_z(\epsilon_D(x))=\omega_0(v)\omega_1(v)^{-1}.
+\end{equation}
+More explicitly, the left side first projects $\epsilon_D(x)$ to the Weil invariants of $\wh{Z(D)}$ and pairs with $\kappa_{Z(D)}(z)$. This also shows independence of the lift $\gamma_z$ from coinvariants. By the norm formula this is the rigid pairing of $z_{\rig}$ with the projection of $x$ to the cover of that dual torus. Pulling the pairing back along $T_0\to Z(D)$ and using \eqref{eq:z} gives the right side. On the finite cover the map to $\wh T'$ is dual to
+\[
+ T_0/Z\longrightarrow Z(D)/Z\longrightarrow D/Z
+             =(G^*/Z)\times(T_0/Z).
+\]
+This is inclusion in the second factor, so the coordinate in the pairing is exactly $v$.
+
+Combining \eqref{eq:rigidlabels} and \eqref{eq:compensating}, the value of $T_\pi^\vee\otimes T_\rho$ at $\epsilon_D(x)$ is $\tau_\pi^\vee(g)\otimes\tau_\rho(g)$. By \cite[Definition~2.3.2]{HKW} and functoriality of the norm formula this is $\delta_{\pi,\rho}(p(\epsilon_D(x)))$. On $J_D^\vee$ the two actions also agree, since $\kappa_D(t)-\kappa_D(c)$ is the restriction of $\kappa_G(b)$. The image of $\epsilon_D$ and $J_D^\vee$ together generate $\wt S$ by \cite[proof of Lemma~4.1]{Kal}. This proves the proposition.
+\end{proof}
+
+\section{The supercuspidal parameter}\label{sec:elliptic}
+
+\begin{proof}[Proof of \cref{thm:strong}]
+Use the enlargement of \cref{sec:markings} with the central character of $\rho$. Tests $P$ of a different character give zero by central equivariance. Let $\mathcal O$ be the component containing $\wt\phi$ in $\cY_D$ and $\iota:B\wt S\to\mathcal O$ the residual gerbe. Since the extra torus is anisotropic and the kernel on centralizers is finite, $\wt\phi$ is again supercuspidal. By \cite[Proposition~3.2.17]{HM}, $\mathcal O$ is smooth, open and closed and consists of supercuspidal parameters. There is no reduction to a proper parabolic there. Each point has zero Vogan space. Indeed a power of the Frobenius centralizes inertia and has trivial pinning action, so belongs to the parameter centralizer. A further power is central, which excludes an adjoint eigenvalue $q$.
+
+On $\mathcal O$ only supercuspidal blocks occur on a basic stratum. This follows from \eqref{eq:basicInd} and the absence of parabolic reductions. By \cref{thm:zeroshift,prop:families} the coefficients of finite projectives are vector bundles in degree zero there. To see the bundle assertion, the central twist family on this component is the finite étale family of \cite[Section~12.3]{BMK} with zero Vogan space. This family covers the component, since the fixed connected center maps isogenously onto the torus of unramified twists by averaging on rational lattices. Equivalently one can work on the individual twist branches in the completed chart of \cite[Lemma~103.2]{ATram}. The only deformation variables there are central. Simple objects in the ordinary packet have coefficients given by the corresponding gerbe sheaves, without shifts, by \cref{lem:block,lem:labels}. In particular
+\[
+ c_{\psi,t}(\rho_\eta)=\iota_* T_\rho^\vee .
+\]
+
+Put $X_P=c_{\psi,c}(P_\eta)$. Its fiber is naturally, after fixing representatives of the simple labels,
+\begin{equation}\label{eq:fiber}
+ \iota^*X_P\simeq\bigoplus_{\pi\in\Pi_\phi(G)}
+      \Hom_H(P,\pi)^*\otimes T_\pi^\vee .
+\end{equation}
+Indeed maps to $T_\pi^\vee$ on the gerbe are maps from $X_P$ to $\iota_*T_\pi^\vee$, hence maps from $P$ to $\pi$. All irreducible labels of weight $\chi_c$ occur by the pure labeling theorem and \cite[Section~8.2]{ATtransfer}. Complete reducibility on $\wt S$ proves \eqref{eq:fiber}. The argument identifies the action on maps of $P$.
+
+The $\mathcal O$-part of $T_{U^\vee}i_{c!}P_\eta$ is extended by zero from $t$. In fact its weight is $\chi_t$, and on this component every coherent object of that weight belongs to the basic category, by the absence of proper Levi contributions. The basic equivalence and full faithfulness in \cref{sec:degrees} give the assertion. Restriction to $t$ of the complementary part has no $\mathcal O$-component, by adjunction against the basic projectives supported there. Consequently on $\mathcal O$ the coefficient of $F_\mu(P)_\eta$ is the vector bundle $\mathcal U^\vee\otimes X_P$, where $\mathcal U$ is the evaluation bundle. This argument respects the Weil action because the projection, adjunction and spectral tensor do.
+
+By \eqref{eq:leveldual} and \eqref{eq:enlargedF}, testing $\cM_\mu(\rho)$ by $P$ now gives
+\begin{align*}
+ \RHom_{\wt S}\bigl(U^\vee\otimes\iota^*X_P,T_\rho^\vee\bigr)
+ &\simeq \bigoplus_{\pi\in\Pi_\phi(G)}\Hom_H(P,\pi)\otimes
+       \Hom_{\wt S}(T_\pi^\vee\otimes T_\rho,U)\\
+ &\simeq \bigoplus_{\pi\in\Pi_\phi(G)}\Hom_H(P,\pi)\otimes
+       \Hom_S(\delta_{\pi,\rho},U).
+\end{align*}
+The second isomorphism is \cref{prop:relative} and surjectivity of $p$. Contravariance in the first argument changes the Weil action on $U^\vee$ to that on $U\circ\phi_E$. These spaces are in degree zero. Since finite projectives detect the smooth representations and their maps, this proves the asserted isomorphism of complexes.
+
+For the statement about the ordinary cohomology groups, the projection of $F_\mu(P)_\eta$ to $\mathcal O$ itself lies in ordinary degree zero. Indeed testing it by a projective on $t$ computes sections of a Hom bundle on the affine reductive quotient component, which is exact. Maps from this projection to $\rho_\eta$ have no higher Ext by the same fiber calculation. The complementary blocks have zero Ext to $\rho_\eta$ in all degrees. Taking $P=P_K$ gives the assertion at each level, with the degree restored to $d$ by \eqref{eq:level}. Along a countable cofinal sequence of levels the injections split as $J$-maps by normalized trace. The union is therefore a direct sum of summands of the finite-level modules, and taking Hom into $\rho$ introduces no higher Ext.
+\end{proof}
+
+\section{Multiplicities on framed parameters}\label{sec:framed}
+
+We now allow every Newton class. The restrictions of the two cuspidal supports to finite inertia are locally constant under unramified twists. We use this fact to separate the dependence on $\mu$ from the two inductions. The quotient by change of frames will be taken only after the cohomological degree has been selected.
+
+\subsection{Inertia and Frobenius}
+
+Fix an arithmetic Frobenius $\Fr\in W_F$, a generator of $\Z_\ell(1)$ and the resulting tame coordinate $t_\ell$ on inertia. Extend it to $W_F$ by $t_\ell(\Fr)=0$ and
+\[
+ t_\ell(w w')=t_\ell(w)+q^{v_F(w)}t_\ell(w').
+\]
+All pinned actions factor through a common finite group. Write $a$ for a representative of a finite inertia section, including its projection to the pinning group. The finite section is the inertia of the Weil part after separating the monodromy exponential. Put $C_a=Z_{\wh D}(a)$, $\mathfrak c_a=\Lie C_a$, and
+\[
+ \mathcal F_a=\{f\in\wh D\rtimes\{\Fr\}:
+       f a(i) f^{-1}=a(\Fr i\Fr^{-1})\ \text{for }i\in I_F\}.
+\]
+We retain the Frobenius symbol to specify its projection. This transporter is a $C_a$-torsor when nonempty. Use the nonpositively graded commutative differential algebra
+\begin{equation}\label{eq:Kos}
+ \mathsf S=k[\mathcal F_a\times\mathfrak c_a]\otimes
+        \bigwedge\nolimits^\bullet\mathfrak c_a^*,\qquad
+ d_{\mathsf S}(\epsilon)=\epsilon\bigl(\Ad(f)N-qN\bigr),
+ \quad |\epsilon|=-1 .
+\end{equation}
+Here $N$ is the Lie coordinate and the polynomial part has zero differential. Denote its degree-zero cohomology by $R$ and the coarse ring by $R_0=R^{C_a}$. The group $C_a$ acts by change of frame. The same notation with a subscript will be used on a Levi or a parabolic with the chosen inertia section in it.
+
+The required parameter charts, including the parabolic maps, are \cite[Lemma~7.2.6 and Propositions~7.2.7 and~7.2.10]{BMK} and \cite[Lemma~103.2, pp.~536--537]{ATram}. On a common wild level the fixed finite inertia charts are open and closed. For $D$ and its Levis the equation is a classical complete intersection, so $\mathsf S\to R$ is a quasi-isomorphism and the chart is $[\Spec R/C_a]$. For a parabolic one uses the entire Koszul algebra in \eqref{eq:Kos}. In particular the parabolic version of this chart does not require passing to the completion at a semisimple parameter. The change from the Weil section to the two coordinates on the wild level, including the derived comparison for a parabolic, is made before completion in \cite[p.~537]{ATram}.
+
+Write $\phi_W$ for the section with inertia $a$ and Frobenius $f$. The universal Weil action in the frame is obtained from
+\begin{equation}\label{eq:Weil}
+ \Phi(w)=\exp(t_\ell(w)N)\,\phi_W(w).
+\end{equation}
+This is defined over $R$. In a faithful representation of the pinned semidirect product the $j$-th nonconstant characteristic coefficient of $N$ is equal to $q^j$ times itself. Thus $N$ is nilpotent over the ring, by Cayley--Hamilton. The exponential lies in the group by the nilpotent exponential, or by descent of the universal section. The scaling equation and the crossed homomorphism identity give the group law. The formula is equivariant under all changes of frame.
+
+\subsection{The two induced families}
+
+Let $Q$ be a parabolic of $D$ with Levi $L$ and write $\wh Q=\wh L\ltimes U_Q$ for the dual parabolic. In this subsection $U_Q$ denotes a unipotent group, while $U$ is always the modification representation. Start with a cuspidal family in $L$ as in \cref{prop:families}, with parameter $(\la_L,N_L^0)$ and internal enhancement $\alpha$. Its inertia represents a class $a_L$ in $\wh L$. We choose frames mapping the image of $a_L$ to $a$. In the resulting coordinates put
+\[
+ C_L=Z_{\wh L}(a_L),\qquad H_L=Z_{\wh L}(\la_L),\qquad
+ B_\alpha=\Gamma(V_{\la_L},\mathcal V_\alpha^{\rm bun}).
+\]
+Here $\mathcal V_\alpha^{\rm bun}$ is the pullback of the unique cuspidal bundle of \cite[Theorem~12.1.5]{BMK} to the vector space, before its pushforward. It has an $H_L$-equivariant structure and open fiber $\alpha$ as specified by \cref{lem:labels}. In particular, if $W_\alpha$ is the $H_L$-representation on the fiber at zero, then
+\[
+ B_\alpha\simeq\Sym(V_{\la_L}^*)\otimes W_\alpha .
+\]
+Indeed lift $W_\alpha$ equivariantly to the sections by reductivity. The resulting map of bundles is invertible at zero and its failure locus is closed and invariant. Some positive power $\la_L(\Fr)^m$ lies in $H_L$ and acts by $q^m$ on $V_{\la_L}$. Thus every nonempty closed invariant subset contains zero. This gives the claimed formula, also for disconnected $H_L$. In particular $W_\alpha$ restricts to $\alpha$ at the open stabilizer.
+
+The framed module on the Levi is
+\begin{equation}\label{eq:Levimod}
+ M_\alpha=
+ \bigl(k[C_L]\otimes k[T_L]\otimes B_\alpha\bigr)^{H_L}.
+\end{equation}
+The invariants mean descent for $(g,z,N_0)\mapsto(gh^{-1},z,\Ad(h)N_0)$ with the bundle action. The polynomial coordinates on the Levi act by substitution
+\[
+ (f_L,N_L)=(g z\la_L(\Fr)g^{-1},\Ad(g)N_0),
+\]
+and the degree $-1$ generators act by zero. Thus \eqref{eq:Levimod} is the equivariant direct image from the central twist family, retaining any different frames that give the same parameter. In particular it includes all self-twists.
+
+Put $U_a=U_Q^{a_L}$ and $\bu_a=\Lie U_a$. The group of changes of parabolic frame is $C_Q=C_L\ltimes U_a$. In addition to the generators of $\mathsf S_L$, the algebra $\mathsf S_Q$ has functions on $U_a\times\bu_a$ with variables $(u,X)$, and exterior generators $\bu_a^*$ of degree $-1$. Their differential is evaluation on
+\begin{equation}\label{eq:radical}
+ \pr_{\bu_a}\bigl(\Ad(f_Lu)(N_L+X)-q(N_L+X)\bigr).
+\end{equation}
+In particular this is free as a graded extension of $\mathsf S_L$ and has a finite filtration by the number of new exterior generators with free successive quotients as differential modules. To see that the chart includes every lift of the chosen inertia, any lift of a finite inertia section differs from the Levi section by a cocycle in $U_Q$. Successive vector quotients of a stable central series have vanishing positive cohomology for a finite group by averaging. The lift is therefore conjugate by the radical to the Levi section, with remaining radical changes of frame exactly $U_a$. The transporter of the latter section has coordinates $f_Lu$, and its Lie algebra of inertia invariants is $\Lie C_L\oplus\bu_a$. This gives \eqref{eq:radical} also for nonsplit Frobenius lifts.
+
+Define a bounded complex of $\mathsf S$-modules with rational $C_a$-action by
+\begin{equation}\label{eq:indmodule}
+ \mathcal I_Q(M_\alpha)=
+ C^\bullet\!\left(\bu_a,\,
+     k[C_a]\otimes(\mathsf S_Q\otimes_{\mathsf S_L} M_\alpha)\right)^{C_L}.
+\end{equation}
+On the frame factor $C_a$ acts on the left. The $C_Q$-action for descent is right translation with inverse on the frame and the given action on the parabolic data. Thus the map to the reductive chart uses
+\[
+ (g,f_L,u,N_L,X)\longmapsto
+ \bigl(g f_Lu g^{-1},\Ad(g)(N_L+X)\bigr).
+\]
+On the exterior generators it uses the dual of the inclusion of the equation spaces after conjugation by $g$. This makes the $\mathsf S$-action invariant under descent. If a conjugating frame for $a_L$ has been used, the inclusions in these formulas are transported by that frame.
+
+In \eqref{eq:indmodule} we use alternating cochains of the Lie algebra with the infinitesimal action on the displayed coefficient $B$. On $h\in\Hom_k(\bigwedge^p\bu_a,B)$ the differential is
+\begin{align*}
+ (d_{\rm Lie}h)(x_0,\ldots,x_p)
+ &=\sum_i(-1)^i x_i\,h(x_0,\ldots,\widehat{x_i},\ldots,x_p)\\
+ &\quad+\sum_{i<j}(-1)^{i+j}
+ h([x_i,x_j],x_0,\ldots,\widehat{x_i},\ldots,\widehat{x_j},\ldots,x_p).
+\end{align*}
+Add $(-1)^p d_B$ on cochains of degree $p$. A homogeneous $s\in\mathsf S$ acts on these cochains by $(-1)^{p|s|}$ times its action on values. This is the total complex with the exterior cochains on the left.
+
+\begin{lemma}\label{lem:ind}
+The module in \eqref{eq:indmodule} represents the pullback of $E_Q\wt\cV_\alpha$ to the framed chart. It has bounded coherent cohomology over $R$. Successive inductions are given by the same formula with the preimage parabolic.
+\end{lemma}
+
+\begin{proof}
+The restriction of the cuspidal family to the Levi chart is \eqref{eq:Levimod} by the affine change of frame from $H_L$ to $C_L$ and exactness of $H_L$-invariants. The pullback to the parabolic chart is the displayed ordinary tensor, by the free filtration just described. Upon pulling the proper map $p_Q$ back to the framed target, the source is
+\[
+ [\,C_a\times\Spec\mathsf S_Q\,/C_Q].
+\]
+Indeed a target frame and a parabolic reduction give, after choosing a compatible parabolic frame étale locally, precisely the indicated coordinates, modulo its changes. Equivalently this is the base change of the map between the two quotient stacks along their target atlas. In the parabolic chart we take only the Levi inertia class supporting the input.
+
+The direct image therefore takes derived $C_Q$-invariants on the indicated affine sections. For the unipotent group $U_a$ in characteristic zero these are Lie cochains. One proof uses the cofree resolution by rational modules of the form $k[U_a]\otimes V$ with action on the first factor. On these the Lie complex is the algebraic de Rham complex of $U_a$ tensored with $V$, using translation to trivialize forms. It has cohomology $V$ in degree zero since the exponential identifies the variety with affine space. On any rational module invariants for the Lie algebra and the group agree by connectedness. This proves the comparison by the resolution, equivariantly for $C_L$, and extends to bounded complexes by totalization. As $C_L$ is reductive, its invariants are exact. This proves \eqref{eq:indmodule} with its given action, and bounded coherence follows also from finite Tor amplitude of the projection to the Levi and properness of the flag map. For successive parabolics the square formed by the reduction of the Levi and its inverse image in the larger parabolic is derived Cartesian. A section in that inverse image is a parabolic section with a further reduction of its Levi section. Proper base change and composition give the last claim.
+\end{proof}
+
+\subsection{The coefficient of a representation of the inertia centralizer}
+
+For the pair $(u,v)$ use the families of \cref{prop:families} for $P_{u,\eta}$ on $D$ and $Q_{v,\eta}$ on $M$. Denote them by $\mathscr P_u$ and $\mathscr Q_v$ respectively. On the second family apply $E_{P_t^-}$, using the \emph{opposite} of the dynamic parabolic. Use \eqref{eq:indmodule} on the resulting two lists of cuspidal data, summing if needed, to get
+\[
+ X_u\quad\text{from }\mathscr P_u,\qquad
+ Y_v\quad\text{from }E_{P_t^-}\mathscr Q_v.
+\]
+The two inertia classes in $\wh D$ must be compared up to conjugation, after including the pinning action. Set the coefficient equal to zero if they differ. Otherwise define
+\begin{equation}\label{eq:Xi}
+ \Xi_{uv}^n=\Ext_R^n(Y_v,X_u)
+\end{equation}
+in framed modules, \emph{before} taking invariants. We identify $\mathsf S$- and $R$-complexes along $\mathsf S\to R$ in the derived category. The actions of $A_u$ by postcomposition and $B_v$ by precomposition are those of \cref{prop:families}, with the second endomorphisms transported by $E_{P_t^-}$. We verify the latter transport in \cref{sec:assembly}.
+
+Here is a linear description of the modules used in the formulas. For any two bounded complexes $Y,X$ given as above and finite dimensional rational $C_a$-module $V$, put $\overline{\mathsf S}=\mathsf S/k\one$ and
+\begin{equation}\label{eq:tensors}
+ \mathcal T^i(V;Y,X)=\bigoplus_{h\geq 0}
+    \Hom_{C_a}^{\,i}\left(
+       (V\otimes\overline{\mathsf S}^{\otimes h}\otimes Y)[h],X\right).
+\end{equation}
+The superscript on the right means all graded linear maps of that degree. The summand vanishes for $h>i+\max\deg Y-\min\deg X$ with degrees of the terms used here. To define $\partial$, first use the shifted free module $(V\otimes\mathsf S\otimes\mathsf S^{\otimes h}\otimes Y)[h]$. In length $h$ use $(-1)^h$ times the internal differential and the alternating sum of the $h+1$ faces for $h>0$. The faces, starting with sign $+$, multiply consecutive algebra factors in order, ending with the action of the last factor on $Y$. Divide out the degenerate words with an inserted unit. A map $l$ in \eqref{eq:tensors} extends to this source by sending a word with free entry $s$ to $(-1)^{(h+i)|s|}s$ times its value with free entry $1$. Then $\partial l=d_X l-(-1)^i l d_{\rm source}$, evaluated with free entry $1$. The same description works for bounded representatives of any coherent pair on the chart.
+
+\begin{proposition}\label{prop:covariants}
+Each $\Xi_{uv}^n$ is a finite $R$-module with rational equivariant structure. For any $V$ as above,
+\begin{align}
+ \Hom_{C_a}(V,\Xi_{uv}^n)
+ &\simeq
+ \frac{\ker\bigl(\partial:\mathcal T^n(V;Y_v,X_u)\to
+                  \mathcal T^{n+1}(V;Y_v,X_u)\bigr)}
+      {\operatorname{im}\bigl(\partial:\mathcal T^{n-1}(V;Y_v,X_u)\to
+                  \mathcal T^n(V;Y_v,X_u)\bigr)} \label{eq:words}\\
+ &\simeq \Ext^n_{[\Spec R/C_a]}(Y_v,V^\vee\otimes X_u).\label{eq:invariantExt}
+\end{align}
+The identifications respect the two endomorphism actions and multiplication by equivariant matrices in the coefficient.
+\end{proposition}
+
+\begin{proof}
+On $\Spec R$ equivariant coherent modules are quotients of $R\otimes W$ for finite dimensional rational $W$. Indeed a finite list of generators lies in such a $C_a$-submodule. For complexes one obtains bounded above free resolutions $F^j=R\otimes W_j$ by successively covering the top cohomology and resolving the cone, using exactness of $\Hom_{C_a}(W_j,-)$ to lift maps to cycles. Truncating below the cohomology gives bounded coherent representatives.
+
+In particular an alternative finite module formula for \eqref{eq:words} uses a resolution $F$ of $Y_v$ and a bounded coherent representative $X$ of $X_u$. Use the three terms
+\[
+ \bigoplus_j (V^\vee\otimes W_j^\vee\otimes X^{j+i})^{C_a},
+ \qquad i=n-1,n,n+1,
+\]
+with the Hom differential. Every term before invariants is finite over $R$ and rational for $C_a$. After invariants it is finite over $R_0$, by finite generation of covariants. Taking invariants commutes with cohomology by reductivity of $C_a$, including its finite component group. This proves the finiteness assertions and \eqref{eq:invariantExt}.
+
+Over $\mathsf S$ the free words in \eqref{eq:tensors} form the normalized one-sided bar resolution of $Y$. Its augmentation is a quasi-isomorphism by the contraction inserting a unit before the free factor. The length filtration has free successive quotients on complexes of rational $C_a$-modules, all of which are projective as rational modules. Maps from each quotient to an acyclic complex are acyclic, and restrictions between the finite stages are degreewise surjective on mapping complexes. The resolution therefore computes derived Hom. Only finitely many lengths occur in each of the three degrees in \eqref{eq:words}. Applying equivariant Hom out of the resolution tensored with $V$ gives precisely this quotient. The quasi-isomorphism $\mathsf S\to R$ and tensor adjunction identify it with \eqref{eq:invariantExt}. Functoriality of the resolution gives the asserted compatibilities, also for maps represented by roofs.
+\end{proof}
+
+For the tower take $V=U$. To specify the Weil action, in a basis of $U^\vee$ write $U^\vee(\Phi(w))=(m_{ij}(w))$ with entries in $R$. On the invariants in $U^\vee\otimes\Xi_{uv}^n$ the action is
+\begin{equation}\label{eq:matrix}
+  \sum_j e_j\otimes b_j\longmapsto
+       \sum_{i,j}e_i\otimes m_{ij}(w)b_j,\qquad w\in W_E .
+\end{equation}
+It preserves the invariants by equivariance of \eqref{eq:Weil} and commutes with the two algebra actions by $R$-linearity. To see continuity directly, on a compact subset of $W_E$ only finitely many Frobenius powers and finite inertia values occur. On each corresponding clopen piece the matrix is polynomial in $t_\ell(w)$ with fixed entries in $R$. Indeed the exponential in \eqref{eq:Weil} is polynomial in its scalar argument and the representation is algebraic. Thus the action on each piece is a finite sum of fixed linear operators with continuous scalar coefficients. This description persists on taking invariants, by the reductive projection, and in the two tensor products of \eqref{eq:tower}. It gives the continuous action on every level.
+
+\section{Recovering the smooth representations}\label{sec:assembly}
+
+\subsection{The opposite parabolic}
+
+Use $r_t(A)=A\otimes\delta_t^{-1/2}[-d_b]$ and its restriction to $J$. For a pair of blocks as in \cref{thm:tower}, put
+\[
+ \mathcal D_{uv}=\RHom_J\bigl(Q_v,r_t^{-1}F_\mu(P_u)\bigr).
+\]
+This complex has a left action of $A_u$ and a right action of $B_v$. The following calculation explains both the parabolic in $Y_v$ and the shift of the tower.
+
+\begin{proposition}\label{prop:test}
+Naturally on the two projectives, with the indicated actions and Weil transport,
+\begin{equation}\label{eq:cohD}
+ H^n\mathcal D_{uv}\simeq \Hom_{C_a}(U,\Xi_{uv}^n).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Extend the two projectives by the common character as in \eqref{eq:twistedgroups}. Since $i_{t\sharp}$ is left adjoint to $i_t^*$, \eqref{eq:enlargedF} identifies $\mathcal D_{uv}$ with
+\[
+ \RHom_{\Bun_D}\left(i_{t\sharp} r_t Q_{v,\eta},\,
+                         T_{U^\vee}i_{c!}P_{u,\eta}\right).
+\]
+In the notation of \cite[Proposition~52.1]{ATram} the normalized sharp extension is the geometric Eisenstein operation corresponding to $E_{P_t^-}$ on the shriek extension at $m$ in $M$. The shriek extension at $t$ would correspond to $E_{P_t}$. By \cite[Theorem~50.2]{ATram} and \cref{prop:families}, we therefore have
+\begin{equation}\label{eq:globalpair}
+ \mathcal D_{uv}\simeq
+ \RHom_{\cY_D}\bigl(E_{P_t^-}\mathscr Q_v,\mathcal U^\vee\otimes\mathscr P_u\bigr).
+\end{equation}
+Since normalized sharp extension is fully faithful and $Q_{v,\eta}$ is projective, $B_v\to\End(E_{P_t^-}\mathscr Q_v)$ is an isomorphism and there are no self-maps in other degrees. This identifies the action even on arrows between summands of induced objects. The two supports in \eqref{eq:globalpair} are disjoint for distinct inertia types. On a common chart apply \cref{lem:ind,prop:covariants}. The action of a moving evaluation bundle in \cite[Proposition~51.7]{ATram} gives exactly \eqref{eq:matrix}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:tower}]
+Projectivity and \eqref{eq:level} identify $H^n\mathcal D_{uv}$ with
+\[
+ \Hom_J\!\left(Q_v,\,
+     \Hom_H\bigl(P_u^\sharp,H_c^{n+d_b+d}(X_\infty)(d/2)\bigr)
+                       \otimes\delta_b^{1/2}\right).
+\]
+This uses $r_t^{-1}(A)=A\otimes\delta_t^{1/2}[d_b]$. The group $H$ is tested in the contragredient block of $u$, where $P_u^\sharp$ is a projective generator with endomorphism ring $A_u^{\op}$. Indeed the duality exchanges the two permutation projectives with contragredient block projectors as in \cref{prop:degreeGood}, and preserves the relation of being a summand of a finite sum. The $J$-test after twisting is in block $v$. Morita evaluation recovers the two representations by tensoring on the left with $P_u^\sharp$ over $A_u$ and on the right with $Q_v$ over $B_v$. These are ordinary tensor products, since evaluation is an exact equivalence in each block. The twists are then undone.
+
+Every smooth vector belongs to a finite sum of Bernstein blocks, as it comes from a compact-open permutation representation. This applies to both actions, which commute. The contragredient and the modulus twist permute the respective lists of blocks. The central action in \cref{prop:two} shows that exactly the pairs with matching finite characters need be retained. Taking their direct sum and setting $n=r-d-d_b$ gives \eqref{eq:tower} by \cref{prop:test}, with the sign in \eqref{eq:sign}. Finally descent at finite level gives the $K$-invariant assertion by \cref{prop:level}.
+
+For ordinary cohomology let $p_K$ be the projection of the geometric space to its geometric point. Use the sheaf $k$ of \cite[Chapter~VII]{FS}, with rational coefficients taken on the space before applying sections. By \cite[Propositions~VII.2.1, VII.3.1 and~VII.6.4--VII.6.5]{FS} and the smooth orientation in \cref{lem:real},
+\[
+ R\Gamma(X_K,k)\simeq\RHom_k(p_{K\natural}k,k)
+      \simeq\RHom_k\bigl(R\Gamma_c(X_K,k)(d)[2d],k\bigr).
+\]
+The first Hom is computed on ordinary complexes because $p_{K\natural}k$ is lisse at the point. This gives the finite-level formula with all actions. In the internal Hom each direct sum of coefficient lines dualizes to their product. Equivalently the dual has pointwise convergence, with continuous action since the translates of a vector by a compact set span a finite-dimensional space, by smoothness and \eqref{eq:matrix}. For $K'\subset K$ pullback is dual to trace, which on $V^{2d-r}$ restricted to $K'$-invariants is $[K:K']e_K$. For a functional $\lambda$ at level $K$, extension to $\vol(K)\lambda\circ e_K$ identifies this transition with inclusion in the full dual, since $\vol(K')[K:K']=\vol(K)$. Its image is exactly the $K$-fixed dual, by averaging. The identifications are compatible with translation by unimodularity, proving the assertion on the union.
+\end{proof}
+
+The same calculation gives the separate Ext groups used in the alternating formulation of \cite[Section~7]{RV}. For clarity put
+\[
+ \mathcal E^{r,j}(\rho)=
+    \colimK \Ext_J^j\bigl(H_c^r(X_K),\rho\bigr)
+\]
+with maps induced by trace, and let $v$ be the block of $\rho'=\rho\otimes\delta_b^{1/2}$. Write $S_\rho=\Hom_J(Q_v,\rho')$ for its simple right $B_v$-module. Then
+\begin{equation}\label{eq:separate}
+ \Hom_H(P_u,\mathcal E^{r,j}(\rho))
+  \simeq \Ext^j_{B_v}\!\left(\Hom_{C_a}
+       (U,\Xi_{uv}^{r-d-d_b}),S_\rho\right)(d/2).
+\end{equation}
+Throughout, Ext over $B_v$ is for right modules. Indeed at a permutation projective the left hand side is the indicated finite-level Ext, by the same trace and averaging argument as for \eqref{eq:leveldual}. Apply \eqref{eq:level}, twist both $J$-arguments, and use Morita equivalence. This proves \eqref{eq:separate} without a degeneration assumption on the cohomology spectral sequence.
+
+\subsection{An irreducible input}
+
+To compute \eqref{eq:M} one must take the derived Hom before taking cohomology. This can be done on the second induced family alone. Put $B=B_v$ and
+\begin{equation}\label{eq:DS}
+ D_\rho=\RHom_{B^{\op}}(S_\rho^*,B),\qquad
+ Y_v(\rho)=D_\rho\lot_B Y_v .
+\end{equation}
+Here $S_\rho^*$ is the linear dual with its left $B$-action. By \cite[Proposition~98.4]{ATram} the algebra $B$ is finite over its Noetherian center and has finite global dimension. For the left module one can also apply that proposition to the contragredient block with generator $Q_v^\sharp$ and endomorphism ring $B^{\op}$. Thus $S_\rho^*$ has a finite resolution by finite left projectives. Dualizing gives a perfect right $B$-complex $D_\rho$, so the last tensor in \eqref{eq:DS} uses finite sums, maps, cones and retracts of $Y_v$.
+
+There is no lifting choice of an algebra action implicit in this definition. In the equivariant derived category the endomorphism algebra of $Y_v$ has cohomology $B$ in degree zero alone by \cref{prop:test} and its proof. The nonpositive good truncation of a differential graded endomorphism algebra maps by quasi-isomorphisms both to that algebra and to $B$. Hence there is a functor on perfect right $B$-complexes sending the regular module to $Y_v$ with its given endomorphisms. Its value at $D_\rho$ is \eqref{eq:DS}. In particular $Y_v(\rho)$ is a bounded coherent complex and can be used in \eqref{eq:tensors}.
+
+\begin{proposition}\label{prop:rho}
+Put $n=-i-d_b$. As a right $A_u$-module with Weil action there is an isomorphism
+\begin{equation}\label{eq:rho}
+ \Hom_H(P_u,H^i\cM_\mu(\rho))\simeq
+ \Hom_{C_a}\bigl(U,\Ext_R^{n}(Y_v(\rho),X_u)\bigr)^*.
+\end{equation}
+Here the action before dualization is \eqref{eq:matrix}. The simple input on the right is determined by the enhanced label of $\rho'$ via \cref{lem:labels}.
+\end{proposition}
+
+\begin{proof}
+The left side is degree $i$ of the complex in \eqref{eq:leveldual}, hence of
+\[
+ \RHom_B(\mathcal D_{uv},S_\rho)[d_b].
+\]
+Indeed applying $r_t^{-1}$ to both arguments of the $J$-Hom puts the second at $\rho'[d_b]$. For a right $B$-complex $Z$ one has
+\[
+ \RHom_B(Z,S_\rho)\simeq (Z\lot_B S_\rho^*)^*
+                 \simeq\RHom_B(D_\rho,Z)^* .
+\]
+The first identity uses finite dimensionality of $S_\rho$, and the second uses perfect duality over $B$. Apply the latter Hom to \eqref{eq:globalpair}. Tensor-Hom adjunction replaces the first variable there by \eqref{eq:DS}. This is also seen by verifying the assertion on the free $B$-module with its endomorphisms and extending to its thick closure. The cohomological degree before the linear dual is $-i-d_b$. Now \eqref{eq:invariantExt} gives the formula.
+\end{proof}
+
+In particular the entire $H$-module $H^i\cM_\mu(\rho)$ is obtained by tensoring the right side of \eqref{eq:rho} over $A_u$ with $P_u$ and taking the sum over $u$. This retains the extensions in the smooth representation. In the next section we isolate the commuting Weil representation for each composition factor.
+
+\section{The Weil representation at a pair of labels}\label{sec:weil}
+
+\subsection{Specialization at the infinitesimal parameter}
+
+Let $\la$ be the infinitesimal parameter of $\rho'_\eta$ mapped from the Levi to $\wh D$, and use a frame of inertia $a$ as in \cref{sec:framed}. Write $\mathfrak m_\la\subset R_0$ for the maximal ideal of $(\la,0)$. The framed module
+\[
+ Z^n_{u,\rho}=\Ext_R^n(Y_v(\rho),X_u)
+\]
+is annihilated by $\mathfrak m_\la$ itself. We give the argument because replacing the action by its radical after taking the multiplicity could lose part of the Weil representation.
+
+The two actions of $R_0$ in a derived Hom over $R$ coincide. On $E_{P_t^-}\mathscr Q_v$ this action comes from $\mathscr Q_v$ through the coarse Levi map. To see the equality before taking cohomology, lift $h\in R_0$ to a $C_a$-invariant function $\widetilde h$ on $\mathcal F_a\times\mathfrak c_a$ by exactness of invariants. Choose a central cocharacter of the dual Levi, fixed by the pinning group and strictly positive on the radical of the dual parabolic for $P_t^-$. It belongs to $C_a$ in the chosen Levi frame. Conjugation by this cocharacter contracts the radical coordinates in \eqref{eq:radical} while fixing the Levi coordinates. Consequently
+\[
+ \widetilde h(f_M u,N_M+X)=\widetilde h(f_M,N_M)
+\]
+as regular functions, even before imposing any Koszul equation. The identity persists on the whole parabolic complex and is independent of frame by invariance. The projection formula gives the asserted scalar action. The action on the basic Levi is the ordinary central action by \cite[Theorem~50.2]{ATram}.
+
+To use this equality after tensoring, consider the $B$-linear endomorphisms of $Y_v$ in the equivariant category. The underlying endomorphism complex has cohomology $B$ in degree zero alone. The bimodule bar resolution therefore gives $\Hom_{B\otimes B^{\op}}(B,B)=Z(B)$ for the degree-zero $B$-linear maps. The forgetful map is injective, so the two scalar actions agree already as $B$-linear maps. On $S_\rho$ the image of $h\in R_0$ in $Z(B)$ acts by $h(\la,0)$. The same is true of the right action on $D_\rho$ in \eqref{eq:DS}, since precomposition by a central scalar on $S_\rho^*$ is postmultiplication on its projective dual. Thus $\mathfrak m_\la$ acts by zero on $Y_v(\rho)$ in the derived category, giving the assertion about $Z^n_{u,\rho}$.
+
+The action on $X_u$ comes from $A_u$ by the same basic central comparison. In particular \eqref{eq:rho} has no constituents outside the infinitesimal parameter $\la$. There are only finitely many possible blocks at the corresponding wild level \cite[Theorem~50.1(2)]{ATram}. Its multiplicity modules are finite dimensional because $Z^n_{u,\rho}$ is finite over $R$ and covariants on an affine reductive quotient are finite over $R_0$. This last finiteness follows by applying finite generation of invariants to the square-zero extension by the finite equivariant module tensored with the finite test. Similarly $A_u$ is finite over $R_0$ by \cref{prop:families} and coherent Hom on that quotient.
+
+In a matching block choose a primitive idempotent $e_\pi$ in $A_u/\mathfrak m_\la A_u$ belonging to the simple for $\pi$. In the semisimple quotient it has rank one in the indicated matrix factor and is zero elsewhere. Such an idempotent lifts from that quotient since the radical is nilpotent, and the lifts are conjugate. It is the reduction of the completed projective idempotent of \cref{lem:labels}. Evaluating a finite right module at it is exact and has value $k$ on the indicated simple and zero on the others. Thus in \eqref{eq:rho} the multiplicity is obtained by taking $e_\pi Z^n_{u,\rho}$ before the dual.
+
+We spell out why this last module can be formed using just the two enhanced parameters. In the basic grades $c,m$ take respectively the finite sums of the induced cuspidal families of \cref{sec:framed} on the two fixed inertia charts, using all matching Levi grades and one representative per unramified twist class of enhanced cuspidal data in each parabolic. By \cref{lem:block,prop:families} these lists give generators, and are finite by \cite[Proposition~98.4]{ATram} applied also to the inducing Levis. Use their equivariant endomorphism rings, given by \eqref{eq:words} with trivial $V$. In the second ring $S_\rho^*$ is the simple column of the matrix factor for the Levi label of $\rho'_\eta$ in \cref{lem:labels}. Apply \eqref{eq:DS} to the second sum after opposite induction, and use the rank-one projector for the label of $\pi_\eta$ on the first sum. Thus this description of the multiplicity requires no identification of a basis of ordinary intertwining operators.
+
+Indeed adding other blocks has no effect, by the two central block projectors. Within a block compare two generators by using their direct sum. If $e$ projects onto the first generator and $B'$ is the endomorphism ring of the sum on the Levi, then $e$ is full and $B=eB'e$. The new simple column is $B'e\otimes_B S_\rho^*$. Dualizing its projective resolution gives $D_\rho\otimes_B eB'$. Tensoring this with the new opposite induction $Y'$ gives $D_\rho\lot_B eY'=Y_v(\rho)$. On the first side a rank-one projector for $\pi_\eta$ remains a rank-one projector in the corresponding factor for the sum. Conjugacy of the lifts gives isomorphic summands, compatibly with the frame action and multiplication by coordinates.
+
+\subsection{A frame for the semisimple part}
+
+Set $f_0=\la(\Fr)$, $H_\la=Z_{C_a}(f_0)$ and $\mathfrak h_\la=\Lie H_\la$. We give the scheme version of the slice of \cite[Lemma~103.2]{ATram} used for this multiplicity. Put $R_\la=R/\mathfrak m_\la R$. Choose a faithful representation of dimension $l$ of the dual group with its finite pinning group. Let $\mathcal S_\la$ be the affine scheme in $\mathfrak h_\la\times V_\la$ with coordinates $(y,N)$ defined by
+\begin{equation}\label{eq:slice}
+ y^l=0,\qquad [y,N]=0,\qquad
+ h(f_0\exp y,N)=h(f_0,0)\quad (h\in R_0).
+\end{equation}
+Matrix powers use the chosen faithful representation. The last equations may use any algebra generators. They are retained scheme-theoretically, also for disconnected centralizers.
+
+\begin{lemma}\label{lem:slice}
+The map by change of frames is an isomorphism
+\[
+ C_a\times^{H_\la}\mathcal S_\la
+       \ \xrightarrow{\ \sim\ }\ \Spec R_\la,\qquad
+ [g,y,N]\longmapsto g\cdot(f_0\exp y,N).
+\]
+In particular restriction to the slice is an exact equivalence on equivariant modules, and the invariant ring of the slice is $k$.
+\end{lemma}
+
+\begin{proof}
+The completed chart and its polynomial logarithm are given in \cite[pp.~536--537]{ATram}. We explain why the explicit equations \eqref{eq:slice} recover the whole closed fiber, including a possibly nonreduced base. On $\Spec R_\la$ the characteristic polynomial of $f$ is that of $f_0$, since its coefficients are invariant. The Chinese remainder projectors for the distinct eigenvalues $\beta$ with their full multiplicities give a polynomial semisimple part $f_s=\sum_\beta\beta e_\beta(f)$ and $y=\log(f_s^{-1}f)$ with $y^l=0$. In particular these operations make sense on all test algebras.
+
+One can check membership in the group and the transporter over those algebras as follows. Choose $m$ killing the finite pinning action and the action on the finite inertia section. For integers $j\geq0$,
+\[
+ f^{mj}=\sum_\beta (\beta^m)^j e_\beta(f)\exp(mj y)\ \in C_a .
+\]
+Substitution in any defining equation of $C_a$ in the matrix group gives a sum $\sum_\zeta \zeta^j P_\zeta(j)=0$ for distinct nonzero $\zeta\in k$. Determinant inverses can be cleared. The exponential polynomials are linearly independent in the sense that every $P_\zeta$ is zero. This follows by applying powers of the shift minus the other eigenvalues, or by scalar linear functionals on the coefficient algebra. Replacing the exponential factors $\zeta^j$ by $1$ gives $\exp(t y)\in C_a$ for all $t$, whence $y\in\mathfrak c_a$ and $f_s$ is in the transporter. Conversely exponentiating a nilpotent Lie matrix over a test algebra preserves group membership, by the formal exponential in characteristic zero, which truncates here.
+
+Geometrically $f_s$ is conjugate under $C_a$ to $f_0$, by the closed orbit calculation in \cite[p.~537]{ATram}. To lift the conjugation, consider the locus in the transporter defined by $\prod_\beta(f_s-\beta)=0$ with each root once. Its tangent space at $f_0$, in translation coordinates, is
+\[
+ \mathfrak c_a\cap\operatorname{im}(1-\Ad(f_0))
+     =(1-\Ad(f_0))\mathfrak c_a ,
+\]
+where the image on the left is in all matrices. The first description follows by differentiating the square-free polynomial on the eigenspace blocks. The equality uses semisimplicity and stability of $\mathfrak c_a$. This is exactly the tangent to the smooth orbit. Hence the locus is smooth there and the orbit is open in it, by equality of the tangent dimension with the dimension of the locally closed orbit. The same holds all along the orbit. The morphism given by $f_s$ thus factors through the orbit, and choices of frame form an $H_\la$-torsor.
+
+In this frame $y$ commutes with $f_0$. On every eigenspace of $\Ad(f_0)$ other than that for $q$, the equation operator $\Ad(f_0)\exp(\operatorname{ad} y)-q$ is invertible. On $V_\la$ it is $\operatorname{ad} y$ times the unit $q(\exp(\operatorname{ad} y)-1)/\operatorname{ad} y$. Thus the equations become exactly \eqref{eq:slice}. Conversely those equations give a point of the fiber and its polynomial semisimple part is $f_0$ in the indicated frame. This constructs inverse morphisms after descent. Restriction is now the usual equivalence for an induced scheme. Exactness of reductive invariants gives $(R_\la)^{C_a}=k$, since $\mathfrak m_\la R$ is generated by invariants and averaging is $R_0$-linear. This is the assertion on the slice.
+\end{proof}
+
+\subsection{The two logarithms}
+
+Let $Z_{\pi,\rho}^n$ be the restriction of $e_\pi Z^n_{u,\rho}$ to $\mathcal S_\la$ by \cref{lem:slice}. Define
+\begin{equation}\label{eq:L}
+ L^n_{\pi,\rho,\tau}=\Hom_{H_\la}(\tau,Z_{\pi,\rho}^n),
+      \qquad \tau\in\Irr(H_\la).
+\end{equation}
+These are finite dimensional by finite generation of covariants and \cref{lem:slice}. They involve no Satake label. In the following formulas put $Z'=Z_{\pi,\rho}^n$ and let $Z'^{\,\circ *}$ denote the direct sum of the duals of its isotypic summands. If $r\in k[\mathcal S_\la]$, write $m_r^t$ for the transpose on this space of multiplication by $r$. This preserves the stated direct sum since $r$ belongs to a finite dimensional rational subrepresentation and multiplication is equivariant.
+
+Choose bases $h_j$ of $\mathfrak h_\la$ and $v_j$ of $V_\la$, and write $y=\sum_j y_j h_j$ and $N=\sum_j n_j v_j$. On $(U\otimes Z'^{\,\circ *})^{H_\la}$ put
+\begin{equation}\label{eq:nilop}
+ \mathcal Y=\sum_j dU(h_j)\otimes m_{y_j}^t,\qquad
+ \mathcal N=\sum_j dU(v_j)\otimes m_{n_j}^t .
+\end{equation}
+These are independent of the bases. Both preserve the invariant subspace by equivariance of the tautological coordinates.
+
+\begin{proof}[Proof of \cref{thm:pair}]
+The central character and infinitesimal conditions follow from \cref{prop:two} and the specialization argument above. In the matching case \eqref{eq:rho} and restriction of frames give
+\begin{align*}
+ [H^i\cM_\mu(\rho):\pi]_{W_E}
+   &\simeq \Hom_{H_\la}(U,Z')^*
+     \simeq (U\otimes Z'^{\,\circ *})^{H_\la}\\
+   &\simeq \bigoplus_{\tau\in\Irr(H_\la)}
+           \Hom_{H_\la}(\tau,U)\otimes (L^n_{\pi,\rho,\tau})^* .
+\end{align*}
+Only the types in the finite dimensional $U$ are used. The second isomorphism is induced by the invariant pairing, which is perfect on these finitely many isotypic spaces by complete reducibility.
+
+On the slice the section in \eqref{eq:Weil} is
+\[
+ \Phi(w)=\exp(t_\ell(w)N)\,\la(w)\,\exp(v_F(w)y).
+\]
+Indeed $y$ commutes with the semisimple section and with $N$. Dualizing \eqref{eq:matrix} takes the transpose at $w^{-1}$. This replaces the contragredient matrix by $U(\Phi(w))$ with every scalar entry $r$ acting by $m_r^t$. The latter operation is multiplicative since the scalar ring is commutative. Consequently the two exponentials give exactly \eqref{eq:nilop}, with the intervening action $U(\la(w))$.
+
+The commutator vanishes by \eqref{eq:slice}. The unipotent one-parameter subgroups for $y$ and $N$ show that their Lie matrices in any representation are nilpotent at every geometric point. Over the finite type coordinate ring their characteristic coefficients of positive degree are therefore nilpotent, so a power of each matrix is zero by Cayley--Hamilton. Moreover conjugation by $U(\la(w))$ fixes $\mathcal Y$ and scales $\mathcal N$ by $q^{v_F(w)}$. This verifies the group law directly. The powers of the ideal of the two commuting nilpotents give a finite stable filtration on which both exponentials act trivially on the associated graded. The action of $\la(W_E)$ is semisimple since inertia is finite and Frobenius is semisimple, with a power centralizing inertia. Thus the stated sum has the claimed semisimple action, and \eqref{eq:nilop} recovers the full action.
+\end{proof}
+
+\subsection{The individual factors of the tower}
+
+We give the specialization directly on the cohomology groups in \eqref{eq:tower}. In the chosen central summand let $\la_M$ be the infinitesimal parameter of $\rho'_\eta$ on $M$ and $\la$ its image on $D$. On the representation $H_c^r(X_\infty)\otimes\delta_b^{1/2}$ use the action of the coarse parameter ring for $M$ through the basic correspondence on $J$ in \eqref{eq:twistedgroups}. The ordinary fiber at $\la_M$ means its quotient by the maximal ideal $\mathfrak m_{\la_M}$ after projecting to the corresponding inertia chart. Untwist by $\delta_b^{-1/2}$ and denote the result by $\mathscr H_{\la_M}^r$. The $H$ action is unchanged. We retain the $\eta$ identification when referring to a parameter on an enlarged group.
+
+In the two algebras $A_u/\mathfrak m_\la A_u$ and $B_v/\mathfrak m_{\la_M} B_v$ take the idempotents $e_\pi,e_\rho$ for $\pi$ and $\rho'$ as in \cref{lem:labels}. Set
+\[
+ Z^{n,{\rm fib}}_{\pi,\rho}=
+ \left.
+ \left(e_\pi\bigl(\Xi_{uv}^n/\Xi_{uv}^n\mathfrak m_{\la_M}\bigr)e_\rho\right)
+ \right|_{\mathcal S_\la}.
+\]
+In particular the ordinary fiber is taken on the cohomology module, in contrast to the perfect dual in \eqref{eq:DS}.
+
+\begin{corollary}\label{cor:raw}
+The fiber $\mathscr H_{\la_M}^r$ has finite length. Its factors are of the form $\pi^\vee\boxtimes\rho$ with the two indicated infinitesimal parameters for $\pi_\eta$ and $\rho'_\eta$. For $n=r-d-d_b$ their multiplicities, with the commuting action, are
+\begin{equation}\label{eq:raw}
+ [\mathscr H_{\la_M}^r:\pi^\vee\boxtimes\rho]_{W_E}
+   \simeq \Hom_{H_\la}\bigl(U,Z^{n,{\rm fib}}_{\pi,\rho}\bigr)(-d/2).
+\end{equation}
+The matrix on the right is \eqref{eq:matrix} on the slice \eqref{eq:slice}, with the indicated twist. For basic $b$ and a supercuspidal parameter the whole fiber is given by \eqref{eq:rawpacket} in degree $d$ and vanishes otherwise.
+\end{corollary}
+
+\begin{proof}
+The central contraction used at the start of this section shows that $\mathfrak m_\la$ acts by zero on the indicated quotient of $\Xi_{uv}^n$. The submodule being divided out is the image of a sum of equivariant maps given by generators of $\mathfrak m_{\la_M}$. Exactness of $\Hom_{C_a}(U,-)$ thus allows us to take this quotient before taking covariants. The ring actions on the answer therefore factor through the two finite dimensional algebras above. The module of covariants is finite dimensional as well. Only finitely many blocks can occur on either side, by the wild level assertion of \cite[Proposition~98.4]{ATram}.
+
+Under the two Morita equivalences the simple $\pi^\vee\boxtimes\rho$ corresponds to $\Hom_H(P_u,\pi)^*\otimes S_\rho$. Indeed $\Hom_H(P_u^\sharp,\pi^\vee)$ is dual to $\Hom_H(P_u,\pi)$ by the coinvariant pairing and smooth biduality of the admissible simple. Thus multiplication by $e_\pi$ on the left and $e_\rho$ on the right measures exactly this factor. Applying \cref{lem:slice} gives \eqref{eq:raw}.
+
+In the supercuspidal case $V_\la=0$ and $\Lie H_\la$ is central. The action on the slice is trivial, so its invariant ring calculation in \cref{lem:slice} makes the fiber stack $B H_\la$. Both projective coefficients on this component are vector bundles by \cref{sec:elliptic}. Consequently the two specialized algebras are endomorphism algebras of the corresponding fibers in $\Rep(H_\la)$, by exactness of invariants and local freeness. They are semisimple. Thus there are no extensions to restore in the smooth fiber. At a pair of primitive projectives the coefficient in degree zero is the Hom from $T_\rho^\vee$ to $U^\vee\otimes T_\pi^\vee$, and there are no other degrees. By duality in the semisimple category and \cref{prop:relative} this is the dual of $\Hom_{S_\phi}(\delta_{\pi,\rho},U\circ\phi_E)$. Morita evaluation and the Tate twist give \eqref{eq:rawpacket}.
+\end{proof}
+
+\subsection{The field of the leg}
+
+\begin{proof}[Proof of the $W_F$ assertion of \cref{thm:tower}]
+The $W_F$-representation is obtained by keeping the geometric legs of the class together. The finite orbit of the dominant cocharacter is $W_F/W_E$. On the sum of the conjugate-leg cohomology groups the formula is
+\begin{equation}\label{eq:legs}
+ \bigoplus_{\sigma\in W_F/W_E}H_c^r(X_{\sigma\mu,\infty})
+ \ \simeq\ \Ind_{W_E}^{W_F} H_c^r(X_{\mu,\infty}).
+\end{equation}
+Indeed the divisor cover for the chosen class is $\operatorname{Div}^1_E\to\operatorname{Div}^1_F$. The components have the transported modification bounds and the same $b$, since the Kottwitz image and the averaged dominant bound are invariant. For a system of representatives $s_\sigma$, an element $w$ sends the summand at $\sigma$ to that at $w\sigma$ by the matrix for $s_{w\sigma}^{-1}w s_\sigma$ in \eqref{eq:tower}, including the Tate twist. This is the descent of the finite sum of the Satake translates. It commutes with both group actions and level changes. Equivalently one can use the induced pinned label in \eqref{eq:matrix}. The same transport applies to \eqref{eq:pair} and the packet formula.
+
+For the obstruction take $E/F$ unramified quadratic, $G=\operatorname{Res}_{E/F}\Gm$ and $\mu=(1,0)$ in the two geometric coordinates. This is minuscule, with reflex field $E$. With $\varpi$ a uniformizer of $F$, take $b=(\varpi,1)$ in the split coordinates over $\breve F$. Its Kottwitz invariant is $1=\mu^\natural$ and its Newton point is $(1/2,1/2)$, the average of $\mu$. Thus $b\in B(G,\mu)$ and $H=J=E^\times$. Fix $K=1+\mathfrak p_E$. One can take $F=\Q_2$, $E=\Q_2(\zeta_3)$, $\varpi=2$ and $\ell=5$, with $\zeta_3$ a primitive cube root of unity.
+
+This example can be read directly on the geometric fiber. By the restriction of scalars diagram in \cite[proof of Proposition~IX.6.3]{FS}, the modification on the chosen sheet is the degree-one modification for $\Gm$ over $E$. Indeed the other sheet has position zero, and the square of the semilinear Frobenius on the first coordinate is $\varpi\sigma^2$. Thus the two line bundles are $\OO(-1)$ and $\OO$ by \cite[p.~58]{FS}. With both frames retained a modification is a section of $\OO(1)$ with divisor the chosen point. These sections form the $E^\times$-torsor of \cite[Corollary~II.2.4 and p.~61]{FS}. After division by $K$ the fiber is a simply transitive $J/K$-set and $H_c^0(X_K)$ is its permutation module of finitely supported functions.
+
+By the Lubin--Tate description of that torsor, inertia acts through all translations by $\OO_E^\times/K=\mathbb F_{q^2}^\times$. The two frame actions are inverse to one another, so these translations also belong to the image of $J$. Take $i\in I_E$ acting by a generator. Since $I_F=I_E$ and the quotient has order prime to $p$, conjugating $i$ by an arithmetic Frobenius of $F$ raises its image to the $q$-th power. The two operators on the permutation module are different since $q\not\equiv1\bmod(q^2-1)$. An operator for this Frobenius commuting with $J$ would fix the first operator under conjugation. This contradiction already excludes an abstract commuting extension at level $K$. It applies equally to all functions, the ordinary degree-zero cohomology. Equivalently one can detect it on the one-dimensional $J$-Hom from the compactly supported module to a character trivial on $\varpi$ and $K$ and primitive on the residue units. An extension on the tower commuting with $H$ and $J$ would restrict to one on the $K$-invariants.
+\end{proof}
+
+\subsection*{AI Declaration}
+The proof was discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\clearpage
+\bibliographystyle{alpha}
+\bibliography{kottwitz}
+\end{document}
