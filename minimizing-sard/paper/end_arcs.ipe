@@ -1,0 +1,242 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe">
+<preamble>\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{amsmath,amssymb}</preamble>
+<ipestyle name="drawing">
+<symbol name="arrow/normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m -1 0.33 l -1 -0.33 l h
+</path>
+</symbol>
+<pen name="normal" value="0.45"/>
+<arrowsize name="normal" value="4.5"/>
+<textsize name="normal" value="\normalsize"/>
+<textstretch name="normal" value="1"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+
+<path fill="0.93">
+314 152 m 336 152 l 336 284 l 314 284 l h
+</path>
+<path stroke="0.64" pen="0.42" dash="[3 2] 0">
+122 152 m 122 281 l
+</path>
+<path stroke="0.64" pen="0.42" dash="[3 2] 0">
+182 152 m 182 281 l
+</path>
+<path stroke="0.64" pen="0.42" dash="[3 2] 0">
+446 152 m 446 281 l
+</path>
+<path stroke="0.64" pen="0.42" dash="[3 2] 0">
+506 152 m 506 281 l
+</path>
+<path stroke="0.77" pen="0.36" dash="[3 2] 0">
+204 152 m 204 265 l
+</path>
+<path stroke="0.77" pen="0.36" dash="[3 2] 0">
+226 152 m 226 265 l
+</path>
+<path stroke="0.77" pen="0.36" dash="[3 2] 0">
+248 152 m 248 265 l
+</path>
+<path stroke="0.77" pen="0.36" dash="[3 2] 0">
+270 152 m 270 265 l
+</path>
+<path stroke="0.77" pen="0.36" dash="[3 2] 0">
+292 152 m 292 265 l
+</path>
+<path stroke="0.77" pen="0.36" dash="[3 2] 0">
+314 152 m 314 265 l
+</path>
+<path stroke="0.77" pen="0.36" dash="[3 2] 0">
+336 152 m 336 265 l
+</path>
+<path stroke="0.77" pen="0.36" dash="[3 2] 0">
+358 152 m 358 265 l
+</path>
+<path stroke="0.77" pen="0.36" dash="[3 2] 0">
+380 152 m 380 265 l
+</path>
+<path stroke="0.77" pen="0.36" dash="[3 2] 0">
+402 152 m 402 265 l
+</path>
+<path stroke="0.77" pen="0.36" dash="[3 2] 0">
+424 152 m 424 265 l
+</path>
+<path stroke="black" pen="0.5" arrow="normal/normal">
+66 152 m 568 152 l
+</path>
+<path stroke="black" pen="0.45">
+68 149 m 68 155 l
+</path>
+<text type="label" pos="68 140" halign="center" valign="center" size="normal" stroke="black">$t_-$</text>
+<path stroke="black" pen="0.45">
+122 149 m 122 155 l
+</path>
+<text type="label" pos="122 140" halign="center" valign="center" size="normal" stroke="black">$0$</text>
+<path stroke="black" pen="0.45">
+182 149 m 182 155 l
+</path>
+<text type="label" pos="182 140" halign="center" valign="center" size="normal" stroke="black">$6$</text>
+<path stroke="black" pen="0.45">
+204 149 m 204 155 l
+</path>
+<text type="label" pos="204 140" halign="center" valign="center" size="normal" stroke="black">$7$</text>
+<path stroke="black" pen="0.45">
+226 149 m 226 155 l
+</path>
+<text type="label" pos="226 140" halign="center" valign="center" size="normal" stroke="black">$8$</text>
+<path stroke="black" pen="0.45">
+248 149 m 248 155 l
+</path>
+<text type="label" pos="248 140" halign="center" valign="center" size="normal" stroke="black">$9$</text>
+<path stroke="black" pen="0.45">
+270 149 m 270 155 l
+</path>
+<text type="label" pos="270 140" halign="center" valign="center" size="normal" stroke="black">$10$</text>
+<path stroke="black" pen="0.45">
+292 149 m 292 155 l
+</path>
+<text type="label" pos="292 140" halign="center" valign="center" size="normal" stroke="black">$11$</text>
+<path stroke="black" pen="0.45">
+314 149 m 314 155 l
+</path>
+<text type="label" pos="314 140" halign="center" valign="center" size="normal" stroke="black">$12$</text>
+<path stroke="black" pen="0.45">
+336 149 m 336 155 l
+</path>
+<text type="label" pos="336 140" halign="center" valign="center" size="normal" stroke="black">$13$</text>
+<path stroke="black" pen="0.45">
+358 149 m 358 155 l
+</path>
+<text type="label" pos="358 140" halign="center" valign="center" size="normal" stroke="black">$14$</text>
+<path stroke="black" pen="0.45">
+380 149 m 380 155 l
+</path>
+<text type="label" pos="380 140" halign="center" valign="center" size="normal" stroke="black">$15$</text>
+<path stroke="black" pen="0.45">
+402 149 m 402 155 l
+</path>
+<text type="label" pos="402 140" halign="center" valign="center" size="normal" stroke="black">$16$</text>
+<path stroke="black" pen="0.45">
+424 149 m 424 155 l
+</path>
+<text type="label" pos="424 140" halign="center" valign="center" size="normal" stroke="black">$17$</text>
+<path stroke="black" pen="0.45">
+446 149 m 446 155 l
+</path>
+<text type="label" pos="446 140" halign="center" valign="center" size="normal" stroke="black">$18$</text>
+<path stroke="black" pen="0.45">
+506 149 m 506 155 l
+</path>
+<text type="label" pos="506 140" halign="center" valign="center" size="normal" stroke="black">$24$</text>
+<path stroke="black" pen="0.45">
+560 149 m 560 155 l
+</path>
+<text type="label" pos="560 140" halign="center" valign="center" size="normal" stroke="black">$t_+$</text>
+<text type="label" pos="580 152" halign="center" valign="center" size="normal" stroke="black">$t$</text>
+<text type="label" pos="60 179" halign="right" valign="center" size="normal" stroke="black">$B_{\rm path}$</text>
+<path stroke="0.57" pen="0.38">
+68 179 m 560 179 l
+</path>
+<text type="label" pos="60 211" halign="right" valign="center" size="normal" stroke="black">$n$</text>
+<path stroke="0.57" pen="0.38">
+68 211 m 560 211 l
+</path>
+<text type="label" pos="60 253" halign="right" valign="center" size="normal" stroke="black">$|r|$</text>
+<path stroke="0.57" pen="0.38">
+68 253 m 560 253 l
+</path>
+<path stroke="black" pen="1.55">
+68 179 m 204 179 l
+</path>
+<path stroke="black" pen="1.2" dash="[3 2] 0">
+204 179 m 226 179 l
+</path>
+<path stroke="black" pen="1.2" dash="[3 2] 0">
+402 179 m 424 179 l
+</path>
+<path stroke="black" pen="1.55">
+424 179 m 560 179 l
+</path>
+<path stroke="black" pen="1.55">
+272 179 m 290 179 l
+</path>
+<text type="label" pos="139 168" halign="center" valign="center" size="normal" stroke="black">$u_-$</text>
+<text type="label" pos="281 168" halign="center" valign="center" size="normal" stroke="black">$B$</text>
+<text type="label" pos="488 168" halign="center" valign="center" size="normal" stroke="black">$u_+$</text>
+<path stroke="black" pen="1.55">
+93 211 m 108 211 l
+</path>
+<path stroke="black" pen="0.9">
+122 211 m 506 211 l
+</path>
+<path stroke="black" pen="1.7">
+250 211 m 268 211 l
+</path>
+<path stroke="black" pen="1.55">
+521 211 m 536 211 l
+</path>
+<text type="label" pos="97 200" halign="center" valign="center" size="normal" stroke="black">$s_-(\lambda)$</text>
+<text type="label" pos="151 200" halign="center" valign="center" size="normal" stroke="black">$\alpha_-$</text>
+<text type="label" pos="259 200" halign="center" valign="center" size="normal" stroke="black">$S_0$</text>
+<text type="label" pos="358 200" halign="center" valign="center" size="normal" stroke="black">$p,v,F$</text>
+<text type="label" pos="477 200" halign="center" valign="center" size="normal" stroke="black">$\alpha_+$</text>
+<text type="label" pos="530 200" halign="center" valign="center" size="normal" stroke="black">$\Delta y$</text>
+<text type="label" pos="281 224" halign="center" valign="center" size="normal" stroke="black">$\mathcal P$</text>
+<path stroke="black" pen="0.98">
+68 260 m 78 261 92 266 109 266 c 162 266 l 165 266 169 253 172 253 c 204 253 l
+</path>
+<path stroke="black" pen="0.98">
+424 253 m 456 253 l 459 253 463 269 466 269 c 517 269 l 535 269 552 264 560 262 c
+</path>
+<path stroke="black" pen="0.86">
+206.0 253 m 207.98 253 207.44 267 209.42 267 c 211.4 267 l 213.2 267 212.57 253 214.55 253 c
+215.0 253 m 216.98 253 216.44 267 218.42 267 c 220.4 267 l 222.2 267 221.57 253 223.55 253 c
+</path>
+<path stroke="black" pen="0.86">
+250.0 253 m 251.32 253 250.96 266 252.28 266 c 253.6 266 l 254.8 266 254.38 253 255.7 253 c
+256.0 253 m 257.32 253 256.96 266 258.28 266 c 259.6 266 l 260.8 266 260.38 253 261.7 253 c
+262.0 253 m 263.32 253 262.96 266 264.28 266 c 265.6 266 l 266.8 266 266.38 253 267.7 253 c
+</path>
+<path stroke="black" pen="0.86">
+272.0 253 m 272.5657142857143 253 272.4114285714286 255 272.97714285714284 255 c 273.54285714285714 255 l 274.0571428571429 255 273.87714285714287 253 274.4428571428571 253 c
+274.57142857142856 253 m 275.13714285714286 253 274.98285714285714 259 275.5485714285714 259 c 276.1142857142857 259 l 276.62857142857143 259 276.4485714285714 253 277.0142857142857 253 c
+277.14285714285717 253 m 277.7085714285715 253 277.55428571428575 264 278.12 264 c 278.6857142857143 264 l 279.20000000000005 264 279.02000000000004 253 279.5857142857143 253 c
+279.7142857142857 253 m 280.28000000000003 253 280.1257142857143 269 280.69142857142856 269 c 281.25714285714287 269 l 281.7714285714286 269 281.5914285714286 253 282.15714285714284 253 c
+282.2857142857143 253 m 282.8514285714286 253 282.69714285714286 264 283.2628571428571 264 c 283.8285714285714 264 l 284.34285714285716 264 284.16285714285715 253 284.7285714285714 253 c
+284.85714285714283 253 m 285.42285714285714 253 285.2685714285714 259 285.83428571428567 259 c 286.4 259 l 286.9142857142857 259 286.7342857142857 253 287.29999999999995 253 c
+287.42857142857144 253 m 287.99428571428575 253 287.84000000000003 255 288.4057142857143 255 c 288.9714285714286 255 l 289.4857142857143 255 289.3057142857143 253 289.87142857142857 253 c
+</path>
+<path stroke="black" pen="0.86">
+294.0 253 m 295.32 253 294.96 263 296.28 263 c 297.6 263 l 298.8 263 298.38 253 299.7 253 c
+300.0 253 m 301.32 253 300.96 263 302.28 263 c 303.6 263 l 304.8 263 304.38 253 305.7 253 c
+306.0 253 m 307.32 253 306.96 263 308.28 263 c 309.6 263 l 310.8 263 310.38 253 311.7 253 c
+</path>
+<path stroke="black" pen="0.86">
+315.5 253 m 316.9 253 316.8 273 318.4 273 c 320.2 273 l 321.6 273 321.5 253 322.8 253 c
+323.5 253 m 324.3 253 324.3 263 325.3 263 c 326.2 263 l 327 263 327 253 327.8 253 c
+328.4 253 m 328.95 253 328.9 258 329.5 258 c 330 258 l 330.6 258 330.5 253 331.1 253 c
+331.6 253 m 331.9 253 332 255.5 332.3 255.5 c 332.7 255.5 l 333.1 255.5 333 253 333.4 253 c
+333.9 253 m 334.2 253 334.1 254.25 334.4 254.25 c 334.8 254.25 334.8 253 335 253 c
+</path>
+<path stroke="black" pen="0.86">
+338.0 253 m 338.66 253 338.48 270 339.14 270 c 339.8 270 l 340.4 270 340.19 253 340.85 253 c
+341.0 253 m 341.66 253 341.48 267 342.14 267 c 342.8 267 l 343.4 267 343.19 253 343.85 253 c
+344.0 253 m 344.66 253 344.48 264 345.14 264 c 345.8 264 l 346.4 264 346.19 253 346.85 253 c
+347.0 253 m 347.66 253 347.48 261 348.14 261 c 348.8 261 l 349.4 261 349.19 253 349.85 253 c
+350.0 253 m 350.66 253 350.48 258 351.14 258 c 351.8 258 l 352.4 258 352.19 253 352.85 253 c
+353.0 253 m 353.66 253 353.48 255 354.14 255 c 354.8 255 l 355.4 255 355.19 253 355.85 253 c
+</path>
+<path stroke="black" pen="0.86">
+382.0 253 m 383.98 253 383.44 267 385.42 267 c 387.4 267 l 389.2 267 388.57 253 390.55 253 c
+391.0 253 m 392.98 253 392.44 267 394.42 267 c 396.4 267 l 398.2 267 397.57 253 399.55 253 c
+</path>
+<text type="label" pos="149 278" halign="center" valign="center" size="normal" stroke="black">$|A_-|$</text>
+<text type="label" pos="476 281" halign="center" valign="center" size="normal" stroke="black">$|A_+|$</text>
+<text type="label" pos="303 241" halign="center" valign="center" size="normal" stroke="black">$\zeta$</text>
+<text type="label" pos="325 289" halign="center" valign="center" size="normal" stroke="black">$\theta$</text>
+</page>
+</ipe>

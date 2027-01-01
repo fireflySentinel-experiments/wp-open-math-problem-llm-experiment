@@ -1,0 +1,750 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite,aliascnt,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A communication lower bound for universally truthful auctions with submodular bidders},pdfauthor={Qiyuan Gu}}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\SW}{\mathrm{SW}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\ind}[1]{\I_{\{#1\}}}
+\newcommand{\av}{\operatorname{avg}}
+\DeclareMathOperator{\Ent}{H}
+\newcommand{\om}{o_m(1)}
+\newcommand{\on}{o_n(1)}
+\newcommand{\err}{\eta_{n,m}}
+\title{A communication lower bound for universally truthful auctions with submodular bidders}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every $\eps>0$ there is a fixed number of submodular bidders for which a universally truthful combinatorial auction guaranteeing an $\eps$ fraction of optimal social welfare requires $2^{\Omega(m)}$ bits of communication on $m$ items. The lower bound applies to the allocation alone. We construct valuations in which buying too few items from a particular subset preserves a high marginal value for certain other items. A minimization over deletions bounds the marginal value of each purchase while preserving the relevant demands. Across levels of the construction, the same allocation constraints that limit the use of substitutes force many bidders to demand items from a common pool.
+\end{abstract}
+
+\section{Introduction}
+
+An allocation of $m$ indivisible items to $n$ bidders consists of pairwise disjoint sets $S_1,\ldots,S_n\subseteq[m]$. A bidder with valuation $v_i$ who receives $S_i$ and pays $p_i$ has utility $v_i(S_i)-p_i$. The social welfare of the allocation is $\SW=\sum_i v_i(S_i)$, and $\OPT(v)$ is the maximum welfare at the profile $v$. We consider normalized, monotone valuations with diminishing marginal values. Thus $v_i(\varnothing)=0$ and
+\[
+ v_i(A+x)-v_i(A)\ \ge\ v_i(B+x)-v_i(B)\ \ge\ 0
+ \qquad(A\subseteq B,\ x\notin B),
+\]
+where $A+x=A\cup\{x\}$. These are the submodular valuations.
+
+A deterministic auction is truthful if for each bidder, against any fixed reports of the others, reporting her own valuation maximizes her utility over all reports. A universally truthful auction draws a deterministic truthful auction independently of the reports. The performance guarantee is in expectation over this draw on every profile. We count the worst-case number of bits communicated over reports and draws. Local computation is unrestricted. At termination each bidder must know her own bundle. Payments can have either sign, and we do not charge for computing them.
+
+Diminishing marginal values make a constant welfare guarantee easy in the absence of incentives. For example, assigning successive items to bidders with the largest current marginal value gives at least half the optimum~\cite[Theorem~11]{LLN}. The issue is that a bidder can affect the opportunities she faces later in the allocation. Shah~\cite[Theorem~1]{Shah} obtained a universally truthful $O(\min\{\log\log n,\log\log m\})$ approximation using value queries and one demand query per participating bidder. Lin, Shi and Xie~\cite[Theorem~1]{LSX} proved that for the broader class of XOS valuations, beating a $1/n$ fraction by any fixed amount requires exponential communication for fixed $n$. Their bidders take a maximum over different plans, which can produce increasing marginal values. The question for submodular bidders was raised in~\cite[Section~9]{LSX} and stated as Open Question~1 in~\cite{Shah}.
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{thm:main}
+For every $\eps>0$, there are $n_0$ and, for each fixed $n\ge n_0$, a constant $\gamma>0$ such that the following holds for all sufficiently large $m$. A universally truthful auction for $n$ submodular bidders that guarantees expected welfare at least $\eps\OPT(v)$ on every profile requires more than $\exp(\gamma m)$ bits of communication.
+\end{theorem}
+
+In fact, truthfulness and the communication bound are used only for integer values at most $2^{m+1}(m^3+1)$. The profiles on which we require the welfare guarantee have integer values at most $m^3$. Thus all bundle values have polynomial bit length. In particular, no universally truthful auction with polynomial communication has a constant approximation factor independent of both $n$ and $m$.
+
+We prove the theorem with a single distribution for all the deterministic auctions having the specified communication bound. Each item may have an owner. The owner has a private additive value for it, and assigning all such items to their owners gives a lower bound on the optimum. Other items may belong to a common pool. Against a fixed menu of prices, a bidder who often buys her own items will also buy an appreciable fraction of some pool items. We arrange that this fraction, multiplied by the number of bidders, can be made arbitrarily large.
+
+The difficulty is to make the comparison hold for menus that use the reports of all the other bidders. As in the analysis of XOS auctions in~\cite{LSX}, different levels are linked by tests whose results can be used in later tests. Here a test on an item involves a single random group of bidders. When a bidder's menu disfavors items tested by a particular group, the resulting shortage in her purchases can itself be used to recognize members of that group. More precisely, the purchases on a small random sample are recorded separately according to one member of the group and the set of her partners. A shortage for that member gives access to one row of an array of later tests. Its index is hidden in a long list of possible sample records. A bound on the number of menus limits the dependence of a bidder's menu on the rows indexed by her name in the other bidders' reports.
+
+The group size is important. If a bidder has learned a fraction $\alpha$ of the names, a random group of $t$ other bidders consists entirely of learned names with probability about $\alpha^t$. In that case a test can obstruct our comparison without teaching the bidder anything. In contrast, a random group of $t$ bidders contains the bidder herself and has all its other names learned with probability about $t\alpha^{t-1}/n$. In that case a pool item can become especially valuable to her. Using several levels before the first probability accumulates, we can make the second event occur with probability of order $t/n$ or larger. Occasional singleton tests handle very small $\alpha$.
+
+Our main construction gives this information a role in a submodular valuation. A shortage of purchases leaves a high marginal value for certain other items. Buying more can only reduce this marginal value. There are two obstacles. Too many shortages can coexist on small bundles, and a single purchase may affect many tests at once. We use a capped value on small bundles and a minimization over deletions on larger bundles. Submodularity of the latter operation follows from a bound on the number of deletions at a minimum. Although the operation can change the value of many bundles, it preserves the optimum against the menu with high probability. The substitute items that could exhaust the cap are controlled by comparing purchases with and without a private eligibility mark.
+
+\Cref{sec:prices} gives the menu and information bounds. We construct the random data in \cref{sec:data} and the submodular valuations in \cref{sec:values,sec:lists}. In \cref{sec:hide} we remove the dependence of a bidder's menu on the tests involving her. A comparison of conditional purchase rates in \cref{sec:comparison} then gives the welfare bound in \cref{sec:welfare}.
+
+\section{Menus and hidden indices}\label{sec:prices}
+
+Fix a deterministic truthful auction of communication cost $C$. In a bit protocol, the preceding messages determine the speaker, whose next bit is a function of those messages and her own report. Thus two profiles giving the same transcript still give that transcript if one report is exchanged between them. This property also holds when each bidder learns her own allocation only from her report and the transcript.
+
+\begin{lemma}\label{lem:menu}
+Let $H$ be a positive integer. On the domain of integer submodular valuations of height at most $2^{m+1}(H+1)$, the opponents of bidder $i$ determine an integer price function $p$ with values in $[0,H+1]$. Whenever $i$ reports a valuation $v_i$ of height at most $H$, her allocation maximizes $v_i(S)-p(S)$ over all $S\subseteq[m]$. The number of possible price functions for $i$ is at most
+\[
+ 2^{(H+1)(C+m+1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+With the other reports fixed, any two reports obtaining the same bundle must have the same payment by truthfulness. Subtract the smallest payment from all payments and write $c(S)$ for the resulting price of an obtainable bundle. Put $c(S)=\infty$ otherwise. The allocated bundle maximizes $v_i-c$. Define
+\[
+ p(S)=\min\left\{H+1,\ \min_{T\supseteq S}\lfloor c(T)\rfloor\right\}.
+\]
+If $A$ is allocated for a report of height at most $H$, then $v_i(A)-c(A)\ge0$. Whenever $p(S)\le H$, an attaining $T$ gives
+\[
+ v_i(S)-p(S)\le \lceil v_i(T)-c(T)\rceil
+ \le \lceil v_i(A)-c(A)\rceil \le v_i(A)-p(A).
+\]
+The inequality is immediate for $p(S)=H+1$.
+
+For the count we use the submodular test of Dobzinski~\cite[Appendix~D]{Dob} on a whole upper set. For each $1\le j\le H+1$, let $\cU=\{S:p(S)\ge j\}$ and $K=2^{m+1}(H+1)$. The test report is
+\[
+ v_{\cU}(S)=
+ \begin{cases}
+ K,& S\in\cU,\\
+ K(1-2^{-|S|}),&S\notin\cU.
+ \end{cases}
+\]
+It is normalized since $p(\varnothing)=0$. Outside $\cU$ a marginal is between $K2^{-|S|-1}$ and $K2^{-|S|}$, and inside it is zero. This proves monotonicity and submodularity.
+
+Record the transcript for this report, the bidder's bundle $A$, and the bit $\ind{A\in\cU}$. Suppose the record agrees with the record for another set of opponents, with corresponding upper set $\cU'$ and prices $c',p'$. The report $v_{\cU}$ against the second opponents also gets $A$ by the transcript property. If $S\in\cU\setminus\cU'$, there is an obtainable $T\supseteq S$ with $c'(T)<j$. At $v_{\cU}$ this bundle beats every bundle outside $\cU$, and it beats $A$ if $A\in\cU'$ since then $c'(A)\ge j$. The recorded bit gives a contradiction in either case. Interchanging the opponents proves equality of the two upper sets. The $H+1$ records determine $p$.
+\end{proof}
+
+The following version of the random table argument in~\cite[proof of Lemma~4.1]{Far} and~\cite[Lemma~13]{LSX} permits a different law at a designated coordinate. We use natural logarithms and total variation distance $\TV$.
+
+\begin{lemma}\label{lem:index}
+Conditionally on side information $E$, let $J$ be uniform on $[K]$. Under a reference law, $Z_1,\ldots,Z_K$ are independent with a common law and independent of $J$. Let $p$ be a function of $E$ and the array, taking at most $\exp(B)$ values. A second law changes the conditional distribution of $Z_J$ by a density $r_E(Z_J)$, leaving all other coordinates independent with their reference law. Under this second law, replace the array in the computation of $p$ by an independent reference array to obtain $p^\circ$. Then
+\[
+ \TV\big(\Law(E,J,Z_J,p),\Law(E,J,Z_J,p^\circ)\big)
+ \le A\sqrt{B/(2K)}+\Prb\{r_E(Z_J)>A\}
+\]
+for any $A\ge1$, with probability on the right taken under the second law.
+\end{lemma}
+
+\begin{proof}
+At fixed $E$ under the reference law, independence gives $\sum_j I(Z_j;p)\le\Ent(p)\le B$. Pinsker's inequality and Cauchy--Schwarz bound the average distance of $\Law(Z_j,p)$ from the product of its marginals by $\sqrt{B/(2K)}$. The two laws being compared now acquire the same density $r_E(Z_J)$. On the part where it is at most $A$ the distance is multiplied by at most $A$, and the remaining part has the same mass in both laws. Averaging over $E$ gives the bound.
+\end{proof}
+
+\section{The random input}\label{sec:data}
+
+The integer $D\ge8$ will be arbitrarily large. Most tests involve $D$ bidders. A few involve just one bidder, so they can be used before the bidder has learned any names. Put
+\[
+ P_0=D^D,\qquad H_*=DP_0,\qquad R=H_*^3,\qquad d=R^{-2}.
+\]
+The levels are $1,\ldots,R$, and $t_h=1$ for $h\equiv1\pmod {P_0}$, $t_h=D$ otherwise. The weights and probabilities are
+\begin{equation}\label{eq:parameters}
+ \begin{gathered}
+ M=m/n,\qquad w_1=\lceil\log n\rceil,\qquad w_{h+1}=w_h^{100},\qquad \theta=1/w_1,\\
+ q_h=\pi_h=w_h^{-10},\qquad \mu_h=w_h^{-40},\qquad L_h=w_h^{-6}M.
+ \end{gathered}
+\end{equation}
+Here $M$ is a unit of item count. The large separation of successive weights permits small lists at later levels in comparison with those at earlier levels.
+
+Throughout the proof $D$ is fixed, $n$ is sufficiently large in terms of $D$, and then $m$ tends to infinity at fixed $n$. An $\on$ term tends to zero as $n$ grows, an $\om$ term as $m$ grows at fixed $n$. The symbol $\err$ denotes a nonnegative bound of the form $\on+\om$ that may vary from occurrence to occurrence. In particular the upper limit in $m$ of such a bound tends to zero as $n$ grows. Constants in $O(\cdot)$ may depend on $D$ unless indicated otherwise. An event holds with high probability if its probability tends to one with $m$ at each sufficiently large fixed $n$. All probability bounds involving an auction will be uniform in the auction under the stated communication bound.
+
+\subsection{Ownership and tests}
+
+Ownership and rank are random variables used to construct the reports. They do not impose any allocation constraint. The labels of rank $s$ form the set
+\[
+ \cE_s=\{(s,s,0)\}\ \cup\
+ \{(s,k,j):1\le k<s,\ j\in\{0,k,k+1,\ldots,s-1\}\}.
+\]
+We call $(s,s,0)$ regular. Its share $\rho_e$ is $1-1/D$ for $s>1$, and $1$ for $s=1$. The remaining share at each $s>1$ is split equally between the other labels. Write $\cE_{<h}=\bigcup_{s<h}\cE_s$. A label $(s,k,j)$ gives base weight $w_k$ and requires tests below level $s$, with level $j$ omitted if $j\ne0$. Omitting one test will allow a comparison with a pool item whose test at that level is invisible to the opponents.
+
+Each item independently belongs to one of the following classes.
+\begin{itemize}
+\item It has owner $i$ and label $e\in\cE_s$ with probability $\rho_e/(nw_s)$ for each such $i,e$.
+\item It belongs to the pool at rank $s$ with probability $1/w_s$.
+\item It has no label with the remaining probability.
+\end{itemize}
+These probabilities are well defined since $2\sum_s 1/w_s<1$ for large $n$. An owned item of rank $s$ is independently designated for a trial with probability $\pi_s$. For a fixed owner and label $e\in\cE_s$, the expected numbers of items and trial items are respectively
+\begin{equation}\label{eq:counts}
+ M_e=\rho_e M/w_s,\qquad U_e=\pi_s M_e,\qquad
+ l_e=\mu_s U_e/n.
+\end{equation}
+The last quantity is a scale for the number of letters in a word. In particular, if $s<h$ then, for sufficiently large $n$,
+\begin{equation}\label{eq:separation}
+ U_e>M/w_h,\qquad l_e>M/(n w_h).
+\end{equation}
+
+A test at level $h$ is specified by an unordered set $G$ of $t_h$ bidders. An item has at most one such set at each level, called its edge. Each bidder has several eligibility sets at level $h$, one for each element of the finite set
+\[
+ \cB_h=(\cE_{<h}\times\{d,2d,\ldots,1\})^{t_h-1}.
+\]
+An element $b$ of $\cB_h$ specifies which earlier purchases will matter for a test. When $t_h=1$ there is one empty tuple. We write $B_{i,h,b}$ for the eligibility set. Initially every item belongs to each $B_{i,h,b}$ independently with probability $q_h$. A bidder is fully eligible at an item and a level when all her eligibility marks there are present.
+
+Conditional on the ownership, labels and trial designations, generate the edges and final marks independently across items and levels by the following rules.
+\begin{enumerate}
+\item On an owned item with owner $i$ and label $(s,k,j)$, each $h<s$ other than $j$ has a uniform edge in $\binom{[n]\setminus\{i\}}{t_h}$. On a pool item of rank $s$, each $h<s$ has a uniform edge in $\binom{[n]}{t_h}$. Make all members of each such edge fully eligible at its level.
+\item On a trial item of owner $i$ and rank $s$, form a set $H_x\subseteq[n]\setminus\{i\}$ by independent inclusions of probability $\theta$. Let $F_x$ be the fully eligible bidders at level $s$ in $H_x$. If $|F_x|\ge t_s-1$, select at most one center $a$ from $[n]\setminus(H_x\cup\{i\})$, giving each such bidder probability $\mu_s/n$ and leaving the remaining probability for no center. When there is a center, choose $K$ uniformly in $\binom{F_x}{t_s-1}$, set the level-$s$ edge to $\{a\}\cup K$, and make $a$ fully eligible there. If there are too few eligible bidders there is no center. For $t_s=1$ the choice of $K$ gives the empty set.
+\item All other edges are absent, and all marks not forced by these rules keep their initial values.
+\end{enumerate}
+In particular an owner belongs to none of the edges on her item. On trial items the partners of a center are already fully eligible. This will keep their marks unchanged when the letter specifying the center's partners is resampled.
+
+We call the outcomes so far the \emph{item data}. For fixed $n$ there are finitely many possible states for one item, and the states are independent and identically distributed. Denote by $N_{i,h}$ the number of items whose edge at level $h$ contains $i$, and by $N_{ia,h}$ the number containing both $i$ and $a\ne i$. With high probability, simultaneously,
+\begin{equation}\label{eq:truecounts}
+ N_{i,h}=O(w_h^{-51}M),\qquad N_{ia,h}=O(w_h^{-51}M/n).
+\end{equation}
+Indeed, the probability of a trial edge at level $h$ is at most $\pi_h\mu_h/w_h=w_h^{-51}$ and that of an edge from a higher rank is at most $2\sum_{s>h}1/w_s$. By symmetry the edge, conditional on being present, is uniform among sets of size $t_h$. The estimates follow by concentration at fixed $n$.
+
+\subsection{Words and arrays}
+
+For bidder $i$, write $A_{i,e}$ for the set of trial items she owns with label $e\in\cE_s$. For each $a\ne i$ she has a list of
+\[
+ k_e=\left\lceil\exp(l_e/w_1)\right\rceil
+\]
+words on $A_{i,e}$. A letter is either blank or an element of
+\[
+ \cK_{i,a,s}=\binom{[n]\setminus\{i,a\}}{t_s-1}.
+\]
+The empty set, when allowed, is distinct from a blank. At an independently chosen uniform index $J_{i,a,e}\in[k_e]$ the \emph{true word} has letter $K$ if the center on that trial item is $a$ with partners $K$, and is blank otherwise. All other words are called false. Their entries are drawn independently conditional on the item data. At $x$ a false entry is blank unless $a\notin H_x$ and $|F_x|\ge t_s-1$. In that case it is nonblank with probability $\mu_s/n$, with a uniform letter in $\binom{F_x}{t_s-1}$ conditional on being nonblank.
+
+A row in bidder $i$'s arrays is specified by the following data.
+\begin{itemize}
+\item a level $h$, a tuple $b=((e_u,\tau_u))_{u=1}^{t_h-1}\in\cB_h$, and a group $G\ni i$ of size $t_h$,
+\item one index $j_u\in[k_{e_u}]$ for each $a_u$, where $a_1<\cdots<a_{t_h-1}$ are the other members of $G$.
+\end{itemize}
+The row is true if $j_u=J_{i,a_u,e_u}$ for every $u$. Its entry at $x$ is then the indicator that $G$ is the level-$h$ edge at $x$. For every false row all entries are independent Bernoulli variables with parameter
+\begin{equation}\label{eq:falseprob}
+ \exp(-w_h^{20}).
+\end{equation}
+They are also independent of the false words, conditionally on the item data and the indices. All independent choices in these lists and arrays are made separately for the different bidders.
+
+The report of $i$ will use only her own labels and trial designations, her eligibility sets, and her lists and arrays. In particular the true indices are not marked in the report. The role of a word is to measure shortages in the purchases of its nonblank letters. The role of its index is to specify which subsequent tests can give high marginal values when such a shortage occurs. Only a true word is systematically associated with later edges through its row. The different thresholds allow the same comparison to be made at different overall purchase rates.
+
+\section{Submodular valuations}\label{sec:values}
+
+Fix a bidder $i$ and suppress $i$ from the notation when unambiguous. Split a bundle into the owned items $X$ and the other items $Y$. For $e\in\cE_s$ put
+\[
+ r_e(X)=|X\cap A_{i,e}|/U_e.
+\]
+For a word $W$ in the list for $a,e$ put $b_K(X,W)=|\{x\in X\cap A_{i,e}: W(x)=K\}|\cdot|\cK_{i,a,s}|/l_e$. At a threshold $\tau\in\{d,2d,\ldots,1\}$, define
+\begin{align}
+ D_\tau(X,W)&=\av_{K\in\cK_{i,a,s}}\pos{\tau-2d-b_K(X,W)}^2,\nonumber\\
+ g_\tau(X,W)&=2d^{-4}\pos{D_\tau(X,W)-d^2}^2. \label{eq:gate}
+\end{align}
+The average is over all possible nonblank letters. A large purchase rate for one letter thus cannot offset a shortage for another. The normalization makes $g_\tau\ge2$ when $D_\tau\ge2d^2$.
+
+Fix $h,b$ and let $B$ be $B_{i,h,b}$ restricted to the items outside $i$'s ownership. For a row $\alpha$ at $h,b$ let $W_{\alpha,u}$ be the word specified by its $u$th index and corresponding name $a_u$. Write $R_{\alpha y}$ for its entry at $y$. For $y\in B$ set
+\begin{equation}\label{eq:G}
+ G_y(X)=2\sum_{\alpha}R_{\alpha y}\prod_{u=1}^{t_h-1}g_{\tau_u}(X,W_{\alpha,u}).
+\end{equation}
+An empty product equals one. Each $G_y$ is nonnegative, decreasing and supermodular in $X$. Indeed, a convex decreasing function of a nonnegative modular count is supermodular. Convex increasing composition preserves decreasing supermodularity, as does taking products of nonnegative decreasing supermodular functions. The product assertion follows by writing the decrease of a product upon adding an item as a sum of the decreases of the factors, each multiplied by the remaining factors before or after the addition.
+
+The function $f(u)=1-(1-u)_+^2$ for $u\ge0$ will be used both to cap the total contribution from a set and to cap a single item's marginal value. Put $\chi(z)=f(z/2)$, $v_B=|Y\cap B|/L_h$, and define
+\begin{align}
+ F_y(Y)&=\begin{cases}1&y\in Y,\\ f(v_B)&y\notin Y,\end{cases}\nonumber\\
+ P(X,Y)&=\sum_{y\in B}\big[\chi(G_y(X))F_y(Y)-G_y(X)\big],\label{eq:P}\\
+ Q(Y)&=2L_h f(v_B).\nonumber
+\end{align}
+The subtraction in \eqref{eq:P} is essential. With $Y$ fixed, the function $z\mapsto \chi(z)F_y(Y)-z$ is decreasing and concave, since $0\le \chi'\le1$. Composing it with $G_y$ gives an increasing submodular function of $X$. With $X$ fixed, each $F_y$ is increasing and submodular in $Y$. For a mixed pair of items the $Y$ marginal can only decrease when $X$ grows, since its coefficient $\chi(G_y)$ decreases. Thus $P$ is increasing and submodular on the two sets of variables together. Also $P\le0$.
+
+For $g\ge2$, a term with $G_y=g$ gives an increase of at least $1-f(v_B)$ upon buying $y$. The same term contributes only through the much smaller change in $f(v_B)$ when a different item in $B$ is bought. Thus a few tested items can be valuable even when the total contribution is capped.
+
+We will use $P$ when the observed trial rates are high. For $b=((e_u,\tau_u))_u$ define
+\begin{equation}\label{eq:domain}
+ \cU_b=\{X:r_{e_u}(X)\ge\tau_u-d\text{ for every }u\},\qquad
+ T_b(X)=\prod_u \psi\left(1+2(r_{e_u}(X)-\tau_u)/d\right),
+\end{equation}
+where $\psi(v)=0$ for $v\le0$, $\psi(v)=3v^2-2v^3$ on $[0,1]$, and $\psi(v)=1$ for $v\ge1$. In particular $T_b=1$ when every rate reaches its threshold. Wherever $T_b>0$ the rates exceed the lower limits of $\cU_b$ by at least $d/2$.
+
+Even in this region one item can occur in many words with positive $g_\tau$. We limit its marginal value by setting, for $X\in\cU_b$,
+\begin{equation}\label{eq:deletion}
+ P^\#(X,Y)=\min_{Z\subseteq X,\ Z\in\cU_b}
+       \left[P(Z,Y)+w_h^{-6}|X\setminus Z|\right].
+\end{equation}
+Only the part of $P^\#$ near the support of $T_b$ will be needed. Let $N_h(X)=\sum_{e\in\cE_{<h}}|X\cap A_{i,e}|$. The contribution of $h,b$ before multiplication by its weight is
+\begin{equation}\label{eq:branch}
+ V_{h,b}(X,Y)=Q(Y)+T_b(X)\big(P^\#(X,Y)-Q(Y)\big)
+       +w_h^{-3}\left(2N_h(X)-\frac{N_h(X)^2}{2M}\right).
+\end{equation}
+A term multiplied by $T_b=0$ is taken to be zero, including outside $\cU_b$.
+
+\begin{lemma}\label{lem:submod}
+Suppose that $N_h([m])\le M$ and, for every $X\in\cU_b$,
+\begin{equation}\label{eq:small}
+ \sum_{y\in B}G_y(X)\le w_h^{-11}M .
+\end{equation}
+For sufficiently large $n$ and then $m$, $V_{h,b}$ is increasing and submodular, and $|V_{h,b}|\le5w_h^{-3}M$.
+\end{lemma}
+
+\begin{proof}
+On $\cU_b$ we have $-w_h^{-11}M\le P\le0$. Thus any minimum in \eqref{eq:deletion} deletes at most $w_h^{-5}M$ items, by comparison with $Z=X$. To check the marginal inequalities it suffices to work on a square formed by adding two distinct items to a bundle. A single addition is treated in the same way. If $T_b$ vanishes at the top, the claim follows from concavity of the two remaining functions of counts.
+
+Otherwise all vertices belong to $\cU_b$. Even after removing $2w_h^{-5}M+2$ items from the top $X$ the rates remain in $\cU_b$, by \eqref{eq:separation}. Hence the union and intersection of minimizers at the two incomparable vertices are allowed at the top and bottom, respectively. The two deletion costs sum to the costs of these comparison choices by the modularity of cardinality, and submodularity of $P$ gives submodularity of $P^\#$ on the square. For an addition to $X$, dropping the new item from the upper minimizer if present gives monotonicity, and reusing the lower minimizer bounds the marginal by $w_h^{-6}$. For an addition to $Y$, monotonicity follows from that of $P$.
+
+Every $Y$ marginal of $P^\#$ is at most that of $Q$. Indeed, use the old minimizer $Z$ to bound the increase. Adding an item in $B$ increases $P(Z,Y)$ by at most
+\[
+ 1-f(v_B)+\left(\sum_{y\in B}\chi(G_y(Z))\right)
+ \big[f(v_B+1/L_h)-f(v_B)\big].
+\]
+The sum is at most $L_h$ by \eqref{eq:small}. For $L_h\ge1$,
+$1-f(v_B)\le L_h[f(v_B+1/L_h)-f(v_B)]$, as follows from the quadratic formula for $f$. An addition outside $B$ has no effect. Since $T_b$ increases with $X$, the $Y$ marginals of $Q+T_b(P^\#-Q)$ are nonnegative and decrease in both sets of variables.
+
+For additions to $X$, the first and mixed second differences of $T_b$ are bounded in absolute value by $O(w_h/M)$ and $O(w_h^2/M^2)$, by \eqref{eq:separation} and the Lipschitz derivative of $\psi$. We have $|P^\#-Q|\le3L_h$. Thus the first differences of $T_b(P^\#-Q)$ in $X$ are at least $-O(w_h^{-5})$. For clarity, write $T=T_b$ and $U=P^\#-Q$ on this square, with subscripts $0,1,2,12$ for its four vertices and $\Delta_{12}$ for the mixed second difference. Then
+\[
+ \Delta_{12}(TU)=T_{12}\Delta_{12}U+(T_{12}-T_1)(U_1-U_0)
+ +(T_{12}-T_2)(U_2-U_0)+U_0\Delta_{12}T .
+\]
+The first term is nonpositive. Using the marginal bound from the deletion charge, the remaining terms are bounded above in sum by
+\[
+ O\left(\frac{w_h}{M}w_h^{-6}+\frac{w_h^2}{M^2}L_h\right)
+ =O(w_h^{-4}/M).
+\]
+These bounds are needed only for additions counted by $N_h$. Other $X$ coordinates have no effect, since deleting any of them never improves the minimum. The last term of \eqref{eq:branch} has marginal at least $w_h^{-3}$ on the counted items and mixed second difference $-w_h^{-3}/M$ there. This proves the required inequalities. The value bound follows from \eqref{eq:branch}.
+\end{proof}
+
+Let $B_*=\sum_h|\cB_h|$ and $\delta=1/(16R)$. An owned item $x$ of label $(s,k,j)$ has additive coefficient $c_x=w_k(1+\delta(4s+\ind{x\text{ is a trial}}))$. Define the score
+\begin{equation}\label{eq:score}
+ V_i(S)=\sum_{x\in X}c_x+|Y|-\frac{1}{2B_*}\sum_{h,b}|Y\cap B_{i,h,b}|
+              +\sum_{h,b}8w_h V_{h,b}(X,Y).
+\end{equation}
+The small deduction for eligibility will let us bound the number of purchases from $B$ that have no edge. Whenever \cref{lem:submod} applies throughout, the score is increasing and submodular and its last sum is bounded in absolute value by $\on M$.
+
+For the report put $s_m=m\lceil\sqrt m\rceil$ and
+\begin{equation}\label{eq:round}
+ v_i(S)=\lfloor s_m(V_i(S)-V_i(\varnothing))\rfloor+2m|S|-|S|^2 .
+\end{equation}
+If this function is not normalized, monotone and submodular with values in $[0,m^3]$, the report is identically zero. This convention depends only on the bidder's own data. On the event of \cref{lem:submod} for all the tuples, \eqref{eq:round} passes these checks for all sufficiently large $m$. Indeed, the rounding changes a mixed second difference by less than two, the last two terms contribute $-2$, and the score is bounded by $O_n(m)$. In units of $s_m$ the difference from the normalized score is $O(\sqrt m)$ uniformly in the bundle.
+
+\section{Purchases on the word lists}\label{sec:lists}
+
+Define the \emph{true score} $V_i^0$ by using only true rows in \eqref{eq:G} and using \eqref{eq:P} directly in place of $P^\#$ in \eqref{eq:branch}. This score is determined by the item data. Since each summand of \eqref{eq:P} decreases with $G_y$, we have
+\begin{equation}\label{eq:upper}
+ V_i(S)\le V_i^0(S)\qquad\text{for every }S.
+\end{equation}
+We show that equality holds with high probability on a bundle selected without using the bidder's false words or rows. Uniformity over the deletions in \eqref{eq:deletion} is needed even for a single selected bundle.
+
+\begin{lemma}\label{lem:words}
+With high probability the following assertions hold.
+\begin{enumerate}
+\item For every $i,e,X,\tau$ with $r_e(X)\ge\tau-d$, the number of false words for label $e$, over all names, with $D_\tau(X,W)>d^2$ is $O(U_e/l_e)$.
+\item For each $i,e$ and each $A\subseteq A_{i,e}$ of size at most $\kappa U_e$, the number of false words for label $e$ having at least $d^2 l_e/4$ nonblank entries on $A$ is $O(|A|/l_e)$, where $\kappa>0$ depends only on $D$.
+\end{enumerate}
+In addition, suppose $S$ is selected independently of bidder $i$'s false words conditional on the item data and true indices. With high probability, for $X$ its owned part, every false word for $i$ satisfies $D_\tau(X,W)\le d^2/2$ whenever $r_e(X)\ge\tau-d$.
+\end{lemma}
+
+\begin{proof}
+All sizes $|A_{i,e}|$ are $(1+\om)U_e$ with high probability. Fix an owner $i$, a label $e\in\cE_s$ and a name $a\ne i$. Conditional on the item data, the nonblank letter probabilities at $x\in A_{i,e}$ are $\mu_s/n$ times a measure $\nu_x$ on $\cK_{i,a,s}$. This measure is zero when $a\in H_x$ or there are too few partners, and otherwise is uniform on the $(t_s-1)$-subsets of $F_x$. Let $\nu$ be uniform on $\cK_{i,a,s}$. For every function $u:\cK_{i,a,s}\to\{-1,1\}$,
+\begin{equation}\label{eq:eligible}
+ \E|\nu_x(u)-\nu(u)|=\on
+\end{equation}
+conditional on $x$ being a trial item of type $e$, uniformly in $u$. To see this, the chance of $a\in H_x$ is $\theta$. Conditional on its absence, each of the $n-2$ possible partners belongs to $F_x$ independently with probability $\theta q_s^{|\cB_s|}$. The mean size tends to infinity, since the reciprocal probability is a fixed power of $w_1$. Given size $k\ge t_s-1$, the set is uniform and the average of $u$ over its $(t_s-1)$-subsets is unbiased. For $k\ge1$ the variance is $O(1/k)$. Indeed, two independently drawn subsets of size $t_s-1$ from this set intersect with probability $O(1/k)$, and conditional on disjointness they are uniform disjoint subsets of the original population. Their joint law differs from that of independent uniform subsets by $O(1/n)$ in total variation. For $t_s=1$ the average is deterministic on $a\notin H_x$.
+
+At fixed $n$ the sign functions are a finite family. Applying the law of large numbers to the absolute deviations in \eqref{eq:eligible} gives, simultaneously for all $X$,
+\[
+ \left\|\frac1{U_e}\sum_{x\in X\cap A_{i,e}}\nu_x-r_e(X)\nu\right\|_1
+ \le\max_u \frac1{U_e}\sum_{x\in A_{i,e}}|\nu_x(u)-\nu(u)|\le\err.
+\]
+The first measure in this difference is the conditional mean of the letter counts of a false word on $X$, divided by $l_e$. For fixed $X$ the counts are sums of independent indicators, with expected total at most $2l_e$. Bernstein's inequality applied to every signed sum gives, conditional on these item data, probability at most $\exp(-c l_e)$ of an $\ell^1$ deviation greater than $d^2/4$ in the normalized counts. Here $c>0$ depends only on $D$ and the finite number of sign functions is absorbed by taking $m$ large. If $r_e(X)\ge\tau-d$, then
+\[
+ D_\tau(X,W)\le\av_K|r_e(X)-b_K(X,W)|.
+\]
+Consequently the probability of $D_\tau>d^2/2$ is at most $\exp(-c l_e)$, decreasing $c$ if necessary.
+
+There are at most $n k_e$ words at this label. Since $\log(n k_e)\le 2l_e/w_1$ for large $m$, the assertion for $S$ follows by conditioning on it. For the uniform assertion, at a fixed $X$ the false words are independent. The probability of $b$ or more violations is at most $(n k_e)^b\exp(-c b l_e)$. Taking $b=\lceil C_1 U_e/l_e\rceil$ for a sufficiently large constant $C_1$ absorbs the at most $2^{2U_e}$ subsets of trial items, proving the first assertion.
+
+For the second assertion put $\xi=d^2/4$. At $k$ specified positions, the number of nonblank letters of a false word is dominated by a binomial variable of mean $k l_e/U_e$. The probability of at least $\xi l_e$ such letters is at most $(\mathrm e k/(\xi U_e))^{\xi l_e}$. There is nothing to prove for $k<\xi l_e$. For $\xi l_e\le k\le\kappa U_e$ take $b=\lceil C_2 k/l_e\rceil$. The probability bound after choosing the positions and the words is
+\[
+ \left(\frac{2\mathrm e U_e}{k}\right)^k
+ \exp\left(\frac{2 b l_e}{w_1}\right)
+ \left(\frac{\mathrm e k}{\xi U_e}\right)^{\xi b l_e}.
+\]
+For small enough $\kappa$ and large enough $C_2$, this is at most $\exp(-k)$ throughout the stated range. Summing over $k$ proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:rows}
+Fix any constant $C_3$ depending only on $D$. With high probability, for every bidder, level $h$, tuple $b$, and collection $\mathcal W$ of false words of labels in $\cE_{<h}$ with
+\[
+ A(\mathcal W)=\sum_{W\in\mathcal W} l_{e(W)}\le C_3 M,
+\]
+the total number of ones on all false rows at $h,b$ using only words in $\mathcal W$ and true words is at most $w_h^{-12}A(\mathcal W)$. Words are counted by their list positions.
+\end{lemma}
+
+\begin{proof}
+Only nonempty collections matter. By \eqref{eq:separation} each has at most $C_3 n w_h$ words. The number of rows in question is at most $n^{3D}$ for large $n$, since the number of slots is at most $D-1$ and the true words contribute only one choice per name and label. Conditional on the indices, the entries of those false rows are independent with probability \eqref{eq:falseprob}. For $A=A(\mathcal W)\ge M/(n w_h)$ a binomial upper tail bound gives
+\[
+ \Prb\{\text{more than }w_h^{-12}A\text{ ones}\}
+ \le \left(\frac{\mathrm e m n^{3D}\exp(-w_h^{20})}{w_h^{-12} A}\right)^{w_h^{-12} A}
+ \le \exp(-w_h^8 A/2).
+\]
+For specified counts by name and label, there are at most $\exp(2A/w_1)$ choices of the words. The number of count vectors is bounded at fixed $n$ independently of $m$. This proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:agreement}
+With high probability \cref{lem:submod} applies to all bidders and tuples. If $S$ is selected independently of bidder $i$'s false words and rows conditional on the item data and indices, then with high probability $V_i(S)=V_i^0(S)$.
+\end{proposition}
+
+\begin{proof}
+The expected number of owned items per bidder is $M\sum_s1/w_s$, so $N_h([m])\le M$ with high probability. The quantities $g_\tau$ and all products of at most $D-1$ of them are bounded by constants depending only on $D$. On $\cU_b$, \cref{lem:words} shows that all positive products in \eqref{eq:G} use a collection of false words of total $A(\mathcal W)=O(M)$, together with true words. By \cref{lem:rows} and \eqref{eq:truecounts},
+\[
+ \sum_{y\in B}G_y(X)=O((w_h^{-12}+w_h^{-51})M).
+\]
+This proves \eqref{eq:small} for large $n$.
+
+Write $P^0$ for \eqref{eq:P} with only true rows. Its change upon adding a single owned item is between zero and $O(w_h^{-50})$. In fact, the item can have a nonblank letter in at most one true word, for some label $e$ and name $a$. Changing its purchase changes any corresponding $g_\tau$ by $O(1/l_e)$, by the average in \eqref{eq:gate}. Only edges containing both $i$ and $a$ can be affected, so the bound follows from \eqref{eq:truecounts} and \eqref{eq:separation}.
+
+Consider a tuple with $T_b(X)>0$ at the selected $S$. With high probability all its false words have $D_\tau(X,W)\le d^2/2$ by \cref{lem:words}. For a minimizer $Z$ in \eqref{eq:deletion}, put $A'=X\setminus Z$. We know $|A'|\le w_h^{-5}M$. Any false word used with positive $g_\tau$ at $Z$ has at least $d^2 l_e/4$ nonblank entries on $A'\cap A_{i,e}$, since one entry changes $D_\tau$ by at most $2/l_e$. The second assertion of \cref{lem:words} applies by \eqref{eq:separation}. Hence the collection of all such words has $A(\mathcal W)=O(|A'|)$. The summands of $P$ as functions of $G_y$ are $1$-Lipschitz. By \cref{lem:rows},
+\[
+ P(Z,Y)\ge P^0(Z,Y)-O(w_h^{-12})|A'|
+          \ge P^0(X,Y)-O(w_h^{-12}+w_h^{-50})|A'|.
+\]
+The deletion charge dominates this loss. At $Z=X$ there is no false contribution, so $P^\#(X,Y)=P^0(X,Y)$. This suffices for every tuple in \eqref{eq:branch}, proving equality.
+\end{proof}
+
+\section{Information available to a bidder's menu}\label{sec:hide}
+
+Use \cref{lem:menu} with $H=m^3$ and divide the resulting prices by $s_m$. Denote the price function of bidder $i$ in these units by $p_i$. For one item $x$ let $E_{i,x}$ consist of the following part of the item data.
+\begin{itemize}
+\item If another bidder owns $x$, record that owner, label and trial designation. Otherwise record just that no other bidder owns it.
+\item Record all final eligibility marks of bidders other than $i$ and all edges not containing $i$. An edge containing $i$ and an absent edge give the same entry.
+\item On a trial item of another owner record $H_x,F_x$ and all true letters of the owner there except the one for center $i$.
+\end{itemize}
+In particular, on $i$'s own items and on pool items, the trial designations and the orientations of the edges are absent from this information. We write $E_i=(E_{i,x})_{x\in[m]}$.
+
+\begin{proposition}\label{prop:hide}
+For sufficiently small $\gamma>0$ depending only on $D,n$, suppose $C\le\exp(\gamma m)$. There is a price function $\bar p_i$ generated from $E_i$ and independent randomness such that replacing $p_i$ by $\bar p_i$ changes its joint law with the item data and bidder $i$'s own lists, arrays and indices by $\om$ in total variation.
+\end{proposition}
+
+\begin{proof}
+For an opponent $b\ne i$ and a label $e\in\cE_s$, we make one replacement in the data used to compute $b$'s report. Replace the true word in $b$'s list for $i,e$ by an independent false word with the specified conditional law. Also replace by independent false entries all true rows of $b$ in which the slot for name $i$ uses this label. These rows occur only at levels $h>s$. The item data themselves are retained. Make these replacements in increasing order of $s$, breaking ties arbitrarily.
+
+We explain one step, with $J=J_{b,i,e}$. The side information in \cref{lem:index} will leave random the true word for this step, $J$, and the entries of the list and rows in the following array. Coordinate $Z_j$ contains the word at index $j$ and all rows of $b$ in which bidder $i$ has index $j$ for label $e$ and every other slot uses its true index. There are no repeated names in a group, so these coordinates are disjoint. Rows with some other slot false have independent entries and can be included in the side information. All indices other than $J$ are fixed.
+
+The only item data that need to be left undetermined are on $b$'s trial items of label $e$ with $i\notin H_x$. There we fix the initial marks, $H_x,F_x$, all the letters for other centers and all other levels. When a different center was selected there is no choice left. Otherwise the undetermined data are precisely the possible choice of $i$ and its partners, and the consequences for the edge and $i$'s final marks. They are recovered from the designated word. The initial marks of $i$ on these positions have no effect on the choice. On positions with $i\in H_x$ the word is necessarily blank. We fix all remaining item data.
+
+Here it is important that, apart from the array, the current opponents' reports can be computed without knowing the undetermined letters. On a position with center $i$ the partners were already fully eligible. No other center can use $i$ as a partner there since $i\notin H_x$. The owner's other word lists use only $H_x,F_x$ and their own true letters. An opponent using the newly formed edge in a level-$s$ row would have to be a partner on it, thus would have a slot for $i$ with a label of rank strictly less than $s$. Every such true row has already been replaced. For a singleton edge the only bidder on it is $i$. It follows that all random choices outside the array needed by the opponents can be fixed with laws independent of the remaining letters. We may likewise fix the independent random choices for $i$'s own lists and arrays, reconstructing their true entries and her final marks after the designated word is known. In particular, $J$ is still uniform and the function computing the price from the side information and the array has no separate access to $J$.
+
+Under the reference law every coordinate consists of an independently drawn false word and independent false rows. In the current experiment only $Z_J$ has a changed law. Its rows are fixed by the side information, since they concern later levels. To bound the density of its word, consider a position at which $i$ is a possible center and put $p=\mu_s/n$. If another center is recorded, the conditional letter is blank, with likelihood ratio $(1-p)^{-1}$ against the reference. Otherwise, if $r$ other centers were possible, the conditional nonblank probability is $p/(1-rp)$, and the partners have exactly the reference conditional law. Thus a nonblank letter has likelihood ratio at most $(1-\mu_s)^{-1}$, and a blank in this case has ratio at most one.
+
+With high probability the numbers of letters of other centers and of center $i$ on these items are at most $2\mu_s U_e$ and $2l_e$, respectively, by independence across items. The log density of the designated word is then $O(\mu_s l_e)$. For the rows at any $h>s$ there are at most $O(n^D m)$ entries and, by \eqref{eq:truecounts}, at most $O(w_h^{-51}M/n)$ ones. Indeed, each one requires an edge containing both $i$ and $b$, and each such edge contributes at most one true row per tuple. By \eqref{eq:falseprob} the total log density, including the word, is at most
+\begin{equation}\label{eq:density}
+ O\left(\mu_s l_e+\sum_{h>s}
+ \left[w_h^{-31}M/n+n^D m\exp(-w_h^{20})\right]\right)
+ \le \frac{l_e}{10w_1}
+\end{equation}
+for sufficiently large $n$. The last inequality uses $l_e=\rho_e w_s^{-51}M/n$ and $w_{s+1}=w_s^{100}$. In particular, the $n^D$ possible groups cost little for zero entries, while only the much smaller number of observed edges contributes to the cost for ones.
+
+In \cref{lem:index} we can take $K=k_e$, $A=\exp(l_e/(10w_1))$, and $B=(m^3+1)(C+m+1)\log 2$. Choose
+\[
+ 0<\gamma<\min_e \frac{l_e}{10mw_1}.
+\]
+This is a fixed positive choice for each $n$. The lemma and \eqref{eq:density} give distance $\om$. Using a fresh reference array in the price computation is equivalent in joint law to the stated replacement, since none of the undesignated coordinates are needed in the retained data. This comparison retains the designated word as data, even though an independent word is now used at its index in the price computation. This distinction allows the bidder's own array entries to remain unchanged. The number of steps is independent of $m$. At the end every opponent's list for $i$ consists of false words, and every row with a slot for $i$ consists of false entries. All remaining inputs to the price computation can be sampled from $E_i$ and independent randomness, which proves the assertion.
+\end{proof}
+
+The replacements are made separately for each bidder's menu. We will transfer statements about one bidder back to her original menu before summing over bidders. This avoids any requirement that allocations at the different replaced menus be feasible together.
+
+\section{Comparing purchases at a fixed menu}\label{sec:comparison}
+
+For a bidder $i$, a bundle $S$ and an event $C$ in the state space of one item, define
+\begin{equation}\label{eq:beta}
+ \beta_i(C;S)=\frac{\#\{x\in S:C\text{ holds at }x\}}{m\Prb(C)}
+\end{equation}
+when $\Prb(C)>0$. We will compare these rates for the actual allocation. The comparison uses marginal values at the empirical counts of that allocation. This point requires care, since changing one item can also change the value assigned to the other items.
+
+\subsection{A comparison of two conditional laws}
+
+Write $\Omega$ for the finite support of the item state, $\omega_x$ for the state at $x$, and $\lambda$ for its law. Set $z_\omega(S)=m^{-1}\#\{x\in S:\omega_x=\omega\}$, and let $z(S)$ denote the resulting vector. There is a function $V$ on $[0,1]^\Omega$ with Lipschitz gradient, depending on $n,D,i$, such that with high probability
+\begin{equation}\label{eq:smooth}
+ \sup_S|V_i^0(S)-mV(z(S))|=o_m(m).
+\end{equation}
+To specify $V$, use the true score divided by $m$, representing each purchase count divided by $m$ as a sum of coordinates. For the only terms involving unpurchased items, group the summands of $P^0$ according to the level-$h$ edge $G$ containing $i$. Its contribution divided by $m$ is
+\begin{equation}\label{eq:edgevalue}
+ c_G\big[\chi(g_G)f(v_B)-g_G\big]+z_G \chi(g_G)(1-f(v_B)).
+\end{equation}
+Here $g_G$ is twice the product of the true word factors for that group, $c_G$ is the frequency of the edge among all items, and $z_G$ its frequency among purchased items, both with denominator $m$. All items on this edge are eligible and unowned by $i$. In $V$ replace $c_G$ by the probability of that edge. This proves \eqref{eq:smooth} by concentration of the finitely many frequencies. The squared positive parts and cubic interpolations used in the definitions have Lipschitz first derivatives on compact intervals. All normalizations of counts in $V$ are positive constants at fixed $n$, giving the stated smoothness.
+
+\begin{lemma}\label{lem:compare}
+Fix $\zeta>0$ independent of $m$. With high probability the following holds simultaneously for all events $C,C'\subseteq\Omega$ of positive probability, for the actual bundle $S_i$ and $z=z(S_i)$. If
+\begin{equation}\label{eq:gradientgap}
+ \partial_{\omega'}V(z)\ge\partial_\omega V(z)+\zeta
+ \quad\text{whenever }\omega\in C,\ \omega'\in C',\
+ E_i(\omega)=E_i(\omega'),
+\end{equation}
+where $E_i(\omega)$ denotes the visible state of one item, then
+\begin{equation}\label{eq:ratecompare}
+ \beta_i(C';S_i)\ \ge\ \beta_i(C;S_i)
+ -\TV\big(\Law(E_i(\omega)\mid C),\Law(E_i(\omega)\mid C')\big)-\om .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First use $\bar p_i$. Let $S^*$ maximize $V_i^0-\bar p_i$ with a fixed tie rule. Conditional on the item data and the true indices, it is independent of $i$'s false words and rows. By \cref{prop:agreement} and \eqref{eq:upper}, $V_i(S^*)=V_i^0(S^*)$ with high probability and $V_i\le V_i^0$ everywhere. Thus every bundle maximizing $v_i/s_m-\bar p_i$ is within $o_m(m)$ of maximizing $mV(z(S))-\bar p_i(S)$, by \eqref{eq:round} and \eqref{eq:smooth}.
+
+Condition on $E_i$ and all independent randomness used to generate $\bar p_i$. The item states are still independent with their respective conditional laws. We use two quadratic lower bounds with the same tangent. For a grid point $z\in\{0,1/m,\ldots,1\}^\Omega$ and $u=K,2K$ define
+\[
+ F_u(z)=\max_S\left\{m\left[V(z)+\nabla V(z)\cdot(z(S)-z)
+                   -u\|z(S)-z\|_2^2\right]-\bar p_i(S)\right\},
+\]
+where $K>0$ exceeds the Lipschitz constant of $\nabla V$. Both expressions inside the maximum are lower bounds on the smooth objective, with equality at a bundle having vector $z$. For each fixed grid point and $u$, changing one item state changes $F_u(z)$ by $O_n(1)$. By the bounded differences inequality, with high probability both maxima differ from their respective conditional means by at most $m^{2/3}$ simultaneously over the grid, whose size is polynomial in $m$ at fixed $n$.
+
+Let $\mathbb P_*$ and $\mathbb E_*$ denote probability and expectation for a new draw of the item states given the visible states, with the menu fixed. For each grid point let $S_z$ attain $F_{2K}(z)$ with a fixed tie rule. At any realized bundle $S$ maximizing $v_i/s_m-\bar p_i$, take the grid point $z=z(S)$. Then
+\[
+ 0\le F_K(z)-F_{2K}(z)\le
+ \max_A\{mV(z(A))-\bar p_i(A)\}-[mV(z)-\bar p_i(S)]=o_m(m).
+\]
+By simultaneous concentration we obtain $\mathbb E_*[F_K(z)-F_{2K}(z)]=o_m(m)$ at each such grid point. Here $z$ is a parameter of the two maxima. No condition on the maximizing bundle is imposed on the new draw. Evaluating the first maximum at the optimizer of the second gives
+\begin{equation}\label{eq:closeness}
+ K\mathbb E_*\|z(S_z)-z\|_2^2
+ \le m^{-1}\mathbb E_*[F_K(z)-F_{2K}(z)]=\om .
+\end{equation}
+All bounds here are uniform over the indicated grid points. In particular $z$ can now be held fixed while using the conditional law of the data.
+
+At position $x$, couple two admissible states $\omega,\omega'$ with the same visible state by keeping all other items unchanged. If $x\in S_z$ in the first case, changing to $\omega'$ increases the objective of this bundle in $F_{2K}$ by at least
+\[
+ \partial_{\omega'}V(z)-\partial_\omega V(z)
+       -4K\sqrt2\,\|z(S_z)-z\|_2-4K/m .
+\]
+All bundles omitting $x$ keep their objective. Thus under \eqref{eq:gradientgap} the purchase is preserved except when the last two error terms are at least $\zeta$. By \eqref{eq:closeness} the probability of this exception under $\mathbb P_*$ is $\om$, uniformly even after conditioning the state at $x$ to be $\omega$. Indeed, at fixed $n$ the positive probabilities $\Prb(\omega_x=\omega\mid E_{i,x})$ are bounded below by a positive constant, and the conditioning does not affect the other item states.
+
+For an event $C$ we have
+\[
+ \mathbb E_*\beta_i(C;S_z)=\sum_{x:q_C(x)>0}q_C(x)
+       \mathbb P_*(x\in S_z\mid \omega_x\in C),\qquad
+ q_C(x)=\frac{\Prb(C\mid E_{i,x})}{m\Prb(C)} .
+\]
+The sum of these weights is $1+\om$ with high probability. The sum of $(q_C(x)-q_{C'}(x))_+$ equals the total variation distance in \eqref{eq:ratecompare} up to $\om$, by the empirical frequencies of the visible states and Bayes' rule. All such assertions hold simultaneously since $\Omega$ is finite. At positions with both weights positive the single-item comparison applies to every pair of consistent states in the two events. Multiplying by $\min(q_C(x),q_{C'}(x))$ and summing loses at most the positive weight difference computed above, in addition to $\om$. By \eqref{eq:closeness} the conditional expected purchase rates for $S_z$ differ by $\om$ from those computed at $z$. This proves \eqref{eq:ratecompare} for every maximizing bundle at the replaced menu.
+
+The statement just proved depends only on the price function, the item data, and the bidder's own lists and arrays. By \cref{prop:hide} it holds with high probability at $p_i$. The actual allocation is a maximizer there by \cref{lem:menu}.
+\end{proof}
+
+\subsection{Marginal values and eligible purchases}
+
+We give the bounds on the derivatives in \cref{lem:compare} at any empirical purchase vector on the event that all item-state frequencies differ from their probabilities by $\om$. In these derivatives a coordinate corresponds to buying one more item in that state, with the total frequencies in \eqref{eq:edgevalue} held fixed.
+
+For an owned item the derivative is
+\begin{equation}\label{eq:ownerder}
+ c_x+\err .
+\end{equation}
+To verify this, the $P^0$ part has derivative $O(w_h^{-50})+\om$ at each later level, by the same one-letter estimate as in \cref{prop:agreement}, with total edge counts replaced by their means. The derivatives of $T_b$ per item are $O(w_h/M)$, and $|P^0|+Q=O(L_h)$ by \eqref{eq:truecounts} and boundedness of all true word factors. The derivative of the last term in \eqref{eq:branch} is $O(w_h^{-3})$. Multiplication by $8w_h$ and summation over the fixed number of tuples give \eqref{eq:ownerder}.
+
+For an item outside the ownership of $i$, all terms in the last sum of \eqref{eq:score} have nonnegative derivatives up to $\om$, since $z_G\le c_G+\om$ in \eqref{eq:edgevalue}. In this statement and below $c_G$ in $V$ is the probability of the edge. Two particular comparisons will be useful.
+\begin{enumerate}
+\item If $T_b=1$ and the item has no edge containing $i$ at $h$, its marginal contribution through eligibility in this tuple, before the deduction in \eqref{eq:score}, is at most
+\begin{equation}\label{eq:ordinary}
+ 8w_h\frac{2}{L_h}\sum_{G\ni i}m c_G+\om=\err.
+\end{equation}
+This uses $f'\le2$ and the expectation bound in \eqref{eq:truecounts}.
+\item If $T_b=1$, $v_B\le1/4$ and the item has an edge containing $i$ with $g_G\ge2$ in this tuple, its derivative in $V$ is at least
+\begin{equation}\label{eq:high}
+ 8w_h(1-f(v_B))-\om \ge (9/2)w_h-\om .
+\end{equation}
+Indeed, its coefficient from $z_G$ in \eqref{eq:edgevalue} uses $\chi(g_G)=1$. The additive part on $Y$ is nonnegative.
+\end{enumerate}
+All strict comparisons below can therefore use one fixed $\zeta>0$ in \cref{lem:compare}, for example $\min(\delta,1/(2B_*))/4$ for sufficiently large $n,m$.
+
+For the last comparison to be useful, the purchases in the eligibility sets must be limited. This is where the deduction in \eqref{eq:score} enters.
+
+\begin{lemma}\label{lem:fill}
+With high probability all but at most $\err n$ bidders satisfy, at their actual bundles,
+\begin{equation}\label{eq:fill}
+ |Y\cap B_{i,h,b}|\le L_h/4\qquad\text{for every }h,b\text{ with }T_b(X)=1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $i,h,b$. Among items outside $i$'s ownership, exclude those with a level-$h$ edge containing $i$ and those used by another owner for a rank-$h$ trial. On the remaining event, the level-$h$ eligibility mark of $i$ for $b$ is an independent Bernoulli variable of parameter $q_h$, conditional on all other item data apart from its own initial value. In fact, a higher-rank edge is drawn independently of initial marks and does not change this mark on the event in question. The only trial at which the mark could influence another owner's choice of partners has been excluded. The visible state is unchanged by toggling the mark.
+
+At a bundle with $T_b=1$, turning the mark off strictly increases the derivative by \eqref{eq:ordinary} and the deduction $1/(2B_*)$ in \eqref{eq:score}. Apply \cref{lem:compare} to the two states of the mark, pairing identical remaining data. Equivalently, one may apply it separately for each possible choice of the remaining data and sum. The number of purchased marked items on the remaining event is at most $q_h |S_i|+o_m(m)$. Thus, writing $D_{i,h}$ for the number of rank-$h$ trial items of others allocated to $i$, we have
+\[
+ |Y\cap B|\le q_h |S_i|+N_{i,h}+D_{i,h}+o_m(m)
+ \quad\text{whenever }T_b=1 .
+\]
+Now $\sum_i |S_i|\le m$ and $\sum_i D_{i,h}\le (\pi_h/w_h+\om)m$ with high probability, by feasibility and concentration of the total number of trials. For each tuple the number of violations of \eqref{eq:fill} divided by $n$ is at most
+\[
+ 4w_h^6\big(q_h+O(w_h^{-51})+\pi_h/w_h\big)+\om=\err.
+\]
+There are only finitely many tuples in terms of $D$, proving the lemma.
+\end{proof}
+
+\subsection{Passing from one rank to the next}
+
+For a fixed bidder $i$ henceforth abbreviate $\beta_i(C;S_i)$ by $\beta(C)$, and write $\beta_e$ for the rate on items of owner $i$ and label $e$. The rates lie in $[0,1+\om]$ simultaneously with high probability by concentration. All quantities referring to purchases in the rest of the proof are evaluated at the actual allocation.
+
+Let $\cI_s\subseteq[n]\setminus\{i\}$ consist of the names $a$ for which, at some $e\in\cE_{<s}$ and threshold $\tau$ with $r_e(X)\ge\tau$, the true word for $i,a,e$ has $g_\tau(X,W)\ge2$. These sets are increasing in $s$. An edge at $s$ containing $i$ whose other members all belong to $\cI_s$ has a tuple with $T_b=1$ and $g_G\ge2$, by choosing one witnessing pair for each of the other members. The same conclusion holds for the singleton edge by the factor two in \eqref{eq:G}.
+
+\begin{lemma}\label{lem:step}
+With high probability the following inequalities hold simultaneously for $e=(s,k,j)$ with $s<R$. When the next rank includes a test at $s$, we have
+\begin{equation}\label{eq:promote}
+ \beta_{(s+1,k,j)}
+ \ \ge\ \left(1-\frac{\binom{|\cI_{s+1}|}{t_s}}{\binom{n-1}{t_s}}\right)\beta_e
+       -10D d-\err .
+\end{equation}
+When $j=0$ we also have
+\begin{equation}\label{eq:omit}
+ \beta_{(s+1,k,s)}\ge\beta_{(s,k,0)}-\err .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Conditional on $i$ being the owner, the visible state consists of the other bidders' marks and the unordered edges. At rank $s$ the law of these data on a trial item differs from that on a nontrial item of the same label by at most $\mu_s$ in total variation. They can be generated identically except when a center is selected. The trial has strictly greater derivative by \eqref{eq:ownerder}. By \cref{lem:compare}, the trial rate is at least the nontrial rate up to $\err$. Since $\beta_e$ is their weighted average, this gives
+\begin{equation}\label{eq:trial}
+ r_e(X)\ge\beta_e-\err .
+\end{equation}
+The label in \eqref{eq:omit} has the same edge requirements below $s$ as the old one, with no edge required at $s$. Disregarding the two possible trials costs at most $\mu_s+\mu_{s+1}$ in total variation. Its derivative is strictly larger even when the old item was a trial and the new one is not. This proves \eqref{eq:omit}.
+
+Now fix a set $G\subseteq[n]\setminus\{i\}$ of size $t_s$ and $a\in G$. Write $K=G\setminus\{a\}$. Compare an old trial of label $e$ with center $a$ and partners $K$ to an item of label $(s+1,k,j)$ with required edge $G$ at level $s$. Their visible laws differ by $\on$. To see this, in the old trial $a$ is outside $H_x$ and is made fully eligible, and $K$ is a uniform subset of the fully eligible bidders in $H_x$. For comparison, exclude $a$ from $H_x$, force $a$ fully eligible, and condition all members of $K$ to be in $H_x$ and fully eligible. After forgetting $H_x$ the resulting law of the opponents' marks is exactly the law with $G$ forced fully eligible. The true conditional trial law reweights this distribution, before forgetting $H_x$, in proportion to
+\[
+ \binom{t_s-1+Z}{t_s-1}^{-1},
+ \qquad Z\sim\operatorname{Bin}(n-1-t_s,\theta q_s^{|\cB_s|}).
+\]
+The choice of center has constant probability $\mu_s/n$ whenever it is possible. For $t_s=1$ the weight is one. Otherwise the mean of $Z$ tends to infinity and the weight divided by its expectation tends to one in $L^1$. Indeed on $|Z-\E Z|\le(\E Z)^{2/3}$ its relative variation is $\on$, and the complementary probability is exponentially small in $(\E Z)^{1/3}$ while the inverse typical weight is polynomial in $\E Z$. The extra possible trial at rank $s+1$ costs at most $\mu_{s+1}$ in variation. This comparison is uniform in $G,a$.
+
+Write $\beta'_G$ for the purchase rate for the new label conditional on edge $G$, and $b_{a,K}=b_K(X,W)$ for the old true word for $a,e$. For the event $C$ specifying the old owner, label, trial, center and partners we have $m\Prb(C)\le l_e/|\cK_{i,a,s}|$ by symmetry and the center probability. Thus $\beta(C)\ge b_{a,K}$. The strict rise in derivative and \cref{lem:compare} give
+\begin{equation}\label{eq:letter}
+ \beta'_G\ge b_{a,K}-\err.
+\end{equation}
+If $r_e(X)\ge d$, choose the largest grid threshold $\tau\le r_e(X)$. Then $r_e(X)\le\tau+d+\om$. For $a\notin\cI_{s+1}$ the true word has $g_\tau<2$, so $D_\tau<2d^2$. By Cauchy--Schwarz and \eqref{eq:trial},
+\[
+ \av_K(\beta_e-b_{a,K})_+ \le (3+\sqrt2)d+\err .
+\]
+For $r_e(X)<d$ the same bound follows directly from \eqref{eq:trial}. For every $G$ not contained in $\cI_{s+1}$ we may use any $a\in G\setminus\cI_{s+1}$ in \eqref{eq:letter}. Bounding the total loss by summing the positive parts over all such names costs a factor at most
+\[
+ \frac{(n-1)\binom{n-2}{t_s-1}}{\binom{n-1}{t_s}}=t_s.
+\]
+The required edge of the new label is uniform. We use the trivial lower bound zero on the groups contained in $\cI_{s+1}$ and average over the rest to obtain \eqref{eq:promote}. We use $\cI_{s+1}$ here because a shortage at $s$ may itself add a name to this set. An edge used for its high marginal at $s$ requires all the other names to be in the earlier set $\cI_s$.
+\end{proof}
+
+\section{The welfare bound}\label{sec:welfare}
+
+Fix a bidder satisfying \eqref{eq:fill}, so $v_B\le1/4$ at every tuple with $T_b=1$. Write $\alpha_s=|\cI_s|/(n-1)$ and $\beta^{\rm pool}_r$ for her purchase rate on items in the pool of rank $r$.
+
+\begin{lemma}\label{lem:pool}
+For $k\le j<r$, consider the event $C_{r,j}$ that an item is in the pool at rank $r$, its sole edge containing $i$ is at $j$, and the other members of that edge belong to $\cI_j$. If $t_j=1$ or $\alpha_j\ge H_*^{-1/D}$, then with high probability, simultaneously for the indicated choices,
+\[
+ \beta(C_{r,j})\ge \beta_{(r,k,j)}-\err .
+\]
+Here an event involving $\cI_j$ is evaluated by using the realized set as a fixed subset of names in \eqref{eq:beta}.
+\end{lemma}
+
+\begin{proof}
+Fix a set $I$ in place of $\cI_j$. All other edges of the pool item have exactly the law of the required edges of an owned item of label $(r,k,j)$. The level-$j$ edge is invisible. The only differences in the visible state are the possible trial at rank $r$, costing at most $\mu_r$ in variation, and the forced eligibility of a uniform $(t_j-1)$-subset of $I$ at level $j$. For a singleton there is no such change. Otherwise, under the original independent marks let $Z$ count the fully eligible members of $I$, and put $q=q_j^{|\cB_j|}$. The density for the forced marks is
+\[
+ \frac{\binom{Z}{t_j-1}}{\binom{|I|}{t_j-1}q^{t_j-1}}.
+\]
+This variable has mean one and converges to one in $L^1$ uniformly for $|I|\ge H_*^{-1/D}(n-1)$. Indeed $Z$ is binomial of mean $|I|q$ tending uniformly to infinity, so the ratio tends to one in probability, and its negative deviation from one is bounded by one. Thus the visible laws differ by $\on$ in total variation.
+
+For $I=\cI_j$ the edge has an eligible tuple with $T_b=1$ and $g_G\ge2$. By \eqref{eq:high} its derivative is strictly larger than \eqref{eq:ownerder} for the owned label, since $w_j\ge w_k$. The conclusion follows from the simultaneous assertions of \cref{lem:compare}.
+\end{proof}
+
+For a given starting rank $k$ we will use a single pool rank $r>k$, but several mutually exclusive choices of $j$. A long interval increases the probability of seeing a useful edge. It also increases the chance of a test whose members are all known, for which \eqref{eq:promote} offers no comparison. The next lemma balances the two effects.
+
+\begin{lemma}\label{lem:balance}
+For every increasing sequence $\cI_s$ there is an injective assignment $k\mapsto r>k$ on all but $O(R/D)$ starting ranks in $[R]$, with $r-k\le H_*$. Put
+\[
+ u_s=\frac{\binom{|\cI_{s+1}|}{t_s}}{\binom{n-1}{t_s}},
+ \qquad
+ b_j=t_j\frac{\binom{|\cI_j|}{t_j-1}}{\binom{n-1}{t_j-1}}.
+\]
+For each assigned pair there is a set $J\subseteq\{k,\ldots,r-1\}$ of indices satisfying the size condition in \cref{lem:pool}, with
+\begin{equation}\label{eq:balance}
+ \sum_{j\in J} b_j\ge D/96,\qquad
+ \prod_{\substack{k\le s<r\\s\ne j}}(1-u_s)\ge\exp(-4)
+ \quad(j\in J).
+\end{equation}
+The constant in the exceptional count is absolute.
+\end{lemma}
+
+\begin{proof}
+Partition the ranks into consecutive intervals according to whether $\alpha_s^D<1/H_*$ or $\alpha_s^D\in[b,2b)$ for $b=2^a/H_*$, $a=0,1,\ldots$, subdividing also at $\alpha_s=1/2$ to distinguish $\alpha_s\le1/2$ from $\alpha_s>1/2$. There are $O(1+\log H_*)$ intervals by monotonicity. On each use a constant shift $r=k+H$, discarding starting ranks for which $r$ is outside the same interval. This ensures injectivity and costs at most $O(H_*(1+\log H_*))$ ranks. Throughout, $u_s\le\alpha_{s+1}^{t_s}$.
+
+On the first interval, where $\alpha_s^D<1/H_*$, take $H=H_*$ and let $J$ be the $D$ singleton positions. Then $\sum b_j=D$ on these positions. The sum of the $u_s$ is at most $1+DH_*^{-1/D}\le2$, and each is at most $1/2$. This proves the product bound since $1-v\ge\exp(-2v)$ for $0\le v\le1/2$.
+
+In an interval with lower endpoint $b$, use
+\[
+ H=\max\{1,\lfloor1/(8b)\rfloor\}.
+\]
+When $\alpha_s>1/2$ on the interval, or $H=1$, discard starting ranks for which a singleton occurs among the $H$ positions. In these cases $H\le2^D$, so all these discards together cost at most $2^D R/P_0$. The total number of discarded ranks is $O(R/D)$ with an absolute constant.
+
+Take $J$ to consist of all positions of size $D$ among the $H$ positions. There are at least $H/3$ of them. Uniformly for $\alpha_j\ge H_*^{-1/D}$ and large $n$ we have $b_j\ge (D/2)b^{(D-1)/D}$, by expanding the ratio of binomial coefficients. Since $H\ge1/(16b)$, their sum is at least $D/96$. When $H=1$ the product is empty. For $H\ge2$, the positions of size $D$ have total $u_s$ at most $2bH\le1/4$. If singleton positions remain, each has $u_s\le1/2$ and their sum is at most
+\[
+ 1/2+(2b)^{1/D}H/P_0
+ \le 1/2+2^{1/D}D H_*^{-1/D}/8<1 .
+\]
+This gives \eqref{eq:balance}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+For one of the bidders under consideration apply \cref{lem:balance}. For each assigned pair $(k,r)$ and $j\in J$ start at the regular label $(k,k,0)$. Increase the rank one step at a time using \eqref{eq:promote}, except that at $s=j$ use \eqref{eq:omit} and retain the omission at all subsequent steps. By \cref{lem:pool} and \eqref{eq:balance},
+\[
+ \beta(C_{r,j})\ \ge\ \exp(-4)\beta_{(k,k,0)}-10DdH_*-\err .
+\]
+The cases $C_{r,j}$ are disjoint. Write $p_{r,j}$ for the probability of $C_{r,j}$ conditional on pool rank $r$, evaluated with the realized name sets held fixed. Then
+\[
+ p_{r,j}=\frac{b_j}{n}\prod_{\substack{h<r\\h\ne j}}\left(1-\frac{t_h}{n}\right)
+ \ge \frac{b_j}{2n}
+\]
+for large $n$. By \eqref{eq:beta} the realized allocation satisfies
+\[
+ \beta^{\rm pool}_r\ge\sum_{j\in J}p_{r,j}\beta(C_{r,j})
+ \ge\left(\sum_{j\in J}p_{r,j}\right)
+       \left(\exp(-4)\beta_{(k,k,0)}-10DdH_*-\err\right).
+\]
+Dividing by the sum of the probabilities, which is at least $D/(192n)$ by \eqref{eq:balance}, gives
+\begin{equation}\label{eq:match}
+ \beta_{(k,k,0)}\le
+ 192\exp(4)\frac{n}{D}\beta^{\rm pool}_r
+       +10\exp(4)DdH_*+\err .
+\end{equation}
+The additive term involving $d$ is $O(1/D)$ with an absolute constant. Up to this point all comparisons have been between purchases by the same bidder.
+
+Restore the bidder index on the rates. The assignments are injective for each bidder separately. By feasibility at the actual profile, simultaneously for all pool ranks $r$,
+\[
+ \sum_i\beta^{\rm pool}_{i,r}\le
+ \frac{\#\{\text{pool items of rank }r\}}{m/w_r}=1+\om
+\]
+with high probability. Each unassigned starting rank contributes at most $1+\om$ to its bidder's sum of rates. By \cref{lem:fill} the exceptional bidders can contribute at most $\err nR$. Consequently, summing \eqref{eq:match} yields
+\begin{equation}\label{eq:regular}
+ \sum_{i,k}\beta_{i,(k,k,0)}\le (C_0/D+\err)nR
+\end{equation}
+for an absolute constant $C_0$.
+
+We measure welfare in units of $s_m$. The expected total base weight $w_k$ of all regular items is at least $(1-1/D)mR$. Assigning them to their owners gives
+\[
+ \E[\OPT(v)/s_m]\ge (1-1/D-\om)mR,
+\]
+since the terms \eqref{eq:branch} are increasing with high probability and rounding costs $o_m(m)$ in these units. The expected total base weight of nonregular owned items is at most $mR/D$ because each such weight is at most the weight of its rank. In the allocation produced by the auction, the base weight of allocated regular items received by their owners is at most $M\sum_{i,k}\beta_{i,(k,k,0)}$, and the additive coefficients are at most twice the base weights. The other additive contributions total at most $m$ by feasibility. The terms \eqref{eq:branch}, including normalization, contribute at most $\on m$ on the event of \cref{prop:agreement}.
+
+For taking expectations, $v_i/s_m$ is bounded by $O_n(m)$ on every input of the construction. In fact $P^\#\le0$ where used, the positive parts of \eqref{eq:branch} are bounded by $O_n(m)$, and at the empty set only the singleton tests can have $T_b>0$. Each such test has a single row, so $|V_i(\varnothing)|=O_n(m)$. The zero-report convention preserves the bound. We thus obtain from \eqref{eq:regular}
+\[
+ \E[\SW/s_m]\le (C_4/D+\err)mR
+\]
+with an absolute $C_4$. All the estimates hold uniformly for every deterministic truthful auction of cost at most $\exp(\gamma m)$ on the same distribution of inputs.
+
+Choosing $D$ sufficiently large, then $n$ sufficiently large and finally $m$ sufficiently large, makes $\E[\SW]<\eps\,\E[\OPT]$. Any distribution over deterministic truthful auctions of the given worst-case cost satisfies the same strict inequality by averaging. A guarantee of $\eps\OPT$ on every profile in the support contradicts it.
+\end{proof}
+
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Dob}
+S.~Dobzinski.
+Computational efficiency requires simple taxation.
+In \emph{Proceedings of the 57th Annual IEEE Symposium on Foundations of Computer Science}, 209--218, 2016.
+Full version at \href{https://arxiv.org/abs/1604.01971}{arXiv:1604.01971}.
+
+\bibitem{Far}
+A.~Farhadi.
+Semi-streaming approximate matching requires polynomially many passes.
+\href{https://hexagonmath.org/abs/2612.03182v1}{Hexagon 2612.03182v1}, 2026.
+
+\bibitem{LLN}
+B.~Lehmann, D.~Lehmann and N.~Nisan.
+Combinatorial auctions with decreasing marginal utilities.
+\href{https://arxiv.org/abs/cs/0202015v2}{arXiv:cs/0202015v2}, 2002.
+
+\bibitem{LSX}
+T.~Lin, Y.~Shi and H.~Xie.
+The communication cost of beating bundling in universally truthful combinatorial auctions.
+\href{https://hexagonmath.org/abs/2612.08360v1}{Hexagon 2612.08360v1}, 2026.
+
+\bibitem{Shah}
+N.~Shah.
+An $O(\log\log n)$-approximation for truthful combinatorial auctions with $n$ submodular bidders.
+\href{https://hexagonmath.org/abs/2612.11772v1}{Hexagon 2612.11772v1}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1525 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\hypersetup{pdftitle={Eigenvectors and local statistics at the mobility transition of L\'evy matrices},pdfauthor={Qiyuan Gu}}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\mob}{E_{\mathrm{mob}}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pv}{\operatorname{PV}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\BL}{\mathrm{BL}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ol}{\overline}
+\newcommand{\eqd}{\overset{\mathrm d}=}
+\newcommand{\prto}{\xrightarrow{\mathbb P}}
+\newcommand{\mpv}{m_{\mathrm{pv}}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sh}{\mathfrak s}
+\newcommand{\Space}{\mathcal S^{\downarrow}}
+\newcommand{\marklaw}{\mathsf M}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\sine}{\mathsf{GOE}}
+\newcommand{\pois}{\mathsf{Pois}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\title{Eigenvectors and local statistics\\at the mobility transition of L\'evy matrices}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the transition from complete delocalization to localization for real symmetric L\'evy matrices of index $0<\alpha<1$. In the interior every bulk eigenvector has maximum coordinate $N^{-1/2+o(1)}$, and the local eigenvalue process has GOE statistics. In the exterior the eigenvalues and the ranked lists of squared coordinates converge jointly to an independently marked Poisson process. The marks have total mass one. Their law is given by joining two independent weighted trees, and its support consists precisely of the mass partitions that can be split into two parts of equal mass. At the mobility edge itself the tail equivalence defining the ensemble allows a single smooth entry density to have both GOE and Poisson subsequential limits. In fact the set of subsequential laws is connected, and the transition can move to either side of the limiting edge by more than any prescribed vanishing scale.
+\end{abstract}
+
+\section{Introduction}
+
+The large entries incident to a typical row of a L\'evy matrix have a random tree as their local limit. How much of this tree can be seen in an individual eigenvector? The prediction of Tarquini, Biroli and Tarzia~\cite{TBT} puts the change in the coordinate masses of the eigenvectors at the same energy as the change in the spacings of the eigenvalues. On the localized side they count how many of the largest coordinates are needed to account for a prescribed fraction of the mass~\cite[Supplemental Material]{TBT}. A single large coordinate would give a lower bound on the inverse participation ratio while allowing much of the mass to be spread over a diverging number of sites. We study the distribution of the entire list of masses.
+
+Fix $0<\alpha<1$. In the upper triangle, including the diagonal, let
+\begin{equation}\label{eq:entries}
+ H_{ij}=N^{-1/\alpha}X_{ij},\qquad
+ f(x)=f(-x),\qquad f(x)\sim\frac{\alpha}{2|x|^{1+\alpha}}\quad (|x|\to\infty),
+\end{equation}
+where the $X_{ij}$ are independent and identically distributed real variables with density $f$. Put $H_{ji}=H_{ij}$. We write $\lambda_1,\ldots,\lambda_N$ for the eigenvalues and $\rho_\alpha$ for the continuous density of the limiting spectral measure. We denote by $\mob=\mob(\alpha)$ the unique positive solution of the mobility edge equation of Aggarwal, Bordenave and Lopatto~\cite[(2.7)]{ABL}, recalled in \Cref{eq:edge}. Uniqueness for every $0<\alpha<1$ is due to Lopatto~\cite[Theorem 1.1]{Lopatto}.
+
+For a real unit eigenvector $u$ define its profile $\sh(u)$ by rearranging its squared coordinates in decreasing order and appending zeros. We use the space
+\[
+ \Space=\{m\in\ell^1:\ m_1\ge m_2\ge\cdots\ge0,\ \textstyle\sum_i m_i=1\}
+\]
+with the $\ell^1$ metric. Write $u_j$ for a unit eigenvector at $\lambda_j$. The eigenvalues are simple almost surely. Let
+\[
+ \Xi_{N,x}=\sum_j\delta_{N\rho_\alpha(x)(\lambda_j-x)},\qquad
+ \cX_{N,x}=\sum_j\delta_{(N\rho_\alpha(x)(\lambda_j-x),\,\sh(u_j))}.
+\]
+We use vague convergence for the unmarked process. For the marked process we take the weak topology of finite measures on each bounded closed energy interval times $\Space$, at intervals whose endpoints carry no limiting points. Denote the laws of the unit intensity GOE bulk process and the Poisson process of Lebesgue intensity by $\sine$ and $\pois$, respectively. Our GOE convention uses off-diagonal variance $1/N$, diagonal variance $2/N$ and multiplication of the eigenvalues at zero by $N/\pi$.
+
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:entries}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every compact $I\subset(-\mob,\mob)$ and every $\epsilon,D>0$, with probability at least $1-C_{\epsilon,D,I}N^{-D}$,
+\[
+ N^{-1/2}\le \|u_j\|_\infty\le N^{-1/2+\epsilon}
+ \quad\text{for all }\lambda_j\in I.
+\]
+For any deterministic $E_N\to E$ with $|E|<\mob$, $\Xi_{N,E_N}$ converges in law to $\sine$.
+\item For any deterministic $E_N\to E$ with $|E|>\mob$, $\cX_{N,E_N}$ converges in law to the Poisson process of intensity $\dd t\,\marklaw_E(\dd m)$ on $\R\times\Space$. The probability measure $\marklaw_E$ is specified in \eqref{eq:profileformula}. For every fixed $L<\infty$,
+\begin{equation}\label{eq:overlap}
+ \max_{\substack{j\ne k\\ |\lambda_j-E_N|,\,|\lambda_k-E_N|\le L/N}}
+ \sum_{i=1}^N|u_j(i)u_k(i)|\prto0 ,
+\end{equation}
+where the empty maximum is zero.
+\end{enumerate}
+\end{theorem}
+
+The topology in part \textup{(ii)} retains all the mass of a typical eigenvector. For $0<\epsilon<1$ write
+\[
+ S_\epsilon(m)=\min\{l:\ \textstyle\sum_{i\le l}m_i\ge 1-\epsilon\}.
+\]
+The following distributional form of localization distinguishes a prescribed error in the mass from a prescribed probability of exceptions.
+
+\begin{theorem}\label{thm:profiles}
+Let $|E|>\mob$. The support of $\marklaw_E$ is
+\begin{equation}\label{eq:support}
+ \left\{m\in\Space:\ \text{there is } A\subset\mathbb N
+          \text{ with }\sum_{i\in A}m_i=\tfrac12\right\}.
+\end{equation}
+Almost surely all the masses are strictly positive and the largest is strictly less than $1/2$. For $m$ of law $\marklaw_E$,
+\[
+ \EE\Big(\sum_i\sqrt{m_i}\Big)^2<\infty,\qquad
+ \EE S_\epsilon(m)<\infty.
+\]
+If $E_N\to E$, the profile of the $k$th closest eigenvalue to $E_N$ for any fixed $k\ge1$ converges to $\marklaw_E$. The same holds under uniform selection in a fixed bounded microscopic interval of positive length conditional on nonemptiness. For any deterministic intervals $I_N$ shrinking to $E$ with $N|I_N|\to\infty$,
+\begin{equation}\label{eq:empmarks}
+ \frac{1}{N|I_N|}\sum_{\lambda_j\in I_N}\delta_{\sh(u_j)}
+   \longrightarrow \rho_\alpha(E)\marklaw_E
+\end{equation}
+weakly in probability. Thus uniform selection in $I_N$ conditional on nonemptiness also gives limiting law $\marklaw_E$. In each of these sampling schemes, for the selected eigenvector $u$, $S_\epsilon(\sh(u))$ converges in distribution to $S_\epsilon(m)$. If one selects uniformly among all levels with $|\lambda_j|>\mob$ conditional on nonemptiness, the limiting profile law is the mixture of $\marklaw_E$ with energy density proportional to $\rho_\alpha(E)\ind_{|E|>\mob}$, and the support count converges in law under this mixture as well. For every $0<\epsilon,\delta<1$ there exists a finite $l$ depending only on $\epsilon,\delta$ and the limiting profile law such that
+\[
+ \PP\{S_\epsilon(\sh(u))>l\}\le\delta
+ \quad\text{for all sufficiently large }N.
+\]
+For each fixed $l$ and $0<\epsilon<1$ this probability has a strictly positive limit.
+\end{theorem}
+
+The transition energy comes from the limiting tree. The law at that fixed energy is sensitive to the rate at which the entry tail approaches its limit. In the following theorem $d$ is any bounded metric for weak convergence of laws of locally finite point measures, and
+$\mathcal B=\{x:\,||x|-\mob|\le\mob/2\}$.
+
+\begin{theorem}\label{thm:critical}
+For every density in \eqref{eq:entries} and $E=\mob$ or $-\mob$, the set of subsequential laws of $\Xi_{N,E}$ is nonempty, compact and connected. For every deterministic $x_N\to E$ all subsequential laws at $x_N$ are stationary with intensity one. There are random subsets $A_N\subset\{1,\ldots,N\}$ such that, for every fixed $L>0$,
+\begin{equation}\label{eq:edgevec}
+ \frac{|A_N|}{N}+
+ \sum_{|\lambda_j-x_N|\le L/N}\ \sum_{i\notin A_N}|u_j(i)|^2
+ \longrightarrow 0\qquad\text{in }L^1.
+\end{equation}
+
+Let $u_N\downarrow0$, $0<a_j<\mob/4$ with $a_j\to0$, $0<b_j=o(a_j)$ and $e_j=\mob+(-1)^j a_j$. There are a single strictly positive smooth density in \eqref{eq:entries} and a subsequence $N_j$ with $u_{N_j}=o(a_j)$ such that
+\begin{equation}\label{eq:gluing}
+ \sup_{\substack{x\in\mathcal B\\ |x|\le e_j-b_j}}
+   d(\law(\Xi_{N_j,x}),\sine)
+ +
+ \sup_{\substack{x\in\mathcal B\\ |x|\ge e_j+b_j}}
+   d(\law(\Xi_{N_j,x}),\pois)\ \longrightarrow\ 0 .
+\end{equation}
+In particular, at either edge the same density has both subsequential limits and a continuum of other subsequential laws. The two alternating limits hold uniformly throughout $||x|-\mob|\le u_{N_j}$.
+
+For the same example, take the eigenvector $u$ at the $k$th level immediately above or immediately below either fixed edge, for any fixed $k\ge1$. These levels exist with probability tending to one. Along the indicated subsequences,
+\begin{equation}\label{eq:opposite}
+ \frac{\log\|u\|_\infty}{\log N_j}\prto
+ \begin{cases}
+ -1/2 & \text{for even }j,\\
+ 0    & \text{for odd }j.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+Even a GOE subsequential limit at the edge is compatible with concentration on a vanishing fraction of the coordinates. Equation \eqref{eq:opposite} also shows why the simultaneous assertion in \Cref{thm:main}\textup{(i)} uses compact subintervals and why localization in \Cref{thm:profiles} concerns typical levels. Imposing the two conclusions simultaneously on all eigenvalues up to the edges would fail under \eqref{eq:entries}. For the density in \eqref{eq:gluing}, suppose the laws at $x=c_N+t w_N$ with $c_N\to\mob$, $w_N>0$ and $w_N\to0$ have limits different from both endpoint laws at two distinct fixed values of $t$. Then \eqref{eq:gluing} forces $c_{N_j}=e_j+O(b_j)$ and $w_{N_j}=O(b_j)$. This distinguishes the drift of the transition from its width. In particular no common choice of moving center and width independent of the entry density can give an interpolating law under \eqref{eq:entries}.
+
+The entry density can in fact be chosen to reproduce all attainable limits at approaching energies. Let $\mathcal K_\alpha$ consist of the subsequential laws obtainable with any fixed density in \eqref{eq:entries} and any deterministic sequence of observation energies tending to $\mob$.
+
+\begin{theorem}\label{thm:simultaneous}
+Given any countable family of deterministic sequences $x_N^{(l)}\to\mob$, the density in \Cref{thm:critical} can be chosen so that the set of subsequential laws at each $x_N^{(l)}$ and at $\mob$ is precisely $\mathcal K_\alpha$.
+\end{theorem}
+
+Ben Arous and Guionnet~\cite{BAG} proved the global spectral law. Bordenave, Caputo and Chafa\"i~\cite{BCC} constructed the limiting tree operator. Aggarwal, Lopatto and Yau~\cite[Theorem 2.5]{ALY} proved GOE statistics and eigenvector bounds near zero outside a discrete exceptional set of indices, with a coupling hypothesis on the entries. Aggarwal, Bordenave and Lopatto~\cite[Theorem 2.16]{ABL} located the transition of the imaginary part of the tree resolvent. Their eigenvector statistic in~\cite[Definition 2.20]{ABL} first averages spectral projections in an interval of fixed width. At that width an eigenvector that carries order-one mass on a few coordinates can be hard to distinguish from the contributions of the other eigenvalues.
+
+\subsection*{Outline of the proof}
+A positive two by two matrix describes the propagation of fractional powers along a tree path. In \Cref{sec:tree} its Perron root separates the real and nonreal laws of the tree equation. To transfer this separation to finite matrices we sample the same rows in the two orders of deletion and reinsertion. We control the imaginary part of the trace even at the mobility edge by integrating the two factors of a determinant in one entry. These estimates in \Cref{sec:finite} give the interior eigenvector bound directly.
+
+On the exterior, a fractional moment estimate for the energy derivative of a resolvent column lets us pass from the tree at fixed imaginary part to the entire column at real energies. At a crossing obtained by varying an off-diagonal entry, the two columns at its endpoints give the inserted eigenvector. The remaining eigenvectors change by a vanishing amount in norm. The orientation of the crossing determines the weight of the new point. We use this to identify the marked process in \Cref{sec:columns,sec:crossings}. In \Cref{sec:profilelaw} we express the signed formula for the mark as a positive measure on trees with a distinguished vertex. Reversing a path identifies the sampling law of that vertex.
+
+The interior process is invariant under finite-rank Gaussian perturbations in spectral coordinates. We obtain this invariance by conditioning pairs of rows to have small external entries and varying their internal entries. \Cref{sec:insertion,sec:identification} use the Gaussian insertion estimates of~\cite{OpenAI} and the fixed-energy theorem of Landon, Sosoe and Yau~\cite{LSY} to identify the process. In \Cref{sec:critical} we prove microscopic translation invariance, establish \eqref{eq:edgevec}, compare consecutive dimensions and construct the entry density in \Cref{thm:critical}.
+
+\section{Separation of the real and nonreal laws}\label{sec:tree}
+
+\subsection{The scalar equation and the real law}
+Let $\HH$ be the open upper half-plane and $\ol\HH$ its closure. Put $c_p=\Gamma(1-p)$. For a probability measure $\mu$ on $\ol\HH$ with finite $p$-th absolute moment, set
+\begin{equation}\label{eq:tree-map}
+ S_\mu=\sum_j \xi_j R_j,\qquad
+ \cP_z\mu=\law\left(-\frac{1}{z+S_\mu}\right),\qquad
+ w(\mu)=\int(-\ii r)^p\,\mu(\dd r).
+\end{equation}
+Here the $\xi_j$ are the points of a Poisson process on $(0,\infty)$ of intensity $p x^{-1-p}\dd x$, and the $R_j$ are independent marks of law $\mu$. Powers on the closed right half-plane use principal arguments. The series is absolutely convergent almost surely, by integrating $1\wedge x|r|$ against the intensity. We use $\cP_z$ where the denominator is almost surely nonzero. The Poisson exponential formula gives
+\begin{equation}\label{eq:stable}
+ \EE e^{\ii t S_\mu}=\exp(-c_p t^p w(\mu)),\qquad t\ge0.
+\end{equation}
+In particular $\im S_\mu$ has the law of $(\int(\im r)^p\mu(\dd r))^{1/p}L$, where $\EE e^{-tL}=e^{-c_p t^p}$. The variable $L$ has finite negative moments of every order, by integration of its Laplace transform. If $\int|\re r|^p\mu(\dd r)\ge c>0$, then $\re S_\mu$ has a density bounded in terms of $p,c$, since its characteristic function is bounded in modulus by $\exp(-c_p c\cos(\pi p/2)|t|^p)$.
+
+For $z\in\HH$ define
+\begin{align}
+ F_z(w)&=\frac1{\Gamma(p)}\int_0^\infty t^{p-1} e^{\ii tz-c_p t^p w}\dd t,
+ &
+ M_z(w)&=\ii\int_0^\infty e^{\ii tz-c_p t^p w}\dd t . \label{eq:FM}
+\end{align}
+By \eqref{eq:stable}, $w(\cP_z\mu)=F_z(w(\mu))$ and $\int r\,(\cP_z\mu)(\dd r)=M_z(w(\mu))$. We use the normalization of~\cite[(2.4)--(2.5)]{ALY}. The solution $y_\alpha(z)$ of $y=F_z(y)$ in the right half-plane satisfies
+\[
+ m_\alpha(z)=M_z(y_\alpha(z))=\int_\R\frac{\rho_\alpha(t)}{t-z}\dd t .
+\]
+The function $y_\alpha$ has continuous boundary values by~\cite[Remark 2.9 and Lemma 18.1]{ABL}. Their strictly positive real parts, proved below, yield continuity of $m_\alpha$ up to the boundary by \eqref{eq:FM}. We give the needed stability statement at the boundary.
+
+\begin{lemma}\label[lemma]{lem:scalar}
+For real $E$, $y_\alpha(E)$ is the unique nonzero fixed point of $F_E$ in the sector $\mathcal W=\{w:|\arg w|\le\pi p/2\}\cup\{0\}$. It is in the interior, and $1-F'_E(y_\alpha(E))\ne0$. If $\mu=\cP_E\mu$ has finite $p$-th absolute moment, then $w(\mu)=y_\alpha(E)$.
+\end{lemma}
+\begin{proof}
+For nonzero $w\in\mathcal W$, the right side of \eqref{eq:FM} for $F_E$ equals
+\[
+ \EE\left[\left(\frac{\ii}{E+\ii w^{1/p} L}\right)^p\right].
+\]
+Indeed the formula with $E+\ii\eta$ follows by the Laplace transform of $L$. Passage to the boundary is justified by the bounded density of $L$ and its negative moments, including when $\ii w^{1/p}$ is real. The open sector maps into itself. If $E\ne0$, a boundary ray gives either a denominator of constant sign whose image is on the opposite ray, or both signs with positive probability, giving an interior image. Here the support of $L$ reaches both zero and infinity, as can be seen from its Poisson sum. The map is bounded on the sector when $E\ne0$. In fact the integral over $t>A\ge1$ is $O_E(A^{p-1})$ uniformly on the sector by integration against $e^{\ii tE}$, since $e^{-c_p t^p w}$ has uniformly bounded variation. Thus the self-map is not an automorphism. The Schwarz lemma on the sector gives uniqueness and the strict derivative bound in modulus at an interior fixed point. The continuous boundary value from the upper half-plane is a fixed point, since the same integral estimate applies with the factor $e^{-\eta t}$. It cannot be zero since $F_E(0)=(\ii/E)^p$. For $E=0$ the formula is $F_0(w)=1/(c_p\Gamma(1+p)w)$. The boundary value is the positive fixed point by~\cite[Remark 18.2, (18.4)]{ABL}, and the derivative there is $-1$.
+
+For a fixed law, $w(\mu)\ne0$ by the sector bound, since $R$ cannot be identically zero. In the fractional transform identity one can send $\eta$ to zero by domination by $|E+S_\mu|^{-p}$, which is integrable by hypothesis.
+\end{proof}
+
+Write
+\begin{equation}\label{eq:ab}
+ y_\alpha(E)= e^{-\ii\pi p/2}a_+ + e^{\ii\pi p/2}a_-,\qquad
+ T_*= E+a_+^{1/p} L_+-a_-^{1/p}L_-,\qquad R_*=-1/T_* ,
+\end{equation}
+with independent copies $L_\pm$ of $L$. Both coefficients are positive. The variable $T_*$ has a smooth bounded density $k$ strictly positive on $\R$. Indeed each positive stable variable has a continuous density by Fourier inversion and full support on $(0,\infty)$ by its Poisson representation. The sets where the two densities are positive are open and dense on their respective half-lines, so the convolution is positive everywhere. For $t>0$ the characteristic function of $T_*$ is $e^{\ii tE-c_p t^p y_\alpha(E)}$. It follows by \eqref{eq:FM} that $\EE(-\ii R_*)^p=y_\alpha(E)$. Thus $a_\pm=\EE[(R_*)_\pm^p]$, with $x_\pm=\max(\pm x,0)$, and $\mu_*=\law(R_*)$ is the unique real fixed law with finite $p$-th absolute moment. Fourier inversion gives $k(0)=\rho_\alpha(E)>0$. We will use a second expression for this density. Integrating a derivative in \eqref{eq:FM} gives
+\begin{equation}\label{eq:density}
+ 1+E m_\alpha(E)=\Gamma(1-p)\Gamma(1+p)y_\alpha(E)^2,
+ \qquad
+ \rho_\alpha(E)=\frac{p}{E}(a_-^2-a_+^2)\quad(E\ne0).
+\end{equation}
+
+\subsection{The mean operator along a path}
+In the recursion $T=E-\sum_j\xi_j/T_j$ with law $\law(T_*)$, a small imaginary part at a child of type $u=T_j$ is multiplied by $\xi_j/u^2$. Conditioning on the type $t$ of the parent makes the mean operator for these multipliers particularly simple. For $p<q<1-p$ put
+\[
+ A=p+q,\qquad B=q-p.
+\]
+The conditional expected measure of the child types, weighted by $(\xi_j/T_j^2)^q$, is
+\begin{equation}\label{eq:kernel}
+ K_q(t,\dd u)=\frac{p\, k(u)|u|^{-A}}{k(t)}
+ \left(\int_0^\infty v^{B-1}k(t+\sgn(u)v)\dd v\right)\dd u .
+\end{equation}
+Indeed, on inserting the child $(\xi,u)$ the remaining sum has the original law, and the change of variable is $v=\xi/|u|$. This is the one-point Poisson integration formula~\cite[(1.8)]{Last}. For a path the successive kernels multiply, since a subtree influences its ancestors only through its root type.
+
+For $p<q<1/2$ this is the real transfer operator in~\cite[(11.1)]{ABL} in conditional coordinates. More precisely, if $\psi(u-E)=k(u)\varphi(u)$, then that operator at exponent $2q$ applied to $\psi$ at $t-E$ gives $k(t)K_q\varphi(t)$, by substituting $h^2=|u|v$ in the edge integral. We will need a positive matrix representation on both sides of $q=1/2$, including $2q>1$, and the left eigenvector in these coordinates.
+
+The kernel is of rank at most two. The matrix between two successive applications, with signs $\sigma,\tau\in\{+1,-1\}$, is
+\begin{equation}\label{eq:two}
+ C_q(\sigma,\tau)=p\int_0^\infty\int_0^\infty x^{-A}v^{B-1}k(\sigma x+\tau v)\dd v\dd x .
+\end{equation}
+Let $\Lambda(q)$ denote its Perron root. With
+\[
+ \ell(E)=\frac1\pi\int_0^\infty t^{2p-1}e^{\ii t E-c_p y_\alpha(E)t^p}\dd t,\qquad
+ c_\alpha^*=p\Gamma(1/2-p)^2,\qquad t_\alpha=\sin(\pi p),
+\]
+we use the following form of the mobility edge equation. The parameter $\lambda(E,\alpha)$ is the positive root specified by
+\begin{equation}\label{eq:edge}
+ \lambda^2-2c_\alpha^*t_\alpha\re\ell(E)\,\lambda+
+ (c_\alpha^*)^2(t_\alpha^2-1)|\ell(E)|^2=0,\qquad
+ \lambda(\mob,\alpha)=1 .
+\end{equation}
+This agrees with~\cite[Definitions 2.10--2.13]{ABL}.
+
+\begin{lemma}\label[lemma]{lem:perron}
+The function $\log\Lambda(q)$ is real analytic, strictly convex and symmetric about $1/2$, and $\Lambda(1/2)=\lambda(E,\alpha)$.
+\end{lemma}
+\begin{proof}
+Multiplying the integrand in \eqref{eq:two} by $e^{-\epsilon(x+v)}$ and applying Fourier inversion gives, as $\epsilon\downarrow0$,
+\[
+ C_q(\sigma,\tau)
+ =p\Gamma(1-A)\Gamma(B)
+ \re\left(e^{-\ii\pi((1-A)\sigma+B\tau)/2}\ell(E)\right).
+\]
+The dominating function in the Fourier integral is a constant times $|t|^{2p-1}\exp(-c|t|^p)$, and the original integrals converge by monotone convergence. The entries are positive and analytic. At $q=1/2$ the two off-diagonal entries are $c_\alpha^*\re\ell(E)$, and the diagonal entries are $c_\alpha^*\re(e^{\mp\ii\pi(1/2-p)}\ell(E))$. The characteristic equation is \eqref{eq:edge}. For $p<q<1/2$ the same formula for the entries gives the polynomial of~\cite[Definition 3.10]{ABL} at exponent $2q$.
+
+Interchanging $x,v$ gives $C_{1-q}=C_q^\top$. Each entry is strictly log-convex by H\"older's inequality, since $v/x$ is nonconstant on its domain of integration. Applying this inequality to the entries at two distinct exponents, then to the row sums against the componentwise geometric interpolation of the positive right eigenvectors, gives a strict upper bound by the geometric interpolation of the two Perron roots. Simplicity of the Perron root gives analyticity.
+\end{proof}
+
+By~\cite[Proposition 2.14 and Lemma 3.11]{ABL} and~\cite[Theorem 1.1]{Lopatto}, $\Lambda(1/2)>1$ for $|E|<\mob$ and $\Lambda(1/2)<1$ for $|E|>\mob$. The next two subsections give the implications of these strict inequalities for the full distributional equation.
+
+\subsection{Amplification on the interior}
+For a probability measure on $\ol\HH$ write
+\[
+ b(\mu)=\int(1\wedge\im r)\,\mu(\dd r).
+\]
+Since $b(\mu)=0$ precisely for laws on the real line, this quantity detects collapse to a real solution using just a bounded continuous test.
+
+\begin{proposition}\label[proposition]{prop:insidegap}
+If $\Lambda(1/2)>1$, there exists $b_*>0$ such that every nonreal solution $\mu=\cP_E\mu$ of finite $p$-th absolute moment satisfies $b(\mu)\ge b_*$.
+\end{proposition}
+\begin{proof}
+First, all the fixed laws have uniformly bounded absolute moments of each order $s<1$, $s>0$. Indeed, by \Cref{lem:scalar} the $p$-th absolute moments are bounded above and bounded away from zero. Either $\EE(\im R)^p$ or $\EE|\re R|^p$ is bounded away from zero. The first case gives all inverse moments of $\im S_\mu$, and in the second case $\re S_\mu$ has bounded density.
+
+Suppose now that $b(\mu_n)\to0$ for nonreal fixed laws. Set
+\[
+ R_n\sim\mu_n,\quad T_n=-1/R_n,\quad
+ c_n=(\EE(\im R_n)^p)^{1/p},\quad U_n=\im T_n/c_n,\quad Y_n=\im R_n/c_n.
+\]
+By uniform integrability $c_n\to0$. Each $U_n$ has the law of $L$. The real parts of $T_n$ are tight by the stable sum representation and have uniformly bounded densities for large $n$. Along a subsequence $(\re T_n,U_n)$ converges to $(T,U)$, with $T\ne0$ and $0<U<\infty$ almost surely. Then $(R_n,Y_n)$ converges in law to $(-1/T,U/T^2)$. In particular $T$ has density $k$, since $\EE(\re R_n)_\pm^p\to a_\pm$ by \Cref{lem:scalar} and \eqref{eq:ab}.
+
+The limiting pair satisfies the recursion
+\begin{equation}\label{eq:paircascade}
+ (T,U)\eqd\left(E-\sum_j\frac{\xi_j}{T_j},
+                  V+\sum_j\frac{\xi_j}{T_j^2}U_j\right)
+\end{equation}
+with independent marks $(T_j,U_j)$ of its own law and an independent nonnegative $V$. To see this, write $Y=U/T^2$. Fatou's inequality gives $\EE Y^p\le1$. In the joint Fourier--Laplace exponent of $(\re T_n-E,U_n)$ the expectation is
+\[
+ \EE[(dY_n-\ii t\re R_n)^p]
+ =d^p+\EE\big[(dY_n-\ii t\re R_n)^p-(dY_n)^p\big],
+ \qquad t\in\R,\quad d\ge0 .
+\]
+The difference inside the expectation is bounded in absolute value by $C_p|t\re R_n|^p$, by the $p$-H\"older property on the closed right half-plane. This bound is uniformly integrable by the moment estimate at the start of the proof. Thus the limit is $\EE[(dY+\ii t/T)^p]+d^p(1-\EE Y^p)$. The Poisson exponential formula gives \eqref{eq:paircascade} with $V\eqd(1-\EE Y^p)^{1/p}L$.
+
+We show that even the inequality obtained by dropping $V$ is incompatible with the positive finite second coordinate in \eqref{eq:paircascade}. Iterating the recursion to any finite depth starts with independent pairs at that depth and uses independent Poisson processes and copies of $V$ above them. Conditional on the real types and the edge weights down to that depth, the last coordinates at the bottom are independent with their respective laws given the types. This follows from the first coordinate of \eqref{eq:paircascade}, which does not involve any second coordinate.
+
+There are $h,\epsilon>0$ and a compact set $C\subset\R\setminus\{0\}$ of positive Lebesgue measure such that $\PP(U>h\mid T=t)\ge\epsilon$ for almost every $t\in C$. By \Cref{lem:perron}, we can take $q>1/2$ sufficiently close to $1/2$ that
+\[
+ m=(\log\Lambda)'(q)>0,\qquad \log\Lambda(q)>3qm/2 .
+\]
+For a vertex $w$ at depth $l$ let $P_w$ be the product of $\xi_j/T_j^2$ along its ancestral path, with the type in each factor taken at the child. The expected sum of $P_w^s$ over descendants of type in $C$, given the root type $t$, is $K_s^l\ind_C(t)$. For each $s$ close to $q$ this is bounded above and below by positive multiples of $\Lambda(s)^l$ uniformly on $C$. Indeed \eqref{eq:kernel} factors through the two signs, with the intervening matrix $C_s$. In detail, write $K_s=f_s g_s$, where the two columns of $f_s$ are the integrals in \eqref{eq:kernel} divided by $k(t)$, and $g_s$ integrates against $p k(u)|u|^{-p-s}\dd u$ separately on the two half-lines. Then $g_s f_s=C_s$. The entries of $f_s(t)$ are continuous and strictly positive on $C$, and $g_s\ind_C$ is a nonzero nonnegative vector. The bounds follow from positivity of $C_s$ and the Perron theorem.
+
+The contribution to the $q$-weighted sum of $\log P_w>3lm/2$ is at most
+\[
+ e^{-3\epsilon'lm/2}K_{q+\epsilon'}^l\ind_C(t).
+\]
+The contribution of $\log P_w<lm/2$ is at most $e^{\epsilon'lm/2}K_{q-\epsilon'}^l\ind_C(t)$. For fixed sufficiently small $\epsilon'>0$ both are exponentially smaller than $\Lambda(q)^l$. It follows that the conditional expected number returning to $C$ with $\log P_w\in[lm/2,3lm/2]$ is bounded below by a positive constant times $\exp(l(\log\Lambda(q)-3qm/2))$. Fix $l$ so this bound exceeds three.
+
+We may require every $\xi_j$ and $|T_j|$ on a counted path to lie in $[1/B_0,B_0]$ for a fixed $B_0$ and still have conditional mean at least two uniformly on $C$. In the path integral the root type enters only through $k(t+\sgn(u)v)/k(t)$ in the first factor. The restricted integrals are continuous in $t$ and increase to the unrestricted mean, so compactness gives a common cutoff. Denote the restricted count by $Z$. Its conditional second moment is uniformly bounded on $C$. In fact, the tree with only the retained range of edge weights has a Poisson number of children of finite mean per vertex. Its depth-$l$ population has finite second moment. The contribution to the root type from the omitted range is independent of this retained tree and its marks, and has bounded density. Its characteristic function is bounded by that of the full sum in modulus times $\exp(2\int_{1/B_0}^{B_0} p x^{-1-p}\dd x)$, by independence of the compound Poisson part. Dividing the resulting density bound by $\inf_C k$ proves the assertion.
+
+Consequently for some $0<d\le\epsilon$,
+\[
+ \EE[1-(1-d)^Z\mid T=t]\ge d
+\]
+almost everywhere on $C$, by the first two terms of inclusion-exclusion. Starting with the lower bound at $h$, conditional independence at depth $l$ and \eqref{eq:paircascade} imply inductively
+\[
+ \PP(U> h e^{nlm/2}\mid T=t)\ge d,\qquad n\ge0,
+\]
+almost everywhere on $C$. This contradicts finiteness of $U$.
+\end{proof}
+
+\subsection{A harmonic weight up to the mobility edge}
+For $p<q\le1/2$ let $(v_+,v_-)$ be a positive left eigenvector of $C_q$ for $\Lambda(q)$. In the next identity $A=p+q$ and $B=q-p$. For $0<d<1$ put
+\begin{equation}\label{eq:H}
+ H_d(\theta)=
+ \frac{v_+\sin(d(\pi-\theta))+v_-\sin(d\theta)}{\sin(d\pi)},\qquad
+ V_q(t)=|t|^{-A}H_A(\arg t).
+\end{equation}
+Here $0\le\theta\le\pi$ and $t\in\ol\HH\setminus\{0\}$. The weight $V_q$ is harmonic in $\HH$ and comparable to $|t|^{-A}$. The boundary coefficients in all the $H_d$ in \eqref{eq:H} are those for the same $q$.
+
+\begin{lemma}\label[lemma]{lem:angular}
+For $c=-e^{-\ii\theta}$ we have
+\begin{equation}\label{eq:angular}
+ p\int_0^\infty x^{B-1}\EE V_q(T_*+cx)\dd x
+ =\Lambda(q) H_B(\theta)\le\Lambda(q) H_A(\theta).
+\end{equation}
+The convergence of the integral is uniform in $\theta$.
+\end{lemma}
+\begin{proof}
+Near zero the expectation is bounded uniformly by the bounded density of $T_*$. For $M\ge1$ and any $w\in\ol\HH$,
+\[
+ \int_M^{2M}x^{B-1}|w+cx|^{-A}\dd x\le C M^{B-A},
+\]
+by projection on the direction $c$ and $A<1$. This controls the tail since $B-A=-2p$. The left side of \eqref{eq:angular} as a function of $c\in\HH$ is harmonic and homogeneous of degree $-B$, with continuous limits on the two real rays away from zero. Harmonicity follows by the mean value property, and continuity at the boundary by the density bound and uniform integrability of the singularity of order $A<1$. Its values at $c=-\sigma$ are $\sum_\tau v_\tau C_q(\tau,\sigma)=\Lambda(q)v_\sigma$. Solving the angular equation for a homogeneous harmonic function gives the identity. For $0<x<\pi$, $\sin(dx)/\sin(d\pi)$ increases with $d\in(0,1)$, since $u\cot u$ decreases on $(0,\pi)$. This gives the inequality.
+\end{proof}
+
+\begin{proposition}\label[proposition]{prop:outsidegap}
+If $\Lambda(1/2)\le1$, then $\mu_*$ is the only fixed law of $\cP_E$ with finite $p$-th absolute moment.
+\end{proposition}
+\begin{proof}
+Take $q=1/2$ and let $T=E+S_\mu$, $R=-1/T$ for a fixed law $\mu$. By \Cref{lem:scalar}, $\EE e^{\ii tT}=\EE e^{\ii tT_*}$ for $t\ge0$. For every $a\in\ol\HH$,
+\[
+ \EE V_q(T+a)=\EE V_q(T_*+a).
+\]
+Indeed $V_q$ is a real linear combination of the real and imaginary parts of $(-\ii T)^{-A}$ as functions of $T$. For $\im a>0$ the assertion follows by the Laplace integral for this power. It extends to real $a$ since the negative moments of every order less than one are bounded uniformly in the shift, by the argument at the start of the proof of \Cref{prop:insidegap}.
+
+The variable $V_q(T)(\im T)^q$ is bounded by $C|R|^p$. Subadditivity of the $q$th power and the Poisson integration formula give, with $T'$ an independent copy of $T$,
+\begin{align*}
+ \EE V_q(T)(\im T)^q
+ &\le \EE\left[(\im R)^q p\int_0^\infty x^{q-p-1}
+               \EE_{T'} V_q(T'+xR)\dd x\right]\\
+ &=\Lambda(q)\EE\left[(\im R)^q |R|^{-B}H_B(\arg T)\right].
+\end{align*}
+Here $R/|R|=-e^{-\ii\arg T}$, so the identity follows from \Cref{lem:angular}. Replacing $\Lambda(q)$ by one and $H_B$ by $H_A$ gives the left hand side. The latter replacement is strictly increasing at every angle in $(0,\pi)$. Hence $\im R=0$ almost surely, and \eqref{eq:ab} identifies its law.
+\end{proof}
+
+\section{Diagonal resolvents of finite matrices}\label{sec:finite}
+
+The estimates in this section use only the uniform tail condition
+\begin{equation}\label{eq:array}
+ \lim_{L\to\infty}\limsup_{N\to\infty}\ 
+ \operatorname*{ess\,sup}_{|v|\ge L}
+ \left|\frac{2}{\alpha}|v|^{1+\alpha} f_N(v)-1\right|=0
+\end{equation}
+if the common symmetric density is allowed to depend on $N$. We write $f$ for that density when its dependence on $N$ is immaterial.
+
+In this section $z=x+\ii\eta$, $0<\eta\le1$, and $K=N\eta$. We allow an initial deletion of any fixed number of indices, always keeping the scaling in \eqref{eq:entries}. We write $G=(H-z)^{-1}$ for the resolvent of the matrix in use and $G^{(I)}$ for that of the principal minor with $I$ deleted. Deleted positions are filled by zeros in comparisons and empirical averages. Define
+\begin{equation}\label{eq:emp}
+ R_i=G_{ii},\qquad \mu_G=\frac1N\sum_{i=1}^N\delta_{R_i},\qquad
+ m_G=\frac1N\tr G,\qquad L_s(\mu)=\int |r|^s\mu(\dd r).
+\end{equation}
+The bounded Lipschitz distance $d_{\BL}$ uses tests of supremum norm and Lipschitz constant at most one. The next proposition supplies the input for the two microscopic arguments.
+
+\begin{proposition}\label[proposition]{prop:finite}
+For a fixed $E$ the following statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{part:int} If $|E|<\mob$, there are $\eta_0,c,C>0$ and a deterministic sequence $e_N\to0$ such that, for $|x-E|\le\eta_0$, $\eta\le\eta_0$, and each $D>0$, with probability at least $1-C_D K^{-D}$,
+\begin{equation}\label{eq:local}
+ L_2(\mu_G)\le C,\qquad |m_G-m_\alpha(z)|\le C K^{-c}+e_N .
+\end{equation}
+In addition $b(\mu_G)\ge c$ on the same event, decreasing $c$ if necessary. These assertions are pointwise with uniform constants.
+\item\label{part:ext} If $E\ne0$ and $\alpha<s<1$, there exist $\eta_0,c,C>0$ such that for $|x-E|\le\eta_0$ and $1/N\le\eta\le\eta_0$,
+\begin{align}
+ \PP\{L_s(\mu_G)>C\ \text{or}\ L_p(\mu_G)<c\ \text{or}\ Y>K^{1/2}\}
+    &\le C_D K^{-D},\qquad Y=\im m_G,\label{eq:allstrong}\\
+ \EE[L_s(\mu_G)^D+Y^D]&\le C_D \label{eq:momtr}
+\end{align}
+for each $D>0$. Along $x\to E$, $\eta\downarrow0$, $K\to\infty$,
+\begin{equation}\label{eq:scalcon}
+ w(\mu_G)\prto y_\alpha(E),\qquad Y\longrightarrow\pi\rho_\alpha(E)\quad\text{in }L^2
+\end{equation}
+where the $L^2$ assertion concerns $Y$. If $|E|\ge\mob$, also
+\begin{equation}\label{eq:external}
+ d_{\BL}(\mu_G,\mu_*)+|L_s(\mu_G)-L_s(\mu_*)|\prto0.
+\end{equation}
+For each fixed tolerance in \eqref{eq:external}, the exceptional probability is at most $C_D K^{-D}$ for $N,K$ large enough and $|z-E|$ small enough.
+\end{enumerate}
+\end{proposition}
+
+The control of $Y$ does not follow from a bound on $L_s$ when $s<1$. We obtain it by varying one entry in the imaginary part of the logarithmic derivative of the determinant. The same two factors will later describe the two real crossings of a level.
+
+\subsection{Smoothing from independently chosen entries}
+Given the minor $B_0=G^{(i)}$, let $h$ be the column incident to $i$ with the diagonal omitted. Schur complementation gives
+\begin{equation}\label{eq:schur}
+ T_i=-1/R_i=z-H_{ii}+h^\top B_0 h,\qquad
+ \im T_i=\eta(1+\|B_0h\|^2).
+\end{equation}
+Throughout, $\|\cdot\|$ denotes Euclidean norm or its induced operator norm. We use $\EE_i$ for conditional expectation over the entries incident to $i$. In particular the law of $h$ is still a product law. The identity
+\begin{equation}\label{eq:ward}
+ \sum_j |G_{ij}|^2=\im G_{ii}/\eta
+\end{equation}
+holds for every minor.
+
+\begin{lemma}\label[lemma]{lem:smooth}
+Suppose at least $cN$ diagonal entries of $B_0$ satisfy $|(B_0)_{jj}|\le C$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If these entries have imaginary parts at least $c$, then $\EE_i|T_i|^{-d}\le C_d$ for every fixed $d>0$, provided $K\ge K_d$.
+\item If these entries have real parts at least $c$, or all have real parts at most $-c$, then $\EE_i|T_i|^{-d}\le C_d$ for $0<d<1$, provided $K\ge K_d$.
+\end{enumerate}
+The bounds also hold with $H_{ii}$ and any one coordinate of $h$ prescribed arbitrarily. The constants may depend on $c,C$ and the entry law.
+\end{lemma}
+\begin{proof}
+For $\eta\le t\le1$ and $0<u<1/\alpha$, mark the indices $j$ with $t^u\le |h_j|\le 2t^u$. The probability that $j$ is marked is comparable to $N^{-1}t^{-u\alpha}$, and conditional on this event the density of $h_j$ is bounded by $C' t^{-u}$. Both statements follow uniformly from \eqref{eq:entries} since $N^{1/\alpha}t^u\to\infty$ uniformly.
+
+Fix an integer $l$. Divide the available indices into $l$ disjoint groups of size at least $cN/(2l)$ after omitting any prescribed coordinate. In each group take the first marked index $j$ such that $|(B_0)_{jk}|\le c/(2l)$ for each previously taken $k$. For a previously chosen $k$ the squared column norm is at most $C/\eta$ by \eqref{eq:ward}, so in total at most $C_l/\eta$ indices are excluded by these conditions. For $K$ large enough the probability of failure is at most $l\exp(-c_l t^{-u\alpha})$. Conditional on all marking indicators and the entries outside the chosen set, the $l$ chosen coordinates retain independent densities bounded by $C't^{-u}$.
+
+In (i) the restriction of $\im B_0$ to these coordinates is at least $(c/2)I$. The full quadratic form is nonnegative. After completing the square the set where $\im T_i\le t$ has volume at most $C_l t^{l/2}$ in these coordinates. Taking $u=1/4$ and then $l$ large yields any prescribed power of $t$ in the probability bound. In (ii) take $l=2$. Up to sign, the real part is a positive definite quadratic form in the two coordinates with an arbitrary linear term and constant. The area where its absolute value is at most $t$ is at most $C't$, by the area formula for an annulus after completing the square. Taking $2u<1-d$ gives an integrable bound for the negative moment of order $d$. In both cases $|T_i|\ge\eta$ finishes the integration.
+\end{proof}
+
+\subsection{Conditional approximation and sampling}
+The comparison of a resolvent with its minor obeys a deterministic estimate. For a deletion of a single index $i$, the change of a remaining diagonal entry is $G_{ji}^2/G_{ii}$. Including the deleted coordinate in the sum and using \eqref{eq:ward} gives
+\begin{equation}\label{eq:deletion}
+ \frac1N\sum_{j=1}^N |G_{jj}-G_{jj}^{(I)}|\le\frac{|I|}{K}.
+\end{equation}
+We will also use the bound $2l/K$ on the left for a change of the matrix of rank at most $l$. In that case the difference of the resolvents has rank at most $l$ and norm at most $2/\eta$, so its trace norm bounds the sum.
+
+We shall use two sets of conditions. In case \textup{(i)} they are a fixed upper bound on $L_1(\mu_G)$ and a fixed positive lower bound on $b(\mu_G)$. In case \textup{(ii)} they are
+\begin{equation}\label{eq:excond}
+ L_s(\mu_G)\le C,\qquad L_p(\mu_G)\ge c,\qquad Y\le C K^{1/2},
+ \qquad \alpha<s<1.
+\end{equation}
+In the first case a positive fraction of the diagonal entries have bounded modulus and imaginary part bounded below. In the second, a positive fraction are bounded above and bounded away from zero in modulus, since $s>p$. By a further restriction these have imaginary part bounded below or real part of one sign bounded away from zero. These fraction bounds persist with relaxed constants after $\lfloor K^{1/3}\rfloor+1$ deletions by \eqref{eq:deletion}, for $K$ large enough.
+
+\begin{lemma}\label[lemma]{lem:rowapprox}
+Under either set of conditions, consider the resolvent $B_0$ of a minor obtained by at most $\lfloor K^{1/3}\rfloor+1$ further deletions. For a fresh row of independent entries define $T=z-H_{ii}+h^\top B_0 h$ on the remaining indices. For every fixed bounded Lipschitz function $\varphi$,
+\begin{equation}\label{eq:rowapprox}
+ \left|\EE_i\varphi(-1/T)-\int \varphi\dd(\cP_z\mu_G)\right|
+ \le C_\varphi K^{-c_\varphi}+o_N(1)
+\end{equation}
+uniformly in the matrices satisfying the conditions. Here $\EE_i$ integrates the fresh row with the minor fixed. In case \textup{(i)} the estimate also holds for $r$, $(-\ii r)^p$, $|r|$ and $|r|^2$ as tests, and in case \textup{(ii)} for $|r|^s$. In the comparison of the denominators $T$ and $z+S_{\mu_G}$ in law one may instead set one specified off-diagonal entry to zero.
+\end{lemma}
+\begin{proof}
+Write $\omega=1$ in case \textup{(i)} and $\omega=s$ in case \textup{(ii)}. By \eqref{eq:deletion}, $L_\omega$ of the minor is bounded. Under either set of conditions,
+\begin{equation}\label{eq:HS}
+ \frac{\|B_0\|_{\HS}^2}{N^2}
+ =\frac{\im\tr B_0}{NK}\le C K^{-1/2}.
+\end{equation}
+Truncating entries of $h$ at $K^{1/32}$ by setting larger ones to zero costs probability $O(K^{-\alpha/32})$. The truncated variables are centered by symmetry and have second moment at most $C N^{-1} K^{(2-\alpha)/32}$. If $\widehat h$ denotes the truncated column, independence and centering give
+\[
+ \EE_i\left|\sum_{j\ne k}\widehat h_j (B_0)_{jk}\widehat h_k\right|^2
+ \le 2\big(\EE_i\widehat h_1^2\big)^2\|B_0\|_{\HS}^2
+ \le C K^{-1/2+(2-\alpha)/16},
+\]
+where the subscript $1$ denotes any of the remaining coordinates. The diagonal entry $H_{ii}$ exceeds $K^{-1/8}$ in absolute value with probability at most $C N^{-1}K^{\alpha/8}$.
+
+For any deterministic complex marks $d_j$ with $N^{-1}\sum |d_j|^\omega\le C$, the law of $\sum h_j^2 d_j$ approaches that of $S_{N^{-1}\sum\delta_{d_j}}$ uniformly in bounded Lipschitz distance. Here and below missing coordinates are zero marks. We include details since there is no rate assumption on the density. The bound
+\begin{equation}\label{eq:tailmarks}
+ \PP\left(\sum h_j^2 |d_j|>t\right)\le
+ C t^{-p}N^{-1}\sum |d_j|^p
+\end{equation}
+follows by separating summands exceeding $t$ and using truncated first moments on the others. The same estimate holds for the Poisson sum of the absolute marks. Thus the marks larger than $M$ can be removed at a cost tending to zero with $M$ since $\omega>p$. For bounded marks, restrict the squared entries and Poisson points to $[a,b]\subset(0,\infty)$. The discarded small terms have expected absolute sum at most $C M a^{1-p}$ and the probability of a discarded large term is at most $C b^{-p}$. On $[a,b]$ the density of $h_j^2$ is $(1+o_N(1))p t^{-1-p}/N$ uniformly. For each label $j$ the probability of two or more Poisson points of that label in this interval is $O_{a,b}(N^{-2})$. The sum of the total variation errors for the independent labels tends to zero. This proves the approximation.
+
+Couple the Poisson sums for the minor and the full matrix by using the same labels. The $p$-moment of the difference of their marks is $O((K^{1/3}/K)^p)$ by \eqref{eq:deletion} and concavity, so \eqref{eq:tailmarks} gives a power bound on the error in probability. Omitting one more diagonal mark costs at most $N^{-1}\eta^{-p}$ in this moment. These estimates give a coupling of the denominators with error at most $\epsilon_K=C K^{-c_1}+o_N(1)$ except on a set of probability at most $\epsilon_K$, for some $c_1>0$. Equivalently one may use the truncation coupling just described with $M,b$ increasing and $a$ decreasing sufficiently slowly.
+
+By \Cref{lem:smooth} the reciprocal of $T$ has uniformly bounded moments of any fixed order in case \textup{(i)}, and any fixed order less than one in case \textup{(ii)}. For the reciprocal of $z+S_{\mu_G}$ in case \textup{(i)} use the positive stable imaginary part. In case \textup{(ii)} at least one of the $p$-moments of $|\re R|$ and $\im R$ under $\mu_G$ is bounded below. The density bound for the real part or the negative moments of the imaginary part then give the required bounds. To pass through inversion, restrict both reciprocals to modulus at most $\epsilon_K^{-1/8}$. The difference there on the coupling event is at most $\epsilon_K^{3/4}$. The moment bounds of orders strictly larger than the test growth, together with H\"older's inequality, control the omitted sets by a positive power of $\epsilon_K$. This proves \eqref{eq:rowapprox}.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:sample}
+For a fixed finite list of the tests in \Cref{lem:rowapprox} in the corresponding case, the probability that the stated conditions hold and any of the following bounds fails is at most $C_D K^{-D}$ for every $D>0$,
+\begin{equation}\label{eq:empapprox}
+ \left|\int\varphi\dd\mu_G-\int\varphi\dd(\cP_z\mu_G)\right|
+  \le C_\varphi K^{-c_\varphi}+o_N(1).
+\end{equation}
+The exponents and errors can be taken independent of $D$.
+\end{lemma}
+\begin{proof}
+Independently of $H$, take $l=\lfloor K^{1/3}\rfloor$ different indices in uniform random order $i_1,\ldots,i_l$ from the available indices. Put $J_a=\{i_1,\ldots,i_a\}$ and let
+\[
+ Z_a=\varphi_K\big(G^{(J_{a-1})}_{i_a i_a}\big),\qquad 1\le a\le l,
+\]
+where $\varphi_K$ is $\varphi$ composed with metric projection onto the disk of radius $K^{1/48}$. The truncated tests are bounded by $C_\varphi K^{1/24}$. For the Lipschitz and power tests the average change under an average absolute displacement $d\le1$ is bounded by $C_\varphi K^{1/48}d$ for the quadratic test and $C_\varphi d^\gamma$ for the others, for some $\gamma>0$.
+
+In the forward order let $\mathcal F_{a-1}$ be generated by $H$ and the previously sampled indices. The conditional mean $\EE[Z_a\mid\mathcal F_{a-1}]$ differs from $\int\varphi_K\dd\mu_G$ by at most a negative power of $K$. Indeed \eqref{eq:deletion} bounds the displacement by $l/K$, and excluding indices already deleted costs $O(K^{1/24}(l+O(1))/N)$. In the reverse order let $\mathcal B_a$ be generated by the entire ordered list and the matrix with $J_a$ deleted. Going from $\mathcal B_a$ to $\mathcal B_{a-1}$ exposes just the independent entries needed to apply \eqref{eq:schur} at $i_a$. Thus $\EE[Z_a\mid\mathcal B_a]$ is the corresponding fresh-row expectation. On the conditions of the lemma, all those expectations differ from $\int\varphi\dd(\cP_z\mu_G)$ by at most the right side of \eqref{eq:empapprox}, by \Cref{lem:rowapprox} and the moment bounds for truncation. This comparison is made pointwise after the two martingale estimates, so it requires no conditioning on an event involving the unrevealed entries.
+
+Indeed, the bounded-increment martingale inequality applied in each order gives
+\[
+ \left|\frac1l\sum_{a=1}^l
+ \big(\EE[Z_a\mid\mathcal F_{a-1}]-\EE[Z_a\mid\mathcal B_a]\big)\right|
+ \le 2K^{-1/24}
+\]
+outside an event of probability $C\exp(-c K^{1/6})$.
+
+For clarity, we give the estimate that removes the truncation even when moments of order one may be unbounded. In case \textup{(ii)} set $M=K^{1/48}$, $F_M(r)=(|r|^s-M^s)_+$ and choose $s<d<1$. If $\mu_G F_M>2K^{-c'}$ for sufficiently small $c'>0$, the average of $F_M$ in every minor after up to $l$ deletions exceeds $K^{-c'}$. This follows from \eqref{eq:deletion} and the $s$-H\"older bound, since the change is at most $(l/K)^s$. Averaging over the ordered choices of indices, the conditional expectation given the matrix of
+\[
+ \prod_{a=1}^l F_M(G^{(J_{a-1})}_{i_ai_a})
+\]
+is at least $K^{-c'l}$, by successive averaging from the last choice. In the other direction, multiply each factor by the indicator that the matrix with $J_a$ deleted has the fraction of good entries required by \Cref{lem:smooth}. All these indicators are one on the original conditions. The indicator for step $a$ is $\mathcal B_a$-measurable, and the corresponding conditional mean is at most $C_d M^{s-d}$. Taking expectations of the product in the order $a=1,\ldots,l$ bounds the probability of the excess on the original conditions by $(C_d K^{c'}M^{s-d})^l$. Taking $c'<(d-s)/48$ sufficiently small proves the required tail estimate. A bounded test changes by at most a constant times $\ind_{|r|>M}$, whose average is $O(M^{-s})$ on the conditions. In case \textup{(i)} the same deletion of a single index before conditioning gives expected absolute truncation error at most $C_d M^{2-d}$ on the conditions for arbitrarily large $d$, by \Cref{lem:smooth}. Markov's inequality finishes the proof.
+\end{proof}
+
+\subsection{Integration in the two factors of a determinant}\label{sec:channels}
+In this subsection $x=\re z$ ranges over a compact set disjoint from zero. For an independent entry $e=(i,j)$ let $H_e(a)$ be the matrix with the entry set to $a$, changing both positions for $i<j$. Its density in the original matrix is $q_N(a)=N^{1/\alpha}f(N^{1/\alpha}a)$. Write
+\[
+ 1<\gamma<1/\alpha,\qquad d_N=N^{-\gamma}.
+\]
+Uniformly for $|a|>d_N$,
+\begin{equation}\label{eq:taildensity}
+ N |a|q_N(a)=(1+o(1))p |a|^{-\alpha}.
+\end{equation}
+We use a reference value $a_0$ drawn independently with the law of the original entry conditional on $|a_0|\le d_N/2$. The conditioning has probability $1-o(1)$. In formulas for this change of one entry, $H$ and $G$ denote the reference matrix and its resolvent.
+
+For $i<j$ let $P=(e_i,e_j)$, $B=P^\top G P$ and $J$ the two by two matrix interchanging the coordinates. The determinant ratio with $u=a-a_0$ is
+\begin{equation}\label{eq:ratio}
+ D_a(z)=\frac{\det(H_e(a)-zI)}{\det(H-zI)}
+       =\det(I+uJB)=(1+u\ell_+)(1+u\ell_-),
+ \quad \ell_\pm=B_{12}\pm\sqrt{B_{11}}\sqrt{B_{22}} .
+\end{equation}
+The square roots have arguments in $(0,\pi/2)$. For $b,c\in\HH$,
+$\im(\sqrt b\sqrt c)\ge\sqrt{\im b\,\im c}$ by squaring. Since $\im B$ is positive definite, $\pm\im\ell_\pm>0$. Under the change of entry the two factors use $\ell_\pm(a)=\ell_\pm/(1+u\ell_\pm)$, as follows by taking the ratio at another value of the entry. With $G(a)=(H_e(a)-zI)^{-1}$ this gives
+\begin{equation}\label{eq:channels}
+ 2\sqrt{\im G_{ii}(a)\im G_{jj}(a)}
+ \le\sum_{\pm}|\im\ell_\pm(a)|,\qquad
+ \partial_a\log D_a(z)=\ell_+(a)+\ell_-(a).
+\end{equation}
+At $i=j$ there is just one factor with $\ell=R_i$ and $\ell(a)=G_{ii}(a)$.
+
+\begin{lemma}\label[lemma]{lem:fac}
+For $\ell$ in either half-plane, $\ell(a)=\ell/(1+(a-a_0)\ell)$ and $|a_0|\le d_N/2$,
+\begin{align}
+ N\int_{|a|>d_N}|a|q_N(a)|\im\ell(a)|\dd a&\le C|\ell|^\alpha,\label{eq:facbound}\\
+ N\int_{|a|>d_N}a q_N(a)\im\ell(a)\dd a
+ &=D_p\,\im(\mp\ii\ell)^\alpha+o(1),\quad
+ D_p=\Gamma(1-p)\Gamma(1+p).\label{eq:faclim}
+\end{align}
+The upper sign is used in $\HH$, the lower in the lower half-plane. The error is uniform for $|\ell|\le M$ for every fixed $M$.
+\end{lemma}
+\begin{proof}
+For $b=a-a_0$ the density factor in \eqref{eq:facbound} is bounded by $C|b|^{-\alpha}$. On $|b|\le1/(2|\ell|)$ the imaginary part is at most $2|\ell|$ in absolute value. On the complement use $\int_\R|\im(1/(b+1/\ell))|\dd b=\pi$. This proves the bound. For $|\ell|\le M$, the portion at $|b|<\epsilon<1/(2M)$ is $O_M(\epsilon^{1-\alpha})$. On its complement the signed density factor can be replaced by $p\,\sgn(b)|b|^{-\alpha}$ with relative error tending uniformly to zero. With $c=\mp\ii\ell$ in the right half-plane, pairing $b$ and $-b$ gives
+\[
+ p\int_\R \sgn(b)|b|^{-\alpha}\frac{\ell}{1+b\ell}\dd b
+ =2p\int_0^\infty \frac{b^{1-2p}c^2}{1+b^2c^2}\dd b
+ =D_p c^{2p}.
+\]
+The last equality follows by the beta integral on $c>0$ and analytic continuation. Taking imaginary parts proves \eqref{eq:faclim}.
+\end{proof}
+
+For a matrix of size $n=N-O(1)$, homogeneity gives
+\begin{equation}\label{eq:traceeuler}
+ \frac nN+z m_G=\frac1N\sum_e H_e\,\partial_{H_e}\log\det(H-zI),
+ \qquad \partial_{H_{ij}}\log\det(H-zI)=(2-\ind_{i=j})G_{ij}.
+\end{equation}
+Here $H_e$ without an argument denotes the entry itself. In the imaginary part, the sum of the absolute contributions from $|H_e|\le d_N$ is at most $Nd_NY$, since $|\im G_{ij}|\le\sqrt{\im R_i\im R_j}$.
+
+\begin{lemma}\label[lemma]{lem:Ym}
+For any fixed $C_1,C_2>0$, $K\ge1$, and positive integer $l$,
+\[
+ \EE\left[\ind_{\{L_s(\mu_G)\le C_1,\,Y\le C_2 K^{1/2}\}}Y^l\right]\le C_l.
+\]
+\end{lemma}
+\begin{proof}
+Let $\chi$ indicate the event displayed and let $\chi_+$ increase the two constants by $5$. Changing one entry moves $Y$ by at most $4/K$ and $L_s$ by at most $(4/K)^s$. Thus $\chi(H_e(a))\le\chi_+(H)$. On multiplying the imaginary part of \eqref{eq:traceeuler} by $\chi Y^{l-1}$, the term $\eta|\re m_G|\le1$ costs at most $\chi Y^{l-1}$. The small entries can be absorbed since $Nd_N\to0$. For the others use absolute values and integrate with respect to $a$. By \eqref{eq:facbound}, the resulting expectation is bounded by a constant times
+\begin{equation}\label{eq:channelavg}
+ \EE\left[\chi_+(H)(1+Y)^{l-1}
+   \frac1{N^2}\left(\sum_{i<j}\big(|\ell_+|^\alpha+|\ell_-|^\alpha\big)
+                       +\sum_i |R_i|^\alpha\right)\right]
+\end{equation}
+under the original law. Indeed for nonnegative terms we can drop the conditioning on the reference entry at a cost of at most two and then sum in a single matrix. The average in \eqref{eq:channelavg} is at most
+\begin{equation}\label{eq:channelbd}
+ C\big(1+L_s(\mu_G)+(Y/K)^p\big)
+\end{equation}
+by \eqref{eq:ratio} and $\sum_{ij}|G_{ij}|^2=N^2 Y/K$. It is bounded on $\chi_+$. The result follows by induction on $l$, allowing arbitrary fixed values of the two constants at each step.
+\end{proof}
+
+\subsection{Continuation in the imaginary part}
+\begin{proof}[Proof of \Cref{prop:finite}]
+We first give the compactness argument used at one step. Under either set of conditions, if $N,K\to\infty$, $z\to E$ and the errors in \eqref{eq:empapprox} tend to zero on a countable convergence-determining family of bounded Lipschitz tests, then every subsequential weak limit $\mu$ of the empirical laws satisfies $\mu=\cP_E\mu$. Indeed, the moment bound of order $\omega>p$ gives tightness and convergence in $p$-moment along a weakly convergent subsequence. The stable sums converge in distribution by their joint characteristic functions for the real and imaginary parts. The limiting denominator is nonzero almost surely by the same moment bounds used in \Cref{lem:rowapprox}. If the estimates for the indicated moment tests also hold, those empirical moments converge to the corresponding moments of $\mu$ by uniform integrability on the $\cP_z\mu_G$ side.
+
+It follows that every strict improvement below that holds for all such limits holds already for a fixed finite list of tests with sufficiently small errors, $|z-E|$ sufficiently small, and $N,K$ sufficiently large. Otherwise, taking the first $j$ tests with tolerances tending to zero and $|z-E|\le1/j$ gives a sequence contradicting the compactness argument. We apply this observation separately in the two regimes.
+
+For initialization we recall the fixed-height convergence and the form in which we use it. Let $\cT$ be the weighted tree of~\cite[(2.3)]{BCC}, with operator $A_{\cT}$, root $o$, and independent Poisson processes of child edge squares of intensity $p x^{-1-p}\dd x$ at its vertices. Edge signs are independent fair signs and can be removed by diagonal orthogonal conjugation on the tree. The operator on finitely supported vectors is essentially self-adjoint by~\cite[Proposition A.2]{BCC}. At any fixed $z\in\HH$, jointly at two distinct vertices of $H$, the two columns $G e_i$, each relabeled at its own root and extended by zeros, converge in distribution in $\ell^2$ to independent copies of $(A_{\cT}-z)^{-1}e_o$. This is the strong resolvent conclusion in the proof of~\cite[Theorem 2.2]{BCC} applied to~\cite[Theorems 2.3(i) and 2.8(i)]{BCC}. For clarity, the joint finite-neighborhood convergence in~\cite[Proposition 2.6]{BCC} and the column tail control in the proof of~\cite[Theorem 2.3(i)]{BCC} give joint convergence of every finite list of relabeled core columns in $\ell^2$ at the two roots. Thus the countable list converges in the product topology. On a coupling with convergence on the core, applying the resolvent to $(A_{\cT}-z)f$ for finitely supported $f$ gives convergence on a dense set. The uniform resolvent bound then gives strong convergence, also jointly at any finite list of positive heights.
+
+For a fixed density in \eqref{eq:entries}, the quantile scale $a_N$ in~\cite[(1.5)]{BCC} satisfies $a_N/N^{1/\alpha}\to1$. To obtain the assertion for \eqref{eq:array}, couple each absolute entry before rescaling by the same uniform quantile as for this fixed density, using identical signs. Given $\epsilon>0$, where the fixed absolute entry exceeds a sufficiently large $M$, its relative change is at most $\epsilon$ for all large $N$, by the two tail bounds. Elsewhere both entries are bounded by a constant depending on $M$. Thus after the relabelings of~\cite{BCC} the change of each fixed core column in $\ell^2$ is bounded by $\epsilon$ times its original norm plus $O_M(N^{1/2-1/\alpha})$. Those original norms are tight by convergence on the core. This proves the assertion, also for a fixed initial deletion. For the empirical diagonal law, changing the independent upper triangular entries in one row changes the matrix by rank at most two. At fixed height bounded differences and \eqref{eq:deletion} therefore give exponential concentration at fixed tolerances for bounded Lipschitz tests and for the moment tests on the bounded disk $|r|\le1/\eta$.
+
+On the interior choose $\epsilon>0$ so small that the lower bound of \Cref{prop:insidegap} exceeds $4\epsilon$. We may further decrease $\epsilon$ so that the tree resolvent $R_{00}(E+\ii\eta)$ in~\cite[Theorem 2.16]{ABL} satisfies $\EE(1\wedge\im R_{00})>4\epsilon$ for all small $\eta$. For a sufficiently large $C_0$ consider
+\begin{equation}\label{eq:int-strong}
+ b(\mu_G)\ge\epsilon,\qquad L_1(\mu_G)\le C_0 .
+\end{equation}
+The relaxed conditions are $b(\mu_G)\ge\epsilon/2$, $L_1(\mu_G)\le2C_0$. Under these relaxed conditions the limiting fixed law is nonreal. For such a law $b(\mu)\ge4\epsilon$ and the positive stable imaginary part of $S_\mu$ gives a uniform bound on $L_1(\mu)$ and $L_2(\mu)$ depending only on $\epsilon,p$. The same argument applies to the tree resolvent at small positive height, by its recursion~\cite[Proposition 4.9]{ABL}. We choose $C_0$ larger than twice these bounds. The compactness argument and \Cref{lem:sample} return \eqref{eq:int-strong} and $L_2(\mu_G)\le C_0$ from the relaxed conditions, except on a set of probability $C_D K^{-D}$.
+
+The conditional estimates also give, with $w_G=w(\mu_G)$,
+\begin{equation}\label{eq:scalarapprox}
+ |w_G-F_z(w_G)|+|m_G-M_z(w_G)|\le C K^{-c}+o_N(1).
+\end{equation}
+By compactness and \Cref{lem:scalar}, $w_G$ is in any sufficiently small fixed neighborhood of $y_\alpha(E)$ if the tolerances are small enough. The derivative of $w-F_z(w)$ at $y_\alpha(z)$ stays bounded away from zero there, and the second derivative is bounded by \eqref{eq:FM}. A Taylor estimate gives $|w_G-y_\alpha(z)|\le C|w_G-F_z(w_G)|$. The local bound on $M_z'$ now yields \eqref{eq:local}.
+
+In case \textup{(ii)} all limiting fixed laws have $w=y_\alpha(E)$ and $L_p\ge|y_\alpha(E)|>0$. They have a common upper bound on $L_s$ by the first paragraph of the proof of \Cref{prop:insidegap}. For the tree at small positive height the same bounds with relaxed constants follow from its recursion and $w=y_\alpha(E+\ii\eta)$, using continuity at the boundary. Choose $c$ small and $C$ large so that those bounds imply $L_p\ge 4c$, $L_s\le C/4$. The strong conditions are the three bounds in \eqref{eq:allstrong} with these $c,C$ and $Y\le K^{1/2}$. Start from relaxed constants $c/4,2C,4$, respectively. By compactness and \Cref{lem:sample} the first two strong bounds are recovered except with probability $C_D K^{-D}$ on the relaxed conditions. By \Cref{lem:Ym} and Markov's inequality the third is recovered with the same error. The compactness argument also yields any desired fixed tolerance for $w$ near $y_\alpha(E)$, and for \eqref{eq:external} if $|E|\ge\mob$, by \Cref{prop:outsidegap}.
+
+To start either iteration choose a sufficiently small fixed height $\eta_1$ and then a neighborhood of $E$ in the real part, using the strict margins at the tree law and the resolvent Lipschitz bound $\eta_1^{-2}$ there. In case \textup{(ii)} the trace condition holds deterministically at $\eta_1$ for large $N$. For $\eta/2\le\eta'\le\eta$ the spectral representation gives
+\[
+ \im R_i(x+\ii\eta')\ge\tfrac12\im R_i(x+\ii\eta),\qquad
+ |R_i(x+\ii\eta')-R_i(x+\ii\eta)|\le\im R_i(x+\ii\eta).
+\]
+Together with the upper bound by twice the preceding imaginary part these imply both the next relaxed bounds in case \textup{(i)} and the upper bounds in case \textup{(ii)}. For the $L_p$ lower bound one may use the reverse comparison $|R_i(x+\ii\eta)|\le 2|R_i(x+\ii\eta')|$, again by the spectral representation. The sum of the exceptional probabilities down a geometric grid ending at $\eta$ with last ratio in $[1/2,1]$ is bounded by $C_D K^{-D}$. Only the fixed tolerances are required at the intermediate heights. This proves \textup{(i)}, \eqref{eq:allstrong}, the assertion for $w$ and \eqref{eq:external}.
+
+We now remove the restriction on the moments in case \textup{(ii)}. For $K'\ge K$ the absolute diagonal entries and $Y$ at height $K/N$ are bounded by $2K'/K$ times the respective quantities at $K'/N$. Apply \eqref{eq:allstrong} at $K'=2^jK$ until a fixed positive height is reached. On a first success at step $j$, $L_s\le C2^{js}$ and $Y\le C2^{3j/2}K^{1/2}$. For $j\ge1$ the probability is at most $C_D(2^{j-1}K)^{-D}$, and at the last height the deterministic resolvent bound suffices. For $j=0$ the moments of $Y$ on success are bounded by \Cref{lem:Ym}. Summation with $D$ sufficiently large proves \eqref{eq:momtr}.
+
+Finally suppose $x\to E\ne0$, $\eta\to0$ and $K\to\infty$. In the imaginary part of \eqref{eq:traceeuler} take expectations after multiplication by $Y^l$, $l=0,1$. The term $\eta\re m_G$ disappears by $|\eta\re m_G|\le\sqrt{\eta Y}$. The small entries cost $o(1)$ as before. In each remaining integral replace $Y^l$ by its value in the reference matrix, at a total cost $O(K^{-1})$ by \eqref{eq:facbound}, \eqref{eq:channelbd} and \eqref{eq:momtr}. The diagonal terms are $O(1/N)$. For off-diagonal terms we can use \eqref{eq:faclim} and remove the conditioning on $a_0$ in the leading term. Indeed \eqref{eq:channelbd} holds also with $\alpha$ increased to any exponent strictly between $\alpha$ and $s$ and $p$ on the right increased accordingly. Together with \eqref{eq:momtr} this gives uniform integrability for the average with the factor $1+Y$, before and after conditioning. Since the average of $|B_{12}|^2$ is $O(Y/K)$, both powers $(\mp\ii\ell_\pm)^\alpha$ can be replaced by
+$(-\ii B_{11})^p(-\ii B_{22})^p$, using the $\alpha$-H\"older bound on the right half-plane. The two terms at each unordered pair yield
+\[
+ x\EE Y^{l+1}
+ =D_p\EE\big[Y^l\im(w(\mu_G)^2)\big]+o(1)
+ =\pi E\rho_\alpha(E)\EE Y^l+o(1)
+\]
+by \eqref{eq:density}. The repeated indices cost $O(1/N)$ in the square. This proves the remaining assertion of \eqref{eq:scalcon}.
+\end{proof}
+
+\subsection{Complete delocalization}
+\begin{proof}[Proof of the eigenvector assertion in \Cref{thm:main}\textup{(i)}]
+By a finite covering the bounds of \Cref{prop:finite}\textup{(i)} apply on a neighborhood of $I$. Take $0<\delta<\min(\epsilon,1)$ and a grid of mesh $\eta=N^{-1+\delta}$ on this neighborhood. At each grid point $x$ the event in that proposition ensures a positive fraction of bounded diagonal entries with imaginary part bounded below in every one-point deletion, by \eqref{eq:deletion}. For each $i$ restrict to the latter event for $G^{(i)}$ before conditioning. By \Cref{lem:smooth}\textup{(i)}, for each fixed $d>0$ the probability on this event of $|R_i(x+\ii\eta)|>N^\delta$ is at most $C_d N^{-d\delta}$. Taking $d$ and the exponent in \Cref{prop:finite} sufficiently large, the union bound gives the simultaneous estimate outside a set of probability $O(N^{-D})$. For $|\lambda_j-x|\le\eta$,
+\[
+ |u_j(i)|^2\le 2\eta\,\im R_i(x+\ii\eta)\le 2 N^{-1+2\delta}.
+\]
+This gives the upper bound. The lower bound follows from normalization.
+\end{proof}
+
+\section{Resolvent columns on the exterior}\label{sec:columns}
+
+In this section and the next two we take $E_N\to E$ with $|E|>\mob$. Choose two exponents
+\begin{equation}\label{eq:q0}
+ p<q<q_0<1/2,\qquad \max(\Lambda(q),\Lambda(q_0))<1 ,
+\end{equation}
+with $q_0-q<2q$ and neither exponent summing with $p$ to $1/2$. This is possible by \Cref{lem:perron}. Each exponent uses its own left eigenvector in \eqref{eq:H}. In a formula with $q$ we again abbreviate $A=p+q$ and $B=q-p$. We use $z_0=E_N+\ii\eta$ with $N^{-1+\delta}\le\eta\le\eta_0$ for small fixed $\eta_0$, and $\max(\alpha,1-\delta/2)<s<1$. The choice of $\delta>0$ will be made after obtaining the column estimates.
+
+\subsection{Integration in a single entry}
+We first obtain a finite-dimensional version of \Cref{lem:angular}. The estimate must hold for every incident edge, since its other endpoint will be weighted by a possibly large column norm.
+
+\begin{lemma}\label[lemma]{lem:oneedge}
+There exist $\lambda'<1$ and $\epsilon>0$ with the following property for sufficiently small $\eta_0$ and sufficiently large $N$. Suppose $B_0$ is a minor resolvent at $z_0$ and
+\begin{equation}\label{eq:minorcondition}
+ d_{\BL}(\mu_{B_0},\mu_*)\le\epsilon,\qquad L_s(\mu_{B_0})\le C_0
+\end{equation}
+for a fixed $C_0>L_s(\mu_*)$. For the fresh row in \eqref{eq:schur}, write $T=z_0-H_{ii}+h^\top B_0 h$. For every remaining coordinate $j$, put $R=(B_0)_{jj}$ and $\theta=\arg(-1/R)$. Then
+\begin{equation}\label{eq:rowweight}
+ \EE_i\left[|h_j|^{2q}V_q(T)\right]\le
+ \frac{\lambda'}N |R|^{-B}H_A(\theta),\qquad
+ \EE_i V_q(T)\le C.
+\end{equation}
+The same holds for $q_0$, with its own $A,B$ and weights.
+\end{lemma}
+\begin{proof}
+We prove the limiting statement along any sequence with $\eta\to0$, $d_{\BL}(\mu_{B_0},\mu_*)\to0$ and the indicated moment bound. This suffices by contradiction and compactness of the angles. The second bound is immediate from \Cref{lem:smooth}, since $A<1$. With $r=h_j\sqrt{|R|}$ the quadratic form becomes
+\begin{align}
+ T(r)&=D+2rL+cr^2,\qquad c=R/|R|=-e^{-\ii\theta},\label{eq:quad}\\
+ D&=T(0),\qquad L=|R|^{-1/2}\sum_{k\ne j}(B_0)_{jk}h_k .\notag
+\end{align}
+Here the remaining row randomness is independent of $r$. By the denominator comparison in \Cref{lem:rowapprox}, $D$ converges in distribution to $T_*$. The proof of that comparison applies directly to $B_0$, with zero displacement of the empirical law and one mark omitted. Indeed $\im\tr B_0/N\le C_0\eta^{s-1}\le C_0 K^{1/2}$, giving \eqref{eq:HS}. Also $L$ tends to zero in probability uniformly in $j$. In fact, for deterministic coefficients $a_k$, the tail bound and $\alpha<1$ give
+\[
+ \PP\left(\left|\sum a_k h_k\right|>u\right)
+ \le C u^{-\alpha} N^{-1}\sum |a_k|^\alpha
+\]
+by the truncation argument of \eqref{eq:tailmarks}. In \eqref{eq:quad} the average of the squared coefficients is at most $1/(N\eta)$ by \eqref{eq:ward}, so the right side is at most $C u^{-\alpha}K^{-p}$.
+
+For all real $r$ and any $d<1$, $d>0$, \Cref{lem:smooth} gives
+\begin{equation}\label{eq:uniformquad}
+ \EE_{\ne j}|T(r)|^{-d}\le C_d,\qquad
+ \EE_{\ne j}|D-L^2/c|^{-d}\le C_d ,
+\end{equation}
+where the expectation omits $h_j$. For the second assertion the Schur identity for deleting $j$ from $B_0$ identifies $D-L^2/c$ with the denominator using that further minor. Its empirical law still supplies the required positive fraction by \eqref{eq:deletion}.
+
+Let $q_N(x)=N^{1/\alpha}f(N^{1/\alpha}x)$. In $N|R|^B$ times the first expectation in \eqref{eq:rowweight}, the part $|h_j|\le M N^{-1/\alpha}$ for fixed $M$ is at most
+\[
+ C_M N^{1-q/p}\eta^{-B}=C_M(N^{-1/p}/\eta)^B=o(1).
+\]
+For the rest, choosing $M$ large gives an upper bound by a constant times the integral of
+\begin{equation}\label{eq:scaledintegrand}
+ |r|^{2B-1}\EE_{\ne j}V_q(T(r)).
+\end{equation}
+On any compact set disjoint from zero the density factor after rescaling is $(1+o(1))p|r|^{2B-1}$, since $N^{1/\alpha}/\sqrt{|R|}\ge N^{1/\alpha}\sqrt\eta\to\infty$. Near zero the first estimate in \eqref{eq:uniformquad} gives uniform integrability of \eqref{eq:scaledintegrand}.
+
+To control large $r$, factor $T(r)=c(r-z_1)(r-z_2)$. For $A<1/2$, Cauchy--Schwarz bounds the integral of $|T(r)|^{-A}$ on $M_1\le |r|\le2M_1$ by $C M_1^{1-2A}$. For $A>1/2$ its integral on the whole real line is at most
+\[
+ C |z_1-z_2|^{1-2A}=C'|D-L^2/c|^{1/2-A}.
+\]
+Indeed within distance $|z_1-z_2|/2$ of either root the other factor is bounded below by half the separation. On the complement, integration in dyadic intervals of distance to the nearer root gives the same bound. The roots are distinct almost surely by \eqref{eq:uniformquad}. On multiplying by $M_1^{2B-1}$ and taking expectations, the resulting powers in the two cases are $2B-2A<0$ and $2B-1<0$. This proves the required tail estimate.
+
+Along a subsequence $\theta\to\theta_0$, the scaled expectation thus converges to
+\[
+ p\int_{\R}|r|^{2B-1}\EE V_q(T_*-e^{-\ii\theta_0}r^2)\dd r
+ =\Lambda(q) H_B(\theta_0)
+\]
+by \Cref{lem:angular}. On bounded intervals away from zero the convergence of expectations uses \eqref{eq:uniformquad} with $d>A$. Since $\min H_A>0$ and $H_B\le H_A$, a common $\lambda'$ strictly between the maximum in \eqref{eq:q0} and one proves the claim.
+\end{proof}
+
+\subsection{A bound for the derivative}
+Let $e_i$ be the $i$-th coordinate vector. For every undeleted index define
+\begin{align}
+ D_i&=\|G e_i\|^2,\qquad U_i=D_i/|R_i|^2,\qquad \theta_i=\arg T_i,\notag\\
+ W_i(q)&=V_q(T_i)U_i^q
+       =H_A(\theta_i)|R_i|^p(D_i/|R_i|)^q,\label{eq:W}\\
+ W_i^\partial(q)&=H_A(\theta_i)|R_i|^{-B}
+                   \big(\eta\|G^2e_i\|\big)^{2q} .\notag
+\end{align}
+For $\epsilon_1>0$, $C_1>L_s(\mu_*)$ write
+\[
+ \cG(G)=\{d_{\BL}(\mu_G,\mu_*)\le\epsilon_1,\ L_s(\mu_G)\le C_1\}.
+\]
+By \Cref{prop:finite} its complement has probability $O_D(K^{-D})$ for every fixed $D$ if $\eta_0$ is sufficiently small. We will also use smaller and larger fixed choices of the two tolerances.
+
+\begin{proposition}\label[proposition]{prop:columns}
+For sufficiently small $\epsilon_1$, uniformly in $i$,
+\begin{equation}\label{eq:colresult}
+ \EE\ind_{\cG(G)}(W_i(q)+W_i(q_0))\le C,\qquad
+ \EE\ind_{\cG(G)} W_i^\partial(q)\le C\eta^{q_0-q}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Order the coordinates with $i$ first. The column formula and its derivative are
+\begin{align*}
+ G e_i&=R_i\binom{1}{-B_0h},\\
+ G^2 e_i&=(G^2)_{ii}\binom{1}{-B_0h}+R_i\binom{0}{-B_0^2 h},
+ \qquad B_0=G^{(i)} .
+\end{align*}
+Since $2q<1$,
+\[
+ W_i(q)\le V_q(T_i)\left(1+\sum_{j\ne i}|h_j|^{2q}\|B_0 e_j\|^{2q}\right).
+\]
+On minors satisfying \eqref{eq:minorcondition}, \Cref{lem:oneedge} thus gives
+\begin{equation}\label{eq:iterate}
+ \EE_i W_i(q)\le C+\frac{\lambda'}{N}\sum_{j\ne i}W_j^{(i)}(q).
+\end{equation}
+For the derivative, the second term in the column formula gives the same sum with $W^\partial$. The first term contributes at most
+\[
+ W_i(q)\left(\frac{\eta D_i}{|R_i|}\right)^{2q}
+ \le C\eta^{q_0-q} W_i(q_0),
+\]
+since $|(G^2)_{ii}|\le D_i$, $\eta D_i/|R_i|\le1$ by \eqref{eq:ward}, and $q_0-q<2q$. This gives
+\begin{equation}\label{eq:derrecur}
+ \EE_i W_i^\partial(q)
+ \le C\eta^{q_0-q}\EE_i W_i(q_0)+
+ \frac{\lambda'}N\sum_{j\ne i}(W_j^\partial)^{(i)}(q).
+\end{equation}
+
+To justify iteration despite the conditioning, choose $C_0>C_1$ in \Cref{lem:oneedge} and $\epsilon_1<\epsilon/2$. At deletion depth $l$ use tolerances $\epsilon_1+l/K$ and $C_1+l/K^s$. By \eqref{eq:deletion} each event implies the next event on every child minor. They stay within \eqref{eq:minorcondition} up to depth $l_0=\lceil C_2\log N\rceil$. In taking expectations of the nonnegative quantities we can enlarge the event to the child event before conditioning on the minor. Thus, with $a_l(q)$ the maximum of the restricted expectations over indices and minors at that depth, \eqref{eq:iterate} gives $a_l(q)\le C+\lambda'a_{l+1}(q)$. This holds for both exponents. Deterministically $W_i^\partial(q)\le W_i(q)\le C\eta^{-p-q}$ by \eqref{eq:ward} and the resolvent norm. Choosing $C_2$ large proves uniform bounds through depth $\lfloor l_0/2\rfloor$. Now \eqref{eq:derrecur}, using the bound for $a_{l+1}(q_0)$ in \eqref{eq:iterate}, gives the second assertion by another geometric sum through that depth.
+\end{proof}
+
+\subsection{Columns from fixed height to the real line}
+For a vector $v$ with finite squared norm let $Q(v)=(|v_i|^2)_i^\downarrow$ be the decreasing list of squared moduli, including trailing zeros as needed. We will use
+\begin{equation}\label{eq:sorting}
+ \|Q(v)-Q(w)\|_1\le(\|v\|+\|w\|)\|v-w\|.
+\end{equation}
+Indeed decreasing rearrangement decreases the $\ell^1$ distance, by matching in order first for finite lists and then by approximation. The rest follows from Cauchy--Schwarz.
+
+Write $\rho_N=\rho_\alpha(E_N)$, $\rho=\rho_\alpha(E)$ and $\Delta=1/(N\rho_N)$. Put $G(z)=(H-zI)^{-1}$, $B_P(z)=P^\top G(z)P$ for two fixed distinct indices as in \eqref{eq:ratio}. Let
+\[
+ g_h=(A_{\cT}-E-\ii h)^{-1}e_o .
+\]
+\begin{proposition}\label[proposition]{prop:strong}
+Almost surely $g_h$ converges in $\ell^2$ as $h\downarrow0$ to a real vector $g$ in the domain of $A_{\cT}$, with
+\begin{equation}\label{eq:treecol}
+ (A_{\cT}-E)g=e_o,\qquad r=g(o)\sim\mu_* .
+\end{equation}
+Fix sufficiently small $\delta>0$, set $\eta_N=N^{-1+\delta}$, $z_N=E_N+\ii\eta_N$ and $G=G(z_N)$. The empirical measure of
+\begin{equation}\label{eq:data}
+ Z_i=(\re G_{ii},Q(G e_i)),\qquad 1\le i\le N,
+\end{equation}
+converges weakly in probability on $\R\times\ell^1$ to the law of $(r,Q(g))$. For distinct fixed $i,j$,
+\begin{equation}\label{eq:disjoint}
+ \sum_k |G_{ki}G_{kj}|\prto0.
+\end{equation}
+If $\mathcal V_N$ is a permutation-equivariant family of real unit vectors up to signs, of cardinality bounded in probability, then
+\begin{equation}\label{eq:avoid}
+ \max_{v\in\mathcal V_N}\sum_k|G_{ki}v(k)|\prto0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use $G_h=G(E_N+\ii h)$ at any $h\in[\eta_N,\eta_0]$. By \eqref{eq:W}, \Cref{prop:columns}, \eqref{eq:momtr} and Cauchy--Schwarz with the factor $|(G_h)_{ii}|^{(q-p)/2}$,
+\begin{equation}\label{eq:powercol}
+ \EE\|G_h e_i\|^q\le C,\qquad
+ \EE(h\|G_h^2 e_i\|)^q\le C h^{(q_0-q)/2}.
+\end{equation}
+Here $(q-p)<s$, and the exceptional event in \Cref{prop:columns} can be removed by the deterministic bound $h^{-1}$ on both norms in \eqref{eq:powercol} and the arbitrary power of $K^{-1}$ in \Cref{prop:finite}. If $h\le h'\le2h$, the spectral theorem gives
+$\|(G_{h'}-G_h)e_i\|\le h\|G_h^2e_i\|$. Summing along a doubling sequence and using $q<1$ proves
+\begin{equation}\label{eq:dyad}
+ \EE\|(G_h-G)e_i\|^q\le C h^{(q_0-q)/2}.
+\end{equation}
+
+At fixed $h$ we have the two-root convergence recalled in the proof of \Cref{prop:finite}. The moving real part is harmless by the resolvent identity. Hence $\EE\|g_h\|^q\le C$. The squared norm increases to the integral of $(t-E)^{-2}$ against the spectral measure of $e_o$, which is therefore finite almost surely. The spectral theorem and closedness of $A_{\cT}$ give the strong limit and the first identity in \eqref{eq:treecol}. The limit is real since it is obtained using the real multiplier $(t-E)^{-1}$. Equations \eqref{eq:dyad} and \eqref{eq:sorting} give joint convergence of $Z_i,Z_j$ to independent copies of $(r,Q(g))$. By exchangeability, the variance of the empirical integral of each bounded continuous test tends to zero. This proves the asserted weak convergence in probability, and \eqref{eq:external} identifies the law of $r$.
+
+Independent relabelings at the two roots give no information about overlap. At fixed $h$ the part of a column carried by entries of modulus at most $a$ has norm tending to zero in probability as $N\to\infty$ and then $a\downarrow0$. Indeed its squared norm is bounded by $l a^2$ plus the tail after the largest $l$ entries, controlled by the fixed-height convergence in $\ell^1$. Each row has at most $h^{-2}a^{-2}$ entries of modulus greater than $a$. By exchangeability the probability of a common such row for columns $i,j$ is $O_{a,h}(1/N)$. Also for any unit vector $v$, even one chosen from the matrix,
+\[
+ \frac1N\sum_i\sum_{k:\,|(G_h)_{ki}|>a}|v(k)|^2\le\frac{1}{N h^2 a^2}.
+\]
+On restricting to $|\mathcal V_N|\le M$ we can sum this estimate over the family and use equivariance to bound the probability at a fixed column. Cauchy--Schwarz on the large and small entries now gives \eqref{eq:disjoint} and \eqref{eq:avoid} at fixed height. Equation \eqref{eq:dyad} and tightness of the column norms transfer both to $z_N$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:transfer}
+Let $t$ be independent and uniform on a fixed bounded interval of positive length and $y=E_N+\Delta t$. For $\delta$ sufficiently small and the same $G$ as in \Cref{prop:strong},
+\begin{align}
+ B_P(z_N)&\ \Longrightarrow\ \diag(r_1,r_2),\quad
+                 r_1,r_2\text{ independent of law }\mu_*,\label{eq:twolimit}\\
+ \|(G(y)-G)P\|+\|(G(y+\Delta w)-G)P\|&\prto0,\label{eq:realcolumns}\\
+ B_P(y+\Delta w)&=B_P(y)+\Delta w\big(P^\top G(y)^2P+o_{\PP}(1)\big),
+                    \label{eq:tay}\\
+ \EE\|B_P(y)\|^s&\le C .\label{eq:realUI}
+\end{align}
+The assertions involving $w$ hold locally uniformly on $\HH$. In addition, for each fixed $L$,
+\begin{equation}\label{eq:smallprojection}
+ \max_{|\lambda_j-E_N|\le L\Delta}\|P^\top u_j\|=o_{\PP}(\Delta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The diagonal limit follows from \Cref{prop:strong} and \eqref{eq:treecol}, the off-diagonal limit from $\EE|G_{ij}|^2\le C/(N\eta_N)$ by exchangeability and \eqref{eq:momtr}. By \eqref{eq:momtr} at height $1/N$, the number of eigenvalues on any bounded microscopic interval has all fixed moments bounded uniformly. Thus $\Delta/\dist(y,\operatorname{spec}H)=O_{\PP}(1)$ by integrating over $t$. It follows that for $z=y$ or $z=y+\Delta w$,
+\[
+ \sup_{\lambda\in\operatorname{spec}H}\left|\frac{\lambda-z_N}{\lambda-z}\right|
+       =O_{\PP}(N^\delta).
+\]
+The spectral theorem bounds the column difference by this ratio times $C\eta_N\|G^2 e_i\|$. Choose $\delta$ with $\delta q<(1-\delta)(q_0-q)/2$ and apply \eqref{eq:powercol}. This proves \eqref{eq:realcolumns}, and \eqref{eq:tay} follows from
+\[
+ \frac{B_P(y+\Delta w)-B_P(y)}{\Delta w}
+     =(G(y)P)^\top G(y+\Delta w)P .
+\]
+In the spectral expansion of $(G(y+\ii\Delta)-G(y))P$ the multiplier at each eigenvalue in \eqref{eq:smallprojection} has modulus at least $c_L/\Delta$. Orthogonality and \eqref{eq:realcolumns} prove that assertion.
+
+For \eqref{eq:realUI} take $R_v(z)=v^\top G(z)v$ for either coordinate vector or their normalized sum. The positive harmonic function $\re(-\ii R_v(z))^s$ dominates $\cos(\pi s/2)|R_v(z)|^s$. The Poisson integral of its boundary values is bounded by its value in the upper half-plane, by applying the Poisson formula above a positive height and Fatou's lemma. At $E_N+\ii/N$ the Poisson kernel dominates a constant times the density of $y$. The expected value of $|R_v(E_N+\ii/N)|^s$ is bounded by \eqref{eq:momtr} and the off-diagonal second moment bound at $K=1$. Polarization proves \eqref{eq:realUI}.
+\end{proof}
+
+\section{The marked process on the exterior}\label{sec:crossings}
+
+Let $(r_a,g_a)$, $a=1,2$, be independent copies of the pair in \eqref{eq:treecol}. For $Z=(r,Q)$ and $Z'=(r',Q')$, where $Q,Q'$ are summable nonnegative lists, define
+\begin{equation}\label{eq:merge}
+ M(Z,Z')=\frac{(Q/|r|\ \sqcup\ Q'/|r'|)^\downarrow}
+                  {\|Q\|_1/|r|+\|Q'\|_1/|r'|}.
+\end{equation}
+Here $\sqcup$ denotes concatenation. We can assign any fixed profile when the formula is undefined. Put
+$\mathcal J(r,r')=r_-^p(r')_-^p-r_+^p(r')_+^p$.
+We claim that the law in \Cref{thm:main} is
+\begin{equation}\label{eq:profileformula}
+ \marklaw_E=\frac{p}{\rho E}\EE\!\left[
+  \mathcal J(r_1,r_2)\,\delta_{M((r_1,Q(g_1)),(r_2,Q(g_2)))}\right].
+\end{equation}
+This signed expression has mass one by \eqref{eq:density}. Its positivity will follow from the first moment of the marked process. In \Cref{sec:profilelaw} we give a direct probabilistic construction.
+
+Write $t_j=(\lambda_j-E_N)/\Delta$, $m_j=\sh(u_j)$,
+$\Xi=\Xi_{N,E_N}$ and $\cX=\cX_{N,E_N}$. A superscript $(j)$ on a point measure means that its $j$th point is removed.
+
+\subsection{Crossing a prescribed level}
+For a simple eigenvalue $\lambda$ with normalized real eigenvector $u$, homogeneity gives
+\begin{equation}\label{eq:euler}
+ \sum_{i\le j}H_{ij}\partial_{H_{ij}}\lambda=\lambda,\qquad
+ \partial_{H_{ij}}\lambda=(2-\ind_{i=j})u_i u_j .
+\end{equation}
+The terms with $|H_{ij}|\le d_N$ have total absolute value at most
+$d_N(\sum_i|u_i|)^2\le Nd_N=o(1)$. We use a bounded measurable quantity $\Psi_j(H)$ attached to one eigenvalue, zero off a fixed bounded interval of $t_j$. Its choice can involve the eigenvectors and the other levels. Since the expected count there is bounded by \eqref{eq:momtr}, the one-dimensional area formula gives
+\begin{align}
+ \EE\sum_j\Psi_j(H)&=\sum_e\int\EE J_e(t;\Psi)\dd t+o(1),\label{eq:coarea}\\
+ J_e(t;\Psi)&=\sum_{\substack{a:\ y\in\operatorname{spec}H_e(a)\\ |a|>d_N}}
+  \frac{\Delta}{y}\,\sgn(\partial_a\lambda)\,a q_N(a)\,\Psi_{j(a)}(H_e(a)),
+  \qquad y=E_N+\Delta t. \label{eq:crossweight}
+\end{align}
+Indeed, insert \eqref{eq:euler} divided by $\lambda_j$ and integrate in the corresponding entry. The derivative in absolute value cancels the Jacobian and the sign remains. The index $j(a)$ is that of the branch with value $y$. The discriminant is a nonzero polynomial, so for almost every environment the branches are simple except at finitely many values of $a$. Critical values and constant branches affect a null set of $y$. For almost every $y$ the determinant has at most two roots in $a$, and at most one for a diagonal entry. By \eqref{eq:taildensity}, the diagonal terms in \eqref{eq:coarea} total $O(N^{\gamma\alpha-1})$.
+
+For $i<j$ use the reference entry $a_0$ from \Cref{sec:channels}. All convergence in probability results for the original matrix hold for this conditioning, and nonnegative expectation bounds increase by at most $1+o(1)$. With $u=a-a_0$, the identity \eqref{eq:ratio} at real $y$ reads
+\[
+ D_a(y)=-u^2\det\big(B_P(y)+J/u\big).
+\]
+In particular at a root with $|a|>d_N$,
+\[
+ |a|^{-1}\le 2|u|^{-1}\le 2\|B_P(y)\|.
+\]
+By \eqref{eq:taildensity} and \eqref{eq:realUI}, the sum of the absolute terms in $N^2J_e(t;\Psi)$ is uniformly integrable for the reference matrix and independent uniform $t$ in the given interval, since $s>\alpha$.
+
+Write $B_P(y)=(b_{kl})_{1\le k,l\le2}$. Its limit in law is $\diag(r_1,r_2)$ by \Cref{lem:transfer}. The two candidate displacements are
+\[
+ u=\frac{-1}{b_{12}\pm\sqrt{b_{11}b_{22}}}.
+\]
+Opposite signs of $b_{11},b_{22}$ give no roots. For equal signs both roots pass the cutoff with probability tending to one on this event. In estimates at these roots we may first restrict the absolute diagonal entries to $[1/L,L]$, $\|G(y)P\|\le L$ and $|b_{12}|=o_{\PP}(1)$, then let $L\to\infty$. Indeed the limiting diagonal entries are finite and nonzero almost surely and \Cref{prop:strong,lem:transfer} give tightness of the column norms.
+
+At either root let $A_y=B_P(y)+J/u$ and $C_y=P^\top G(y)^2 P$. The matrix $A_y$ has rank one and its nonzero eigenvalue is $b_{11}+b_{22}$. Since $C_y\succeq B_P(y)^2$, its least eigenvalue stays bounded away from zero on the indicated events for small $|b_{12}|$. Hence
+\[
+ \partial_zD_a(y)=-u^2\tr(\operatorname{adj}(A_y)C_y)
+\]
+is bounded away from zero in absolute value and has sign $-\sgn(b_{11})$. Also
+\[
+ \partial_a D_a(y)=2b_{12}+2u(b_{12}^2-b_{11}b_{22})
+\]
+has sign $-\sgn u$. Implicit differentiation gives
+\begin{equation}\label{eq:sign}
+ \sgn(a\partial_a\lambda)=-\sgn(b_{11}).
+\end{equation}
+These sign assertions hold with probability tending to one on the equal-sign part, allowing $L$ to increase after $N\to\infty$.
+
+By \eqref{eq:tay} and \eqref{eq:ratio} we have, locally uniformly for $w\in\HH$,
+\[
+ \frac{D_a(y+\Delta w)}{\Delta\,\partial_zD_a(y)}=w+o_{\PP}(1),
+ \qquad
+ \partial_w\log D_a(y+\Delta w)=\frac1w+o_{\PP}(1).
+\]
+The second assertion follows by analytic differentiation on compact subsets. Here $\Xi_e(a)$ denotes the point process of $H_e(a)$ in the original coordinates. The negative logarithmic derivative is the Stieltjes transform, in coordinates centered at the crossing, of $\Xi_e(a)-\Xi$. The point at $t$ has transform $-1/w$ in these coordinates. It follows that for every smooth compactly supported $g$ at both crossings
+\begin{equation}\label{eq:deletelimit}
+ \Xi_e(a)(g)-g(t)-\Xi(g)\prto0 .
+\end{equation}
+To justify this last step, the signed measure after subtraction of the point has cumulative counts bounded by three, by rank interlacing. Its pairing with the difference between $g$ and its Poisson smoothing at height $h$ is bounded by $3\|g'-P_h*g'\|_1$, where $P_h(x)=h/(\pi(x^2+h^2))$. This tends to zero uniformly as $h\downarrow0$. For fixed $h$, convergence of the smoothed pairing follows from the imaginary parts of the transforms on a compact segment, uniformly for $t$ in the specified interval.
+
+\subsection{Eigenvectors at the crossing}
+A vector $c=(1,c_2)^\top$ in the kernel of $B_P(y)+J/u$ satisfies
+\[
+ c_2=-\frac{b_{11}}{b_{12}+1/u},\qquad c_2^2=|b_{11}/b_{22}|.
+\]
+Consequently a unit vector at the inserted level is
+\begin{equation}\label{eq:insertvec}
+ v_a=\frac{G(y)Pc}{\|G(y)Pc\|}.
+\end{equation}
+Indeed $(H_e(a)-yI)G(y)Pc=P(c+uJB_P(y)c)=0$. The denominator is at least $\|c\|/|u|$ by projection onto the endpoints. We claim that at both roots,
+\begin{equation}\label{eq:insertprofile}
+ \|\sh(v_a)-M(Z_i,Z_j)\|_1\prto0 ,
+\end{equation}
+using the reference columns of \eqref{eq:data}. To see this, first replace $G(y)P$ by $GP$ using \eqref{eq:realcolumns}. For any two columns $v,w$ the distance between $Q(v+w)$ and the sorted concatenation of $Q(v)$ and $Q(w)$ is at most $4\sum_k |v_k w_k|$. The interference costs at most twice this sum, and merging the two squared entries at each coordinate costs at most twice their minimum. Equations \eqref{eq:disjoint} and \eqref{eq:sorting} now allow the two columns to be treated separately. The ratio of their coefficients squared can be replaced by $|\re G_{ii}/\re G_{jj}|$ by \eqref{eq:realcolumns}. Normalization gives \eqref{eq:insertprofile} for either sign of $c_2$.
+
+\subsection{Identification of the process}
+We start with $\Psi_j=F(t_j,m_j)e^{-v\Xi^{(j)}(h)}$, where $v\ge0$, $F$ is bounded continuous with bounded support in the first variable and $h$ is smooth, nonnegative and compactly supported. Equations \eqref{eq:taildensity}, \eqref{eq:sign}, \eqref{eq:deletelimit} and \eqref{eq:insertprofile} yield
+\begin{align}
+ N^2 J_e(t;\Psi)
+ &=\frac{2p}{\rho E}\mathcal J(\re G_{ii},\re G_{jj})
+       F(t,M(Z_i,Z_j)) e^{-v\Xi(h)}+o_{L^1}(1).
+ \label{eq:rootsummary}
+\end{align}
+Indeed each root contributes the sign $-\sgn b_{11}$ and $|a|^{-\alpha}$ can be replaced by $|\re G_{ii}\re G_{jj}|^p$ in probability. Tightness of the column data justifies continuous tests. The left side is uniformly integrable as shown after \eqref{eq:crossweight}, and on the right we use $2p<s$ and \eqref{eq:momtr}. This also allows removal of the conditioning on $a_0$ in the expectation on the right.
+
+Averaging over all pairs, \Cref{prop:strong} gives
+\begin{equation}\label{eq:empweights}
+ \frac{2p}{N^2\rho E}\sum_{i<j}\mathcal J(\re G_{ii},\re G_{jj})F(t,M(Z_i,Z_j))
+ \ \longrightarrow\ \int F(t,m)\,\marklaw_E(\dd m)
+\end{equation}
+in $L^1$. For bounded weights this is convergence of the product of two empirical laws, since the maps are continuous almost surely under the limiting product. Truncation is justified by the same $s$-moment bound, and repeated indices cost $O(1/N)$. The argument holds also with $t$ integrated over a fixed bounded interval. By exchangeability the errors in \eqref{eq:rootsummary} for the present tests are uniform over edges. We obtain
+\begin{equation}\label{eq:firstlap}
+ \EE\sum_j F(t_j,m_j)e^{-v\Xi^{(j)}(h)}
+ =\EE e^{-v\Xi(h)}\int F(t,m)\dd t\,\marklaw_E(\dd m)+o(1).
+\end{equation}
+At $v=0$ this proves positivity of \eqref{eq:profileformula}, as well as convergence of the intensities. It gives tightness of the marked process on bounded intervals. In detail, using a cutoff in $t$ equal to one on the interval gives weakly convergent finite intensity measures on a Polish space. Tightness of the intensities controls escape of marks by Markov's inequality. The counts are tight by \eqref{eq:momtr}, and endpoints have zero limiting intensity by continuous approximation.
+
+Taking $F(t,m)=h(t)e^{-vh(t)}$ identifies the unmarked process. For any limiting Laplace functional $L(v)$ in this test, \eqref{eq:firstlap} gives
+\[
+ -L'(v)=L(v)\int h(t)e^{-vh(t)}\dd t,\qquad L(0)=1.
+\]
+The test on the left is bounded for $v>0$. Thus $L(1)=\exp(-\int(1-e^{-h(t)})\dd t)$.
+
+We next justify the replacement of $\Xi$ by $\cX$ in \eqref{eq:firstlap}, with $h=h(t,m)$ bounded continuous, nonnegative, of bounded energy support. The reference unmarked process has a simple Poisson limit and $t$ is independent and continuously distributed. On every bounded interval with a fixed margin beyond the support of $h$, \eqref{eq:deletelimit} implies matching of the old levels to the levels left after deleting $y$, with rescaled displacements $o_{\PP}(1)$. More explicitly, the two counting measures are jointly tight on compacts by rank interlacing. Every joint limit agrees after subtraction of $\delta_t$, by applying \eqref{eq:deletelimit} to a countable determining family. The limiting points avoid the endpoints, are distinct, and avoid $t$. This argument on the equal-sign event is valid by restriction of the joint laws, whose reference marginals are dominated by the unrestricted ones. Thus except with probability tending to zero as the required separation decreases to zero, the inserted level and the matched levels have mutual separations at least a fixed positive multiple of $\Delta$.
+
+For each old vector $u_k$ in the interval, \eqref{eq:smallprojection} gives
+\[
+ \|(H_e(a)-\lambda_k I)u_k\|\le |u|\|P^\top u_k\|=o_{\PP}(\Delta)
+\]
+simultaneously at the two roots. The spectral theorem applied away from the matched level proves convergence of its unit vector to $u_k$ in norm up to sign. Equations \eqref{eq:sorting} and tightness of the old marks give the required replacement. Using $F=h e^{-vh}$ in the marked identity and solving the same differential equation now yields
+\[
+ \lim_{N\to\infty}\EE e^{-\cX(h)}
+ =\exp\left[-\int (1-e^{-h(t,m)})\dd t\,\marklaw_E(\dd m)\right].
+\]
+This proves the stated marked convergence.
+
+Finally take in \eqref{eq:coarea} the indicator that a point in a fixed microscopic interval has another point there with absolute overlap exceeding a given $\epsilon>0$. At a crossing each remaining vector is close up to sign to an old one in a slightly larger interval. By \eqref{eq:avoid}, \eqref{eq:realcolumns} and \eqref{eq:insertvec} the indicated overlap tends to zero in probability. Uniform integrability in \eqref{eq:crossweight} gives expectation $o(1)$ in \eqref{eq:coarea}. This proves \eqref{eq:overlap} and completes the proof of \Cref{thm:main}\textup{(ii)}.
+
+\section{The law of the coordinate masses}\label{sec:profilelaw}
+The signed weight in \eqref{eq:profileformula} comes from summing the contributions of all edges to an eigenvalue. It can also be computed by selecting a single vertex with probability equal to its squared coordinate. We first construct the corresponding rooted tree.
+
+\subsection{A positive measure at a prescribed energy}
+Remove the edge signs as above. In the rooted tree $\cT$ write $T=-1/r$, $d=g/r$, so $d(o)=1$. With $\xi_j$ the child edge squares and $(r_j,g_j)$ the data of the independent child trees,
+\begin{equation}\label{eq:branches}
+ T=E+\sum_j\xi_j r_j,\qquad d|_{\cT_j}=-\sqrt{\xi_j}g_j,\qquad
+ \sum_j\xi_j(|r_j|+\|g_j\|^2)<\infty
+ \quad\text{almost surely}.
+\end{equation}
+Indeed the edges from the root give a bounded rank-two coupling to the direct sum of child operators, since $\sum_j\xi_j<\infty$. The column formula at positive height passes to each subtree by \eqref{eq:treecol}, simultaneously at all vertices. Its squared norm gives the sum with $\|g_j\|^2$, and Cauchy--Schwarz gives the sum with $|r_j|$. The root equation in \eqref{eq:treecol} then gives the first equality. All entries of $d$ are nonzero almost surely by iteration.
+
+Take two independent trees as in \eqref{eq:profileformula}. On $r_1r_2>0$ join their roots $o_1,o_2$ by an edge of square
+\[
+ x=1/(r_1r_2).
+\]
+Up to a common factor a vector of eigenvalue $E$ on the joined tree is
+\begin{equation}\label{eq:joined}
+ D=(d_1,-\sqrt x\,g_2).
+\end{equation}
+This follows by applying \eqref{eq:treecol} on both components, and the joined operator is self-adjoint by bounded perturbation. The normalized squared masses $m_v=|D(v)|^2/\|D\|^2$ have ranked list \eqref{eq:merge}. Interchanging the two roots gives exactly the same masses on the tree.
+
+Consider the measure $\cC$ on these trees with a root $o=o_1$ and a distinguished neighbor $j=o_2$ given, relative to the original pair of independent trees, by
+\begin{equation}\label{eq:Camp}
+ \ind_{\{r_1r_2>0\}}\,p |r_1r_2|^p |r_1|.
+\end{equation}
+Equivalently, start with the Poisson family at $o$ and insert one child of type $r_2$ so that $T_1+x r_2=0$. Solving for $x$ in the density $p x^{-1-p}\dd x$ gives $p x^{-1-p}/|r_2|$, which is \eqref{eq:Camp}. We keep the child trees as marks, and view incident edges without any ordering. At the root of the joined tree let $x_k$ be the incident edge squares and $r_k^{\rm sub}$ the diagonal values of the branches away from the root. Then
+\[
+ S_o=\sum_k |x_k r_k^{\rm sub}|<\infty,\qquad
+ \sum_k x_k r_k^{\rm sub}=-E.
+\]
+In particular $S_o\ge |E|$. Multiply $\cC$ by $w_j=|x_j r_j^{\rm sub}|/S_o$ and forget the distinction of $j$, obtaining a finite positive measure $\Pi$ on rooted trees. Indeed $|x_j r_j^{\rm sub}|=1/|r_1|$ cancels the last factor in \eqref{eq:Camp}.
+
+We claim that for every nonnegative test $F$ of a rooted tree and one neighbor,
+\begin{equation}\label{eq:unpoint}
+ \int\sum_{j\sim o}F(o,j)\dd\Pi=\int F(o,j)\dd\cC .
+\end{equation}
+Under $\cC$, summing over another neighbor $k\ne j$ gives a measure symmetric in the two distinguished neighbors. To verify this, apply the Poisson insertion formula to $k$ in the remaining tree. For fixed child trees with diagonal values $r,r'$ and remaining denominator $T_0$, the two positive edge squares $x,x'$ lie on $xr+x'r'=-T_0$. The integration element is
+\[
+ p^2 x^{-1-p}(x')^{-1-p}\frac{\dd x'}{|r|}
+ =p^2 x^{-1-p}(x')^{-1-p}\frac{\dd x}{|r'|}
+\]
+with absolute differentials along this line. All other factors are symmetric, including the masses obtained from \eqref{eq:branches} at the root. Thus the integral of $w_j\sum_k F(o,k)$ with respect to $\cC$ equals that of $F(o,j)\sum_k w_k$, which proves \eqref{eq:unpoint}.
+
+For a bounded test independent of the distinguished neighbor, \eqref{eq:unpoint} also permits the weight $-x_jr_j^{\rm sub}/E$ in place of $w_j$, since its absolute integral is finite by \eqref{eq:Camp} and its sum is one. With this weight \eqref{eq:Camp} becomes $p\mathcal J(r_1,r_2)/E$. Consequently $\Pi$ has mass $\rho$ by \eqref{eq:density}, and under $\Pi/\rho$ the ranked masses have law $\marklaw_E$.
+
+\subsection{Reversing a path}
+Write $\EE_0$ for expectation under $\Pi/\rho$. The density in \eqref{eq:Camp} changes under interchange of the two trees by the factor $|r_2/r_1|=m_j/m_o$. Thus for nonnegative tests of the tree with its masses and an oriented edge,
+\[
+ \EE_0\sum_{j\sim o}m_j F(o,j)=\EE_0\sum_{j\sim o}m_j F(j,o).
+\]
+The kernel that goes to $j$ with weight $m_j$ on adjacent vertices is reversible. For paths of length $n$ this gives reversal with weight $\prod_{i=1}^n m_{v_i}$, $v_0=o$, by applying the edge identity successively. One can restrict to simple paths and divide the test by $\prod_{i=1}^{n-1}m_{v_i}$, since this factor is unchanged by reversal and all masses are positive. There is exactly one simple path to each vertex. Summing over lengths including zero yields
+\begin{equation}\label{eq:bias}
+ \EE_0 F(o)=\EE_0\sum_v m_v F(v).
+\end{equation}
+In particular the root of the joined tree is sampled according to its mass.
+
+For $p<q<1-p$ we obtain the identity, allowing infinite values,
+\begin{equation}\label{eq:profilemoment}
+ \EE_{\marklaw_E}\left[\left(\sum_i m_i^{1-q}\right)
+                         \left(\sum_j m_j^q\right)\right]
+ =\EE_0\sum_v (m_v/m_o)^q
+ =\sum_{n\ge0}(K_q^n1)(0).
+\end{equation}
+In the first equality we used \eqref{eq:bias}. For the second, on a path from the root the successive squared amplitude ratios are $x_j/T_j^2$ by \eqref{eq:branches}. At the first step, \eqref{eq:unpoint} and \eqref{eq:Camp} insert a child with the remaining denominator of density $k$. For a child of type $u=-1/r_2$ and edge square $x$, the remaining denominator must be $x/u$. Thus the weighted child measure in $\dd u$ is
+\[
+ \frac{p k(u)}{k(0)}\int_0^\infty x^{-1-p}(x/u^2)^q k(x/u)\dd x\,\dd u
+ =K_q(0,\dd u).
+\]
+Given the child type, the subtree has its original conditional law. All subsequent steps therefore use \eqref{eq:kernel}. This verifies the identity at the specific type zero without choosing a version of a conditional expectation at a null event.
+
+By the factorization $K_q=f_q g_q$ in \Cref{prop:insidegap}, the right side of \eqref{eq:profilemoment} is finite exactly when $\Lambda(q)<1$, in which case it equals
+\[
+ 1+ f_q(0)(I-C_q)^{-1}g_q1 .
+\]
+The row and column on either side of the inverse are finite and strictly positive. At $q=1/2$ this gives the moment claimed in \Cref{thm:profiles}. The bound
+$\sum_{i>l}m_i\le(\sum_i\sqrt{m_i})^2/(l+1)$ implies the finite mean of $S_\epsilon$.
+
+\subsection{Support and sampling}
+The joined tree is bipartite. Multiplication by the alternating signs of its distance from the root takes the eigenvector \eqref{eq:joined} to an eigenvector of eigenvalue $-E$. The two are orthogonal since $E\ne0$, so the parity classes have equal mass. Both contain infinitely many vertices with positive mass. The set in \eqref{eq:support} is closed in $\ell^1$, since the indicators of the chosen parts have a coordinatewise convergent subsequence and the tails of a convergent sequence of profiles are uniformly small.
+
+To prove the reverse inclusion, it suffices to approximate finite positive lists split into two equal parts. Indeed, in an infinite list the omitted tail of each part may be consolidated in one entry, with $\ell^1$ error at most twice its mass. For a finite list perturb the entries within each part by an arbitrarily small amount, preserving the two totals, so that no two nonempty proper subsets from opposite parts have equal mass. Form a transportation matrix $b_{ij}$ with these two lists as its row and column sums. Allocate the smaller of the first remaining row and column totals, remove the exhausted row or column, and continue. Until the last allocation exactly one vertex is removed at each step. The support is a tree, since in reverse order each step adds a leaf to the last edge. Assign its edges weights
+\[
+ h_{ij}=\frac{|E| b_{ij}}{\sqrt{m_i m_j}} .
+\]
+The positive vector of entries $\sqrt{m_i}$ is a Perron vector with eigenvalue $|E|$. Changing signs on one part if necessary gives eigenvalue $E$. Each proper connected subtree has spectral radius strictly less than $|E|$ by irreducibility.
+
+Cut any edge of this finite tree. On either component all the branch resolvents at $E$ exist and their root entries are nonzero since the shifted operators are definite. The two root entries satisfy $h_{ij}^2 r_i r_j=1$ by the eigenvalue equation. Each component can be approximated with positive probability by an independent tree in \eqref{eq:treecol}, in the root entry and the full $\ell^2$ column after relabeling. To prove this, start at the leaves and use \eqref{eq:branches}. The sum there over $\xi_j\le a$ tends almost surely to zero as $a\downarrow0$. It is independent of the marked Poisson family with $\xi_j>a$. The latter can have exactly the prescribed finite number of children with their weights in prescribed open neighborhoods and their subtrees satisfying the inductive approximations, with positive probability. The nonzero denominators ensure continuity of the column formula, including the squared norm of the omitted part. This proves the approximation. The law in \eqref{eq:Camp} with multiplier $w_j$ is strictly positive relative to independent trees where $r_1r_2>0$. The map \eqref{eq:merge} is continuous there. Thus every list in \eqref{eq:support} lies in the support.
+
+For every fixed $c\in(0,1)$, almost surely no finite set of vertices has mass $c$. It suffices to show this under the independent law of the two trees on $r_1r_2>0$. For a prescribed finite set, choose two child branches of the first root disjoint from it with diagonal values of opposite signs. Such branches exist almost surely, since both signs have positive probability. Index the children by decreasing edge square. Conditional on the subtrees and remaining edge squares, the two selected squares have a joint density on their allowed region, by the Poisson formula. Equivalently one can take a countable union over the two indices. Before normalization the masses in the first tree come from $|d_1|^2$, and those in the second are $|r_2|\,|T_1|\,|d_2|^2$. On the required sign of $T_1$ the mass of the finite set minus $c$ times the total is affine in the two squares. The two coefficients have the form $-c\|g_j\|^2+C r_j$ with the same real $C$, so they cannot both vanish. This proves the assertion by countability.
+
+The sampling claims on bounded microscopic intervals follow by marked convergence and simplicity. The closest $k$ points can be confined to a fixed large interval with probability arbitrarily near one by the Poisson limit, and there are no distance ties in the limit. Uniform selection conditional on a nonempty interval uses the sum of the mark tests divided by the actual count. For \eqref{eq:empmarks} partition $I_N$ into intervals of length $R/(N\rho)$, leaving a shorter final interval. For a bounded continuous mark test $F$, the expected absolute difference between its sum on a full interval divided by $R$ and $\marklaw_E F$ converges, uniformly over the full intervals at fixed $R$, to the corresponding absolute deviation of the marked Poisson integral divided by $R$. This follows by applying \Cref{thm:main} to any sequence of centers, using continuity of $\rho_\alpha$ and uniform integrability of the counts from \eqref{eq:momtr}. The limiting deviation is at most $\|F\|_\infty/\sqrt R$. The last interval has expected count $O_R(1)$. Summation followed by $R\to\infty$ proves \eqref{eq:empmarks} and, taking $F=1$, the assertion for uniform selection there. 
+
+For the selection from the full exterior, first restrict to a compact interval $J$ there. The law $\marklaw_E$ is weakly continuous on $J$. Indeed, for $E_l\to E$ in $J$ one can choose increasing dimensions so that the nearest profile at $E_l$ has law within $1/l$ of $\marklaw_{E_l}$ in a metric for weak convergence. The moving-center assertion identifies the limit with $\marklaw_E$. The preceding partition argument, now with intervals of length $R/N$, gives
+\[
+ \frac1N\sum_{\lambda_j\in J}\delta_{(\lambda_j,m_j)}
+ \longrightarrow \rho_\alpha(E)\ind_{E\in J}\dd E\,\marklaw_E(\dd m)
+ \quad\text{weakly in probability}.
+\]
+Here $m_j=\sh(u_j)$, and the variable of the limiting measure is $(E,m)$. For any bounded continuous test the limiting absolute deviation on a block divided by $R$ is bounded by its supremum norm times $\sqrt{\sup_J\rho_\alpha/R}$, uniformly by compactness and the moving-center theorem. The means give the Riemann integral. The global law~\cite{BAG}, in the form of~\cite[Theorem 1.2]{BCC}, allows the unbounded tails and arbitrarily thin strips next to the two edges to be discarded at vanishing cost. Dividing by the empirical exterior fraction, which has strictly positive limit, gives the mixture.
+
+The absence of atoms of the finite partial sums at $1-\epsilon$ gives convergence in law of $S_\epsilon$. For any even $n>l/(1-\epsilon)$, the list uniform on $n$ coordinates belongs to \eqref{eq:support} and has $\sum_{i\le l}m_i<1-\epsilon$. Hence the probability of failure at fixed $l$ has strictly positive limit, also after mixing. This proves \Cref{thm:profiles}.
+
+\section{Conditioning pairs of rows on the interior}\label{sec:insertion}
+
+Suppose now that $E_N\to E$ with $|E|<\mob$. Throughout this section use the coordinates $x_j=N(\lambda_j-E_N)$, before multiplication by $\rho=\rho_\alpha(E)$. For the full matrix or a principal minor $M$ of fixed codimension write
+\begin{equation}\label{eq:raw}
+ \nu_M=\sum_j\delta_{x_j},\qquad
+ S_M(w)=\frac1N\tr G_M(E_N+w/N)=\sum_j\frac1{x_j-w},\qquad
+ G_M(z)=(M-zI)^{-1}.
+\end{equation}
+In \eqref{eq:raw} the eigenvalues are those of $M$. Write $a=\re m_\alpha(E)$.
+
+\subsection{Regularity of the limiting process}
+\begin{lemma}\label[lemma]{lem:regular}
+The pairs $(\nu_M,S_M)$ are tight in the vague and locally uniform topologies on $\R$ and $\HH$, respectively. Every subsequential limit $(\nu,S)$ has the following properties almost surely, writing $\nu=\sum_j\delta_{x_j}$ with multiplicities. For deterministic $c,\chi>0$,
+\begin{align}
+ S(w)&=a+\mpv(w),\qquad
+ \mpv(w)=\lim_{L\to\infty}\sum_{|x_j|\le L}\frac1{x_j-w},\label{eq:pv}\\
+ \nu([v,u])&=\rho(u-v)+O(R^{1-\chi}),\qquad -R\le v\le u\le R,\label{eq:disc}\\
+ \mpv(e+\ii y)&=\ii\pi\rho+O(y^{-c}),\qquad
+ |e|\le R,\quad R^\epsilon\le y\le R^2 .\label{eq:reg}
+\end{align}
+The last estimate holds for every $\epsilon\in(0,1)$. The constants may depend on the realization and on $\epsilon$. The discrepancy estimate holds for every endpoint convention.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:local}, for each sufficiently large fixed $L$, $|S_M(\ii L)|\le C$ except on a set of probability at most $C_D L^{-D}$ for all large $N$. Positivity of the imaginary part bounds the number of points in a fixed compact interval in terms of this value. The Schwarz--Pick bound, or the resolvent difference formula, bounds $S_M$ locally on $\HH$ in terms of the same value. This proves tightness. Moreover
+\begin{equation}\label{eq:tailsum}
+ \sum_{|x_j|>L}|x_j|^{-2}\le (2/L)\im S_M(\ii L).
+\end{equation}
+It follows by truncation that $\im S(w)=\int \im(t-w)^{-1}\nu(\dd t)$ almost surely, first on a countable dense set and then everywhere. In particular there is no linear term in the imaginary part.
+
+For fixed $e\in\R$ and $y$ sufficiently large, \eqref{eq:local} and passage to the limit give
+\[
+ \PP\big\{|S(e+\ii y)-a-\ii\pi\rho|> C y^{-c}\big\}\le C_D y^{-D}
+\]
+for every $D>0$, with constants independent of $e$. Here $m_\alpha(E_N+(e+\ii y)/N)\to m_\alpha(E)$ and $e_N\to0$ for each fixed pair. On dyadic $R$ take integer grids in $|e|\le 2R$, $R^\epsilon/2\le y\le4R^2$. Choosing $D$ large gives summable probabilities. The bound $|S'(w)|\le\im S(w)/\im w$ extends the estimates to the intervening points, decreasing $c$ to be less than one. This gives \eqref{eq:reg} for $S-a$ by taking a countable sequence of $\epsilon$ tending to zero.
+
+In particular $\nu([-R,R])=O(R)$ by taking $w=\ii R$. Integrate $\pi^{-1}\im S(e+\ii\sqrt R)$ over $[v,u]$. This gives $\rho(u-v)+O(R^{1-c/2})$. The points within $R^{3/4}$ of an endpoint number $O(R^{3/4})$ by the estimate at height $R^{3/4}$. For all other points in $[-2R,2R]$ the error of the integrated Poisson kernel as an interval indicator is $O(R^{-1/4})$ per point. The points beyond this range contribute $O(\sqrt R)$ by the linear count bound. This proves \eqref{eq:disc} with $\chi=\min(c/2,1/4)$.
+
+Partial summation in \eqref{eq:disc} gives
+\begin{equation}\label{eq:pvtail}
+ \pv\sum_{|x_j|>R}\frac1{x_j}=O(R^{-\chi}),\qquad
+ \sum_{|x_j|>R}\frac1{x_j^2}=O(R^{-1}).
+\end{equation}
+Thus $\mpv$ is well defined locally uniformly and has the imaginary part of $S$. Partial summation against the difference from $\rho\dd x$ gives $\mpv(\ii y)=\ii\pi\rho+O(y^{-\chi})$ as $y\to\infty$, by integrating $C(1+|t|)^{1-\chi}/(t^2+y^2)$. The real constant in $S-\mpv$ is therefore $a$.
+\end{proof}
+
+\subsection{Projections of rows with small external entries}
+For fixed $\tau>0$ let
+\begin{equation}\label{eq:variance}
+ v_\tau=\frac{\alpha}{2-\alpha}\tau^{2-\alpha}.
+\end{equation}
+Independently of $M$, let $W$ have a fixed number $d$ of columns and as many rows as $M$, with all entries independent and distributed as $h/\sqrt{v_\tau}$ conditional on $|h|\le\tau$, where $h$ is an entry in \eqref{eq:entries}. Direct tail integration gives
+\begin{equation}\label{eq:markmom}
+ N\EE W_{ij}^2\longrightarrow1,\qquad
+ \limsup_{N\to\infty} N\EE W_{ij}^4\le C_\alpha\tau^\alpha .
+\end{equation}
+Symmetry gives zero mean. All limits involving $\tau$ below take $N\to\infty$ first. In particular no rate in \eqref{eq:markmom} is required.
+
+\begin{lemma}\label[lemma]{lem:marked}
+Along a subsequence with $(\nu_M,S_M)\Longrightarrow(\nu,S)$, jointly with that pair,
+\begin{equation}\label{eq:marked}
+ W^\top G_M(E_N+w/N)W\ \Longrightarrow\
+ aI_d+\cS_d(w),\qquad
+ \cS_d(w)=\pv\sum_j\frac{g_jg_j^\top}{x_j-w}
+\end{equation}
+as $N\to\infty$ and then $\tau\downarrow0$, locally uniformly on $\HH$. The $g_j$ are independent standard real Gaussian $d$-vectors independent of $(\nu,S)$. The iterated convergence means that the upper limit in $N$ of the distance of laws to the stated limit tends to zero as $\tau\downarrow0$.
+\end{lemma}
+\begin{proof}
+For any fixed $L$, the normalized eigenvectors $u_j$ of $M$ with $|x_j|\le L$ satisfy
+\begin{equation}\label{eq:mass}
+ \max_{|x_j|\le L}N\sum_i |u_j(i)|^4=O_{\PP}(1)
+\end{equation}
+with maximum zero for an empty set. Indeed for fixed $K\ge L$ the spectral representation gives
+\[
+ \frac1N\sum_i\big(\im G_M(E_N+\ii K/N)_{ii}\big)^2
+ \ \ge\ \frac{N}{4K^2}\sum_i |u_j(i)|^4
+\]
+for each such $j$. We can choose $K$ large enough for any prescribed error probability in \eqref{eq:local}.
+
+The number of eigenvectors in this window is tight. Conditional on $M$, their projections $\sqrt N\, W^\top u_j$ have diagonal joint covariance tending to the identity by orthogonality. For any bounded number of vectors and any fixed linear combination of the projections, the sum of fourth moments of the independent summands is at most
+\[
+ C\big(N\EE W_{11}^4\big)\max_{|x_j|\le L} N\sum_i |u_j(i)|^4 .
+\]
+By \eqref{eq:markmom} and \eqref{eq:mass} this tends to zero in probability in the indicated order of limits. The conditional characteristic functions therefore tend to those of independent standard Gaussian marks, by the Lyapunov estimate applied to each linear combination. This argument is uniform on sets with bounded count and bounded maximum in \eqref{eq:mass}. It gives joint convergence with the original pair on windows with endpoints almost surely free of limiting atoms. Repeated points in the limit receive independent marks.
+
+For the remaining points let $B_F$ be the part of $G_M(E_N+w/N)$ on $|x_j|>L$, with $L>2|w|+1$. The conditional second moment of each entry of $W^\top B_F W$ after subtraction of its conditional mean is bounded, for large $N$ at fixed $\tau$, by
+\begin{equation}\label{eq:qrtail}
+ C\sum_{|x_j|>L}|x_j-w|^{-2}
+ + C\tau^\alpha\,\frac1N\sum_i |(B_F)_{ii}|^2 .
+\end{equation}
+This follows by expanding the quadratic forms, since distinct centered factors must occur at least twice. The first term is $O(1/L)$ on $\{\im S_M(\ii L)\le C\}$ by \eqref{eq:tailsum}. For the second term use
+\[
+ \left|\frac{\ind_{|x|>L}}{x-w}-\frac1{x-\ii L}\right|
+ \le \frac{C L}{x^2+L^2}.
+\]
+The scalar spectral measures at each coordinate are positive. Thus $|(B_F)_{ii}|$ is at most a constant times $|G_M(E_N+\ii L/N)_{ii}|$, whose squared average is bounded by \eqref{eq:local} outside a set of probability $O_D(L^{-D})$.
+
+The conditional mean of the whole matrix is $(N\EE W_{11}^2)S_M(w)I_d$. Subtracting the means on the finite window, applying \eqref{eq:qrtail}, then letting $L$ increase gives the limit
+\[
+ S(w)I_d+\sum_j\frac{g_jg_j^\top-I_d}{x_j-w}.
+\]
+The centered series converges conditionally in $L^2$ by \eqref{eq:pvtail}, and the tail after subtraction of its value at $\ii$ is locally absolutely summable almost surely. This is \eqref{eq:marked} by \eqref{eq:pv}. The argument gives convergence at any finite collection of arguments. For local uniform convergence, apply normal family bounds to each diagonal quadratic form and to sums of pairs of coordinates, which have nonnegative imaginary parts and tight values at $\ii$. Polarization completes the proof.
+\end{proof}
+
+\subsection{Conditioning and the two eigenmodes of a pair}
+Fix $k$ disjoint pairs of indices, in a specified order. For each pair require its internal entry to be in an interval $I_j$ of positive length with compact closure avoiding zero. Require every other off-diagonal entry incident to the $2k$ indices to have modulus at most $\tau$. Leave all diagonal entries unrestricted. The intervals may depend on $\tau$ and are fixed as $N\to\infty$.
+
+\begin{lemma}\label[lemma]{lem:condition}
+For fixed $k,\tau,I_1,\ldots,I_k$, conditioning on these requirements changes the law of any permutation-invariant observable of $H$ by $o(1)$ in total variation.
+\end{lemma}
+\begin{proof}
+Let $Z$ count the ordered choices of the disjoint pairs satisfying the requirements. For every invariant observable $\Phi$ of modulus at most one, the conditional expectation is $\EE[\Phi Z]/\EE Z$ by exchangeability. Each specified internal entry has probability asymptotic to a positive constant times $N^{-1}$, whereas $\PP(|H_{ij}|>\tau)\sim\tau^{-\alpha}/N$. Thus $\EE Z\asymp N^k$. Two disjoint choices share only the bounded number of restrictions on entries between them. Their joint probability is $1+O(1/N)$ times the product. If the choices share $v\ge1$ vertices and $e$ internal edges, their contribution divided by $(\EE Z)^2$ is $O(N^{e-v})$, by counting labels and bounding the probabilities of all distinct prescribed internal entries. Since $2e\le v$, the total relative variance is $O(1/N)$. This proves the claim.
+\end{proof}
+
+For $d$ even and $\theta>0$ put $\beta=\diag(\theta,-\theta,\ldots,\theta,-\theta)$ of dimension $d$. We use equality of laws for analytic functions on $\HH$.
+
+\begin{proposition}\label[proposition]{prop:invariance}
+For every subsequential limit $(\nu,S)$ of the full matrix, every fixed even $d$ and every $0<\theta<(1+|a|)^{-1}$,
+\begin{equation}\label{eq:invariance}
+ \mpv(w)\ \eqd\ \mpv(w)-\partial_w\log\det\big(I_d+\beta\cS_d(w)\big),
+\end{equation}
+where the marks in \eqref{eq:marked} are independent of $\nu$. Equality is in the unconditional law.
+\end{proposition}
+\begin{proof}
+For any fixed $k$ use \Cref{lem:condition} on $k$ labeled pairs. The other principal block $M$ is unaffected, and the entries going from it to the pairs have the law of $\sqrt{v_\tau} W$, independently of $M$ and of the internal block $B_0$ of size $2k$. Here $W$ has $2k$ columns. The determinant identity for the Schur complement gives
+\begin{align}
+ S_H(w)&=S_M(w)-\partial_w\log\det D_N(w),\label{eq:fullschur}\\
+ D_N(w)&= B_0-(E_N+w/N)I_{2k}-v_\tau W^\top G_M(E_N+w/N)W .\notag
+\end{align}
+For fixed $\tau$ the diagonal entries of $B_0$ and its entries between different pairs tend to zero in probability. In the orthonormal basis of symmetric and antisymmetric vectors in each pair, the remaining blocks are diagonal with entries $b_j,-b_j$, where $b_j$ is the internal entry in $I_j$. For fixed $\tau$, even after division by $v_\tau$ the omitted entries and $E_N-E+w/N$ tend to zero in probability locally uniformly in $w$.
+
+First take every interval in $(|E|+1,|E|+2)$. Along the given subsequence, pass to any further joint limit of the unconditioned full and minor pairs of measures and transforms. Under the conditioning the marginal limit of $S_H$ is unchanged by \Cref{lem:condition}. By \Cref{lem:marked}, the last term in $D_N$ and its derivative tend to zero in probability locally uniformly in the iterated limit, since $v_\tau\to0$. The other terms give a matrix bounded away from singularity on compact subsets. Hence $S_M$ has the same limiting law as $S_H$. More explicitly, the distance between the laws of $S_H$ and $S_M$ is bounded by the conditioning error of \Cref{lem:condition} plus the distance for their coupling in \eqref{eq:fullschur}. The former tends to zero at each fixed $\tau$, and the upper limit of the latter tends to zero as $\tau\downarrow0$. Since the imaginary part determines the measure by Poisson inversion, this proves equality of the limiting laws of the pairs. In particular we have compared the minor at the original scaling and the original center.
+
+Now put $d_j'=a-1/\beta_{jj}$ for $1\le j\le d$, taking $\theta$ small enough that all $d_j'$ are nonzero. When $E\ne0$ use $k=d$ pairs and set
+\begin{equation}\label{eq:tune}
+ I_j=E+v_\tau[d_j'-\tau,d_j'+\tau] .
+\end{equation}
+For each small fixed $\tau$ this is an allowed interval. Divide the symmetric rows of $D_N$ in the pair basis by $v_\tau$ and order them first. This changes the determinant by a factor independent of $w$. In the iterated limit the lower left block tends to zero and the lower right block tends to $-2E I_d$. The upper left block converges in distribution, jointly with $S_M$, to
+\begin{equation}\label{eq:active}
+ \diag(d_j')-a I_d-\cS_d(w)
+ =-\beta^{-1}\big(I_d+\beta\cS_d(w)\big).
+\end{equation}
+Indeed the projections onto the symmetric modes have the asserted joint law by orthogonal invariance of the limiting Gaussian marks. The upper right block stays tight, so its product with the inverse of the lower right block and the lower left block vanishes in probability. The errors of width $\tau$ in the divided diagonal elements tend to zero.
+
+When $E=0$ we have $a=0$ by symmetry. Use $k=d/2$ pairs and take $I_j=v_\tau[d_{2j-1}'-\tau,d_{2j-1}'+\tau]$. Both modes must now be retained. Their divided energies tend to $d_{2j-1}'$ and $-d_{2j-1}'=d_{2j}'$, respectively. Dividing all the rows by $v_\tau$ gives exactly the same limiting block \eqref{eq:active}.
+
+Almost surely the imaginary part of $\cS_d(w)$ is positive definite throughout $\HH$, since there are infinitely many points by \eqref{eq:disc} and the independent Gaussian marks span $\R^d$. Therefore the limiting determinant does not vanish in $\HH$. Local uniform convergence permits taking logarithmic derivatives in \eqref{eq:fullschur}. The left side still has the original limiting law by \Cref{lem:condition}. Subtracting $a$ on both sides gives \eqref{eq:invariance}.
+\end{proof}
+
+\section{Identification of the interior process}\label{sec:identification}
+
+We give the reduction from \eqref{eq:invariance} to a finite matrix with independent GOE noise. The matrix estimates needed for this reduction are in~\cite[Sections 7.2--7.4]{OpenAI}. We specify the hypotheses and normalizations, since the invariant operation here comes from two rows and has deterministic coefficients of opposite sign.
+
+\begin{proposition}\label[proposition]{prop:insert}
+Suppose $\nu$ satisfies \eqref{eq:pv}--\eqref{eq:reg} and \eqref{eq:invariance}. Decrease $\chi$ in \eqref{eq:disc} if necessary so that $0<\chi<1/4$. For $r=2^l$ tending to infinity, put
+\begin{equation}\label{eq:scales}
+ 0<\zeta<\chi/100000,\qquad T=r^\zeta,\qquad
+ \theta=(T/r)^{1/2},\qquad K=r^{1/100},\qquad L=r^{100/\chi}.
+\end{equation}
+Let $I=\{j:|x_j|\le K\}$, $m=|I|$, and $D_I=\diag(x_j:j\in I)$. Given $\nu$, let $Z_m$ be an independent real GOE matrix with off-diagonal variance one and diagonal variance two. The counting measures of the eigenvalues of
+\begin{equation}\label{eq:finite-goe}
+ H_r=D_I+\sqrt T Z_m
+\end{equation}
+converge in distribution to $\nu$.
+\end{proposition}
+\begin{proof}
+Condition on a realization satisfying the regularity conclusions of \Cref{lem:regular}. In the notation of~\cite[(92)--(96)]{OpenAI}, all $r$ coordinates are active, $A_r=0$, $C_r=I_r$, and the increment matrix is $D=\beta$ of \eqref{eq:invariance} with $d=r$. Thus the effective coefficient matrix is $\beta$ itself, $\|\beta\|=\theta$, $s_1=\tr\beta=0$ and $s_2=\tr\beta^2=T$. The count and principal value assumptions there are exactly \eqref{eq:disc} and \eqref{eq:pvtail}. The marks are conditionally independent standard Gaussian vectors. The estimates following (96) in that paper are conditional on the positions and coefficients and use only these properties. We detail the comparison.
+
+For $w$ in any fixed finite list in $\HH$, set
+\[
+ U_r(w)=\mpv(w)-\partial_w\log\det(I_r+\beta\cS_r(w)).
+\]
+With $D_L$ the diagonal matrix of positions of absolute value at most $L$ and $Y$ the corresponding matrix of row vectors $g_j^\top$, the cutoff estimate~\cite[(97)--(98)]{OpenAI} gives
+\[
+ U_r(w)=\tr(D_L+Y\beta Y^\top-wI)^{-1}+o_{\PP}(1).
+\]
+Indeed the centered tails of the marked sums have entry variances $O(L^{-1})$, and the scalar tail is $O(L^{-\chi})$ by \eqref{eq:pvtail}. For the bound on the inverse there are $2\rho r^4+O(r^{4(1-\chi)})$ points in $[-r^4,r^4]$ by \eqref{eq:disc}. Their Gaussian sample covariance tends to $I_r$ in operator norm, since its expected squared Hilbert--Schmidt error is $O(r^{-2})$. Each of these terms in the imaginary part has scalar weight at least $c_w r^{-8}$. Thus both $\beta^{-1}+\cS_r(w)$ and its restriction of the sum to $[-L,L]$ have inverse norm at most $r^5$ with probability tending to one. The cutoff errors in the marked sum and its derivative are $O_{\PP}(r^2L^{-\chi})$, as in~\cite[(97)]{OpenAI}. This suffices even after the two inverse factors, a derivative of norm $O_{\PP}(r^2)$ and the trace factor $r$. The determinant identity at the cutoff is
+\[
+ \det\big(I_r+\beta Y^\top(D_L-wI)^{-1}Y\big)
+ =\frac{\det(D_L+Y\beta Y^\top-wI)}{\det(D_L-wI)}.
+\]
+
+With $Y_I$ restricted to $I$, \cite[Lemmas 7.2--7.4]{OpenAI} then give
+\[
+ U_r(w)=\tr(D_I+Y_I\beta Y_I^\top-wI)^{-1}+o_{\PP}(1).
+\]
+To check the estimates for this second cutoff, write $F=\{j:K<|x_j|\le L\}$ and $D_F=\diag(x_j:j\in F)$. The weights in~\cite[(99)]{OpenAI} are $U_I=(|D_I|+T^2 I_m)^{-1/2}$ and $U_F=|D_F|^{-1/2}$. The linear count bound gives $\tr U_I^2+\tr U_F^2=O(\log r)$. The two sums controlling the mean and variance of the outer contribution are
+\[
+ \sum_{j\in F}x_j^{-1}=O(K^{-\chi}),\qquad
+ \sum_{j\in F}x_j^{-2}=O(K^{-1})
+\]
+by \eqref{eq:pvtail}. In particular the first sum uses cancellation between the two sides. With \eqref{eq:scales} one has $T^6(K^{-\chi}+K^{-1/2}+(1+T)/K+\sqrt{T/K}+\theta)=o(1)$ by a power of $r$. These are the bounds in~\cite[Lemma 7.3]{OpenAI} giving $o_{\PP}(T^{-5})$ for the norm of the Schur correction multiplied on both sides by $U_I$. The weighted inner resolvent estimate and trace comparison are then precisely~\cite[(107)--(108)]{OpenAI}. The inner block size satisfies $m=2\rho K+O(K^{1-\chi})$.
+
+Finally \cite[Lemma 7.5]{OpenAI} replaces $Y_I\beta Y_I^\top$ by $\sqrt T Z_m$ in bounded smooth tests of the traces with bounded derivatives. The mean vanishes. A single column $g$ contributes the centered term $\pm\theta(gg^\top-I_m)$, with covariance $\theta^2(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})$ between entries $ij$ and $kl$. The total covariance is therefore that of $\sqrt{T}Z_m$, and the replacement bound is $O(m^6 r\theta^3)=o(1)$. Integrating the conditional comparisons and using \eqref{eq:invariance} gives convergence of all finite-dimensional distributions of the imaginary parts of the traces of $(H_r-wI)^{-1}$ to those of $\mpv$. Only this last use of invariance averages over the positions.
+
+For clarity, convergence of these transforms suffices for the counting measures. Weight the measures by $(1+x^2)^{-1}$ and regard them as finite measures on the one-point compactification of $\R$. Their masses are tight by the transform at $\ii$. The kernels $(1+x^2)\im(x-w)^{-1}$ are continuous on the compactification. Their integrals determine the unweighted restriction to $\R$ by Poisson inversion, since an atom at infinity contributes a multiple of $\im w$, which disappears upon inversion. This gives the assertion, as in~\cite[Section 7.4]{OpenAI}.
+\end{proof}
+
+\begin{proof}[Proof of the GOE assertion of \Cref{thm:main}]
+Take any subsequential limit given by \Cref{lem:regular}. By \Cref{prop:invariance,prop:insert} we can identify it using \eqref{eq:finite-goe}. We check the fixed-energy input conditional on almost every realization of $\nu$. Write $b=\pi\rho$ and
+\[
+ \frac b m H_r=V+\sqrt t\,W_m,\qquad
+ V=\frac b m D_I,\qquad t=\frac{b^2T}{m},\qquad W_m=m^{-1/2}Z_m .
+\]
+This is the case of zero scalar shift in~\cite[Section 8.2]{OpenAI}. With $g=T^{1/2}/m$ and $G=m^{-1/8}$, the matrices are $(g,G)$-regular in the sense of~\cite[Definition 2.1]{LSY}. Indeed $\|V\|=O(1)$, and, for $|\re z|\le G$ and $g\le\im z\le10$,
+\[
+ \frac1m\im\tr(V-zI)^{-1}
+ =\frac1b\sum_{j\in I}\frac{y}{(x_j-e)^2+y^2},\qquad
+ e+\ii y=mz/b .
+\]
+Here $|e|=O(K^{7/8})$, $c T^{1/2}\le y\le C K$. The full sum is $\pi\rho+o(1)$ by \eqref{eq:reg}, uniformly in this domain. For $y/K$ sufficiently small, the omitted terms contribute at most $C y/K$ by the linear count bound. For $y/K$ bounded below, the $m\asymp K$ retained points give a positive lower bound. Also $g=m^{-1+50\zeta+o(1)}$, $t=m^{-1+100\zeta+o(1)}$, so $gm^\zeta\le t\le m^{-\zeta}G^2$ for large $r$.
+
+The free convolution density $\rho_{\mathrm{fc},t}(0)$ tends to $1/\pi$. In fact the equation for its transform at zero is
+\[
+ z=\frac1b\sum_{j\in I}\frac1{x_j-bTz}.
+\]
+Uniformly on $|z-\ii|\le1/4$, the right side is $\ii+o(1)$ by \eqref{eq:reg} and the tail bound $O(K^{-\chi}+T/K)$ from \eqref{eq:pvtail}. Rouch\'e's theorem gives a simple root tending to $\ii$. It continues analytically to small positive spectral heights, where uniqueness of the upper half-plane solution in~\cite[(2.5)]{LSY} identifies it with the free convolution transform. This proves the density conclusion, as in~\cite[Lemma 8.2]{OpenAI}.
+
+Theorem 2.2 of~\cite{LSY} now compares the fixed-order correlation integrals of the eigenvalues of $H_r$ multiplied by $b\rho_{\mathrm{fc},t}(0)$ with those of the unit intensity scaling of the GOE at zero. For the unit-mass marginal convention the conversion to ordered distinct tuples of length $j$ introduces the common factor $(m)_j/m^j$, with $(m)_j=m(m-1)\cdots(m-j+1)$. Indeed the integrals in~\cite[(2.9)]{LSY} already include each density to the power $-j$. Converting to the factorial moment measure hence leaves the multiplicity $(m)_j$ and the Jacobian $m^{-j}$.
+
+For a nonnegative smooth compactly supported $h$, inclusion-exclusion for $1-e^{-h}$ bounds the conditional Laplace functional between the odd and even truncations of its factorial moment expansion. At any fixed order these bounds converge to the corresponding GOE bounds in the comparison. Their separation tends to zero uniformly in $m$ as the order increases. In fact for the normalized GOE count $X$ on an interval containing the support of $h$, the term of order $j$ is bounded by $\EE\binom{X}{j}\le 2^{-j}\EE 3^X$, and the exponential moment is uniformly bounded by~\cite[Lemma 8.3 and Section 8.4]{OpenAI}. Thus the conditional Laplace functionals tend to those of the unit intensity GOE bulk process. They are bounded by one, so the same is true unconditionally. Since $b\rho_{\mathrm{fc},t}(0)\to\rho$ almost surely, \Cref{prop:insert} identifies the dilation of $\nu$ by $\rho$ with this process. Every subsequential limit has this law, proving the interior assertion.
+\end{proof}
+
+\section{At the mobility edge}\label{sec:critical}
+
+\subsection{Stationarity and comparison of consecutive sizes}
+For $x_N\to E\ne0$ use raw coordinates
+\[
+ \nu_N=\sum_j\delta_{N(\lambda_j-x_N)},\qquad
+ Y_N(w)=\im m_G(x_N+w/N)=\int\im\frac1{v-w}\,\nu_N(\dd v),
+ \quad w\in\HH ,
+\]
+where $m_G(z)$ denotes the normalized trace at the indicated argument. The assertions of \Cref{prop:finite}\textup{(ii)} hold also at $K$ bounded below by any fixed positive constant, by comparison with $K=1$ in \eqref{eq:momtr}. Thus local counts have bounded moments of every order. The laws are tight, and $Y_N(w)$ passes to subsequential limits jointly at any finite set of arguments. Indeed for $L>2|w|+1$ the part from $|v|>L$ is bounded by $C_w Y_N(\ii L)/L$. This argument applies also to minors with a fixed number of deletions.
+
+We first prove stationarity. An estimate that will allow us to dilate the matrix uses the absolute values in \eqref{eq:channels}. For $z=x+\ii/N$ with $x$ near $E$ we have
+\begin{equation}\label{eq:absvelocity}
+ \EE\frac1N\sum_{i,j}|H_{ij}|\sqrt{\im R_i\im R_j}\le C .
+\end{equation}
+The small entries cost at most $Nd_N\EE Y$. For each other entry we use the reference value in \Cref{sec:channels}, followed by \eqref{eq:channels} and \eqref{eq:facbound}. Removing the conditioning at cost at most two, the bound follows from \eqref{eq:channelbd} and \eqref{eq:momtr}. All these estimates hold under \eqref{eq:array}.
+
+Let $F_N$ be the distribution function of an entry before rescaling. Represent the entries by independent uniforms $u\in(0,1)$ using $F_N^{-1}$. Put $b(u)=\min(u,1-u)$ and let $\psi$ be a smooth cutoff equal to one on $[0,1]$ and zero on $[2,\infty)$, with values in $[0,1]$. Fix $0<\beta<1/\alpha-1$, put $p_N=N^{-\alpha\beta}$ and in each variable use the flow
+\[
+ \dot u=\frac{\alpha\,\sgn(u-1/2)}{N}b(u)\psi(b(u)/p_N).
+\]
+For bounded times its derivative with respect to the initial point is $1+O(1/N)$ and is one outside $b(u)\le2p_N$. The integral of the squared density ratio of the transported uniform with respect to the uniform is $1+O(p_N/N^2)$, since the ratio has mean one. Independence gives $1+O(p_N)$ for the product, hence total variation $o(1)$ for the matrix law. The new common density still satisfies \eqref{eq:array}, uniformly on bounded time intervals.
+
+Write $H(t)$ for the resulting matrix. On the tails where the flow acts the quantile function is locally absolutely continuous, by the positive lower bound on the density on compact tail intervals. Since $b(F_N(v))/f_N(v)=(1+o(1))|v|/\alpha$ uniformly as $|v|,N\to\infty$, almost everywhere in time we have
+\begin{equation}\label{eq:dilation}
+ N\dot H(t)=H(t)+D(t),\qquad
+ |D_{ij}(t)|\le o(1)|H_{ij}(t)|+C N^{\beta-1/\alpha}.
+\end{equation}
+Indeed, on the active tail where $\psi=1$ the quantile velocity is $\alpha\,\sgn(v)b(F_N(v))/(N f_N(v))=(1+o(1))v/N$. In the transition and stationary central regions $|v|\le C N^\beta$. Local absolute continuity along almost every trajectory follows directly on each active interval, and the other trajectories are constant.
+
+For $V(t)=e^{-t/N}H(t)$ test the raw process by the exponential of minus the sum of a nonnegative smooth compactly supported function $\varphi$. The absolute derivative of the test is bounded by
+\[
+ \frac{C_\varphi}{N}\sum_{i,j}|D_{ij}(t)|\sqrt{\im R_i\im R_j},
+ \qquad R_i=(H(t)-(e^{t/N}x_N+\ii/N)I)^{-1}_{ii}.
+\]
+In fact only the levels of $H(t)$ within $C_\varphi/N$ of $e^{t/N}x_N$ enter the derivative. The sum of their squared coordinates at $i$ is at most $C_\varphi \im R_i/N$, so the bound follows by Cauchy--Schwarz. The eigenvalues are absolutely continuous in time and simple for almost every time by Fubini's theorem. The expected bound is $o(1)$ uniformly on bounded time intervals by \eqref{eq:dilation}, \eqref{eq:absvelocity}, and $N^{1+\beta-1/\alpha}\to0$. At a fixed time $t$, the law of the matrix before multiplication by $e^{-t/N}$ has changed by $o(1)$ in total variation. A rescaled point $v$ of the original process becomes $e^{-t/N}v+Nx_N(e^{-t/N}-1)$, tending locally uniformly to $v-tE$. This proves stationarity of every subsequential law since $E\ne0$.
+
+If a subsequential limit has intensity $c\dd v$, then the expectation of its Poisson integral at $\ii K$ is $\pi c$. It equals the limit along that subsequence of $\EE Y_N(\ii K)$ at each fixed $K$, by the moment and tail bounds above. Letting $K\to\infty$ gives $c=\rho_\alpha(E)$ by \eqref{eq:scalcon}, choosing a diagonal sequence of dimensions with $K/N\to0$. Unfolding by $\rho_\alpha(x_N)$ therefore gives intensity one.
+
+This argument also gives a restriction on any moving window. If $c_N\to E\ne0$, $w_N>0$, $w_N\to0$ and two fixed values of $t$ yield distinct limiting laws at $c_N+t w_N$, then
+\begin{equation}\label{eq:width}
+ N w_N\longrightarrow\infty .
+\end{equation}
+Indeed, along any subsequence with $Nw_N$ converging to a finite limit the two processes differ by an asymptotic translation and a dilation tending to one. Tightness and stationarity give identical limiting laws.
+
+We prove \eqref{eq:edgevec}. Put
+\[
+ B_N(z)=\frac1N\sum_i(1\wedge\im G_{ii}(z)).
+\]
+The preceding dilation argument works also for this observable at height $1/N$. In fact for $R=(V(t)-(x_N+\ii/N)I)^{-1}$,
+\[
+ \frac1N\sum_i|\dot R_{ii}|
+ \le\frac{e^{-t/N}}{N^2}\sum_{j,k}|D_{jk}(t)|\sum_i|R_{ij}R_{ki}|
+ \le\frac{e^{-t/N}}{N}\sum_{j,k}|D_{jk}(t)|\sqrt{\im R_{jj}\im R_{kk}}
+\]
+by \eqref{eq:ward}. The expected right side is $o(1)$ by \eqref{eq:absvelocity} and \eqref{eq:dilation}, since the height after rescaling differs from $1/N$ by a factor $1+O(1/N)$ and the imaginary parts satisfy the same multiplicative comparison. For fixed $a\in\R$ use the bounded time $N\log(1+a/(Nx_N))$. The total variation comparison then gives
+\[
+ \EE B_N(x_N+(a+\ii)/N)-\EE B_N(x_N+\ii/N)\longrightarrow0.
+\]
+For $K>1$, the Poisson formula from height $1/N$ to height $K/N$ and concavity of $v\mapsto1\wedge v$ give
+\[
+ \EE B_N(x_N+\ii K/N)
+ \ge\int_\R \frac{K-1}{\pi(a^2+(K-1)^2)}
+          \EE B_N(x_N+(a+\ii)/N)\dd a .
+\]
+For fixed $K$ the right side is $\EE B_N(x_N+\ii/N)+o(1)$ by bounded convergence. For $|E|=\mob$ the upper limit in $N$ of the left side tends to zero as $K\to\infty$, by \eqref{eq:external} and the reality of $\mu_*$. Hence $\EE B_N(x_N+\ii/N)\to0$. Take $A_N$ to consist of the indices with $\im G_{ii}(x_N+\ii/N)>1$. The left side of \eqref{eq:edgevec} is at most $(1+L^2)B_N(x_N+\ii/N)$ by the spectral representation.
+
+For a fixed density and fixed $x_N=E\ne0$ we next show that the distance between the process laws at $N$ and $N-1$ tends to zero. Condition on all off-diagonal entries incident to vertex $1$ having modulus at most $\tau>0$. This changes every permutation-invariant distribution by $o(1)$ in total variation at fixed $\tau$. Indeed the number of qualifying vertices has mean asymptotic to $N e^{-\tau^{-\alpha}}$ and variance $O_\tau(N)$, since two vertices share a single entry. The counting argument of \Cref{lem:condition} applies.
+
+Under this conditioning the minor $M$ is unchanged, and its external column $h$ has independent centered truncated entries. Write $B=(M-(E+w/N)I)^{-1}$. For $\alpha<s<1$ the moment bounds of \Cref{prop:finite} give
+\begin{align*}
+ \EE\left|\sum_i h_i^2 B_{ii}\right|^s
+ &\le C\tau^{2s-\alpha}\EE L_s(\mu_B),\\
+ \EE\left|\sum_{i\ne j}h_i B_{ij}h_j\right|^2
+ &\le C\tau^{4-2\alpha}\EE\frac{\|B\|_{\HS}^2}{N^2}
+\end{align*}
+for large $N$ at each fixed $\tau$. These follow from the truncated entry moments and $s<1$. The right sides tend to zero as $\tau\downarrow0$ after $N\to\infty$. Thus $H_{11}-E-w/N-h^\top B h$ tends locally uniformly in probability to $-E$ in this iterated limit, using the half-plane bound for the analytic quadratic form. Its logarithmic derivative in $w$ tends to zero. By the determinant identity this compares the Poisson integrals of the full and minor processes. Both are tight, and the imaginary parts of their transforms determine the measures. Letting $\tau$ decrease proves equality of their subsequential laws at the original center and scale.
+
+The minor has the law of $((N-1)/N)^{1/\alpha}$ times the original ensemble of size $N-1$. In raw coordinates the multiplicative change tends to one and the translation to $-E/\alpha$. By stationarity the translation preserves each limiting law. This proves the consecutive-size assertion, which passes to the unfolded laws as well. A relatively compact sequence in a metric space with successive distances tending to zero has a connected cluster set. Otherwise disjoint neighborhoods of two compact parts at positive distance would have to contain all late terms, which could no longer pass between them. This proves the assertions of \Cref{thm:critical} for general entry densities.
+
+\subsection{Changing the central part of the entry law}
+
+A fixed central part of the density can be kept while imposing different tails at successive scales. For this we need a comparison at the spacing scale. The second derivatives for a change of an off-diagonal entry involve products at different indices, which is essential when the individual diagonal entries have large second moments.
+
+\begin{lemma}\label[lemma]{lem:core}
+Let two symmetric density arrays satisfying \eqref{eq:array} agree on $|v|>N^\beta$ for some $0<\beta<1/\alpha-1$. Uniformly for observation energies in any compact set disjoint from zero, the distance between the laws of their unfolded processes tends to zero.
+\end{lemma}
+\begin{proof}
+Pass to any sequence of centers $x_N\to E\ne0$. By tightness and the Poisson integral bounds at the start of this section it suffices to compare the expectations of
+\[
+ \Phi=\exp\left(-\sum_{k=1}^d t_k Y_N(w_k)\right)
+\]
+for fixed $w_k\in\HH$ and $t_k\ge0$. Interpolate each entry by the same convex mixture of the two densities. The derivative in the mixture parameter is a sum over entries of the expected integral of $\Phi$ against the difference of the two entry laws, with all other entries independent with the mixed law. The signed difference has mass and first moment zero and is supported on $|a|\le b_N=N^{\beta-1/\alpha}$ in matrix units.
+
+For one argument $w$ use the block $B$ in \eqref{eq:ratio} at $z=x_N+w/N$, evaluated at the current entry. Since $|\partial_w B_{ij}|\le\sqrt{\im B_{ii}\im B_{jj}}/\im w$, differentiating the log determinant gives
+\begin{align*}
+ \partial_a m_G&=-\partial_w\tr(JB),&
+ \partial_a^2 m_G&=\partial_w\tr\big((JB)^2\big).
+\end{align*}
+Thus $|\partial_a m_G|^2+|\partial_a^2 m_G|$ is bounded by
+$C_w(|B_{11}B_{22}|+|B_{12}|^2)$ for $i<j$, and by $C_w|R_i|^2$ for $i=j$. Summing these bounds over the fixed arguments bounds the absolute second derivative of $\Phi$ up to a constant.
+
+They also bound the supremum of the second derivative over the whole interval $|a|\le b_N$ using any one reference entry $|a_0|\le b_N$ and a larger constant. Indeed $b_N\|B\|=o(1)$ by $N b_N\to0$. With $u=a-a_0$ the updated diagonal block entries are $B_{11}/D_a$ and $B_{22}/D_a$ and the off-diagonal entry is
+$(B_{12}+u(B_{12}^2-B_{11}B_{22}))/D_a$. The determinant stays bounded away from zero. For a diagonal change use $R_i/(1+u R_i)$. Average the reference entry according to its mixed law on $|a_0|\le b_N$, an event of probability $1-o(1)$. Removing the conditioning in the upper bounds costs at most two.
+
+Choose $\alpha<s<1$ close to one. By \eqref{eq:momtr},
+\[
+ \EE\Big(\sum_i |R_i|\Big)^2\le C N^{2+2(1-s)},\qquad
+ \EE\sum_{i,j}|G_{ij}|^2\le C N^2.
+\]
+Here we bounded $|R_i|^{1-s}$ by $C N^{1-s}$. These estimates are uniform in the mixing parameter since \eqref{eq:array} holds for every sequence of mixtures. Taylor's formula after cancellation of the constant and linear terms now bounds the total derivative by $C b_N^2 N^{2+2(1-s)}=o(1)$ for $1-s<1/\alpha-1-\beta$. Integration proves the comparison.
+\end{proof}
+
+\subsection{A single density realizing different limits}
+\begin{proof}[Proof of \eqref{eq:gluing}, \eqref{eq:opposite} and \Cref{thm:simultaneous}]
+Write $f_\infty(v)=p|v|^{-1-\alpha}$ for $v\ne0$. We will choose a sequence of densities, each agreeing with the preceding one on an expanding central interval. The dimensions $n_k$ chosen at successive stages will be strictly increasing. Two kinds of stages will be interleaved. At the first kind we move the transition to either side of the limiting edge. At the second kind we realize a prescribed subsequential law.
+
+Include the constant sequence $\mob$ among the $x_N^{(l)}$. Fix a countable dense subset of $\mathcal K_\alpha$, possible since the space of laws is separable. For each member fix a witnessing density and a sequence of dimensions with observation energies $y_n\to\mob$ along which its law is obtained. In the second kind of stage we take one pair of a sequence $x_N^{(l)}$ and a member of this dense set, with each such pair occurring infinitely often. This order and the witnessing densities can be chosen before any dimensions are fixed.
+
+Start with a smooth positive symmetric density $h_0$ equal to $f_\infty$ off a compact set, cutting off the power near zero and filling in the missing mass with a smooth bump. At step $k$ we have $h_{k-1}$ and a radius $L=L_{k-1}$. The new auxiliary density $g_k$ will be a dilation of $h_0$ or of the witnessing density for this step, with dilation factors tending to one. For a possibly nonsmooth witnessing density we also allow a smoothing described below. Choose the preceding radius large enough that on $|v|\ge L$ both $h_{k-1}$ and $g_k$ differ from $f_\infty$ by relative errors bounded by some $\epsilon_k\to0$. To see that this order of choices is possible, the two undilated tails can be made accurate within $1/k$ already on $|v|\ge L/4$, and the dilations are eventually in $[1/2,2]$. A dilation by $s$ multiplies the coefficient of the power by $s^\alpha$. Beyond the previous adjustment region $h_{k-1}$ equals its auxiliary density. Thus the errors can be bounded by a constant times $1/k$ and the two neighboring dilation errors. We may start far enough along the sequence of first-kind stages, and take the witnessing scales sufficiently close to one, that these errors are small throughout.
+
+Use even smooth functions $\ind_{[-L,L]}\le\chi\le\ind_{[-2L,2L]}$ and $0\le\zeta_L\le C/L$ with $\zeta_L$ of mass one supported on $2L<|v|<3L$. Set
+\begin{equation}\label{eq:splicing}
+ h_k=\chi h_{k-1}+(1-\chi)g_k+c_k\zeta_L,\qquad
+ c_k=\int_\R(1-\chi)(h_{k-1}-g_k)\dd v .
+\end{equation}
+This gives a density of mass one. Since $|c_k|\le C\epsilon_k L^{-\alpha}$, the adjustment is $O(\epsilon_k)$ relative to $f_\infty$ on its support. The density remains strictly positive.
+
+At a stage of the first kind, indexed in their own order by $j$, let $g_k$ be the density of $s_j X$ with $s_j=e_j/\mob$ and $X$ of law $h_0$. Form \eqref{eq:splicing} before choosing the dimension $n_k=N_j$. Since $h_k$ is exactly $s_j^\alpha f_\infty$ far out, a matrix of entry law $h_k$ divided by $s_j$ is in the class \eqref{eq:entries}. Its observation energy is $x/s_j$, and to recover the unfolded coordinates of the original matrix we multiply those of the divided matrix by
+\[
+ \frac{s_j\rho_\alpha(x)}{\rho_\alpha(x/s_j)} .
+\]
+For fixed $j$ the two compact ranges in \eqref{eq:gluing} lie strictly in the two phases after this change of energy. By \Cref{thm:main} convergence to the corresponding dilated law is uniform on each range, since the theorem applies along every convergent sequence of centers there. The displayed multiplier tends uniformly to one as $j\to\infty$. Thus we can take $N_j$ arbitrarily large with the sum in \eqref{eq:gluing} tending to zero for the current laws and $u_{N_j}\le a_j/j$.
+
+We may make the following additional choices at these dimensions. For even $j$ the two energies $\pm\mob/s_j$ are strictly inside. There are at least $j$ levels on each side of each energy in a small fixed interior neighborhood with probability tending to one as the dimension grows at fixed $j$, by the positive density and the global law. The simultaneous bound of \Cref{thm:main}\textup{(i)} applies to these levels with exponent $-1/2+1/j$. For odd $j$ the two energies are strictly outside. By the marked Poisson limit, the first $j$ levels to either side have maximal coordinates converging jointly at each energy to positive random variables. Indeed one may first restrict to a bounded microscopic interval and then increase its length. The probability that any of those maximal coordinates is below $N_j^{-1/j}$ therefore tends to zero as the dimension grows at fixed $j$. The eigenvectors are unchanged by division by $s_j$. We take $N_j$ large enough that the failure probability for the specified bounds is at most $1/j$. This gives \eqref{eq:opposite} for the current laws.
+
+At a stage of the second kind choose $n_k=n$ arbitrarily large along the witnessing sequence and take the density of $(x_n^{(l)}/y_n)X$ with $X$ of the witnessing law. The same dilation formula gives approximation to the desired law with arbitrarily small error. Choose the error and the dilation error at most $1/k$, with $3L\le n_k^\beta$ for $\beta$ as in \Cref{lem:core}. Smooth this density within total variation $n_k^{-3}$ by convolution with a symmetric smooth mollifier of sufficiently small radius at most one and admixture of a sufficiently small proportion of $h_0$. The resulting $g_k$ is smooth and strictly positive. The smoothing adds at most $O(1/L)$ to the tail error since $f_\infty$ varies by this relative amount over distances at most one on $|v|\ge L$. Form $h_k$ by \eqref{eq:splicing}. The cost of smoothing for the matrix law is at most $O(n_k^{-1})$.
+
+After each stage take $L_k>6L_{k-1}$ large enough for the next step and for $n_k^2 L_k^{-\alpha}\le1/k$. The density $f$ that stabilizes on compact intervals is smooth, positive and symmetric. The uniform tail bounds give it integral one and $f\sim f_\infty$. Differences between $f$ and $h_k$ are confined to $|v|>L_k$, with total variation $O(L_k^{-\alpha})$ per entry. At dimension $n_k$ this costs $o(1)$ for the entire matrix. This proves \eqref{eq:gluing} and \eqref{eq:opposite}. At each fixed edge the two distinct limits and connectedness give a continuum of laws by taking distances to one of them.
+
+For each pair of the second kind apply \Cref{lem:core} along just the dimensions assigned to this pair. The array of $g_k$ there satisfies \eqref{eq:array}, since the witnessing density is fixed and the dilation factors tend to one. The array of $h_k$ also satisfies \eqref{eq:array}, since it agrees with $f$ on $|v|\le L_{k-1}$ and has vanishing relative tail error beyond that radius. The two densities agree outside $3L_{k-1}$. By the lemma every chosen limit is realized under $f$. The cluster set along each prescribed sequence is closed and contains the chosen dense set. It is contained in $\mathcal K_\alpha$ by definition, which proves \Cref{thm:simultaneous}.
+\end{proof}
+
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\begin{thebibliography}{10}
+
+\bibitem{ABL}
+A.~Aggarwal, C.~Bordenave and P.~Lopatto.
+\newblock \href{https://arxiv.org/abs/2210.09458v2}{Mobility edge for L\'evy matrices}.
+\newblock Preprint, arXiv:2210.09458v2, 2023.
+
+\bibitem{ALY}
+A.~Aggarwal, P.~Lopatto and H.-T.~Yau.
+\newblock \href{https://doi.org/10.4171/JEMS/1089}{GOE statistics for L\'evy matrices}.
+\newblock \emph{J. Eur. Math. Soc.} \textbf{23} (2021), 3707--3800.
+\newblock \href{https://arxiv.org/abs/1806.07363v3}{arXiv:1806.07363v3}.
+
+\bibitem{BAG}
+G.~Ben Arous and A.~Guionnet.
+\newblock \href{https://doi.org/10.1007/s00220-007-0389-x}{The spectrum of heavy tailed random matrices}.
+\newblock \emph{Comm. Math. Phys.} \textbf{278} (2008), 715--751.
+
+\bibitem{BCC}
+C.~Bordenave, P.~Caputo and D.~Chafa\"i.
+\newblock \href{https://doi.org/10.1214/10-AOP587}{Spectrum of large random reversible Markov chains: heavy-tailed weights on the complete graph}.
+\newblock \emph{Ann. Probab.} \textbf{39} (2011), 1544--1590.
+
+\bibitem{LSY}
+B.~Landon, P.~Sosoe and H.-T.~Yau.
+\newblock \href{https://doi.org/10.1016/j.aim.2019.02.010}{Fixed energy universality of Dyson Brownian motion}.
+\newblock \emph{Adv. Math.} \textbf{346} (2019), 1137--1332.
+\newblock \href{https://arxiv.org/abs/1609.09011v4}{arXiv:1609.09011v4}.
+
+\bibitem{Last}
+G.~Last.
+\newblock Stochastic analysis for Poisson processes.
+\newblock \href{https://arxiv.org/abs/1405.4416}{arXiv:1405.4416}, 2014.
+
+\bibitem{Lopatto}
+P.~Lopatto.
+\newblock Uniqueness of the mobility edge for L\'evy matrices.
+\newblock Carolina Digital Repository, 2026.
+\newblock \href{https://doi.org/10.17615/6mpx-gg15}{doi:10.17615/6mpx-gg15}.
+
+\bibitem{OpenAI}
+OpenAI.
+\newblock \href{https://github.com/openai/math/blob/main/preprints/Fixed-energy-universality-for-weak-Anderson-disorder-on-random-regular-graphs-October-5-2026/fixed-energy-universality-weak-anderson-disorder-random-regular-graphs.pdf}{Fixed-energy universality for weak Anderson disorder on random regular graphs}.
+\newblock OpenAI Mathematics Manuscript Collection, October 5, 2026.
+
+\bibitem{TBT}
+E.~Tarquini, G.~Biroli and M.~Tarzia.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.116.010601}{Level statistics and localization transitions of L\'evy matrices}.
+\newblock \emph{Phys. Rev. Lett.} \textbf{116} (2016), 010601.
+
+\end{thebibliography}
+\end{document}

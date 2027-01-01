@@ -1,0 +1,1061 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{cite,xcolor,graphicx,enumitem}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{section}{Section}{Sections}
+\Crefname{figure}{Figure}{Figures}
+\crefname{equation}{}{}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ds}{\,ds}
+\newcommand{\dt}{\,dt}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\frn}{\mathfrak n}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dy}[2]{\lfloor #1\rfloor_{#2}}
+\newcommand{\len}{\mathcal L}
+\numberwithin{equation}{section}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\fG}{\mathfrak g}
+\newcommand{\TT}{\mathcal T}
+\title{Nonuniqueness of minimizing geodesics on a set of positive measure in equiregular sub-Riemannian geometry}
+\author{Qiyuan Gu\thanks{University of Chicago, Chicago, IL, USA. Email: \texttt{phoenix1203@uchicago.edu}.}}
+\date{}
+\hypersetup{pdftitle={Nonuniqueness of minimizing geodesics on a set of positive measure in equiregular sub-Riemannian geometry},pdfauthor={Qiyuan Gu}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a complete smooth equiregular sub-Riemannian manifold in which the space of minimizing geodesics between two points contains a Hilbert cube for a set of pairs of positive product measure. For each such pair all minimizers are smooth and strictly abnormal and agree on common initial and final intervals. In particular the minimizing Sard property fails even when the graded Lie algebra is free of the same rank and step everywhere. The construction separates two small horizontal motions by placing a commutator between two products of group elements. A lift to a central quotient of a free nilpotent group uses finitely many of the free parameters of the minimizers to obtain positive volume in the new variables.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\Delta$ be a smooth bracket-generating subbundle of the tangent bundle of a connected manifold $M$, equipped with a smooth inner product. We write $d$ for the sub-Riemannian distance and use smooth positive measures in local coordinates. Rifford and Tr\'elat~\cite[\S4.3]{RT} asked whether almost every point is joined to a given point by a unique minimizer which is normal and nonconjugate. Agrachev~\cite[Theorem~1]{Agrachev} proved that the points joined to a fixed point by a unique minimizer given by a regular point of the normal exponential map form an open dense set. We show that the complement can have positive measure even if we ask only for uniqueness.
+
+For $o\in M$, the endpoint map $E_o$ sends a horizontal $W^{1,2}$ path starting at $o$ to its endpoint at time one. A path is \emph{singular}, or \emph{abnormal}, if the differential of this map is not surjective. A singular geodesic is \emph{strictly abnormal} if it has no normal lift. The minimizing Sard property requires the endpoints of singular length minimizers from $o$ to form a null set for each $o$. In the complete case it is equivalent to almost everywhere differentiability of $d(o,\cdot)$ and to smoothness of this function on an open set of full measure~\cite[Proposition~3.10]{Rifford}. Rifford~\cite[Theorem~1.1 and Corollaries~1.3 and~1.4]{Rifford} proved the property under a bound on the Goh-rank of minimizers, in particular in corank at most two and for generic distributions.
+
+Write $\Delta^j$ for the span of brackets of at most $j$ sections of $\Delta$, with $\Delta^0=0$. The distribution is \emph{equiregular} if the dimensions of all these spaces are constant. In that case $\bigoplus_j\Delta^j/\Delta^{j-1}$ carries the graded Lie bracket induced by vector fields.
+
+\begin{theorem}\label{thm:main}
+There is a complete smooth equiregular sub-Riemannian manifold $M$ diffeomorphic to a finite-dimensional Euclidean space, with free graded Lie algebra of constant rank and step, and a compact set $\mathcal D\subset M\times M$ of positive product measure with the following properties. For every $(o,y)\in\mathcal D$ all constant-speed minimizers from $o$ to $y$ are smooth and strictly abnormal. They agree on a common initial interval of positive length and on a common final interval of positive length. Their space in the $C^\infty$ topology contains a copy of the Hilbert cube $[-1,1]^{\mathbb N}$, with smooth dependence on any finite set of parameters.
+\end{theorem}
+
+In particular, for a positive measure set of starting points the minimizing Sard property fails and there are uncountably many minimizers to each point of a set of positive measure. At every pair in the theorem, in smooth coordinates,
+\begin{equation}\label{eq:distance-drop}
+ \liminf_{z\to y}\frac{d(o,z)-d(o,y)}{|z-y|}=-\infty .
+\end{equation}
+This follows from the variation used to establish strict abnormality.
+
+In free two-step Carnot groups Rizzi and Serres~\cite[Propositions~6 and~8]{RS} obtained positive-dimensional families between the same endpoints by isometries, for a set of endpoints of codimension two. Branching concerns shortest paths that agree on an initial interval and subsequently separate. Mietton and Rizzi~\cite[Theorem~7]{MR} studied branching of normal geodesics. Rossi, Schiavoni Piazza and Socionovo~\cite[Theorem~1.3]{RSS} produced branching in Carnot groups, and Rizzi, Sigalotti and Tedesco~\cite[\S\S5--6]{RST} constructed continuous families of branching regular abnormal geodesics. Our families have both a common subarc and a common pair of endpoints.
+
+There is an immediate consequence for transport to a point. The space in \Cref{thm:main} fails the $\delta$-essential non-branching condition of Borza and Rizzi~\cite[Definition~3.2]{BR}, which concerns finitely supported targets. Indeed fix $y$ such that $A=\{o:(o,y)\in\mathcal D\}$ has positive measure. Pairs $(\gamma_1,\gamma_2)$ of constant-speed minimizers from $o\in A$ to $y$ with $\max_{t\in[0,1]}d(\gamma_1(t),\gamma_2(t))\ge 1/j$ form a compact family for each $j\ge1$, by completeness, local compactness and the common Lipschitz bound. Their projections to $A$ cover $A$, so one projection has positive measure. On it choose such a pair measurably. For instance, subdivide the family recursively into finite closed covers of vanishing mesh and choose at each stage the first subpiece whose projection contains $o$. With normalized volume on that projection and mass $1/2$ on each of the two paths, the resulting dynamical plan is optimal for squared distance since its target is $\delta_y$. Every full-measure family contains both paths for almost every starting point and hence branches.
+
+Lerario, Rizzi and Tiberio~\cite[Propositions~6.1 and~6.2]{LRT} exhibited a smooth distribution whose endpoint map has no regular values from one point and which satisfies the minimizing Sard property for every smooth metric. Wang and Zelenko~\cite[Theorem~1.3]{WZequi} gave an equiregular example for the unrestricted Sard question. In~\cite{Gu} we constructed a positive-volume set of endpoints of strictly abnormal minimizers from a fixed point. We include the varying-direction estimate and its smooth realization from that manuscript in \Cref{sec:waves,sec:pulses}. The comparison here must hold as both endpoints vary and must allow several choices of path at each pair.
+
+\subsection*{Outline of the proof}
+One group of coordinates $q$ will be prescribed in a set of positive volume. The length of the path includes a small multiple of $F(q)$. A competing path makes its own choices $p$. We encode any violation of the equations for the prescribed paths by an integral of squares $h$, so that equality of endpoints gives, up to a small error $e$,
+\begin{equation}\label{eq:intro}
+ q=p+h(1,v(p))+e .
+\end{equation}
+The direction $v(p)$ in \Cref{sec:waves} varies with $p$. For $0<h\ll1$ and $|e|\le h^{1.45}$ we have $F(p)-F(q)\ge c h^{0.36}$. A fixed direction would be impossible on a set of positive measure, since on some line in this direction one could sum the decreases on a chain of at least $c/\tau$ points of the set spaced by at least $\tau$, in a fixed interval shorter than the validity radius of the estimate. The possible gain from deviating from prescribed arcs will have a strictly larger exponent than $0.36$. Reversing the clock can make $h$ negative. The two-sided estimate with exponent $0.35>1/3$ will suffice in that case.
+
+The principal difficulty with varying the initial point is to obtain the requisite precision in \eqref{eq:intro}. Our paths act on a nilpotent group by
+\[
+                  g_+=n\,g_-\,u_-\,B\,u_+ .
+\]
+The element $n$ performs polynomial transformations, $B$ sets the position in a quotient, and $u_-,u_+$ are independent horizontal motions near the two ends. The prescribed paths have $u_-=u_+=1$. All operations determining $n$ commute with the multiplication on the right. In particular the integral of squares can run through the entire choice of $B$. On passage to the quotient $n$ disappears and the common initial factor $g_-$ cancels. In \Cref{sec:groups} we place a commutator of degree thirteen between two products of digits from the first twelve layers. Conjugation by this commutator separates the two copies of the low layers. The resulting estimate controls the error in the whole group from a comparison in the quotient, even with independent motions at both ends.
+
+The choices are made by a plane curve on a sequence of time intervals. Its direction on each interval can carry information while its radius fixes the cost. \Cref{sec:pulses} gives the estimates for reading these choices. In \Cref{sec:paths,sec:geometry} we construct the equations and show how to let the plane curve start and finish at freely varying points. We separate the transformations fixing the initial state according to how they act on a particular affine subspace. This permits a comparison of lengths on the initial arc as well as on the final arc. The volume and length arguments are in \Cref{sec:volume,sec:comparison}.
+
+Finally we reserve intervals on which the direction is completely free. The local lifting of a system to an equiregular one preserves length minimizers~\cite[Lemma~4.6]{Jean}. A single lift of each minimizer from a fixed point would only give one point per fiber. In \Cref{sec:lift} we arrange a lift over the entire family and use finitely many of the free directions to cover open sets in the fibers. The remaining directions give the Hilbert cubes in \Cref{thm:main}.
+
+\section{A function with a varying direction of decrease}\label{sec:waves}
+
+A binary expansion of a point of a cube will mean a choice of one expansion after the binary point for each coordinate. We allow the expansion consisting entirely of ones. Functions defined on expansions need not agree at the two expansions of a dyadic rational. In formulas involving points of the cube we identify an expansion with its value, keeping the choice whenever we evaluate a function.
+
+\begin{proposition}\label[proposition]{prop:waves}
+There exist a positive integer $l$, a compact set $\calA\subset(0,1)^{1+l}$ of positive measure with no dyadic coordinates, and bounded functions $F,v$ of binary expansions in $[0,1]^{1+l}$, with values in $\R$ and $\R^l$, respectively, having the following properties. Let $q\in\calA$, let $p$ be any expansion, and suppose $h\in\R$ and $e\in\R^{1+l}$ satisfy
+\begin{equation}\label{eq:compare}
+ q=p+h(1,v(p))+e,\qquad d_*=\max\{|h|,|e|^{1/1.45}\}.
+\end{equation}
+Uniformly for sufficiently small $d_*$ we have
+\begin{align}
+ |F(q)-F(p)|&\le C d_*^{0.35},&
+ |v(q)-v(p)|&\le C d_*^{0.44},\label{eq:two}\\
+ F(p)-F(q)&\ge c h^{0.36}&&\text{if }d_*=h>0.\label{eq:one}
+\end{align}
+For a fixed power $B$ of $2$, writing $h_j=B^{-j}$, the functions have expansions
+\begin{equation}\label{eq:terms}
+ F=\sum_{j\ge1}F_j,\qquad v=\sum_{j\ge1}v_j,\qquad
+ 0\le F_j\le C h_j^{0.35},\qquad |v_j|\le C h_j^{0.44}.
+\end{equation}
+The terms at level $j$ are dyadic with $O(j)$ bits. They can be obtained successively from the first $40j\log_2 B$ bits per coordinate by fixed sequences of Boolean operations using $O(j)$ bits of storage and polynomially many operations per level. The sequences may depend on $j$.
+\end{proposition}
+
+\subsection{The construction}
+The periodic function $\mathsf T(\theta)=1/2-\dist(\theta,\Z)$ has a useful asymmetry at a point just to the right of a maximum. If $0<\theta<\delta<1/4$, then
+\begin{equation}\label{eq:tent}
+ \mathsf T(\theta+u)-\mathsf T(\theta)=-u\quad(0\le u\le1/4),\qquad
+ \mathsf T(\theta+u)-\mathsf T(\theta)\le\delta\quad(u\ge0).
+\end{equation}
+At each scale there will be many copies of $\mathsf T$ in different coordinates. We move in just one of these coordinates when a suitable phase is available. Thus we can bound the \emph{increase} from waves on scales finer than the displacement, even when their phases wrap around many times.
+
+Take $B=2^{100}$, $\mu=B^{0.65}$, $\lambda=1/2$ and $\eta_j=h_j^{0.44}$. Fix $\delta=2^{-12}/\mu$. There will be $M$ blocks of $m$ coordinates each, so $l=mM$. Write a point as $(s,z)$, and denote by $I_j$ the block indexed by $j\bmod M$. Within a block we use the order $1,\ldots,m$. Let $S_j,Z_j$ denote $s$ and $z_{I_j}$ truncated at mesh $h_j^{40}$, by retaining just the first $40j\log_2 B$ bits of each chosen expansion.
+
+Here are the choices of the cutoff functions used below. All of them can be taken continuous and piecewise linear with dyadic data on a circle of period one. A function $\chi$ with values in $[0,1]$ is zero on a neighborhood of the cut $0$ and one except on a slightly larger neighborhood. There are Lipschitz weights $w_i(u,\theta_1,\ldots,\theta_m)\in[0,1]$, at most one positive at any point, such that
+\begin{equation}\label{eq:activate}
+ w_i>0\ \Longrightarrow\ \chi(u)=1,\quad 0<\theta_i<\delta\pmod1 .
+\end{equation}
+We can arrange that the probability that some $w_i=1$ exceeds $1-10^{-4}$ when $u$ is uniform on any translate of a fixed fine dyadic grid, and, conditionally on $u$, the $\theta_i$ are independent and uniform on arbitrary translates of the grid. To obtain them, first choose $m$ so large that the probability of missing $(0,\delta)$ in all $m$ independent uniform trials on the circle is less than $10^{-5}$. Use two cutoffs with disjoint positive sets, one equal to one inside $(0,\delta)$ away from its endpoints and one equal to one outside the interval away from its endpoints. Take $w_i$ to be the minimum of the inside cutoff at $i$, the outside cutoffs at all earlier indices, and a cutoff in $u$ supported where $\chi=1$. The exceptional intervals for $u$ and all the transition intervals can have arbitrarily small total length. A fine enough dyadic grid now works uniformly in the translates, by counting points in intervals. Slopes can be taken to be signed powers of two on the ramps.
+
+Three integers will be chosen in order, a delay $k$, a large power of two $P$, and the block period $M$. At each level take shifts $\xi_{j,0},\ldots,\xi_{j,m}$ on the preceding grid. With $v_{<j}=\sum_{i<j}v_i$, the phases are
+\begin{equation}\label{eq:phases}
+ u_j=\left\{\frac{S_j}{P h_j}+\xi_{j,0}\right\},\qquad
+ \theta_{j,i}=\frac{Z_{j,i}-P h_j u_j (v_{<j})_{I_j,i}}{\eta_j h_j}+\xi_{j,i}
+ \pmod1 .
+\end{equation}
+Braces denote fractional part. Subtracting the term with $v_{<j}$ removes the displacement due to all previous choices of velocity in the same coordinate. The use of $u_j$ limits the factor multiplying any error in that velocity.
+
+Write $\dy{x}{b}=b\lfloor x/b\rfloor$. Set $d_j=1$ for $j\le0$ and, starting with $j=1$, define
+\begin{align}
+ w_{j,i}&=w_i(u_j,\theta_{j,1},\ldots,\theta_{j,m}),\nonumber\\
+ D_{j,i}&=\dy{(\mu-\lambda)d_{j-1}w_{j,i}}{h_j^{100}},&
+ D_j&=\sum_i D_{j,i},&
+ d_j&=\lambda d_{j-1}+D_j .\label{eq:gain}
+\end{align}
+The amplitude and the change of velocity are given by
+\begin{equation}\label{eq:changes}
+ A_j=h_j \mu^k d_{j-k},\qquad
+ R_{j,i}=\dy{\frac{D_{j,i}}{\mu^k d_{j-k}}}{h_j^{100}},\qquad
+ (v_j)_{I_j,i}=\eta_j R_{j,i}.
+\end{equation}
+The other components of $v_j$ are zero. Finally put
+\begin{equation}\label{eq:wave}
+ F_j=A_j\chi(u_j)\sum_{i=1}^m \mathsf T(\theta_{j,i}).
+\end{equation}
+We have $\lambda\le d_j/d_{j-1}\le \mu$ and $0\le R_{j,i}\le1$. In particular \eqref{eq:terms} holds. A displacement $h$ in $s$ with slope $v(p)$ will advance an active phase by nearly $h R_{j,i}/h_j$. The decrease supplied by \eqref{eq:tent} on its linear part is then nearly $hD_j$. The use of $d_{j-k}$ in $A_j$ will make changes of amplitude small compared to these decreases.
+
+All quantities retained from level $j$ are dyadic with $O(j)$ bits. In particular $d_j$ is a multiple of $h_j^{100}$, and the division in \eqref{eq:changes} needs just a rounded quotient. The algorithm retains the input prefixes, $k$ past gains and the cumulative velocities. Addition, comparisons, shifts, school multiplication and binary long division on $O(j)$ digits can all be done by fixed Boolean operations in polynomial time with $O(j)$ storage. Conditional choices use a Boolean selection on each bit. The shifts are constants of these operations. This proves the assertion about computation.
+
+\subsection{Growth at the prescribed points}
+Choose all shifts independently and uniformly on the grid. Fix the input. Conditionally on the previous levels the probability of a failure, meaning no $w_{j,i}=1$, is at most $10^{-4}$. At a success $d_j=\mu d_{j-1}$ exactly, by divisibility of the rounding meshes. If $N_j$ counts the failures up to $j$, successive conditioning gives
+\[
+ {\mathbb E}\exp N_j\le (1+10^{-4}(\exp(1)-1))^j .
+\]
+The probability that $N_j>0.005j$ is summable in $j$. As $\log_B d_j\ge 0.65j-0.66N_j$, almost surely $d_j\ge B^{0.64j}$ for all sufficiently large $j$.
+
+Independently of the shifts, for a sufficiently small $a_0>0$ the points $q$ satisfying
+\begin{equation}\label{eq:buffer}
+ \dist(q_i,h_j^{40}\Z)\ge a_0 h_j^{41}
+ \quad\text{for all coordinates and all }j\ge1
+\end{equation}
+have measure greater than $3/4$ in the cube. This follows by summing the lengths removed in each coordinate. Fubini's theorem gives a choice of the shifts and an integer $j_0$ such that a set $\calA$ of positive measure satisfies \eqref{eq:buffer} and
+\begin{equation}\label{eq:growth}
+ d_j(q)\ge B^{0.64j}\qquad(j\ge j_0).
+\end{equation}
+It is compact, since each finite-prefix condition is closed on \eqref{eq:buffer}. This selection can equally be made by taking the least $j_0$ for which the conditions can hold on a set of measure at least $1/2$, and then the lexicographically first sequence of shifts with that property. Indeed the preceding probability bound gives existence, and imposing the measure bound for each finite list of inequalities gives nested compact sets of sequences.
+
+
+\subsection{Comparison of the phases}
+In this section $C_i$ denote constants depending only on $B,m$ and the cutoffs, independent of $k,P,M$. Bounds denoted by $O(\cdot)$ may depend on all the fixed choices. We use $\Delta$ for the value at $q$ minus the value at $p$. When $d_*=0$ the expansions agree by \eqref{eq:buffer}. Suppose now that \eqref{eq:compare} holds, with $0<d_*<h_1$, and write
+\[
+ h_J\ge d_*>h_{J+1},\qquad
+ E_j=\frac{d_*}{h_j}+\frac{d_*^{0.72}}{h_j^{0.62}}.
+\]
+The second term accounts for changes in the truncations. Uniformly for $1\le j\le J+k$,
+\begin{equation}\label{eq:trunc}
+ \frac{\left|\Delta(S_j,Z_j)-h(1,v(p)_{I_j})\right|}{\eta_j h_j}=o(E_j)
+ \qquad (d_*\longrightarrow0).
+\end{equation}
+In fact the inputs are identical at level $j$ when $d_*<c_0 h_j^{41}$, by \eqref{eq:buffer} and the uniform bound on $v$. Otherwise the numerator is $O(h_j^{40}+d_*^{1.45})$. For $j\le J/4$ it is therefore $O(d_*^{40/41})$ in either case, and $40/41-(1.44-0.62)/4>0.72$. For $j>J/4$ it is $O(d_*^{1.45})$, while $\eta_j\ge B^{-0.44k}d_*^{0.44}$. This proves \eqref{eq:trunc}.
+
+Given $0<\varepsilon_0<1$, for fixed $k$ and sufficiently large $P$ followed by sufficiently large $M$, we claim that
+\begin{align}
+ |\Delta\log(d_j/d_{j-1})|&\le C_1 E_j,\qquad
+ |\Delta R_{j,i}|\le C_2 E_j,\label{eq:induction}\\
+ \left|\Delta\theta_{j,i}-h R_{j,i}(p)/h_j\right|&\le\varepsilon_0 E_j
+ \quad\text{modulo one}\label{eq:drift}
+\end{align}
+for $j\le J+k$, omitting \eqref{eq:drift} if the short arc from $u_j(p)$ to $u_j(q)$ crosses the cut. By \eqref{eq:trunc} the length of this arc is at most $2E_j/P$. We take $P$ large enough that $2(B^k+1)/P$ is smaller than the width on either side of the cut where $\chi=0$. Since $E_j\le B^k+1$ for small $d_*$, in the omitted case $\chi$ and all the weights vanish at both points.
+
+For the induction, suppose \eqref{eq:induction} holds on the earlier levels. Only levels $j-M,j-2M,\ldots$ can contribute to $\Delta v_{<j}$ in the current block. For $i<j$,
+\[
+ \eta_i E_i\le B^{-0.18(j-i)}\eta_j E_j .
+\]
+Without a cut crossing the difference of the numerators in \eqref{eq:phases}, written in the current block, is
+\[
+ \Delta Z_j-\Delta S_j(v_{<j}(p))_{I_j}
+       -P h_j u_j(q)(\Delta v_{<j})_{I_j}.
+\]
+By \eqref{eq:trunc}, the first two terms give $h(v_j(p)+\sum_{i>j}v_i(p))_{I_j}$ up to $o(\eta_j h_j E_j)$. Dividing by $\eta_j h_j$ thus bounds the error in \eqref{eq:drift} by
+\[
+ \left(o(1)+\frac{B^{-0.44M}}{1-B^{-0.44M}}
+       +P C_2\frac{B^{-0.18M}}{1-B^{-0.18M}}\right) E_j .
+\]
+Here the middle term comes from the future increments in $v(p)$, and the last from the change in the previous velocity. This gives \eqref{eq:drift}.
+
+It remains to check that the constants in \eqref{eq:induction} can indeed be fixed before $M$. The phase bounds with $\varepsilon_0\le1$ and the Lipschitz weights give $|\Delta w_{j,i}|\le C_3 E_j$. A rounding error in the difference of the ratios in \eqref{eq:gain} need only be counted once some input has changed. At such a level $d_*\ge c_0 h_j^{41}$, so $h_j^{100}/\lambda^j=o(E_j)$ uniformly, as the first such index tends to infinity. The ratios lie in $[\lambda,\mu]$, giving the first bound with a fixed $C_1$. Before rounding, the factor $d_{j-1}/(\mu^{k-1}d_{j-k})$ in the expression for $R_{j,i}$ is a product of $k-1$ numbers in $[0,1]$, with the ratios for nonpositive indices taken to be one before division by $\mu$. Each of these factors changes by at most the change of its logarithm. The change of the product is therefore bounded by $C_1\sum_{i<j}E_i\le C_4 E_j$. The two roundings contribute $o(E_j)$ as above. This gives $C_2$ and closes the induction.
+
+Since $\sum_{i\le j}E_i\le C_5 E_j$ and $E_J\le2$, we obtain
+\begin{equation}\label{eq:gainchange}
+ |\Delta d_j|\le C_6 d_j(p) E_j \quad (j\le J),
+ \qquad d_J(p)\ge C_6^{-1}d_J(q)
+\end{equation}
+after increasing $C_6$. The sum of the velocity changes through $J$ is bounded by $C\sum_{j\le J}\eta_j E_j\le C'\eta_J E_J$. The two tails are $O(\eta_{J+1})$. Since $h_J\le B d_*$, this proves the second inequality in \eqref{eq:two}.
+
+\subsection{Summing the decreases}
+We compare the change in $F$ with the sum for $j\le J+k$ obtained by keeping $A_j,\chi(u_j)$ fixed at $p$ and advancing the phases by $h R_{j,i}(p)/h_j$. Put
+\[
+ R_* = d_*\left(1+\sum_{j=1}^J d_j(p)\right)+d_*^{0.45}.
+\]
+The error of this comparison is at most
+\begin{equation}\label{eq:wave-error}
+ C_7\left((\mu/B)^k +\mu^k(P^{-1}+\varepsilon_0)\right)R_* .
+\end{equation}
+Indeed,
+\[
+ \sum_{j=1}^J h_j d_j(p) E_j
+ \le d_*\sum_{j=1}^J d_j(p)+C_8 d_*^{0.72} h_J^{-0.27}
+ \le C_9 R_* .
+\]
+Consequently the changes of amplitude contribute at most $C_{10}(\mu/B)^kR_*$ by \eqref{eq:gainchange} and the substitution $i=j-k$. The sum of the two tails beyond $J+k$ is bounded by $C_{11}(\mu/B)^k h_J d_J(p)$ by \eqref{eq:gainchange} and the upper bound $\mu$ on the ratios. Here $h_J\le B d_*$. Finally \eqref{eq:drift} and the estimate on $\Delta u_j$ give a bound of
+\[
+ C_{12}(P^{-1}+\varepsilon_0)\sum_{j\le J+k} h_j \mu^k d_{j-k}(p) E_j .
+\]
+After shifting indices, the first term of $h_j E_j$ is $d_*$ and the second decreases with $j$. The result is at most $C_{13}\mu^k(P^{-1}+\varepsilon_0)R_*$, since the indices $j\le k$ contribute at most $k d_*+C d_*^{0.72}$ to the sum after removing $\mu^k$, which is at most $d_*^{0.45}$ for sufficiently small $d_*$. This proves \eqref{eq:wave-error}. As $R_*=O(d_*^{0.35})$, the bound on $F$ in \eqref{eq:two} follows by estimating the comparison sum in absolute value by
+\[
+ \sum_{j\le J+k} h_j \mu^k d_{j-k}(p)\min(1,d_*/h_j)=O(d_*^{0.35}).
+\]
+
+Suppose now that $h=d_*>0$. All quantities in the following calculation are taken at $p$. Let $N$ be the last index with $4h\le A_N/d_N$. The ratios $A_j/d_j$ decrease by a factor at most $\mu/(B\lambda)$ at each step and satisfy
+\[
+ h_j\le A_j/d_j\le(\mu/\lambda)^k h_j.
+\]
+Thus $J-1\le N\le J+k-1$ for sufficiently large $k$, since $h_{J-1}\ge Bh$ and $(\mu/\lambda)^k h_{J+k}\le B(\mu/(B\lambda))^k h$. Up to level $N$ the advance of an active phase is at most $h d_j/A_j\le1/4$. By \eqref{eq:activate} and \eqref{eq:tent} the total decrease in the comparison sum up to $N$ is at least
+\[
+ h\sum_{j\le N} D_j - h\sum_{j\le N}\mu^k d_{j-k}h_j^{100}
+ \ge h\sum_{j\le N}D_j-O(h).
+\]
+Beyond $N$ the increase is at most
+\[
+ \delta\sum_{j>N} A_j\le\frac{\delta A_{N+1}}{1-\mu/B}
+ \le \frac{4\delta \mu}{1-\mu/B}\,h d_N .
+\]
+The small factor $\delta$ here is the reason for choosing the phase near the maximum.
+
+By the ratio bounds, $d_N\ge\min(\mu^{-1},\lambda^k)d_J(p)$. Hence \eqref{eq:growth} and \eqref{eq:gainchange} give $d_N\ge c_k d_*^{-0.64}$, with a positive constant for each fixed $k$. Also
+\[
+ (1-\lambda)\sum_{j\le N}d_j\le 1+\sum_{j\le N}D_j,\qquad
+ d_N\le 1+\sum_{j\le N}D_j .
+\]
+In particular $R_*\le C_{14}h\sum_{j\le N}D_j$ for sufficiently small $h$, with $C_{14}$ independent of $k$. Indeed $J\le N+1$, so at most the term $d_{N+1}\le \mu d_N$ must be added to the sum, and $h^{0.45}=o(h d_N)$ for each fixed $k$. We choose $k$ large enough that $C_{14}C_7(\mu/B)^k<1/8$, then $\varepsilon_0$ small and $P$ large enough that the other term of \eqref{eq:wave-error} has the same bound, and finally $M$ as in \eqref{eq:induction}. With the chosen $\delta$, the resulting decrease is at least $h\sum_{j\le N}D_j/2$ for small $h$. This proves \eqref{eq:one} and completes the proof of \Cref{prop:waves}.
+
+
+\section{Representatives for a nilpotent quotient}\label{sec:groups}
+
+Let $G$ be the free simply connected nilpotent Lie group of step $600$ on $m_0\ge2$ generators, with graded Lie algebra $\fG=\bigoplus_i\fG_i$. The number of generators will be chosen in \Cref{sec:paths}. Write $N$ for the normal subgroup of degrees at least $100$, $Q=G/N$, and $g\mapsto\bar g$ for projection onto $Q$. The dilation $\delta_b$ acts by $b^i$ in degree $i$. We use exponential coordinates for ordinary norms and errors. Multiplication, inversion and changes between first and second kind coordinates are uniformly Lipschitz on compact sets. A horizontal motion of length $\rho$ in the first layer from the identity has logarithmic components $O(\rho^i)$ in degree $i$, by dilation. This holds for either left or right translations, with fixed Euclidean norms on the first layer.
+
+\subsection{Products in the first twelve layers}
+
+First consider the quotient $Q_{12}$ by the layers of degree greater than $12$. Equip it with a left-invariant homogeneous distance given by the first layer. At the identity it is comparable to $\max_i |z_i|^{1/i}$ for logarithmic components $z_i$, by homogeneity and compactness. Choose a homogeneous basis $Y_i$ of $\bigoplus_{j\le12}\fG_j$ in nondecreasing order of degrees $w_i$. Each digit $d$ consists of integers $0\le d_i<2^{w_i}$. In $G$ define
+\begin{equation}\label{eq:word}
+ a(d)=\prod_i\exp(d_iY_i),\qquad
+ a(\omega)=\prod_{j=1}^{\infty}\delta_{2^{-j}}a(d_j),\qquad
+ \omega=(d_1,d_2,\ldots).
+\end{equation}
+The products converge uniformly since the distances of the factors to the identity in a left-invariant Riemannian metric are summable. The tail after $n$ factors is a dilation by $2^{-n}$ of an element of a fixed compact set.
+
+\begin{lemma}\label[lemma]{lem:digits}
+There is a compact set of words $\Omega$ whose image in $Q_{12}$ has positive measure and each of whose elements is the unique representation of its image among all words. If the images of $\omega_*\in\Omega$ and any $\omega$ have small positive homogeneous distance $r$, they have a common prefix of length $n$ with $2^{-n}\le C r^{0.95}$.
+\end{lemma}
+\begin{proof}
+Let $T_Q$ be the compact image of all words in $Q_{12}$. In coordinates of the second kind, multiplication adds each coordinate with a correction depending only on coordinates of strictly lower degree. This follows from the grading and the Baker--Campbell--Hausdorff formula. Thus coordinate $i$ of a point of $T_Q$ is
+\[
+ \sum_{j\ge1}2^{-jw_i}d_{j,i}
+\]
+plus a number determined by the digits of lower degree. With independent uniform digits, the distribution in these coordinates is Lebesgue measure restricted to $T_Q$, and the word representing a point is unique almost everywhere. Indeed, given the lower degrees with unique digits, the coordinates at the next degree fill a translated unit cube with the uniform distribution. Ambiguities there lie in countably many coordinate hyperplanes of that cube. The exceptional set from lower degrees stays null upon adding more bounded coordinates, so the claim follows by induction and Fubini's theorem. The same triangular rule shows that the left translates of $T_Q$ by elements with integer second-kind coordinates cover $Q_{12}$. One can choose the integer and the fractional expansion in each coordinate after all lower degrees have been treated.
+
+By Baire's theorem $T_Q$ has nonempty interior. Each prescribed prefix of length $n$ gives a left translate of $\delta_{2^{-n}}T_Q$, called its cylinder. These sets are the closures of their interiors, since cylinders of arbitrarily small diameter containing each of their points have interior. Two different cylinders of the same level have null intersection, so neither meets the interior of the other. There is a finite word whose cylinder has positive distance $c_1$ from the complement of $T_Q$, obtained by choosing a sufficiently long prefix at an interior point.
+
+For almost every word, for all sufficiently large $n$, this fixed word occurs among the next $\lfloor0.03n\rfloor$ digits after digit $n$. The probability of omission decays exponentially in $n$, as is seen by taking disjoint blocks. Imposing this for all $n\ge n_0$ with a common sufficiently large $n_0$ gives a compact set $\Omega$ of positive probability. If the occurrence begins after $n+j$ digits, the point is at distance at least $c_1 2^{-(n+j)}$ from the complement of its level $n+j$ cylinder, by left invariance and dilation. Since this cylinder lies in its level $n$ cylinder and $j\le0.03n$, the latter has interior margin at least $c_1 2^{-1.03n}$ at the point for every $n\ge n_0$. In particular the representation is unique. Any other word at small quotient distance $r$ from this point shares a prefix of length $n$ with $2^{-n}\le C r^{0.95}$, by taking the last $n$ with $c_1 2^{-1.03n}>r$. At zero distance the words coincide. Only the first word needs to lie in $\Omega$.
+\end{proof}
+
+
+For later use let $a_*=a(\omega_*)$ with $\omega_*\in\Omega$, let $a=a(\omega)$, and let $u$ be reached by a horizontal motion of length at most $\rho$. Write $Z=\log(a_*^{-1}a u)$ and let $e_0$ bound the norm of its first twelve components. Then, for small $e_0,\rho$,
+\begin{equation}\label{eq:high}
+ |Z_{>12}|\le C\big(\rho^{12}+e_0^{\,\nu}\big),\qquad
+                       \nu=0.95\cdot13/12>1 .
+\end{equation}
+Indeed, in $Q_{12}$ the distance between $a$ and $a_*$ is at most $C(\rho+e_0^{1/12})$ by left invariance. Factoring out the common left prefix gives $a_*^{-1}a u=b_*^{-1}b u$ for the two tails $b_*,b$. For identical words take both tails equal to the identity. The components of $\log(b_*^{-1}b u)$ in degree $i$ are $O((\rho+e_0^{1/12})^{0.95i})$ by \Cref{lem:digits} and the grading. This proves \eqref{eq:high}.
+
+\subsection{Separating the two horizontal motions}
+
+We shall use two of these products, with a fixed element between them. Put $L=\bigoplus_{i\le12}\fG_i$. For two of the generators $X,Y$ put $W_0=(\ad X)^{12}Y$, $c_0=\exp W_0$. We have
+\begin{equation}\label{eq:transverse}
+             L\cap\Ad_{c_0} L=0\qquad\text{in the Lie algebra of }Q .
+\end{equation}
+In fact, on each nonzero homogeneous $U$ of degree $i\le12$ the commutator $[W_0,U]$ is nonzero. In the free associative algebra order words of fixed degree lexicographically with $X$ the largest letter. The leading word of $W_0$ is $X^{12}Y$. It cannot commute with the leading word of $U$, since commuting words are powers of a common word and $X^{12}Y$ is not a proper power. The assertion about words follows by cancelling the shorter prefix and inducting on the sum of the lengths. The commutators have degrees $14,\ldots,25$, separated from the degrees of the next iterated commutators. This proves \eqref{eq:transverse} by the exponential formula for the adjoint action.
+
+Choose a complementary basis $D_i$ to $L+\Ad_{c_0}L$ in the Lie algebra of $Q$, lifted to $G$ in degrees below $100$, and put
+\[
+             c(z)=\left(\prod_i \exp(z_iD_i)\right)c_0 .
+\]
+Our representatives have the form
+\begin{equation}\label{eq:rep}
+              B=A^{-1}c(z)D,\qquad A=a(\omega_1),\quad D=a(\omega_2).
+\end{equation}
+The $z_i$ range over a small interval $[0,b_0]$ and are given by $b_0$ times binary expansions. Each of the two words will have a prescribed finite prefix.
+
+\begin{proposition}\label[proposition]{prop:section}
+The prefixes and $b_0>0$ can be chosen so that there is a compact set $\cB$ of prescribed representatives \eqref{eq:rep} with the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Its projection to $Q$ is injective and has positive measure. Each prescribed representative has a unique parameter string, including the expansions of $z_i/b_0$.
+\item Let $B_*\in\cB$, let $B$ be any representative with the specified prefixes, and let $u_-,u_+$ be horizontal motions from the identity of total length at most $\rho$. For small $\rho,\eta$,
+\begin{equation}\label{eq:section}
+ |\overline{u_-B u_+}-\bar B_*|\le\eta
+ \quad\Longrightarrow\quad
+ |u_- B u_+-B_*|\le C\big(\eta+\rho^{12}\big).
+\end{equation}
+\item For every $B_*\in\cB$, the subspaces $\fG_1$ and $\Ad_{B_*}\fG_1$ project to a direct sum in the Lie algebra of $Q$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We can make all $A,D$ close to the identity by prescribing an initial string of zeros. There is a positive-measure compact set with the conclusion of \Cref{lem:digits} among such words. Indeed prefixing a fixed string to $\Omega$ preserves the estimates for comparisons with words with that prefix, by dilation and left translation, and we only make such comparisons. The first prefixes are now fixed. By \eqref{eq:transverse}, the map
+\[
+ (l,z,r)\longmapsto
+ \overline{\exp(\Ad_{A_*} l)\, c(z)\,\exp(\Ad_{D_*} r)},\qquad l,r\in L,
+\]
+has a uniformly Lipschitz local inverse near $(0,0,0)$ for all the indicated $A_*,D_*$. Indeed at $A_*=D_*=1$ its differential, translated on the right by $c_0^{-1}$, has columns in $L$, the chosen complement, and $\Ad_{c_0}L$. The same smallness choices give (iii).
+
+Set
+\[
+ Z_1=\log(A_*^{-1} A u_-^{-1}),\qquad
+ Z_2=\log(D_*^{-1} D u_+),\qquad
+ e_0=|(Z_1)_{\le12}|+|(Z_2)_{\le12}|.
+\]
+Multiplying the compared products on the left by $A_*$ and on the right by $D_*^{-1}$, the first product becomes
+\[
+ \exp(-\Ad_{A_*} Z_1)\, c(z)\,\exp(\Ad_{D_*} Z_2)
+\]
+and the prescribed one becomes $c(z_*)$. Inversion preserves the component bounds used in \eqref{eq:high}. Dropping the high components of the two $Z_i$ costs at most $C(\rho^{12}+e_0^\nu)$. The inverse estimate therefore gives
+\[
+                 e_0+|z-z_*|\le C_0(\eta+\rho^{12}+e_0^\nu).
+\]
+We choose $b_0$ small and extend both prefixes so that $C_0 e_0^{\nu-1}\le 1/2$ whenever $\rho$ is sufficiently small. This is possible by uniform convergence of \eqref{eq:word}. Each extension is chosen in a cylinder of positive measure in the compact set already selected. All constants in \eqref{eq:high} are retained on restriction. Absorption and another application of \eqref{eq:high} give \eqref{eq:section} in $G$.
+
+For $\cB$ take these two restricted compact sets and a compact positive-measure subset of the $z$ box avoiding dyadic values of $z_i/b_0$. With $u_-=u_+=1$, the same estimates bound the ordinary changes in the two $Q_{12}$ coordinates and in $z$ by a constant times the change in $\bar B$. They give injectivity, since the words representing the prescribed $Q_{12}$ points are unique among the allowed words. The inverse map is Lipschitz, locally with uniform constants and hence globally on this compact set. Its image is a product of positive measure of dimension $\dim Q$. This proves (i).
+\end{proof}
+
+\section{Smooth realization of the binary choices}\label{sec:pulses}
+
+We now construct scalar functions of $t\in\R$, $r=(r_1,r_2)\in\R^2$ and a finite list of real variables $b$ which will be used for storage. Each component of $b$ is the integral of a smooth function of $(t,r)$ against $\dd t$, starting at zero. We call such a variable a register. The functions that check the choices will be squares of polynomials in $b$ with smooth coefficients in $(t,r)$. In \Cref{sec:paths} it is the coefficients of these polynomials that specify a right-invariant field. The physical field will require no evaluation of the registers at a point of the manifold.
+
+\subsection{Pulses and estimates for a single reading}
+
+A pulse occupies an interval of length $\ell$. Its prescribed radius $a(t)$ is a positive height $a_j$ times a fixed smooth nonnegative bump on the unit interval, rescaled to this interval, with a middle plateau of value one. The bump is zero near both endpoints. For the transitions we use rescalings of $\vartheta(t)=\eta(t)/(\eta(t)+\eta(1-t))$ and its reflection, where $\eta(t)=\exp(-1/t)$ for $t>0$ and zero otherwise. Thus the absolute second derivative of the bump is bounded by a constant times its value to the power $1-\delta$ for $0<\delta<1$. A reference path on a pulse is
+\[
+ r(t)=a(t)\theta,\qquad |\theta|=1,
+\]
+with $\theta$ constant. All choices have the same Euclidean length in $(t,r)$. In gaps $a=r=0$. A reading uses a nonnegative smooth mask $\varphi$ supported inside the plateau, of integral one and bounded by $C/\ell$, obtained by rescaling a fixed function. On an analog pulse the first component of $\theta$ may be any value in $[-1,1]$. On a binary pulse $\theta=(\sigma,0)$ with $\sigma=\pm1$. The basic tests, by which we mean terms added to a nonnegative function $\calP$, are
+\begin{equation}\label{eq:radial}
+ (|r|^2-a(t)^2)^2,\qquad
+ a_j^{0.02}\chi_j(t)^2 r_2^2\quad\text{on binary pulses}.
+\end{equation}
+Here $\chi_j$ denotes a smooth cutoff for the individual pulse equal to one on an interval containing the reading with margins comparable to $\ell$, and supported inside the plateau. The first test is used throughout the pulse intervals and their gaps, with a single common radius function $a(t)$ that vanishes between pulses. Each occurrence of $\chi_j$ refers to a single pulse at level $j$.
+
+At level $j$ we use polynomially many intervals of exponentially decreasing heights. Their lengths and separating gaps have inverse polynomial lower bounds. For instance, a block of length proportional to $(1+j)^{-2}$ can be divided into equal slots for the operations at that level, including blank slots at the two ends. The blocks can be arranged in either order of $j$. A fixed small multiplier $\kappa>0$ in the heights makes $\sup|a'|$ as small as desired. These choices give a smooth radius through the accumulation times, with
+\begin{equation}\label{eq:bump}
+ |a''(t)|\le C_\delta a(t)^{1-\delta}\quad(0<\delta<1)
+\end{equation}
+by using the bump estimate with $\delta/2$ and absorbing the polynomial in $\ell^{-1}$ into $a_j^{\delta/2}$. We use the same time convention for masks multiplying polynomials. Any positive fixed power of $a_j$ in a coefficient absorbs every fixed number of differentiations of a mask.
+
+For estimates, use a parameter $s$ in which $|\dot t|,|\dot r|\le1$, on an interval of bounded length, with a dot denoting differentiation in $s$. There may be other components of velocity. The clock $t$ traverses the whole block from left to right, possibly with reversals. Write
+\begin{equation}\label{eq:budgets}
+ B_-=\int_{\dot t<1/2}\ds,\qquad H=\int\calP|\dot t|\ds,\qquad U=H+B_-^3.
+\end{equation}
+We may include further squares and other parts of the path in these integrals. We write $|\dd t|=|\dot t|\ds$. Bounds below are uniform as $U\to0$ on paths in a bounded set, with all coefficients fixed. Each squared test is the square of a uniformly Lipschitz function of $s$. Indeed this holds for smooth coefficients on compact sets and for bounded registers with bounded velocities. The same estimates hold for a vector of tests with uniformly bounded norm and Lipschitz constant.
+
+For a test $f^2$ we have
+\begin{equation}\label{eq:peaks}
+ \sup|f|\le C(H^{1/3}+B_-),\qquad
+ \sup\big||r|-a(t)\big|\le C(H^{1/5}+B_-)
+\end{equation}
+where the second estimate is inside the region of the first test of \eqref{eq:radial}, away from its outer cutoff. Indeed, at a peak of height $u$ a Lipschitz function stays above $u/2$ in absolute value on an interval of length at least $c u$. If $c u>2B_-$, the integral against $|\dd t|$ over that interval has mass at least $cu/4$. The second estimate follows by the same argument with the fourth power, which is bounded by the radial test. We always leave fixed margins for the outer cutoffs. In particular
+\begin{equation}\label{eq:signed}
+ \int\calP\,\dd t\ge H-C B_- U^{2/3}\ge H/2-C' B_-^3 .
+\end{equation}
+For a sequence of disjoint masks the estimates apply to their union, since the vector of their square roots with signs chosen as in \eqref{eq:radial} is uniformly Lipschitz by the coefficient bounds.
+
+Consider levels through the largest $J_a$ such that
+\begin{equation}\label{eq:cutoff}
+ U\le a_{J_a}^{5.05}.
+\end{equation}
+For small $U>0$ the total negative variation of $t$ is at most $B_-\le U^{1/3}$, smaller than the margins and gaps of every such slot. Indeed in each application $a_j$ decreases geometrically, so $J_a=O(1+|\log U|)$. Thus the readings at these levels take place in their prescribed order. More explicitly, between the first and last visits to a reading support, $t$ stays within $B_-$ of its convex hull. Thus $\chi_j=1$ between those visits on a binary slot, and \eqref{eq:peaks} gives $|r_2|\le C U^{1/3} a_j^{-0.01}$ there and $\big||r|-a_j\big|\le C U^{1/5}$. Both are $o(a_j)$ uniformly by \eqref{eq:cutoff}, so $r_1$ has a single sign $\sigma$. On the reading support, with $u=r_1/a_j$,
+\begin{equation}\label{eq:read}
+ \sup|u-\sigma|\le C U^{1/5}/a_j,\qquad
+ \int |u-\sigma|^2|\dd t|\le C H/a_j^4 .
+\end{equation}
+For the integral use $|r_1^2-a_j^2|\le\big||r|^2-a_j^2\big|+r_2^2$ and the bound on $r_2$ to absorb one factor $r_2^2$ into $a_j^{0.02}$. The signed integral $\int\varphi(t)\,\dd t$ is exactly one, by a primitive, regardless of reversals.
+
+\begin{figure}[tb]
+ \centering
+ \includegraphics[width=.9\linewidth]{pulses.pdf}
+ \caption{A binary reading. For $j\le J_a$ and small $U$, the margins around $\supp\varphi$ and the bounds in \eqref{eq:peaks} keep the sign fixed on all visits. On an analog pulse the reference path can use any fixed direction in the $r$-plane.}
+ \label{fig:pulses}
+\end{figure}
+
+There are two types of binary reading. The linear reading for the bit $(1+\sigma)/2$ integrates $\varphi(t)(1+u)/2$ against $\dd t$. For greater accuracy use $\varphi(t)(1+J(u))/2$ with
+\begin{equation}\label{eq:hermite}
+ J(u)=\frac{\int_0^u(1-v^2)^5\,\dd v}{\int_0^1(1-v^2)^5\,\dd v}.
+\end{equation}
+This polynomial has the prescribed values $\pm1$ and its first five derivatives vanish at $\pm1$. The absolute integrals of the errors in the two readings, relative to the ideal integrands $\varphi(t)(1+\sigma)/2$, are bounded respectively by
+\begin{equation}\label{eq:read-errors}
+ C\ell^{-1}\sqrt U\, a_j^{-2},\qquad
+ C\ell^{-1}U^{1.8} a_j^{-8}.
+\end{equation}
+The second uses four powers of the supremum in \eqref{eq:read} and two powers in the integral.
+
+Two applications will be used repeatedly. First, a word \eqref{eq:word} can be formed with ordinary error $O(U^{1.8})$ relative to some word, using $a_j=\kappa 2^{-j/100}$. For the bit of weight $2^b$ in $d_{j,i}$, $0\le b<w_i$, the Lie algebra element used on the corresponding pulse is
+\[
+ 2^{b-jw_i}\varphi(t)\frac{1+J(r_1/a_j)}{2} Y_i .
+\]
+On a prescribed path this integrates to the contribution of the bit in the exponent in \eqref{eq:word}. The group is multiplied on the right, so the factors are executed in product order. To form the inverse word we reverse the entire order and change the signs of the exponents. The weights $2^{b-jw_i}$ are $O(2^{-j})$. Through $J_a$ the second bound in \eqref{eq:read-errors} is summable with these coefficients. After $J_a$ even the bound $C(1+a_j^{-11})$ for the polynomial on bounded $r$ gives total error
+\[
+ C\sum_{j>J_a}(1+j)^C 2^{-j} a_j^{-11}=o(U^{1.8}).
+\]
+The unassigned digits may be chosen arbitrarily. For group-valued readings the same estimate follows by continuous dependence on the $L^1$ norm of the error in the velocities on a compact set. In fact the ideal solution composed with $t(s)$ solves the ideal equation with signed $\dot t$, and the ordinary differential inequality for the difference gives the assertion. The velocities in question have uniformly bounded integrals of their norms. The coefficients of the actual fields are smooth through the accumulation time because $2^{-j}a_j^{-11}$ decays exponentially. If $U=0$, every finite set of levels can be read exactly and determines the corresponding digits of a single word.
+
+To form $B$ in \eqref{eq:rep}, the pulses of $A^{-1}$ accumulate at the start and those of $D$ at the end of their respective intervals. For a fixed digit in a prefix use its constant value in place of the polynomial, prescribing the corresponding binary direction on reference paths. Each $\exp(z_iD_i)$ uses a separate interval with binary weights $b_0 2^{-j}$ and the same heights, so the estimate applies to the $z_i$ as well. A fixed element $c_0$ uses a smooth mask of integral one multiplying $W_0$. Thus the whole right factor, in the absence of other simultaneous motions, is within $O(U^{1.8})$ of some allowed $B$. In the fixed prefix slots the constant readings impose no condition on the choices made by a competitor.
+
+Second, we will use the following realization of \Cref{prop:waves}. We give the storage details to ensure that both the dimension and the degrees of the polynomials are finite and independent of the number of levels.
+
+
+\subsection{Verification of the successive digits}
+
+\begin{lemma}\label[lemma]{lem:program}
+There are smooth functions $J_p(t,r),J_v(t,r),\Phi(t,r)$ for the readings of $p,v,F$, a fixed finite list of registers $b$, and tests of degree at most four in $b$ (including the squaring) with the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=2.1em]
+\item For every binary expansion $p$ there is a reference path of the pulse form above. All tests vanish, the registers start and end at zero, and the integrals of $J_p,J_v,\Phi$ against $\dd t$ are $p,v(p),F(p)$. All paths have the same prescribed radius. Every reading of $\Phi$ is on a plateau on which neither registers nor $J_p,J_v$ are active, and at least one such reading has a strictly positive coefficient of $r_1$.
+\item On every path as in \eqref{eq:budgets} starting with zero registers, there is an expansion $p$ for which
+\begin{align}
+ \left|\int J_p\,\dd t-p\right|&=O(U^{1.8}),\label{eq:ep}\\
+ \left|\int J_v\,\dd t-v(p)\right|&=O(U^{0.455}),&
+ \left|\int\Phi\,\dd t-F(p)\right|&=O(U^{0.363}).\label{eq:efv}
+\end{align}
+At the end $|b|\le C\sqrt H$. The assertions for vanishing $U$ mean exact equalities.
+\item The input reading $J_p$ has zero first derivative in $r$ on the reference paths. The reference paths depend continuously, in the uniform topology, on the infinite strings with their product topology.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The blocks are now in increasing order of $j$, with heights $a_j=\kappa h_j^{0.19}$. The height exponent is chosen so that $0.19\cdot5.05\cdot0.363<0.35$ and $0.19\cdot5.05\cdot0.455<0.44$. This will make the contribution from the levels beyond \eqref{eq:cutoff} small enough for both estimates in \eqref{eq:efv}. We use a fixed sequence of operations as in \Cref{prop:waves}. This sequence can be viewed as operations on $O(j)$ bits with prescribed addresses, since a choice between two bits is itself a Boolean operation. The word of input bits is extended at each level by $40\log_2 B$ bits per coordinate. Bits read from the path are supplied by binary pulses. Further binary pulses supply the results of Boolean operations and the bits of each of the two outputs. Tests enforce the relations between them.
+
+Here is a precise way to implement these tests with fixed storage. Store a stack of signs $d_1,\ldots,d_L$ by the number
+\[
+ S_b=\sum_{i=1}^L d_i4^{-i},\qquad |S_b|\le1/3 .
+\]
+The first sign is at the top. Split the bits into enough stacks that the depth of each in use at level $j$ is at most $0.01\log_4(1/a_j)$, increasing the number of stacks and decreasing $\kappa$ if necessary. For example successive bit addresses can be distributed cyclically among the stacks. To access a bit at a prescribed depth one pops the preceding signs onto a spare stack and then puts them back. The numbers of stacks and of spare one-bit locations are fixed. A pop writes the top sign to one of these locations, from which it can be pushed onto another stack. A change at an address is a pop followed by a push with the new sign. Each operation on addressed bits now costs at most $O(j)$ stack operations. Bits can be initialized to fixed signs by linear tests.
+
+The physical scale of a stored value is $c_j=a_j^{1.03}$. We use two locations alternately for a stack. To write the proposed new value in an empty location, an analog pulse adds to that register
+\begin{equation}\label{eq:load}
+ \frac25 c_j\int\varphi(t)\frac{r_1}{a_j}\,\dd t .
+\end{equation}
+Thus any required value $c_j S_b$ is available. After testing the operation, another such pulse erases the old location by adding its negative, and the result is tested for zero. A one-bit location is written with the factor $2/5$ replaced by one, using a binary pulse. It can be erased with the same size increment of opposite sign and a zero test. Readings intended also for $J_p,J_v$ can be made while writing the corresponding bit. For a reading of $\Phi$ we use a separate binary pulse, comparing it with a held bit by the linear test $b_i-c_j r_1/a_j$.
+
+Tests between registers are made in blank slots while the registers being compared are constant. In normalized values the push relation is $4S_{\rm new}=d+S_{\rm old}$, and the pop relation is its reverse. At the end of a level all live bits are in stacks. To pass to the next level we write each live stack to its other location at scale $c_{j+1}$, test
+\[
+ b_{\rm new}-(c_{j+1}/c_j)b_{\rm old}=0,
+\]
+and erase the old location at scale $c_j$. These operations can all use pulses of level $j$, with the fixed ratio $c_{j+1}/c_j$ in the write and comparison. Inactive locations are tested for zero just before a write. Negation and conjunction on signs are polynomials of degree at most two, by identifying a sign $d$ with the bit $(1+d)/2$. For example the sign of the conjunction of $d,e$ is $(1+d)(1+e)/2-1$. Every linear or quadratic equation in normalized values is multiplied by $c_j$ or $c_j^2$, respectively, and its residual by a smooth cutoff times $a_j^{0.01}$ before squaring. The cutoff is one on a fixed fraction of the test slot. The comparison on a $\Phi$ pulse has the same extra factor with a cutoff as in \eqref{eq:radial}. In all these polynomials a division by a small scale is compensated in the numerator. In particular \eqref{eq:load} uses $c_j/a_j=a_j^{0.03}$. All coefficients are smooth through the accumulation, and registers are driven additively by functions of $t,r$ only. After the accumulation we test every storage register for zero on a fixed blank interval. For an exact execution these registers tend to zero since the physical scales tend to zero.
+
+We verify that small residuals enforce the intended computation up to level $J_a$. Throughout this proof a factor denoted by $(1+j)^C$ may increase by a fixed polynomial. Every static test has a subinterval of length at least an inverse polynomial which must be traversed and on which the registers do not change. Up to level $J_a$ all visits to a write or test support precede all visits to the next such support. Otherwise a reversal would span the intervening gap. Thus the same register values are compared on every visit to the static test, and $\int|\dd t|$ there dominates the width of the subinterval. Its error in normalized units is bounded by
+\begin{equation}\label{eq:operation}
+ \epsilon_j=C(1+j)^C\sqrt U\,a_j^{-2.1}.
+\end{equation}
+Indeed the worst normalization costs $c_j^{-2}a_j^{-0.01}=a_j^{-2.07}$. For the comparison on a $\Phi$ pulse, take $I$ of length comparable to the slot inside $\{\varphi>0\}$, where both cutoffs equal one. With the bit fixed throughout these visits, \eqref{eq:read} gives
+\[
+ |I|\left|b_i/c_j-\sigma\right|^2
+ \le 2H a_j^{-0.02}c_j^{-2}+C H a_j^{-4}.
+\]
+This too gives \eqref{eq:operation}. An erased location has error at most \eqref{eq:operation} in normalized units. For a copy between levels one divides by $c_{j+1}$, which costs only a fixed extra factor compared with division by $c_j$. By \eqref{eq:read-errors}, each one-bit location just written agrees with its pulse sign to within \eqref{eq:operation}, using $\int\varphi(t)\,\dd t=1$. Thus a Boolean gate on such signs is forced to have its exact output sign when $U$ is small. An analog write in a cleared location has normalized size at most $2/5+o(1)$, by \eqref{eq:peaks}, the normalization of the mask, and $B_-/\ell=o(1)$.
+
+For each live stack multiply its absolute normalized error by $4^L$ where $L$ is its present depth. In a push the old error is divided by four, and in a pop it is multiplied by four. The changes in depth compensate these factors exactly. Provided the signs are correct, each operation therefore adds at most $C4^{L_{\max}}\epsilon_j$ to the maximum weighted error, where $L_{\max}$ is the maximum depth used at that level. This includes copying and rescaling. At a pop the wrong sign is impossible as long as the previous error is small, since it would require a new value within $o(1)$ of a number of absolute value at least $2-1/3$. The bound for analog writes excludes that value. This proves the induction, since even with all operations counted the total error is at most
+\[
+ C(1+J_a)^C\sqrt U\,a_{J_a}^{-2.11}=o(1)
+\]
+by \eqref{eq:cutoff}. In particular the signs specifying the outputs are exactly those calculated from the input signs. The final blank test gives $|b|\le C\sqrt H$ even if the later operations had arbitrary results.
+
+It remains to specify the coefficients of the readings. The successive input bits have their ordinary binary weights and use \eqref{eq:hermite}. At level $j$ these weights are $O(h_j^{40})$, with a fixed constant allowing for the previous level. Thus the proof of the estimate for words applies also here, giving \eqref{eq:ep} for any extension of the recovered input. The nonnegative dyadics $F_j$ and the components of $v_j$ use fixed strings of $O(j)$ bits, including leading zeros, with largest weights bounded by $C h_j^\zeta$ for $\zeta=0.35,0.44$, respectively. They use linear readings with these weights. We include at least the leading position in the fixed string for $F_1$ in every execution, even when the bit at this position is zero. Its mask gives the required positive coefficient of $r_1$. The coefficient $h_j^\zeta/a_j$ decays exponentially. Through $J_a$ the error is bounded by
+\[
+ C\sqrt U\sum_{j\le J_a}(1+j)^C h_j^\zeta a_j^{-2}.
+\]
+After that level, both the true and the read tails are bounded in absolute value by
+\[
+ C\sum_{j>J_a}(1+j)^C h_j^\zeta (1+U^{1/5}/a_j).
+\]
+Since $a_{J_a}\asymp U^{1/5.05}$, the powers of $U$ in the latter bound, before logarithmic factors, are $\zeta/(0.19\cdot5.05)$ and $1/5+(\zeta-0.19)/(0.19\cdot5.05)$. Both exceed $0.363$ for the cost and $0.455$ for the velocity. For the first sum the power is at least $1/2+\min(0,\zeta-0.38)/(0.19\cdot5.05)$ before logarithmic factors, also sufficient. This proves \eqref{eq:efv}. If $U=0$ the argument works on every finite prefix. For an exact execution we may always choose the nonnegative second component of the analog direction. Every finite block then depends only on finitely many bits, and the heights tend uniformly to zero. The derivative assertion follows from \eqref{eq:hermite}.
+\end{proof}
+
+
+\section{The polynomial equations and the end arcs}\label{sec:paths}
+
+We now introduce the equations for the left multiplier $n$. A feature of the construction is that the initial state for these equations is always zero, even though the initial point of the path in the manifold is free. This follows from the use of relative group elements. The equations are also needed for nonzero initial states to account for the dimension of the group.
+
+\subsection{A group of transformations}
+On a vector space $E$ take coordinates
+\[
+ d=(b,\alpha_-,\alpha_+,V),\qquad w\in\R,\qquad x\in\R^{1+l}.
+\]
+Here $b$ is the list of registers of \Cref{lem:program}, $\alpha_\pm\in\R^2$ and $V\in\R^l$. The variables $\alpha_\pm$ will record the values of the signal at the inner ends of the two end arcs. The variable $w$ will record the integral of squares, $V$ the chosen direction and $x$ the output in \eqref{eq:intro}. Write $y=(d,w)$. Consider the group $\cH$ of transformations
+\begin{equation}\label{eq:polgroup}
+ d\longmapsto d+d_0,\qquad w\longmapsto w+f(d),\qquad
+ x\longmapsto x+g(d)+w c ,
+\end{equation}
+where $f,g$ are scalar and vector polynomials of degrees at most four and five, respectively, and $c\in\R^{1+l}$. These maps form a group by substitution. It is simply connected, with the indicated coefficients as global coordinates. Assigning weights $1,5,6$ to $d,w,x$, respectively, the infinitesimal transformations lower the weighted degree of a polynomial by at least one. Nested commutators of length greater than six vanish on all coordinates, so the group is nilpotent of class at most six.
+
+For $m_0$ sufficiently large there is a surjective homomorphism $\pi:N\to\cH$. We recall the argument. In the free Lie algebra on $m_0$ generators, elimination of a generator $X$ leaves the free Lie algebra on $(\ad X)^j Y$, $j\ge0$, for the other generators $Y$, as a complementary ideal to $\R X$ by Lazard's elimination theorem~\cite[Theorem~1]{JW}. Eliminate the homogeneous generators in order of degree until all the remaining generators have degree at least $100$. This uses only finitely many eliminations, since each homogeneous component is finite dimensional. The resulting algebra is the ideal of degrees at least $100$ and is freely generated. Its generators of degree $100$ span the full component of that degree, whose dimension is arbitrarily large as $m_0$ grows, already by considering $(\ad X)^{99}Y$. Map enough generators of degree $100$ to a basis of the Lie algebra of $\cH$ and all others to zero. This homomorphism kills the components of degrees greater than $600$ and hence passes to the Lie algebra of $N$. Integration gives $\pi$.
+
+For an infinitesimal transformation $P$ fix a linear lift $\widehat P\in\frn$. The equation $n'=\widehat P(t)n$ then induces the equation with field $P(t)$ on each state by the action $n\cdot v=\pi(n)v$. We denote the infinitesimal transformations by their coordinate velocities. The stabilizer $S$ of zero in $N$ preserves the subspace
+\[
+ \mathcal I=\{b=0,\ \alpha_+=0,\ V=0\}.
+\]
+On it, with $a=\alpha_-$, the action of $S$ consists of all maps
+\begin{equation}\label{eq:restriction}
+ (a,w,x)\longmapsto(a,w+f_0(a),x+g_0(a)+wc_1),
+ \qquad f_0(0)=g_0(0)=0
+\end{equation}
+of the degrees in \eqref{eq:polgroup}. Write $S_0$ for the kernel of this restriction, so its elements fix $\mathcal I$ pointwise. The two stabilizers are closed subgroups with global exponential coordinates. Indeed in $\cH$ they are given by linear conditions on the coefficients and are connected, and the kernel of $\pi$ is the exponential of its Lie algebra kernel.
+
+Choose elements $U_1,\ldots,U_{d_-}$ in the Lie algebra of $S$ lifting a basis of the infinitesimal restrictions \eqref{eq:restriction}. The product
+\[
+       s_-(\lambda)=\exp(\lambda_{d_-}U_{d_-})\cdots\exp(\lambda_1 U_1)
+\]
+gives local coordinates on the restriction group at zero. Thus its restriction has a smooth local inverse with values in $\lambda$. We will first apply $s_-(\lambda)$, then later an arbitrary $s_0$ from a small compact coordinate box with interior in $S_0$. The intervening evolution preserves $\mathcal I$. This separation allows us to use an integral of squares even while choosing $s_0$.
+
+\subsection{Two arcs determined by moments}
+
+The clock $t$ runs from $t_-\in[-4,-3]$ to $t_+\in[27,28]$. On a prescribed path it is the parameter. On any horizontal path the clock equations below are multiplied by $\dot t$, so that the integrals are signed. The signal is $r\in\R^2$. Denote its end values by $r_-,r_+$. All masks used in finite lists can be chosen with supports strictly inside the designated intervals.
+
+Take vectors of smooth functions $f_-$ and $f_+$, of dimensions $d_-$ and $\dim y$, respectively, with nonzero entries of disjoint compact supports in $(-2,-1)$ and $(25,26)$, in increasing order. On the first interval the Lie algebra velocity in $N$ is $\sum_i f_{-,i}(t) r_1 U_i$. On the last interval we lift the translations $y'=f_+(t) r_1$, $x'=0$. In particular
+\begin{equation}\label{eq:moments}
+        \lambda=\int f_-(t) r_1\,\dd t,\qquad
+        y_{\rm end}-y_{\rm in}=\int f_+(t) r_1\,\dd t .
+\end{equation}
+In the first equation the supports must be passed in order. The bound on negative variation in \Cref{sec:comparison} will ensure this for competitors.
+
+On the initial arc $[t_-,0]$ and the final arc $[24,t_+]$, respectively, put
+\begin{align}
+ L_-(t)&=\int_t^0 f_-(u)\,\dd u,& P_-(t)&=\xi_-\cdot L_-(t),\nonumber\\
+ L_+(t)&=\int_{24}^t f_+(u)\,\dd u,& P_+(t)&=-\xi_+\cdot L_+(t).
+ \label{eq:momentum}
+\end{align}
+The multipliers $\xi_\pm$ are in small closed balls about zero. The prescribed signals satisfy
+\begin{equation}\label{eq:signal-end}
+             r'=\frac{P_\pm}{\sqrt{1-P_\pm^2}}e_1,\qquad e_1=(1,0).
+\end{equation}
+Use $r(t_-)=r_-$ on the first arc and $r(24)=A_+$ on the last. Put $A_-=r(0)$. The parameters $r_-,A_+$ vary independently in small boxes about zero. In particular all $A_\pm$ can be kept as small as desired. The signals are constant at the inner ends of the arcs. Holding $r_-$ fixed on the first arc or $r_+$ fixed on the last, the derivative of the corresponding integral in \eqref{eq:moments} with respect to its multiplier is
+\begin{equation}\label{eq:gram}
+          \int\frac{L_\pm(t)L_\pm(t)^{\mathsf T}}
+                          {(1-P_\pm(t)^2)^{3/2}}\,\dd t .
+\end{equation}
+This follows by integrating \eqref{eq:signal-end} from the fixed end and interchanging the integrals. Both matrices are positive definite by independence of the components of $f_\pm$.
+
+\subsection{Joining the end arcs to the pulses}
+
+Between the end arcs are two transition intervals and the interval $[6,18]$ of pulses. On the transitions use a coordinate $\tau$ increasing \emph{outwards}, namely $\tau=6-t$ for $0\le t\le6$ and $\tau=t-18$ for $18\le t\le24$. With the smooth step function $\vartheta$ of \Cref{sec:pulses}, set
+\[
+ \zeta_1(\tau)=\vartheta(\tau-1),\qquad
+ \beta(\tau)=\exp\left(-\frac{\vartheta(2\tau-10)}{6-\tau}\right)
+        \quad(\tau<6),\qquad
+ \beta(\tau)=0\quad(\tau\ge6).
+\]
+Thus $\beta$ is one up to $5$. The signal on each of the two transitions is $r=\zeta_1(\tau) A_\pm$. The equation for $\alpha_\pm$ and the corresponding summand of a nonnegative polynomial $\calP$ are, respectively,
+\begin{equation}\label{eq:reset}
+ \dd\alpha_\pm=r\,\dd\beta,\qquad
+ \vartheta(2\tau)^2\beta^{0.02}|\beta r-\zeta_1\alpha_\pm|^2 .
+\end{equation}
+Every coefficient extends smoothly by zero at a cutoff where required. On the initial transition $\alpha_-$ starts at zero, then becomes $\beta A_-$ and reaches $A_-$. On the final transition $\alpha_+$ starts at $A_+$, then follows $\beta A_+$ back to zero. Both tests vanish.
+
+For a smooth nonnegative $\ell$ of integral one supported in $(3,4)$ put
+\begin{equation}\label{eq:refund}
+ \psi(a)=\int_1^2\left(\sqrt{1+|\zeta_1'(\tau)|^2|a|^2}-1\right)\dd\tau .
+\end{equation}
+We use this expression on a small ball about zero and extend it by a smooth cutoff. The clock coefficient of the length on each transition will be $1-\ell(\tau)\psi(r)$. The reduction in length on the plateau cancels the excess length on the curved part, so each prescribed transition has length six.
+
+\subsection{The equations on the middle interval}
+
+Use the pulses in \Cref{sec:pulses}, with all the activities of a time slot supported in its middle half. They have a common radius function $a(t)$, zero off the pulses. Include in $\calP$ the radial test of \eqref{eq:radial} multiplied by the square of a smooth cutoff equal to one on $[6.5,17.5]$ and supported in $(6,18)$, and the binary tests on all binary slots. On the transitions and the middle interval the equations, in addition to those for $\alpha_\pm$, are
+\begin{align}
+ b'&=J_b(t,r),& V'&=J_v(t,r),\nonumber\\
+ w'&=\calP(t,r,d),&
+ x'&=J_p(t,r)+\calP(t,r,d)(1,V)+w(0,J_v(t,r)).
+ \label{eq:main}
+\end{align}
+Here $J_b$ gives the register writes, all $J$ terms are extended by zero outside their slots, and the last two terms in $x'$ are the derivative of $w(1,V)$. The field is an infinitesimal transformation of \eqref{eq:polgroup}. We lift it and the indicated equations for $\alpha_\pm$ by the fixed linear map to $\frn$. The full Lie algebra velocity of the left multiplier, including \eqref{eq:moments} and the operations in $S_0$ below, is denoted by $C_N(t,r)$. In particular the physical field uses the coefficients of a polynomial in $d,w$ without evaluating it at any unknown state.
+
+The following specifies the slots in time order. The global time scale of each successive sequence of pulses is chosen so that its closure lies in the indicated open interval.
+\begin{enumerate}[label=(\roman*),leftmargin=2.1em]
+\item On $(7,8)$ two analog pulses subtract $A_-$ from $\alpha_-$, one component at a time. More precisely each adds $a_{\rm L}\int\varphi r_1/a_j\,\dd t$ to that component, where $a_{\rm L}>0$ is small and $|A_\pm|<a_{\rm L}/2$. The reference directions have second component positive. A term $\chi_{\rm e}(t)^2|\alpha_-|^2$ in $\calP$, for a nonzero smooth mask supported in $(8,9)$, checks that this leaves zero.
+\item On $(9,10)$ we add the velocity for $s_0$ in $S_0$, using analog pulses in exponential product coordinates of its Lie algebra. Each coordinate has its own pulse and is given by a constant times $\int\varphi r_1/a_j\,\dd t$. The box is chosen in the interior of the available parameter range with positive second components. On $\mathcal I$ the added fields vanish, so \eqref{eq:main} still holds on that subspace during this operation.
+\item On $(10,11)$ form $B$ by the right multiplications of \Cref{sec:pulses}. Denote their Lie algebra coefficient by $C_B(t,r)$. On $(11,12)$ analog pulses set the increments of $m_0$ real coordinates $\zeta$ by a velocity $J_\zeta(t,r)$, using the same type of linear integrals as for $s_0$. The increments vary in a small box with interior.
+\item On $(12,13)$ put a sequence of analog pulses whose directions are arbitrary near $(0,1)$. Only the radial test is used there. The heights are $\kappa 2^{-j}$ and the slot lengths are proportional to $(1+j)^{-2}$, $j\ge1$. We will use the first $k$ pulses for the $k$ new coordinates in \Cref{sec:lift}.
+\item On $(13,14)$ use \Cref{lem:program}, including its tests in $\calP$, with the final zero check for the registers on $(14,15)$. The prescribed input is $q\in\calA$. On $(15,16)$ load $\alpha_+$ by two analog pulses giving $A_+$ in the same way as in (i).
+\end{enumerate}
+Other than the specified velocities, tests and the clock, all coefficients on unused intervals are zero. The group and the numbers of registers can be fixed before choosing the time slots. The pulses in (iv) enter the equations only through the radius function and have no effect on the degrees in $r$ of the polynomial coefficients.
+
+For a prescribed path the transformation $n$ starts at the identity. Its action on zero, at the end of the final transition and before the last moment integral, is
+\begin{equation}\label{eq:reference}
+          x=q,\qquad y=y_c^*=(0,0,0,v(q),0).
+\end{equation}
+Indeed, $s_-(\lambda)$ fixes zero, the state remains in $\mathcal I$ up through the choice of $s_0$, and all tests vanish. The last moment integral changes only $y$.
+
+\section{The distribution and its brackets}\label{sec:geometry}
+
+Let
+\[
+     M_0=\R_t\times\{r\in\R^2:|r|<100\}\times\R^{m_0}_\zeta\times G .
+\]
+The first three factors give the coordinates of the controls. Superscripts $L,R$ denote left- and right-invariant fields on $G$, respectively, so that a velocity $C^L$ multiplies the current group element on the right. For the first-layer generators $X_i$ use the frame
+\begin{align}
+ R_1&=\partial_{r_1},\quad R_2=\partial_{r_2},&
+ Z_i&=\partial_{\zeta_i}+\kappa_0(t) X_i^L,\nonumber\\
+ \TT&=\partial_t+J_\zeta(t,r)\cdot\partial_\zeta
+          + C_N(t,r)^R + (C_B(t,r)+C_{\rm a}(t,r))^L .
+ \label{eq:frame}
+\end{align}
+Here $\kappa_0$ is $e^t$ off $(7,17)$ and zero on $[8,16]$, with smooth transitions. Thus the $Z_i$ cause independent horizontal motion in the group only to the left and right of the word for $B$. The polynomial $C_{\rm a}$, constructed below, is supported in $6.5<t<17.5$ and is a multiple of
+\[
+                           (|r|^2-a(t)^2)^9 .
+\]
+It vanishes together with its first derivatives on the prescribed arcs. The coordinates of the frame in $(t,r,\zeta)$ give its constant rank $m_0+3$.
+
+Write $u$ for the coefficients of $Z_i$ in a horizontal velocity. The group component of any path is
+\begin{equation}\label{eq:factor}
+                    g(s)=n(s)\,g_-\,B_{\rm path}(s),
+\end{equation}
+where $n$ solves $\dot n=C_N(t,r)n\dot t$ starting at the identity and $B_{\rm path}$ also starts at the identity, with left-invariant velocity of coefficients
+\begin{equation}\label{eq:body}
+          (C_B+C_{\rm a})\dot t+\kappa_0(t)\sum_i u_i X_i .
+\end{equation}
+This follows by differentiating the product. The order of the operations is shown in \Cref{fig:arcs}. The prescribed paths use $u=0$. They have $B_{\rm path}=B$ at the end, with $B\in\cB$, and the initial values $g_-,\zeta_-$ can be chosen in compact coordinate boxes with interior. All paths in this family are smooth. The estimates on pulse heights and interval lengths in \Cref{sec:pulses} give smoothness also at the accumulation points. Their end values are independent of the directions in slot (iv).
+
+\begin{figure}[tb]
+ \centering
+ \includegraphics[width=\linewidth]{end_arcs.pdf}
+ \caption{Schematic profile of the radius and the order of the two group multiplications, with time rescaled on the outer intervals. The independent motions $u_-,u_+$ are available on either side of the product $B$. In the left multiplier $n$, the integral of the tests runs through the entire pulse interval. The shaded slot contains the free directions used in the lift.}
+ \label{fig:arcs}
+\end{figure}
+
+\subsection{Brackets of one length}
+
+We need a family of brackets that spans the $G$ directions throughout $M_0$ and has the same length at every point. This will allow a quotient by a subspace of the center of a free Lie algebra.
+
+\begin{lemma}\label[lemma]{lem:central}
+There is an integer $K$ and a choice of $C_{\rm a}$ such that $\dim G$ fixed linear combinations of brackets of length $K$ in \eqref{eq:frame} are tangent to $G$ and form a basis of its tangent space at every point.
+\end{lemma}
+\begin{proof}
+Take $K$ a sufficiently large common multiple of $1,\ldots,600$. For each $j=1,\ldots,600$ put $d_j'=K/j-1$. Choose $K$ so that every $d_j'$ exceeds the degrees in $r$ of $J_\zeta,C_N,C_B$ and $d_j'-18\ge m_0$. These degrees are bounded in advance by \eqref{eq:hermite}, \eqref{eq:load}, the polynomial tests and \eqref{eq:main}. For each $d=d_j'$ take $m_0$ linearly independent homogeneous polynomials $p_{d,i}$ of degree $d-18$ in $r$. Fix a smooth function $\chi_{\rm a}$ with values in $[0,1]$, supported in $(6.5,17.5)$ and one on $[7,17]$. Put
+\begin{equation}\label{eq:extra}
+ C_{\rm a}=\chi_{\rm a}(t)\sum_d \delta_d
+      (|r|^2-a(t)^2)^9\sum_i p_{d,i}(r)X_i ,
+\end{equation}
+where the $\delta_d$ are positive.
+
+For every $d$ there are constant coefficient homogeneous differential operators $P_{d,i}(\partial_r)$ of order $d$ taking the values $\delta_{ih}$ on $|r|^{18}p_{d,h}(r)$. Indeed these polynomials are independent and differentiation pairs homogeneous polynomials of degree $d$ nondegenerately. Applied to $\TT$, these operators are linear combinations of iterated commutators with $R_1,R_2$. They give left-invariant fields in the group variable with coefficients
+\[
+           \chi_{\rm a}\left(\delta_d X_i+
+                         \sum_{d'>d}O(\delta_{d'})\right).
+\]
+The constants are uniform for $|r|<100$ and $0\le a\le1$. In increasing order of $d$ we choose the coefficients so that, after division by $\delta_d$, the error matrix for each $d$ has norm at most $1/4$. This uses only finitely many inequalities.
+
+The field $(\ad\TT)^d Z_i$ is also tangent to $G$, left-invariant in the group variable and has first layer $\kappa_0^{(d)}(t)X_i$. To see this, $C_N^R$ commutes with left-invariant fields and all coefficients are independent of $\zeta$. The term $J_\zeta\cdot\partial_\zeta$ contributes zero, and brackets within the group raise degree. Thus
+\begin{equation}\label{eq:long}
+    (\ad\TT)^d Z_i+M_d\delta_d^{-1}P_{d,i}(\partial_r)\TT
+\end{equation}
+has length $d+1$ as a Lie polynomial, and for large $M_d$ these fields project to a basis of the first layer everywhere. In $[7,17]$ the second term dominates $\sup|\kappa_0^{(d)}|$. Elsewhere the first term is $e^t X_i$ in that layer and the second is a nonnegative scalar times a matrix within $1/4$ of the identity.
+
+For degree $j$, evaluate a basis of bracket words of degree $j$ in the generators on \eqref{eq:long} with $d=d_j'$. Since these fields are tangent to $G$, the new brackets are evaluated at fixed $t,r$. Their terms of degree $j$ form a basis of $\fG_j$, by freeness and invertibility of the change of generators in the first layer. All remaining terms have higher degree. The resulting basis over all $j$ has length $K$.
+\end{proof}
+
+Fix $K$ as in the lemma. If $\mathfrak f$ is the free nilpotent Lie algebra on $m_0+3$ generators of step $K$, we now take
+\begin{equation}\label{eq:k}
+           k=\dim\mathfrak f-\dim G-(m_0+3)
+\end{equation}
+as the number of directions used in the lift. We may and do choose $K$ large enough that $k>0$.
+
+\subsection{Lengths and the choice of a neighborhood}
+
+Write $\gamma=1+\epsilon\Phi(t,r)$ on the pulse interval, $\gamma=1-\ell(\tau)\psi(r)$ on the transitions, and $\gamma=1$ elsewhere. The functions are extended by zero off their specified supports when used in this formula. For a smooth nonnegative function $W_\delta(t,r)$ to be specified, put
+\begin{equation}\label{eq:metric}
+ \|\dot\Gamma\|=\omega(r)(1+\Lambda W_\delta(t,r))
+       \sqrt{\gamma^2\dot t^2+|\dot r|^2+\Lambda^2|u|^2}.
+\end{equation}
+Here $\omega\ge1$ is smooth, equal to one for $|r|\le50$ and to $(100-|r|)^{-1}$ near the boundary. For $\epsilon>0$ sufficiently small the clock coefficient is positive. The bracket condition follows from \Cref{lem:central}, since after projecting out $G$ the frame spans the remaining tangent space.
+
+For the prescribed path the length is
+\begin{equation}\label{eq:length}
+ T+C_a+\epsilon F(q)+
+ \sum_{\pm}\int_{I_\pm}\left((1-P_\pm^2)^{-1/2}-1\right)\dd t,
+ \quad C_a=\int_6^{18}\left(\sqrt{1+a'(t)^2}-1\right)\dd t .
+\end{equation}
+Here $T=t_+-t_-$, $I_-=[t_-,0]$, $I_+=[24,t_+]$, and the parameters will be chosen so $W_\delta$ is zero on the path. The charge $\Phi$ is supported on plateaus of $a$, and the two transitions have length six by \eqref{eq:refund}. By reducing the heights, the boxes for the two $A$'s, the support radius for $\psi$, the multiplier balls and finally $\epsilon$, we arrange
+\[
+ |\gamma-1|<10^{-5},\qquad |a'|<10^{-3},\qquad
+ 3a_{\rm L}\|\zeta_1'\|_\infty<10^{-3},\qquad
+ |P_\pm|<10^{-3},\qquad \len_*\le T+10^{-3}.
+\]
+Here $\len_*$ is \eqref{eq:length}. We take $\psi$ equal to \eqref{eq:refund} for $|a|\le 2a_{\rm L}$ and cut it off outside $|a|<3a_{\rm L}$. The bounds hold on the entire indicated boxes and on the $r$ domain for $\gamma$. The prescribed signals have norm below one.
+
+We choose one fixed signal $r^0$ from this family. For $q$ take a point in the support of Lebesgue measure restricted to $\calA$ and for $\bar B$ take a point of the support of volume restricted to $\overline{\cB}$, where the bar denotes projection to $Q$. Take all continuous parameters at their zero values, including $r_-,A_+,\xi_\pm$, and take the directions in slot (iv) to be $(0,1)$. The signal $r^0(t)$ is zero outside the pulse interval. For $\delta=\epsilon^{600}$ restrict to compact parameter neighborhoods where
+\begin{equation}\label{eq:tube}
+     \sup_t |r(t)-r^0(t)|\le\delta,\qquad
+                    |\xi_-|,|\xi_+|\le\delta .
+\end{equation}
+The neighborhoods can be chosen as products with positive measure in $q,\bar B$ and interior in every continuous parameter including the free directions. Indeed the prescribed digits are continuous on the compact sets selected above by uniqueness of the expansions and the representatives. The heights tend uniformly to zero, and the finite analog directions are taken continuously. In \eqref{eq:tube} the supremum is over the time interval of the path. Take $W_\delta$ to be a smooth function of $|r-r^0(t)|^2/\delta^2$ equal to zero up to one and one from four onwards, with values in $[0,1]$, and take $\Lambda=\epsilon^{-800}$.
+
+The distance on $M_0$ is complete. Bounded length bounds $t$ and keeps $r$ away from the boundary by $\omega$. It bounds $\zeta$ and the integrals of the norms of the two Lie algebra velocities in \eqref{eq:factor}--\eqref{eq:body}. Thus both group factors stay bounded in exponential coordinates, for example by integrating layer by layer. Closed bounded balls are compact, since the distance of a smooth bracket-generating distribution induces the manifold topology.
+
+\section{Volume of the set of pairs}\label{sec:volume}
+
+We determine how the restriction to $\mathcal I$ depends on the first moment integral. For $n\in N$ use $x,y$ for $n\cdot0$, and define $(f_n,g_n,c_n)$ by the action of $n$ on $(d,w,x)=(d_a,\sigma,0)$ with $d_a=(0,a,0,0)$. Its $w,x$ coordinates, minus those at input zero, are
+\begin{equation}\label{eq:restr-coord}
+                 \sigma+f_n(a),\qquad g_n(a)+\sigma c_n .
+\end{equation}
+By \eqref{eq:polgroup} the map $n\mapsto (x,y,f_n,g_n,c_n)$ is a submersion, with fibers the cosets $n S_0$. Indeed it is a projection on polynomial coefficients after $\pi$, and equality of these coordinates is precisely equality of the transformations on $\mathcal I$. Write $(f_\lambda,g_\lambda,c_\lambda)$ for the coefficients of $s_-(\lambda)$.
+
+The identity below is also useful on a competitor. Suppose the separate operations are traversed in their specified order, allowing arbitrary reversals within each operation. Write $V_c$ for the value of $V$ at input zero just before the last moment integral. In the equations on $\mathcal I$ the only effect of $a$ on $d$ is the additional constant $a$ in $\alpha_-$. The element $s_0$ and the partial products during its formation act trivially on the states then present, for every input in $\mathcal I$. Thus the change in the signed test integral due to $a$ is a polynomial
+\[
+                       D_{\rm in}(a)=L_{\rm in}\cdot a+c_{\rm in}|a|^2 .
+\]
+Only the first transition and the check of $\alpha_-$ on $(8,9)$ enter this formula. The number $c_{\rm in}$ is fixed, since the quadratic coefficient is a function of the clock alone and its signed integral is fixed. The vector $L_{\rm in}$ vanishes on prescribed paths and satisfies $|L_{\rm in}|\le C\sqrt H$ on paths of bounded control length, by Cauchy--Schwarz with $H=\int\calP|\dd t|$ evaluated at input zero. Since the last moment adds a translation to $y$ and leaves $x$ fixed, integration of \eqref{eq:main} gives
+\begin{align}
+ f_n(a)&=f_\lambda(a)+D_{\rm in}(a),\nonumber\\
+ c_n&=c_\lambda+(0,V_c),\label{eq:inputformula}\\
+ g_n(a)&=g_\lambda(a)+f_\lambda(a)(0,V_c)
+                          +D_{\rm in}(a)(1,V_c).\nonumber
+\end{align}
+In fact $w$ at the start of \eqref{eq:main} is $\sigma+f_\lambda(a)$ and $V$ is then zero. In computing the change of $x$ we subtract the starting value of $w(1,V)$. This accounts for the zero first coordinate of the factor multiplying $f_\lambda$.
+
+\begin{proposition}\label[proposition]{prop:volume}
+The prescribed pairs in $M_0\times M_0$ have positive product measure, even with all the directions in slot (iv) fixed. The same holds on any further compact product restriction as in \eqref{eq:tube} with positive measure in $q,\bar B$ and nonempty interiors in the remaining free parameters.
+\end{proposition}
+
+\begin{proof}
+Fix the initial point in the interior of its box, and $t_+$ in its interval. The increments of $\zeta$ fill a box. In the group coordinate the terminal point is $n g_- B$, so its quotient covers a translate of a positive measure subset of $Q$. For each such quotient value we can use $n$ as a smooth coordinate on the fiber by multiplication on the right by $(g_- B)^{-1}$.
+
+First $x=q$ covers a set of positive measure. With $q$ fixed, $V_c=v(q)$ and $L_{\rm in}=0$. Hence \eqref{eq:inputformula} is an invertible affine change from the coefficients of $s_-(\lambda)$ to $(f_n,g_n,c_n)$. The parameter $\xi_-$ with $r_-$ fixed gives an open set of $\lambda$ by \eqref{eq:gram}. At the other end $(A_+,\xi_+)$ gives an open set of $(r_+,y)$ by \eqref{eq:reference} and \eqref{eq:gram}, since for fixed $\xi_+$ the change from $A_+$ to $r_+$ is a translation. These choices are independent.
+
+Finally, at the prescribed signals, the left multiplier has the form $n_{\rm after}s_0 n_{\rm before}$ where the two outer factors do not depend on $s_0$. On its slot the radial test is zero as a polynomial in the auxiliary state and there is no other term in \eqref{eq:main}. The earlier transformation maps $\mathcal I$ onto itself. Thus $n_{\rm before}^{-1} S_0 n_{\rm before}=S_0$, and varying $s_0$ covers a relatively open subset of the fiber of \eqref{eq:restr-coord} with $x,y$ fixed. Fubini's theorem in smooth local coordinates for the two submersions, and then in the remaining variables, gives the assertion. The sets of endpoints are compact by continuity on the compact parameter sets. Only the changes of coordinates within fixed quotient fibers use the selected representatives.
+\end{proof}
+
+\section{Comparison with arbitrary horizontal paths}\label{sec:comparison}
+
+A competitor has the same endpoints as a prescribed path and length no larger than its length. We first bound the tests and the backward motion of the clock by confining all competitors to a neighborhood of a single signal. The comparison of the group elements then gives the hypotheses of \Cref{prop:waves}. We estimate the length by integrating supporting covectors and use the resulting inequality separately for small and large values of the signed integral of the tests.
+
+Parametrize by Euclidean arclength of the controls, dropping constant parts. Thus
+\begin{equation}\label{eq:unit}
+ \dot t^2+|\dot r|^2+|u|^2=1,\qquad
+ \rho=\int|u|\ds,\qquad B_-=\int_{\dot t<1/2}\ds .
+\end{equation}
+The auxiliary state on this path is $n(s)\cdot0$ from \eqref{eq:factor}. Define $H,U$ by \eqref{eq:budgets}, using all the tests at this state, including the two transitions. Constants in the estimates below are independent of small $\epsilon$ and of the prescribed path within the fixed boxes.
+
+\subsection{Uniform smallness}
+
+The length of the parameter interval is at most $T+0.002$ by \eqref{eq:metric}. In particular $|r|<50$, $\rho\le 33/\Lambda$ and all coefficients and the auxiliary trajectories are uniformly bounded. A visit to $|r-r^0(t)|>3\delta$ would require at least $\delta/2$ units of parameter with $W_\delta=1$, since $|\dot r|,|\dot t|\le1$, $|(r^0)'|<1$ and the endpoints satisfy \eqref{eq:tube}. This is impossible for small $\epsilon$ since $\Lambda\delta\to\infty$.
+
+Along the path compare $n(s)$ with the solution for $r^0$ evaluated at $t(s)$, extending the latter constantly past the outer ends of all operations. The group equation for the latter has the same factor $\dot t$ and the Lie algebra coefficients differ by $O(\delta)$. The integral inequality for the difference gives a uniform $O(\delta)$ error. The tests vanish for the solution for $r^0$. Their signed square roots have bounded derivatives on the compact set in question, uniformly for the pulse masks by \Cref{sec:pulses}. Consequently
+\begin{equation}\label{eq:small}
+                      H\le C\delta^2 .
+\end{equation}
+
+We will repeatedly use the following estimate. After discarding $\omega(1+\Lambda W_\delta)$ and replacing the inner $\Lambda$ by one, pair $(\gamma\dot t,\dot r,u)$ with a Euclidean unit covector with positive clock component, zero $u$ component and $r$ component of norm at most $1/4$. The length integrand exceeds the pairing by at least
+\begin{equation}\label{eq:coercive}
+                c\big(\one_{\{\dot t<1/2\}}+|u|^2\big),
+\end{equation}
+where $c>0$ is uniform. Indeed, the difference is half the norm times the squared distance of the two unit directions. The norm is uniformly close to one by \eqref{eq:unit}. On $\{\dot t<1/2\}$ the clock components of the unit directions are separated by a fixed positive amount. The integral of \eqref{eq:coercive} is at least $c'(B_-+\rho^2)$.
+
+Use first the unit covector in the direction of $(\gamma(t,r^0),(r^0)',0)$. Its derivatives in $t$ are uniformly bounded. The clock term of the pairing can be evaluated at $r^0$ with $O(\delta)$ error. In the other term integrate by parts against $r-r^0(t)$, including its endpoint values. Thus the integral of the pairing is $T+C_a+\epsilon F(q^0)+O(\delta)$, where $q^0$ is the fixed input defining $r^0$. On the prescribed path \eqref{eq:length} differs from this value by $O(\delta)$ since $\Phi$ has bounded derivative and $|\xi_\pm|\le\delta$. It follows that
+\begin{equation}\label{eq:smallB}
+                   B_-+\rho^2\le C\delta .
+\end{equation}
+In particular the total negative variation of $t$ is small enough for all the finitely many separated operations to occur in the prescribed order. One can cut at the first visit to the middle of an intervening gap, since a return across half the gap would require more negative variation. This applies to the separate end masks, the finite analog operations and the macroscopic slots. For infinite sequences the individual levels are handled by \eqref{eq:cutoff}. The argument so far requires no ordering hypothesis on a competitor.
+
+\subsection{The equations forced by the endpoints}
+
+Use $p$ from \Cref{lem:program} for the competitor, and write $h,x_c,y_c$ for the values of $w,x,y$ after \eqref{eq:main} and before the last moment. The value of $V$ there is $V_c$. Subscripts $*$ on transformations or parameters denote the prescribed path. Put $E_0=U^{1.8}+\rho^{12}$.
+
+\begin{lemma}\label[lemma]{lem:endpoint}
+On every competitor for small $\epsilon$ we have
+\begin{align}
+       \tfrac12 H-C B_-^3\le h &\le H,\label{eq:hbound}\\
+       q=p+h(1,v(p))+e,\qquad |e|&\le C(U^{1.455}+\rho^{12}), \label{eq:precision}\\
+ |y_c-y_c^*|+|\lambda-\lambda_*|
+       &\le C\big(U^{0.42}+|v(p)-v(q)|+\rho^{12}\big),\label{eq:auxbound}\\
+                  |n-n_*|&\le C E_0 \quad\text{at the endpoint}. \label{eq:n-end}
+\end{align}
+\end{lemma}
+\begin{proof}
+The initial $s_-(\lambda)$ fixes zero and the $S_0$ operation fixes the input plane. Thus
+\begin{equation}\label{eq:xread}
+ h=\int\calP\,\dd t,\qquad
+ x_c=\int J_p\,\dd t+h(1,V_c),\qquad V_c=\int J_v\,\dd t .
+\end{equation}
+The signed estimate \eqref{eq:signed} gives \eqref{eq:hbound}.
+
+To prove \eqref{eq:n-end}, the integral of the norm of the contribution of $C_{\rm a}$ in \eqref{eq:body} is $O(U^3)$ by \eqref{eq:peaks} on the support of $\chi_{\rm a}$. Discarding it therefore changes the terminal group element by $O(U^3)$. The other right multiplications are in order $u_-$, the word operation, and $u_+$, where the two horizontal motions have combined length at most $C\rho$. The word estimate of \Cref{sec:pulses} gives
+\[
+                 n\,g_-\,u_- B u_+= n_*\,g_-\,B_*+O(U^{1.8})
+\]
+in ordinary coordinates. Projection to $Q$ and cancellation on the left give the hypothesis of \Cref{prop:section}(ii) with $\eta=C U^{1.8}$. Hence $u_- B u_+$ is within $O(E_0)$ of $B_*$ in $G$, proving \eqref{eq:n-end} by cancellation. All group operations used here have uniformly bounded derivatives on the sets under consideration.
+
+In particular $|x_c-q|+|y_{\rm end}-y_{{\rm end},*}|\le C E_0$. Substituting \eqref{eq:ep} and \eqref{eq:efv} in \eqref{eq:xread} and using $|h|\le H$ gives \eqref{eq:precision}. On the restriction to $\mathcal I$, \eqref{eq:n-end} gives an $O(E_0)$ difference in the polynomial coefficients. By \eqref{eq:inputformula}, the coefficients of the two initial restrictions then differ by at most
+\[
+             C\big(E_0+\sqrt H+|V_c-v(q)|\big).
+\]
+The inverses of the chosen restriction coordinates are uniformly Lipschitz in a small neighborhood. We are in that neighborhood since the initial moment is $O(\delta)$ by the bound on $r-r^0$. This proves the bound on $\lambda$ by \eqref{eq:efv}.
+
+The registers $b$ and the unloaded $\alpha_-$ have norm $O(\sqrt H)$ by their final blank tests, since neither changes thereafter up to the final moment. To bound $\alpha_+$ for $U>0$, use the band near $\tau=6$ where $U^{0.44}\le\beta\le2U^{0.44}$. Its width is bounded below by $c|\log U|^{-2}$ by the formula for $\beta$. After the last visit to its left endpoint, the path traverses the band and $\beta$ never again exceeds $2U^{0.44}$. Somewhere in this traversal \eqref{eq:reset} gives
+\[
+             |\alpha_+-\beta r|\le C\sqrt U\,U^{-0.0044}|\log U|.
+\]
+The remaining variation up to the cut is at most a constant times
+\[
+       \int|\beta'|\,|\dd t|
+       \le 2U^{0.44}+2 B_-\sup_{\beta\le2U^{0.44}}|\beta'|
+       \le C U^{0.44}.
+\]
+Here the derivative of $\exp(-1/(6-\tau))$ costs at most a logarithmic factor squared on the stated band and its subsequent tail. When $U=0$, the constraint $\alpha_+=\beta r$ holds throughout the final reset and gives zero at its end. We obtain $|\alpha_+|\le C U^{0.42}$, completing \eqref{eq:auxbound}.
+\end{proof}
+
+\subsection{The lower bound on length}
+
+\begin{lemma}\label[lemma]{lem:length}
+A competitor of length $\len$ satisfies
+\begin{equation}\label{eq:length-lower}
+ \len-\len_*\ge \epsilon\big(F(p)-F(q)\big)+c(B_-+\rho^2)
+             -C\big(U^{0.363}+|v(p)-v(q)|+\rho^{12}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We integrate supporting covectors on the five successive portions of the path, retaining \eqref{eq:coercive}. The cuts can be made at visits to $0,6,18,24$ since there are gaps between the relevant terms in the length on either side of each cut. We include all visits when integrating the tests. In particular the transition tests close to the cuts can be integrated over the whole path. The momenta in \eqref{eq:momentum} are extended by their constant values beyond the outer endpoints and by zero just past the inner ends.
+
+On the pulse portion put $R=|r|$. Projecting signal velocity on the radial direction and using the slope of the prescribed radius gives the pairing
+\[
+          \frac{(1+\epsilon\Phi)\dot t+a'(t)\dot R}{\sqrt{1+a'(t)^2}} .
+\]
+At zero radius the radial derivative vanishes almost everywhere on that set and a unit radial direction may be chosen arbitrarily there. The charge is supported where $a'=0$. Integration by parts against $R-a(t)$ gives, in addition to the net clock increment, $C_a+\epsilon\int\Phi\,\dd t$ up to an error bounded by
+\[
+ \int |a''|\,|R-a|\,|\dd t|
+ \le C\int_{\supp a''}|R^2-a^2|^{1-\sigma/2}|\dd t|
+ \le C H^{1/2-\sigma/4}.
+\]
+Here \eqref{eq:bump} was used with $a|R-a|\le|R^2-a^2|$ and $|R-a|^2\le|R^2-a^2|$. We may take $\sigma=1/10$. There are no boundary terms since $a'$ vanishes at the cuts. By \eqref{eq:efv} the charge differs from $\epsilon F(p)$ by $O(U^{0.363})$.
+
+On either transition denote by $\widetilde A$ the competitor's constant value of the corresponding $\alpha_\pm$ throughout the curved part and the plateau of the length adjustment. The values belong to the ball where \eqref{eq:refund} holds. For the initial transition this follows from the bound on $r-r^0$ in the support of $\dd\beta$ and bounded total clock variation. For the final transition the two loads have components of magnitude at most $a_{\rm L}(1+o(1))$, by \eqref{eq:peaks} and $\int\varphi|\dd t|\le1+2\|\varphi\|_\infty B_-$ on each fixed pulse. Write $Z(t)=\zeta_1(\tau(t))$, using the corresponding choice of $\tau$. Use the unit covector in the direction of $(1,Z'(t)\widetilde A,0)$, which is the positive clock direction on the plateau. In the pairing with $\dot r$ integrate by parts against $r-Z(t)\widetilde A$. The derivative of the signal component is supported where the mask and $\beta$ in \eqref{eq:reset} are one. The error is at most $C\sqrt H$ by this test. On the plateau the replacement of $\psi(r)$ by $\psi(\widetilde A)$ has the same error by Lipschitz continuity. The excess length $\psi(\widetilde A)$ and its subtraction cancel by \eqref{eq:refund}, for either orientation of $\tau$. No comparison of the two paths' individual plateau values is required.
+
+On the two end arcs use the pairings
+\[
+             \sqrt{1-P_\pm(t)^2}\,\dot t + P_\pm(t)\dot r_1 .
+\]
+They are equalities on the prescribed arcs. The first term has fixed integral. The second gives a fixed boundary term and respectively $\xi_-\cdot\lambda$ or $\xi_+\cdot(y_{\rm end}-y_c)$ by integration by parts, since $P_\pm'=-\xi_\pm\cdot f_\pm$. The terminal values of $y$ differ by $O(E_0)$ by \eqref{eq:n-end}. The possible gain is therefore bounded by \eqref{eq:auxbound} and $O(E_0)$. Summing the five comparisons proves the assertion.
+\end{proof}
+
+\begin{proposition}\label[proposition]{prop:minimize}
+For every sufficiently small fixed $\epsilon>0$ all the prescribed paths satisfying \eqref{eq:tube} minimize length between their endpoints in $M_0$. Every minimizer between the same endpoints, parametrized by the clock, is smooth and has $H=B_-=\rho=0$. It agrees with the prescribed path on the two end arcs.
+\end{proposition}
+\begin{proof}
+To exclude competitors with $U+\rho>0$, suppose there are such competitors along a sequence $\epsilon\downarrow0$. By \eqref{eq:small} and \eqref{eq:smallB} we have $U,\rho\to0$. By \eqref{eq:hbound} and \eqref{eq:precision} the quantity in \eqref{eq:compare} satisfies $d_*\le C(U+\rho^7)$. If
+\[
+                 H\le C_0(B_-^3+\rho^7)
+\]
+for a fixed large $C_0$, then $B_-+\rho>0$. The two-sided estimates \eqref{eq:two} show that all possible losses in \eqref{eq:length-lower} are $o(B_-+\rho^2)$, since $3\cdot0.35>1$ and $7\cdot0.35>2$. Thus $\len>\len_*$, a contradiction.
+
+In the remaining case take $C_0$ large enough in terms of \eqref{eq:hbound}. Then $h\ge cU>0$ and $|e|=o(U^{1.45})$ by \eqref{eq:precision}, since $12/7>1.45$. Consequently $d_*=h$ and the first term of \eqref{eq:length-lower} is at least $c'\epsilon U^{0.36}$ by \eqref{eq:one}. The losses are $O(U^{0.363})$ by \eqref{eq:two}. Here $U\le 2H\le C\epsilon^{1200}$ by \eqref{eq:small}, so $U^{0.003}=o(\epsilon)$. Again $\len>\len_*$.
+
+It follows that for small $\epsilon$ every competitor has $U=\rho=0$. Then $p=q$ by \eqref{eq:precision} and uniqueness of the expansion of $q$. All error terms in the proof of \Cref{lem:length} vanish. Thus $\len=\len_*$ and the prescribed paths minimize. Equality also implies $W_\delta=0$ along the competitor and equality almost everywhere in each of the unit covector pairings. Since $\dot t\ge 1/2$ almost everywhere in \eqref{eq:unit}, we can now use $t$ as parameter.
+
+On the two end arcs equality gives precisely \eqref{eq:signal-end} with the prescribed $P_\pm$. The signals agree there by the fixed outer values. On each transition equality gives $r'=Z'\widetilde A$, and \eqref{eq:reset} on the plateau fixes the integration constant at zero. Thus the transitions join the end arcs and the pulse interval smoothly. On each pulse we have $|r|=a$ by the radial test. Equality in the radial pairing forces zero angular velocity wherever $a>0$. Off the pulses on $[6,18]$ the signal is zero by the radial test and equality in the clock pairing. Hence on every pulse $r=a\theta$ with $\theta$ constant, and the decay of the derivatives of the radii gives smoothness at each accumulation time. The remaining variables solve smooth equations with $u=0$. Uniqueness from the two endpoints, forward and backward respectively, gives agreement on the end arcs.
+\end{proof}
+
+\subsection{First variations}
+
+\begin{proposition}\label[proposition]{prop:variation}
+For all sufficiently small $\epsilon$, every minimizer in \Cref{prop:minimize} is singular and its length differential is nonzero on the kernel of the endpoint differential.
+\end{proposition}
+\begin{proof}
+Fix any such minimizer. All the binary readings are exact, including the restriction to the two axial directions on the reading plateaus. The right multiplier is $B_*$ by \eqref{eq:section} with $\rho=\eta=0$. We first vary the frame coefficients smoothly, using $t$ as the reference parameter. For small variations the clock is still increasing and we can differentiate the equations with it as parameter. The endpoints in $t$ are outside the supports of the prescribed group operations. The first variations of $C_{\rm a}$ and of the word for $B$ vanish by \eqref{eq:extra} and \eqref{eq:hermite}. The two independent motions have first variations in $\fG_1$ at the identity. For an endpoint variation with zero quotient component, these two vectors $v_-,v_+$ must satisfy
+\[
+                   v_-+\Ad_{B_*} v_+=0\qquad\text{in }\operatorname{Lie}(Q).
+\]
+Thus both vanish by \Cref{prop:section}(iii). In the fiber with coordinate $n$ the variation of $x$ is zero. Indeed \eqref{eq:xread} holds on a neighborhood of the controls with increasing clock, $J_p$ has vanishing first derivative in $r$ on the minimizer, and the tests are squares vanishing there. Hence a pure output translation in the fiber cannot occur in the differential.
+
+For clarity, the computation extends to $L^2$ controls. The smooth frame has a smooth left inverse on compact coordinate neighborhoods. The integral equation gives uniform variation $O(\|\Delta u_{\rm all}\|_1)$ of the path and a uniform error $O(\|\Delta u_{\rm all}\|_1^2)$ in its linearization, where $u_{\rm all}$ denotes all frame coefficients. Substitution in the differential equation gives a remainder $O(\|\Delta u_{\rm all}\|_2^2)$ in $W^{1,2}$. These estimates follow by the integral inequality for the difference and Taylor's formula on a compact neighborhood of the path. They identify the endpoint differential on horizontal paths with the differential in controls. The splitting into the variation of $n$ and the two first-layer vectors is continuous and the preceding identities hold by density.
+
+Choose now a nonpositive nonzero smooth variation in $r_1$ inside a plateau where the coefficient of $r_1$ in $\Phi$ is strictly positive. The support can be confined to the open subinterval of positive coefficient in \Cref{lem:program}. It changes none of the registers or the readings $J_p,J_v$ on that pulse. In fact the first variation of the action of $n$ on all of $\mathcal I$ is zero. For such inputs the registers on the pulse are unchanged from those at input zero, and the tests on that pulse involve only the registers and $r$. Their first derivatives therefore vanish for all these inputs. This also follows from \eqref{eq:inputformula}. The remaining variation of $n$ is tangent to $nS_0$.
+
+On the finitely many pulses for $s_0$ the directions are close to $(0,1)$ because $|r-r^0|\le 3\delta$ and their heights are fixed. They therefore give local coordinates for $s_0$ near the identity. As in the proof of \Cref{prop:volume}, the transformation preceding these pulses preserves $\mathcal I$ and maps it onto itself. A simultaneous variation of the analog parameters of $s_0$ thus cancels the variation of $n$ completely. This correction costs zero to first order, since the radial length is independent of the directions. Both variations leave the terminal $\zeta$ and the right multiplier unchanged to first order. The differential of $W_\delta$ vanishes on the path. The resulting length variation is
+\[
+                   \epsilon\int\partial_{r_1}\Phi(t,r)\,\delta r_1(t)\dd t<0 ,
+\]
+since $r$ is constant on the chosen support. This proves the proposition.
+\end{proof}
+
+\section{An equiregular lift with a family of minimizers in each fiber}\label{sec:lift}
+
+We use the brackets of \Cref{lem:central} to construct a lift over all of $M_0$. The lifted distribution is independent of the metric parameter $\epsilon$, which we will fix at the end. Replace $\TT$ in the frame by
+\[
+                 X_t=\TT-\sum_i J_{\zeta,i}Z_i .
+\]
+The other frame elements are unchanged. The new frame projects onto the coordinate frame of $(t,r,\zeta)$. Since $J_\zeta$ is supported where $\kappa_0=0$, the $G$ component of $X_t$ is unchanged. The brackets of \Cref{lem:central} give the same basis with $X_t$ in place of $\TT$ since the removed term is tangent to $\zeta$, is independent of $\zeta$ and is killed by the high derivatives in \eqref{eq:long}.
+
+Regard the $\dim G$ Lie polynomials of length $K$ from the lemma as elements of the free Lie algebra $\mathfrak f$ truncated at step $K$. They are independent, since their evaluations on the base are independent and there are no truncation relations in length $K$. Their span $\mathfrak a$ is central. Let $F_0$ be the simply connected group with algebra $\mathfrak f/\mathfrak a$, in exponential coordinates $(t,r,\zeta,z)$ ordered by degree, where $z\in\R^k$ consists of the coordinates of degree at least two. Define
+\[
+       M=\{(t,r,\zeta,z,g)\in F_0\times G: |r|<100\},\qquad
+                 \Pi:M\to M_0,\quad \Pi(t,r,\zeta,z,g)=(t,r,\zeta,g).
+\]
+For each field in the new frame take as its lift the corresponding left-invariant generator on $F_0$ together with its $G$ component on the base. The lifts are $\Pi$-related to the base frame. Their brackets project onto $F_0$ as the brackets of the left-invariant generators. The selected Lie polynomials spanning $\mathfrak a$ therefore have only $G$ components and span the tangent space of $G$ by the lemma. All brackets through length $K$ together span $TM$. As $\dim M=\dim\mathfrak f$, the evaluation of a homogeneous bracket basis through length $K$ is invertible everywhere. Thus the lift is free up to step $K$ at each point.
+
+We make a small perturbation preserving both this property and the projection. On the free pulses of slot (iv) introduce parameters $\theta_j$ near zero by using
+\[
+                  r(t)=a(t)(\theta_j,\sqrt{1-\theta_j^2}).
+\]
+Fix nonnegative smooth masks $\chi_j$ on the first $k$ plateaus with $\int\chi_j(t)a(t)\dd t=1$. For a real parameter $\sigma$ add to the lift of $X_t$ the field
+\begin{equation}\label{eq:perturb}
+          \sigma \chi_{\rm c}\sum_{j=1}^k
+                  \chi_j(t)\,r_1\,\partial_{z_j}.
+\end{equation}
+Here $\chi_{\rm c}$ is a smooth compactly supported cutoff which is one in a neighborhood of the unperturbed lifted prescribed paths, using a fixed compact box about zero for $z_-$, all $|\theta_j|\le1/4$ and the parameter boxes before imposing \eqref{eq:tube}. This family is compact by continuous dependence, or directly by the triangular equations of the left-invariant fields. For the latter argument, coefficients of the velocities in degree $i$ above one depend on lower coordinates only. Prescribed signals and their derivatives depend continuously on the parameters, including the digit strings and the infinite sequence of angles in the product topology, by the exponential decay of the pulse heights and their derivative bounds. By reducing $|\sigma|$ we can assume the cutoff stays one on this whole family of perturbed lifts. On the compact support of the change the bracket basis stays invertible for small enough $|\sigma|$ by continuity. Elsewhere it is unchanged. Indeed the evaluation of all formal brackets of length at most $K$ in a homogeneous basis remains an isomorphism of vector spaces. Passing to the successive quotients of the length filtration shows that the graded Lie algebra is the free one of step $K$ and rank $m_0+3$ everywhere.
+
+Give the lifted horizontal spaces the metric for which $\dd\Pi$ is an isometry on them. Lengths of horizontal curves are exactly those of their projections, so every lift of a base minimizer is minimizing. The metric is complete. In fact, bounded length from a point keeps the projected path in a compact subset of $M_0$ and bounds the $L^1$ norm of the controls in the new frame there. The coordinates of $z$ stay bounded in increasing order of degree, since \eqref{eq:perturb} contributes a bounded coefficient in every degree. This gives compactness of closed bounded balls as on $M_0$.
+
+\begin{lemma}\label[lemma]{lem:angles}
+A fixed arbitrarily small $\sigma$ and then $\epsilon>0$ can be chosen so that the following holds on compact product neighborhoods of the prescribed parameters and $z_-$. For every base minimizer between the indicated endpoints, lifted from the given $z_-$, the differential of $z_+$ with respect to the first $k$ angles is invertible. The resulting base pairs have positive product measure.
+\end{lemma}
+\begin{proof}
+At the reference parameters for $r^0$, take all angles zero and fix the two times and the initial $g_-,\zeta_-,z_-$ in the interiors of their boxes. The new term vanishes along the path at those angles. In the equations for $z$ the homogeneous linearized evolution in the $z$ variables is independent of $\sigma$ and has lower triangular transition matrices $D(t',t)$ with diagonal one. This follows from the ordering by degree and constancy of the cutoff near the path. The projected paths and their controls are independent of $\sigma$ for each choice of angles.
+
+The derivative with respect to the first $k$ angles at zero is a matrix $A+\sigma B_1$, and column $j$ of $B_1$ is
+\[
+               \int D(t_+,t)e_j\,\chi_j(t)a(t)\dd t .
+\]
+Indeed only $r_1$ in \eqref{eq:perturb} changes to first order on the support of the masks. The matrix $B_1$ is lower triangular with diagonal one. Thus the determinant is a polynomial in $\sigma$ with leading coefficient one. Fix a sufficiently small $\sigma$ away from its finitely many roots.
+
+The differential remains invertible for signals sufficiently close to $r^0$ in $C^1$, with $u=0$, constant directions on the first $k$ free pulses and nearby initial points and times. This follows by continuous dependence of the linearized equation, since the first $k$ angles themselves are read continuously from the fixed positive heights of the plateaus. By \Cref{prop:minimize} every base minimizer in question satisfies these requirements when $\epsilon$ is sufficiently small and the boxes are restricted. In detail, $|r-r^0|\le3\delta$ controls the directions on any fixed finite list of pulses. On the remaining tails the first derivatives of the radii tend uniformly to zero independently of the directions. The derivatives on the transitions and end arcs tend to zero by the formulas for those arcs and \eqref{eq:tube}. This proves the required $C^1$ closeness uniformly over the minimizers. Fix such an $\epsilon$ and take the compact product neighborhoods in \eqref{eq:tube}, keeping positive measure in $q,\bar B$ by the support choices there. The volume assertion follows from \Cref{prop:volume}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+Use the parameter sets in \Cref{lem:angles}. For the first $k$ angles take compact intervals about zero strictly inside the admissible ranges in \eqref{eq:tube}. Initially set $\theta_j=0$ for all $j>k$. For each base pair and initial $z_-$ in the chosen box, the terminal $z_+$ fills a set with interior. The parameters are compact and the map to endpoint pairs is continuous, so their image $\mathcal D$ is compact. It has positive product measure by Fubini's theorem, first over $z_+,z_-$ and then over the base pairs.
+
+Fix a realization of any pair in $\mathcal D$. Vary the remaining angles near zero and adjust the first $k$ to keep $z_+$ fixed. To justify this with the product topology, cut the path just after the first $k$ pulses of slot (iv). Its base point at the cut is independent of all the free directions. The map from the first $k$ angles to the $z$ coordinate at the cut is locally invertible by \Cref{lem:angles}, since the subsequent flow in $z$ for fixed controls is a diffeomorphism onto its image. Solving backwards from the given endpoint with the new tail angles specifies the required $z$ at the cut continuously. The inverse function theorem gives the first $k$ angles in their admissible ranges. The construction works on a product neighborhood of the zero tail and we may take $|\theta_j|\le b$ for every $j>k$ with a common $b>0$ small enough for this neighborhood and \eqref{eq:tube}.
+
+The resulting map from the tail cube to smooth paths is continuous in the $C^\infty$ topology by the pulse derivative bounds and the smooth differential equations. It is smooth in every finite set of parameters. On the free pulses the speed is $\sqrt{1+a'(t)^2}$ for all choices. Thus the change to constant speed on $[0,1]$ is common to this family. Each parameter is recovered from its own plateau, so the map is injective and gives an embedding by compactness.
+
+Every minimizer between the same endpoints projects to a base minimizer, since we have exhibited a lift realizing the base distance. It is smooth by \Cref{prop:minimize} and the lift equations. On the initial and final arcs the base paths agree, so the lifts agree there by uniqueness forward from $o$ and backward from $y$. The common arcs have fixed lengths and remain common under constant-speed parametrization.
+
+Fix any one of these minimizers. For the endpoint maps written in the same controls we have $\Pi\circ E^{M}=E^{M_0}$. Surjectivity of the lifted differential would imply surjectivity on the base, contrary to \Cref{prop:variation}. Lift the variation in that proposition. Its remaining endpoint variation is in $z$ alone and can be cancelled by a linear combination of the angle variations of \Cref{lem:angles}. These leave the base endpoint fixed and have zero length differential, since the radii are unchanged and $\dd W_\delta=0$ on the path. We have therefore found a smooth variation with zero endpoint differential and negative length differential. A fixed smooth time change puts the path at constant positive speed, preserving this conclusion. The differential of the energy at that path is the speed times the differential of the length, whereas a normal lift would make the energy differential a covector composed with the endpoint differential. This proves strict abnormality.
+
+Finally the varied endpoints are $y_\tau=y+O(\tau^2)$ and the varied lengths are at most $d(o,y)-c_y\tau$ for small positive $\tau$. Minimality implies $y_\tau\ne y$, giving \eqref{eq:distance-drop}. All coordinates on $M$ are global exponential or Euclidean coordinates with the sole restriction $|r|<100$, so $M$ is diffeomorphic to a Euclidean space.
+\end{proof}
+
+\subsection*{AI Declaration}
+The construction and proof were discovered by OpenAI's GPT-6.3 Astra under the direction of the author. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+
+\bibitem{Agrachev}
+A.\,A. Agrachev.
+Any sub-Riemannian metric has points of smoothness.
+\emph{Dokl. Math.} \textbf{79} (2009), 45--47.
+\href{https://arxiv.org/abs/0808.4059v2}{arXiv:0808.4059}.
+
+\bibitem{BR}
+S. Borza and L. Rizzi.
+Failure of the measure contraction property via quotients in higher-step sub-Riemannian structures.
+\href{https://arxiv.org/abs/2505.09681v2}{arXiv:2505.09681}.
+
+\bibitem{Gu}
+Q. Gu.
+A counterexample to the minimizing Sard conjecture in sub-Riemannian geometry.
+Manuscript.
+
+\bibitem{Jean}
+F. Jean.
+Control of nonholonomic systems and sub-Riemannian geometry.
+\href{https://arxiv.org/abs/1209.4387v2}{arXiv:1209.4387} (2013).
+
+\bibitem{JW}
+E. Jurisich and R. Wilson.
+A generalization of Lazard's elimination theorem.
+\emph{Comm. Algebra} \textbf{32} (2004), 4037--4041.
+\href{https://arxiv.org/abs/1312.1960}{arXiv:1312.1960}.
+
+\bibitem{LRT}
+A. Lerario, L. Rizzi and D. Tiberio.
+A sub-Riemannian endpoint map with no regular values.
+\href{https://arxiv.org/abs/2609.05991v1}{arXiv:2609.05991} (2026).
+
+\bibitem{MR}
+T. Mietton and L. Rizzi.
+Branching geodesics in sub-Riemannian geometry.
+\href{https://arxiv.org/abs/2002.12293v2}{arXiv:2002.12293} (2020).
+
+\bibitem{Rifford}
+L. Rifford.
+Subdifferentials and minimizing Sard conjecture in sub-Riemannian geometry.
+\emph{J. \'Ec. polytech. Math.} \textbf{10} (2023), 1195--1244.
+\href{https://doi.org/10.5802/jep.242}{doi:10.5802/jep.242}.
+
+\bibitem{RT}
+L. Rifford and E. Tr\'elat.
+Morse--Sard type results in sub-Riemannian geometry.
+\emph{Math. Ann.} \textbf{332} (2005), 145--159.
+\href{https://doi.org/10.1007/s00208-004-0622-2}{doi:10.1007/s00208-004-0622-2}.
+
+\bibitem{RS}
+L. Rizzi and U. Serres.
+On the cut locus of free, step two Carnot groups.
+\href{https://arxiv.org/abs/1610.01596v2}{arXiv:1610.01596} (2017).
+
+\bibitem{RST}
+L. Rizzi, M. Sigalotti and N. Tedesco.
+Branching of regular abnormal geodesics in sub-Riemannian manifolds of rank two.
+\href{https://arxiv.org/abs/2607.29315v1}{arXiv:2607.29315} (2026).
+
+\bibitem{RSS}
+T. Rossi, A. J. A. Schiavoni Piazza and A. Socionovo.
+Interior singularity and branching of geodesics in real-analytic sub-Riemannian manifolds.
+\href{https://arxiv.org/abs/2603.23068v3}{arXiv:2603.23068} (2026).
+
+\bibitem{WZequi}
+B. Wang and I. Zelenko.
+An equiregular counterexample to the Sard conjecture for sub-Riemannian endpoint maps.
+\href{https://arxiv.org/abs/2610.24080v1}{arXiv:2610.24080} (2026).
+
+\end{thebibliography}
+\end{document}
